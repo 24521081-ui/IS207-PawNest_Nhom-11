@@ -30,7 +30,7 @@ $banner = $trang === 'dich-vu' ? 'spa.jpg' : ($meo ? 'cat.jpg' : 'dog.jpg');
         <?php if ($laTaiKhoan): ?>
         <div class="container">
             <div class="breadcrumb"><a href="<?= h(url('trang-chu')) ?>">Trang chủ</a> / Tài khoản</div>
-            <div class="notice" id="account-notice">Bạn đang xem trước tài khoản mẫu. Mọi dữ liệu chỉ lưu trong trình duyệt hiện tại.</div>
+            <div class="notice" id="account-notice">Bạn đã đăng nhập. Các thao tác chỉnh sửa hồ sơ trên trang này vẫn là bản demo.</div>
             <div class="account-layout">
                 <?php require THU_MUC_VIEWS . '/Components/MenuTaiKhoan.php'; ?>
                 <div><?php require $fileNoiDung; ?></div>
@@ -40,7 +40,7 @@ $banner = $trang === 'dich-vu' ? 'spa.jpg' : ($meo ? 'cat.jpg' : 'dog.jpg');
     </main>
     <?php require THU_MUC_VIEWS . '/Components/ChanTrang.php'; ?>
     <div id="modal"></div><div id="toast" role="status" aria-live="polite"></div>
-    <script id="pawnest-data" type="application/json"><?= json_encode(['products'=>$products,'groups'=>$groups,'branches'=>$branches,'addresses'=>$addresses,'services'=>$services,'rooms'=>$rooms,'initial'=>$duLieuBanDau,'paths'=>$paths,'page'=>$trang], JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?></script>
+    <script id="pawnest-data" type="application/json"><?= json_encode(['products'=>$products,'groups'=>$groups,'branches'=>$branches,'addresses'=>$addresses,'services'=>$services,'rooms'=>$rooms,'initial'=>$duLieuBanDau,'paths'=>$paths,'page'=>$trang,'accountId'=>$user['Ma_TK'] ?? null,'role'=>$user['Ma_VT'] ?? null,'csrfToken'=>csrfToken()], JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?></script>
     <script src="js/Chung.js" defer></script>
     <script src="js/XacThuc.js" defer></script>
     <?php foreach ($cauHinh['js'] as $module): ?><script src="js/<?= h($module) ?>.js" defer></script><?php endforeach; ?>

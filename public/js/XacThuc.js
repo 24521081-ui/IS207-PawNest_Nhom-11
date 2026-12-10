@@ -1,30 +1,63 @@
 'use strict';
-// Chỉ mô phỏng đăng nhập; không đọc hoặc lưu mật khẩu người dùng nhập.
-function auth(mode = 'login') { modal(`<a class="logo" href="#home" onclick="closeModal()">${icon('paw')} PawNest</a><h2 style="margin-top:28px;margin-bottom:10px">${mode === 'forgot' ? 'Quên mật khẩu' : 'Tài khoản PawNest'}</h2><p>Đăng nhập hoặc đăng ký tài khoản demo.</p>${mode === 'forgot' ? `<form onsubmit="event.preventDefault();notify('Đây là demo, chưa gửi email khôi phục. Hãy dùng tài khoản mẫu.');auth()"><label class="field">Email<input type="email" required></label><button class="btn wide">Xem phản hồi khôi phục</button></form><button class="link" style="margin-top:20px" onclick="auth()">Quay lại đăng nhập</button>` : `<div class="tabs"><button class="${mode === 'login' ? 'active' : ''}" onclick="auth('login')">Đăng nhập</button><button class="${mode === 'register' ? 'active' : ''}" onclick="auth('register')">Đăng ký</button></div><form onsubmit="event.preventDefault();loginDemo()">${mode === 'register' ? '<label class="field">Tên hiển thị<input placeholder="Tên của bạn" required></label>' : ''}<label class="field">Email<input type="email" autocomplete="off" placeholder="ban@example.com" required></label><label class="field">Mật khẩu<div class="password"><input id="password" type="password" autocomplete="new-password" minlength="6" placeholder="Chỉ dùng thông tin thử nghiệm" required><button type="button" aria-label="Hiện hoặc ẩn mật khẩu" onclick="$('#password').type=$('#password').type==='password'?'text':'password'">${icon('eye')}</button></div></label>${mode === 'login' ? '<button type="button" class="link" style="display:block;margin:0 0 22px auto" onclick="auth(\'forgot\')">Quên mật khẩu?</button>' : ''}<button class="btn wide">${mode === 'login' ? 'Đăng nhập demo' : 'Đăng ký demo'}</button></form><button class="btn outline wide" style="margin-top:12px" onclick="loginDemo()">Trải nghiệm tài khoản mẫu</button><p class="hint" style="margin:18px 0 0;text-align:center">Chỉ mô phỏng, không xác thực thật.<br>PawNest không lưu mật khẩu bạn nhập.</p>`}`, true); }
-function loginDemo() {
-    state.user = true;
-    if (!save())
+
+function auth(mode = 'login') {
+    const logo = `<a class="logo" href="#home">${icon('paw')} PawNest</a>`;
+    if (mode === 'forgot') {
+        modal(logo + '<h2>Quên mật khẩu</h2><p>Chức năng khôi phục mật khẩu chưa được triển khai.</p><button class="link" onclick="auth()">Quay lại đăng nhập</button>', true);
         return;
-    closeModal();
-    notify('Chào mừng bạn đến với tài khoản mẫu PawNest');
-    if (P.page.startsWith('dang-'))
-        go('account');
+    }
+    const register = mode === 'register';
+    modal(`${logo}<h2 style="margin-top:28px">Tài khoản PawNest</h2>
+        <div class="tabs"><button class="${register ? '' : 'active'}" onclick="auth()">Đăng nhập</button>
+        <button class="${register ? 'active' : ''}" onclick="auth('register')">Đăng ký</button></div>
+        <form id="auth-form">
+        ${register ? '<label class="field">Họ tên<input name="name" autocomplete="name" maxlength="100" required></label><label class="field">Số điện thoại<input name="phone" type="tel" autocomplete="tel" pattern="0[0-9]{9}" placeholder="0901234567" required></label>' : ''}
+        <label class="field">Email<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+        <label class="field">Mật khẩu<div class="password"><input id="password" name="password" type="password" autocomplete="${register ? 'new-password' : 'current-password'}" ${register ? 'minlength="6"' : ''} required>
+        <button type="button" aria-label="Hiện hoặc ẩn mật khẩu" onclick="$('#password').type=$('#password').type==='password'?'text':'password'">${icon('eye')}</button></div></label>
+        ${register ? '' : '<button type="button" class="link" onclick="auth(\'forgot\')">Quên mật khẩu?</button>'}
+        <p id="auth-message" role="alert"></p><button type="submit" class="btn wide">${register ? 'Đăng ký' : 'Đăng nhập'}</button></form>`, true);
+    $('#auth-form').addEventListener('submit', async event => {
+        event.preventDefault();
+        const form = event.currentTarget;
+        const submit = form.querySelector('[type=submit]');
+        submit.disabled = true;
+        try {
+            const result = await P.api('api/auth.php?action=' + mode, {
+                method: 'POST', body: Object.fromEntries(new FormData(form))
+            });
+            if (register) {
+                auth();
+                $('#auth-message').textContent = result.message;
+            } else {
+                location.assign(P.url(result.data.Ma_VT === 'VT01' ? 'tai-khoan' : 'trang-chu'));
+            }
+        } catch (error) {
+            form.querySelector('#auth-message').textContent = error.message;
+        } finally {
+            submit.disabled = false;
+        }
+    });
 }
+
 function accountMenu() {
-    if (!state.user) {
-        auth();
-        return;
-    }
-    if ($('.account-pop')) {
-        $('.account-pop').remove();
-        return;
-    }
+    if (!state.user) return auth();
+    if ($('.account-pop')) return $('.account-pop').remove();
     const div = document.createElement('div');
     div.className = 'account-pop';
-    div.innerHTML = `<a href="${P.url('tai-khoan')}">${icon('user')} Tài khoản của tôi</a><a href="${P.url('tai-khoan-lich-dat')}">Lịch đặt của tôi</a><button type="button" onclick="logoutDemo()">Đăng xuất</button>`;
+    const links = source.role === 'VT01' ? `<a href="${P.url('tai-khoan')}">${icon('user')} Tài khoản của tôi</a><a href="${P.url('tai-khoan-lich-dat')}">Lịch đặt của tôi</a>` : '';
+    div.innerHTML = links + '<button type="button" onclick="logout()">Đăng xuất</button>';
     $('#header').appendChild(div);
 }
-function logoutDemo() { state.user = false; save(); $('.account-pop')?.remove(); notify('Đã đăng xuất tài khoản mẫu'); }
+
+async function logout() {
+    try {
+        await P.api('api/auth.php?action=logout', { method: 'POST' });
+        location.assign(P.url('trang-chu'));
+    } catch (error) {
+        notify(error.message);
+    }
+}
 function searchModal() {
     modal('<h2>Tìm kiếm sản phẩm</h2><input class="search" placeholder="Thử “bát”, “hạt”, “vòng cổ”..." aria-label="Tìm sản phẩm" oninput="searchResults(this.value)"><div class="search-results" id="search-results"><p class="hint">Nhập tên sản phẩm để tìm trong cửa hàng mẫu.</p></div>');
     $('.search').focus();

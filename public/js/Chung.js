@@ -6,12 +6,11 @@ const $ = selector => document.querySelector(selector);
 const money = n => new Intl.NumberFormat('vi-VN').format(n) + ' ₫';
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const initial = () => structuredClone(source.initial);
-const STORAGE_KEY = 'pawnest-demo-v1';
+const STORAGE_KEY = source.accountId ? 'pawnest-demo-v1-' + source.accountId : 'pawnest-demo-v1';
 let state = initial();
 try {
     const stored = JSON.parse(localStorage.getItem(STORAGE_KEY));
     if (stored && typeof stored === 'object') {
-        state.user = stored.user === true;
         for (const key of ['name', 'email', 'phone', 'address']) {
             if (typeof stored.profile?.[key] === 'string')
                 state.profile[key] = stored.profile[key];
@@ -65,6 +64,31 @@ function save() {
 }
 const P = {
     page: source.page,
+    async api(path, { method = 'GET', body } = {}) {
+        const headers = { Accept: 'application/json' };
+        if (method !== 'GET' && method !== 'HEAD')
+            headers['X-CSRF-Token'] = source.csrfToken;
+        if (body !== undefined)
+            headers['Content-Type'] = 'application/json';
+        const response = await fetch(path, {
+            method, headers, mode: 'same-origin', credentials: 'same-origin',
+            body: body === undefined ? undefined : JSON.stringify(body)
+        });
+        let result;
+        try {
+            result = await response.json();
+        } catch {
+            throw new Error('Phản hồi API không phải JSON (HTTP ' + response.status + ').');
+        }
+        if (!response.ok || result?.success !== true) {
+            const error = new Error(result?.message || 'Yêu cầu API thất bại.');
+            error.status = response.status;
+            throw error;
+        }
+        if ('csrf_token' in result)
+            source.csrfToken = result.csrf_token;
+        return result;
+    },
     url(page, params = {}) { return 'index.php?' + new URLSearchParams({ trang: page, ...params }); },
     img(file) {
         if (file.startsWith('tainguyen/'))
@@ -236,5 +260,3 @@ function confirmResetDemo() {
     location.assign(P.url('trang-chu'));
 }
 updateHeader();
-if ($('#account-notice') && state.user)
-    $('#account-notice').textContent = 'Bạn đang sử dụng tài khoản mẫu PawNest. Mọi dữ liệu chỉ lưu trong trình duyệt hiện tại.';
