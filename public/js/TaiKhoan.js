@@ -78,5 +78,3 @@ if (profileForm) {
 }
 document.querySelectorAll('[data-profile-name]').forEach(el => el.textContent = state.profile.name);
 document.querySelectorAll('[data-count]').forEach(el => el.textContent = state[el.dataset.count].length);
-if ($('#account-notice') && state.user)
-    $('#account-notice').textContent = 'Bạn đang sử dụng tài khoản mẫu PawNest. Mọi dữ liệu chỉ lưu trong trình duyệt hiện tại.';

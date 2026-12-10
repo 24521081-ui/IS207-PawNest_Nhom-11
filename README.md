@@ -17,7 +17,8 @@
 * [Thành viên nhóm](#thanhvien)
 * [Đồ án môn học](#doan)
 * [Giới thiệu đề tài](#gioithieu)
-* [Repository](#repository)
+* [Chạy PawNest trên máy local](#chay-local)
+* [Phát triển theo nhóm](#phat-trien-nhom)
 
 ---
 
@@ -64,7 +65,7 @@
 
 ### Tên dự án
 
-**PetCare**
+**PawNest**
 
 ---
 
@@ -72,7 +73,7 @@
 
 <a name="gioithieu"></a>
 
-**PetCare** là một hệ thống Web được xây dựng nhằm hỗ trợ quản lý và cung cấp các dịch vụ dành cho thú cưng.
+**PawNest** là một hệ thống Web được xây dựng nhằm hỗ trợ quản lý và cung cấp các dịch vụ dành cho thú cưng.
 
 Dự án tập trung vào việc xây dựng một nền tảng giúp khách hàng có thể quản lý thông tin thú cưng, tìm kiếm và lựa chọn chi nhánh, đặt các dịch vụ chăm sóc và lưu trú, đồng thời hỗ trợ một số hoạt động liên quan đến sản phẩm dành cho thú cưng.
 
@@ -86,7 +87,43 @@ Bên cạnh phía khách hàng, hệ thống dự kiến có khu vực dành cho
 
 **Project Status:** 🚧 Đang phát triển
 
-Dự án đang trong giai đoạn phân tích và xây dựng.
+Đăng ký, đăng nhập, đăng xuất và phân quyền dùng MySQL và PHP Session. Các màn hình nghiệp vụ khác đang ở các mức giao diện mẫu hoặc sườn phát triển.
+
+<a id="chay-local"></a>
+
+## Chạy PawNest trên máy local
+
+1. Dùng PHP 8.0 trở lên (máy phát triển dùng 8.2), bật `pdo_mysql`, `mbstring` và `session`. Kiểm tra bằng `php -v` và `php -m`. Frontend dùng HTML, CSS và JavaScript; trình duyệt cần hỗ trợ `fetch` và `structuredClone`.
+2. Kết nối MySQL Community Server 8.4.11 tại `127.0.0.1:3306`. Nếu đã import `paw_nest`, dùng lại database này. Trên máy mới với schema trống, mở [script SQL](Database/PawNest_Database_Formatted.sql) trong MySQL Workbench và chạy một lần bằng tài khoản có quyền tạo bảng, routine, trigger, view và event. Script tạo schema và chèn sáu vai trò. Kiểm tra bằng `SELECT Ma_VT, Ten_VT FROM paw_nest.Vai_Tro ORDER BY Ma_VT;`.
+3. Tại thư mục gốc, nếu chưa có cấu hình local, chạy lệnh PowerShell bên dưới. Mở bản sao và điền user, password MySQL của mình. Kết nối mặc định dùng `paw_nest` và UTF-8. Các biến môi trường `PAWNEST_DB_HOST`, `PAWNEST_DB_PORT`, `PAWNEST_DB_USER`, `PAWNEST_DB_PASSWORD` có thể ghi đè từng giá trị.
+
+   ```powershell
+   if (!(Test-Path app/Config/database.local.php)) {
+       Copy-Item app/Config/database.example.php app/Config/database.local.php
+   }
+   ```
+
+4. Chạy `php -S localhost:8000 -t public` từ gốc dự án, mở [PawNest local](http://localhost:8000). Để thử từ đầu, mở trang đăng ký, tạo một tài khoản thử, đăng nhập, tải lại trang tài khoản rồi đăng xuất. Thư mục `session.save_path` trong PHP cần có quyền ghi.
+
+Script hiện có dữ liệu nền VT01–VT06. Dữ liệu minh họa trên giao diện nằm trong PHP/JS. Bộ dữ liệu mẫu nghiệp vụ dùng chung cho MySQL cần thành viên phụ trách database bổ sung tại `Database/Sample_Data.sql` sau khi nhóm thống nhất nội dung.
+
+<a id="phat-trien-nhom"></a>
+
+## Phát triển theo nhóm
+
+| Thư mục | Trách nhiệm |
+|---|---|
+| app/Config, app/Core | Kết nối PDO, PHP Session, xác thực, kiểm tra quyền và CSRF |
+| app/Models, app/Controllers | Truy vấn có tham số, transaction và xử lý nghiệp vụ |
+| app/Views | View PHP, layout, component dùng chung và các màn hình theo phân hệ |
+| public | Web root; index.php điều hướng trang, api/ nhận yêu cầu JSON |
+| public/js, public/tainguyen | JavaScript theo màn hình, CSS và hình ảnh |
+| Database, docs | SQL, tài liệu tích hợp và các tài liệu tham chiếu giao diện |
+
+- **Backend** đặt truy vấn trong Model, dùng `database()` và prepared statement. Endpoint kiểm tra method, session, CSRF và quyền trước khi thực hiện nghiệp vụ. Dùng transaction cho thao tác ghi nhiều bảng cùng phụ thuộc.
+- **Frontend** giữ layout và module theo trang. Dùng `P.api` trong `Chung.js` cho API đã triển khai, giữ token trong bộ nhớ trang và lấy danh tính từ server. Xem [hợp đồng API](docs/API.md) và [phạm vi phân quyền](docs/PhanQuyen.md).
+- **Git** nên dùng một nhánh cho mỗi đầu việc, commit theo thay đổi có thể kiểm thử và mở pull request để thành viên khác rà soát. Khi sửa hàm dùng chung hoặc hợp đồng API, báo trước cho người phụ trách phân hệ liên quan và cập nhật tài liệu trong cùng thay đổi.
+- Trước khi gửi thay đổi, kiểm tra `git status --short` và `git diff --cached`. Chỉ chia sẻ cấu hình mẫu. Giữ cấu hình thật, mật khẩu, bản sao chứa thông tin kết nối và log trên máy cá nhân.
 
 ---
 

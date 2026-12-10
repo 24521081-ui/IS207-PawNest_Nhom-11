@@ -311,6 +311,31 @@ $danhSachTrang = [
 
 $trang = thamSo('trang', 'trang-chu');
 $cauHinh = $danhSachTrang[$trang] ?? null;
+require_once THU_MUC_GOC . '/app/Core/Auth.php';
+try {
+    $user = currentUser();
+    if ($cauHinh && str_starts_with($cauHinh['file'], 'TaiKhoan/')) {
+        if (!$user) {
+            header('Location: ' . url('dang-nhap'));
+            exit;
+        }
+        requireRole(['VT01']);
+    }
+} catch (AuthError $e) {
+    http_response_code($e->getCode());
+    $cauHinh = ['ten'=>'Không có quyền', 'file'=>'Errors/KhongCoQuyen.php', 'js'=>[]];
+} catch (Throwable $e) {
+    http_response_code(500);
+    require THU_MUC_VIEWS . '/Errors/LoiServer.php';
+    exit;
+}
+$duLieuBanDau['user'] = $user !== null;
+if ($user) {
+    $duLieuBanDau['profile'] = ['name'=>$user['Ho_Ten'], 'email'=>$user['Email'], 'phone'=>$user['SDT'], 'address'=>''];
+    foreach (['pets', 'orders', 'bookings', 'donations'] as $key) {
+        $duLieuBanDau[$key] = [];
+    }
+}
 if (!$cauHinh || (isset($_GET['trang']) && !is_string($_GET['trang']))) {
     http_response_code(404);
     $cauHinh = ['ten'=>'Không tìm thấy trang', 'file'=>'Errors/KhongTimThay.php', 'js'=>[]];
@@ -326,7 +351,7 @@ if ($trang === 'chi-tiet-san-pham') {
 $tenTrang = $cauHinh['ten'];
 $tieuDeTrang = $tenTrang . ' | PawNest';
 $fileNoiDung = THU_MUC_VIEWS . '/' . $cauHinh['file'];
-$laTaiKhoan = str_starts_with($trang, 'tai-khoan');
+$laTaiKhoan = str_starts_with($cauHinh['file'], 'TaiKhoan/');
 $fileKhung = THU_MUC_VIEWS . '/layouts/' . ($laTaiKhoan ? 'KhungTaiKhoan.php' : 'KhungCuaHang.php');
 if (!is_file($fileNoiDung) || !is_file($fileKhung)) {
     http_response_code(500);

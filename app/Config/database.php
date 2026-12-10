@@ -1,0 +1,23 @@
+<?php
+declare(strict_types=1);
+
+function database(): PDO
+{
+    static $db;
+    if ($db instanceof PDO) {
+        return $db;
+    }
+    $path = __DIR__ . '/database.local.php';
+    $local = is_file($path) ? require $path : [];
+    $host = getenv('PAWNEST_DB_HOST') ?: ($local['host'] ?? '127.0.0.1');
+    $port = getenv('PAWNEST_DB_PORT') ?: ($local['port'] ?? '3306');
+    $user = getenv('PAWNEST_DB_USER') ?: ($local['user'] ?? '');
+    $password = getenv('PAWNEST_DB_PASSWORD');
+    $db = new PDO("mysql:host=$host;port=$port;dbname=paw_nest;charset=utf8mb4",
+        $user, $password === false ? ($local['password'] ?? '') : $password, [
+            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+            PDO::ATTR_EMULATE_PREPARES => false,
+            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+        ]);
+    return $db;
+}
