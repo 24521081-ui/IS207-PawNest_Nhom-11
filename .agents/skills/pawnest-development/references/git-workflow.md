@@ -1,9 +1,11 @@
-# Đồng bộ Git
+# Git và gói bàn giao
 
-1. Ghi branch, commit, phiên bản Skill và diff. Chọn một baseline chung có DDL, Core và bộ hợp đồng đã review. Hiện khảo sát `344b13f` với working tree cục bộ, chưa phải mốc tích hợp hai bên xác nhận.
-2. Trên mỗi branch riêng, đồng bộ các file tài liệu qua commit được duyệt hoặc chia sẻ patch chỉ chứa file đã review. Kiểm tra secret ignore, staged diff và danh sách file thêm trước mỗi commit. `Config/database.local.php` có lỗi rule ở snapshot hiện tại. Tránh stage toàn cây.
-3. Chỉ sửa file theo owner. Sau lint, API/DB/integration test và review diff, commit theo nhóm chức năng khi được giao. Push branch riêng khi người dùng yêu cầu. Thử tích hợp trên branch riêng. Merge main chỉ khi được xác nhận.
-4. Không sử dụng git reset --hard, git clean -fd, git push --force hoặc ghi đè thay đổi cục bộ. Đọc chênh lệch phiên bản, resolve conflict cùng owner và chạy lại ca bị ảnh hưởng.
-5. Đề xuất thay Shared Core bằng một quyết định có owner, consumer, tác động, phương án chuyển tiếp, chữ ký và kiểm thử. Khi hai bên xác nhận, cập nhật contract và version, rồi đồng bộ mốc mới.
+Giữ branch hiện tại; đợt Skill 1.0.1 giữ main@839d2ca. Không tự tạo/chuyển branch, commit, push, merge, pull, stash, reset --hard, clean -fd hoặc force push. Yêu cầu branch riêng cũ đã được thay theo chỉ dẫn Minh; nhiệm vụ sau có chỉ dẫn Git rõ thì theo phạm vi đó.
 
-Gói đồng bộ của đợt tài liệu gồm AGENTS.md, toàn bộ .agents/skills/pawnest-development/ và bốn file docs/integration/. Hai bên cần cùng có docs/API.md, docs/API_Auth.md, docs/PhanQuyen.md và baseline SQL/Core được xác nhận. Cấu hình mẫu được chia sẻ, cấu hình cá nhân và secret lưu từng máy.
+Xem status/HEAD/diff staged và unstaged trước sửa. Giữ thay đổi của người khác; không làm sạch working tree để đồng bộ. Cùng nhãn 0.1.0-draft cũ đã từng khác nội dung, nên đối chiếu cả tên/version/hash.
+
+Bàn giao kiểm git diff --check, danh sách file đổi, ignore và tracked config. ZIP theo danh sách cho phép: AGENTS.md, Skill, tài liệu liên quan và manifest. Không đóng gói local config/env/credential/cookie/session/log/SQL dump/source nghiệp vụ/.git/archive cũ. Không stage toàn cây.
+
+Lương nhận ZIP để review, so hash manifest và diff trước áp; không giải nén đè working tree có thay đổi. Giữ cấu trúc .agents/skills/pawnest-development. Gói chưa commit/push, không yêu cầu pull commit chưa tồn tại. Không tự gửi email/tin nhắn hay tạo PR.
+
+Contract mới cập nhật nguồn duy nhất trong Skill, ghi owner/consumer và test. Không phát sinh Skill cạnh tranh trong repository. [Checklist](handover-checklist.md).

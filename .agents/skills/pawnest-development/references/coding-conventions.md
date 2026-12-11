@@ -1,5 +1,21 @@
-# Quy ước code
+# Quy ước code dựa trên repository
 
-Dùng tên đường dẫn đang có, đúng hoa/thường. Backend hiện khai báo hàm toàn cục với `declare(strict_types=1)`, `require_once __DIR__` hoặc `dirname(__DIR__)`. Class hiện có là AuthError. Khi cần Service/class mới, chốt namespace và cách nạp trước. Giữ kiểu tham số, kiểu trả về, nullable và lỗi ở hợp đồng. Soát trùng hàm/class và caller trước khi tách file. Dùng UTF-8 không BOM và giữ line ending của file đang sửa.
+Thống nhất PENDING; giữ tương thích implementation hiện có. Không đổi tên hàng loạt.
 
-Đặt prepared statement trong Model và dùng tên bảng/cột/ENUM đúng DDL. Validate kiểu, phạm vi, định dạng trong Controller. Ghi log thông tin kỹ thuật đủ chẩn đoán và giữ password, token, cookie, credential ngoài log. JSON auth giữ snake_case cho `csrf_token`, `password_confirmation` và giữ chữ hoa theo SQL trong payload tài khoản. Ngày giờ và tiền theo hợp đồng [API](api-contract.md). Giá và số tiền xử lý theo DECIMAL, chọn quy tắc làm tròn cùng owner. Dùng comment để giải thích constraint/transaction khó thấy. Không đổi tên hàng loạt hoặc thêm cú pháp vượt môi trường chung.
+| Mục | Quy tắc |
+| --- | --- |
+| PHP | declare(strict_types=1) cho PHP logic mới; baseline đề xuất PHP 8.2; file PHP thuần không đóng ?>; 4 spaces |
+| Tên | File Controller/Model hiện PascalCase không dấu (AuthController, TaiKhoan); hàm global camelCase (currentUser). Không tạo method static giả; namespace global hiện hữu |
+| Require | require_once cho logic; __DIR__/dirname; View require theo allowlist. Giữ casing chính xác Views/layouts; không path máy cá nhân |
+| Kiểu | Khai báo input/output/nullable; IDs string; array phải có shape trong contract; không so lỏng mã tài khoản/chi nhánh |
+| SQL | Giữ nguyên tên bảng/cột/ENUM tiếng Việt và casing SQL. Prepared/bind; whitelist identifier/sort; không nội suy đầu vào |
+| Tiền/số lượng | SQL DECIMAL(15,2), nhiều tồn DECIMAL(16,3), đơn hàng có INT; đề xuất decimal-string API, tránh float tiền. Không đổi hàm format tien()/money() thành logic tính giá chính thức |
+| Ngày giờ | BE-TIMEZONE phải chốt timezone; đề xuất ISO 8601 +07:00 khi qua API, chuyển DATETIME tường minh; không phụ thuộc timezone OS |
+| JSON | Auth hiện key success/message/data/csrf_token; payload User giữ tên SQL Ma_TK/Ma_VT. errors và quy ước key mới chưa được chốt |
+| Validation | Validate type/length/range/ENUM ở server; authField là hàm hiện hữu, chưa có Validation class dùng chung |
+| Exception | AuthError(code HTTP) hiện hữu; PDOException/Throwable lên adapter; lỗi client không có SQL/stack/DSN. Exception nghiệp vụ mới phải có contract, không bắt mọi Throwable rồi báo thành công |
+| Logging | Không password/token/cookie/DSN hoặc thông tin nhạy cảm; hiện auth endpoint chỉ log class/code. Nêu request ID nếu đã có, không giả đã hỗ trợ |
+| FE | 'use strict', script thường defer; giữ globals đang có; dùng h()/esc() đúng ngữ cảnh; không tin HTML do người dùng nhập |
+| UTF-8/Git | UTF-8 không BOM; giữ line ending hiện hữu, tránh đổi cả file để format. git diff --check trước bàn giao |
+
+Trước thêm function/class: rg trong app/public để tránh trùng global name; đối chiếu case-sensitive, signature, import/require. Không thêm Composer/Node dependency chỉ vì thuận tiện format. Code ví dụ PROPOSED phải được ghi rõ, không gọi API chưa triển khai trong production.

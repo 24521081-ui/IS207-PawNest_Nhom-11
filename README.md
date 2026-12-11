@@ -107,7 +107,7 @@ Bên cạnh phía khách hàng, hệ thống dự kiến có khu vực dành cho
 
 Trên database thử mới tạo, nhóm có thể nạp [dữ liệu mẫu v3](database/08_Sample_Data_v3.sql) một lần. Hướng dẫn chạy thử sáu action API và kiểm tra tài khoản bằng Workbench có trong [bàn giao xác thực](docs/API_Auth.md).
 
-Quên mật khẩu dùng HMAC-SHA256 trên schema V3 hiện có. Cấu hình `PAWNEST_RESET_SECRET`, `PAWNEST_RESET_URL` và `PAWNEST_MAIL_FROM` cùng SMTP relay theo [hướng dẫn xác thực](docs/API_Auth.md#cấu-hình-khóa-bộ-đếm-và-gửi-email).
+Quên mật khẩu dùng HMAC-SHA256 trên schema V3 hiện có. Cấu hình `PAWNEST_RESET_SECRET`, `PAWNEST_RESET_URL` và `PAWNEST_MAIL_FROM` cùng SMTP relay theo [hướng dẫn xác thực](docs/API_Auth.md).
 
 <a id="phat-trien-nhom"></a>
 

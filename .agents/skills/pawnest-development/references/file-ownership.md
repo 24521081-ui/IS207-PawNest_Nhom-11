@@ -1,18 +1,20 @@
-# Quyền sở hữu file
+# File ownership và quyền thay đổi
 
-Phân công dưới đây dùng để review. **PROPOSED** chưa cấp quyền sửa file của người khác. Nếu file dùng chung cần sửa, chỉ định một người ghi tại một thời điểm và consumer review diff.
+Bảng là hướng phân công kế thừa, **PROPOSED chi tiết**, chưa phải editor lock hoặc cấp quyền tự sửa. User giao rõ trong phiên có ưu tiên; nhiệm vụ hiện tại cho phép AGENTS/Skill/tài liệu liên quan/ZIP, không source/SQL. Một shared file có một editor tại một thời điểm, owner/consumer review phần hợp đồng ảnh hưởng.
 
-| File/thư mục | Owner đề xuất | Consumer | Quyền chỉnh sửa | Dependency | Trạng thái |
-|---|---|---|---|---|---|
-| database/01–09 và README.txt | Minh | Cả hai | Minh soạn, Lương review ảnh hưởng | Phiên bản DB | PROPOSED |
-| Config/database.php, Config/database.example.php; app/Config/ ở HEAD | Minh điều phối | Mọi Model | Một owner xử lý relocation và consumer review | PDO baseline, .gitignore | PENDING |
-| Config/database.local.php | Từng máy | Kết nối local | Người giữ credential | Ignore rule | PENDING |
-| .gitignore | Shared, Minh sửa rule Config dự kiến | Cả hai | Một owner review secret trước stage | Đường dẫn Config | PENDING |
-| app/Core/Auth.php, app/Controllers/AuthController.php, app/Models/TaiKhoan.php, public/api/auth.php, docs/API_Auth.md | Lương | Minh và FE | Lương sửa, Minh review thay đổi hợp đồng | PDO, Vai_Tro, Session, CSRF | PROPOSED |
-| public/index.php, routes/web.php, app/Views/layouts/, app/Views/Components/, public/js/Chung.js, docs/API.md | Shared, người ghi từng đợt PENDING | Cả hai | Chốt một người ghi, giữ layout và runtime | Router, Ajax, Auth | PENDING |
-| public/js/XacThuc.js, app/Views/XacThuc/ | Điều phối Lương, FE owner cần xác nhận | Auth UI | Thống nhất FE owner trước khi nối confirm/reset | Hợp đồng auth | PROPOSED |
-| AGENTS.md, .agents/skills/pawnest-development/, docs/integration/ | Shared, Minh điều phối draft | Cả hai | Hai bên review trước version chính thức | Toàn bộ contract | PROPOSED |
-| Model/Controller/Service và route vận hành tương lai (chi nhánh, kho, grooming, phòng/lịch, voucher, hóa đơn, thanh toán, báo cáo) | Minh | Lương | Chốt đường dẫn rồi tạo khi cần | PDO/Auth, sản phẩm, đơn | PROPOSED |
-| Model/Controller/Service và route tài khoản, khách/nhân viên, thú cưng, sản phẩm, giỏ/đơn, trả hàng, quyên góp tương lai | Lương | Minh | Chốt đường dẫn rồi tạo khi cần | PDO/Auth, Kho/Hóa đơn/Thanh toán | PROPOSED |
+| File/nhóm | Owner hoặc editor dự kiến | Consumer / điều kiện |
+| --- | --- | --- |
+| database/01–09, README.txt; 00 chỉ lịch sử | Minh | Cả hai; thay schema/routine/nghiệp vụ cần xác nhận, ghi thử DB riêng |
+| Config/database.php, database.example.php | Minh điều phối | Mọi Model; giữ vị trí Lương, không relocation |
+| Config/database.local.php | Chủ từng máy | Credential riêng, ignored/untracked, không đóng gói |
+| app/Core/Auth.php, Controllers/AuthController.php, Models/TaiKhoan.php, public/api/auth.php | Lương | Minh/FE; giữ stamp/signature đồng bộ |
+| Model/Controller/Service vận hành tương lai | Minh | Chi nhánh/kho/grooming/phòng/lịch/voucher/hóa đơn/thanh toán/báo cáo; tên file theo use case được chốt |
+| Model/Controller/Service tài khoản/thương mại tương lai | Lương | Khách/NV/thú/sản phẩm/giỏ/đơn/POS/trả/quyên góp; không viết lại lõi kho/tài chính |
+| public/index.php, routes/web.php, .gitignore, README.md | Shared; editor mỗi task PENDING | Giữ router/guard/UI, không tự áp phương án Minh cũ |
+| public/js/Chung.js, ThanhToan.js, Views/layouts, Components, public/tainguyen | Shared FE editor theo task | Nhiều consumer; giữ bố cục/CSS/tài nguyên |
+| public/js/XacThuc.js, Views/XacThuc và JS/View theo màn | Mỹ nhận màn Auth khách theo Excel 4–5; Định layout nội bộ theo hàng 9 | Không tự gán Mỹ/Định hoặc FE01/02 thành người giữ file |
+| AGENTS.md, Skill/references và docs trỏ vào Skill | Minh điều phối, Lương review | Đợt này Minh đã giao hợp nhất docs; thay contract nghiệp vụ vẫn chờ owner/consumer |
 
-Tên như KhoService.php hoặc DonHangService.php là dự kiến. Dùng code thật để tránh tạo file trùng. Giữ `public/tainguyen/` và module UI hiện có, xác nhận FE owner khi cần sửa. Không chọn toàn bộ working tree để stage trong lần đồng bộ tài liệu.
+Không tạo Services/Middleware/Helpers/route group rỗng để thể hiện phân công. Ví dụ class/file trong service-contract đều chưa triển khai. [Responsibilities](responsibilities.md) nói nghiệp vụ; [dependency-matrix](dependency-matrix.md) nói điều kiện tích hợp.
+
+[Phân công bốn thành viên và editor shared](../../pawnest-integration/references/team-ownership.md).

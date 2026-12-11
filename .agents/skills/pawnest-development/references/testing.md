@@ -1,12 +1,29 @@
-# Kiểm thử trước merge
+# Kiểm thử theo lớp
 
-| Lớp | Kiểm tra |
-|---|---|
-| Môi trường | PHP, extension, MySQL, DSN, charset, timezone, đường dẫn cấu hình và quyền session; xác nhận cùng commit + phiên bản Skill |
-| Cú pháp / wiring | php -l cho file đổi, node --check nếu Node sẵn có. So khớp require/include, namespace, function/class, handler, args, kiểu, route và assets |
-| DB | Đối chiếu bảng/cột/ENUM, FK/CHECK, trigger, thủ tục và view. Dùng database thử. Chạy seed và 09 khi có môi trường tách biệt. |
-| API | JSON hợp lệ và không hợp lệ, status, quyền, thiếu CSRF, session hết hạn, chủ sở hữu và chi nhánh sai, lỗi DB dùng response chung. |
-| Tích hợp | Checkout→giữ/xuất/hủy tồn; trả hàng→nhập lại và hoàn tiền; hóa đơn/cọc; đặt lịch→Auth/Pet/nhân viên; trùng phòng; rollback; gửi trùng; UI hiểu lỗi và không xóa dữ liệu nhập. |
-| Git | git diff --check, kiểm untracked và ignored, đọc từng diff dự kiến stage. |
+Không kết luận ứng dụng hoạt động chỉ vì lint hoặc Skill hợp lệ. Phân biệt lỗi Git, syntax, runtime, DB, tích hợp và nghiệp vụ. Chỉ chạy ca thuộc nhiệm vụ; ghi thử dùng DB tách biệt đã được giao. Hiện không có tests/check-structure.php hoặc tests/check-database.php trong source Lương, không chạy lệnh từ Skill Minh cũ như file đã tồn tại.
 
-Ghi môi trường, fixture, bước chạy, expected, actual, commit và trạng thái. Phân loại riêng Git conflict, syntax, runtime, integration, DB và business logic. PHP lint chỉ chứng minh parse. Kiểm side effect, số bản ghi, tồn và snapshot sau lỗi. Giữ transaction và dữ liệu thật ngoài ca thử destructive. Xem [Checklist và kết quả khảo sát](../../../../docs/integration/handover-checklist.md) và [lịch sử test Auth](../../../../docs/API_Auth.md).
+| Lớp | Ca và bằng chứng |
+| --- | --- |
+| Môi trường | PHP/extensions/session writable; PDO SELECT metadata, charset/timezone, schema/SQL hash; không credential |
+| Wiring | php -l file PHP đổi; require/casing/signature/namespace/route; node --check JS nếu có Node. Không cài dependency chỉ để lint |
+| Auth | JSON sai, confirm, trùng email/SĐT, email/SĐT login, khóa/nghỉ việc, rotate cookie/token, logout, CSRF; ca ghi trên DB thử |
+| Quyền | VT01 đúng/sai chủ, VT02–05 sai branch/role/mã null, VT06 vẫn cần quyền chức năng, client giả ID/role |
+| Kho/đơn | Hai checkout tranh SKU, thiếu tồn, hold/cancel/out/replay, gây lỗi giữa bước rồi kiểm rollback toàn bộ/tồn/snapshot |
+| Booking | Sai chủ thú, chi nhánh/dịch vụ, cân nặng/sức chứa, hai lượt giữ phòng/slot cạnh tranh, nhận-trả/phụ thu |
+| Hóa đơn/tài chính | Tổng dòng/giảm/cọc/phụ thu, callback lặp/trễ, hoàn đúng gốc và giới hạn, RETURN_IN một lần, quỹ không tăng hai lần |
+| HTTP/AJAX/UI | Status/JSON, loading/double submit, mất mạng/JSON lỗi, giữ form, token hết phiên/rotate, route và assets/layout |
+| Tài liệu/ZIP | Frontmatter/link, nguồn duy nhất, trạng thái proposal, manifest/hash, secret exclusion, source/SQL diff sạch |
+
+Concurrency cần hai connection/client thật, mock không chứng minh lock. Retry deadlock chỉ toàn use case có idempotency và giới hạn đã chốt; không retry một CALL giữa transaction. Rollback SQL không hoàn tiền thật. Test auth reset cần SMTP giả lập, không tự gửi email thật.
+
+Mẫu kết quả: ID | ngày/môi trường | commit + hash nếu working tree | SQL hash | tiền điều kiện | expected/actual | PASSED/FAILED/BLOCKED/NOT_TESTED | evidence | owner. Bằng chứng lịch sử khác test mới. Checklist hiện hành ở [handover-checklist](handover-checklist.md); chuẩn hóa Minh và review Auth Lương chỉ là lịch sử, không tái dùng trạng thái PASS cho code/máy khác.
+
+## Báo cáo localhost của Minh — 11/12/2026
+
+Minh báo cáo đã thực hiện kiểm thử **đăng nhập và đăng ký trên localhost**. Đây là kết quả do Minh báo cáo, chưa có đầy đủ test case và bằng chứng chi tiết; không tự suy diễn mọi ca đều thành công. Chưa có expected/actual từng ca, payload/luồng UI hay API, commit/hash bản thử, môi trường chi tiết và bằng chứng HTTP/DB. Ghi nhận báo cáo **chưa được xác minh**, không gán PASSED cho các trường hợp chưa xác minh; ca chi tiết là **NOT_TESTED trong đợt cập nhật tài liệu 1.0.1**. Không chạy lại Auth hoặc ghi DB trong nhiệm vụ này.
+
+Phát hiện form thiếu password_confirmation từ khảo sát trước vẫn cần đối chiếu với ca Minh đã thử; báo cáo trên chưa chứng minh lỗi đã được xử lý. Lịch sử phía Lương tại [auth-test-history](auth-test-history.md) và smoke môi trường tại [checklist](handover-checklist.md) giữ phạm vi riêng.
+
+## Ca tích hợp kho cần chuẩn bị, chưa thực hiện
+
+Theo BE-STOCK-BRANCH tại [business-rules](business-rules.md): cùng SKU ở hai chi nhánh phải trả tồn riêng; chi nhánh được chọn thiếu tồn phải bị từ chối dù chi nhánh khác còn hàng; FE hiển thị đúng số lượng/chi nhánh Backend trả; đổi lựa chọn không dùng response cũ; Backend kiểm lại khi tồn thay đổi giữa đọc và đặt hàng; hai checkout cạnh tranh không bán vượt tồn. Tất cả **NOT_TESTED trong đợt 1.0.1**. Chỉ viết expected cụ thể cho giỏ nhiều chi nhánh, giữ tồn/hạn giữ/hủy sau khi BE-STOCK-POLICY được chốt; không nghiệm thu chính sách chưa quyết định.

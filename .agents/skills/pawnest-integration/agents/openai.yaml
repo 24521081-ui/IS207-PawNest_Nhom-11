@@ -1,0 +1,4 @@
+interface:
+  display_name: "PawNest Integration"
+  short_description: "Thống nhất API, FE–BE và bàn giao PawNest"
+  default_prompt: "Áp dụng $pawnest-integration để tích hợp chức năng PawNest theo hợp đồng và phạm vi đã duyệt."

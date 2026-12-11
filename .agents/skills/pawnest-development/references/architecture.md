@@ -1,15 +1,22 @@
-# Kiến trúc thực tế
+# Kiến trúc chuẩn source Lương
 
-| Lớp | Evidence |
-|---|---|
-| Router HTML | `public/index.php` giữ whitelist `$danhSachTrang`, chọn `?trang=`, guard nhóm TaiKhoan, ghép layout và view. `routes/web.php` trong working tree trả mảng route nhưng index vẫn dùng whitelist nội bộ. |
-| API | `public/api/auth.php` kiểm tra `action`, method, CSRF, parse JSON và ghi HTTP response. |
-| Controller | `app/Controllers/AuthController.php` kiểm tra dữ liệu, điều phối xác thực, đăng ký và reset. |
-| Core / guard | `app/Core/Auth.php` chứa session, AuthError, requireLogin, requireRole, requireDataScope và CSRF. |
-| Model / Config | `app/Models/TaiKhoan.php` truy vấn PDO từ `Config/database.php` trong working tree. |
-| View | `app/Views/layouts/`, `Components/`, `CuaHang/`, `TaiKhoan/`, `VanHanh/`, `XacThuc/`. Assets trong `public/js/` và `public/tainguyen/`. |
-| SQL | `database/` chứa schema và nghiệp vụ SQL. |
+Nền main@839d2ca, được Minh chọn ngày 11/12/2026. Không áp relocation từ source Minh cũ.
 
-Luồng HTML là trình duyệt → index → guard khi cần → layout/view. Luồng JSON là Fetch → endpoint → guard/Controller → Model → PDO → MySQL → JSON.
+| Đường dẫn hiện có | Vai trò |
+| --- | --- |
+| Config/database.php, database.example.php | PDO và mẫu local; giữ Config chữ C hoa |
+| app/Core/Auth.php | Session/danh tính/role/scope/CSRF dưới dạng hàm |
+| app/Controllers/AuthController.php | Hàm validate/điều phối Auth |
+| app/Models/TaiKhoan.php | Prepared SQL và transaction đăng ký |
+| app/Views/{layouts,Components,CuaHang,TaiKhoan,VanHanh,XacThuc,Errors} | Render giao diện, giữ casing/bố cục |
+| public/index.php | HTML entry, allowlist nội bộ, demo và helper HTML |
+| public/api/auth.php | JSON Auth riêng, không qua routes/web.php |
+| public/js, public/tainguyen | JS/CSS/ảnh và dữ liệu demo trình duyệt |
+| routes/web.php | Trả bảng route; chưa được index nạp |
+| database | SQL hiện có; không đổi tên hoặc import lại |
 
-`Services/`, `Middleware/`, `Helpers/` và `tests/` là hướng tổ chức tương lai. Controller điều phối, Service chịu nghiệp vụ phức tạp, Model giữ SQL và View hiển thị. Guard hiện là hàm Core. Tiện ích HTML `h`, `url`, `thamSo` có sẵn trong index. Không đưa SQL vào View hoặc tính giá/tồn có hiệu lực trong JS. Chỉ tách lớp khi có consumer và owner xác nhận.
+Luồng HTML: trình duyệt → index → guard khi cần → layout/view. Auth: Fetch → endpoint → Controller/Core → TaiKhoan → database() → MySQL → JSON. Nhiều màn nghiệp vụ còn demo; View tồn tại không chứng minh Backend đã có.
+
+Chưa có app/Services/, app/Middleware/, bộ Helpers, tests/, Composer manifest hoặc autoload ứng dụng. Controller điều phối, Model giữ SQL; nghiệp vụ nhiều Model cần chốt Service Contract trước tạo. Không tạo thư mục/lớp rỗng để khớp sơ đồ. Không SQL trong View hay tính giá/tồn chính thức bằng JS.
+
+Đề xuất cũ config/ + app/Core/Database.php, nạp/tách route và tách ba Skill không áp dụng cho nền này. Chỉ xét lại bằng nhiệm vụ kiến trúc riêng được giao.
