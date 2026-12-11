@@ -10,7 +10,8 @@ $status = 200;
 try {
     $token = csrfToken();
     $action = $_GET['action'] ?? '';
-    $methods = ['me' => 'GET', 'register' => 'POST', 'login' => 'POST', 'logout' => 'POST'];
+    $methods = ['me' => 'GET', 'register' => 'POST', 'login' => 'POST', 'logout' => 'POST',
+        'forgot-password' => 'POST', 'reset-password' => 'POST'];
     if (!is_string($action) || !isset($methods[$action])) {
         throw new AuthError('Không tìm thấy API.', 404);
     }
@@ -21,13 +22,21 @@ try {
     if ($action !== 'me') {
         checkCsrf();
     }
-    if ($action === 'register' || $action === 'login') {
+    if (in_array($action, ['register', 'login', 'forgot-password', 'reset-password'], true)) {
         $body = json_decode(file_get_contents('php://input'));
         if (!$body instanceof stdClass) {
             throw new AuthError('Body phải là một JSON object.', 400);
         }
     }
     switch ($action) {
+        case 'forgot-password':
+            requestPasswordReset((array) $body);
+            $message = 'Nếu tài khoản đủ điều kiện, bạn sẽ nhận được email hướng dẫn đặt lại mật khẩu.';
+            break;
+        case 'reset-password':
+            resetPassword((array) $body);
+            $message = 'Đã đặt lại mật khẩu. Vui lòng đăng nhập lại.';
+            break;
         case 'me':
             $data = requireLogin();
             $message = 'Đã xác thực.';

@@ -1,8 +1,8 @@
 <?php
 declare(strict_types=1);
-require_once __DIR__ . '/../Config/database.php';
+require_once __DIR__ . '/../../Config/database.php';
 
-function accountById(string $id): ?array
+function accountById(string $id, string $credentialStamp): ?array
 {
     $stmt = database()->prepare("SELECT t.Ma_TK, t.Email, t.Ho_Ten, t.SDT, v.Ma_VT, v.Ten_VT,
             k.Ma_KH, n.Ma_NV, c.Ma_CN
@@ -10,17 +10,37 @@ function accountById(string $id): ?array
         LEFT JOIN Khach_Hang k ON k.Ma_TK = t.Ma_TK AND v.Ma_VT = 'VT01'
         LEFT JOIN Nhan_Vien n ON n.Ma_TK = t.Ma_TK AND v.Ma_VT <> 'VT01'
         LEFT JOIN Chi_Nhanh c ON c.Ma_CN = n.Ma_CN
-        WHERE t.Ma_TK = ? AND t.Trang_Thai = 'Hoạt Động'
+        WHERE t.Ma_TK = ? AND SHA2(t.Mat_Khau_Bam, 256) = ? AND t.Trang_Thai = 'Hoạt Động'
           AND (n.Ma_NV IS NULL OR n.Trang_Thai = 'Đang Làm Việc')");
-    $stmt->execute([$id]);
+    $stmt->execute([$id, $credentialStamp]);
     return $stmt->fetch() ?: null;
 }
 
-function credentialsByEmail(string $email): ?array
+function credentialsByIdentifier(string $identifier, bool $isEmail): ?array
 {
-    $stmt = database()->prepare('SELECT Ma_TK, Mat_Khau_Bam FROM Tai_Khoan WHERE Email = ?');
-    $stmt->execute([$email]);
+    $column = $isEmail ? 'Email' : 'SDT';
+    $stmt = database()->prepare("SELECT Ma_TK, Mat_Khau_Bam FROM Tai_Khoan WHERE $column = ?");
+    $stmt->execute([$identifier]);
     return $stmt->fetch() ?: null;
+}
+
+function activeResetAccount(string $identifier, bool $byEmail): ?array
+{
+    $column = $byEmail ? 'Email' : 'Ma_TK';
+    $stmt = database()->prepare("SELECT Ma_TK, Email, Mat_Khau_Bam FROM Tai_Khoan
+        WHERE $column = ? AND Trang_Thai = 'Hoạt Động'");
+    $stmt->execute([$identifier]);
+    return $stmt->fetch() ?: null;
+}
+
+function updateResetPassword(array $account, string $newHash, int $expiresAt): bool
+{
+    // So sánh theo byte vì email và hash là một phần dữ liệu đã ký.
+    $stmt = database()->prepare("UPDATE Tai_Khoan SET Mat_Khau_Bam = ?
+        WHERE Ma_TK = ? AND Trang_Thai = 'Hoạt Động' AND UNIX_TIMESTAMP() < ?
+          AND CAST(Email AS BINARY) = ? AND CAST(Mat_Khau_Bam AS BINARY) = ?");
+    $stmt->execute([$newHash, $account['Ma_TK'], $expiresAt, $account['Email'], $account['Mat_Khau_Bam']]);
+    return $stmt->rowCount() === 1;
 }
 
 function createCustomerAccount(string $name, string $email, string $phone, string $hash): array

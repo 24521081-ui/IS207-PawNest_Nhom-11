@@ -94,18 +94,20 @@ Bên cạnh phía khách hàng, hệ thống dự kiến có khu vực dành cho
 ## Chạy PawNest trên máy local
 
 1. Dùng PHP 8.0 trở lên (máy phát triển dùng 8.2), bật `pdo_mysql`, `mbstring` và `session`. Kiểm tra bằng `php -v` và `php -m`. Frontend dùng HTML, CSS và JavaScript; trình duyệt cần hỗ trợ `fetch` và `structuredClone`.
-2. Kết nối MySQL Community Server 8.4.11 tại `127.0.0.1:3306`. Nếu đã import `paw_nest`, dùng lại database này. Trên máy mới với schema trống, mở [script SQL](Database/PawNest_Database_Formatted.sql) trong MySQL Workbench và chạy một lần bằng tài khoản có quyền tạo bảng, routine, trigger, view và event. Script tạo schema và chèn sáu vai trò. Kiểm tra bằng `SELECT Ma_VT, Ten_VT FROM paw_nest.Vai_Tro ORDER BY Ma_VT;`.
+2. Kết nối MySQL Community Server 8.4.11 tại `127.0.0.1:3306`. Với `paw_nest` đã import, kiểm tra bằng `SELECT Ma_VT, Ten_VT FROM paw_nest.Vai_Tro ORDER BY Ma_VT;`. Với máy mới, tạo schema trống tên `paw_nest`, rồi chạy lần lượt các file 01 đến 06 trong [bộ SQL](database/) bằng MySQL Workbench. File 01 tạo bảng và chèn sáu vai trò. File 00 xóa database, bỏ qua bước này.
 3. Tại thư mục gốc, nếu chưa có cấu hình local, chạy lệnh PowerShell bên dưới. Mở bản sao và điền user, password MySQL của mình. Kết nối mặc định dùng `paw_nest` và UTF-8. Các biến môi trường `PAWNEST_DB_HOST`, `PAWNEST_DB_PORT`, `PAWNEST_DB_USER`, `PAWNEST_DB_PASSWORD` có thể ghi đè từng giá trị.
 
    ```powershell
-   if (!(Test-Path app/Config/database.local.php)) {
-       Copy-Item app/Config/database.example.php app/Config/database.local.php
+   if (!(Test-Path Config/database.local.php)) {
+       Copy-Item Config/database.example.php Config/database.local.php
    }
    ```
 
-4. Chạy `php -S localhost:8000 -t public` từ gốc dự án, mở [PawNest local](http://localhost:8000). Để thử từ đầu, mở trang đăng ký, tạo một tài khoản thử, đăng nhập, tải lại trang tài khoản rồi đăng xuất. Thư mục `session.save_path` trong PHP cần có quyền ghi.
+4. Chạy `php -S localhost:8000 -t public` từ gốc dự án, mở [PawNest local](http://localhost:8000). Để tạo tài khoản thử với trường xác nhận bắt buộc, dùng request đăng ký trong tài liệu API xác thực bên dưới, sau đó đăng nhập từ trang web. Thư mục `session.save_path` trong PHP cần có quyền ghi.
 
-Script hiện có dữ liệu nền VT01–VT06. Dữ liệu minh họa trên giao diện nằm trong PHP/JS. Bộ dữ liệu mẫu nghiệp vụ dùng chung cho MySQL cần thành viên phụ trách database bổ sung tại `Database/Sample_Data.sql` sau khi nhóm thống nhất nội dung.
+Trên database thử mới tạo, nhóm có thể nạp [dữ liệu mẫu v3](database/08_Sample_Data_v3.sql) một lần. Hướng dẫn chạy thử sáu action API và kiểm tra tài khoản bằng Workbench có trong [bàn giao xác thực](docs/API_Auth.md).
+
+Quên mật khẩu dùng HMAC-SHA256 trên schema V3 hiện có. Cấu hình `PAWNEST_RESET_SECRET`, `PAWNEST_RESET_URL` và `PAWNEST_MAIL_FROM` cùng SMTP relay theo [hướng dẫn xác thực](docs/API_Auth.md#cấu-hình-khóa-bộ-đếm-và-gửi-email).
 
 <a id="phat-trien-nhom"></a>
 
@@ -118,7 +120,7 @@ Script hiện có dữ liệu nền VT01–VT06. Dữ liệu minh họa trên gi
 | app/Views | View PHP, layout, component dùng chung và các màn hình theo phân hệ |
 | public | Web root; index.php điều hướng trang, api/ nhận yêu cầu JSON |
 | public/js, public/tainguyen | JavaScript theo màn hình, CSS và hình ảnh |
-| Database, docs | SQL, tài liệu tích hợp và các tài liệu tham chiếu giao diện |
+| database, docs | SQL, tài liệu tích hợp và các tài liệu tham chiếu giao diện |
 
 - **Backend** đặt truy vấn trong Model, dùng `database()` và prepared statement. Endpoint kiểm tra method, session, CSRF và quyền trước khi thực hiện nghiệp vụ. Dùng transaction cho thao tác ghi nhiều bảng cùng phụ thuộc.
 - **Frontend** giữ layout và module theo trang. Dùng `P.api` trong `Chung.js` cho API đã triển khai, giữ token trong bộ nhớ trang và lấy danh tính từ server. Xem [hợp đồng API](docs/API.md) và [phạm vi phân quyền](docs/PhanQuyen.md).

@@ -1,6 +1,6 @@
 # Phân quyền PawNest
 
-Các mã và tên dưới đây lấy từ Vai_Tro trong Database/PawNest_Database_Formatted.sql. Cột phạm vi mô tả cách requireDataScope đang kiểm tra một bản ghi sau bước kiểm tra quyền chức năng.
+Các mã và tên dưới đây lấy từ bảng Vai_Tro trong [DDL của dự án](../database/01_Tables.sql). Cột phạm vi mô tả cách requireDataScope đang kiểm tra một bản ghi sau bước kiểm tra quyền chức năng.
 
 | Mã | Vai trò | Phạm vi dữ liệu |
 |---|---|---|

@@ -1,0 +1,5 @@
+# Quy ước code
+
+Dùng tên đường dẫn đang có, đúng hoa/thường. Backend hiện khai báo hàm toàn cục với `declare(strict_types=1)`, `require_once __DIR__` hoặc `dirname(__DIR__)`. Class hiện có là AuthError. Khi cần Service/class mới, chốt namespace và cách nạp trước. Giữ kiểu tham số, kiểu trả về, nullable và lỗi ở hợp đồng. Soát trùng hàm/class và caller trước khi tách file. Dùng UTF-8 không BOM và giữ line ending của file đang sửa.
+
+Đặt prepared statement trong Model và dùng tên bảng/cột/ENUM đúng DDL. Validate kiểu, phạm vi, định dạng trong Controller. Ghi log thông tin kỹ thuật đủ chẩn đoán và giữ password, token, cookie, credential ngoài log. JSON auth giữ snake_case cho `csrf_token`, `password_confirmation` và giữ chữ hoa theo SQL trong payload tài khoản. Ngày giờ và tiền theo hợp đồng [API](api-contract.md). Giá và số tiền xử lý theo DECIMAL, chọn quy tắc làm tròn cùng owner. Dùng comment để giải thích constraint/transaction khó thấy. Không đổi tên hàng loạt hoặc thêm cú pháp vượt môi trường chung.

@@ -1,0 +1,35 @@
+# Hợp đồng Auth thực tế phía Lương
+
+Nguồn chạy hiện tại là `public/api/auth.php:3–72` → `app/Controllers/AuthController.php` → `app/Core/Auth.php` → `app/Models/TaiKhoan.php` → `Config/database.php`. Các hàm PHP dưới đây là global. `AuthError extends RuntimeException` là class ở Core. Signature được xác nhận bằng Reflection trên checkout.
+
+## Hồ sơ và hàm dùng chung
+
+Hồ sơ kiểu `array` có Ma_TK, Email, Ho_Ten, Ma_VT, Ten_VT kiểu string. SDT, Ma_KH, Ma_NV, Ma_CN là string hoặc null. Tra cứu trên Tai_Khoan JOIN Vai_Tro, LEFT JOIN Khach_Hang cho VT01, LEFT JOIN Nhan_Vien/Chi_Nhanh cho vai trò còn lại. Tài khoản phải hoạt động, nhân viên có hồ sơ phải đang làm việc. Lỗi DB có thể phát sinh PDOException.
+
+| Chữ ký thực tế | Điều kiện, trả về, cách gọi |
+|---|---|
+| `currentUser(): ?array` · Auth.php:45 | Tự mở phiên, trả hồ sơ hoặc null. Phiên còn ID nhưng thiếu/sai stamp hoặc tài khoản hết điều kiện sẽ bị xóa và đổi ID. Ví dụ `$user = currentUser();` trên trang có khách vãng lai. |
+| `requireLogin(): array` · Auth.php:59 | Dùng khi phiên bắt buộc. Trả hồ sơ, thiếu phiên hợp lệ ném AuthError 401. Ví dụ `$id = requireLogin()['Ma_TK'];`. |
+| `requireRole(array $roles): array` · Auth.php:64 | Input danh sách string VTxx. Trả hồ sơ nếu nằm trong danh sách kiểm tra strict, lỗi 401/403. Ví dụ `$user = requireRole(['VT05','VT06']);`. |
+| `requireDataScope(?string $customerId, ?string $branchId): void` · Auth.php:74 | Gọi sau requireRole với mã lấy từ dữ liệu DB. VT01 so Ma_KH. VT02–VT05 so Ma_CN. Hai trường hợp cần mã sẽ từ chối null. VT06 qua bước scope. Lỗi 401/403. Ví dụ `requireDataScope($row['Ma_KH'] ?? null, $row['Ma_CN'] ?? null);`. |
+| `accountById(string $id, string $credentialStamp): ?array` · TaiKhoan.php:5 | Truy vấn nội bộ. Tham số thứ hai **bắt buộc** và được tạo từ SHA-256 của Mat_Khau_Bam tại thời điểm xác minh mật khẩu. Trả hồ sơ hoặc null nếu hash/trạng thái không khớp. Ví dụ nội bộ `accountById($id, $stamp);`. Consumer nghiệp vụ dùng requireLogin. |
+| `csrfToken(): string` · Auth.php:22 | Mở session và trả token 64 ký tự hex, cấp mới bằng random_bytes nếu thiếu. Ví dụ `$token = csrfToken();` để cấp cho layout/envelope. |
+| `checkCsrf(): void` · Auth.php:28 | Lấy header X-CSRF-Token, so với token phiên bằng hash_equals. Missing/mismatch ném AuthError 403. Ví dụ `checkCsrf();` trước thao tác ghi. |
+| `startAuthSession(): void` / `endAuthSession(): void` · Auth.php:7,35 | Mở phiên idempotent trước output, RuntimeException nếu mở thất bại. Kết thúc xóa session và hết hạn cookie. Dùng qua router/endpoint. |
+
+Minh lấy danh tính chỉ từ server. Ma_TK là ID đăng nhập. Ma_KH cho quyền sở hữu thú cưng/đặt lịch. Ma_NV là actor nhân viên, Ma_CN cho chi nhánh, Ma_VT cho quyền chức năng. Ví dụ trong endpoint kho, gọi requireRole, kiểm Ma_CN có giá trị cho staff, bind vào WHERE hoặc so với Ma_CN thực của kho qua requireDataScope. Khi role tổng quản lý qua scope, API vẫn phải cho phép role đó trước. Lương giữ danh sách quyền từng nghiệp vụ cùng Minh ở hợp đồng route. Chưa có CRUD vận hành để chứng minh toàn bộ quyền thực thi.
+
+## Chức năng và bằng chứng
+
+| Chức năng | File, hàm, input/output | Nghiệp vụ, bảo mật, dependency | Trạng thái kiểm thử |
+|---|---|---|---|
+| Đăng ký | AuthController.php:26,38 `confirmedPassword(array $body): string`, `registerAccount(array $body): array`. TaiKhoan.php:46 `createCustomerAccount(string $name, string $email, string $phone, string $hash): array`. POST register nhận 5 chuỗi và trả ba mã. | Validate tên/email/SĐT/password/confirm, hash mật khẩu, server cố định VT01, ghi Tai_Khoan + Khach_Hang trong transaction. Vai_Tro FK và UNIQUE Email/SDT. AuthError 400/409. | IMPLEMENTED, TESTED thành công, trùng email/SĐT, sai/thiếu confirm. Form FE đang thiếu confirm, BLOCKED. |
+| Đăng nhập | AuthController.php:57 `loginAccount(array $body): array`; TaiKhoan.php:19 `credentialsByIdentifier(string $identifier, bool $isEmail): ?array`. POST login nhận identifier hoặc email legacy và password. | Prepared SQL Email/SDT, password_verify, chặn bcrypt vượt 72 byte, lỗi chung 401 cho sai/không tồn tại, 403 khi điều kiện tài khoản không đạt sau xác minh. HTML/JSON nhận hồ sơ, mật khẩu/stamp chỉ ở server. | IMPLEMENTED, TESTED email, SĐT, sai mật khẩu, email lạ, khóa. |
+| Session và nhận diện | Auth.php:7,45 và Controller:57. GET me → requireLogin. | Cookie pawnest_session, cookie-only, strict mode, HttpOnly, SameSite=Lax, Secure khi HTTPS. ID regenerate khi login. Session lưu account_id, credential_stamp và csrf khi cấp. Không có idle TTL nghiệp vụ trong Core. | IMPLEMENTED, TESTED login đổi ID, me trả hồ sơ, khách me 401. HTTPS thực và TTL vận hành chưa thử. |
+| Đăng xuất | POST logout → checkCsrf, requireLogin, endAuthSession. Body tùy chọn, trả data và csrf_token null. | Đọc Auth trước khi hủy session. Cookie sẽ hết hạn. | IMPLEMENTED, TESTED logout 200 rồi me 401. |
+| CSRF | Auth.php:22,28, auth.php:22. Mọi POST Auth, kể cả forgot/reset. | CSRF là token của session, tách biệt token reset. GET me khách trả 401 có csrf_token nhờ endpoint cấp token trước kiểm quyền. | IMPLEMENTED, TESTED thiếu hoặc sai header trả 403. |
+| Role, chi nhánh, chủ sở hữu | Auth.php:64,74. HTML `index.php?trang=tai-khoan` dùng VT01. Các guard là API nội bộ PHP, không có action riêng cho scope. | VT01 khách, VT02 lễ tân, VT03 chăm sóc, VT04 kho, VT05 quản lý chi nhánh, VT06 tổng quản lý. Chi nhánh từ hồ sơ nhân viên JOIN Chi_Nhanh. Scope dùng mã từ bản ghi thực đã đọc. | IMPLEMENTED, TESTED guard VT01 đúng/sai chủ và VT02–VT06 đúng/sai/thiếu chi nhánh; HTML staff 403. Quyền các route nghiệp vụ là PARTIAL. |
+| Quên mật khẩu | POST forgot-password → AuthController.php:137 `requestPasswordReset(array $body): void`, Model:27 `activeResetAccount(string $identifier, bool $byEmail): ?array`. | Đọc Tai_Khoan hoạt động; 5 yêu cầu/IP và 1 lần gửi/tài khoản mỗi 15 phút bằng file quota và flock. Ký HMAC-SHA256 payload + email + hash hiện hành. Token trong fragment thư, JSON phản hồi chung. | IMPLEMENTED, TESTED giả lập SMTP, hết quota, email không tồn tại, khóa và thiếu cấu hình. Gửi thật và UI BLOCKED. |
+| Đặt lại, credential stamp | POST reset-password → AuthController.php:176,191 `passwordResetClaims(string $payload): ?array`, `resetPassword(array $body): void`; Model:36 `updateResetPassword(array $account, string $newHash, int $expiresAt): bool`. | Kiểm cấu trúc, mục đích, hạn 900 giây và chữ ký qua hash_equals. Hash mới chỉ ghi nếu hash cũ/email/trạng thái/hạn còn khớp. Hash mới làm stamp cũ và mọi token cùng hash cũ mất hiệu lực. | IMPLEMENTED, TESTED sai chữ ký/nội dung, hết hạn, sai mục đích, đổi email, khóa, hai request cùng token, phiên cũ và mật khẩu cũ. UI chưa có. |
+
+Mã nhân viên/chi nhánh null là trạng thái hợp lệ của DTO, chưa đủ để cấp scope. Giữ cả nhóm Auth/Model/Controller/API khi tích hợp vì khác biệt signature và stamp với snapshot Minh. Phần bên ngoài DB cần chốt gồm HMAC key, quota path, URL đích, SMTP relay và bảo vệ tương thích phiên. [Kiểm thử](luong-test-results.md) · [Hợp đồng Frontend](luong-integration-input.md).

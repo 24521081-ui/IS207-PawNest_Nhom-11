@@ -48,9 +48,9 @@ function currentUser(): ?array
     if (!isset($_SESSION['account_id'])) {
         return null;
     }
-    $user = accountById($_SESSION['account_id']);
+    $user = accountById($_SESSION['account_id'], $_SESSION['credential_stamp'] ?? '');
     if (!$user) {
-        unset($_SESSION['account_id'], $_SESSION['csrf']);
+        $_SESSION = [];
         session_regenerate_id(true);
     }
     return $user;

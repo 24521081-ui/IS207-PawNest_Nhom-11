@@ -1,0 +1,80 @@
+# Yêu cầu Service giữa Lương và Minh
+
+Tất cả class trong bảng là **PROPOSED**. Checkout hiện chưa có `app/Services/`. Auth/Core và TaiKhoan là phần IMPLEMENTED được mô tả ở [hợp đồng Auth](luong-auth-contract.md). Đường dẫn dự kiến `app/Services/<TenClass>.php`. Chưa chốt namespace hay cơ chế autoload. Ví dụ tên method Việt không dấu nhằm chốt một giao diện chung thay cho hai nhóm chữ ký khác nhau đang có trong proposal.
+
+## Quy ước hợp đồng đề xuất
+
+- Mỗi Service có `__construct(PDO $pdo)` và dùng đúng instance do caller cấp. Service ghi nhận nghiệp vụ không tự bắt đầu, commit hoặc rollback transaction của caller. Trước procedure ghi, bên điều phối mở transaction READ COMMITTED, khóa chứng từ theo use case và đóng cursor sau CALL. Các method đọc không tự mở transaction.
+- ID dùng string. Ma_KH/Ma_NV/Ma_CN nullable theo SQL và use case. Số lượng bán nguyên dùng int trong dòng đơn. Tồn, hao hụt, gia số kho dùng DECIMAL(16,3) biểu diễn string. Số tiền/giá vốn dùng DECIMAL string. Các giá trị trả về dưới đây chọn cột rõ ràng, tránh xuất nguyên record chứa dữ liệu thừa.
+- `?array` trả null khi tài nguyên vắng mặt trong scope đã áp. `array` dạng danh sách trả [] nếu nguồn hợp lệ mà không có dòng. Caller tách kiểm quyền trước truy vấn. Trường hợp không đủ điều kiện là lỗi nghiệp vụ cần class/mã do hai bên chốt. PDOException/lỗi transport truyền lên để caller rollback hoặc xử lý đối soát. Map SIGNAL 45000 sang lỗi nghiệp vụ có kiểm soát, không chuyển câu SQL/message kỹ thuật trực tiếp ra FE.
+- Các method ghi có side effect mô tả trong bảng. Trả void khi caller đã biết ID và chỉ cần xác nhận commit. Nếu cần kết quả cho UI, caller đọc DTO sau thao tác hoặc theo transaction đã chốt. Giữ log/audit theo actor thật và phát hiện replay dựa nguồn, actor, khóa và payload.
+
+## Minh cung cấp, Lương sử dụng
+
+### KhoService
+
+| Chữ ký đề xuất | Output, điều kiện, side effect và SQL |
+|---|---|
+| `tonKho(string $branchId, string $sku): ?array` | Ma_Kho, Ma_SKU, SL_Ton_Thuc_Te, SL_Giu_Cho, SL_Kha_Dung, Gia_Von_Binh_Quan. Đọc Kho/Ton_Kho theo CN/SKU. Tồn và giá vốn là string. |
+| `duTon(string $branchId, string $sku, string $quantity): bool` | `quantity > 0` và đủ tới ba chữ số lẻ ở giao diện kho. Checkout bán chỉ truyền lượng hợp lệ theo CT_Don_Hang. Đọc để tư vấn. Khi giữ, SP phải kiểm lại dưới khóa. |
+| `giuDonHang(string $orderId, ?string $employeeId): void` | Caller kiểm owner/branch, chống lặp và tạo dòng đơn. `sp_giu_cho_don_hang` chỉ online ở Chờ Thanh Toán/Chờ Xử Lý, tăng giữ và ghi ORDER_HOLD. Actor null cho online của khách nếu Minh xác nhận audit. Cột Ma_NV_Ghi_Nhan nullable. |
+| `huyDonVaGiaiPhongTon(string $orderId, ?string $employeeId): void` | `sp_huy_don_hang` yêu cầu đơn online chưa xuất với dòng đã giữ. Giảm tồn giữ, ghi ORDER_RELEASE và đổi Đã Hủy. Tên công bố cả hai side effects. Chốt quyền từng loại actor trước dùng. |
+| `xuatDonHang(string $orderId, string $employeeId): void` | `sp_xuat_kho_don_hang` yêu cầu online Đang Chuẩn Bị và giữ đủ, chốt giá vốn vào CT_Don_Hang, giảm thực tế/giữ, ghi ORDER_OUT, đổi Đang Giao. Caller kiểm NV/chi nhánh. |
+| `nhanTraHang(string $returnId, string $employeeId): void` | `sp_xac_nhan_tra_hang` khóa phiếu Đã Duyệt, cần SL_Thuc_Nhan/SL_Nhap_Lai. Nhập hàng đủ điều kiện, ghi RETURN_IN và đổi Đã Nhận Hàng. `sp_bien_dong_ton` tính lại bình quân theo Gia_Von_Khi_Ban nên caller chỉ gọi một lần. |
+| `giaVon(string $branchId, string $sku): ?string` | Đọc giá vốn DECIMAL hoặc null từ tồn theo CN/SKU. Báo giá hiện tại không ghi vào snapshot bán trước thời điểm xuất. Có thể dùng tonKho khi caller đã có row. |
+
+Không mở method ghi biến động tùy ý cho checkout. Nếu POS cần bước riêng, Minh và Lương chốt nguồn SKU, audit, quantity, trạng thái, giá vốn và thanh toán trước khi đặt tên/viết Service. SP order online hiện không xử lý POS.
+
+### HoaDonService
+
+| Chữ ký đề xuất | Output, điều kiện, side effect và SQL |
+|---|---|
+| `lapDonHang(string $invoiceId, string $orderId): void` | `sp_lap_hoa_don_don_hang` chỉ với đơn Hoàn Thành, dùng snapshot dòng hàng/phí/giảm. Tạo Hoa_Don và CTHD, phát hành trong transaction của caller. |
+| `lapDatLich(string $invoiceId, string $bookingId): void` | `sp_lap_hoa_don_dat_lich` cần lịch đủ trạng thái theo routine, chi tiết đã hoàn thành/hủy và phụ thu không chờ xác nhận. Tạo dòng grooming/lưu trú/phụ thu và tổng giảm. |
+| `layHoaDon(string $invoiceId): ?array` | Ma_HD, Ma_DH?, Ma_DL?, Tong_Tien, Giam_Gia, Trang_Thai. Decimal string, lọc theo chủ/chi nhánh của nguồn. |
+| `chiTiet(string $invoiceId): array` | Danh sách CTHD với Ten_Khoan_Thu, So_Luong, Don_Gia, Thanh_Tien, Loai_Khoan_Thu. Tiền dạng string. Caller đọc hóa đơn để phân biệt nguồn không tồn tại hoặc bị chặn quyền. |
+
+Caller có thể tạo dữ liệu bill từ `layHoaDon` + `chiTiet`. Chỉ thêm facade nếu màn in bill cần một DTO nguyên tử. Không chốt output của lệnh lập hóa đơn thành array cho tới khi consumer có nhu cầu.
+
+### ThanhToanService
+
+Các chữ ký dưới đây mô tả hợp đồng mong muốn. Chưa có xác minh thực thi callback/relay/gateway.
+
+| Chữ ký đề xuất | Output, điều kiện, side effect và SQL |
+|---|---|
+| `taoYeuCau(array $input, string $requestKey): array` | Input chứa `sourceType` DH/DL/QG, `sourceId`, `loaiGiaoDich`, `phuongThuc`, `soTien` decimal string và actor tùy use case. Chỉ một FK nguồn. Trả Ma_TT, Loai_GD, Trang_Thai, So_Tien, mã tham chiếu nullable. Ghi yêu cầu chờ và kiểm Request_Key + source/actor/payload khi replay. Gateway gọi ngoài transaction. |
+| `ghiNhan(string $paymentId, string $gateway, string $reference, string $paidAmount, ?string $employeeId): array` | Xác minh nguồn xác thực và số tiền trước khi gọi. Ghi kết quả đối soát trong transaction riêng, chống replay bằng cặp Cong_Thanh_Toan/Ma_Tham_Chieu_GD và trạng thái. Trả DTO thành công/chờ đối soát. Caller không tin status từ trình duyệt. |
+| `datCoc(string $bookingId, string $amount, string $method, string $requestKey): array` | Facade tạo yêu cầu Đặt Cọc cho DL qua cùng cơ chế, không ghi thành công khi chưa nhận thanh toán. Output như taoYeuCau. |
+| `kiemTra(string $paymentId): ?array` | DTO có Ma_TT, nguồn, loại, trạng thái, số tiền, tham chiếu nullable. Đọc Thanh_Toan sau check scope. |
+| `conLai(string $sourceType, string $sourceId): string` | DECIMAL string từ nguồn DH/DL (QG chỉ khi chốt công thức) và giao dịch đã ghi nhận. Chốt chính sách cọc, hoàn, thanh toán muộn và cách xử lý nguồn thiếu. Không mặc định invoice ID là khóa Thanh_Toan. |
+| `hoanTien(string $originalPaymentId, ?string $returnId, string $amount, string $requestKey): array` | Ma_TT_Goc bắt buộc, Ma_TH nullable theo loại hoàn. Kiểm số tiền còn được hoàn và chống replay dưới khóa. Tạo/đọc bản ghi hoàn gắn giao dịch gốc và đối soát callback nhà cung cấp. Trả Ma_TT, Ma_TT_Goc, Trang_Thai, So_Tien. Tách thao tác ngoài DB khỏi lock. |
+
+Thanh_Toan có CHECK đúng một nguồn, số tiền dương, refund phải có giao dịch gốc, Request_Key và cặp gateway/reference UNIQUE. Cần test SQL constraint, retry và xử lý event trễ cùng Minh. Quyên góp xác nhận thủ công đi qua `sp_xac_nhan_quyen_gop` đã ghi Thanh_Toan và cập nhật chiến dịch. Không chạy cả phương án Service ghi thêm và SP.
+
+### VoucherService
+
+| Chữ ký đề xuất | Output, điều kiện, side effect và SQL |
+|---|---|
+| `kiemTra(string $code, ?string $customerId, string $scope, string $channel, string $subtotal, string $shipping): array` | Trả `Ma_Voucher`, `Pham_Vi_Ap_Dung`, `Giam` decimal string. `sp_kiem_tra_voucher` có 6 IN + OUT giam, khóa voucher và kiểm phạm vi, kênh, hạn, ngưỡng, lượt. Khách vãng lai bị từ chối nếu voucher giới hạn theo từng khách. Thực thi cùng transaction với ghi Ma_Voucher trên đơn/lịch. Ánh xạ lỗi nghiệp vụ theo chuẩn nhóm. |
+
+Tính giảm dựa trên `fn_tinh_tien_giam` theo SP. Không tạo bản ghi usage mới chỉ để theo dõi lượt, vì SQL hiện đếm trên đơn/lịch. Chốt luồng hủy, phạm vi giảm, phân bổ mỗi dòng và số tiền trước khi tách method ngoài `kiemTra`.
+
+## Lương cung cấp, Minh sử dụng
+
+Những lookup này chịu sự kiểm soát quyền của caller. Trả null khi bản ghi không có, bool false khi không đáp ứng điều kiện. PHP chưa có các lớp bên dưới. Không có write side effect hoặc procedure cho truy vấn đọc. PDO lỗi truyền ra caller. Tách private helper chỉ khi có nhiều consumer thật.
+
+| Class và chữ ký đề xuất | Dữ liệu, điều kiện và bảng |
+|---|---|
+| KhachHangService `lay(string $customerId): ?array` | Khach_Hang: Ma_KH, Ma_TK?, Ho_Ten, Email?, SDT?. Consumer đặt lịch dùng mã hồ sơ thật và scope. |
+| ThuCungService `lay(string $petId): ?array` | Thu_Cung: Ma_TC, Ma_KH, Ten_TC, Loai, Can_Nang_Kg nullable decimal string, Dang_Hoat_Dong bool sau mapping. |
+| ThuCungService `thuocKhach(string $petId, string $customerId): bool` | Kiểm Ma_KH và trạng thái hoạt động ở DB với cùng query. Dùng trong booking; caller khoá hoặc kiểm lại theo transaction khi có thay đổi đồng thời. |
+| NhanVienService `lay(string $employeeId): ?array` | Nhan_Vien: Ma_NV, Ma_TK, Ma_CN nullable, Trang_Thai. Không trả trường lương/CCCD cho consumer phân công. |
+| NhanVienService `thuocChiNhanh(string $employeeId, string $branchId): bool` | Ma_CN phải khớp và nhân viên Đang Làm Việc. Trả false nếu null hoặc nghỉ. Caller đã kiểm role thao tác. |
+| SanPhamService `lay(string $productId): ?array` | San_Pham: Ma_SP, Ten_SP, Trang_Thai, mô tả nếu consumer cần. Dùng để tra tên và trạng thái hàng của kho/báo cáo. |
+| SanPhamService `laySku(string $sku): ?array` | Phien_Ban_SP: Ma_SKU, Ma_SP, Ten_Phan_Loai, Gia_Ban string, Trang_Thai. Dùng query join sản phẩm khi minh cần kiểm còn hoạt động cả cha và SKU. |
+| SanPhamService `skuHoatDong(string $sku): bool` | True nếu cả SKU và sản phẩm thỏa trạng thái đang bán theo use case đã duyệt. Kiểm lúc xuất/nhập theo chính sách hàng ngừng bán. Không thay điều kiện tồn. |
+| DonHangService `lay(string $orderId): ?array` | Don_Hang: Ma_DH, Ma_KH nullable, Ma_CN, Kenh_Ban, Trang_Thai, Tien_Hang, Phi_Giao, Giam_Tien_Hang, Giam_Phi_Giao, Tong_Tien dạng string. Áp scope trước khi trả. |
+| DonHangService `chiTiet(string $orderId): array` | CT_Don_Hang: Ma_CT_DH string, Ma_SKU, Ten_Hang_Khi_Dat, So_Luong int, Don_Gia_Khi_Dat, Gia_Von_Khi_Ban nullable và Tien_Giam_Phan_Bo kiểu decimal string. Dùng snapshot cho hóa đơn. |
+| Auth · global `requireLogin()`, `requireRole(array $roles)`, `requireDataScope(?string $customerId, ?string $branchId)` | IMPLEMENTED và TESTED. Trả hồ sơ/void với AuthError 401/403. Nguồn là phiên và MySQL qua TaiKhoan. Không tạo thêm Auth Service. |
+
+Cần chốt trước wiring các điều kiện POS, chính sách hủy/hoàn/voucher, tải DTO theo scope, và người chịu trách nhiệm transaction. Tập method ở trên là đầu vào thống nhất, tránh triển khai riêng các helper lặp chức năng lookup.
