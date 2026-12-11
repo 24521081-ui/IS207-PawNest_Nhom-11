@@ -21,7 +21,7 @@ Nguồn đối chiếu gồm Frontend Integration Input, nghiệm thu BE phía L
 | Quyên góp | QuyenGop.js, ThanhToan.js, TaiKhoan/QuyenGop/ | Lương; Minh xác nhận tiền | đơn vị/chiến dịch, QR, giao dịch, lịch sử | Demo |
 | Dashboard/báo cáo | VanHanh/BaoCao/ | Minh; Lương nguồn đơn/trả/QG | chỉ số, thời gian, phạm vi CN/hệ thống | Sườn |
 
-Đọc docs/frontend/frontend-integration-input.md để tra route/View/CSS/JS/events và mock chính xác. Router account VT01 đang chạy; VanHanh chưa công bố ở baseline. Không gọi một file sườn là màn đang hoạt động.
+Tra route/View/CSS/JS/events và mock tại [kiểm kê Frontend](../../../../docs/frontend/frontend-integration-input.md). Layout cửa hàng nhúng `pawnest-data`; `Chung.js` giữ state demo, `DatLich.js` giữ bản nháp lịch, `SanPham.js` lưu mua ngay trong sessionStorage. Router tài khoản VT01 chạy ở baseline; VanHanh mới có sườn.
 
 ## Giao diện sáu vai trò — phạm vi thiết kế, chưa là ACL chính thức
 
@@ -38,4 +38,4 @@ Mỹ/Định duyệt layout nội bộ dùng chung, sidebar/header/menu, bảng/
 
 ## Dependency nội bộ BE liên quan tích hợp
 
-Minh cấp tonKho/duTon; Lương cấp KhachHangService::lay, ThuCungService::lay/thuocKhach, NhanVienService::lay/thuocChiNhanh, SanPhamService::lay/laySku/skuHoatDong, DonHangService::lay/chiTiet; các chữ ký được phía Lương chấp thuận một phần theo báo cáo, chưa có implementation Service tại baseline. Minh cấp hóa đơn và tài chính theo bảng nghiệm thu. Đọc Backend Skill 1.0.1 thực tế để sử dụng đúng signature, không biến PHP methods thành HTTP API. Auth guard đã có code. Các quyết định cần chốt ở business-gates.md.
+Tra provider, consumer và tình trạng từng chữ ký ở [Shared Service Contract](../../pawnest-development/references/service-contract.md) và [nghiệm thu Lương](../../../../docs/integration/luong-backend-skill-acceptance.md). Baseline có Auth guard; các PHP Service đề xuất cần kiểm implementation trước khi gọi. Xem [điểm chặn tích hợp](business-gates.md).

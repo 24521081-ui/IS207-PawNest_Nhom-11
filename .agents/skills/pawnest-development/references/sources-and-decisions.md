@@ -4,11 +4,11 @@ Backend Skill 1.0.1, ngày 11/12/2026, cập nhật trực tiếp từ 1.0.0. Ba
 
 ## Đồng bộ vào bộ ba Skill
 
-Bản này được giữ ở đường dẫn Backend hiện hành cùng Frontend Final và Integration 1.0.0-rc.1. [Nghiệm thu phía Lương](../../../../docs/integration/luong-backend-skill-acceptance.md) đã xác nhận quy tắc kho và nền, chấp thuận từng method. [Phân công theo Excel](../../pawnest-integration/references/team-ownership.md) là căn cứ theo màn. Các mô tả chưa có Excel hoặc Integration bên dưới là lịch sử gói Minh.
+Bản này được giữ ở đường dẫn Backend hiện hành cùng Frontend Final và Integration 1.0.0-rc.1. [Nghiệm thu phía Lương](../../../../docs/integration/luong-backend-skill-acceptance.md) đã xác nhận quy tắc kho và nền, chấp thuận từng method. [Phân công theo Excel](../../pawnest-integration/references/team-ownership.md) là căn cứ theo màn. Các mục bên dưới ghi lịch sử gói Minh. Nguồn đang dùng xem tại [bàn giao bộ Skill](../../../../docs/integration/skill-system-handover.md).
 
 ## Nguồn cập nhật 1.0.1
 
-Yêu cầu Minh ngày 11/12/2026 xác nhận BE-STOCK-BRANCH: không kho tổng/điều chuyển, mỗi chi nhánh một kho; online lấy tồn SKU + chi nhánh khách chọn, không cộng gộp; FE hiển thị số lượng khả dụng cụ thể từ Backend, Backend kiểm lại khi đặt hàng và quyết định cuối. **CONFIRMED bởi Minh**, chưa ghi nhận xác nhận của Lương. Chi tiết tại [business-rules](business-rules.md) và [pending-decisions](pending-decisions.md); không tự chốt giỏ nhiều chi nhánh, thời điểm/thời hạn giữ tồn hay policy hủy.
+Yêu cầu Minh ngày 11/12/2026 xác nhận BE-STOCK-BRANCH: không kho tổng/điều chuyển, mỗi chi nhánh một kho; online lấy tồn SKU + chi nhánh khách chọn, không cộng gộp; FE hiển thị số lượng khả dụng cụ thể từ Backend, Backend kiểm lại khi đặt hàng và quyết định cuối. **CONFIRMED bởi Minh** trong gói BE; Lương sau đó chấp thuận trong bản nghiệm thu đã liên kết ở trên. Chi tiết tại [business-rules](business-rules.md) và [pending-decisions](pending-decisions.md); không tự chốt giỏ nhiều chi nhánh, thời điểm/thời hạn giữ tồn hay policy hủy.
 
 Minh báo cáo đã thử login/register localhost, chưa đủ test case/bằng chứng; [testing](testing.md) ghi riêng báo cáo chưa xác minh, không nâng ca chưa xác minh thành PASSED. Đợt này chỉ kiểm tài liệu/gói, không tái khảo sát toàn source hay chạy test nghiệp vụ.
 

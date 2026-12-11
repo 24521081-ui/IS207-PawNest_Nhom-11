@@ -4,9 +4,8 @@ Quy tắc kho chi nhánh ở mục 1 có xác nhận Minh, phía Lương chấp 
 
 ## 1. Mua hàng và kho
 
-- Mỗi chi nhánh có một kho riêng, không kho tổng/điều chuyển. Kho.Ma_CN UNIQUE chỉ ràng buộc tối đa một kho; khi tạo chi nhánh cần tạo kho theo cùng giao dịch nếu nghiệp vụ yêu cầu.
-- Tồn hiển thị là khả dụng BE trả theo Ma_SKU + Ma_CN, không cộng kho hoặc tự trừ giữ chỗ tại FE. Bỏ giới hạn 20 demo. Không giữ chỗ chỉ vì thêm giỏ.
-- Không giữ tồn chỉ vì thêm giỏ theo hàng 21 của Excel. Nhu cầu danh sách đủ tồn, xem mọi chi nhánh, khoảng cách và Mua ngay ưu tiên gần nhất là **PROPOSED** cho tích hợp. Hàng 22 yêu cầu nhận SKU/CN/qty và chưa tạo đơn lúc nhấn Mua ngay. Chốt cơ chế chọn nhánh/địa chỉ trước khi hiện thực.
+- Áp dụng [BE-STOCK-BRANCH](../../pawnest-development/references/business-rules.md#be-stock-branch--chính-sách-kho-chính-thức). Khi đọc SQL, `Kho.Ma_CN UNIQUE` chỉ ràng buộc tối đa một kho; kiểm điều kiện tạo kho cùng chi nhánh trước khi triển khai.
+- Hàng 21 Excel đề xuất thêm giỏ chưa giữ tồn. Hàng 22 đề xuất nhận SKU/chi nhánh/số lượng và chưa tạo đơn khi bấm Mua ngay. Cơ chế mua ngay, thời điểm/thời hạn giữ và chính sách hủy vẫn PENDING; chốt trước khi nối giao dịch. Danh sách chi nhánh đủ tồn, khoảng cách và ưu tiên gần nhất là PROPOSED.
 - Báo cáo trước nêu sắp xếp khoảng cách giảm dần và Mua ngay ưu tiên gần nhất. Thứ tự, nguồn địa chỉ, cách đo đường đi, trường distance và tie-break là PENDING. Dữ liệu mock không xác nhận khoảng cách thật.
 - CT_Gio_Hang PK Ma_GH/Ma_SKU/Ma_CN, Don_Hang có một Ma_CN. Giỏ có thể biểu diễn nhiều nhánh nhưng checkout tách hay giới hạn chưa chốt; không tự tạo đơn nhiều nhánh. Sau gọi giữ/xuất/hủy phải đúng trạng thái SQL và một writer. Event dọn giỏ không giải phóng giữ chỗ của đơn.
 - POS: lễ tân lập bill, ghi thanh toán và xuất kho chi nhánh của giao dịch, không kho tổng. SP online không dùng lại bừa; chờ luồng POS_OUT/snapshot cost/trạng thái/transaction. Trả hàng ghi nhận chứng từ, chỉ nhập lại phần đủ điều kiện vào kho đơn gốc; hoàn tiền riêng. Lương đề nghị SP là writer duy nhất RETURN_IN và tính bình quân, Minh cần xác nhận sửa hướng dẫn README mâu thuẫn.
@@ -22,10 +21,12 @@ Quy tắc kho chi nhánh ở mục 1 có xác nhận Minh, phía Lương chấp 
 
 - Giá bán, giá vốn, voucher, phí, cọc và hoàn tính/kiểm server; không tin tổng tiền gửi từ FE. Không lộ giá vốn ra catalog. Một nguồn tính mỗi nghiệp vụ. Dùng snapshot hóa đơn từ chi tiết đơn/lịch, không lấy giá catalog mới; không làm hóa đơn trùng.
 - Quyên góp theo đơn vị/chiến dịch; QR hiển thị theo dữ liệu được BE cấp khi có. Không coi tạo QR/lưu local là đã nhận tiền. SP xác nhận quyên góp có side effect Thanh_Toan, Quyen_Gop, tổng chiến dịch; không ghi lại lần hai.
-- Giao dịch ghi dùng cùng PDO, orchestrator sở hữu begin/commit/rollback; delegate không tự commit/rollback. READ COMMITTED trước begin và đóng cursor CALL theo BE Skill. Auth đăng ký hiện là ngoại lệ transaction nội bộ. I/O gateway ngoài khóa; callback xác thực, replay kiểm dưới khóa, không tự suy timeout là thành công. Rollback SQL không hoàn tiền đã chuyển.
+- Áp dụng [quy tắc PDO và transaction BE](../../pawnest-development/references/transaction.md). Khi thiết kế API ghi, ghi rõ chủ transaction, idempotency và đối soát. Kiểm callback xác thực và replay; timeout cần kiểm trạng thái, rollback SQL không hoàn tiền đã chuyển.
 - Giữ nguồn gốc refund, chứng từ, số còn hoàn; không tự hoàn phí ship, tự chọn gateway hoặc tự đảm bảo callback trễ thành công. Cọc, chính sách voucher và thời gian hết hạn chưa được xác nhận đầy đủ.
 
-## 4. Danh sách quyết định mở (PENDING)
+## 4. Điểm chặn tích hợp (PENDING)
+
+Dùng bảng dưới để tìm việc cần chốt theo luồng; trạng thái và lịch sử quyết định lưu ở [sổ quyết định](../../pawnest-development/references/pending-decisions.md).
 
 | ID | Owner/consumer | Cần chốt trước khi bật ghi thật |
 |---|---|---|

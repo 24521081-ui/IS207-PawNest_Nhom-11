@@ -20,6 +20,6 @@ Nguồn là sheet **Kế hoạch** trong `BanGiao/PawNest_KeHoach_FE_BE_ChiTiet.
 | `public/js/XacThuc.js`, `app/Views/XacThuc/` | Mỹ phụ trách màn đăng nhập/đăng ký. Phối hợp Định cho layout nội bộ, Lương cho contract | Editor chung hoặc màn reset chưa xác nhận |
 | `public/index.php`, `routes/web.php`, `README.md`, `.gitignore` | Minh + Lương review nền, FE review route/màn liên quan | **PENDING** mỗi đợt |
 | `public/js/Chung.js`, `ThanhToan.js`, `app/Views/layouts/`, `Components/`, CSS chung | Mỹ + Định theo consumer, Lương/Minh review nếu ảnh hưởng API | **PENDING** mỗi đợt |
-| `AGENTS.md`, ba Skill và docs API | Minh điều phối đợt chuẩn hóa, cả nhóm review phần mình dùng | Chốt editor khi có thay đổi mới |
+| `AGENTS.md`, ba Skill và docs API | Minh điều phối, Lương review Backend và nguồn đã tích hợp; Mỹ/Định review Frontend; bốn thành viên review thay đổi hợp đồng qua biên | Chốt editor theo task |
 
-Mốc bàn giao Excel là 13/12 nền và đọc, 15/12 checkout/booking, 17/12 vận hành, 19/12 tích hợp. Đây là kế hoạch, không phải bằng chứng chạy thật. [Dependency Backend](../../pawnest-development/references/dependency-matrix.md) · [Luồng FE–BE](feature-map.md).
+Tra mốc, tiến độ và deadline theo các hàng 76–89 của Excel; đối chiếu dòng kết quả cần đạt theo từng việc. Ghi kết quả kiểm thử và bàn giao riêng khi thực hiện. [Dependency Backend](../../pawnest-development/references/dependency-matrix.md) · [Luồng FE–BE](feature-map.md).

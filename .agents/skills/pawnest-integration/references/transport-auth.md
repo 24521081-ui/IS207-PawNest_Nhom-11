@@ -1,36 +1,30 @@
-# Giao tiếp FE–BE
+# Quy tắc giao tiếp FE–BE
 
-## Nền tham chiếu đã khớp trong hai báo cáo
+Auth triển khai tại baseline ở [hợp đồng API Auth](../../../../docs/API_Auth.md). Dùng [mẫu hợp đồng](contract-template.md) cho từng API mới. Đối chiếu source và phiên bản trước khi ghép; chốt method/URL, trường/nullable, scope, lỗi và UI states với owner/consumer. Dùng path theo document root, không hardcode host/cổng hay dùng `P.url()` để dựng API.
 
-| Thành phần | Quy tắc |
-|---|---|
-| Điểm vào HTML | public/index.php?trang=...; whitelist nội bộ runtime. routes/web.php chưa được nạp ở baseline. |
-| Cấu hình | Config/database.php; database(): PDO dùng chung một instance/request. SQL ở database/. |
-| FE | app/Views, public/js, public/tainguyen; PHP/HTML/CSS/JS thuần. |
-| Auth | app/Core/Auth.php, app/Controllers/AuthController.php, app/Models/TaiKhoan.php, public/api/auth.php. |
-| Giao tiếp | Fetch cùng origin qua P.api(path, {method, body}) trong public/js/Chung.js. |
-| Session | Cookie PHP pawnest_session, HttpOnly, SameSite Lax, Secure khi HTTPS; không để FE tự cấp actor/role. |
-| CSRF | Token từ pawnest-data hoặc response đã xác minh, X-CSRF-Token cho POST và method ghi theo helper. Login rotate phiên/token, logout hủy phiên. |
+## HTTP JSON và lỗi
 
-Đọc source mới trước khi sửa. Dùng URL theo document root public; ví dụ /api/auth.php?action=me ở server PHP -t public, không mặc định thêm /public vào URL.
+- Duy trì envelope Auth `success/message/data/csrf_token` và các status trong hợp đồng. Giữ validation Auth ở 400; 422, `errors` map và mã lỗi nghiệp vụ mới còn cần chốt theo [BE-API-AJAX](../../pawnest-development/references/pending-decisions.md).
+- FE phân biệt validation, 401 phiên/quyền đăng nhập, 403 quyền/CSRF, 409 xung đột và lỗi kỹ thuật/mạng/parse. Backend trả message an toàn và giữ SQL/trace ở phía server. Tra hợp đồng để xử lý đúng nghĩa status của từng action.
+- Nối từng luồng sau khi test API riêng. Map ID demo sang ID thật, không dùng index mảng làm PK. Chỉ thay mock của luồng được giao, bảo toàn bản nháp và storage phục vụ màn khác. Dữ liệu local chỉ dùng cho bản nháp hoặc demo, không xác nhận giao dịch thành công. Cập nhật UI theo BE; bỏ response cũ nếu đã đổi SKU, chi nhánh hoặc slot.
 
-## Auth API có code tại baseline — không đại diện API các phân hệ khác
+## P.api Session và CSRF
 
-| HTTP | Action | Body (string) | Thành công |
-|---|---|---|---|
-| GET | me | Không body | 200 hồ sơ |
-| POST | register | name, email, phone, password, password_confirmation | 201 Ma_TK, Ma_KH, Ma_VT |
-| POST | login | identifier, password; tương thích email legacy | 200 hồ sơ |
-| POST | logout | Có thể bỏ body | 200 data và csrf_token null |
-| POST | forgot-password | email | 200 thông báo chung, data null |
-| POST | reset-password | token, password, password_confirmation | 200 data null, đăng nhập lại |
+`P.api(path, {method = 'GET', body} = {})` ở `public/js/Chung.js` dùng Fetch và cookie cùng origin, Accept JSON, JSON.stringify và Content-Type JSON khi có body. Helper gửi `X-CSRF-Token` cho method khác GET/HEAD. Chỉ trả envelope và áp token mới khi HTTP OK và `success === true`. Lỗi HTTP JSON có `Error.status`; lỗi mạng/parse có thể thiếu status. Giữ helper này làm điểm gọi chung.
 
-Mọi action cùng endpoint /api/auth.php?action=...; POST cần CSRF, logout cần đăng nhập, me yêu cầu phiên. Nguồn chi tiết: docs/API_Auth.md và code trên checkout. Register tạo VT01; name sau trim 1–100 ký tự, email tối đa 254 byte, phone 10 số bắt đầu 0, password tối thiểu 6 ký tự/tối đa 72 byte, không NUL; FE hỗ trợ nhập, BE quyết định. Không áp quy tắc validation này máy móc cho phân hệ khác.
-
-```json
-{"success":true,"message":"Đăng nhập thành công.","data":{"Ma_TK":"TK01","Email":"an@example.test","Ho_Ten":"Nguyễn An","SDT":"0901234567","Ma_VT":"VT01","Ten_VT":"Khách hàng","Ma_KH":"KH01","Ma_NV":null,"Ma_CN":null},"csrf_token":"<token>"}
+```javascript
+const result = await P.api('api/auth.php?action=login', {
+    method: 'POST', body: {email, password}
+});
 ```
-Ví dụ minh họa envelope; không phải credential thật. Giữ bốn key success/message/data/csrf_token. Error hiển thị message an toàn; không trả SQL/trace. Auth hiện dùng 400 validation/body, 401 thiếu phiên/sai login, 403 CSRF/quyền/tài khoản khóa, 404 action, 405 method, 409 email/SĐT trùng, 500 lỗi kỹ thuật, 503 thiếu cấu hình reset. 422/errors map hoặc mã lỗi nghiệp vụ mới phải được chốt; không retrofit Auth trong task khác.
+
+| Chủ đề | Cách xử lý |
+|---|---|
+| Bootstrap và phiên | Layout cấp CSRF qua `pawnest-data`; login đổi phiên/token, logout hủy phiên. Client độc lập giữ cookie jar và đọc token ở envelope GET me 401 nếu server cấp. Helper hiện chưa lấy token từ response lỗi. Cơ chế refresh cần chốt; dùng bootstrap hợp lệ hoặc tải lại nếu phù hợp. |
+| Phương thức và query | Auth dùng GET/POST. PUT/PATCH/DELETE chỉ dùng khi contract và server có hỗ trợ; caller dựng query theo API, có thể dùng URLSearchParams. |
+| FormData, abort | Helper hiện nhận JSON, chưa hỗ trợ FormData trực tiếp hoặc `signal`. Auth chuyển form thành object; chốt helper với editor nếu API mới cần upload hoặc hủy. |
+| Retry | Với timeout hoặc hết phiên, xác minh trạng thái/request key trước khi gửi lại giao dịch ghi. Chống double submit chỉ hỗ trợ UX. |
+| Quên/reset | Hiển thị thông báo tiếp nhận chung; trang nhận link chỉ giữ fragment `#token=…` trong bộ nhớ, dọn khỏi thanh địa chỉ rồi gửi POST có cookie/CSRF. Giữ token/mật khẩu ngoài query, storage, log, analytics và widget bên thứ ba. Tra [vận hành reset](../../pawnest-development/references/auth-operations.md) cho hạn và cấu hình. |
 
 ## Quy ước dữ liệu mới cần giữ nhất quán
 
@@ -39,13 +33,6 @@ Ví dụ minh họa envelope; không phải credential thật. Giữ bốn key s
 - Trạng thái lưu theo giá trị ENUM thực tế; map nhãn tiếng Việt ở FE. Không chuyển trạng thái bằng label demo. Múi giờ/định dạng ngày giờ phải ghi trong từng contract; đề xuất Asia/Ho_Chi_Minh chờ chốt chung, không tự chuyển UTC hoặc làm tròn.
 - Giá, giảm, phí, chủ sở hữu, chi nhánh quyền hạn và tiền đã thanh toán phải lấy/kiểm server. Dùng DTO riêng, không serialize row tùy ý. Không trả hash, token nhạy cảm, CCCD, lương, giá vốn ra API khách.
 
-## AJAX, session và UX
+## Phạm vi dữ liệu tại biên
 
-- P.api hiện Fetch same-origin, JSON.stringify body, Content-Type JSON khi có body, thêm CSRF với method khác GET/HEAD. Helper trả envelope khi HTTP OK và success=true, ném Error (status với lỗi HTTP JSON), chỉ cập nhật token ở nhánh thành công. Không tự coi FormData, abort hoặc 401/token refresh đã hỗ trợ.
-- GET me trên phiên khách có thể 401 kèm token. Client kiểm thử độc lập giữ cookie và chủ động lấy token từ envelope; UI hiện dùng bootstrap, cần chốt cơ chế refresh lỗi. Trước khi có helper refresh chính thức, dùng reload/bootstrap hợp lệ; không retry ghi mù quáng sau hết phiên hoặc timeout. Logout/login đổi token; giữ draft an toàn nếu cần.
-- FE loading/disable submit, finally phục hồi; giữ input hợp lệ khi lỗi; phân biệt empty, lỗi mạng/parse, 401/403, validation, conflict và success. Không hiển thị success từ localStorage. Đổi lựa chọn SKU/branch/slot thì hủy hoặc bỏ response không còn đúng lựa chọn.
-- Register đang thiếu password_confirmation; login còn input email; quên/reset chưa nối. Đó là backlog thật, không được ghi PASS từ test lịch sử. Reset landing fragment, relay/HMAC và môi trường test cần Lương cùng FE xác nhận; không lưu token/mật khẩu vào localStorage/log.
-
-## Phân quyền server
-
-requireLogin() → requireRole([...]) → requireDataScope(customerId, branchId) theo bản ghi thật, cùng WHERE scope khi list/update. VT01 theo Ma_KH; VT02–VT05 theo Ma_CN; VT06 chỉ toàn hệ thống nếu role/action cho phép. FE menu là UX, không phải security. Không nhận mã nhân viên/chủ/role từ request để cấp quyền. Guest và POS không có Ma_KH cần hợp đồng riêng. Test truy cập ID khách/chi nhánh khác và role sai, không chỉ ẩn nút.
+Backend dùng [guard và scope](../../pawnest-development/references/authentication.md) trên danh tính và bản ghi thật; ghi quyền theo action/role/chi nhánh/chủ trong contract và test cả truy cập sai ID. FE map quyền từ kết quả server để điều khiển UI. DTO khách loại hash, token nhạy cảm, CCCD, lương và giá vốn. Guest/POS không có Ma_KH cần hợp đồng riêng.

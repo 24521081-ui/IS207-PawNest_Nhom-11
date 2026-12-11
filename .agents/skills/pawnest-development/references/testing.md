@@ -16,7 +16,7 @@ Không kết luận ứng dụng hoạt động chỉ vì lint hoặc Skill hợ
 
 Concurrency cần hai connection/client thật, mock không chứng minh lock. Retry deadlock chỉ toàn use case có idempotency và giới hạn đã chốt; không retry một CALL giữa transaction. Rollback SQL không hoàn tiền thật. Test auth reset cần SMTP giả lập, không tự gửi email thật.
 
-Mẫu kết quả: ID | ngày/môi trường | commit + hash nếu working tree | SQL hash | tiền điều kiện | expected/actual | PASSED/FAILED/BLOCKED/NOT_TESTED | evidence | owner. Bằng chứng lịch sử khác test mới. Checklist hiện hành ở [handover-checklist](handover-checklist.md); chuẩn hóa Minh và review Auth Lương chỉ là lịch sử, không tái dùng trạng thái PASS cho code/máy khác.
+Mẫu kết quả: ID | ngày/môi trường | commit + hash nếu working tree | SQL hash | tiền điều kiện | expected/actual | PASSED/FAILED/BLOCKED/NOT_TESTED | evidence | owner. Bằng chứng lịch sử khác test mới. Checklist hiện hành ở [Integration handover](../../pawnest-integration/references/handover.md); chuẩn hóa Minh và review Auth Lương chỉ là lịch sử, không tái dùng trạng thái PASS cho code/máy khác.
 
 ## Báo cáo localhost của Minh — 11/12/2026
 

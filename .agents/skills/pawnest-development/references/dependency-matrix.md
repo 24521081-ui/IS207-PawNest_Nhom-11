@@ -15,7 +15,4 @@ INDEPENDENT chạy logic riêng với schema/fixture. CONTRACT_REQUIRED cần si
 
 Khi chưa có implementation, dùng interface đã xác nhận, fixture hoặc test double trong test. API production giữ xác thực và phân quyền, trả lỗi phù hợp khi dependency chưa sẵn sàng. Không tạo Service giả báo thành công giao dịch. Ghi riêng phần đã kiểm thử độc lập và phần chưa chạy đầu-cuối. [Chữ ký Service đề xuất](service-contract.md).
 
-Kho online: BE-STOCK-BRANCH đã **CONFIRMED bởi Minh ngày 11/12/2026**, Lương chấp thuận trong bản nghiệm thu: không kho tổng/điều chuyển, mỗi chi nhánh một kho; SKU + chi nhánh khách chọn, không cộng gộp; FE nhận số lượng cụ thể từ BE và BE kiểm lại khi đặt hàng. Quyết định này không giải phóng blocker Service/DTO/endpoint/transaction; giỏ nhiều chi nhánh, thời điểm/thời hạn giữ và policy hủy còn BE-STOCK-POLICY. Phối hợp qua [Integration Skill](../../pawnest-integration/SKILL.md) và [phân công theo Excel](../../pawnest-integration/references/team-ownership.md).
-
-
-Phân công chi tiết vẫn PROPOSED. Core có sẵn không đồng nghĩa lookup/Service/CRUD đã có; xem [kiến trúc](architecture.md). BE-BASELINE đã chọn source Lương nhưng không chốt thay các policy chưa thống nhất. Giữ blocker đúng phạm vi tại [quyết định](pending-decisions.md).
+Kho online dùng [BE-STOCK-BRANCH](business-rules.md#be-stock-branch--chính-sách-kho-chính-thức). Contract, Service, DTO và endpoint tồn phải xác nhận theo luồng. Giỏ nhiều chi nhánh, thời điểm/thời hạn giữ và policy hủy còn BE-STOCK-POLICY tại [quyết định mở](pending-decisions.md). Tra [phân công theo Excel](../../pawnest-integration/references/team-ownership.md).

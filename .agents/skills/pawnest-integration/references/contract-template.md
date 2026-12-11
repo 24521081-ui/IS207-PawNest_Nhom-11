@@ -1,6 +1,6 @@
 # Mẫu hợp đồng API theo chức năng
 
-Mỗi API mới ghi một mục trong registry chung docs/API.md hoặc tài liệu feature đã được AGENTS.md chỉ định. Không tạo hai nguồn hợp đồng song song. Bản dưới là mẫu điền, không phải endpoint đã có.
+Mỗi API mới ghi một mục trong [danh mục API](../../../../docs/API.md) hoặc một tài liệu tính năng được owner/consumer xác nhận và dẫn từ danh mục. Không tạo hai nguồn hợp đồng song song. Bản dưới là mẫu điền, không phải endpoint đã có.
 
 ```markdown
 ## [Mã chức năng / use case]
@@ -28,7 +28,7 @@ Với luồng đọc chỉ cần các mục có liên quan; không tạo thủ t
 
 ## Ví dụ contract đã có: Auth me
 
-GET /api/auth.php?action=me, không body; cookie phiên; mọi vai trò đã đăng nhập. 200 success=true, data hồ sơ Ma_TK/Ma_VT và Ma_KH/Ma_NV/Ma_CN nullable. 401 với khách, envelope thất bại và token nếu server cấp. FE không coi 401 là user hợp lệ. Cấu trúc chi tiết ở [hợp đồng Auth Backend](../../pawnest-development/references/api-contract.md). Trạng thái có code tại baseline, test mới chưa chạy nếu chưa có kết quả môi trường hiện tại.
+Tra GET me tại [bảng API Auth](../../../../docs/API_Auth.md#api-hiện-có), gồm hồ sơ nullable và bootstrap phiên khách. Dùng trạng thái đã có code ở baseline; ghi test mới theo ca và môi trường thực tế.
 
 ## Ví dụ lập hợp đồng mới: tồn một SKU theo chi nhánh
 

@@ -2,10 +2,10 @@
 
 ## Trước mỗi đợt
 
-- Tra [phân công theo Excel](team-ownership.md) cho owner nghiệp vụ và dependency giữa Minh và Lương. Chốt một editor theo phạm vi task.
-- Mỹ và Định nhận màn theo Excel, cùng review phần chung. File chưa có editor xác nhận ghi PENDING.
-- File chung đặc biệt: public/index.php, routes/web.php, Chung.js, XacThuc.js, ThanhToan.js, layouts/Components, CSS chung, docs/API.md, AGENTS.md, Skill, README, .gitignore. Config/database.php/database/ do Minh điều phối và Lương review ảnh hưởng; Auth Core/Model/Controller/API Lương phụ trách. Không sửa ngoài phạm vi.
-- Branch riêng, check status/diff, fetch nếu được giao; merge thử trên branch tích hợp riêng của nhóm, không reset/stash/force-push/ghi đè. Giữ Config/database.local.php và secret ngoài Git; không chạy DROP hoặc thao tác tiền thật trên DB đang dùng.
+1. Tra nhiệm vụ trong Excel, xác định phạm vi, tiêu chí nghiệm thu và [owner/editor](team-ownership.md). Mở Skill và reference liên quan theo [AGENTS.md](../../../../AGENTS.md), đối chiếu source, branch/HEAD/status và diff.
+2. Xác định dependency, kiểm Service/API Contract cần gọi, chốt phần ảnh hưởng với owner/consumer. Ưu tiên Service/API theo dependency gần nhất; làm phần độc lập được giao trước.
+3. Dùng nhánh riêng cho phần phát triển khi được giao. Bảo toàn local work; tạo/đổi nhánh, fetch, pull, commit, push, PR và merge theo quyền đã giao. Tránh reset, stash, force-push hoặc ghi đè thay đổi để đồng bộ.
+4. Triển khai và kiểm thử trong phạm vi. Giữ secret trong cấu hình local được ignore hoặc môi trường. Kiểm thử ghi trên DB riêng. Khi đóng gói tài liệu, đối chiếu allowlist và hash; giữ local config, credential, session, SQL dump và source ngoài gói tài liệu.
 
 ## Mẫu nhật ký ngắn mỗi chức năng
 
@@ -20,7 +20,7 @@
 - Chưa xong / dependency / người nhận / mốc:
 ```
 
-Chỉ ghi phần liên quan; nếu chỉ sửa FE thì ghi rõ BE không sửa, mock hay API thật. Theo dõi nhật ký trong nhánh/task rồi đưa bằng chứng vào PR. Không báo hoàn thành chỉ vì có file/commit; không cần prefix giả hoặc quy trình duyệt dài.
+Chỉ ghi phần liên quan trong nhật ký task, cập nhật tài liệu chức năng và đính bằng chứng vào PR. Ghi riêng trạng thái hợp đồng (CONFIRMED/PROPOSED/PENDING/SUPERSEDED), triển khai (IMPLEMENTED/IN_PROGRESS/NOT_IMPLEMENTED) và kiểm thử (PASSED/FAILED/BLOCKED/NOT_TESTED). Kèm người xác nhận/ngày/phạm vi cho CONFIRMED, ca/môi trường/commit/bằng chứng cho PASSED. Review diff trước khi merge được phép.
 
 ## Checklist trước merge và sau merge
 
@@ -30,13 +30,6 @@ Chỉ ghi phần liên quan; nếu chỉ sửa FE thì ghi rõ BE không sửa, 
 4. Kiểm ghi: tranh chấp tồn hai khách, đặt trùng phòng, rollback khi một bước lỗi, retry không ghi đúp; POS/return/bill/tiền đối chiếu số liệu/sổ kho. Test callback/refund chỉ sandbox/mô phỏng nếu chưa được phép giao dịch thật.
 5. Kiểm sáu role, menu đúng nhưng server vẫn từ chối truy cập URL/API/ID trái quyền; không leak dữ liệu. Sau merge chạy lại ca liên quan đến file chung. Ghi commit tích hợp và blocker chứ không báo PASS theo suy đoán.
 
-## Mốc nhóm (tháng 12/2026)
+## Tiến độ và phiên bản
 
-| Ngày kiểm tiến độ/merge thử | Deadline | Trọng tâm theo nghiệm thu BE |
-|---|---|---|
-| 12/12 | 13/12 | Auth, nền, lookup, catalog/chi nhánh/tồn, dịch vụ/phòng đọc |
-| 14/12 | 15/12 | Checkout, booking, voucher/cọc và dependency |
-| 16/12 | 17/12 | Vận hành, POS, trả, xuất, hóa đơn/thanh toán/quyên góp |
-| 18/12 | 19/12 | Kiểm thử toàn bộ vai trò, rollback/replay, báo cáo, bàn giao |
-
-Đây là mốc kế hoạch từ hàng 76–89 của sheet Kế hoạch. Ghi kết quả riêng khi thực sự chạy tích hợp.
+Đọc mốc tiến độ, deadline, kết quả cần đạt và ghi chú phân công ở sheet **Kế hoạch** trong Excel; tra [hướng dẫn đọc bảng](team-ownership.md). Đối chiếu phiên bản và commit với [bàn giao bộ Skill](../../../../docs/integration/skill-system-handover.md).

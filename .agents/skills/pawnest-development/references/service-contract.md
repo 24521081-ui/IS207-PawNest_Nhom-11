@@ -15,7 +15,7 @@ Bảng [nghiệm thu phía Lương](../../../../docs/integration/luong-backend-s
 
 ### KhoService
 
-Ràng buộc nghiệp vụ **BE-STOCK-BRANCH — CONFIRMED bởi Minh ngày 11/12/2026**: không kho tổng, mỗi chi nhánh một kho, không điều chuyển. Online lấy tồn theo SKU và chi nhánh khách chọn, không cộng gộp chi nhánh. Backend cung cấp số lượng khả dụng cụ thể cho FE, kiểm tra lại khi đặt hàng và quyết định kết quả cuối cùng. Xem [business-rules](business-rules.md). Đây là xác nhận chính sách của Minh, chấp thuận chính sách kho, trạng thái từng chữ ký/DTO và Service theo biên bản.
+Áp dụng [BE-STOCK-BRANCH](business-rules.md#be-stock-branch--chính-sách-kho-chính-thức). Trạng thái từng chữ ký/DTO và Service theo biên bản nghiệm thu, tách riêng khỏi xác nhận nghiệp vụ.
 
 `branchId` trong tra cứu tồn phải là chi nhánh khách lựa chọn, được server validate; không fallback sang tổng tồn hoặc kho khác khi thiếu hàng. DTO đọc nội bộ đề xuất dưới đây có giá vốn, không xuất nguyên DTO đó ra API công khai. API FE cần chốt tên trường/kiểu/null/lỗi, gắn rõ SKU, chi nhánh và số lượng khả dụng; không tự công bố endpoint mới. Khi đặt hàng Backend phải kiểm lại theo scope và cơ chế cạnh tranh đã chốt, kết quả đọc trước chỉ là thông tin tại thời điểm đọc. Thời điểm/thời hạn giữ tồn, giỏ nhiều chi nhánh và policy hủy vẫn PENDING, không suy từ các method giữ/hủy dưới đây.
 

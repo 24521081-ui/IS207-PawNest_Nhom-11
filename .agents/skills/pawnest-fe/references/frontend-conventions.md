@@ -22,10 +22,8 @@ Thư mục View bám khu vực/nghiệp vụ như `CuaHang/DatLich`, `VanHanh/Li
 
 ## Tồn kho theo SKU và chi nhánh
 
-Đây là quy chuẩn chính thức theo xác nhận của Mỹ/Minh, áp dụng cả online và phạm vi dữ liệu màn kho:
+Áp dụng [BE-STOCK-BRANCH](../../pawnest-development/references/business-rules.md#be-stock-branch--chính-sách-kho-chính-thức). Hiển thị số khả dụng BE cấp theo đúng SKU và chi nhánh. Các bước dưới đây mô tả hành vi UI:
 
-- Không có kho tổng. Mỗi chi nhánh có kho riêng; không điều chuyển hàng hóa giữa các kho.
-- Mỗi tồn khả dụng gắn với đúng SKU và chi nhánh do BE trả. Không tự lấy tồn vật lý trừ giữ chỗ ở FE, không cộng các chi nhánh thành lượng có thể đặt.
 - Khách mua online phải xác định chi nhánh cung cấp. Danh sách/chi tiết sản phẩm hiển thị đúng ngữ cảnh chi nhánh, SKU và số tồn khả dụng đã nhận; không dùng nhãn “có sẵn” hay giới hạn demo thay số tồn thật.
 - Khi đổi SKU/chi nhánh, cập nhật tồn tương ứng và chỉ áp dụng response cho lựa chọn hiện tại. Trong lúc chờ hoặc lỗi, không dùng tồn cũ để cho xác nhận mua; trình bày loading/lỗi và cho thử lại. Đây là hướng dẫn cần triển khai khi nối API, chưa có trong luồng sản phẩm hiện tại.
 - Khi đổi số lượng, kiểm giới hạn theo dữ liệu BE gần nhất. Khi giỏ/checkout dùng lại dữ liệu cũ, yêu cầu xác minh lại khả dụng theo quy trình đã thống nhất với BE. Không tự chốt thời gian giữ chỗ, TTL hay cấu trúc giỏ đa chi nhánh.
@@ -45,18 +43,7 @@ Khi danh sách dựng lại bằng `P.mount()`, gắn listener một lần lên 
 
 ## Form Auth và kết nối Backend
 
-Trước nối chức năng, FE/BE thống nhất ngắn gọn: endpoint, HTTP method, tên/kiểu trường, request/response body, mã lỗi, auth/role/branch và cập nhật UI. Ghi điều còn mở thay vì dựng endpoint. FE nhận thao tác/gửi request/render; BE xác thực dữ liệu/quyền/nghiệp vụ và quyết định kết quả. Client validation không thay kiểm server.
-
-`P.api(path, {method = 'GET', body} = {})` dùng Fetch same-origin và cookie phiên; body object được JSON.stringify, đặt JSON Content-Type, gửi `X-CSRF-Token` cho method ghi. Helper nhận envelope `success/message/data/csrf_token`, trả result khi thành công, ném Error có status cho lỗi HTTP JSON; lỗi mạng và phản hồi không phải JSON đi qua catch. Helper cập nhật token chỉ khi response thành công; không khẳng định nó lấy được token từ response 401. Cần tải lại trang hoặc thống nhất cách lấy token sau hết phiên/CSRF sai. FormData upload chưa được helper hỗ trợ riêng. Chưa thấy XHR/jQuery AJAX trong source chạy.
-
-Auth thực tế nằm ở `public/api/auth.php?action=...`: GET `me`; POST `register/login/logout/forgot-password/reset-password`. POST cần CSRF. Đọc `docs/API_Auth.md` trong checkout để biết trường/status, không áp dụng hợp đồng đề xuất cho API khác như đã chốt.
-
-| Vấn đề | Source main và việc FE còn cần thống nhất |
-|---|---|
-| Đăng ký | BE cần string `name/email/phone/password/password_confirmation`; form trong `XacThuc.js` thiếu trường cuối nên chưa khớp. Validation theo BE: tên 1–100 ký tự sau trim, email tối đa 254 byte, phone 10 số bắt đầu 0, password tối thiểu 6 ký tự/tối đa 72 byte. Không tự sửa auth trong task tài liệu. |
-| Đăng nhập | BE nhận `identifier` email/SĐT, vẫn tương thích `email`; FE đang dùng input email. Thống nhất thay input và request cho cả hai kiểu, không khẳng định FE đã hỗ trợ SĐT. |
-| Quên/reset | BE có code nhận email và reset bằng token/password/confirm; FE vẫn thông báo chưa triển khai. Trang nhận fragment, cấu hình email/khóa và luồng thông báo còn cần Lương/FE xác nhận; không tạo endpoint mới hoặc gửi thư trong task tài liệu. |
-| Session/quyền | PHP cookie phiên/CSRF/guard đã có; router account yêu cầu VT01. Không lấy `state.user` làm guard server. BE phải kiểm lại role, chi nhánh, chủ sở hữu mỗi nghiệp vụ. |
+Dùng [hợp đồng Auth](../../../../docs/API_Auth.md) cho trường/status và các điểm còn lệch của đăng ký, đăng nhập, reset. Tích hợp HTTP theo [giao tiếp FE–BE](../../pawnest-integration/references/transport-auth.md). Client validation hỗ trợ người dùng nhập đúng dữ liệu; kiểm lại kết quả ở BE khi test luồng.
 
 Đặt lỗi cạnh trường, nối `aria-describedby`/`aria-invalid` khi có lỗi và giữ giá trị hợp lệ. Auth hiện chỉ có vùng lỗi chung `auth-message`; lỗi theo field trong response còn cần BE xác nhận. Trong lúc gửi khóa nút, hiển thị loading, có catch/finally phục hồi khi lỗi phù hợp. Thành công chỉ sau BE trả thành công, không toast từ local như giao dịch thật. Với 401/403, lỗi CSRF, validation, mạng hoặc sai JSON, hiển thị đúng trạng thái và cho đăng nhập lại/thử lại phù hợp; không lặp request ghi mù quáng.
 
@@ -64,7 +51,7 @@ Modal dùng `modal()/closeModal()`, giữ focus Tab/Shift+Tab, Escape và trả 
 
 ## Phối hợp Mỹ và Định
 
-Tra [phân công theo Excel](../../pawnest-integration/references/team-ownership.md) cho owner theo màn; editor của file chung xác nhận theo đợt. Trước sửa chung router/layout/Components/Chung.js/CSS, kiểm dependency và chốt một người ghi trong cùng đợt, người còn lại review phần ảnh hưởng. Mỗi task ghi file sẽ chạm và điểm giao BE; tách các phần độc lập để tránh hai người cùng ghi cùng file. Không tự reset/stash/checkout đè thay đổi, không tự gửi tin ra ngoài. Handoff gồm diff, route, dependency, ca đã chạy và điểm chưa xác minh. Chỉ cập nhật owner/contract khi có bằng chứng nhóm xác nhận.
+Tra [phân công và editor](../../pawnest-integration/references/team-ownership.md) theo màn và áp dụng [Git/bàn giao chung](../../pawnest-integration/references/handover.md). Xác định mọi consumer của router/layout/component/CSS trước khi đổi file chung.
 
 ## Kiểm thử trước khi bàn giao
 
@@ -74,3 +61,8 @@ Tra [phân công theo Excel](../../pawnest-integration/references/team-ownership
 - Booking: Grooming/lưu trú/kết hợp, đổi chi nhánh/ngày/thú cưng, phòng/slot vừa hết, trạng thái server và lỗi validation. Chưa chốt nghiệp vụ thì ghi điểm chặn thay vì suy đoán.
 - Kiểm desktop/mobile, hai phía breakpoint, console, bàn phím/focus modal; CSS chung cần xem cả cửa hàng và tài khoản. Phân biệt loading, empty, success và error.
 - Ghi ca thật đã chạy, môi trường, source commit và mock/BE thật. Kết quả cũ trong tài liệu Auth chỉ là lịch sử; đợt cập nhật skill này chỉ kiểm tài liệu/ZIP/bảo toàn file, chưa kiểm UI/DB/API.
+
+
+## Tài liệu thiết kế kế thừa
+
+[Fix activity](https://docs.google.com/document/d/1TeFTUmbgsxrG9TEeA0dgSkL8Rvi-w2nq-oHBNCCg5R0/edit?tab=t.r7h4d0uqpk3b) và [Đặc tả Use Case](https://docs.google.com/document/d/1TeFTUmbgsxrG9TEeA0dgSkL8Rvi-w2nq-oHBNCCg5R0/edit?tab=t.wr4c64i4sg8m) là nguồn Định từng cung cấp, chưa kiểm nội dung ngoài repo trong đợt này. Tra [nghiệp vụ hiện hành](../../pawnest-development/references/business-rules.md) và [quyết định mở](../../pawnest-development/references/pending-decisions.md) trước khi áp dụng.

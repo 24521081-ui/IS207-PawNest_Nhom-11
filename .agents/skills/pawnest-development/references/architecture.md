@@ -19,4 +19,4 @@ Luồng HTML: trình duyệt → index → guard khi cần → layout/view. Auth
 
 Chưa có app/Services/, app/Middleware/, bộ Helpers, tests/, Composer manifest hoặc autoload ứng dụng. Controller điều phối, Model giữ SQL; nghiệp vụ nhiều Model cần chốt Service Contract trước tạo. Không tạo thư mục/lớp rỗng để khớp sơ đồ. Không SQL trong View hay tính giá/tồn chính thức bằng JS.
 
-Đề xuất cũ config/ + app/Core/Database.php, nạp/tách route và tách ba Skill không áp dụng cho nền này. Chỉ xét lại bằng nhiệm vụ kiến trúc riêng được giao.
+Giữ `Config/database.php` và router hiện tại theo baseline. Ba Skill chia phạm vi tài liệu theo [AGENTS.md](../../../../AGENTS.md); cấu trúc runtime tiếp tục theo bảng trên.

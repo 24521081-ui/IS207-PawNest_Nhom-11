@@ -1,6 +1,8 @@
-# Checklist và kết quả bàn giao Backend Skill 1.0.1
+# Lịch sử bàn giao Backend Skill 1.0.1
 
 Ngày 11/12/2026, source main@839d2ca, giữ branch main theo Minh. Đây là gói tài liệu hợp nhất cuối của đợt, chưa commit/push; không phải biên bản nghiệm thu nghiệp vụ toàn hệ thống.
+
+Checklist cho nhiệm vụ hiện tại nằm tại [quy trình chung](../../pawnest-integration/references/handover.md). Bên dưới ghi kết quả của đợt gói Backend ban đầu.
 
 ## Trước bàn giao
 

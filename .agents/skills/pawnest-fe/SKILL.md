@@ -1,18 +1,20 @@
 ---
 name: pawnest-fe
-description: Dùng khi thiết kế, triển khai, sửa hoặc review frontend PawNest để Định và Mỹ thống nhất giao diện, nghiệp vụ và cách kiểm thử.
+description: Phát triển và review Frontend PawNest cho Mỹ và Định, gồm Design System, layout, component, HTML/CSS/JS, responsive, UI/UX, form, client validation, mock và kiểm thử FE.
 ---
 
-# Frontend PawNest
+# PawNest Frontend · Final
 
-Bản Frontend Final ngày 11/12/2026, từ gói của Mỹ kế thừa Skill Định và đối chiếu main@839d2ca. Dùng cùng Backend 1.0.1 và Integration 1.0.0-rc.1 qua [AGENTS.md](../../../AGENTS.md).
+Frontend Final ngày 11/12/2026, từ gói của Mỹ kế thừa Skill Định và đối chiếu `main@839d2ca`. Dùng [AGENTS.md](../../../AGENTS.md) để chọn đúng phạm vi; mở [Integration](../pawnest-integration/SKILL.md) khi nối API hoặc kiểm thử xuyên lớp.
 
-1. **Nhận task.** Đọc AGENTS.md, kiểm tra branch/HEAD/status, actor và phạm vi file. Tra [phân công theo Excel](../pawnest-integration/references/team-ownership.md) và [Frontend Integration Input](../../../docs/frontend/frontend-integration-input.md), rồi đọc code thật. Mỗi file chung cần editor xác nhận theo task.
+- Lần theo route đang chạy → View/layout → CSS → JS/dữ liệu. Tái sử dụng component và token hiện có; Mỹ và Định cùng review desktop/mobile trước khi chốt Design System. Kiểm consumer trước khi sửa phần dùng chung.
+- Thiết kế form có label, validation hỗ trợ nhập, loading/empty/success/error và giữ input hợp lệ khi lỗi. Ghi rõ fixture và dữ liệu demo. Khi dùng API thật, hiển thị trạng thái và kết quả do BE trả.
+- Kiểm route, responsive, khả năng thao tác bằng bàn phím và trạng thái lỗi trên màn liên quan. Bàn giao phần đã thử và phần còn mock theo [quy trình nhóm](../pawnest-integration/references/handover.md).
 
-2. **Đọc nghiệp vụ.** Áp dụng [tồn kho theo chi nhánh](references/frontend-conventions.md#tồn-kho-theo-sku-và-chi-nhánh) cho danh sách/chi tiết sản phẩm, SKU, giỏ, checkout và màn kho. Không có kho tổng, mỗi chi nhánh một kho, không điều chuyển hàng hóa giữa kho. BE cung cấp tồn khả dụng theo SKU + chi nhánh; FE không tự tính hoặc cộng tồn giữa chi nhánh để đặt hàng. Khi đổi SKU/chi nhánh cập nhật tồn đúng lựa chọn, đổi số lượng kiểm giới hạn gần nhất; BE kiểm lại khi tạo đơn. Với COD cũng thử vượt tồn. Ngưỡng 20/21 chỉ thuộc demo. Giữ nguồn nghiệp vụ gốc của Định: [Fix activity](https://docs.google.com/document/d/1TeFTUmbgsxrG9TEeA0dgSkL8Rvi-w2nq-oHBNCCg5R0/edit?tab=t.r7h4d0uqpk3b) và [Đặc tả Use Case](https://docs.google.com/document/d/1TeFTUmbgsxrG9TEeA0dgSkL8Rvi-w2nq-oHBNCCg5R0/edit?tab=t.wr4c64i4sg8m); nội dung ngoài repo chưa được xác minh trong đợt này. Nếu nguồn cũ mâu thuẫn quyết định tồn kho mới, dùng quyết định mới và ghi điểm lệch. Các quy tắc còn mở về duyệt, giữ chỗ, cọc, voucher, thanh toán ghi **Cần nhóm xác nhận**.
-
-3. **Tìm phần dùng lại.** Lần từ route tới View → layout/include → thứ tự CSS → JS/dữ liệu theo [bản đồ FE](references/frontend-conventions.md). Router runtime là whitelist trong `public/index.php`; `routes/web.php` chưa được nạp. Cấu hình ở `Config/`, SQL ở `database/`. Tìm mọi nơi dùng partial, selector và hàm trước khi sửa file chung, kể cả HTML dựng từ JS. Khu khách dùng header/footer; khu nội bộ mới có sườn layout/menu, không coi đó là chức năng đang hoạt động. Mỹ và Định cùng review desktop/mobile trước khi chốt Design System; tái sử dụng token/component có thật thay vì tạo bộ khác.
-
-4. **Triển khai phần được giao trong phạm vi đã cho phép.** Khi được giao code, làm trên nhánh/worktree riêng và đọc [quy ước FE](references/frontend-conventions.md#html-css-javascript-và-component) trước. Tận dụng nút, form, bảng, modal và thông báo đang thực thi; dùng tiếng Việt rõ nghĩa. Chuẩn bị loading/empty/success/error và giữ dữ liệu khi lỗi. [Auth và AJAX](references/frontend-conventions.md#form-auth-và-kết-nối-backend) ghi rõ confirm mật khẩu, email/SĐT, reset, session/CSRF còn lệch FE/BE. Trước ghép một chức năng, thống nhất tối thiểu endpoint, method, tên/kiểu trường, request/response, lỗi, quyền và cách cập nhật UI. Nhóm không yêu cầu quy trình phê duyệt API Contract phức tạp; không tự đặt endpoint hoặc biến đề xuất thành quy chuẩn. FE validate để hỗ trợ người dùng; BE quyết định dữ liệu, nghiệp vụ, quyền, phạm vi chi nhánh và tồn cuối cùng. Với Grooming, dùng “Đã gửi yêu cầu”, “Chờ duyệt”, “Đã xác nhận” đúng trạng thái BE trả; nhãn demo không phải lịch thật. Không tự đổi nghiệp vụ khi chỉ được giao giao diện.
-
-5. **Tự kiểm tra và bàn giao.** Chọn ca liên quan trong [kiểm thử](references/frontend-conventions.md#kiểm-thử-trước-khi-bàn-giao). Báo branch/commit, file, ca đã chạy, môi trường, kết quả, phần mock và điểm chờ ghép. Ghi lỗi với bước tái hiện, mong đợi/thực tế và owner chỉ khi có bằng chứng. Với file chung, xác định nơi dùng và một người ghi trong cùng đợt, người còn lại review; không tự gán người. Không dùng reset/stash/ghi đè để giải quyết công việc người khác. Không commit/push/merge khi chưa được giao. Với hợp đồng hoặc nối dữ liệu thật, dùng [Integration Skill](../pawnest-integration/SKILL.md). Đối chiếu [báo cáo cập nhật](../../../docs/frontend/frontend-skill-update-report.md) khi review gói bàn giao.
+| Cần làm | Reference |
+|---|---|
+| Tìm View, CSS, JS hoặc component | [Bản đồ FE](references/frontend-conventions.md#bản-đồ-tra-cứu), [HTML/CSS/JS](references/frontend-conventions.md#html-css-javascript-và-component) |
+| Sản phẩm, SKU, giỏ, checkout | [Hiển thị tồn theo chi nhánh](references/frontend-conventions.md#tồn-kho-theo-sku-và-chi-nhánh) |
+| Form và trạng thái UI | [Form Auth và kết nối](references/frontend-conventions.md#form-auth-và-kết-nối-backend) |
+| Kiểm thử giao diện | [Ca FE](references/frontend-conventions.md#kiểm-thử-trước-khi-bàn-giao) |
+| Tra hiện trạng/màn demo | [Kiểm kê Frontend](../../../docs/frontend/frontend-integration-input.md) theo màn cần sửa |

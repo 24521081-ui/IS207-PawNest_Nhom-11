@@ -1,4 +1,24 @@
+# Cấu hình và thông tin bảo mật
 /Config/database.local.php
-*.log
 .env
-.env.local
+.env.*
+!.env.example
+
+# Tài liệu bàn giao cục bộ
+/BanGiao/
+
+# Nhật ký và file tạm
+*.log
+*.tmp
+
+# Thư viện cài đặt
+/vendor/
+/node_modules/
+
+# Cấu hình IDE cá nhân
+/.vscode/
+/.idea/
+
+# File hệ điều hành
+.DS_Store
+Thumbs.db
