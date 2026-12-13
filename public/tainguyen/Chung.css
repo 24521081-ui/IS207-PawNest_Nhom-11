@@ -17,11 +17,13 @@ body {
     margin: 0;
     color: var(--blue);
     font: 14px 'Be Vietnam Pro',Arial,sans-serif;
+    letter-spacing: .02em;
     background: white;
 }
 
 button,input,select,textarea {
     font: inherit;
+    letter-spacing: inherit;
 }
 
 button,a,input,select {

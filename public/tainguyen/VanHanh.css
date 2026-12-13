@@ -2,5 +2,210 @@
  * Mục đích: Định dạng menu bên trái, thanh trên và vùng nội dung khu vực vận hành.
  * Người dùng: Các vai trò nội bộ trên màn hình được cấp quyền.
  * Liên quan: app/Views/layouts/KhungVanHanh.php; app/Views/VanHanh; app/Views/Components/MenuVanHanh.php.
- * Hiện trạng: Chưa có quy tắc CSS.
+ * Dùng trong khung vận hành, gồm bản xem trước local.
  */
+.van-hanh {
+    --blue: #27364b;
+    --cream: #faf7f0;
+    --vh-sky: #e5eef7;
+    --vh-on-ink: #fff8eb;
+    --muted: #526176;
+    --line: #d6dce1;
+    --vh-danger: #a12634;
+    background: var(--cream);
+}
+
+.van-hanh .vh-shell {
+    display: flex;
+    min-height: 100vh;
+}
+
+.van-hanh .vh-sidebar {
+    flex: 0 0 230px;
+    padding: 25px 16px;
+    background: var(--vh-sky);
+    border-right: 1px solid var(--line);
+}
+
+.van-hanh .vh-sidebar.is-toggled { display: none; }
+
+.van-hanh .vh-brand {
+    display: inline-block;
+    margin: 0 12px 26px;
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.van-hanh .vh-sidebar nav {
+    display: grid;
+    height: auto;
+    gap: 4px;
+}
+
+.van-hanh .vh-sidebar nav a {
+    padding: 10px 12px;
+    border-radius: 9px;
+}
+
+.van-hanh .vh-sidebar nav a[aria-current="page"],
+.van-hanh .vh-sidebar nav a:hover {
+    background: white;
+    font-weight: 600;
+}
+
+.van-hanh .vh-main { flex: 1; min-width: 0; }
+
+.van-hanh .vh-topbar {
+    position: static;
+    height: auto;
+    transform: none !important;
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--line);
+}
+
+.van-hanh .vh-topbar-label,
+.van-hanh .vh-topbar form {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.van-hanh .vh-content {
+    max-width: 1280px;
+    padding: clamp(16px, 3vw, 38px);
+    margin-inline: auto;
+}
+
+.van-hanh h1 {
+    font-size: clamp(28px, 4vw, 40px);
+    letter-spacing: -.025em;
+}
+
+.van-hanh .notice { background: var(--vh-sky); color: var(--blue); font-size: 13px; }
+.van-hanh .error { color: var(--vh-danger); }
+.van-hanh .error:empty { display: none; }
+.van-hanh .vh-card, .van-hanh .panel {
+    padding: clamp(14px, 2vw, 22px);
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+}
+
+.van-hanh .vh-toolbar,
+.van-hanh .vh-pagination,
+.van-hanh .vh-related {
+    display: flex;
+    align-items: end;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.van-hanh .vh-toolbar .field { flex: 1 1 140px; margin: 0; }
+.van-hanh .vh-toolbar .field:first-child { flex-basis: 220px; }
+.van-hanh .vh-topbar select {
+    background: white;
+    border: 1px solid #8795a3;
+    border-radius: 8px;
+    min-height: 38px;
+}
+
+.van-hanh .vh-pagination {
+    margin: 16px 0 0;
+    align-items: center;
+    justify-content: end;
+}
+
+.van-hanh .vh-table-scroll { overflow-x: auto; }
+.van-hanh .vh-table { width: 100%; border-collapse: collapse; text-align: left; }
+.van-hanh .vh-table :is(th, td) { padding: 12px; border-bottom: 1px solid var(--line); }
+.van-hanh .vh-table thead { background: var(--vh-sky); }
+.van-hanh .vh-table td:first-of-type { min-width: 105px; }
+.van-hanh .vh-actions { min-width: 155px; }
+.van-hanh .vh-actions button { margin: 2px; }
+.van-hanh .vh-table img { object-fit: contain; }
+.van-hanh .vh-badge, .van-hanh .pill {
+    display: inline-block;
+    padding: 4px 9px;
+    border-radius: 20px;
+    background: var(--vh-sky);
+    font-size: 12px;
+}
+.van-hanh .vh-badge[data-status="inactive"] { background: #f6e8e5; color: var(--vh-danger); }
+.van-hanh .btn:not(.outline) { color: var(--vh-on-ink); }
+.van-hanh .vh-danger { color: var(--vh-danger); }
+.van-hanh .vh-danger:not(.outline) { background: var(--vh-danger); }
+.van-hanh :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+.van-hanh dialog {
+    width: min(100% - 24px, 620px);
+    max-height: 90dvh;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--cream);
+    color: var(--blue);
+    padding: clamp(16px, 4vw, 28px);
+}
+
+.van-hanh dialog::backdrop { background: rgb(39 54 75 / 45%); }
+.van-hanh #vh-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 16px;
+}
+.van-hanh #vh-fields .field { margin: 0 0 9px; }
+.van-hanh #vh-fields :is(p, dl) { grid-column: 1 / -1; }
+.van-hanh .vh-detail { display: grid; grid-template-columns: minmax(70px, 1fr) 2fr; gap: 8px; margin: 0 0 12px; }
+.van-hanh .vh-detail dt { font-weight: 600; }
+.van-hanh .vh-detail dd { margin: 0; }
+.van-hanh #vh-form > .button-row { margin-top: 14px; }
+
+@media (max-width: 760px) {
+    .van-hanh .vh-shell { display: block; }
+    .van-hanh .vh-sidebar { display: none; }
+    .van-hanh .vh-sidebar.is-toggled { display: block; }
+    .van-hanh .vh-sidebar nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .van-hanh .vh-topbar { padding: 12px 16px; }
+}
+
+@media (max-width: 480px) {
+    .van-hanh #vh-fields { grid-template-columns: 1fr; }
+    .van-hanh .vh-table,
+    .van-hanh .vh-table tbody,
+    .van-hanh .vh-table tr { display: block; }
+    .van-hanh .vh-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+    .van-hanh .vh-table tbody tr {
+        padding: 10px;
+        margin-bottom: 10px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+    }
+    .van-hanh .vh-table :is(th, td) { border: 0; padding: 6px 0; }
+    .van-hanh .vh-table th { display: block; }
+    .van-hanh .vh-table td {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px 12px;
+        overflow-wrap: anywhere;
+    }
+    .van-hanh .vh-table td[data-label]::before {
+        content: attr(data-label);
+        min-width: 86px;
+        font-weight: 600;
+        color: var(--muted);
+    }
+}

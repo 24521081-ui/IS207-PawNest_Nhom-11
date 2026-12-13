@@ -257,20 +257,60 @@ function anh(string $file): string {
     $folders = ['dog.jpg'=>'banners', 'cat.jpg'=>'banners', 'spa.jpg'=>'services', 'rescue.jpg'=>'banners', 'room.jpg'=>'rooms'];
     return 'tainguyen/images/' . ($folders[$file] ?? 'products') . '/' . basename($file);
 }
+function anhDanhMuc(?string $path): ?string {
+    if ($path === null || !preg_match('~\A(?:tainguyen/images/(?:[a-z0-9_-]+/)*)?[a-z0-9_.-]+\.(?:png|jpe?g|webp|avif)\z~i', $path)) return null;
+    $path = str_contains($path, '/') ? $path : anh($path);
+    return is_file(__DIR__ . '/' . $path) ? $path : null;
+}
+function ganAnhDanhMuc(array $product): array {
+    $anhMinhHoa = [
+        'Royal Canin Mini Adult' => 'hat-cho-minh-hoa-12928244.jpg',
+        'Royal Canin Indoor' => 'food-cat.jpg',
+        'Hạt chó SmartHeart' => 'hat-cho-6568950.jpg',
+        'Hạt mèo Me-O' => 'hat-meo-27130348.jpg',
+        'Snack gà' => 'snack-8434633.jpg',
+        'Snack cá hồi' => 'snack-meo-16258935.jpg',
+        'Pate mèo' => 'pate.jpg',
+        'Bánh thưởng chó' => 'banh-thuong-13382042.jpg',
+        'Cát đậu nành' => 'litter.jpg',
+        'Cát bentonite' => 'cat-ve-sinh-commons.jpg',
+        'Sữa tắm dịu nhẹ' => 'tam-cho-4432261.jpg',
+        'Khăn lau thú cưng' => 'tainguyen/images/trang-chu/pawnest-ga1.webp',
+        'Dây dắt' => 'leash.jpg',
+        'Vòng cổ' => 'collar.jpg',
+        'Bát ăn' => 'bowl.jpg',
+        'Đệm ngủ' => 'bed.jpg',
+        'Bóng cao su' => 'tainguyen/images/trang-chu/cho-choi-bong-ngoai-troi-22806007.jpg',
+        'Cần câu mèo' => 'cat-toy.jpg',
+        'Đồ chơi dây thừng' => 'tainguyen/images/trang-chu/pawnest-ga3.webp',
+        'Gấu bông' => 'gau-bong-1373908.jpg',
+    ];
+    $image = anhDanhMuc($product['image']);
+    $product['illustrative'] = $image === null;
+    $product['image'] = $image ?? anhDanhMuc($anhMinhHoa[$product['name']] ?? null);
+    return $product;
+}
 function icon(string $name): string {
     global $paths;
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' . h($paths[$name] ?? $paths['paw']) . '"></path></svg>';
 }
 function theSanPham(array $p): void { ?>
 <article class="product">
+    <?php $laDanhMuc = isset($p['category']); $image = $laDanhMuc ? $p['image'] : anh($p['img']); ?>
     <div class="product-image">
-        <a href="<?= h(url('chi-tiet-san-pham', ['id'=>$p['id']])) ?>"><img src="<?= h(anh($p['img'])) ?>" alt="<?= h($p['name']) ?>" loading="lazy"></a>
-        <?php if ($p['id'] < 5): ?><span class="tag">ĐƯỢC YÊU THÍCH</span><?php endif; ?>
-        <button class="quick" type="button" aria-label="Thêm <?= h($p['name']) ?> vào giỏ" onclick="addCart(<?= $p['id'] ?>)"><?= icon('plus') ?></button>
+        <a class="product-image-link" href="<?= h(url('chi-tiet-san-pham', ['id'=>$p['id']])) ?>" aria-label="<?= h($p['name']) ?>">
+            <?php if ($image !== null): ?>
+                <img src="<?= h($image) ?>" alt="<?= h($p['name']) ?>" loading="lazy">
+            <?php else: ?>
+                <span class="product-image-empty"><?= icon('paw') ?><span>Chưa có ảnh</span></span>
+            <?php endif; ?>
+        </a>
+        <?php if (!$laDanhMuc && $p['id'] < 5): ?><span class="tag">ĐƯỢC YÊU THÍCH</span><?php endif; ?>
+        <a class="quick"<?= $laDanhMuc ? ' data-quick-product="' . h($p['id']) . '"' : '' ?> aria-label="<?= h(($laDanhMuc ? 'Thêm nhanh ' : 'Chọn phân loại và chi nhánh cho ') . $p['name']) ?>" href="<?= h(url('chi-tiet-san-pham', ['id'=>$p['id']])) ?>"><?= icon('plus') ?></a>
     </div>
-    <div class="brand"><?= h($p['brand']) ?></div>
+    <div class="brand"><?= h($p['category'] ?? $p['brand']) ?></div>
     <a href="<?= h(url('chi-tiet-san-pham', ['id'=>$p['id']])) ?>"><h3><?= h($p['name']) ?></h3></a>
-    <div class="price"><?= tien($p['price']) ?></div>
+    <div class="price"><?= $laDanhMuc ? 'Từ ' : '' ?><?= tien($p['price']) ?></div>
 </article>
 <?php }
 $danhSachTrang = [
@@ -296,8 +336,10 @@ $danhSachTrang = [
 'dang-nhap' => ['ten' => 'Tài khoản PawNest', 'file' => 'XacThuc/DangNhap.php', 'js' => []],
 'dang-ky' => ['ten' => 'Tài khoản PawNest', 'file' => 'XacThuc/DangKy.php', 'js' => []],
 'quen-mat-khau' => ['ten' => 'Quên mật khẩu', 'file' => 'XacThuc/DoiMatKhau.php', 'js' => []],
+'khu-nhan-vien' => ['ten' => 'Khu nhân viên', 'file' => 'VanHanh/TongQuan/TrangChinh.php', 'js' => []],
 'tai-khoan' => ['ten' => 'Tài khoản khách hàng', 'file' => 'TaiKhoan/HoSo/ChiTiet.php', 'js' => ['TaiKhoan']],
 'tai-khoan-ho-so' => ['ten' => 'Thông tin & địa chỉ', 'file' => 'TaiKhoan/HoSo/Sua.php', 'js' => ['TaiKhoan']],
+'tai-khoan-dia-chi' => ['ten' => 'Địa chỉ nhận hàng', 'file' => 'TaiKhoan/DiaChi/DanhSach.php', 'js' => ['DiaChi']],
 'tai-khoan-thu-cung' => ['ten' => 'Thú cưng của tôi', 'file' => 'TaiKhoan/ThuCung/DanhSach.php', 'js' => ['TaiKhoan']],
 'tai-khoan-them-thu-cung' => ['ten' => 'Thú cưng của tôi', 'file' => 'TaiKhoan/ThuCung/Them.php', 'js' => ['TaiKhoan']],
 'tai-khoan-sua-thu-cung' => ['ten' => 'Thú cưng của tôi', 'file' => 'TaiKhoan/ThuCung/Sua.php', 'js' => ['TaiKhoan']],
@@ -309,19 +351,84 @@ $danhSachTrang = [
 'tai-khoan-chi-tiet-quyen-gop' => ['ten' => 'Lịch sử quyên góp', 'file' => 'TaiKhoan/QuyenGop/ChiTiet.php', 'js' => ['ThanhToan', 'QuyenGop']],
 ];
 
+$dieuHuongVanHanh = require THU_MUC_GOC . '/app/Core/DieuHuongVanHanh.php';
+foreach ($dieuHuongVanHanh as $route => $muc) {
+    $danhSachTrang[$route] = ['ten' => $muc['ten'], 'file' => $muc['man'] === 'nhan-vien'
+        ? 'VanHanh/TaiKhoanNhanVien/DanhSach.php' : 'VanHanh/DanhSach.php', 'js' => []];
+}
 $trang = thamSo('trang', 'trang-chu');
 $cauHinh = $danhSachTrang[$trang] ?? null;
+$thamSoQuayLai = static function (string $trangDich) use ($danhSachTrang, $branches, $services): array {
+    $file = $danhSachTrang[$trangDich]['file'] ?? '';
+    if ($trangDich === 'dat-lich') {
+        $loai = thamSo('dich-vu');
+        $params = ['next' => 'dat-lich'];
+        if (in_array($loai, ['spa', 'luu-tru', 'ket-hop'], true)) $params['dich-vu'] = $loai;
+        $chiNhanh = thamSo('cn');
+        if (ctype_digit($chiNhanh) && isset($branches[(int) $chiNhanh])) $params['cn'] = (int) $chiNhanh;
+        $service = thamSo('goi');
+        if ($loai === 'spa' && in_array($service, array_column($services, 'id'), true)) $params['goi'] = $service;
+        return $params;
+    }
+    if (!str_starts_with($file, 'TaiKhoan/')) {
+        return [];
+    }
+    $id = thamSo('id');
+    return str_starts_with($trangDich, 'tai-khoan-chi-tiet-') && preg_match('/^[a-z0-9-]{1,64}$/iD', $id)
+        ? ['next' => $trangDich, 'id' => $id]
+        : ['next' => $trangDich];
+};
+$authReturn = '';
+$trangVanHanh = ['khu-nhan-vien', ...array_keys($dieuHuongVanHanh)];
+$menuVanHanh = [];
 require_once THU_MUC_GOC . '/app/Core/Auth.php';
 try {
-    $user = currentUser();
-    if ($cauHinh && str_starts_with($cauHinh['file'], 'TaiKhoan/')) {
+    if (in_array($trang, $trangVanHanh, true)) {
+        header('Cache-Control: no-store');
+        try {
+            $user = requireRole(['VT02', 'VT03', 'VT04', 'VT05', 'VT06']);
+        } catch (AuthError $e) {
+            if ($e->getCode() === 401) {
+                header('Location: ' . url('dang-nhap'));
+                exit;
+            }
+            throw $e;
+        }
+        $menuVanHanh = array_filter($dieuHuongVanHanh, static function (array $muc) use ($user): bool {
+            $roles = $muc['vaiTro'] ?? ($muc['toanHeThong'] ? ['VT06'] : ['VT05', 'VT06']);
+            return in_array($user['Ma_VT'], $roles, true)
+                && ($user['Ma_VT'] === 'VT06' || trim($user['Ma_CN'] ?? '') !== '');
+        });
+        if (isset($dieuHuongVanHanh[$trang]) && !isset($menuVanHanh[$trang])) {
+            throw new AuthError('Màn hình ngoài phạm vi quản lý.', 403);
+        }
+    } else {
+        $user = currentUser();
+    }
+    if ($cauHinh && (str_starts_with($cauHinh['file'], 'TaiKhoan/') || in_array($trang, ['dat-lich', 'ket-qua-dat-lich'], true))) {
+        header('Cache-Control: no-store');
         if (!$user) {
-            header('Location: ' . url('dang-nhap'));
+            $trangDich = $trang === 'ket-qua-dat-lich' ? 'dat-lich' : $trang;
+            header('Location: ' . url('dang-nhap', $thamSoQuayLai($trangDich)));
             exit;
         }
         requireRole(['VT01']);
     }
+    if (in_array($trang, ['dang-nhap', 'dang-ky'], true)) {
+        $quayLai = $thamSoQuayLai(thamSo('next'));
+        if ($quayLai !== []) {
+            header('Cache-Control: no-store');
+            $trangDich = $quayLai['next'];
+            unset($quayLai['next']);
+            $authReturn = url($trangDich, $quayLai);
+            if (($user['Ma_VT'] ?? null) === 'VT01') {
+                header('Location: ' . $authReturn);
+                exit;
+            }
+        }
+    }
 } catch (AuthError $e) {
+    $user ??= null;
     http_response_code($e->getCode());
     $cauHinh = ['ten'=>'Không có quyền', 'file'=>'Errors/KhongCoQuyen.php', 'js'=>[]];
 } catch (Throwable $e) {
@@ -336,21 +443,102 @@ if ($user) {
         $duLieuBanDau[$key] = [];
     }
 }
+if ($cauHinh && str_starts_with($cauHinh['file'], 'VanHanh/')) {
+    $laBanXemTruoc = false;
+    $role = $user['Ma_VT'];
+    $roles = [$role => $user['Ten_VT']];
+    $pageTitle = $cauHinh['ten'];
+    $fileVanHanh = THU_MUC_VIEWS . '/' . $cauHinh['file'];
+    $scopeBranch = $role === 'VT06' ? null : ($user['Ma_CN'] ?? null);
+    $duLieuVanHanh = null;
+    $maKhachHangChiTiet = $trang === 'van-hanh-khach-hang' ? thamSo('khach') : '';
+    $chiTietKhachHang = null;
+    if (isset($menuVanHanh[$trang])) {
+        require_once THU_MUC_GOC . '/app/Models/DocVanHanh.php';
+        try {
+            $duLieuVanHanh = docDanhSachVanHanh(database(), $menuVanHanh[$trang]['man'], $scopeBranch, $user['Ma_NV'] ?? null);
+            if ($maKhachHangChiTiet !== '') {
+                $chiTietKhachHang = docChiTietKhachHangVanHanh(database(), $maKhachHangChiTiet);
+                if ($chiTietKhachHang === null) http_response_code(404);
+            }
+        } catch (PDOException $e) {
+            $duLieuVanHanh = null;
+            http_response_code(500);
+            error_log('PawNest workspace: ' . $trang . ' ' . $e->getCode());
+        }
+    }
+    require THU_MUC_VIEWS . '/layouts/KhungVanHanh.php';
+    exit;
+}
 if (!$cauHinh || (isset($_GET['trang']) && !is_string($_GET['trang']))) {
     http_response_code(404);
     $cauHinh = ['ten'=>'Không tìm thấy trang', 'file'=>'Errors/KhongTimThay.php', 'js'=>[]];
 }
-if ($trang === 'san-pham' && thamSo('thu-cung') === 'meo') $cauHinh['ten'] = 'Sản phẩm cho mèo';
+require_once THU_MUC_GOC . '/app/Models/DanhMucCongKhai.php';
+$danhMucSanPham = null;
+$danhMucChiNhanh = [];
+$danhMucDichVu = null;
+$bienTheSanPham = null;
+$bienTheGioHang = null;
+$chiNhanhDanhMuc = thamSo('cn');
+$laDanhMucDichVu = in_array($trang, ['dich-vu', 'luu-tru'], true);
+$idSanPham = thamSo('id');
+$laChiTietThat = $trang === 'chi-tiet-san-pham' && !ctype_digit($idSanPham);
+try {
+    $danhMucSanPham = array_map('ganAnhDanhMuc', docSanPhamCongKhai(database()));
+} catch (PDOException $e) {
+    error_log('PawNest public catalog: ' . $e->getCode());
+}
+$laTrangMuaHang = in_array($trang, ['san-pham', 'gio-hang', 'dat-hang', 'thanh-toan'], true);
+if ($laChiTietThat || $laTrangMuaHang) header('Cache-Control: no-store');
+if ($laDanhMucDichVu || $laChiTietThat || $laTrangMuaHang) {
+    try {
+        $danhMucChiNhanh = array_column(docChiNhanhCongKhai(database()), 'name', 'id');
+        if ($laDanhMucDichVu) {
+            if ($chiNhanhDanhMuc !== '' && !isset($danhMucChiNhanh[$chiNhanhDanhMuc])) {
+                http_response_code(404);
+            } else {
+                $branch = $chiNhanhDanhMuc !== '' ? $chiNhanhDanhMuc : null;
+                $danhMucDichVu = $trang === 'dich-vu'
+                    ? docGroomingCongKhai(database(), $branch)
+                    : docLuuTruCongKhai(database(), $branch);
+            }
+        } elseif ($laChiTietThat) {
+            $bienTheSanPham = docSkuTheoChiNhanh(database(), $idSanPham)[$idSanPham] ?? [];
+        } else {
+            $bienTheGioHang = docSkuTheoChiNhanh(database());
+        }
+    } catch (PDOException $e) {
+        http_response_code(503);
+        error_log('PawNest catalog detail: ' . $e->getCode());
+    }
+}
+if ($trang === 'san-pham') {
+    $loaiDanhMuc = match (thamSo('thu-cung')) {
+        'cho' => 'cho',
+        'meo' => 'meo',
+        default => '',
+    };
+    $tenDanhMuc = match ($loaiDanhMuc) { 'cho' => 'Cho chó', 'meo' => 'Cho mèo', default => 'Sản phẩm' };
+    $cauHinh['ten'] = $tenDanhMuc;
+    if ($danhMucSanPham === null) http_response_code(503);
+}
 if ($trang === 'chi-tiet-san-pham') {
-    $sanPham = array_values(array_filter($products, fn($p) => (string) $p['id'] === thamSo('id')))[0] ?? null;
+    $nguonSanPham = $laChiTietThat ? ($danhMucSanPham ?? []) : $products;
+    $sanPham = array_values(array_filter($nguonSanPham, fn($p) => (string) $p['id'] === $idSanPham))[0] ?? null;
     if (!$sanPham) {
-        http_response_code(404);
-        $cauHinh = ['ten'=>'Không tìm thấy sản phẩm', 'file'=>'Errors/KhongTimThay.php', 'js'=>[]];
+        $loiDanhMuc = $laChiTietThat && $danhMucSanPham === null;
+        http_response_code($loiDanhMuc ? 503 : 404);
+        $cauHinh = $loiDanhMuc
+            ? ['ten'=>'Chưa tải được sản phẩm', 'file'=>'Errors/LoiServer.php', 'js'=>[]]
+            : ['ten'=>'Không tìm thấy sản phẩm', 'file'=>'Errors/KhongTimThay.php', 'js'=>[]];
+    } elseif ($laChiTietThat) {
+        $cauHinh['file'] = 'CuaHang/SanPham/ChiTietDanhMuc.php';
     }
 }
 $tenTrang = $cauHinh['ten'];
 $tieuDeTrang = $tenTrang . ' | PawNest';
-$fileNoiDung = THU_MUC_VIEWS . '/' . $cauHinh['file'];
+$fileNoiDung = THU_MUC_VIEWS . '/' . ($authReturn !== '' ? $danhSachTrang['trang-chu']['file'] : $cauHinh['file']);
 $laTaiKhoan = str_starts_with($cauHinh['file'], 'TaiKhoan/');
 $fileKhung = THU_MUC_VIEWS . '/layouts/' . ($laTaiKhoan ? 'KhungTaiKhoan.php' : 'KhungCuaHang.php');
 if (!is_file($fileNoiDung) || !is_file($fileKhung)) {

@@ -1,1 +1,1 @@
-<div class="container section" id="auth-page"><div class="panel"><h2>Tài khoản PawNest</h2><p>Đăng nhập hoặc đăng ký tài khoản PawNest.</p><button type="button" class="btn" onclick="auth('register')">Mở biểu mẫu tài khoản</button></div></div>
+<?php require __DIR__ . '/DangNhap.php'; ?>

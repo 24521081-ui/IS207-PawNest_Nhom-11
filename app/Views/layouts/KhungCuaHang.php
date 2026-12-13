@@ -1,7 +1,16 @@
 <?php
-/** Khung dùng chung: banner, Components, View PHP, và chỉ module JS của trang. */
-$meo = thamSo('thu-cung') === 'meo' || str_contains($trang, 'thu-cung') || $trang === 'quyen-gop';
-$banner = $trang === 'dich-vu' ? 'spa.jpg' : ($meo ? 'cat.jpg' : 'dog.jpg');
+/** Khung dùng chung cho cửa hàng, tài khoản và xác thực. */
+$khuKhachHang = !in_array($trang, ['trang-chu', 'dang-nhap', 'dang-ky', 'quen-mat-khau'], true);
+$coTieuDeRieng = in_array($trang, [
+    'dich-vu', 'chi-tiet-dich-vu', 'luu-tru', 'chi-tiet-luu-tru',
+    'chi-nhanh', 'chi-tiet-chi-nhanh', 'chi-tiet-san-pham', 'quyen-gop',
+], true);
+$buocMua = match ($trang) {
+    'gio-hang' => 'Giỏ hàng',
+    'dat-hang', 'thanh-toan' => 'Thanh toán',
+    'ket-qua-dat-hang', 'ket-qua-thanh-toan' => 'Kết quả',
+    default => '',
+};
 ?>
 <!doctype html>
 <html lang="vi">
@@ -16,16 +25,23 @@ $banner = $trang === 'dich-vu' ? 'spa.jpg' : ($meo ? 'cat.jpg' : 'dog.jpg');
     <link rel="stylesheet" href="tainguyen/ThanhPhan.css">
     <link rel="stylesheet" href="tainguyen/CuaHang.css">
     <?php if ($laTaiKhoan): ?><link rel="stylesheet" href="tainguyen/TaiKhoan.css"><?php endif; ?>
+    <?php if ($khuKhachHang): ?><link rel="stylesheet" href="tainguyen/KhachHang.css"><?php endif; ?>
 </head>
 <body>
     <a class="skip-link" href="#noi-dung-chinh">Đến nội dung chính</a>
     <?php require THU_MUC_VIEWS . '/Components/DauTrang.php'; ?>
-    <main id="noi-dung-chinh" class="<?= $trang !== 'trang-chu' ? 'has-page-banner' : '' ?>">
-        <?php if ($trang !== 'trang-chu'): ?>
-        <section class="page-banner" aria-label="<?= h($tenTrang) ?>">
-            <img class="page-banner-photo" src="<?= h(anh($banner)) ?>" alt="" fetchpriority="high">
-            <div class="page-banner-inner"><h1><?= h($tenTrang) ?></h1><div class="banner-cartoon" aria-hidden="true"><img src="<?= h(anh('art/' . ($meo?'cat':'dog') . '.svg')) ?>" alt=""></div></div>
-        </section>
+    <main id="noi-dung-chinh" class="<?= $khuKhachHang ? 'customer-page' : '' ?>">
+        <?php if ($khuKhachHang && !$coTieuDeRieng): ?>
+        <div class="container customer-heading">
+            <?php if ($buocMua !== ''): ?>
+                <ol class="customer-progress" aria-label="Tiến trình mua hàng">
+                    <?php foreach (['Giỏ hàng', 'Thanh toán', 'Kết quả'] as $buoc): ?>
+                        <li<?= $buoc === $buocMua ? ' aria-current="step"' : '' ?>><?= h($buoc) ?></li>
+                    <?php endforeach; ?>
+                </ol>
+            <?php endif; ?>
+            <h1><?= h($tenTrang) ?></h1>
+        </div>
         <?php endif; ?>
         <?php if ($laTaiKhoan): ?>
         <div class="container">
@@ -40,7 +56,10 @@ $banner = $trang === 'dich-vu' ? 'spa.jpg' : ($meo ? 'cat.jpg' : 'dog.jpg');
     </main>
     <?php require THU_MUC_VIEWS . '/Components/ChanTrang.php'; ?>
     <div id="modal"></div><div id="toast" role="status" aria-live="polite"></div>
-    <script id="pawnest-data" type="application/json"><?= json_encode(['products'=>$products,'groups'=>$groups,'branches'=>$branches,'addresses'=>$addresses,'services'=>$services,'rooms'=>$rooms,'initial'=>$duLieuBanDau,'paths'=>$paths,'page'=>$trang,'accountId'=>$user['Ma_TK'] ?? null,'role'=>$user['Ma_VT'] ?? null,'csrfToken'=>csrfToken()], JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?></script>
+    <?php if ($laTrangMuaHang): ?>
+        <script id="cart-catalog-data" type="application/json"><?= json_encode(['variants'=>$bienTheGioHang, 'branches'=>$danhMucChiNhanh], JSON_HEX_TAG | JSON_UNESCAPED_UNICODE) ?></script>
+    <?php endif; ?>
+    <script id="pawnest-data" type="application/json"><?= json_encode(['products'=>$products,'catalogProducts'=>$danhMucSanPham === null ? null : array_map(static fn($p) => ['id'=>$p['id'], 'name'=>$p['name'], 'price'=>$p['price'], 'image'=>$p['image'], 'illustrative'=>$p['illustrative']], $danhMucSanPham),'groups'=>$groups,'branches'=>$branches,'addresses'=>$addresses,'services'=>$services,'rooms'=>$rooms,'initial'=>$duLieuBanDau,'paths'=>$paths,'page'=>$trang,'accountId'=>$user['Ma_TK'] ?? null,'role'=>$user['Ma_VT'] ?? null,'csrfToken'=>csrfToken(),'authReturn'=>$authReturn], JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?></script>
     <script src="js/Chung.js" defer></script>
     <script src="js/XacThuc.js" defer></script>
     <?php foreach ($cauHinh['js'] as $module): ?><script src="js/<?= h($module) ?>.js" defer></script><?php endforeach; ?>

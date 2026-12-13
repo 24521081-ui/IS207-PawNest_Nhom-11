@@ -3,7 +3,16 @@
     <div class="layout">
         <div>
             <?php require __DIR__ . '/Components/ChonThuCungChiNhanh.php'; ?>
-            <section class="panel"><h2><span class="booking-step">3</span>Bé cần chăm sóc gì?</h2><div class="needs"><label><input type="checkbox" id="need-stay"><?= icon('home') ?> Lưu trú</label><label><input type="checkbox" id="need-spa"><?= icon('paw') ?> Spa &amp; Grooming</label></div><p class="hint" style="margin:15px 0 0">Bạn có thể chọn một hoặc cả hai nhu cầu trong cùng một lịch đặt.</p></section>
+            <section class="panel">
+                <h2 id="booking-type-title"><span class="booking-step">2</span>Chọn loại đặt lịch</h2>
+                <div class="needs booking-types" id="booking-types" role="group" aria-labelledby="booking-type-title">
+                    <label><input type="radio" name="booking-type" value="spa"> Grooming</label>
+                    <label><input type="radio" name="booking-type" value="luu-tru"> Lưu trú</label>
+                    <label><input type="radio" name="booking-type" value="ket-hop"> Kết hợp</label>
+                </div>
+            </section>
+            <?php require __DIR__ . '/Components/ChonChiNhanh.php'; ?>
+            <p class="notice" id="booking-branch-hint" hidden>Chọn chi nhánh để xem phòng hoặc khung giờ phù hợp.</p>
             <?php require __DIR__ . '/Components/ChonLuuTru.php'; ?>
             <?php require __DIR__ . '/Components/ChonDichVu.php'; ?>
         </div>

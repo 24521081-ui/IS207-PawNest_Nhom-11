@@ -1,27 +1,23 @@
-<?php /* Nội dung, giá và ảnh được đối chiếu trực tiếp với servicePage() của bản gốc. */ ?>
-<div class="container">
-<div class="breadcrumb">
-<a href="index.php?trang=trang-chu">Trang chủ</a> &nbsp; / &nbsp; Spa & Grooming</div>
-<section class="service-hero">
-<div>
-<div class="eyebrow">DỊCH VỤ PAWNEST</div>
-<h1>Spa & Grooming</h1>
-<p>Từ tắm gội đến cắt tỉa, từng bước đều nhẹ nhàng theo nhịp riêng của bé. Chúng mình chăm sóc cả chó và mèo.</p>
-<a href="index.php?trang=dat-lich&amp;dich-vu=spa" class="btn">Đặt lịch cho bé <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<path d="M4 12h16m-6-6 6 6-6 6"/>
-</svg>
-</a>
-</div>
-<img src="tainguyen/images/services/spa.jpg" alt="Chăm sóc thú cưng">
-</section>
+<div class="container customer-service">
+    <div class="breadcrumb"><a href="<?= h(url('trang-chu')) ?>">Trang chủ</a> / Grooming</div>
+    <section class="customer-service-intro" aria-labelledby="grooming-title">
+        <div>
+            <h1 id="grooming-title">Spa &amp; Grooming</h1>
+            <p>Chọn buổi tắm, vệ sinh và cắt tỉa phù hợp với bộ lông của chó mèo nhà bạn.</p>
+            <a href="<?= h(url('dat-lich', ['dich-vu' => 'spa'])) ?>" class="btn">Đặt lịch Grooming <?= icon('arrow') ?></a>
+        </div>
+        <img src="tainguyen/images/trang-chu/pawnest-dv1.webp" width="1080" height="720" alt="Người chăm sóc đang cắt tỉa lông cho chó" fetchpriority="high">
+    </section>
+
 <section class="section">
 <div class="section-head">
 <div>
-<div class="eyebrow">THÔNG TIN & GIÁ</div>
 <h2>Bảng giá dịch vụ</h2>
 </div>
 </div>
-<table class="table">
+<?php $catalogRoute = 'dich-vu'; require dirname(__DIR__) . '/LocChiNhanh.php'; ?>
+<?php if ($danhMucDichVu): ?>
+<table class="table customer-services-table">
 <thead>
 <tr>
 <th>Dịch vụ</th>
@@ -30,35 +26,19 @@
 </tr>
 </thead>
 <tbody>
-<tr>
-<td>
-<b>Tắm & vệ sinh cơ bản</b>
-<p class="hint" style="margin:5px 0 0">Tắm, sấy, chải lông, vệ sinh tai và móng</p>
-</td>
-<td>60 phút</td>
-<td>180.000 ₫</td>
-</tr>
-<tr>
-<td>
-<b>Tắm & cắt tỉa tạo kiểu</b>
-<p class="hint" style="margin:5px 0 0">Gói cơ bản và cắt tỉa tạo kiểu gọn gàng</p>
-</td>
-<td>90 phút</td>
-<td>350.000 ₫</td>
-</tr>
-<tr>
-<td>
-<b>Spa thư giãn toàn diện</b>
-<p class="hint" style="margin:5px 0 0">Tắm dưỡng, chăm sóc lông và thư giãn nhẹ nhàng</p>
-</td>
-<td>120 phút</td>
-<td>450.000 ₫</td>
-</tr>
+<?php foreach ($danhMucDichVu as $service): ?>
+    <tr>
+        <td><b><?= h($service['name']) ?></b>
+            <?php if ($service['description']): ?><p class="hint"><?= h($service['description']) ?></p><?php endif; ?>
+            <?php if ($service['species']): ?><p class="hint"><?= h($service['species']) ?></p><?php endif; ?>
+        </td>
+        <td><?= h($service['minutes']) ?> phút</td>
+        <td><?= tien($service['price']) ?></td>
+    </tr>
+<?php endforeach; ?>
 </tbody>
 </table>
-<p class="hint" style="margin-top:20px">Bảng giá demo dùng chung cho chó và mèo, không phân biệt loài. Khung giờ mẫu được cập nhật theo chi nhánh và ngày bạn chọn.</p>
-<div style="text-align:center;margin-top:30px">
-<a href="index.php?trang=dat-lich&amp;dich-vu=spa" class="btn">Đặt lịch dịch vụ</a>
-</div>
+<p class="hint" style="margin-top:20px">Khung giờ và gói trong form đặt lịch hiện dùng dữ liệu mẫu.</p>
+<?php endif; ?>
 </section>
 </div>
