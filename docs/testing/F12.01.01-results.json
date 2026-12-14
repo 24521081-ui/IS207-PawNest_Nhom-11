@@ -1,0 +1,242 @@
+{
+    "task": "F12.01.01",
+    "tested_at": "2026-12-11T19:34:30+07:00",
+    "environment": {
+        "live": {
+            "version": "8.4.11",
+            "db": "paw_nest",
+            "port": 3306,
+            "charset": "utf8mb4",
+            "lower_case_table_names": 1
+        },
+        "live_schema": [
+            {
+                "Field": "Ma_CN",
+                "Type": "varchar(20)",
+                "Null": "NO",
+                "Key": "PRI",
+                "Default": null,
+                "Extra": ""
+            },
+            {
+                "Field": "Ten_CN",
+                "Type": "varchar(100)",
+                "Null": "NO",
+                "Key": "",
+                "Default": null,
+                "Extra": ""
+            },
+            {
+                "Field": "Dia_Chi",
+                "Type": "varchar(255)",
+                "Null": "NO",
+                "Key": "",
+                "Default": null,
+                "Extra": ""
+            },
+            {
+                "Field": "SDT",
+                "Type": "varchar(20)",
+                "Null": "YES",
+                "Key": "",
+                "Default": null,
+                "Extra": ""
+            },
+            {
+                "Field": "Email",
+                "Type": "varchar(254)",
+                "Null": "YES",
+                "Key": "",
+                "Default": null,
+                "Extra": ""
+            },
+            {
+                "Field": "Trang_Thai",
+                "Type": "enum('Hoạt Động','Ngừng Hoạt Động')",
+                "Null": "NO",
+                "Key": "",
+                "Default": "Hoạt Động",
+                "Extra": ""
+            },
+            {
+                "Field": "Ngay_Tao",
+                "Type": "datetime",
+                "Null": "NO",
+                "Key": "",
+                "Default": "CURRENT_TIMESTAMP",
+                "Extra": "DEFAULT_GENERATED"
+            },
+            {
+                "Field": "Ngay_Cap_Nhat",
+                "Type": "datetime",
+                "Null": "NO",
+                "Key": "",
+                "Default": "CURRENT_TIMESTAMP",
+                "Extra": "DEFAULT_GENERATED on update CURRENT_TIMESTAMP"
+            },
+            {
+                "Field": "Phuong_Xa",
+                "Type": "varchar(100)",
+                "Null": "NO",
+                "Key": "",
+                "Default": null,
+                "Extra": ""
+            },
+            {
+                "Field": "Tinh_Thanh",
+                "Type": "varchar(100)",
+                "Null": "NO",
+                "Key": "",
+                "Default": null,
+                "Extra": ""
+            }
+        ],
+        "live_model_read": "PASSED: matches explicit read, no business data printed",
+        "test": {
+            "mysql": "8.4.11",
+            "mysql_port": 60656,
+            "http_port": 60660,
+            "php": "8.2.12",
+            "application_db_privileges": "SELECT only",
+            "tables": 5,
+            "byte_identical_mirror": [
+                "Config\/database.php",
+                "app\/Core\/Auth.php",
+                "app\/Models\/TaiKhoan.php",
+                "app\/Controllers\/AuthController.php",
+                "public\/api\/auth.php",
+                "app\/Models\/ChiNhanh.php",
+                "app\/Controllers\/ChiNhanhController.php",
+                "public\/api\/chi-nhanh.php"
+            ]
+        }
+    },
+    "implementation": "IMPLEMENTED",
+    "frontend": "NOT_CONNECTED",
+    "source_sha256": {
+        "Config\/database.php": "f6adca5214290a9532530ccce2a31e2349b03241114bcd79a2de464f0ef9141a",
+        "app\/Core\/Auth.php": "b360c82460e22808bb53dee11332f20cba1138b4e971175c82df46866ac974a1",
+        "app\/Models\/TaiKhoan.php": "bbd5b6bad414191afca6c48354db93a6885bf686d1e911377af81126ee03fb17",
+        "app\/Controllers\/AuthController.php": "cb890287714abc286a131cb416a87bb0b79a5475fe0f31452da578960870e67c",
+        "public\/api\/auth.php": "f567f6f51c8c3626abbf608161ce8f880e5ac23835cbaf4223664103915d1f53",
+        "app\/Models\/ChiNhanh.php": "143f3694dbf121cc74ef85ee2c50747479c4b0188bdb07a84e55c6c7118c766b",
+        "app\/Controllers\/ChiNhanhController.php": "94ac252b8e83b5a8f0826e09e4d12b7da882867c05d9f1f1f8b84a122a52bce6",
+        "public\/api\/chi-nhanh.php": "e80dcf503542586a2ae31c9b35b9943cb4875e6014c7179dbb01cace27e21d5a",
+        "database\/01_Tables.sql": "b2e532ec507c4141504a79077230b4e4b626b91d4bcba92df048d9137cfabe2f",
+        "test\/F12_01_01.php": "e64e2594f858b09686b4ee28dfbceecca629d8632e548357cc1452debe55307f"
+    },
+    "cases": {
+        "TC01": {
+            "status": "PASSED",
+            "evidence": {
+                "http": 200,
+                "rows": 3,
+                "columns": 10,
+                "csrf_header_required": false
+            }
+        },
+        "TC02": {
+            "status": "PASSED",
+            "evidence": "Guest HTTP 401, data null, bootstrap token present"
+        },
+        "TC03": {
+            "status": "PASSED",
+            "evidence": "VT01: HTTP 403 even with forged Ma_VT=VT06 query"
+        },
+        "TC04": {
+            "status": "PASSED",
+            "evidence": "VT02: HTTP 403 even with forged Ma_VT=VT06 query"
+        },
+        "TC05": {
+            "status": "PASSED",
+            "evidence": "VT03: HTTP 403 even with forged Ma_VT=VT06 query"
+        },
+        "TC06": {
+            "status": "PASSED",
+            "evidence": "VT04: HTTP 403 even with forged Ma_VT=VT06 query"
+        },
+        "TC07": {
+            "status": "PASSED",
+            "evidence": "VT05: HTTP 403 even with forged Ma_VT=VT06 query"
+        },
+        "TC08": {
+            "status": "PASSED",
+            "evidence": "CN03 returned with Trang_Thai=Ngừng Hoạt Động"
+        },
+        "TC09": {
+            "status": "PASSED",
+            "evidence": "Isolated database only: zero branches, HTTP 200, data=[]"
+        },
+        "TC10": {
+            "status": "PASSED",
+            "evidence": "POST HTTP 405 with Allow: GET, no CSRF prerequisite"
+        },
+        "TC11": {
+            "status": "PASSED",
+            "evidence": "Unknown, empty and array action HTTP 404"
+        },
+        "TC12": {
+            "status": "PASSED",
+            "evidence": "Isolated model SQL error: HTTP 500 generic; guest 401 and VT01 403 still precede model query"
+        },
+        "TC13": {
+            "status": "PASSED",
+            "evidence": {
+                "isolated_before": {
+                    "Vai_Tro": 2054410491,
+                    "Tai_Khoan": 1526634252,
+                    "Chi_Nhanh": 1898200816,
+                    "Khach_Hang": 1762404300,
+                    "Nhan_Vien": 2577679625
+                },
+                "isolated_after": {
+                    "Vai_Tro": 2054410491,
+                    "Tai_Khoan": 1526634252,
+                    "Chi_Nhanh": 1898200816,
+                    "Khach_Hang": 1762404300,
+                    "Nhan_Vien": 2577679625
+                },
+                "live_branch_before": {
+                    "count": 4,
+                    "sha256": "bff10ecef85e478bc6f2e5038fcf608c9ac08d8742ac539c8e1db3b64483d14b"
+                },
+                "live_branch_after": {
+                    "count": 4,
+                    "sha256": "bff10ecef85e478bc6f2e5038fcf608c9ac08d8742ac539c8e1db3b64483d14b"
+                },
+                "scope": "Fixture mutation for TC09\/TC12 is separate; no live writes; session changes expected"
+            }
+        },
+        "TC14": {
+            "status": "PASSED",
+            "evidence": {
+                "insert_order": [
+                    "CN20",
+                    "CN03",
+                    "CN01"
+                ],
+                "response_order": [
+                    "CN01",
+                    "CN03",
+                    "CN20"
+                ]
+            }
+        },
+        "TC15": {
+            "status": "PASSED",
+            "evidence": {
+                "linted_files": [
+                    "app\/Models\/ChiNhanh.php",
+                    "app\/Controllers\/ChiNhanhController.php",
+                    "public\/api\/chi-nhanh.php",
+                    "test\/F12_01_01.php"
+                ]
+            }
+        }
+    },
+    "setup_failure": null,
+    "cleanup_failure": null,
+    "temporary_processes_stopped": true,
+    "temporary_files_removed": true,
+    "live_business_writes": false
+}

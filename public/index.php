@@ -460,6 +460,7 @@ require_once THU_MUC_GOC . '/app/Core/Auth.php';
 try {
     if (in_array($trang, $trangVanHanh, true)) {
         header('Cache-Control: no-store');
+
         try {
             $user = requireRole(['VT02', 'VT03', 'VT04', 'VT05', 'VT06']);
         } catch (AuthError $e) {
@@ -469,17 +470,28 @@ try {
             }
             throw $e;
         }
+
+        if (empty($user['Ma_NV'])) {
+            throw new AuthError('Tài khoản chưa được gán mã nhân viên.', 403);
+        }
+
+        if ($user['Ma_VT'] !== 'VT06' && empty($user['Ma_CN'])) {
+            throw new AuthError('Tài khoản nhân viên chưa được gán chi nhánh.', 403);
+        }
+
         $menuVanHanh = array_filter($dieuHuongVanHanh, static function (array $muc) use ($user): bool {
             $roles = $muc['vaiTro'] ?? ($muc['toanHeThong'] ? ['VT06'] : ['VT05', 'VT06']);
             return in_array($user['Ma_VT'], $roles, true)
                 && ($user['Ma_VT'] === 'VT06' || trim($user['Ma_CN'] ?? '') !== '');
         });
+
         if (isset($dieuHuongVanHanh[$trang]) && !isset($menuVanHanh[$trang])) {
             throw new AuthError('Màn hình ngoài phạm vi quản lý.', 403);
         }
     } else {
         $user = currentUser();
     }
+
     if ($user && $user['Ma_VT'] !== 'VT01' && $trang === 'dang-nhap') {
         $role = $user['Ma_VT'];
         $next = thamSo('next');
@@ -489,18 +501,23 @@ try {
         header('Location: ' . ($allowed ? url($next, $returnParams($next)) : url($home)));
         exit;
     }
+
     if ($requestedRoute === 'admin-preview') {
         if (!$user && isLocalDevelopmentPreview() && isset($previewDashboards[$previewRole])) {
             $trang = $previewDashboards[$previewRole];
             $cauHinh = $danhSachTrang[$trang] ?? null;
             $adminPreview = $cauHinh !== null;
-        } else { http_response_code(404); $cauHinh = null; }
+        } else {
+            http_response_code(404);
+            $cauHinh = null;
+        }
     } elseif (!$user && isLocalDevelopmentPreview() && $cauHinh
         && str_starts_with($cauHinh['file'], 'VanHanh/')
         && in_array($previewRole, array_keys($previewDashboards), true)
         && ($cauHinh['role'] ?? null) === $previewRole) {
         $adminPreview = true;
     }
+
     if ($adminPreview) {
         $cauHinh['previewRole'] = $previewRole;
         $roleForPreview = $previewRole;
@@ -509,28 +526,57 @@ try {
             'Ho_Ten'=>'Bản xem trước', 'Email'=>'preview@local.invalid', 'SDT'=>null, 'Ma_NV'=>'PREVIEW-NV',
             'Ma_CN'=>$roleForPreview === 'VT06' ? null : 'CN01', 'Ma_KH'=>null, 'Dia_Chi'=>''];
     }
+
     if (isset($cauHinh['role'])) {
         header('Cache-Control: no-store');
         $requiredRole = $cauHinh['role'] ?? '';
-        if (!$user && !$adminPreview) { header('Location: ' . url('dang-nhap', ['next' => $trang] + $returnParams($trang))); exit; }
-        if (!isset($previewDashboards[$requiredRole])) throw new AuthError('Chức năng chưa được cấp quyền.', 403);
-        if (!$adminPreview) $user = requireRole([$requiredRole]);
-        if ($requiredRole === 'VT03' && empty($user['Ma_NV'])) {
-            throw new AuthError('Tài khoản chăm sóc chưa được gán mã nhân viên.', 403);
+
+        if (!$user && !$adminPreview) {
+            header('Location: ' . url('dang-nhap', ['next' => $trang] + $returnParams($trang)));
+            exit;
         }
-        if (($user['Ma_VT'] ?? null) !== $requiredRole) throw new AuthError('Bạn không có quyền sử dụng chức năng này.', 403);
-        if (in_array($requiredRole, ['VT02','VT03','VT04','VT05'], true) && empty($user['Ma_CN'])) {
+
+        if (!isset($previewDashboards[$requiredRole])) {
+            throw new AuthError('Chức năng chưa được cấp quyền.', 403);
+        }
+
+        if (!$adminPreview) {
+            $user = requireRole([$requiredRole]);
+        }
+
+        if (in_array($requiredRole, ['VT02', 'VT03', 'VT04', 'VT05', 'VT06'], true)
+            && empty($user['Ma_NV'])) {
+            throw new AuthError('Tài khoản chưa được gán mã nhân viên.', 403);
+        }
+
+        if (($user['Ma_VT'] ?? null) !== $requiredRole) {
+            throw new AuthError('Bạn không có quyền sử dụng chức năng này.', 403);
+        }
+
+        if (in_array($requiredRole, ['VT02', 'VT03', 'VT04', 'VT05'], true)
+            && empty($user['Ma_CN'])) {
             throw new AuthError('Tài khoản nhân viên chưa được gán chi nhánh.', 403);
         }
     }
+
     if ($cauHinh && (str_starts_with($cauHinh['file'], 'TaiKhoan/') || in_array($trang, ['dat-lich', 'ket-qua-dat-lich'], true))) {
         header('Cache-Control: no-store');
+
         if (!$user) {
             $trangDich = $trang === 'ket-qua-dat-lich' ? 'dat-lich' : $trang;
             header('Location: ' . url('dang-nhap', $thamSoQuayLai($trangDich)));
             exit;
         }
-        requireRole(['VT01']);
+        if ($laTrangTaiKhoan) {
+            requireRole(['VT01']);
+        } elseif ($laTrangVanHanh) {
+            // Chỉ các vai trò nội bộ được khai báo cho route mới có quyền vào trang.
+            $vaiTro = array_intersect(['VT02', 'VT03', 'VT04', 'VT05', 'VT06'], $cauHinh['vaiTro'] ?? []);
+            $user = requireRole($vaiTro);
+            if ($user['Ma_NV'] === null || ($user['Ma_VT'] !== 'VT06' && $user['Ma_CN'] === null)) {
+                throw new AuthError('Tài khoản chưa có hồ sơ nhân viên hoặc chi nhánh phù hợp.', 403);
+            }
+        }
     }
     if (in_array($trang, ['dang-nhap', 'dang-ky'], true)) {
         $quayLai = $thamSoQuayLai(thamSo('next'));
