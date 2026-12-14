@@ -61,7 +61,7 @@ function xuLyLoaiPhong(string $action, array $query = [], array $body = []): arr
 {
     if($action==='danh-sach-cong-khai'){return danhSachLoaiPhong(boLocLuuTru($query),true);}
     if(in_array($action,['chi-tiet-cong-khai','chi-nhanh-cung-cap'],true)){$r=loaiPhongCongKhai($query);return $action==='chi-tiet-cong-khai'?$r:$r['Chi_Nhanh'];}
-    requireRole(in_array($action,['danh-sach','chi-tiet'],true)?['VT05','VT06']:['VT06']);
+    yeuCauVaiTroNhanVien(in_array($action,['danh-sach','chi-tiet'],true)?['VT05','VT06']:['VT06']);
     if($action==='danh-sach'){return danhSachLoaiPhong(boLocLuuTru($query));}
     if($action==='chi-tiet'){return layThongTinLoaiPhong(maLuuTru($query['ma_loai_phong']??null));}
     if($action==='them'){

@@ -107,11 +107,11 @@ Bên cạnh phía khách hàng, hệ thống dự kiến có khu vực dành cho
 
 Trên database thử mới tạo, nhóm có thể nạp [dữ liệu mẫu v3](database/08_Sample_Data_v3.sql) một lần. Hợp đồng tám action Auth và cách kiểm tra tài khoản bằng Workbench có trong [bàn giao xác thực](docs/API_Auth.md).
 
-Quên mật khẩu dùng HMAC-SHA256 trên schema V3 hiện có. Cấu hình `PAWNEST_RESET_SECRET`, `PAWNEST_RESET_URL` và `PAWNEST_MAIL_FROM` cùng SMTP relay theo [hướng dẫn xác thực](docs/API_Auth.md).
+Quên mật khẩu dùng HMAC-SHA256 trên schema hiện có và PHPMailer qua SMTP STARTTLS. Chạy `composer install` ở thư mục gốc để cài dependency theo lockfile, rồi cấu hình khóa HMAC, URL đặt lại mật khẩu và SMTP theo [hướng dẫn vận hành Auth](docs/Auth_Operations.md).
 
 Trên Windows có thể chạy `run.bat` tại gốc repository. Script dùng `C:\xampp\php\php.exe` nếu có, nếu không sẽ tìm `php.exe` trong PATH; MySQL vẫn phải được cài, chạy và cấu hình riêng theo bước 2–3. Script cấp thư mục session có quyền ghi trong `%TEMP%` và phục vụ `public` tại cổng 8000. Trên hệ điều hành khác dùng lệnh PHP ở bước 4.
 
-Backend F12/F14/F16/F17/F18/F19 cung cấp 49 operation dùng action tiếng Việt. Xem [bàn giao BE/minh](docs/backend/BE-minh-handover.md) và [API Contract 2.0](docs/backend/ActionNaming-v2.md). `Learn/` và `test/` là tài liệu/script thủ công cục bộ, không thuộc bản bàn giao; các đường dẫn đến chúng trong báo cáo lịch sử không phải dependency runtime. Kết quả kiểm thử đã lưu trong `docs/testing/`. Nhánh này chưa có `composer.json`/`composer.lock` và không require vendor; Composer của `BE/luong` sẽ được review khi tích hợp, không chép từ nhánh đó trong lần bàn giao này.
+Backend Minh cung cấp 49 operation dùng action tiếng Việt theo [API Contract 2.0](docs/backend/ActionNaming-v2.md). Backend Lương có 54 action và các URL tương thích theo [bàn giao đổi tên](docs/integration/luong-naming-refactor.md). Nhánh tích hợp có `composer.json` và `composer.lock`. Luồng gửi email nạp `vendor/autoload.php` khi cần. Xem [kiểm thử sau merge](docs/integration/backend-post-merge-review.md) và kết quả từng nhóm trước merge trong `docs/testing/`.
 
 <a id="phat-trien-nhom"></a>
 
@@ -119,7 +119,7 @@ Backend F12/F14/F16/F17/F18/F19 cung cấp 49 operation dùng action tiếng Vi�
 
 | Thư mục | Trách nhiệm |
 |---|---|
-| app/Config, app/Core | Kết nối PDO, PHP Session, xác thực, kiểm tra quyền và CSRF |
+| Config, app/Core | Kết nối PDO, PHP Session, xác thực, kiểm tra quyền và CSRF |
 | app/Models, app/Controllers | Truy vấn có tham số, transaction và xử lý nghiệp vụ |
 | app/Views | View PHP, layout, component dùng chung và các màn hình theo phân hệ |
 | public | Web root; index.php điều hướng trang, api/ nhận yêu cầu JSON |

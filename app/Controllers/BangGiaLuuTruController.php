@@ -5,7 +5,7 @@ require_once __DIR__ . '/LoaiPhongController.php';
 function xuLyBangGiaLuuTru(string $action, array $query = [], array $body = []): array
 {
     if($action==='danh-sach-cong-khai'){return loaiPhongCongKhai($query)['Goi_Gia'];}
-    requireRole(in_array($action,['danh-sach','chi-tiet'],true)?['VT05','VT06']:['VT06']);
+    yeuCauVaiTroNhanVien(in_array($action,['danh-sach','chi-tiet'],true)?['VT05','VT06']:['VT06']);
     if($action==='danh-sach'){return danhSachBangGiaLuuTru(boLocLuuTru($query));}
     if($action==='chi-tiet'){return layThongTinGoiLuuTru(maLuuTru($query['ma_bg']??null));}
     if($action==='them'){

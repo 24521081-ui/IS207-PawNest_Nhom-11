@@ -20,7 +20,7 @@ try {
         throw new AuthError('Sai phương thức HTTP.', 405);
     }
     if ($methods[$action] === 'POST') {
-        requireRole($action === 'cap-nhat' ? ['VT05', 'VT06'] : ['VT06']);
+        yeuCauVaiTroNhanVien($action === 'cap-nhat' ? ['VT05', 'VT06'] : ['VT06']);
         checkCsrf();
         $body = json_decode(file_get_contents('php://input'));
         if (!$body instanceof stdClass) {
