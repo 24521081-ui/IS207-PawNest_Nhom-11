@@ -187,9 +187,15 @@ function auth(mode = 'login', { standalone = false, email = '', status = '', foc
                 if (form.isConnected)
                     auth('login', { standalone, email: body.email, status: result.message, focusTab: true });
             } else {
+                if (result.data.Ma_VT !== 'VT01' && P.page === 'dang-nhap' && new URLSearchParams(location.search).has('next')) {
+                    // Router kiểm tra đích theo phiên vừa đăng nhập.
+                    location.replace(location.href);
+                    return;
+                }
+                const dashboards={VT02:'le-tan-tong-quan',VT03:'care-dashboard',VT04:'warehouse-dashboard',VT05:'branch-dashboard',VT06:'system-dashboard'};
                 location.assign(result.data.Ma_VT === 'VT01'
                     ? source.authReturn || P.url('tai-khoan')
-                    : P.url('khu-nhan-vien'));
+                    : P.url(dashboards[result.data.Ma_VT] || 'khu-nhan-vien'));
             }
         } catch (error) {
             message.textContent = error instanceof TypeError
