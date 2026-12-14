@@ -314,12 +314,24 @@ $cauHinh = $danhSachTrang[$trang] ?? null;
 require_once THU_MUC_GOC . '/app/Core/Auth.php';
 try {
     $user = currentUser();
-    if ($cauHinh && str_starts_with($cauHinh['file'], 'TaiKhoan/')) {
-        if (!$user) {
+    if ($cauHinh) {
+        $laTrangTaiKhoan = str_starts_with($cauHinh['file'], 'TaiKhoan/');
+        $fileRoute = strtolower(str_replace('\\', '/', $cauHinh['file']));
+        $laTrangVanHanh = str_starts_with($fileRoute, 'vanhanh/');
+        if (($laTrangTaiKhoan || $laTrangVanHanh) && !$user) {
             header('Location: ' . url('dang-nhap'));
             exit;
         }
-        requireRole(['VT01']);
+        if ($laTrangTaiKhoan) {
+            requireRole(['VT01']);
+        } elseif ($laTrangVanHanh) {
+            // Chỉ các vai trò nội bộ được khai báo cho route mới có quyền vào trang.
+            $vaiTro = array_intersect(['VT02', 'VT03', 'VT04', 'VT05', 'VT06'], $cauHinh['vaiTro'] ?? []);
+            $user = requireRole($vaiTro);
+            if ($user['Ma_NV'] === null || ($user['Ma_VT'] !== 'VT06' && $user['Ma_CN'] === null)) {
+                throw new AuthError('Tài khoản chưa có hồ sơ nhân viên hoặc chi nhánh phù hợp.', 403);
+            }
+        }
     }
 } catch (AuthError $e) {
     http_response_code($e->getCode());

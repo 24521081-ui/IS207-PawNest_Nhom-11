@@ -1,0 +1,117 @@
+<?php
+declare(strict_types=1);
+
+use PHPMailer\PHPMailer\Exception as MailException;
+use PHPMailer\PHPMailer\PHPMailer;
+use PHPMailer\PHPMailer\SMTP;
+
+function taoMailerDatLaiMatKhau(): PHPMailer
+{
+    $host = trim(getenv('PAWNEST_SMTP_HOST') ?: '');
+    $port = filter_var(getenv('PAWNEST_SMTP_PORT'), FILTER_VALIDATE_INT, [
+        'options' => ['min_range' => 1, 'max_range' => 65535],
+    ]);
+    $encryption = strtolower(trim(getenv('PAWNEST_SMTP_ENCRYPTION') ?: ''));
+    $username = trim(getenv('PAWNEST_SMTP_USERNAME') ?: '');
+    $password = getenv('PAWNEST_SMTP_PASSWORD');
+    $from = trim(getenv('PAWNEST_MAIL_FROM') ?: '');
+    $autoload = dirname(__DIR__, 2) . '/vendor/autoload.php';
+
+    if ((!filter_var($host, FILTER_VALIDATE_IP) &&
+            !filter_var($host, FILTER_VALIDATE_DOMAIN, FILTER_FLAG_HOSTNAME)) ||
+        $port === false || !in_array($encryption, ['starttls', 'tls'], true) ||
+        !filter_var($username, FILTER_VALIDATE_EMAIL) || $password === false || trim($password) === '' ||
+        !extension_loaded('openssl') || !is_readable($autoload)) {
+        throw new AuthError('Dịch vụ gửi email chưa được cấu hình.', 503);
+    }
+
+    require_once $autoload;
+    if (!class_exists(PHPMailer::class) || !PHPMailer::validateAddress($from)) {
+        throw new AuthError('Dịch vụ gửi email chưa được cấu hình.', 503);
+    }
+
+    $mailer = new PHPMailer(true);
+    $mailer->isSMTP();
+    $mailer->Host = $host;
+    $mailer->Port = $port;
+    $mailer->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
+    $mailer->SMTPAuth = true;
+    $mailer->Username = $username;
+    $mailer->Password = $password;
+    $mailer->SMTPDebug = SMTP::DEBUG_OFF;
+    $mailer->Timeout = 10;
+    $mailer->getSMTPInstance()->Timelimit = 10;
+    $mailer->CharSet = PHPMailer::CHARSET_UTF8;
+    $mailer->setFrom($from, 'PawNest');
+    return $mailer;
+}
+
+function ketNoiSmtpDatLaiMatKhau(PHPMailer $mailer): void
+{
+    try {
+        if (!$mailer->smtpConnect()) {
+            throw new MailException();
+        }
+    } catch (MailException) {
+        error_log('PawNest auth: reset SMTP connection, TLS or authentication failed.');
+        throw new AuthError('Dịch vụ gửi email tạm thời không khả dụng.', 503);
+    }
+}
+
+function guiEmailDatLaiMatKhau(PHPMailer $mailer, string $recipient, string $link): void
+{
+    try {
+        $mailer->addAddress($recipient);
+        $mailer->Subject = 'PawNest - Đặt lại mật khẩu';
+        $mailer->isHTML(true);
+        $escapedLink = htmlspecialchars($link, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+        $mailer->Body = <<<HTML
+            <!doctype html>
+            <html lang="vi">
+            <head>
+                <meta charset="UTF-8">
+                <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                <title>PawNest - Đặt lại mật khẩu</title>
+            </head>
+            <body style="margin:0;padding:0;background-color:#fff8eb;">
+                <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color:#fff8eb;">
+                    <tr>
+                        <td align="center" style="padding:24px 12px;">
+                            <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:560px;background-color:#ffffff;font-family:Arial,sans-serif;color:#003459;">
+                                <tr>
+                                    <td style="padding:18px 20px;background-color:#003459;color:#ffffff;font-size:22px;font-weight:bold;line-height:28px;">PawNest</td>
+                                </tr>
+                                <tr>
+                                    <td style="padding:24px 20px;font-size:16px;line-height:24px;">
+                                        <h1 style="margin:0 0 16px;font-size:24px;line-height:32px;">Đặt lại mật khẩu</h1>
+                                        <p style="margin:0 0 20px;">PawNest nhận được yêu cầu đặt lại mật khẩu cho tài khoản của bạn.</p>
+                                        <table role="presentation" cellspacing="0" cellpadding="0">
+                                            <tr>
+                                                <td style="background-color:#003459;border-radius:6px;mso-padding-alt:12px 20px;">
+                                                    <a href="{$escapedLink}" style="display:inline-block;padding:12px 20px;color:#ffffff;font-size:16px;font-weight:bold;line-height:24px;text-decoration:none;">Đặt lại mật khẩu</a>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                        <p style="margin:20px 0 12px;">Liên kết có hiệu lực trong <strong>15 phút</strong>.</p>
+                                        <p style="margin:0;">Nếu bạn không yêu cầu đặt lại mật khẩu, hãy bỏ qua email này.</p>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                </table>
+            </body>
+            </html>
+            HTML;
+        $mailer->AltBody = "PawNest nhận được yêu cầu đặt lại mật khẩu cho tài khoản của bạn.\r\n\r\n"
+            . "Để đặt lại mật khẩu, hãy mở liên kết sau:\r\n$link\r\n\r\n"
+            . "Liên kết có hiệu lực trong 15 phút.\r\n"
+            . 'Nếu bạn không yêu cầu đặt lại mật khẩu, hãy bỏ qua email này.';
+        if (!$mailer->send()) {
+            throw new MailException();
+        }
+    } catch (MailException) {
+        error_log('PawNest auth: reset SMTP delivery failed.');
+        throw new AuthError('Dịch vụ gửi email tạm thời không khả dụng.', 503);
+    }
+}
