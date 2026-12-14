@@ -1,0 +1,49 @@
+<?php
+declare(strict_types=1);
+require_once __DIR__ . '/LoaiPhong.php';
+
+function layThongTinGoiLuuTru(string $id, ?PDO $pdo = null, bool $lock = false): array
+{
+    $pdo??=database();if($lock){chiNhanhYeuCauTransaction($pdo);}
+    $q=$pdo->prepare('SELECT Ma_BG,Ma_Loai_Phong,Ten_Goi,So_Gio,Don_Gia,Dang_Hoat_Dong FROM Bang_Gia_Luu_Tru WHERE Ma_BG=?'.($lock?' FOR UPDATE':''));$q->execute([maLuuTru($id)]);$r=$q->fetch(PDO::FETCH_ASSOC);if(!$r){throw new LuuTruException('Không tìm thấy gói giá.',404);}$r['Dang_Hoat_Dong']=(bool)$r['Dang_Hoat_Dong'];return $r;
+}
+function danhSachBangGiaLuuTru(array $f = [], ?PDO $pdo = null): array
+{
+    $where=[];$params=[];foreach(['ma_loai_phong'=>'Ma_Loai_Phong','so_gio'=>'So_Gio','dang_hoat_dong'=>'Dang_Hoat_Dong'] as $k=>$col){if(isset($f[$k])){$where[]="$col=?";$params[]=is_bool($f[$k])?(int)$f[$k]:$f[$k];}}
+    $q=($pdo??database())->prepare('SELECT Ma_BG,Ma_Loai_Phong,Ten_Goi,So_Gio,Don_Gia,Dang_Hoat_Dong FROM Bang_Gia_Luu_Tru'.($where?' WHERE '.implode(' AND ',$where):'').' ORDER BY Ma_Loai_Phong,So_Gio,Ma_BG');$q->execute($params);
+    return array_map(static function(array $r):array{$r['Dang_Hoat_Dong']=(bool)$r['Dang_Hoat_Dong'];return $r;},$q->fetchAll(PDO::FETCH_ASSOC));
+}
+function layBangGiaTheoLoaiPhong(string $id, bool $activeOnly = true, ?PDO $pdo = null): array
+{
+    $pdo??=database();layThongTinLoaiPhong($id,$pdo);$f=['ma_loai_phong'=>$id];if($activeOnly){$f['dang_hoat_dong']=true;}return danhSachBangGiaLuuTru($f,$pdo);
+}
+function layGiaTheoGio(string $id, ?PDO $pdo = null): array
+{
+    $rows=danhSachBangGiaLuuTru(['ma_loai_phong'=>maLuuTru($id),'so_gio'=>1,'dang_hoat_dong'=>true],$pdo);
+    if(!$rows || donViNhoLuuTru($rows[0]['Don_Gia'])<=0){throw new LuuTruException('Loại phòng chưa có gói 1 giờ hợp lệ đang áp dụng.',409);}return $rows[0];
+}
+function kiemTraGoiGiaHopLe(array $price, string $typeId): bool
+{
+    return $price['Ma_Loai_Phong']===$typeId && $price['Dang_Hoat_Dong'] && in_array($price['So_Gio'],[1,24,72,168],true) && donViNhoLuuTru($price['Don_Gia'])>0;
+}
+function kiemTraGoiGiaDaDuocSuDung(string $id, ?PDO $pdo = null): bool
+{
+    $q=($pdo??database())->prepare('SELECT 1 FROM CT_Dat_Phong WHERE Ma_BG=? LIMIT 1');$q->execute([maLuuTru($id)]);return (bool)$q->fetchColumn();
+}
+function kiemTraTrungGoiGia(string $typeId, int $hours, ?string $exclude, PDO $pdo): void
+{
+    $q=$pdo->prepare('SELECT Ma_BG FROM Bang_Gia_Luu_Tru WHERE Ma_Loai_Phong=? AND So_Gio=?');$q->execute([$typeId,$hours]);$id=$q->fetchColumn();if($id!==false && $id!==$exclude){throw new LuuTruException('Gói cùng số giờ đã tồn tại, hãy chỉnh sửa hoặc kích hoạt lại.',409);}
+}
+function canhBaoBangGiaLuuTru(string $typeId, PDO $pdo): array
+{
+    $all=danhSachBangGiaLuuTru(['ma_loai_phong'=>$typeId],$pdo);$active=array_values(array_filter($all,static fn($r)=>$r['Dang_Hoat_Dong'] && in_array($r['So_Gio'],[1,24,72,168],true)));$warnings=[];
+    if(!array_filter($active,static fn($r)=>$r['So_Gio']===1 && donViNhoLuuTru($r['Don_Gia'])>0)){$warnings[]=['code'=>'MISSING_HOURLY_RATE','message'=>'Thiếu gói 1 giờ đang áp dụng; loại phòng chưa đủ điều kiện công khai.'];}
+    for($i=0;$i<count($active);$i++){for($j=$i+1;$j<count($active);$j++){
+        // Giá cents * số giờ <= 999999999999999 * 168, an toàn PHP 64-bit, không float.
+        if(donViNhoLuuTru($active[$j]['Don_Gia'])*$active[$i]['So_Gio']>donViNhoLuuTru($active[$i]['Don_Gia'])*$active[$j]['So_Gio']){$warnings[]=['code'=>'HIGHER_HOURLY_AVERAGE','Ma_BG_Ngan'=>$active[$i]['Ma_BG'],'Ma_BG_Dai'=>$active[$j]['Ma_BG'],'message'=>'Giá bình quân gói dài cao hơn gói ngắn.'];}
+    }}return $warnings;
+}
+function themGoiGiaLuuTru(array $input, PDO $pdo): string
+{
+    chiNhanhYeuCauTransaction($pdo);kiemTraTrungGoiGia($input['Ma_Loai_Phong'],$input['So_Gio'],null,$pdo);$id=sinhMaLuuTru('price',$pdo);$pdo->prepare('INSERT INTO Bang_Gia_Luu_Tru (Ma_BG,Ma_Loai_Phong,Ten_Goi,So_Gio,Don_Gia) VALUES (?,?,?,?,?)')->execute([$id,$input['Ma_Loai_Phong'],$input['Ten_Goi'],$input['So_Gio'],$input['Don_Gia']]);return $id;
+}

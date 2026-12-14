@@ -1,0 +1,2781 @@
+{
+    "task": "F14",
+    "tested_at": "2026-12-12T01:00:36+07:00",
+    "base": "main@7b16000",
+    "environment": {
+        "live": {
+            "version": "8.4.11",
+            "db": "paw_nest",
+            "port": 3306,
+            "charset": "utf8mb4"
+        },
+        "live_schema": {
+            "Chi_Nhanh": "CREATE TABLE `chi_nhanh` (\n  `Ma_CN` varchar(20) NOT NULL,\n  `Ten_CN` varchar(100) NOT NULL,\n  `Dia_Chi` varchar(255) NOT NULL,\n  `SDT` varchar(20) DEFAULT NULL,\n  `Email` varchar(254) DEFAULT NULL,\n  `Trang_Thai` enum('Hoạt Động','Ngừng Hoạt Động') NOT NULL DEFAULT 'Hoạt Động',\n  `Ngay_Tao` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,\n  `Ngay_Cap_Nhat` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,\n  `Phuong_Xa` varchar(100) NOT NULL,\n  `Tinh_Thanh` varchar(100) NOT NULL,\n  PRIMARY KEY (`Ma_CN`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci",
+            "Kho": "CREATE TABLE `kho` (\n  `Ma_Kho` varchar(20) NOT NULL,\n  `Ma_CN` varchar(20) NOT NULL,\n  `Ten_Kho` varchar(100) NOT NULL,\n  `Trang_Thai` enum('Hoạt Động','Ngừng Hoạt Động') NOT NULL DEFAULT 'Hoạt Động',\n  PRIMARY KEY (`Ma_Kho`),\n  UNIQUE KEY `Ma_CN` (`Ma_CN`),\n  CONSTRAINT `kho_ibfk_1` FOREIGN KEY (`Ma_CN`) REFERENCES `chi_nhanh` (`Ma_CN`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci",
+            "San_Pham": "CREATE TABLE `san_pham` (\n  `Ma_SP` varchar(20) NOT NULL,\n  `Ma_DM_SP` varchar(20) NOT NULL,\n  `Ten_SP` varchar(150) NOT NULL,\n  `Loai_SP` enum('Bán Hàng','Vật Tư','Cả Hai') NOT NULL,\n  `Don_Vi_Tinh` varchar(30) NOT NULL,\n  `Mo_Ta` text,\n  `Duong_Dan_Anh` varchar(500) DEFAULT NULL,\n  `Trang_Thai` enum('Hoạt Động','Ngừng Hoạt Động') NOT NULL DEFAULT 'Hoạt Động',\n  `Ngay_Tao` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,\n  `Ngay_Cap_Nhat` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,\n  PRIMARY KEY (`Ma_SP`),\n  KEY `Ma_DM_SP` (`Ma_DM_SP`),\n  CONSTRAINT `san_pham_ibfk_1` FOREIGN KEY (`Ma_DM_SP`) REFERENCES `danh_muc_san_pham` (`Ma_DM_SP`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci",
+            "Phien_Ban_SP": "CREATE TABLE `phien_ban_sp` (\n  `Ma_SKU` varchar(20) NOT NULL,\n  `Ma_SP` varchar(20) NOT NULL,\n  `Ten_Phan_Loai` varchar(100) NOT NULL,\n  `Kich_Thuoc` varchar(50) DEFAULT NULL,\n  `Mau_Sac` varchar(50) DEFAULT NULL,\n  `Gia_Ban` decimal(15,2) NOT NULL,\n  `Gia_Von_Tham_Chieu` decimal(15,2) DEFAULT NULL,\n  `Trang_Thai` enum('Hoạt Động','Ngừng Hoạt Động') NOT NULL DEFAULT 'Hoạt Động',\n  `Duong_Dan_Anh` varchar(500) DEFAULT NULL,\n  PRIMARY KEY (`Ma_SKU`),\n  KEY `Ma_SP` (`Ma_SP`),\n  CONSTRAINT `phien_ban_sp_ibfk_1` FOREIGN KEY (`Ma_SP`) REFERENCES `san_pham` (`Ma_SP`),\n  CONSTRAINT `phien_ban_sp_chk_1` CHECK (((`Gia_Ban` >= 0) and (`Gia_Von_Tham_Chieu` >= 0)))\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci",
+            "Ton_Kho": "CREATE TABLE `ton_kho` (\n  `Ma_Kho` varchar(20) NOT NULL,\n  `Ma_SKU` varchar(20) NOT NULL,\n  `SL_Ton_Thuc_Te` decimal(16,3) NOT NULL DEFAULT '0.000',\n  `SL_Giu_Cho` decimal(16,3) NOT NULL DEFAULT '0.000',\n  `Dinh_Muc_Ton_Toi_Thieu` decimal(16,3) NOT NULL DEFAULT '0.000',\n  `SL_Kha_Dung` decimal(16,3) GENERATED ALWAYS AS ((`SL_Ton_Thuc_Te` - `SL_Giu_Cho`)) STORED,\n  `Ngay_Cap_Nhat` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,\n  `Gia_Von_Binh_Quan` decimal(15,2) NOT NULL DEFAULT '0.00',\n  PRIMARY KEY (`Ma_Kho`,`Ma_SKU`),\n  KEY `Ma_SKU` (`Ma_SKU`),\n  CONSTRAINT `ton_kho_ibfk_1` FOREIGN KEY (`Ma_Kho`) REFERENCES `kho` (`Ma_Kho`),\n  CONSTRAINT `ton_kho_ibfk_2` FOREIGN KEY (`Ma_SKU`) REFERENCES `phien_ban_sp` (`Ma_SKU`),\n  CONSTRAINT `ton_kho_chk_1` CHECK (((`SL_Ton_Thuc_Te` >= `SL_Giu_Cho`) and (`SL_Giu_Cho` >= 0) and (`Dinh_Muc_Ton_Toi_Thieu` >= 0)))\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+        },
+        "live_example_sku": "SKU011",
+        "live_model": [
+            {
+                "Ma_CN": "CN01",
+                "Ten_CN": "PawNest Thảo Điền",
+                "SL_Kha_Dung": "30.000"
+            },
+            {
+                "Ma_CN": "CN02",
+                "Ten_CN": "PawNest Phú Nhuận",
+                "SL_Kha_Dung": "3.000"
+            },
+            {
+                "Ma_CN": "CN03",
+                "Ten_CN": "PawNest Quận 7",
+                "SL_Kha_Dung": "0.000"
+            },
+            {
+                "Ma_CN": "CN04",
+                "Ten_CN": "PawNest Bình Thạnh",
+                "SL_Kha_Dung": "15.000"
+            }
+        ],
+        "live_read_status": "PASSED",
+        "schema_matches_official": {
+            "Chi_Nhanh": true,
+            "Kho": true,
+            "San_Pham": true,
+            "Phien_Ban_SP": true,
+            "Ton_Kho": true
+        },
+        "test": {
+            "php": "8.2.12",
+            "mysql": "8.4.11",
+            "tables": 46,
+            "application_privileges": "SELECT only",
+            "mysql_port": 54947,
+            "http_port": 49936
+        }
+    },
+    "source_sha256": {
+        "Config\/database.php": "f6adca5214290a9532530ccce2a31e2349b03241114bcd79a2de464f0ef9141a",
+        "app\/Core\/Auth.php": "b360c82460e22808bb53dee11332f20cba1138b4e971175c82df46866ac974a1",
+        "app\/Models\/TaiKhoan.php": "bbd5b6bad414191afca6c48354db93a6885bf686d1e911377af81126ee03fb17",
+        "app\/Controllers\/AuthController.php": "cb890287714abc286a131cb416a87bb0b79a5475fe0f31452da578960870e67c",
+        "public\/api\/auth.php": "f567f6f51c8c3626abbf608161ce8f880e5ac23835cbaf4223664103915d1f53",
+        "app\/Models\/ChiNhanh.php": "d3e72261dc2f020e5d0726f921de882287815b38c9c1b7bd4427fa2ebc509a81",
+        "app\/Controllers\/ChiNhanhController.php": "435299ace576f966906c4e249efada7b0678f649b9bae9e0ced3c1f08b6e01c9",
+        "public\/api\/chi-nhanh.php": "dfc7150c8b365a575d5d2359e9f902b18bec75a1504d61f43c8ce1e774f40a7c",
+        "app\/Models\/TonKho.php": "06488882f484ae2963c9b812cbddc6bab8766b9234bc38fc4cd7c2a7be4f208e",
+        "app\/Controllers\/TonKhoController.php": "9b8fca831acdba1c48f7d00c8d6b49ae9f4a173c36755c4c5c34058262cef7d2",
+        "public\/api\/ton-kho.php": "dd59504a43bbf2aafdbcbd3dfa90a1ae2d664f3c32b185a0cfa5857b0f28e36f",
+        "test\/F14.php": "c5d0e25246008293b5fe87780dfd9cfdcda41043b81862067590e84934c92548",
+        "test\/F14_cases.php": "d7591e7e967abe36376d8868d8ca2f4bd42652a5ed4d1682c2ca8dd40b62f1a8",
+        "database\/01_Tables.sql": "b2e532ec507c4141504a79077230b4e4b626b91d4bcba92df048d9137cfabe2f"
+    },
+    "implementation": "IMPLEMENTED",
+    "integration": "NOT_TESTED",
+    "cases": {
+        "BATCH-50-AND-QUERY-COUNT": {
+            "status": "PASSED",
+            "evidence": {
+                "unique_skus": 50,
+                "select_queries": 4,
+                "duplicate_60_entries": 1
+            }
+        },
+        "COLLATION-ALIASES": {
+            "status": "PASSED",
+            "evidence": {
+                "Ma_CN": "CN01",
+                "Danh_Sach_SKU": [
+                    {
+                        "Ma_SKU": "SKU01",
+                        "SL_Kha_Dung": "25.000"
+                    }
+                ]
+            }
+        },
+        "EMPTY-BRANCHES": {
+            "status": "PASSED",
+            "evidence": {
+                "Ma_SKU": "SKU01",
+                "Chi_Nhanh": []
+            }
+        },
+        "LIVE-NO-WRITES": {
+            "status": "PASSED",
+            "evidence": {
+                "before": {
+                    "bang_gia_luu_tru": {
+                        "count": 12,
+                        "sha256": "40dcad6348bd44fc8ae223cf5c15e4e8b78fcd8d2b2429669bf41937520be0b2"
+                    },
+                    "bien_dong_tk": {
+                        "count": 197,
+                        "sha256": "531864e50f0942f46382018c68a9442cbeb5490945d5c3886c775144523cdc3c"
+                    },
+                    "chi_nhanh": {
+                        "count": 4,
+                        "sha256": "82bb836cf53e46b36ebe1b88ca4e18583dbce4af010587fc64339036adbf65c0"
+                    },
+                    "chien_dich_qg": {
+                        "count": 1,
+                        "sha256": "22b49ec39760867d415d74af0751c65ed88aa3b4b77d470c66cb50faf43ba8a1"
+                    },
+                    "ct_dat_dv": {
+                        "count": 3,
+                        "sha256": "85b1865390f6f07cc15f15634b91da7cbcfa7e566d260466ac6361a03e2620a8"
+                    },
+                    "ct_dat_phong": {
+                        "count": 3,
+                        "sha256": "294af9d558f32e41a2f83584d595f8ef48aaefdb0f8f1cf119ff516ce76edee7"
+                    },
+                    "ct_don_hang": {
+                        "count": 7,
+                        "sha256": "338e0d996f65965d94cd234fd2e9682faf19b5f4e20cdf23cf7d86e67dba5cd4"
+                    },
+                    "ct_gio_hang": {
+                        "count": 10,
+                        "sha256": "c0fc62c6be744d3f3a4c2884c0ffa0594d49e4d8324c71458c99daf417a35063"
+                    },
+                    "ct_kiem_ke": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "ct_pnh": {
+                        "count": 187,
+                        "sha256": "d1c95850db5cbf046e07b05605f4fb38303bdbd2eb144b7ea84047f90c8a46ad"
+                    },
+                    "ct_tc_dat_phong": {
+                        "count": 3,
+                        "sha256": "cd1c886c18b6c4ee99e098121d9b9c4f06f5a0fc80722ce750129e4ae5ab4f68"
+                    },
+                    "ct_tra_hang": {
+                        "count": 1,
+                        "sha256": "e5e31aa9427b4b0368380af861dd1cf2e497eed66168dabda12f74eafa0dc16b"
+                    },
+                    "cthd": {
+                        "count": 7,
+                        "sha256": "10b54f3f63aaacc5f1b8162e438452d82c676de04c3aaf1d68fb4a30d46a877c"
+                    },
+                    "danh_muc_dich_vu": {
+                        "count": 3,
+                        "sha256": "4caea1d85b181ca2a9f20a7d6c311da541cbac87177c848cad9c3749a62eb47b"
+                    },
+                    "danh_muc_san_pham": {
+                        "count": 6,
+                        "sha256": "52b778bb0cd7b000b55d37705c95ee6ad0cc75a74eb702095c286392e8eaaadb"
+                    },
+                    "dat_lich": {
+                        "count": 5,
+                        "sha256": "ede59720a536ff09ec2f8d25721adee2dcab803c3fe6a40a9ff5d2f8916ee1eb"
+                    },
+                    "dia_chi_kh": {
+                        "count": 20,
+                        "sha256": "1d2d55909d2b818bb37d669f73facdaf5e717faf88746eb9f7300db25573c664"
+                    },
+                    "dich_vu": {
+                        "count": 6,
+                        "sha256": "7e2718216ea688972b78346c31d1637b34b80ee6942e381e8db5e6b654380f66"
+                    },
+                    "dich_vu_chi_nhanh": {
+                        "count": 24,
+                        "sha256": "26c07d925d0463ccd07414149d9624b9497a7ae99906331d3ad6c47c6ef1aa11"
+                    },
+                    "dinh_muc_vat_tu_dv": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "don_hang": {
+                        "count": 7,
+                        "sha256": "a0eb16a2e66446dce79c1d649394878fae9ae1d4a110594e5c6b09bfc49eb1d7"
+                    },
+                    "don_vi_nhan_qg": {
+                        "count": 1,
+                        "sha256": "0e4d20a7271954f1af1ccce93fcaa2991552d10fc3f500844a366d14be94fc1b"
+                    },
+                    "gio_hang": {
+                        "count": 10,
+                        "sha256": "d218e90dad3eceb99f3f3c75818ed380c061e4024f663e6dc98d2901e00c85da"
+                    },
+                    "hao_hut_vat_tu": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "hoa_don": {
+                        "count": 4,
+                        "sha256": "823e8aea981443a8f04dac5ee901a58f2b04a7c97721cce413e9a223fa70d8f9"
+                    },
+                    "khach_hang": {
+                        "count": 10,
+                        "sha256": "4ea576684391ef923a16defd8bd3786c1b75ff8cdbc9b5e6bdcac3a3642ef486"
+                    },
+                    "kho": {
+                        "count": 4,
+                        "sha256": "25846904c7a77c694244940ab331bd30ddcb6abbf181311b002b92877b8a8586"
+                    },
+                    "loai_phong": {
+                        "count": 3,
+                        "sha256": "fbe40f6db3d07719db7944816ace468921bf75620890437ee9c0621027a2b078"
+                    },
+                    "nhan_vien": {
+                        "count": 18,
+                        "sha256": "f681245251a8f0118fda669d99d3a13a54a6e67713fcffd420d9411afdfc3929"
+                    },
+                    "nhat_ky_luu_tru": {
+                        "count": 1,
+                        "sha256": "849284ee15a9c16d7546811e8317cc1d06e7190bfa605c963dd4b83adae2b44a"
+                    },
+                    "pc_dv": {
+                        "count": 1,
+                        "sha256": "33331ac37559001d10dddd96bb20df7a2c153f58ed4f25a1d8100456f969bb3d"
+                    },
+                    "phien_ban_sp": {
+                        "count": 44,
+                        "sha256": "ec61e94d4e5f90b94fddc2aa3e48d61d74a87f064ce2a3d3fe85b085e6ddbcef"
+                    },
+                    "phieu_kiem_ke": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "phieu_nh": {
+                        "count": 8,
+                        "sha256": "2f770df18db089659590ed17a738e93b64026e77444cda8ce2e8f26af8f814f9"
+                    },
+                    "phong": {
+                        "count": 24,
+                        "sha256": "8f77905b61e2edc9a8efecd0d9d590289dfe6d9a7d6d9552b9de150c1b817d7e"
+                    },
+                    "phu_thu_dat_lich": {
+                        "count": 1,
+                        "sha256": "99305c6ff746981b361585f2f637c2dea2890b534f3c5a272b3331c1ee0c8d5b"
+                    },
+                    "phuong_thuc_giao": {
+                        "count": 3,
+                        "sha256": "c38bb62d60fc1872808ea54a3355b2b44ccb4b5aaa1cb07921fdb89de019a681"
+                    },
+                    "quyen_gop": {
+                        "count": 2,
+                        "sha256": "57cef2b16e63d9aaea420bbf1e9d511effb7506c6cd2c4cf5a042dc3a9a6b90b"
+                    },
+                    "san_pham": {
+                        "count": 24,
+                        "sha256": "810ac88daf5eaba5e4869797cdffcd7b84b336f6a6fe3d8faea672d87555158e"
+                    },
+                    "tai_khoan": {
+                        "count": 28,
+                        "sha256": "3c0f3908fda6a842d4b57bc1a34447b113876d5e34515fa15a6a413049116307"
+                    },
+                    "thanh_toan": {
+                        "count": 9,
+                        "sha256": "51eb57cd7132bb265af4f0da96a87e5c87fa8738f0b9a38aebe2fba07d733de4"
+                    },
+                    "thu_cung": {
+                        "count": 25,
+                        "sha256": "7061b94297b5bd03801ede7bcc4a42900d962e011b42fce07e50d2414af184e1"
+                    },
+                    "ton_kho": {
+                        "count": 176,
+                        "sha256": "db4f9c9bf3cb8d9670665bd3b00d96738e57132249030ce34a488b7059916294"
+                    },
+                    "tra_hang": {
+                        "count": 1,
+                        "sha256": "a9137cf31b1beeb5b5a1ef9c7232c06235794376e04b51b55c125ee00451a4a0"
+                    },
+                    "vai_tro": {
+                        "count": 6,
+                        "sha256": "0929a78d4bb1c6affb561125b39bbfede11c330283ac59d366e1e3c5738d096d"
+                    },
+                    "voucher": {
+                        "count": 4,
+                        "sha256": "cf18fb787ea4043c017edb1c4775a2abfa4f5367d09e8e80ad4bee76aa058529"
+                    },
+                    "vw_bien_loi_nhuan_sku": {
+                        "count": 175,
+                        "sha256": "4d0a303a0332b2bf6dfe58ad614656ed8bc2c8dc7778b68cdf94bb478a122a91"
+                    },
+                    "vw_canh_bao_ton_kho": {
+                        "count": 2,
+                        "sha256": "969e588efea4196c2abf8cb2b2359eef96bcbc57a55da3cc34fb2a2449ad52d4"
+                    },
+                    "vw_doanh_thu_ban_hang": {
+                        "count": 2,
+                        "sha256": "933d34fd11e47787a1ba04e40cbc5e90d7bec35acbd4374956c4ffce5efc6203"
+                    },
+                    "vw_doanh_thu_dich_vu": {
+                        "count": 2,
+                        "sha256": "c3b96f0dd447b7d02a09268c1fe4a89ef147a7b950b0a9396431aaf7a90b8b89"
+                    },
+                    "vw_lai_gop_ban_hang": {
+                        "count": 2,
+                        "sha256": "782cd95296f790abd61faf928a9f21d4f2db2cc0772db22c76783eed7060ddb4"
+                    },
+                    "vw_luong_hien_tai": {
+                        "count": 5,
+                        "sha256": "792ad966367e996bab9cc0986b3544086b50cfbc4e742672ff09ea5cb8e70ab0"
+                    },
+                    "vw_thu_cung_dang_luu_tru": {
+                        "count": 1,
+                        "sha256": "5728e5c161141c2395b5d327d834e95b17e2254d196b540bfe7f40ecd59bc84f"
+                    },
+                    "vw_tien_do_chien_dich_qg": {
+                        "count": 1,
+                        "sha256": "22c69229466b75815f51c1805a85d4892d9f539ce8e09053913f793177698285"
+                    },
+                    "vw_ton_kho_chi_nhanh": {
+                        "count": 176,
+                        "sha256": "44a657e0a9af89b8f9b4bea81609fec90d5ed95f3926b97a0c1eb4b19ebb17c7"
+                    },
+                    "vw_tong_hop_hoa_don": {
+                        "count": 4,
+                        "sha256": "519af537e39fb92b495ffc6e1d5b486ac5903269cfe0d9425d4da0e09a6d9666"
+                    }
+                },
+                "after": {
+                    "bang_gia_luu_tru": {
+                        "count": 12,
+                        "sha256": "40dcad6348bd44fc8ae223cf5c15e4e8b78fcd8d2b2429669bf41937520be0b2"
+                    },
+                    "bien_dong_tk": {
+                        "count": 197,
+                        "sha256": "531864e50f0942f46382018c68a9442cbeb5490945d5c3886c775144523cdc3c"
+                    },
+                    "chi_nhanh": {
+                        "count": 4,
+                        "sha256": "82bb836cf53e46b36ebe1b88ca4e18583dbce4af010587fc64339036adbf65c0"
+                    },
+                    "chien_dich_qg": {
+                        "count": 1,
+                        "sha256": "22b49ec39760867d415d74af0751c65ed88aa3b4b77d470c66cb50faf43ba8a1"
+                    },
+                    "ct_dat_dv": {
+                        "count": 3,
+                        "sha256": "85b1865390f6f07cc15f15634b91da7cbcfa7e566d260466ac6361a03e2620a8"
+                    },
+                    "ct_dat_phong": {
+                        "count": 3,
+                        "sha256": "294af9d558f32e41a2f83584d595f8ef48aaefdb0f8f1cf119ff516ce76edee7"
+                    },
+                    "ct_don_hang": {
+                        "count": 7,
+                        "sha256": "338e0d996f65965d94cd234fd2e9682faf19b5f4e20cdf23cf7d86e67dba5cd4"
+                    },
+                    "ct_gio_hang": {
+                        "count": 10,
+                        "sha256": "c0fc62c6be744d3f3a4c2884c0ffa0594d49e4d8324c71458c99daf417a35063"
+                    },
+                    "ct_kiem_ke": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "ct_pnh": {
+                        "count": 187,
+                        "sha256": "d1c95850db5cbf046e07b05605f4fb38303bdbd2eb144b7ea84047f90c8a46ad"
+                    },
+                    "ct_tc_dat_phong": {
+                        "count": 3,
+                        "sha256": "cd1c886c18b6c4ee99e098121d9b9c4f06f5a0fc80722ce750129e4ae5ab4f68"
+                    },
+                    "ct_tra_hang": {
+                        "count": 1,
+                        "sha256": "e5e31aa9427b4b0368380af861dd1cf2e497eed66168dabda12f74eafa0dc16b"
+                    },
+                    "cthd": {
+                        "count": 7,
+                        "sha256": "10b54f3f63aaacc5f1b8162e438452d82c676de04c3aaf1d68fb4a30d46a877c"
+                    },
+                    "danh_muc_dich_vu": {
+                        "count": 3,
+                        "sha256": "4caea1d85b181ca2a9f20a7d6c311da541cbac87177c848cad9c3749a62eb47b"
+                    },
+                    "danh_muc_san_pham": {
+                        "count": 6,
+                        "sha256": "52b778bb0cd7b000b55d37705c95ee6ad0cc75a74eb702095c286392e8eaaadb"
+                    },
+                    "dat_lich": {
+                        "count": 5,
+                        "sha256": "ede59720a536ff09ec2f8d25721adee2dcab803c3fe6a40a9ff5d2f8916ee1eb"
+                    },
+                    "dia_chi_kh": {
+                        "count": 20,
+                        "sha256": "1d2d55909d2b818bb37d669f73facdaf5e717faf88746eb9f7300db25573c664"
+                    },
+                    "dich_vu": {
+                        "count": 6,
+                        "sha256": "7e2718216ea688972b78346c31d1637b34b80ee6942e381e8db5e6b654380f66"
+                    },
+                    "dich_vu_chi_nhanh": {
+                        "count": 24,
+                        "sha256": "26c07d925d0463ccd07414149d9624b9497a7ae99906331d3ad6c47c6ef1aa11"
+                    },
+                    "dinh_muc_vat_tu_dv": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "don_hang": {
+                        "count": 7,
+                        "sha256": "a0eb16a2e66446dce79c1d649394878fae9ae1d4a110594e5c6b09bfc49eb1d7"
+                    },
+                    "don_vi_nhan_qg": {
+                        "count": 1,
+                        "sha256": "0e4d20a7271954f1af1ccce93fcaa2991552d10fc3f500844a366d14be94fc1b"
+                    },
+                    "gio_hang": {
+                        "count": 10,
+                        "sha256": "d218e90dad3eceb99f3f3c75818ed380c061e4024f663e6dc98d2901e00c85da"
+                    },
+                    "hao_hut_vat_tu": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "hoa_don": {
+                        "count": 4,
+                        "sha256": "823e8aea981443a8f04dac5ee901a58f2b04a7c97721cce413e9a223fa70d8f9"
+                    },
+                    "khach_hang": {
+                        "count": 10,
+                        "sha256": "4ea576684391ef923a16defd8bd3786c1b75ff8cdbc9b5e6bdcac3a3642ef486"
+                    },
+                    "kho": {
+                        "count": 4,
+                        "sha256": "25846904c7a77c694244940ab331bd30ddcb6abbf181311b002b92877b8a8586"
+                    },
+                    "loai_phong": {
+                        "count": 3,
+                        "sha256": "fbe40f6db3d07719db7944816ace468921bf75620890437ee9c0621027a2b078"
+                    },
+                    "nhan_vien": {
+                        "count": 18,
+                        "sha256": "f681245251a8f0118fda669d99d3a13a54a6e67713fcffd420d9411afdfc3929"
+                    },
+                    "nhat_ky_luu_tru": {
+                        "count": 1,
+                        "sha256": "849284ee15a9c16d7546811e8317cc1d06e7190bfa605c963dd4b83adae2b44a"
+                    },
+                    "pc_dv": {
+                        "count": 1,
+                        "sha256": "33331ac37559001d10dddd96bb20df7a2c153f58ed4f25a1d8100456f969bb3d"
+                    },
+                    "phien_ban_sp": {
+                        "count": 44,
+                        "sha256": "ec61e94d4e5f90b94fddc2aa3e48d61d74a87f064ce2a3d3fe85b085e6ddbcef"
+                    },
+                    "phieu_kiem_ke": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "phieu_nh": {
+                        "count": 8,
+                        "sha256": "2f770df18db089659590ed17a738e93b64026e77444cda8ce2e8f26af8f814f9"
+                    },
+                    "phong": {
+                        "count": 24,
+                        "sha256": "8f77905b61e2edc9a8efecd0d9d590289dfe6d9a7d6d9552b9de150c1b817d7e"
+                    },
+                    "phu_thu_dat_lich": {
+                        "count": 1,
+                        "sha256": "99305c6ff746981b361585f2f637c2dea2890b534f3c5a272b3331c1ee0c8d5b"
+                    },
+                    "phuong_thuc_giao": {
+                        "count": 3,
+                        "sha256": "c38bb62d60fc1872808ea54a3355b2b44ccb4b5aaa1cb07921fdb89de019a681"
+                    },
+                    "quyen_gop": {
+                        "count": 2,
+                        "sha256": "57cef2b16e63d9aaea420bbf1e9d511effb7506c6cd2c4cf5a042dc3a9a6b90b"
+                    },
+                    "san_pham": {
+                        "count": 24,
+                        "sha256": "810ac88daf5eaba5e4869797cdffcd7b84b336f6a6fe3d8faea672d87555158e"
+                    },
+                    "tai_khoan": {
+                        "count": 28,
+                        "sha256": "3c0f3908fda6a842d4b57bc1a34447b113876d5e34515fa15a6a413049116307"
+                    },
+                    "thanh_toan": {
+                        "count": 9,
+                        "sha256": "51eb57cd7132bb265af4f0da96a87e5c87fa8738f0b9a38aebe2fba07d733de4"
+                    },
+                    "thu_cung": {
+                        "count": 25,
+                        "sha256": "7061b94297b5bd03801ede7bcc4a42900d962e011b42fce07e50d2414af184e1"
+                    },
+                    "ton_kho": {
+                        "count": 176,
+                        "sha256": "db4f9c9bf3cb8d9670665bd3b00d96738e57132249030ce34a488b7059916294"
+                    },
+                    "tra_hang": {
+                        "count": 1,
+                        "sha256": "a9137cf31b1beeb5b5a1ef9c7232c06235794376e04b51b55c125ee00451a4a0"
+                    },
+                    "vai_tro": {
+                        "count": 6,
+                        "sha256": "0929a78d4bb1c6affb561125b39bbfede11c330283ac59d366e1e3c5738d096d"
+                    },
+                    "voucher": {
+                        "count": 4,
+                        "sha256": "cf18fb787ea4043c017edb1c4775a2abfa4f5367d09e8e80ad4bee76aa058529"
+                    },
+                    "vw_bien_loi_nhuan_sku": {
+                        "count": 175,
+                        "sha256": "4d0a303a0332b2bf6dfe58ad614656ed8bc2c8dc7778b68cdf94bb478a122a91"
+                    },
+                    "vw_canh_bao_ton_kho": {
+                        "count": 2,
+                        "sha256": "969e588efea4196c2abf8cb2b2359eef96bcbc57a55da3cc34fb2a2449ad52d4"
+                    },
+                    "vw_doanh_thu_ban_hang": {
+                        "count": 2,
+                        "sha256": "933d34fd11e47787a1ba04e40cbc5e90d7bec35acbd4374956c4ffce5efc6203"
+                    },
+                    "vw_doanh_thu_dich_vu": {
+                        "count": 2,
+                        "sha256": "c3b96f0dd447b7d02a09268c1fe4a89ef147a7b950b0a9396431aaf7a90b8b89"
+                    },
+                    "vw_lai_gop_ban_hang": {
+                        "count": 2,
+                        "sha256": "782cd95296f790abd61faf928a9f21d4f2db2cc0772db22c76783eed7060ddb4"
+                    },
+                    "vw_luong_hien_tai": {
+                        "count": 5,
+                        "sha256": "792ad966367e996bab9cc0986b3544086b50cfbc4e742672ff09ea5cb8e70ab0"
+                    },
+                    "vw_thu_cung_dang_luu_tru": {
+                        "count": 1,
+                        "sha256": "5728e5c161141c2395b5d327d834e95b17e2254d196b540bfe7f40ecd59bc84f"
+                    },
+                    "vw_tien_do_chien_dich_qg": {
+                        "count": 1,
+                        "sha256": "22c69229466b75815f51c1805a85d4892d9f539ce8e09053913f793177698285"
+                    },
+                    "vw_ton_kho_chi_nhanh": {
+                        "count": 176,
+                        "sha256": "44a657e0a9af89b8f9b4bea81609fec90d5ed95f3926b97a0c1eb4b19ebb17c7"
+                    },
+                    "vw_tong_hop_hoa_don": {
+                        "count": 4,
+                        "sha256": "519af537e39fb92b495ffc6e1d5b486ac5903269cfe0d9425d4da0e09a6d9666"
+                    }
+                }
+            }
+        },
+        "PROTECTED-FILES": {
+            "status": "PASSED",
+            "evidence": {
+                "app\/Models\/ChiNhanh.php": "d3e72261dc2f020e5d0726f921de882287815b38c9c1b7bd4427fa2ebc509a81",
+                "app\/Controllers\/ChiNhanhController.php": "435299ace576f966906c4e249efada7b0678f649b9bae9e0ced3c1f08b6e01c9",
+                "public\/api\/chi-nhanh.php": "dfc7150c8b365a575d5d2359e9f902b18bec75a1504d61f43c8ce1e774f40a7c",
+                "test\/F12_01_01.php": "b73350007aa7b5c5dc40033b3066a6ae5750dd2e0a703e4cf02a1227755d30a9",
+                "test\/F12_cases.php": "2fec3055a6c9959ca207c444b2897fcac95918c425dbc41dbb55a2f94e941c31",
+                "docs\/testing\/F12-results.json": "0911ac9de1cb781095b1fff73ad80c8af5398bb6f1efc1fa25be41b8c497fa41",
+                "app\/Core\/Auth.php": "b360c82460e22808bb53dee11332f20cba1138b4e971175c82df46866ac974a1",
+                "config\/database.php": "f6adca5214290a9532530ccce2a31e2349b03241114bcd79a2de464f0ef9141a",
+                "database\/01_Tables.sql": "b2e532ec507c4141504a79077230b4e4b626b91d4bcba92df048d9137cfabe2f"
+            }
+        },
+        "TC14-01": {
+            "status": "PASSED",
+            "evidence": {
+                "Ma_SKU": "SKU01",
+                "Ma_CN": "CN01",
+                "SL_Kha_Dung": "25.000"
+            },
+            "goal": "Single availability",
+            "input": {
+                "ma_sku": "SKU01",
+                "ma_cn": "CN01"
+            },
+            "expected": "25.000",
+            "actual": {
+                "Ma_SKU": "SKU01",
+                "Ma_CN": "CN01",
+                "SL_Kha_Dung": "25.000"
+            }
+        },
+        "TC14-02": {
+            "status": "PASSED",
+            "evidence": {
+                "Ma_SKU": "SKU01",
+                "Chi_Nhanh": [
+                    {
+                        "Ma_CN": "CN01",
+                        "Ten_CN": "Chi nhánh CN01",
+                        "SL_Kha_Dung": "25.000"
+                    },
+                    {
+                        "Ma_CN": "CN02",
+                        "Ten_CN": "Chi nhánh CN02",
+                        "SL_Kha_Dung": "12.000"
+                    },
+                    {
+                        "Ma_CN": "CN03",
+                        "Ten_CN": "Chi nhánh CN03",
+                        "SL_Kha_Dung": "0.000"
+                    }
+                ]
+            },
+            "goal": "Separate branches; stable order; exclude inactive branch\/warehouse",
+            "input": "SKU01",
+            "expected": [
+                "25.000",
+                "12.000",
+                "0.000"
+            ],
+            "actual": {
+                "Ma_SKU": "SKU01",
+                "Chi_Nhanh": [
+                    {
+                        "Ma_CN": "CN01",
+                        "Ten_CN": "Chi nhánh CN01",
+                        "SL_Kha_Dung": "25.000"
+                    },
+                    {
+                        "Ma_CN": "CN02",
+                        "Ten_CN": "Chi nhánh CN02",
+                        "SL_Kha_Dung": "12.000"
+                    },
+                    {
+                        "Ma_CN": "CN03",
+                        "Ten_CN": "Chi nhánh CN03",
+                        "SL_Kha_Dung": "0.000"
+                    }
+                ]
+            }
+        },
+        "TC14-03": {
+            "status": "PASSED",
+            "evidence": {
+                "Ma_SKU": "SKU02",
+                "Ma_CN": "CN01",
+                "SL_Kha_Dung": "0.000"
+            },
+            "goal": "Missing\/zero\/fully reserved stock",
+            "input": [
+                "SKU02",
+                "CN01"
+            ],
+            "expected": "0.000",
+            "actual": {
+                "Ma_SKU": "SKU02",
+                "Ma_CN": "CN01",
+                "SL_Kha_Dung": "0.000"
+            }
+        },
+        "TC14-04": {
+            "status": "PASSED",
+            "evidence": {
+                "Ma_SKU": "SKU03",
+                "Ma_CN": "CN01",
+                "SL_Kha_Dung": "0.000"
+            },
+            "goal": "Missing\/zero\/fully reserved stock",
+            "input": [
+                "SKU03",
+                "CN01"
+            ],
+            "expected": "0.000",
+            "actual": {
+                "Ma_SKU": "SKU03",
+                "Ma_CN": "CN01",
+                "SL_Kha_Dung": "0.000"
+            }
+        },
+        "TC14-05": {
+            "status": "PASSED",
+            "evidence": {
+                "Ma_SKU": "SKU04",
+                "Ma_CN": "CN01",
+                "SL_Kha_Dung": "0.000"
+            },
+            "goal": "Missing\/zero\/fully reserved stock",
+            "input": [
+                "SKU04",
+                "CN01"
+            ],
+            "expected": "0.000",
+            "actual": {
+                "Ma_SKU": "SKU04",
+                "Ma_CN": "CN01",
+                "SL_Kha_Dung": "0.000"
+            }
+        },
+        "TC14-06": {
+            "status": "PASSED",
+            "evidence": {
+                "SL_Ton_Thuc_Te": "30.000",
+                "SL_Giu_Cho": "5.000",
+                "SL_Kha_Dung": "25.000"
+            },
+            "goal": "Generated availability equals actual minus reserved",
+            "input": {
+                "ma_sku": "SKU01",
+                "ma_cn": "CN01"
+            },
+            "expected": "30.000 - 5.000 = 25.000",
+            "actual": {
+                "SL_Ton_Thuc_Te": "30.000",
+                "SL_Giu_Cho": "5.000",
+                "SL_Kha_Dung": "25.000"
+            }
+        },
+        "TC14-07": {
+            "status": "PASSED",
+            "evidence": {
+                "Ma_SKU": "SKU01",
+                "Ma_CN": "CN03",
+                "SL_Kha_Dung": "0.000"
+            },
+            "goal": "New branch without stock",
+            "input": [
+                "SKU01",
+                "CN03"
+            ],
+            "expected": "0.000",
+            "actual": {
+                "Ma_SKU": "SKU01",
+                "Ma_CN": "CN03",
+                "SL_Kha_Dung": "0.000"
+            }
+        },
+        "TC14-08": {
+            "status": "PASSED",
+            "evidence": {
+                "Ma_CN": "CN01",
+                "Danh_Sach_SKU": [
+                    {
+                        "Ma_SKU": "SKU01",
+                        "SL_Kha_Dung": "25.000"
+                    },
+                    {
+                        "Ma_SKU": "SKU02",
+                        "SL_Kha_Dung": "0.000"
+                    },
+                    {
+                        "Ma_SKU": "SKU06",
+                        "SL_Kha_Dung": "0.999"
+                    }
+                ]
+            },
+            "goal": "Batch including Both product type; sorted",
+            "input": [
+                "SKU06",
+                "SKU02",
+                "SKU01"
+            ],
+            "expected": [
+                "SKU01",
+                "SKU02",
+                "SKU06"
+            ],
+            "actual": {
+                "Ma_CN": "CN01",
+                "Danh_Sach_SKU": [
+                    {
+                        "Ma_SKU": "SKU01",
+                        "SL_Kha_Dung": "25.000"
+                    },
+                    {
+                        "Ma_SKU": "SKU02",
+                        "SL_Kha_Dung": "0.000"
+                    },
+                    {
+                        "Ma_SKU": "SKU06",
+                        "SL_Kha_Dung": "0.999"
+                    }
+                ]
+            }
+        },
+        "TC14-09": {
+            "status": "PASSED",
+            "evidence": {
+                "Ma_CN": "CN01",
+                "Danh_Sach_SKU": [
+                    {
+                        "Ma_SKU": "SKU01",
+                        "SL_Kha_Dung": "25.000"
+                    }
+                ]
+            },
+            "goal": "Batch duplicates",
+            "input": [
+                "SKU01",
+                "SKU01"
+            ],
+            "expected": 1,
+            "actual": {
+                "Ma_CN": "CN01",
+                "Danh_Sach_SKU": [
+                    {
+                        "Ma_SKU": "SKU01",
+                        "SL_Kha_Dung": "25.000"
+                    }
+                ]
+            }
+        },
+        "TC14-10": {
+            "status": "PASSED",
+            "evidence": "HTTP 400",
+            "goal": "Batch limit",
+            "input": "51 distinct codes",
+            "expected": 400,
+            "actual": "HTTP 400"
+        },
+        "TC14-11": {
+            "status": "PASSED",
+            "evidence": "Single and entire batch HTTP 404",
+            "goal": "Missing\/inactive\/material SKU rejection, also atomic batch",
+            "input": "SKU404",
+            "expected": 404,
+            "actual": "Single and entire batch HTTP 404"
+        },
+        "TC14-12": {
+            "status": "PASSED",
+            "evidence": "Single and entire batch HTTP 409",
+            "goal": "Missing\/inactive\/material SKU rejection, also atomic batch",
+            "input": "SKU07",
+            "expected": 409,
+            "actual": "Single and entire batch HTTP 409"
+        },
+        "TC14-13": {
+            "status": "PASSED",
+            "evidence": "Single and entire batch HTTP 409",
+            "goal": "Missing\/inactive\/material SKU rejection, also atomic batch",
+            "input": "SKU08",
+            "expected": 409,
+            "actual": "Single and entire batch HTTP 409"
+        },
+        "TC14-14": {
+            "status": "PASSED",
+            "evidence": "Single and entire batch HTTP 409",
+            "goal": "Missing\/inactive\/material SKU rejection, also atomic batch",
+            "input": "SKU05",
+            "expected": 409,
+            "actual": "Single and entire batch HTTP 409"
+        },
+        "TC14-15": {
+            "status": "PASSED",
+            "evidence": "HTTP 404",
+            "goal": "Missing\/inactive branch or warehouse",
+            "input": "CN404",
+            "expected": 404,
+            "actual": "HTTP 404"
+        },
+        "TC14-16": {
+            "status": "PASSED",
+            "evidence": "HTTP 409",
+            "goal": "Missing\/inactive branch or warehouse",
+            "input": "CN04",
+            "expected": 409,
+            "actual": "HTTP 409"
+        },
+        "TC14-17": {
+            "status": "PASSED",
+            "evidence": "HTTP 409",
+            "goal": "Missing\/inactive branch or warehouse",
+            "input": "CN05",
+            "expected": 409,
+            "actual": "HTTP 409"
+        },
+        "TC14-18": {
+            "status": "PASSED",
+            "evidence": "Both actions HTTP 500, generic message",
+            "goal": "Active branch missing warehouse is integrity error",
+            "input": "CN06",
+            "expected": 500,
+            "actual": "Both actions HTTP 500, generic message"
+        },
+        "TC14-19": {
+            "status": "PASSED",
+            "evidence": {
+                "Ma_SKU": "SKU01",
+                "Ma_CN": "CN01",
+                "SL_Kha_Dung": "25.000",
+                "SL_Yeu_Cau": 5,
+                "Du_Ton_Kho": true
+            },
+            "goal": "Quantity comparison",
+            "input": 5,
+            "expected": true,
+            "actual": {
+                "Ma_SKU": "SKU01",
+                "Ma_CN": "CN01",
+                "SL_Kha_Dung": "25.000",
+                "SL_Yeu_Cau": 5,
+                "Du_Ton_Kho": true
+            }
+        },
+        "TC14-20": {
+            "status": "PASSED",
+            "evidence": {
+                "Ma_SKU": "SKU01",
+                "Ma_CN": "CN01",
+                "SL_Kha_Dung": "25.000",
+                "SL_Yeu_Cau": 25,
+                "Du_Ton_Kho": true
+            },
+            "goal": "Quantity comparison",
+            "input": 25,
+            "expected": true,
+            "actual": {
+                "Ma_SKU": "SKU01",
+                "Ma_CN": "CN01",
+                "SL_Kha_Dung": "25.000",
+                "SL_Yeu_Cau": 25,
+                "Du_Ton_Kho": true
+            }
+        },
+        "TC14-21": {
+            "status": "PASSED",
+            "evidence": {
+                "Ma_SKU": "SKU01",
+                "Ma_CN": "CN01",
+                "SL_Kha_Dung": "25.000",
+                "SL_Yeu_Cau": 26,
+                "Du_Ton_Kho": false
+            },
+            "goal": "Quantity comparison",
+            "input": 26,
+            "expected": false,
+            "actual": {
+                "Ma_SKU": "SKU01",
+                "Ma_CN": "CN01",
+                "SL_Kha_Dung": "25.000",
+                "SL_Yeu_Cau": 26,
+                "Du_Ton_Kho": false
+            }
+        },
+        "TC14-22": {
+            "status": "PASSED",
+            "evidence": "All HTTP 400",
+            "goal": "Invalid quantity",
+            "input": [
+                "0"
+            ],
+            "expected": 400,
+            "actual": "All HTTP 400"
+        },
+        "TC14-23": {
+            "status": "PASSED",
+            "evidence": "All HTTP 400",
+            "goal": "Invalid quantity",
+            "input": [
+                "-1"
+            ],
+            "expected": 400,
+            "actual": "All HTTP 400"
+        },
+        "TC14-24": {
+            "status": "PASSED",
+            "evidence": "All HTTP 400",
+            "goal": "Invalid quantity",
+            "input": [
+                "1.5",
+                "1.0"
+            ],
+            "expected": 400,
+            "actual": "All HTTP 400"
+        },
+        "TC14-25": {
+            "status": "PASSED",
+            "evidence": "All HTTP 400",
+            "goal": "Invalid quantity",
+            "input": [
+                "abc",
+                "1e2",
+                "2147483648",
+                "9999999999999999999999",
+                "01",
+                "+1",
+                " 1"
+            ],
+            "expected": 400,
+            "actual": "All HTTP 400"
+        },
+        "TC14-26": {
+            "status": "PASSED",
+            "evidence": {
+                "Ma_SKU": "SKU01",
+                "Ma_CN": "CN01",
+                "SL_Kha_Dung": "25.000"
+            },
+            "goal": "Guest GET without CSRF",
+            "input": {
+                "ma_sku": "SKU01",
+                "ma_cn": "CN01"
+            },
+            "expected": 200,
+            "actual": {
+                "Ma_SKU": "SKU01",
+                "Ma_CN": "CN01",
+                "SL_Kha_Dung": "25.000"
+            }
+        },
+        "TC14-27": {
+            "status": "PASSED",
+            "evidence": "VT01 HTTP 200",
+            "goal": "Logged-in customer",
+            "input": {
+                "ma_sku": "SKU01",
+                "ma_cn": "CN01"
+            },
+            "expected": 200,
+            "actual": "VT01 HTTP 200"
+        },
+        "TC14-28": {
+            "status": "PASSED",
+            "evidence": "Five real authenticated roles, same data",
+            "goal": "All staff roles use same public result",
+            "input": {
+                "ma_sku": "SKU01",
+                "ma_cn": "CN01"
+            },
+            "expected": "VT02..VT06:200",
+            "actual": "Five real authenticated roles, same data"
+        },
+        "TC14-29": {
+            "status": "PASSED",
+            "evidence": "Exact DTO keys and recursive exclusion on four actions",
+            "goal": "Public projection excludes Gia_Von_Binh_Quan",
+            "input": "all four actions",
+            "expected": "Only documented keys",
+            "actual": "Exact DTO keys and recursive exclusion on four actions"
+        },
+        "TC14-30": {
+            "status": "PASSED",
+            "evidence": "Exact DTO keys and recursive exclusion on four actions",
+            "goal": "Public projection excludes SL_Giu_Cho",
+            "input": "all four actions",
+            "expected": "Only documented keys",
+            "actual": "Exact DTO keys and recursive exclusion on four actions"
+        },
+        "TC14-31": {
+            "status": "PASSED",
+            "evidence": "Exact DTO keys and recursive exclusion on four actions",
+            "goal": "Public projection excludes SL_Ton_Thuc_Te \/ Dinh_Muc_Ton_Toi_Thieu",
+            "input": "all four actions",
+            "expected": "Only documented keys",
+            "actual": "Exact DTO keys and recursive exclusion on four actions"
+        },
+        "TC14-32": {
+            "status": "PASSED",
+            "evidence": "All missing fields HTTP 400",
+            "goal": "Missing required inputs",
+            "input": null,
+            "expected": 400,
+            "actual": "All missing fields HTTP 400"
+        },
+        "TC14-33": {
+            "status": "PASSED",
+            "evidence": "HTTP and direct guards reject malformed input",
+            "goal": "Wrong types and batch shape",
+            "input": "array\/nested\/scalar\/empty\/invalid UTF-8",
+            "expected": 400,
+            "actual": "HTTP and direct guards reject malformed input"
+        },
+        "TC14-34": {
+            "status": "PASSED",
+            "evidence": "No broad query, HTTP 404",
+            "goal": "Prepared injection inputs",
+            "input": "' OR 1=1 --",
+            "expected": 404,
+            "actual": "No broad query, HTTP 404"
+        },
+        "TC14-35": {
+            "status": "PASSED",
+            "evidence": "POST PUT DELETE HEAD:405 Allow GET",
+            "goal": "GET only",
+            "input": "POST\/PUT\/DELETE\/HEAD",
+            "expected": 405,
+            "actual": "POST PUT DELETE HEAD:405 Allow GET"
+        },
+        "TC14-36": {
+            "status": "PASSED",
+            "evidence": "HTTP 404",
+            "goal": "Unknown action",
+            "input": [
+                "unknown",
+                [],
+                ""
+            ],
+            "expected": 404,
+            "actual": "HTTP 404"
+        },
+        "TC14-37": {
+            "status": "PASSED",
+            "evidence": {
+                "success": false,
+                "message": "Máy chủ không thể xử lý yêu cầu.",
+                "data": null,
+                "csrf_token": "34a285cfa1067c843ad748ba852ff907f1e83b3a8a9366e115401e34b5fdfcec"
+            },
+            "goal": "DB exception does not leak details",
+            "input": "Temporarily renamed Ton_Kho in isolated DB",
+            "expected": 500,
+            "actual": {
+                "success": false,
+                "message": "Máy chủ không thể xử lý yêu cầu.",
+                "data": null,
+                "csrf_token": "34a285cfa1067c843ad748ba852ff907f1e83b3a8a9366e115401e34b5fdfcec"
+            }
+        },
+        "TC14-38": {
+            "status": "PASSED",
+            "evidence": {
+                "status": 200,
+                "headers": [
+                    "HTTP\/1.1 200 OK",
+                    "Host: 127.0.0.1:49936",
+                    "Date: Fri, 11 Dec 2026 18:00:33 GMT",
+                    "Connection: close",
+                    "X-Powered-By: PHP\/8.2.12",
+                    "Content-Type: application\/json; charset=utf-8",
+                    "Set-Cookie: pawnest_session=bcnsrpl7q2bifqti2rjl26bgsc; path=\/; HttpOnly; SameSite=Lax",
+                    "Expires: Thu, 19 Nov 1981 08:52:00 GMT",
+                    "Cache-Control: no-store, no-cache, must-revalidate",
+                    "Pragma: no-cache"
+                ],
+                "json": {
+                    "success": true,
+                    "message": "Kiểm tra tồn kho thành công.",
+                    "data": {
+                        "Ma_SKU": "SKU01",
+                        "Ma_CN": "CN01",
+                        "SL_Kha_Dung": "25.000",
+                        "SL_Yeu_Cau": 1,
+                        "Du_Ton_Kho": true
+                    },
+                    "csrf_token": "b63e69a6940d4e6dfcc3bc544355a088316a6be4cf1d71ef0da977be558f7cf9"
+                }
+            },
+            "goal": "Envelope, no-store, decimal and boolean types",
+            "input": {
+                "ma_sku": "SKU01",
+                "ma_cn": "CN01"
+            },
+            "expected": "JSON\/no-store",
+            "actual": {
+                "status": 200,
+                "headers": [
+                    "HTTP\/1.1 200 OK",
+                    "Host: 127.0.0.1:49936",
+                    "Date: Fri, 11 Dec 2026 18:00:33 GMT",
+                    "Connection: close",
+                    "X-Powered-By: PHP\/8.2.12",
+                    "Content-Type: application\/json; charset=utf-8",
+                    "Set-Cookie: pawnest_session=bcnsrpl7q2bifqti2rjl26bgsc; path=\/; HttpOnly; SameSite=Lax",
+                    "Expires: Thu, 19 Nov 1981 08:52:00 GMT",
+                    "Cache-Control: no-store, no-cache, must-revalidate",
+                    "Pragma: no-cache"
+                ],
+                "json": {
+                    "success": true,
+                    "message": "Kiểm tra tồn kho thành công.",
+                    "data": {
+                        "Ma_SKU": "SKU01",
+                        "Ma_CN": "CN01",
+                        "SL_Kha_Dung": "25.000",
+                        "SL_Yeu_Cau": 1,
+                        "Du_Ton_Kho": true
+                    },
+                    "csrf_token": "b63e69a6940d4e6dfcc3bc544355a088316a6be4cf1d71ef0da977be558f7cf9"
+                }
+            }
+        },
+        "TC14-39": {
+            "status": "PASSED",
+            "evidence": {
+                "before": {
+                    "bang_gia_luu_tru": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "bien_dong_tk": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "chi_nhanh": {
+                        "count": 5,
+                        "sha256": "1986ac7fd68066500c45e6cd52711ce5227bc60edc6b018c74c48eab4266a381"
+                    },
+                    "chien_dich_qg": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "ct_dat_dv": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "ct_dat_phong": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "ct_don_hang": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "ct_gio_hang": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "ct_kiem_ke": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "ct_pnh": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "ct_tc_dat_phong": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "ct_tra_hang": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "cthd": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "danh_muc_dich_vu": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "danh_muc_san_pham": {
+                        "count": 1,
+                        "sha256": "1684f642f7c8652def61361cdadf9ca7ca32de2fffb279a834caacbb5a145151"
+                    },
+                    "dat_lich": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "dia_chi_kh": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "dich_vu": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "dich_vu_chi_nhanh": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "dinh_muc_vat_tu_dv": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "don_hang": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "don_vi_nhan_qg": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "gio_hang": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "hao_hut_vat_tu": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "hoa_don": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "khach_hang": {
+                        "count": 1,
+                        "sha256": "ab878e11bb74c3f331ad886db9fff3c3a591d90a44744d6a72e91f1051d20654"
+                    },
+                    "kho": {
+                        "count": 5,
+                        "sha256": "ef51bbcc60aa97c5312e9328d2262d27e0e2af18c0049f061161b16c32164af6"
+                    },
+                    "loai_phong": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "nhan_vien": {
+                        "count": 5,
+                        "sha256": "40b628959f7bba4888fe18742ec3fcd398faf4c976e8d1cb24d8315be516d4b4"
+                    },
+                    "nhat_ky_luu_tru": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "pc_dv": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "phien_ban_sp": {
+                        "count": 8,
+                        "sha256": "6a6db71549f6cce2298168689f40fa614eb3a307d3bb33f81741454291c35450"
+                    },
+                    "phieu_kiem_ke": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "phieu_nh": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "phong": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "phu_thu_dat_lich": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "phuong_thuc_giao": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "quyen_gop": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "san_pham": {
+                        "count": 4,
+                        "sha256": "995f6ffedfe287394bdbbbaea47420d9fcf36adb1eb5aa6bccff47326805c64f"
+                    },
+                    "tai_khoan": {
+                        "count": 6,
+                        "sha256": "d1a84d8fca17587165c83f11d128f332a92749a715ec49189b343533c9a5b6a4"
+                    },
+                    "thanh_toan": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "thu_cung": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "ton_kho": {
+                        "count": 5,
+                        "sha256": "6a03f7a9b9083712fc9d1690244f5311859090e9b17fbb36ca973f6058216e29"
+                    },
+                    "tra_hang": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "vai_tro": {
+                        "count": 6,
+                        "sha256": "0929a78d4bb1c6affb561125b39bbfede11c330283ac59d366e1e3c5738d096d"
+                    },
+                    "voucher": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    }
+                },
+                "after": {
+                    "bang_gia_luu_tru": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "bien_dong_tk": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "chi_nhanh": {
+                        "count": 5,
+                        "sha256": "1986ac7fd68066500c45e6cd52711ce5227bc60edc6b018c74c48eab4266a381"
+                    },
+                    "chien_dich_qg": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "ct_dat_dv": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "ct_dat_phong": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "ct_don_hang": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "ct_gio_hang": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "ct_kiem_ke": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "ct_pnh": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "ct_tc_dat_phong": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "ct_tra_hang": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "cthd": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "danh_muc_dich_vu": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "danh_muc_san_pham": {
+                        "count": 1,
+                        "sha256": "1684f642f7c8652def61361cdadf9ca7ca32de2fffb279a834caacbb5a145151"
+                    },
+                    "dat_lich": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "dia_chi_kh": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "dich_vu": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "dich_vu_chi_nhanh": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "dinh_muc_vat_tu_dv": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "don_hang": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "don_vi_nhan_qg": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "gio_hang": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "hao_hut_vat_tu": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "hoa_don": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "khach_hang": {
+                        "count": 1,
+                        "sha256": "ab878e11bb74c3f331ad886db9fff3c3a591d90a44744d6a72e91f1051d20654"
+                    },
+                    "kho": {
+                        "count": 5,
+                        "sha256": "ef51bbcc60aa97c5312e9328d2262d27e0e2af18c0049f061161b16c32164af6"
+                    },
+                    "loai_phong": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "nhan_vien": {
+                        "count": 5,
+                        "sha256": "40b628959f7bba4888fe18742ec3fcd398faf4c976e8d1cb24d8315be516d4b4"
+                    },
+                    "nhat_ky_luu_tru": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "pc_dv": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "phien_ban_sp": {
+                        "count": 8,
+                        "sha256": "6a6db71549f6cce2298168689f40fa614eb3a307d3bb33f81741454291c35450"
+                    },
+                    "phieu_kiem_ke": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "phieu_nh": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "phong": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "phu_thu_dat_lich": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "phuong_thuc_giao": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "quyen_gop": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "san_pham": {
+                        "count": 4,
+                        "sha256": "995f6ffedfe287394bdbbbaea47420d9fcf36adb1eb5aa6bccff47326805c64f"
+                    },
+                    "tai_khoan": {
+                        "count": 6,
+                        "sha256": "d1a84d8fca17587165c83f11d128f332a92749a715ec49189b343533c9a5b6a4"
+                    },
+                    "thanh_toan": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "thu_cung": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "ton_kho": {
+                        "count": 5,
+                        "sha256": "6a03f7a9b9083712fc9d1690244f5311859090e9b17fbb36ca973f6058216e29"
+                    },
+                    "tra_hang": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "vai_tro": {
+                        "count": 6,
+                        "sha256": "0929a78d4bb1c6affb561125b39bbfede11c330283ac59d366e1e3c5738d096d"
+                    },
+                    "voucher": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    }
+                },
+                "runtime_grant": "SELECT only"
+            },
+            "goal": "No writes",
+            "input": "Full DB hashes before\/after",
+            "expected": "Unchanged",
+            "actual": {
+                "before": {
+                    "bang_gia_luu_tru": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "bien_dong_tk": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "chi_nhanh": {
+                        "count": 5,
+                        "sha256": "1986ac7fd68066500c45e6cd52711ce5227bc60edc6b018c74c48eab4266a381"
+                    },
+                    "chien_dich_qg": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "ct_dat_dv": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "ct_dat_phong": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "ct_don_hang": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "ct_gio_hang": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "ct_kiem_ke": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "ct_pnh": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "ct_tc_dat_phong": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "ct_tra_hang": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "cthd": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "danh_muc_dich_vu": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "danh_muc_san_pham": {
+                        "count": 1,
+                        "sha256": "1684f642f7c8652def61361cdadf9ca7ca32de2fffb279a834caacbb5a145151"
+                    },
+                    "dat_lich": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "dia_chi_kh": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "dich_vu": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "dich_vu_chi_nhanh": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "dinh_muc_vat_tu_dv": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "don_hang": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "don_vi_nhan_qg": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "gio_hang": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "hao_hut_vat_tu": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "hoa_don": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "khach_hang": {
+                        "count": 1,
+                        "sha256": "ab878e11bb74c3f331ad886db9fff3c3a591d90a44744d6a72e91f1051d20654"
+                    },
+                    "kho": {
+                        "count": 5,
+                        "sha256": "ef51bbcc60aa97c5312e9328d2262d27e0e2af18c0049f061161b16c32164af6"
+                    },
+                    "loai_phong": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "nhan_vien": {
+                        "count": 5,
+                        "sha256": "40b628959f7bba4888fe18742ec3fcd398faf4c976e8d1cb24d8315be516d4b4"
+                    },
+                    "nhat_ky_luu_tru": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "pc_dv": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "phien_ban_sp": {
+                        "count": 8,
+                        "sha256": "6a6db71549f6cce2298168689f40fa614eb3a307d3bb33f81741454291c35450"
+                    },
+                    "phieu_kiem_ke": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "phieu_nh": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "phong": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "phu_thu_dat_lich": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "phuong_thuc_giao": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "quyen_gop": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "san_pham": {
+                        "count": 4,
+                        "sha256": "995f6ffedfe287394bdbbbaea47420d9fcf36adb1eb5aa6bccff47326805c64f"
+                    },
+                    "tai_khoan": {
+                        "count": 6,
+                        "sha256": "d1a84d8fca17587165c83f11d128f332a92749a715ec49189b343533c9a5b6a4"
+                    },
+                    "thanh_toan": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "thu_cung": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "ton_kho": {
+                        "count": 5,
+                        "sha256": "6a03f7a9b9083712fc9d1690244f5311859090e9b17fbb36ca973f6058216e29"
+                    },
+                    "tra_hang": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "vai_tro": {
+                        "count": 6,
+                        "sha256": "0929a78d4bb1c6affb561125b39bbfede11c330283ac59d366e1e3c5738d096d"
+                    },
+                    "voucher": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    }
+                },
+                "after": {
+                    "bang_gia_luu_tru": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "bien_dong_tk": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "chi_nhanh": {
+                        "count": 5,
+                        "sha256": "1986ac7fd68066500c45e6cd52711ce5227bc60edc6b018c74c48eab4266a381"
+                    },
+                    "chien_dich_qg": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "ct_dat_dv": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "ct_dat_phong": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "ct_don_hang": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "ct_gio_hang": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "ct_kiem_ke": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "ct_pnh": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "ct_tc_dat_phong": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "ct_tra_hang": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "cthd": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "danh_muc_dich_vu": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "danh_muc_san_pham": {
+                        "count": 1,
+                        "sha256": "1684f642f7c8652def61361cdadf9ca7ca32de2fffb279a834caacbb5a145151"
+                    },
+                    "dat_lich": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "dia_chi_kh": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "dich_vu": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "dich_vu_chi_nhanh": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "dinh_muc_vat_tu_dv": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "don_hang": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "don_vi_nhan_qg": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "gio_hang": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "hao_hut_vat_tu": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "hoa_don": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "khach_hang": {
+                        "count": 1,
+                        "sha256": "ab878e11bb74c3f331ad886db9fff3c3a591d90a44744d6a72e91f1051d20654"
+                    },
+                    "kho": {
+                        "count": 5,
+                        "sha256": "ef51bbcc60aa97c5312e9328d2262d27e0e2af18c0049f061161b16c32164af6"
+                    },
+                    "loai_phong": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "nhan_vien": {
+                        "count": 5,
+                        "sha256": "40b628959f7bba4888fe18742ec3fcd398faf4c976e8d1cb24d8315be516d4b4"
+                    },
+                    "nhat_ky_luu_tru": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "pc_dv": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "phien_ban_sp": {
+                        "count": 8,
+                        "sha256": "6a6db71549f6cce2298168689f40fa614eb3a307d3bb33f81741454291c35450"
+                    },
+                    "phieu_kiem_ke": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "phieu_nh": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "phong": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "phu_thu_dat_lich": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "phuong_thuc_giao": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "quyen_gop": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "san_pham": {
+                        "count": 4,
+                        "sha256": "995f6ffedfe287394bdbbbaea47420d9fcf36adb1eb5aa6bccff47326805c64f"
+                    },
+                    "tai_khoan": {
+                        "count": 6,
+                        "sha256": "d1a84d8fca17587165c83f11d128f332a92749a715ec49189b343533c9a5b6a4"
+                    },
+                    "thanh_toan": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "thu_cung": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "ton_kho": {
+                        "count": 5,
+                        "sha256": "6a03f7a9b9083712fc9d1690244f5311859090e9b17fbb36ca973f6058216e29"
+                    },
+                    "tra_hang": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "vai_tro": {
+                        "count": 6,
+                        "sha256": "0929a78d4bb1c6affb561125b39bbfede11c330283ac59d366e1e3c5738d096d"
+                    },
+                    "voucher": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    }
+                },
+                "runtime_grant": "SELECT only"
+            }
+        },
+        "TC14-40": {
+            "status": "PASSED",
+            "evidence": {
+                "before": {
+                    "bang_gia_luu_tru": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "bien_dong_tk": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "chi_nhanh": {
+                        "count": 5,
+                        "sha256": "1986ac7fd68066500c45e6cd52711ce5227bc60edc6b018c74c48eab4266a381"
+                    },
+                    "chien_dich_qg": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "ct_dat_dv": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "ct_dat_phong": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "ct_don_hang": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "ct_gio_hang": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "ct_kiem_ke": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "ct_pnh": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "ct_tc_dat_phong": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "ct_tra_hang": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "cthd": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "danh_muc_dich_vu": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "danh_muc_san_pham": {
+                        "count": 1,
+                        "sha256": "1684f642f7c8652def61361cdadf9ca7ca32de2fffb279a834caacbb5a145151"
+                    },
+                    "dat_lich": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "dia_chi_kh": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "dich_vu": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "dich_vu_chi_nhanh": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "dinh_muc_vat_tu_dv": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "don_hang": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "don_vi_nhan_qg": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "gio_hang": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "hao_hut_vat_tu": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "hoa_don": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "khach_hang": {
+                        "count": 1,
+                        "sha256": "ab878e11bb74c3f331ad886db9fff3c3a591d90a44744d6a72e91f1051d20654"
+                    },
+                    "kho": {
+                        "count": 5,
+                        "sha256": "ef51bbcc60aa97c5312e9328d2262d27e0e2af18c0049f061161b16c32164af6"
+                    },
+                    "loai_phong": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "nhan_vien": {
+                        "count": 5,
+                        "sha256": "40b628959f7bba4888fe18742ec3fcd398faf4c976e8d1cb24d8315be516d4b4"
+                    },
+                    "nhat_ky_luu_tru": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "pc_dv": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "phien_ban_sp": {
+                        "count": 8,
+                        "sha256": "6a6db71549f6cce2298168689f40fa614eb3a307d3bb33f81741454291c35450"
+                    },
+                    "phieu_kiem_ke": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "phieu_nh": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "phong": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "phu_thu_dat_lich": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "phuong_thuc_giao": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "quyen_gop": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "san_pham": {
+                        "count": 4,
+                        "sha256": "995f6ffedfe287394bdbbbaea47420d9fcf36adb1eb5aa6bccff47326805c64f"
+                    },
+                    "tai_khoan": {
+                        "count": 6,
+                        "sha256": "d1a84d8fca17587165c83f11d128f332a92749a715ec49189b343533c9a5b6a4"
+                    },
+                    "thanh_toan": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "thu_cung": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "ton_kho": {
+                        "count": 5,
+                        "sha256": "6a03f7a9b9083712fc9d1690244f5311859090e9b17fbb36ca973f6058216e29"
+                    },
+                    "tra_hang": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "vai_tro": {
+                        "count": 6,
+                        "sha256": "0929a78d4bb1c6affb561125b39bbfede11c330283ac59d366e1e3c5738d096d"
+                    },
+                    "voucher": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    }
+                },
+                "after": {
+                    "bang_gia_luu_tru": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "bien_dong_tk": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "chi_nhanh": {
+                        "count": 5,
+                        "sha256": "1986ac7fd68066500c45e6cd52711ce5227bc60edc6b018c74c48eab4266a381"
+                    },
+                    "chien_dich_qg": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "ct_dat_dv": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "ct_dat_phong": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "ct_don_hang": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "ct_gio_hang": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "ct_kiem_ke": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "ct_pnh": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "ct_tc_dat_phong": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "ct_tra_hang": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "cthd": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "danh_muc_dich_vu": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "danh_muc_san_pham": {
+                        "count": 1,
+                        "sha256": "1684f642f7c8652def61361cdadf9ca7ca32de2fffb279a834caacbb5a145151"
+                    },
+                    "dat_lich": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "dia_chi_kh": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "dich_vu": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "dich_vu_chi_nhanh": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "dinh_muc_vat_tu_dv": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "don_hang": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "don_vi_nhan_qg": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "gio_hang": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "hao_hut_vat_tu": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "hoa_don": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "khach_hang": {
+                        "count": 1,
+                        "sha256": "ab878e11bb74c3f331ad886db9fff3c3a591d90a44744d6a72e91f1051d20654"
+                    },
+                    "kho": {
+                        "count": 5,
+                        "sha256": "ef51bbcc60aa97c5312e9328d2262d27e0e2af18c0049f061161b16c32164af6"
+                    },
+                    "loai_phong": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "nhan_vien": {
+                        "count": 5,
+                        "sha256": "40b628959f7bba4888fe18742ec3fcd398faf4c976e8d1cb24d8315be516d4b4"
+                    },
+                    "nhat_ky_luu_tru": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "pc_dv": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "phien_ban_sp": {
+                        "count": 8,
+                        "sha256": "6a6db71549f6cce2298168689f40fa614eb3a307d3bb33f81741454291c35450"
+                    },
+                    "phieu_kiem_ke": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "phieu_nh": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "phong": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "phu_thu_dat_lich": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "phuong_thuc_giao": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "quyen_gop": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "san_pham": {
+                        "count": 4,
+                        "sha256": "995f6ffedfe287394bdbbbaea47420d9fcf36adb1eb5aa6bccff47326805c64f"
+                    },
+                    "tai_khoan": {
+                        "count": 6,
+                        "sha256": "d1a84d8fca17587165c83f11d128f332a92749a715ec49189b343533c9a5b6a4"
+                    },
+                    "thanh_toan": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "thu_cung": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "ton_kho": {
+                        "count": 5,
+                        "sha256": "6a03f7a9b9083712fc9d1690244f5311859090e9b17fbb36ca973f6058216e29"
+                    },
+                    "tra_hang": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "vai_tro": {
+                        "count": 6,
+                        "sha256": "0929a78d4bb1c6affb561125b39bbfede11c330283ac59d366e1e3c5738d096d"
+                    },
+                    "voucher": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    }
+                },
+                "runtime_grant": "SELECT only"
+            },
+            "goal": "No auto-created stock",
+            "input": "Full DB hashes before\/after",
+            "expected": "Unchanged",
+            "actual": {
+                "before": {
+                    "bang_gia_luu_tru": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "bien_dong_tk": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "chi_nhanh": {
+                        "count": 5,
+                        "sha256": "1986ac7fd68066500c45e6cd52711ce5227bc60edc6b018c74c48eab4266a381"
+                    },
+                    "chien_dich_qg": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "ct_dat_dv": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "ct_dat_phong": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "ct_don_hang": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "ct_gio_hang": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "ct_kiem_ke": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "ct_pnh": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "ct_tc_dat_phong": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "ct_tra_hang": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "cthd": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "danh_muc_dich_vu": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "danh_muc_san_pham": {
+                        "count": 1,
+                        "sha256": "1684f642f7c8652def61361cdadf9ca7ca32de2fffb279a834caacbb5a145151"
+                    },
+                    "dat_lich": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "dia_chi_kh": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "dich_vu": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "dich_vu_chi_nhanh": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "dinh_muc_vat_tu_dv": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "don_hang": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "don_vi_nhan_qg": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "gio_hang": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "hao_hut_vat_tu": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "hoa_don": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "khach_hang": {
+                        "count": 1,
+                        "sha256": "ab878e11bb74c3f331ad886db9fff3c3a591d90a44744d6a72e91f1051d20654"
+                    },
+                    "kho": {
+                        "count": 5,
+                        "sha256": "ef51bbcc60aa97c5312e9328d2262d27e0e2af18c0049f061161b16c32164af6"
+                    },
+                    "loai_phong": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "nhan_vien": {
+                        "count": 5,
+                        "sha256": "40b628959f7bba4888fe18742ec3fcd398faf4c976e8d1cb24d8315be516d4b4"
+                    },
+                    "nhat_ky_luu_tru": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "pc_dv": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "phien_ban_sp": {
+                        "count": 8,
+                        "sha256": "6a6db71549f6cce2298168689f40fa614eb3a307d3bb33f81741454291c35450"
+                    },
+                    "phieu_kiem_ke": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "phieu_nh": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "phong": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "phu_thu_dat_lich": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "phuong_thuc_giao": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "quyen_gop": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "san_pham": {
+                        "count": 4,
+                        "sha256": "995f6ffedfe287394bdbbbaea47420d9fcf36adb1eb5aa6bccff47326805c64f"
+                    },
+                    "tai_khoan": {
+                        "count": 6,
+                        "sha256": "d1a84d8fca17587165c83f11d128f332a92749a715ec49189b343533c9a5b6a4"
+                    },
+                    "thanh_toan": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "thu_cung": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "ton_kho": {
+                        "count": 5,
+                        "sha256": "6a03f7a9b9083712fc9d1690244f5311859090e9b17fbb36ca973f6058216e29"
+                    },
+                    "tra_hang": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "vai_tro": {
+                        "count": 6,
+                        "sha256": "0929a78d4bb1c6affb561125b39bbfede11c330283ac59d366e1e3c5738d096d"
+                    },
+                    "voucher": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    }
+                },
+                "after": {
+                    "bang_gia_luu_tru": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "bien_dong_tk": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "chi_nhanh": {
+                        "count": 5,
+                        "sha256": "1986ac7fd68066500c45e6cd52711ce5227bc60edc6b018c74c48eab4266a381"
+                    },
+                    "chien_dich_qg": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "ct_dat_dv": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "ct_dat_phong": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "ct_don_hang": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "ct_gio_hang": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "ct_kiem_ke": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "ct_pnh": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "ct_tc_dat_phong": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "ct_tra_hang": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "cthd": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "danh_muc_dich_vu": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "danh_muc_san_pham": {
+                        "count": 1,
+                        "sha256": "1684f642f7c8652def61361cdadf9ca7ca32de2fffb279a834caacbb5a145151"
+                    },
+                    "dat_lich": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "dia_chi_kh": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "dich_vu": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "dich_vu_chi_nhanh": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "dinh_muc_vat_tu_dv": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "don_hang": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "don_vi_nhan_qg": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "gio_hang": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "hao_hut_vat_tu": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "hoa_don": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "khach_hang": {
+                        "count": 1,
+                        "sha256": "ab878e11bb74c3f331ad886db9fff3c3a591d90a44744d6a72e91f1051d20654"
+                    },
+                    "kho": {
+                        "count": 5,
+                        "sha256": "ef51bbcc60aa97c5312e9328d2262d27e0e2af18c0049f061161b16c32164af6"
+                    },
+                    "loai_phong": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "nhan_vien": {
+                        "count": 5,
+                        "sha256": "40b628959f7bba4888fe18742ec3fcd398faf4c976e8d1cb24d8315be516d4b4"
+                    },
+                    "nhat_ky_luu_tru": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "pc_dv": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "phien_ban_sp": {
+                        "count": 8,
+                        "sha256": "6a6db71549f6cce2298168689f40fa614eb3a307d3bb33f81741454291c35450"
+                    },
+                    "phieu_kiem_ke": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "phieu_nh": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "phong": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "phu_thu_dat_lich": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "phuong_thuc_giao": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "quyen_gop": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "san_pham": {
+                        "count": 4,
+                        "sha256": "995f6ffedfe287394bdbbbaea47420d9fcf36adb1eb5aa6bccff47326805c64f"
+                    },
+                    "tai_khoan": {
+                        "count": 6,
+                        "sha256": "d1a84d8fca17587165c83f11d128f332a92749a715ec49189b343533c9a5b6a4"
+                    },
+                    "thanh_toan": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "thu_cung": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "ton_kho": {
+                        "count": 5,
+                        "sha256": "6a03f7a9b9083712fc9d1690244f5311859090e9b17fbb36ca973f6058216e29"
+                    },
+                    "tra_hang": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "vai_tro": {
+                        "count": 6,
+                        "sha256": "0929a78d4bb1c6affb561125b39bbfede11c330283ac59d366e1e3c5738d096d"
+                    },
+                    "voucher": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    }
+                },
+                "runtime_grant": "SELECT only"
+            }
+        },
+        "TC14-41": {
+            "status": "PASSED",
+            "evidence": "F12 active\/list permissions unchanged",
+            "goal": "F12 public\/admin reads regression",
+            "input": "guest active-list; guest list; VT06 list",
+            "expected": "200\/401\/200",
+            "actual": "F12 active\/list permissions unchanged"
+        },
+        "TC14-42": {
+            "status": "PASSED",
+            "evidence": "Real Auth unchanged",
+            "goal": "Auth me\/logout after inventory request",
+            "input": "Real login\/session",
+            "expected": "me200\/logout200\/me401",
+            "actual": "Real Auth unchanged"
+        },
+        "TC14-43": {
+            "status": "PASSED",
+            "evidence": "Five files linted",
+            "goal": "PHP lint",
+            "input": "Five new PHP files",
+            "expected": "No syntax errors",
+            "actual": "Five files linted"
+        },
+        "TC14-44": {
+            "status": "PASSED",
+            "evidence": "Four helpers + controller; fractional\/large bounds; caller transaction preserved",
+            "goal": "Direct PHP contracts\/decimal boundaries\/transaction ownership",
+            "input": "Reader PDO",
+            "expected": "Same PDO; exact results; no locks\/writes",
+            "actual": "Four helpers + controller; fractional\/large bounds; caller transaction preserved"
+        },
+        "TC14-45": {
+            "status": "PASSED",
+            "evidence": {
+                "sql": "25.000",
+                "http": "25.000"
+            },
+            "goal": "API vs independent SQL",
+            "input": {
+                "ma_sku": "SKU01",
+                "ma_cn": "CN01"
+            },
+            "expected": "Exact DECIMAL equality",
+            "actual": {
+                "sql": "25.000",
+                "http": "25.000"
+            }
+        },
+        "TC14-46": {
+            "status": "NOT_TESTED",
+            "expected": "Real FE\/F13\/consumer integration after merge",
+            "actual": "Consumer source not connected in this task",
+            "evidence": "No UI\/consumer source modified"
+        },
+        "TC14-47": {
+            "status": "NOT_TESTED",
+            "expected": "Real FE\/F13\/consumer integration after merge",
+            "actual": "Consumer source not connected in this task",
+            "evidence": "No UI\/consumer source modified"
+        },
+        "TC14-48": {
+            "status": "NOT_TESTED",
+            "expected": "Real FE\/F13\/consumer integration after merge",
+            "actual": "Consumer source not connected in this task",
+            "evidence": "No UI\/consumer source modified"
+        },
+        "TC14-49": {
+            "status": "NOT_TESTED",
+            "expected": "Real FE\/F13\/consumer integration after merge",
+            "actual": "Consumer source not connected in this task",
+            "evidence": "No UI\/consumer source modified"
+        },
+        "TC14-50": {
+            "status": "NOT_TESTED",
+            "expected": "Real FE\/F13\/consumer integration after merge",
+            "actual": "Consumer source not connected in this task",
+            "evidence": "No UI\/consumer source modified"
+        }
+    },
+    "setup_failure": null,
+    "cleanup_failure": null,
+    "temporary_processes_stopped": true,
+    "temporary_files_removed": true,
+    "live_business_writes": false
+}

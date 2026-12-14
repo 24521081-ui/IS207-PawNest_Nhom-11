@@ -1,5 +1,8 @@
 # API PawNest
 
+- **14/12/2026 — Breaking Change, Contract 2.0:** [49 operation F12/F14/F16/F17/F18/F19](backend/ActionNaming-v2.md) đổi sang action tiếng Việt. Action tiếng Anh trả 404, không có alias; Auth giữ nguyên. Bản bàn giao và ma trận từng operation ở tài liệu này.
+
+- [Auth API](API_Auth.md) ghi hợp đồng HTTP có code tại baseline `839d2ca`.
 Các ví dụ API và Postman dùng URL và action tiếng Việt. Bảy URL cũ có file chuyển tiếp trong `public/api`, dùng cùng endpoint và kiểm tra quyền như URL tiếng Việt. Các URL này chạy với lệnh `php -S localhost:8000 -t public`. [Bảng đối chiếu và nghiệm thu tương thích](integration/luong-naming-refactor.md).
 
 - [Auth API](API_Auth.md) ghi hợp đồng HTTP hiện hành. Kết quả thực tế được ghi trong [nghiệm thu Auth qua Postman](Auth_Operations.md#nghiệm-thu-thủ-công-auth-qua-postman).
