@@ -104,7 +104,7 @@ function yeuCauDanhMucGrooming(string $id, PDO $pdo, bool $active = false): arra
 function xuLyDanhMucDichVu(string $action, array $query = [], array $body = []): array
 {
     if ($action === 'danh-sach-cong-khai') { return danhMucDichVuCongKhai(boLocGrooming($query,true,true)); }
-    requireRole(['VT06']);
+    yeuCauVaiTroNhanVien(['VT06']);
     if ($action === 'danh-sach') { return danhSachDanhMucDichVu(boLocGrooming($query,false,true)); }
     if ($action === 'chi-tiet') {
         $row = chiTietDanhMucDichVu(maGrooming($query['ma_dm_dv'] ?? null));

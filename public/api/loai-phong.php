@@ -10,7 +10,7 @@ try {
     if($_SERVER['REQUEST_METHOD']!==$methods[$action]){header('Allow: '.$methods[$action]);throw new LuuTruException('Sai phương thức HTTP.',405);}
     $body=[];
     if($methods[$action]==='POST'){
-        requireRole(['VT06']);checkCsrf();$decoded=json_decode(file_get_contents('php://input'));
+        yeuCauVaiTroNhanVien(['VT06']);checkCsrf();$decoded=json_decode(file_get_contents('php://input'));
         if(!$decoded instanceof stdClass){throw new LuuTruException('Body phải là một JSON object.',400);}$body=(array)$decoded;
     }
     $data=xuLyLoaiPhong($action,$_GET,$body);$status=$action==='them'?201:200;$message='Xử lý dữ liệu lưu trú thành công.';

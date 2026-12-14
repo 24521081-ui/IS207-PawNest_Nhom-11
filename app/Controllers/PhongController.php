@@ -14,7 +14,7 @@ function khoaNhanhPhong(string $id, PDO $pdo, bool $active = false): array
 }
 function xuLyPhong(string $action, array $query = [], array $body = []): array
 {
-    $roles=match($action){'danh-sach','chi-tiet','tong-hop'=>['VT02','VT03','VT05','VT06'],'cap-nhat-trang-thai'=>['VT03','VT05','VT06'],default=>['VT05','VT06']};$user=requireRole($roles);
+    $roles=match($action){'danh-sach','chi-tiet','tong-hop'=>['VT02','VT03','VT05','VT06'],'cap-nhat-trang-thai'=>['VT03','VT05','VT06'],default=>['VT05','VT06']};$user=yeuCauVaiTroNhanVien($roles);
     if(in_array($action,['danh-sach','tong-hop'],true)){
         $f=boLocLuuTru($query);$scope=phamViPhong($user,$f['ma_cn']??null);if($scope!==null){$f['ma_cn']=$scope;}
         $rows=danhSachPhong($f);if($action==='danh-sach'){return $rows;}

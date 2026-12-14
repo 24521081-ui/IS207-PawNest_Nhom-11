@@ -5,7 +5,7 @@ require_once __DIR__ . '/../Models/ChiNhanh.php';
 
 function layDanhSachChiNhanh(array $query = []): array
 {
-    requireRole(['VT06']);
+    yeuCauVaiTroNhanVien(['VT06']);
     return danhSachChiNhanh(tuKhoaChiNhanh($query['keyword'] ?? ''),
         isset($query['trang_thai']) ? trangThaiChiNhanh($query['trang_thai']) : null);
 }
@@ -98,7 +98,7 @@ function chiNhanhKemKho(string $maCN, ?PDO $pdo = null, bool $khoa = false): arr
 
 function layChiTietChiNhanh(mixed $id): array
 {
-    requireRole(['VT06']);
+    yeuCauVaiTroNhanVien(['VT06']);
     return chiNhanhKemKho(maChiNhanh($id));
 }
 
@@ -113,7 +113,7 @@ function layChiTietCongKhaiChiNhanh(mixed $id): array
 
 function layChiNhanhNhanVien(): array
 {
-    $user = requireRole(['VT02', 'VT03', 'VT04', 'VT05']);
+    $user = yeuCauVaiTroNhanVien(['VT02', 'VT03', 'VT04', 'VT05']);
     if ($user['Ma_CN'] === null || !chiNhanhTonTai($user['Ma_CN'])) {
         throw new AuthError('Tài khoản chưa được phân công chi nhánh hợp lệ.', 403);
     }
@@ -167,7 +167,7 @@ function giaoDichChiNhanh(callable $work): array
 
 function taoChiNhanh(array $body): array
 {
-    requireRole(['VT06']);
+    yeuCauVaiTroNhanVien(['VT06']);
     $input = duLieuChiNhanh($body, true);
     return giaoDichChiNhanh(static function (PDO $pdo) use ($input): array {
         $id = themChiNhanhVaKho($input, $pdo);
@@ -177,7 +177,7 @@ function taoChiNhanh(array $body): array
 
 function suaChiNhanh(array $body): array
 {
-    $user = requireRole(['VT05', 'VT06']);
+    $user = yeuCauVaiTroNhanVien(['VT05', 'VT06']);
     $id = maChiNhanh($body['Ma_CN'] ?? null);
     if ($user['Ma_VT'] === 'VT05' && ($user['Ma_CN'] === null || $user['Ma_CN'] !== $id)) {
         throw new AuthError('Dữ liệu ngoài phạm vi được cấp quyền.', 403);
@@ -197,13 +197,13 @@ function suaChiNhanh(array $body): array
 
 function kiemTraNgungChiNhanh(mixed $id): array
 {
-    requireRole(['VT06']);
+    yeuCauVaiTroNhanVien(['VT06']);
     return kiemTraDieuKienNgungHoatDong(maChiNhanh($id));
 }
 
 function doiTrangThaiChiNhanh(array $body): array
 {
-    requireRole(['VT06']);
+    yeuCauVaiTroNhanVien(['VT06']);
     if (array_diff(array_keys($body), ['Ma_CN', 'Trang_Thai'])) {
         throw new AuthError('Request chứa thuộc tính ngoài contract.', 400);
     }

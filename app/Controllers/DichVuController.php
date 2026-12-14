@@ -13,7 +13,7 @@ function xuLyDichVu(string $action, array $query = [], array $body = []): array
         return $action === 'chi-tiet-cong-khai' ? $rows[0] : chiNhanhCungCapDichVu($id);
     }
     if ($action === 'theo-chi-nhanh') {
-        $user = requireRole(['VT05','VT06']);
+        $user = yeuCauVaiTroNhanVien(['VT05','VT06']);
         if ($user['Ma_VT']==='VT05' && $user['Ma_CN']===null) { throw new AuthError('Nhân viên chưa được phân công chi nhánh.',403); }
         $id = maGrooming($query['ma_cn'] ?? $user['Ma_CN']);
         if ($user['Ma_VT']==='VT05' && ($user['Ma_CN']===null || $user['Ma_CN']!==$id)) { throw new AuthError('Dữ liệu ngoài phạm vi được cấp quyền.',403); }
@@ -23,7 +23,7 @@ function xuLyDichVu(string $action, array $query = [], array $body = []): array
         return ['Ma_CN'=>$row['Ma_CN'],'Danh_Sach_Dich_Vu'=>cauHinhDichVuChiNhanh($row['Ma_CN'])];
     }
     if ($action === 'cap-nhat-dich-vu-chi-nhanh') { return doiCauHinhDichVu($body); }
-    requireRole(['VT06']);
+    yeuCauVaiTroNhanVien(['VT06']);
     if ($action === 'danh-sach') { return danhSachDichVu(boLocGrooming($query,false)); }
     if ($action === 'chi-tiet') { return layThongTinDichVu(maGrooming($query['ma_dv'] ?? null)); }
     if ($action === 'chi-nhanh-theo-dich-vu') {
@@ -59,7 +59,7 @@ function xuLyDichVu(string $action, array $query = [], array $body = []): array
 
 function doiCauHinhDichVu(array $body): array
 {
-    $user = requireRole(['VT05','VT06']);
+    $user = yeuCauVaiTroNhanVien(['VT05','VT06']);
     if (array_diff(array_keys($body),['Ma_CN','Ma_DV','Dang_Mo']) || count($body)!==3 || !is_bool($body['Dang_Mo'] ?? null)) { throw new DichVuException('Cấu hình chỉ nhận Ma_CN, Ma_DV và Dang_Mo boolean.',400); }
     $branch = maGrooming($body['Ma_CN']); $service = maGrooming($body['Ma_DV']); $open = $body['Dang_Mo'];
     if ($user['Ma_VT']==='VT05' && ($user['Ma_CN']===null || $user['Ma_CN']!==$branch)) { throw new AuthError('Dữ liệu ngoài phạm vi được cấp quyền.',403); }

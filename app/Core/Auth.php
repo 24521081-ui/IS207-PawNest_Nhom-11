@@ -70,6 +70,15 @@ function requireRole(array $roles): array
     return $user;
 }
 
+function yeuCauVaiTroNhanVien(array $roles): array
+{
+    $user = requireRole($roles);
+    if ($user['Ma_NV'] === null) {
+        throw new AuthError('Tài khoản chưa có hồ sơ nhân viên phù hợp.', 403);
+    }
+    return $user;
+}
+
 // Truyền mã lấy từ bản ghi trong DB. Kiểm tra quyền chức năng bằng requireRole trước.
 function requireDataScope(?string $customerId, ?string $branchId): void
 {
