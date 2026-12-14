@@ -1,5 +1,6 @@
 # Cấu hình và thông tin bảo mật
 /Config/database.local.php
+/config/database.local.php
 .env
 .env.*
 !.env.example
@@ -18,6 +19,10 @@
 # Cấu hình IDE cá nhân
 /.vscode/
 /.idea/
+
+# Tài liệu học và script kiểm thử thủ công chỉ giữ trên máy
+/Learn/
+/test/
 
 # File hệ điều hành
 .DS_Store

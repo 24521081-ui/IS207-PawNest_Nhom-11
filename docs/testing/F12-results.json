@@ -1,0 +1,2980 @@
+{
+    "task": "F12",
+    "tested_at": "2026-12-12T00:41:58+07:00",
+    "environment": {
+        "live": {
+            "version": "8.4.11",
+            "db": "paw_nest",
+            "port": 3306,
+            "charset": "utf8mb4",
+            "lower_case_table_names": 1
+        },
+        "live_schema": [
+            {
+                "Field": "Ma_CN",
+                "Type": "varchar(20)",
+                "Null": "NO",
+                "Key": "PRI",
+                "Default": null,
+                "Extra": ""
+            },
+            {
+                "Field": "Ten_CN",
+                "Type": "varchar(100)",
+                "Null": "NO",
+                "Key": "",
+                "Default": null,
+                "Extra": ""
+            },
+            {
+                "Field": "Dia_Chi",
+                "Type": "varchar(255)",
+                "Null": "NO",
+                "Key": "",
+                "Default": null,
+                "Extra": ""
+            },
+            {
+                "Field": "SDT",
+                "Type": "varchar(20)",
+                "Null": "YES",
+                "Key": "",
+                "Default": null,
+                "Extra": ""
+            },
+            {
+                "Field": "Email",
+                "Type": "varchar(254)",
+                "Null": "YES",
+                "Key": "",
+                "Default": null,
+                "Extra": ""
+            },
+            {
+                "Field": "Trang_Thai",
+                "Type": "enum('Hoạt Động','Ngừng Hoạt Động')",
+                "Null": "NO",
+                "Key": "",
+                "Default": "Hoạt Động",
+                "Extra": ""
+            },
+            {
+                "Field": "Ngay_Tao",
+                "Type": "datetime",
+                "Null": "NO",
+                "Key": "",
+                "Default": "CURRENT_TIMESTAMP",
+                "Extra": "DEFAULT_GENERATED"
+            },
+            {
+                "Field": "Ngay_Cap_Nhat",
+                "Type": "datetime",
+                "Null": "NO",
+                "Key": "",
+                "Default": "CURRENT_TIMESTAMP",
+                "Extra": "DEFAULT_GENERATED on update CURRENT_TIMESTAMP"
+            },
+            {
+                "Field": "Phuong_Xa",
+                "Type": "varchar(100)",
+                "Null": "NO",
+                "Key": "",
+                "Default": null,
+                "Extra": ""
+            },
+            {
+                "Field": "Tinh_Thanh",
+                "Type": "varchar(100)",
+                "Null": "NO",
+                "Key": "",
+                "Default": null,
+                "Extra": ""
+            }
+        ],
+        "live_model_read": "PASSED: matches explicit read, no business data printed",
+        "test": {
+            "mysql": "8.4.11",
+            "mysql_port": 55465,
+            "http_port": 49522,
+            "php": "8.2.12",
+            "application_db_privileges": "SELECT\/LOCK TABLES; INSERT\/UPDATE Chi_Nhanh and Kho only",
+            "tables": 46,
+            "byte_identical_mirror": [
+                "Config\/database.php",
+                "app\/Core\/Auth.php",
+                "app\/Models\/TaiKhoan.php",
+                "app\/Controllers\/AuthController.php",
+                "public\/api\/auth.php",
+                "app\/Models\/ChiNhanh.php",
+                "app\/Controllers\/ChiNhanhController.php",
+                "public\/api\/chi-nhanh.php"
+            ],
+            "http_port_2": 49523
+        }
+    },
+    "implementation": "IMPLEMENTED",
+    "frontend": "NOT_CONNECTED",
+    "source_sha256": {
+        "Config\/database.php": "f6adca5214290a9532530ccce2a31e2349b03241114bcd79a2de464f0ef9141a",
+        "app\/Core\/Auth.php": "b360c82460e22808bb53dee11332f20cba1138b4e971175c82df46866ac974a1",
+        "app\/Models\/TaiKhoan.php": "bbd5b6bad414191afca6c48354db93a6885bf686d1e911377af81126ee03fb17",
+        "app\/Controllers\/AuthController.php": "cb890287714abc286a131cb416a87bb0b79a5475fe0f31452da578960870e67c",
+        "public\/api\/auth.php": "f567f6f51c8c3626abbf608161ce8f880e5ac23835cbaf4223664103915d1f53",
+        "app\/Models\/ChiNhanh.php": "d3e72261dc2f020e5d0726f921de882287815b38c9c1b7bd4427fa2ebc509a81",
+        "app\/Controllers\/ChiNhanhController.php": "435299ace576f966906c4e249efada7b0678f649b9bae9e0ced3c1f08b6e01c9",
+        "public\/api\/chi-nhanh.php": "dfc7150c8b365a575d5d2359e9f902b18bec75a1504d61f43c8ce1e774f40a7c",
+        "database\/01_Tables.sql": "b2e532ec507c4141504a79077230b4e4b626b91d4bcba92df048d9137cfabe2f",
+        "test\/F12_01_01.php": "b73350007aa7b5c5dc40033b3066a6ae5750dd2e0a703e4cf02a1227755d30a9",
+        "test\/F12_cases.php": "2fec3055a6c9959ca207c444b2897fcac95918c425dbc41dbb55a2f94e941c31"
+    },
+    "cases": {
+        "ADMIN-NO-BRANCH": {
+            "status": "PASSED",
+            "evidence": "VT06 list\/detail\/update HTTP 200 without assigned branch",
+            "feature": "F12.01\/F12.03",
+            "business_rules": [
+                16,
+                37,
+                38
+            ],
+            "goal": "VT06 does not require branch assignment",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": "VT06 Ma_CN=null",
+            "expected": "List\/detail\/update succeed",
+            "actual": "VT06 list\/detail\/update HTTP 200 without assigned branch",
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "AUTH-0-check-deactivate": {
+            "status": "PASSED",
+            "evidence": 401,
+            "feature": "F12.01",
+            "business_rules": [
+                36,
+                37,
+                39
+            ],
+            "goal": "Reject admin read for wrong role",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": {
+                "role": 0,
+                "action": "check-deactivate"
+            },
+            "expected": 401,
+            "actual": 401,
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "AUTH-0-detail": {
+            "status": "PASSED",
+            "evidence": 401,
+            "feature": "F12.01",
+            "business_rules": [
+                36,
+                37,
+                39
+            ],
+            "goal": "Reject admin read for wrong role",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": {
+                "role": 0,
+                "action": "detail"
+            },
+            "expected": 401,
+            "actual": 401,
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "AUTH-0-list": {
+            "status": "PASSED",
+            "evidence": 401,
+            "feature": "F12.01",
+            "business_rules": [
+                36,
+                37,
+                39
+            ],
+            "goal": "Reject admin read for wrong role",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": {
+                "role": 0,
+                "action": "list"
+            },
+            "expected": 401,
+            "actual": 401,
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "AUTH-1-check-deactivate": {
+            "status": "PASSED",
+            "evidence": 403,
+            "feature": "F12.01",
+            "business_rules": [
+                36,
+                37,
+                39
+            ],
+            "goal": "Reject admin read for wrong role",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": {
+                "role": 1,
+                "action": "check-deactivate"
+            },
+            "expected": 403,
+            "actual": 403,
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "AUTH-1-detail": {
+            "status": "PASSED",
+            "evidence": 403,
+            "feature": "F12.01",
+            "business_rules": [
+                36,
+                37,
+                39
+            ],
+            "goal": "Reject admin read for wrong role",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": {
+                "role": 1,
+                "action": "detail"
+            },
+            "expected": 403,
+            "actual": 403,
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "AUTH-1-list": {
+            "status": "PASSED",
+            "evidence": 403,
+            "feature": "F12.01",
+            "business_rules": [
+                36,
+                37,
+                39
+            ],
+            "goal": "Reject admin read for wrong role",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": {
+                "role": 1,
+                "action": "list"
+            },
+            "expected": 403,
+            "actual": 403,
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "AUTH-2-check-deactivate": {
+            "status": "PASSED",
+            "evidence": 403,
+            "feature": "F12.01",
+            "business_rules": [
+                36,
+                37,
+                39
+            ],
+            "goal": "Reject admin read for wrong role",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": {
+                "role": 2,
+                "action": "check-deactivate"
+            },
+            "expected": 403,
+            "actual": 403,
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "AUTH-2-detail": {
+            "status": "PASSED",
+            "evidence": 403,
+            "feature": "F12.01",
+            "business_rules": [
+                36,
+                37,
+                39
+            ],
+            "goal": "Reject admin read for wrong role",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": {
+                "role": 2,
+                "action": "detail"
+            },
+            "expected": 403,
+            "actual": 403,
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "AUTH-2-list": {
+            "status": "PASSED",
+            "evidence": 403,
+            "feature": "F12.01",
+            "business_rules": [
+                36,
+                37,
+                39
+            ],
+            "goal": "Reject admin read for wrong role",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": {
+                "role": 2,
+                "action": "list"
+            },
+            "expected": 403,
+            "actual": 403,
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "AUTH-3-check-deactivate": {
+            "status": "PASSED",
+            "evidence": 403,
+            "feature": "F12.01",
+            "business_rules": [
+                36,
+                37,
+                39
+            ],
+            "goal": "Reject admin read for wrong role",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": {
+                "role": 3,
+                "action": "check-deactivate"
+            },
+            "expected": 403,
+            "actual": 403,
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "AUTH-3-detail": {
+            "status": "PASSED",
+            "evidence": 403,
+            "feature": "F12.01",
+            "business_rules": [
+                36,
+                37,
+                39
+            ],
+            "goal": "Reject admin read for wrong role",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": {
+                "role": 3,
+                "action": "detail"
+            },
+            "expected": 403,
+            "actual": 403,
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "AUTH-3-list": {
+            "status": "PASSED",
+            "evidence": 403,
+            "feature": "F12.01",
+            "business_rules": [
+                36,
+                37,
+                39
+            ],
+            "goal": "Reject admin read for wrong role",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": {
+                "role": 3,
+                "action": "list"
+            },
+            "expected": 403,
+            "actual": 403,
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "AUTH-4-check-deactivate": {
+            "status": "PASSED",
+            "evidence": 403,
+            "feature": "F12.01",
+            "business_rules": [
+                36,
+                37,
+                39
+            ],
+            "goal": "Reject admin read for wrong role",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": {
+                "role": 4,
+                "action": "check-deactivate"
+            },
+            "expected": 403,
+            "actual": 403,
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "AUTH-4-detail": {
+            "status": "PASSED",
+            "evidence": 403,
+            "feature": "F12.01",
+            "business_rules": [
+                36,
+                37,
+                39
+            ],
+            "goal": "Reject admin read for wrong role",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": {
+                "role": 4,
+                "action": "detail"
+            },
+            "expected": 403,
+            "actual": 403,
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "AUTH-4-list": {
+            "status": "PASSED",
+            "evidence": 403,
+            "feature": "F12.01",
+            "business_rules": [
+                36,
+                37,
+                39
+            ],
+            "goal": "Reject admin read for wrong role",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": {
+                "role": 4,
+                "action": "list"
+            },
+            "expected": 403,
+            "actual": 403,
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "AUTH-5-check-deactivate": {
+            "status": "PASSED",
+            "evidence": 403,
+            "feature": "F12.01",
+            "business_rules": [
+                36,
+                37,
+                39
+            ],
+            "goal": "Reject admin read for wrong role",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": {
+                "role": 5,
+                "action": "check-deactivate"
+            },
+            "expected": 403,
+            "actual": 403,
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "AUTH-5-detail": {
+            "status": "PASSED",
+            "evidence": 403,
+            "feature": "F12.01",
+            "business_rules": [
+                36,
+                37,
+                39
+            ],
+            "goal": "Reject admin read for wrong role",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": {
+                "role": 5,
+                "action": "detail"
+            },
+            "expected": 403,
+            "actual": 403,
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "AUTH-5-list": {
+            "status": "PASSED",
+            "evidence": 403,
+            "feature": "F12.01",
+            "business_rules": [
+                36,
+                37,
+                39
+            ],
+            "goal": "Reject admin read for wrong role",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": {
+                "role": 5,
+                "action": "list"
+            },
+            "expected": 403,
+            "actual": 403,
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "AUTH-LOGOUT-REGRESSION": {
+            "status": "PASSED",
+            "evidence": "Real Auth login, me, logout, stale cookie verified",
+            "feature": "F12.05",
+            "business_rules": [
+                32,
+                39
+            ],
+            "goal": "Auth login\/me\/logout unchanged",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": "Fixture role1",
+            "expected": "Logout 200 then me 401",
+            "actual": "Real Auth login, me, logout, stale cookie verified",
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "BE-LOCK-CONTRACT": {
+            "status": "PASSED",
+            "evidence": "Same PDO used; caller rollback; active\/inactive conditions enforced",
+            "feature": "F12.01.08\/F12.01.09\/F12.01.10",
+            "business_rules": [
+                31,
+                38
+            ],
+            "goal": "Same PDO, lock before consumer write, no nested transaction",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": "Isolated PDO connection",
+            "expected": "Active helper succeeds under TX; inactive fails; caller owns TX",
+            "actual": "Same PDO used; caller rollback; active\/inactive conditions enforced",
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "BLOCK-ACTIVE_STAYS": {
+            "status": "PASSED",
+            "evidence": {
+                "Ma_CN": "CN21",
+                "can_deactivate": false,
+                "blockers": [
+                    {
+                        "code": "ACTIVE_STAYS",
+                        "message": "Chi nhánh còn lượt lưu trú chưa trả.",
+                        "count": 1
+                    }
+                ]
+            },
+            "feature": "F12.04",
+            "business_rules": [
+                23,
+                24,
+                25,
+                26,
+                27,
+                28
+            ],
+            "goal": "Blocker detected and rechecked at status write",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": "ACTIVE_STAYS",
+            "expected": "200 check false; 409 update; no data changed",
+            "actual": {
+                "Ma_CN": "CN21",
+                "can_deactivate": false,
+                "blockers": [
+                    {
+                        "code": "ACTIVE_STAYS",
+                        "message": "Chi nhánh còn lượt lưu trú chưa trả.",
+                        "count": 1
+                    }
+                ]
+            },
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "BLOCK-HELD_STOCK": {
+            "status": "PASSED",
+            "evidence": {
+                "Ma_CN": "CN21",
+                "can_deactivate": false,
+                "blockers": [
+                    {
+                        "code": "HELD_STOCK",
+                        "message": "Kho còn số lượng giữ chỗ khác 0.",
+                        "count": 1
+                    },
+                    {
+                        "code": "PHYSICAL_STOCK",
+                        "message": "Kho còn tồn thực tế khác 0.",
+                        "count": 1
+                    }
+                ]
+            },
+            "feature": "F12.04",
+            "business_rules": [
+                23,
+                24,
+                25,
+                26,
+                27,
+                28
+            ],
+            "goal": "Blocker detected and rechecked at status write",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": "HELD_STOCK",
+            "expected": "200 check false; 409 update; no data changed",
+            "actual": {
+                "Ma_CN": "CN21",
+                "can_deactivate": false,
+                "blockers": [
+                    {
+                        "code": "HELD_STOCK",
+                        "message": "Kho còn số lượng giữ chỗ khác 0.",
+                        "count": 1
+                    },
+                    {
+                        "code": "PHYSICAL_STOCK",
+                        "message": "Kho còn tồn thực tế khác 0.",
+                        "count": 1
+                    }
+                ]
+            },
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "BLOCK-OPEN_BOOKINGS": {
+            "status": "PASSED",
+            "evidence": {
+                "Ma_CN": "CN21",
+                "can_deactivate": false,
+                "blockers": [
+                    {
+                        "code": "OPEN_BOOKINGS",
+                        "message": "Chi nhánh còn lịch đặt chưa kết thúc.",
+                        "count": 1
+                    }
+                ]
+            },
+            "feature": "F12.04",
+            "business_rules": [
+                23,
+                24,
+                25,
+                26,
+                27,
+                28
+            ],
+            "goal": "Blocker detected and rechecked at status write",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": "OPEN_BOOKINGS",
+            "expected": "200 check false; 409 update; no data changed",
+            "actual": {
+                "Ma_CN": "CN21",
+                "can_deactivate": false,
+                "blockers": [
+                    {
+                        "code": "OPEN_BOOKINGS",
+                        "message": "Chi nhánh còn lịch đặt chưa kết thúc.",
+                        "count": 1
+                    }
+                ]
+            },
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "BLOCK-OPEN_ORDERS": {
+            "status": "PASSED",
+            "evidence": {
+                "Ma_CN": "CN21",
+                "can_deactivate": false,
+                "blockers": [
+                    {
+                        "code": "OPEN_ORDERS",
+                        "message": "Chi nhánh còn đơn hàng chưa kết thúc.",
+                        "count": 1
+                    }
+                ]
+            },
+            "feature": "F12.04",
+            "business_rules": [
+                23,
+                24,
+                25,
+                26,
+                27,
+                28
+            ],
+            "goal": "Blocker detected and rechecked at status write",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": "OPEN_ORDERS",
+            "expected": "200 check false; 409 update; no data changed",
+            "actual": {
+                "Ma_CN": "CN21",
+                "can_deactivate": false,
+                "blockers": [
+                    {
+                        "code": "OPEN_ORDERS",
+                        "message": "Chi nhánh còn đơn hàng chưa kết thúc.",
+                        "count": 1
+                    }
+                ]
+            },
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "BLOCK-PENDING_WAREHOUSE_DOCUMENTS": {
+            "status": "PASSED",
+            "evidence": {
+                "Ma_CN": "CN21",
+                "can_deactivate": false,
+                "blockers": [
+                    {
+                        "code": "PENDING_WAREHOUSE_DOCUMENTS",
+                        "message": "Kho còn chứng từ chưa xử lý.",
+                        "count": 1
+                    }
+                ]
+            },
+            "feature": "F12.04",
+            "business_rules": [
+                23,
+                24,
+                25,
+                26,
+                27,
+                28
+            ],
+            "goal": "Blocker detected and rechecked at status write",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": "PENDING_WAREHOUSE_DOCUMENTS",
+            "expected": "200 check false; 409 update; no data changed",
+            "actual": {
+                "Ma_CN": "CN21",
+                "can_deactivate": false,
+                "blockers": [
+                    {
+                        "code": "PENDING_WAREHOUSE_DOCUMENTS",
+                        "message": "Kho còn chứng từ chưa xử lý.",
+                        "count": 1
+                    }
+                ]
+            },
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "BLOCK-PHYSICAL_STOCK": {
+            "status": "PASSED",
+            "evidence": {
+                "Ma_CN": "CN21",
+                "can_deactivate": false,
+                "blockers": [
+                    {
+                        "code": "PHYSICAL_STOCK",
+                        "message": "Kho còn tồn thực tế khác 0.",
+                        "count": 1
+                    }
+                ]
+            },
+            "feature": "F12.04",
+            "business_rules": [
+                23,
+                24,
+                25,
+                26,
+                27,
+                28
+            ],
+            "goal": "Blocker detected and rechecked at status write",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": "PHYSICAL_STOCK",
+            "expected": "200 check false; 409 update; no data changed",
+            "actual": {
+                "Ma_CN": "CN21",
+                "can_deactivate": false,
+                "blockers": [
+                    {
+                        "code": "PHYSICAL_STOCK",
+                        "message": "Kho còn tồn thực tế khác 0.",
+                        "count": 1
+                    }
+                ]
+            },
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "CONCURRENT-CONSUMER-LOCK": {
+            "status": "PASSED",
+            "evidence": "HTTP 409 after consumer commit",
+            "feature": "F12.04",
+            "business_rules": [
+                31
+            ],
+            "goal": "Consumer row lock serializes with deactivation",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": "Held branch lock; pending order inserted by same transaction",
+            "expected": "F12 waits then 409",
+            "actual": "HTTP 409 after consumer commit",
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "CONCURRENT-DIFFERENT": {
+            "status": "PASSED",
+            "evidence": {
+                "branch_ids": [
+                    "CN100",
+                    "CN101"
+                ],
+                "warehouse_ids": [
+                    "K191",
+                    "K192"
+                ]
+            },
+            "feature": "F12.02",
+            "business_rules": [
+                5,
+                6,
+                7,
+                14
+            ],
+            "goal": "Concurrent different addresses; numeric rollover; independent warehouse IDs",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": [
+                {
+                    "Ten_CN": "Chi nhánh Việt 1000",
+                    "Dia_Chi": "1000 Nguyễn Trãi",
+                    "Phuong_Xa": "Phường Một",
+                    "Tinh_Thanh": "Thành phố Hồ Chí Minh",
+                    "SDT": "0900000001",
+                    "Email": "branch@example.test"
+                },
+                {
+                    "Ten_CN": "Chi nhánh Việt 1001",
+                    "Dia_Chi": "1001 Nguyễn Trãi",
+                    "Phuong_Xa": "Phường Một",
+                    "Tinh_Thanh": "Thành phố Hồ Chí Minh",
+                    "SDT": "0900000001",
+                    "Email": "branch@example.test"
+                }
+            ],
+            "expected": "Two 201; CN100\/CN101; K191\/K192",
+            "actual": {
+                "branch_ids": [
+                    "CN100",
+                    "CN101"
+                ],
+                "warehouse_ids": [
+                    "K191",
+                    "K192"
+                ]
+            },
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "CONCURRENT-F12-STATUS-UPDATE": {
+            "status": "PASSED",
+            "evidence": {
+                "Ten_CN": "Tên đồng thời",
+                "Trang_Thai": "Ngừng Hoạt Động",
+                "Ten_Kho": "Kho Tên đồng thời",
+                "Kho_Trang_Thai": "Ngừng Hoạt Động"
+            },
+            "feature": "F12.03\/F12.04",
+            "business_rules": [
+                19,
+                20,
+                29
+            ],
+            "goal": "Two F12 writes serialize and keep branch\/warehouse consistent",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": "Concurrent rename and deactivate",
+            "expected": "Two 200; names and states match",
+            "actual": {
+                "Ten_CN": "Tên đồng thời",
+                "Trang_Thai": "Ngừng Hoạt Động",
+                "Ten_Kho": "Kho Tên đồng thời",
+                "Kho_Trang_Thai": "Ngừng Hoạt Động"
+            },
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "CONCURRENT-SAME": {
+            "status": "PASSED",
+            "evidence": [
+                201,
+                409
+            ],
+            "feature": "F12.02",
+            "business_rules": [
+                5,
+                14
+            ],
+            "goal": "Concurrent same normalized address creates exactly one pair",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": {
+                "Ten_CN": "Chi nhánh Việt 1002",
+                "Dia_Chi": "1002 Nguyễn Trãi",
+                "Phuong_Xa": "Phường Một",
+                "Tinh_Thanh": "Thành phố Hồ Chí Minh",
+                "SDT": "0900000001",
+                "Email": "branch@example.test"
+            },
+            "expected": "201 and 409",
+            "actual": [
+                201,
+                409
+            ],
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "CREATE": {
+            "status": "PASSED",
+            "evidence": {
+                "Ma_CN": "CN21",
+                "Ten_CN": "Chi nhánh Việt 1",
+                "Dia_Chi": "1 Nguyễn Trãi",
+                "SDT": "0900000001",
+                "Email": "branch@example.test",
+                "Trang_Thai": "Hoạt Động",
+                "Ngay_Tao": "2026-12-12 00:41:50",
+                "Ngay_Cap_Nhat": "2026-12-12 00:41:50",
+                "Phuong_Xa": "Phường Một",
+                "Tinh_Thanh": "Thành phố Hồ Chí Minh",
+                "Kho": {
+                    "Ma_Kho": "K21",
+                    "Ma_CN": "CN21",
+                    "Ten_Kho": "Kho Chi nhánh Việt 1",
+                    "Trang_Thai": "Hoạt Động"
+                }
+            },
+            "feature": "F12.02",
+            "business_rules": [
+                1,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9
+            ],
+            "goal": "Atomic create with automatic IDs",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": {
+                "Ten_CN": "Chi nhánh Việt 1",
+                "Dia_Chi": "1 Nguyễn Trãi",
+                "Phuong_Xa": "Phường Một",
+                "Tinh_Thanh": "Thành phố Hồ Chí Minh",
+                "SDT": "0900000001",
+                "Email": "branch@example.test"
+            },
+            "expected": 201,
+            "actual": {
+                "Ma_CN": "CN21",
+                "Ten_CN": "Chi nhánh Việt 1",
+                "Dia_Chi": "1 Nguyễn Trãi",
+                "SDT": "0900000001",
+                "Email": "branch@example.test",
+                "Trang_Thai": "Hoạt Động",
+                "Ngay_Tao": "2026-12-12 00:41:50",
+                "Ngay_Cap_Nhat": "2026-12-12 00:41:50",
+                "Phuong_Xa": "Phường Một",
+                "Tinh_Thanh": "Thành phố Hồ Chí Minh",
+                "Kho": {
+                    "Ma_Kho": "K21",
+                    "Ma_CN": "CN21",
+                    "Ten_Kho": "Kho Chi nhánh Việt 1",
+                    "Trang_Thai": "Hoạt Động"
+                }
+            },
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "CREATE-ROLLBACK": {
+            "status": "PASSED",
+            "evidence": "All 46 table checksums unchanged",
+            "feature": "F12.02",
+            "business_rules": [
+                5
+            ],
+            "goal": "Warehouse insert failure rolls back branch",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": "Test-only trigger",
+            "expected": 500,
+            "actual": "All 46 table checksums unchanged",
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "CROSS-MODULE-INTEGRATION": {
+            "status": "NOT_TESTED",
+            "feature": "F12.04",
+            "business_rules": [
+                31
+            ],
+            "goal": "Actual checkout\/POS\/booking\/warehouse consumers adopt the branch-lock contract",
+            "precondition": "Consumer implementations owned by other tasks; unchanged in F12",
+            "input": null,
+            "expected": "All writers lock active branch using same PDO before business writes",
+            "actual": "Contract and simulated consumer race tested; real consumer integration not performed",
+            "evidence": "BE-LOCK-CONTRACT and CONCURRENT-CONSUMER-LOCK",
+            "notes": "Dependency for Lương and following Minh tasks; not an F12 API defect"
+        },
+        "CSRF-missing": {
+            "status": "PASSED",
+            "evidence": 403,
+            "feature": "F12.02",
+            "business_rules": [
+                39
+            ],
+            "goal": "CSRF write check",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": "missing",
+            "expected": 403,
+            "actual": 403,
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "CSRF-wrong": {
+            "status": "PASSED",
+            "evidence": 403,
+            "feature": "F12.02",
+            "business_rules": [
+                39
+            ],
+            "goal": "CSRF write check",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": "wrong",
+            "expected": 403,
+            "actual": 403,
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "DETAIL-ADMIN": {
+            "status": "PASSED",
+            "evidence": "Inactive branch detail and warehouse returned",
+            "feature": "F12.01.03",
+            "business_rules": [
+                37
+            ],
+            "goal": "Admin detail includes warehouse",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": "CN03",
+            "expected": "200; ten fields plus Kho",
+            "actual": "Inactive branch detail and warehouse returned",
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "DETAIL-CN01": {
+            "status": "PASSED",
+            "evidence": 200,
+            "feature": "F12.01.04",
+            "business_rules": [
+                30,
+                35,
+                40
+            ],
+            "goal": "Public detail status\/DTO",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": "CN01",
+            "expected": 200,
+            "actual": 200,
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "DETAIL-CN03": {
+            "status": "PASSED",
+            "evidence": 404,
+            "feature": "F12.01.04",
+            "business_rules": [
+                30,
+                35,
+                40
+            ],
+            "goal": "Public detail status\/DTO",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": "CN03",
+            "expected": 404,
+            "actual": 404,
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "DETAIL-CN404": {
+            "status": "PASSED",
+            "evidence": 404,
+            "feature": "F12.01.04",
+            "business_rules": [
+                30,
+                35,
+                40
+            ],
+            "goal": "Public detail status\/DTO",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": "CN404",
+            "expected": 404,
+            "actual": 404,
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "DOC-114": {
+            "status": "PASSED",
+            "evidence": {
+                "Ma_CN": "CN21",
+                "can_deactivate": false,
+                "blockers": [
+                    {
+                        "code": "PENDING_WAREHOUSE_DOCUMENTS",
+                        "message": "Kho còn chứng từ chưa xử lý.",
+                        "count": 1
+                    }
+                ]
+            },
+            "feature": "F12.04",
+            "business_rules": [
+                26
+            ],
+            "goal": "Audit\/waste pending or unknown state fails closed",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": "Isolated document",
+            "expected": "Pending documents blocker",
+            "actual": {
+                "Ma_CN": "CN21",
+                "can_deactivate": false,
+                "blockers": [
+                    {
+                        "code": "PENDING_WAREHOUSE_DOCUMENTS",
+                        "message": "Kho còn chứng từ chưa xử lý.",
+                        "count": 1
+                    }
+                ]
+            },
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "DOC-115": {
+            "status": "PASSED",
+            "evidence": {
+                "Ma_CN": "CN21",
+                "can_deactivate": false,
+                "blockers": [
+                    {
+                        "code": "PENDING_WAREHOUSE_DOCUMENTS",
+                        "message": "Kho còn chứng từ chưa xử lý.",
+                        "count": 1
+                    }
+                ]
+            },
+            "feature": "F12.04",
+            "business_rules": [
+                26
+            ],
+            "goal": "Audit\/waste pending or unknown state fails closed",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": "Isolated document",
+            "expected": "Pending documents blocker",
+            "actual": {
+                "Ma_CN": "CN21",
+                "can_deactivate": false,
+                "blockers": [
+                    {
+                        "code": "PENDING_WAREHOUSE_DOCUMENTS",
+                        "message": "Kho còn chứng từ chưa xử lý.",
+                        "count": 1
+                    }
+                ]
+            },
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "DUPLICATE-exact": {
+            "status": "PASSED",
+            "evidence": 409,
+            "feature": "F12.02",
+            "business_rules": [
+                14
+            ],
+            "goal": "Duplicate complete address includes inactive",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": "exact",
+            "expected": 409,
+            "actual": 409,
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "DUPLICATE-inactive": {
+            "status": "PASSED",
+            "evidence": 409,
+            "feature": "F12.02",
+            "business_rules": [
+                14
+            ],
+            "goal": "Duplicate complete address includes inactive",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": "inactive",
+            "expected": 409,
+            "actual": 409,
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "DUPLICATE-normalized": {
+            "status": "PASSED",
+            "evidence": 409,
+            "feature": "F12.02",
+            "business_rules": [
+                14
+            ],
+            "goal": "Duplicate complete address includes inactive",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": "normalized",
+            "expected": 409,
+            "actual": 409,
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "FILTER": {
+            "status": "PASSED",
+            "evidence": [
+                "CN03"
+            ],
+            "feature": "F12.01.06",
+            "business_rules": [
+                37
+            ],
+            "goal": "Filter inactive and combined search",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": {
+                "trang_thai": "Ngừng Hoạt Động",
+                "keyword": "CN03"
+            },
+            "expected": [
+                "CN03"
+            ],
+            "actual": [
+                "CN03"
+            ],
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "GET-READONLY": {
+            "status": "PASSED",
+            "evidence": {
+                "isolated_tables": 46,
+                "live_before": {
+                    "count": 4,
+                    "sha256": "bff10ecef85e478bc6f2e5038fcf608c9ac08d8742ac539c8e1db3b64483d14b"
+                },
+                "live_after": {
+                    "count": 4,
+                    "sha256": "bff10ecef85e478bc6f2e5038fcf608c9ac08d8742ac539c8e1db3b64483d14b"
+                }
+            },
+            "feature": "F12.05",
+            "business_rules": [
+                12
+            ],
+            "goal": "GET does not mutate business rows",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": "Read actions",
+            "expected": "Equal checksums",
+            "actual": {
+                "isolated_tables": 46,
+                "live_before": {
+                    "count": 4,
+                    "sha256": "bff10ecef85e478bc6f2e5038fcf608c9ac08d8742ac539c8e1db3b64483d14b"
+                },
+                "live_after": {
+                    "count": 4,
+                    "sha256": "bff10ecef85e478bc6f2e5038fcf608c9ac08d8742ac539c8e1db3b64483d14b"
+                }
+            },
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "JSON-0": {
+            "status": "PASSED",
+            "evidence": 400,
+            "feature": "F12.05",
+            "business_rules": [],
+            "goal": "Reject malformed or non-object JSON",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": "{",
+            "expected": 400,
+            "actual": 400,
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "JSON-1": {
+            "status": "PASSED",
+            "evidence": 400,
+            "feature": "F12.05",
+            "business_rules": [],
+            "goal": "Reject malformed or non-object JSON",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": "[]",
+            "expected": 400,
+            "actual": 400,
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "JSON-2": {
+            "status": "PASSED",
+            "evidence": 400,
+            "feature": "F12.05",
+            "business_rules": [],
+            "goal": "Reject malformed or non-object JSON",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": "null",
+            "expected": 400,
+            "actual": 400,
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "JSON-3": {
+            "status": "PASSED",
+            "evidence": 400,
+            "feature": "F12.05",
+            "business_rules": [],
+            "goal": "Reject malformed or non-object JSON",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": "\"text\"",
+            "expected": 400,
+            "actual": 400,
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "LINT": {
+            "status": "PASSED",
+            "evidence": "Five PHP files linted",
+            "feature": "F12.05",
+            "business_rules": [],
+            "goal": "All changed PHP syntax valid",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": "Five PHP files",
+            "expected": "No syntax errors",
+            "actual": "Five PHP files linted",
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "MISSING-WAREHOUSE": {
+            "status": "PASSED",
+            "evidence": 409,
+            "feature": "F12.04",
+            "business_rules": [
+                1,
+                29
+            ],
+            "goal": "Do not repair missing warehouse silently",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": "Existing branch without warehouse",
+            "expected": 409,
+            "actual": 409,
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "MULTI-BLOCK": {
+            "status": "PASSED",
+            "evidence": {
+                "Ma_CN": "CN21",
+                "can_deactivate": false,
+                "blockers": [
+                    {
+                        "code": "OPEN_ORDERS",
+                        "message": "Chi nhánh còn đơn hàng chưa kết thúc.",
+                        "count": 1
+                    },
+                    {
+                        "code": "HELD_STOCK",
+                        "message": "Kho còn số lượng giữ chỗ khác 0.",
+                        "count": 1
+                    },
+                    {
+                        "code": "PHYSICAL_STOCK",
+                        "message": "Kho còn tồn thực tế khác 0.",
+                        "count": 1
+                    }
+                ]
+            },
+            "feature": "F12.04",
+            "business_rules": [
+                23,
+                27,
+                28
+            ],
+            "goal": "Return all blockers not first only",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": "Order and held stock",
+            "expected": "At least three codes",
+            "actual": {
+                "Ma_CN": "CN21",
+                "can_deactivate": false,
+                "blockers": [
+                    {
+                        "code": "OPEN_ORDERS",
+                        "message": "Chi nhánh còn đơn hàng chưa kết thúc.",
+                        "count": 1
+                    },
+                    {
+                        "code": "HELD_STOCK",
+                        "message": "Kho còn số lượng giữ chỗ khác 0.",
+                        "count": 1
+                    },
+                    {
+                        "code": "PHYSICAL_STOCK",
+                        "message": "Kho còn tồn thực tế khác 0.",
+                        "count": 1
+                    }
+                ]
+            },
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "MY-2": {
+            "status": "PASSED",
+            "evidence": [
+                "Ma_CN",
+                "Ten_CN",
+                "Dia_Chi",
+                "Phuong_Xa",
+                "Tinh_Thanh",
+                "SDT",
+                "Email",
+                "Trang_Thai"
+            ],
+            "feature": "F12.01.07",
+            "business_rules": [
+                36,
+                38,
+                40
+            ],
+            "goal": "Own branch from server despite spoofed query",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": {
+                "role": 2,
+                "ma_cn": "CN20"
+            },
+            "expected": "CN01; scoped DTO",
+            "actual": [
+                "Ma_CN",
+                "Ten_CN",
+                "Dia_Chi",
+                "Phuong_Xa",
+                "Tinh_Thanh",
+                "SDT",
+                "Email",
+                "Trang_Thai"
+            ],
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "MY-3": {
+            "status": "PASSED",
+            "evidence": [
+                "Ma_CN",
+                "Ten_CN",
+                "Dia_Chi",
+                "Phuong_Xa",
+                "Tinh_Thanh",
+                "SDT",
+                "Email",
+                "Trang_Thai"
+            ],
+            "feature": "F12.01.07",
+            "business_rules": [
+                36,
+                38,
+                40
+            ],
+            "goal": "Own branch from server despite spoofed query",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": {
+                "role": 3,
+                "ma_cn": "CN20"
+            },
+            "expected": "CN01; scoped DTO",
+            "actual": [
+                "Ma_CN",
+                "Ten_CN",
+                "Dia_Chi",
+                "Phuong_Xa",
+                "Tinh_Thanh",
+                "SDT",
+                "Email",
+                "Trang_Thai"
+            ],
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "MY-4": {
+            "status": "PASSED",
+            "evidence": [
+                "Ma_CN",
+                "Ten_CN",
+                "Dia_Chi",
+                "Phuong_Xa",
+                "Tinh_Thanh",
+                "SDT",
+                "Email",
+                "Trang_Thai",
+                "Ma_Kho"
+            ],
+            "feature": "F12.01.07",
+            "business_rules": [
+                36,
+                38,
+                40
+            ],
+            "goal": "Own branch from server despite spoofed query",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": {
+                "role": 4,
+                "ma_cn": "CN20"
+            },
+            "expected": "CN01; scoped DTO",
+            "actual": [
+                "Ma_CN",
+                "Ten_CN",
+                "Dia_Chi",
+                "Phuong_Xa",
+                "Tinh_Thanh",
+                "SDT",
+                "Email",
+                "Trang_Thai",
+                "Ma_Kho"
+            ],
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "MY-5": {
+            "status": "PASSED",
+            "evidence": [
+                "Ma_CN",
+                "Ten_CN",
+                "Dia_Chi",
+                "SDT",
+                "Email",
+                "Trang_Thai",
+                "Ngay_Tao",
+                "Ngay_Cap_Nhat",
+                "Phuong_Xa",
+                "Tinh_Thanh",
+                "Kho"
+            ],
+            "feature": "F12.01.07",
+            "business_rules": [
+                36,
+                38,
+                40
+            ],
+            "goal": "Own branch from server despite spoofed query",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": {
+                "role": 5,
+                "ma_cn": "CN20"
+            },
+            "expected": "CN01; scoped DTO",
+            "actual": [
+                "Ma_CN",
+                "Ten_CN",
+                "Dia_Chi",
+                "SDT",
+                "Email",
+                "Trang_Thai",
+                "Ngay_Tao",
+                "Ngay_Cap_Nhat",
+                "Phuong_Xa",
+                "Tinh_Thanh",
+                "Kho"
+            ],
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "MY-NULL": {
+            "status": "PASSED",
+            "evidence": 403,
+            "feature": "F12.01.07",
+            "business_rules": [
+                38
+            ],
+            "goal": "No assigned branch",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": "VT05 Ma_CN null",
+            "expected": 403,
+            "actual": 403,
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "NAME-MAX": {
+            "status": "PASSED",
+            "evidence": "96-char branch, 100-char warehouse",
+            "feature": "F12.02",
+            "business_rules": [
+                8,
+                13
+            ],
+            "goal": "96 Unicode chars fit warehouse name exactly",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": "96 chars",
+            "expected": 201,
+            "actual": "96-char branch, 100-char warehouse",
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "PENDING-RETURN": {
+            "status": "PASSED",
+            "evidence": {
+                "Ma_CN": "CN21",
+                "can_deactivate": false,
+                "blockers": [
+                    {
+                        "code": "PENDING_WAREHOUSE_DOCUMENTS",
+                        "message": "Kho còn chứng từ chưa xử lý.",
+                        "count": 1
+                    }
+                ]
+            },
+            "feature": "F12.04",
+            "business_rules": [
+                26
+            ],
+            "goal": "Unreceived return remains warehouse work even if order complete",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": "Approved return",
+            "expected": "Pending warehouse blocker",
+            "actual": {
+                "Ma_CN": "CN21",
+                "can_deactivate": false,
+                "blockers": [
+                    {
+                        "code": "PENDING_WAREHOUSE_DOCUMENTS",
+                        "message": "Kho còn chứng từ chưa xử lý.",
+                        "count": 1
+                    }
+                ]
+            },
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "QUERY-INVALID-0": {
+            "status": "PASSED",
+            "evidence": 400,
+            "feature": "F12.01",
+            "business_rules": [
+                39
+            ],
+            "goal": "Reject invalid query",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": {
+                "trang_thai": "invalid"
+            },
+            "expected": 400,
+            "actual": 400,
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "QUERY-INVALID-1": {
+            "status": "PASSED",
+            "evidence": 400,
+            "feature": "F12.01",
+            "business_rules": [
+                39
+            ],
+            "goal": "Reject invalid query",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": {
+                "keyword": [
+                    "array"
+                ]
+            },
+            "expected": 400,
+            "actual": 400,
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "QUERY-INVALID-2": {
+            "status": "PASSED",
+            "evidence": 400,
+            "feature": "F12.01",
+            "business_rules": [
+                39
+            ],
+            "goal": "Reject invalid query",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": {
+                "keyword": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "expected": 400,
+            "actual": 400,
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "R01": {
+            "status": "PASSED",
+            "evidence": {
+                "status": 200,
+                "rows": 3,
+                "columns": 10
+            },
+            "feature": "F12.01.01",
+            "business_rules": [
+                37,
+                40
+            ],
+            "goal": "Admin list compatibility",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": [],
+            "expected": "200; exactly ten fields; three rows including inactive",
+            "actual": {
+                "status": 200,
+                "rows": 3,
+                "columns": 10
+            },
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "R02-0": {
+            "status": "PASSED",
+            "evidence": "HTTP 200, expected eight fields and active IDs",
+            "feature": "F12.01.02",
+            "business_rules": [
+                35,
+                40
+            ],
+            "goal": "Public list for guest and each role",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": {
+                "role": 0
+            },
+            "expected": "200; eight fields; only active",
+            "actual": "HTTP 200, expected eight fields and active IDs",
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "R02-1": {
+            "status": "PASSED",
+            "evidence": "HTTP 200, expected eight fields and active IDs",
+            "feature": "F12.01.02",
+            "business_rules": [
+                35,
+                40
+            ],
+            "goal": "Public list for guest and each role",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": {
+                "role": 1
+            },
+            "expected": "200; eight fields; only active",
+            "actual": "HTTP 200, expected eight fields and active IDs",
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "R02-2": {
+            "status": "PASSED",
+            "evidence": "HTTP 200, expected eight fields and active IDs",
+            "feature": "F12.01.02",
+            "business_rules": [
+                35,
+                40
+            ],
+            "goal": "Public list for guest and each role",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": {
+                "role": 2
+            },
+            "expected": "200; eight fields; only active",
+            "actual": "HTTP 200, expected eight fields and active IDs",
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "R02-3": {
+            "status": "PASSED",
+            "evidence": "HTTP 200, expected eight fields and active IDs",
+            "feature": "F12.01.02",
+            "business_rules": [
+                35,
+                40
+            ],
+            "goal": "Public list for guest and each role",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": {
+                "role": 3
+            },
+            "expected": "200; eight fields; only active",
+            "actual": "HTTP 200, expected eight fields and active IDs",
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "R02-4": {
+            "status": "PASSED",
+            "evidence": "HTTP 200, expected eight fields and active IDs",
+            "feature": "F12.01.02",
+            "business_rules": [
+                35,
+                40
+            ],
+            "goal": "Public list for guest and each role",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": {
+                "role": 4
+            },
+            "expected": "200; eight fields; only active",
+            "actual": "HTTP 200, expected eight fields and active IDs",
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "R02-5": {
+            "status": "PASSED",
+            "evidence": "HTTP 200, expected eight fields and active IDs",
+            "feature": "F12.01.02",
+            "business_rules": [
+                35,
+                40
+            ],
+            "goal": "Public list for guest and each role",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": {
+                "role": 5
+            },
+            "expected": "200; eight fields; only active",
+            "actual": "HTTP 200, expected eight fields and active IDs",
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "R02-6": {
+            "status": "PASSED",
+            "evidence": "HTTP 200, expected eight fields and active IDs",
+            "feature": "F12.01.02",
+            "business_rules": [
+                35,
+                40
+            ],
+            "goal": "Public list for guest and each role",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": {
+                "role": 6
+            },
+            "expected": "200; eight fields; only active",
+            "actual": "HTTP 200, expected eight fields and active IDs",
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "REQUIRED-Dia_Chi": {
+            "status": "PASSED",
+            "evidence": 400,
+            "feature": "F12.02",
+            "business_rules": [
+                13
+            ],
+            "goal": "Each mandatory field",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": {
+                "missing": "Dia_Chi"
+            },
+            "expected": 400,
+            "actual": 400,
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "REQUIRED-Email": {
+            "status": "PASSED",
+            "evidence": 400,
+            "feature": "F12.02",
+            "business_rules": [
+                13
+            ],
+            "goal": "Each mandatory field",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": {
+                "missing": "Email"
+            },
+            "expected": 400,
+            "actual": 400,
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "REQUIRED-Phuong_Xa": {
+            "status": "PASSED",
+            "evidence": 400,
+            "feature": "F12.02",
+            "business_rules": [
+                13
+            ],
+            "goal": "Each mandatory field",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": {
+                "missing": "Phuong_Xa"
+            },
+            "expected": 400,
+            "actual": 400,
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "REQUIRED-SDT": {
+            "status": "PASSED",
+            "evidence": 400,
+            "feature": "F12.02",
+            "business_rules": [
+                13
+            ],
+            "goal": "Each mandatory field",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": {
+                "missing": "SDT"
+            },
+            "expected": 400,
+            "actual": 400,
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "REQUIRED-Ten_CN": {
+            "status": "PASSED",
+            "evidence": 400,
+            "feature": "F12.02",
+            "business_rules": [
+                13
+            ],
+            "goal": "Each mandatory field",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": {
+                "missing": "Ten_CN"
+            },
+            "expected": 400,
+            "actual": 400,
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "REQUIRED-Tinh_Thanh": {
+            "status": "PASSED",
+            "evidence": 400,
+            "feature": "F12.02",
+            "business_rules": [
+                13
+            ],
+            "goal": "Each mandatory field",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": {
+                "missing": "Tinh_Thanh"
+            },
+            "expected": 400,
+            "actual": 400,
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "SAME-NAME": {
+            "status": "PASSED",
+            "evidence": 201,
+            "feature": "F12.02",
+            "business_rules": [
+                15
+            ],
+            "goal": "Same name different address allowed",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": {
+                "Ten_CN": "Chi nhánh Việt 2",
+                "Dia_Chi": "2 Nguyễn Trãi",
+                "Phuong_Xa": "Phường Một",
+                "Tinh_Thanh": "Thành phố Hồ Chí Minh",
+                "SDT": "0900000001",
+                "Email": "branch@example.test"
+            },
+            "expected": 201,
+            "actual": 201,
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "SEARCH-0": {
+            "status": "PASSED",
+            "evidence": [
+                "CN20"
+            ],
+            "feature": "F12.01.05",
+            "business_rules": [
+                37
+            ],
+            "goal": "Search code\/name\/address\/Vietnamese\/literal wildcards",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": {
+                "keyword": "CN20"
+            },
+            "expected": [
+                "CN20"
+            ],
+            "actual": [
+                "CN20"
+            ],
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "SEARCH-1": {
+            "status": "PASSED",
+            "evidence": [
+                "CN20"
+            ],
+            "feature": "F12.01.05",
+            "business_rules": [
+                37
+            ],
+            "goal": "Search code\/name\/address\/Vietnamese\/literal wildcards",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": {
+                "keyword": "Đà Nẵng"
+            },
+            "expected": [
+                "CN20"
+            ],
+            "actual": [
+                "CN20"
+            ],
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "SEARCH-2": {
+            "status": "PASSED",
+            "evidence": [
+                "CN20"
+            ],
+            "feature": "F12.01.05",
+            "business_rules": [
+                37
+            ],
+            "goal": "Search code\/name\/address\/Vietnamese\/literal wildcards",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": {
+                "keyword": "Nguyễn Văn Linh"
+            },
+            "expected": [
+                "CN20"
+            ],
+            "actual": [
+                "CN20"
+            ],
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "SEARCH-3": {
+            "status": "PASSED",
+            "evidence": [
+                "CN20"
+            ],
+            "feature": "F12.01.05",
+            "business_rules": [
+                37
+            ],
+            "goal": "Search code\/name\/address\/Vietnamese\/literal wildcards",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": {
+                "keyword": "%_!"
+            },
+            "expected": [
+                "CN20"
+            ],
+            "actual": [
+                "CN20"
+            ],
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "SEARCH-4": {
+            "status": "PASSED",
+            "evidence": [
+                "CN20"
+            ],
+            "feature": "F12.01.05",
+            "business_rules": [
+                37
+            ],
+            "goal": "Search code\/name\/address\/Vietnamese\/literal wildcards",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": {
+                "keyword": "đÀ nẴNG",
+                "trang_thai": "Hoạt Động"
+            },
+            "expected": [
+                "CN20"
+            ],
+            "actual": [
+                "CN20"
+            ],
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "SQL-INJECTION": {
+            "status": "PASSED",
+            "evidence": [],
+            "feature": "F12.01.05",
+            "business_rules": [
+                39
+            ],
+            "goal": "Bound SQL injection\/literal search",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": "' OR 1=1 --",
+            "expected": "Empty list",
+            "actual": [],
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "STAFF-INACTIVE": {
+            "status": "PASSED",
+            "evidence": "Staff login and own read HTTP 200",
+            "feature": "F12.04",
+            "business_rules": [
+                32
+            ],
+            "goal": "Inactive branch does not disable staff login or own read",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": "CN01 inactive",
+            "expected": "Login and my-branch succeed",
+            "actual": "Staff login and own read HTTP 200",
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "STATUS-0": {
+            "status": "PASSED",
+            "evidence": {
+                "state": "Ngừng Hoạt Động",
+                "other_tables_unchanged": true
+            },
+            "feature": "F12.04",
+            "business_rules": [
+                11,
+                12,
+                29,
+                30,
+                32,
+                33,
+                34
+            ],
+            "goal": "Deactivate\/reactivate\/no-op, preserve dependent data",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": "Ngừng Hoạt Động",
+            "expected": 200,
+            "actual": {
+                "state": "Ngừng Hoạt Động",
+                "other_tables_unchanged": true
+            },
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "STATUS-1": {
+            "status": "PASSED",
+            "evidence": {
+                "state": "Hoạt Động",
+                "other_tables_unchanged": true
+            },
+            "feature": "F12.04",
+            "business_rules": [
+                11,
+                12,
+                29,
+                30,
+                32,
+                33,
+                34
+            ],
+            "goal": "Deactivate\/reactivate\/no-op, preserve dependent data",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": "Hoạt Động",
+            "expected": 200,
+            "actual": {
+                "state": "Hoạt Động",
+                "other_tables_unchanged": true
+            },
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "STATUS-2": {
+            "status": "PASSED",
+            "evidence": {
+                "state": "Hoạt Động",
+                "other_tables_unchanged": true
+            },
+            "feature": "F12.04",
+            "business_rules": [
+                11,
+                12,
+                29,
+                30,
+                32,
+                33,
+                34
+            ],
+            "goal": "Deactivate\/reactivate\/no-op, preserve dependent data",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": "Hoạt Động",
+            "expected": 200,
+            "actual": {
+                "state": "Hoạt Động",
+                "other_tables_unchanged": true
+            },
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "STATUS-INVALID-0": {
+            "status": "PASSED",
+            "evidence": 404,
+            "feature": "F12.04",
+            "business_rules": [
+                22
+            ],
+            "goal": "Missing branch or invalid target state",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": {
+                "Ma_CN": "CN404",
+                "Trang_Thai": "Hoạt Động"
+            },
+            "expected": 404,
+            "actual": 404,
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "STATUS-INVALID-1": {
+            "status": "PASSED",
+            "evidence": 400,
+            "feature": "F12.04",
+            "business_rules": [
+                22
+            ],
+            "goal": "Missing branch or invalid target state",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": {
+                "Ma_CN": "CN21",
+                "Trang_Thai": "unknown"
+            },
+            "expected": 400,
+            "actual": 400,
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "STATUS-NOOP": {
+            "status": "PASSED",
+            "evidence": "All 46 table checksums unchanged",
+            "feature": "F12.04",
+            "business_rules": [
+                33,
+                34
+            ],
+            "goal": "Same state does not alter timestamps or other rows",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": "Already active",
+            "expected": "All checksums unchanged",
+            "actual": "All 46 table checksums unchanged",
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "STATUS-ROLLBACK": {
+            "status": "PASSED",
+            "evidence": "Unchanged checksums",
+            "feature": "F12.04",
+            "business_rules": [
+                29
+            ],
+            "goal": "Warehouse status failure rolls back branch status",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": "Test trigger",
+            "expected": 500,
+            "actual": "Unchanged checksums",
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "TERMINAL-RECORDS": {
+            "status": "PASSED",
+            "evidence": {
+                "Ma_CN": "CN21",
+                "can_deactivate": true,
+                "blockers": []
+            },
+            "feature": "F12.04",
+            "business_rules": [
+                12,
+                23,
+                24,
+                26
+            ],
+            "goal": "Terminal records do not block and remain history",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": "Completed\/cancelled\/rejected fixtures",
+            "expected": "No blockers",
+            "actual": {
+                "Ma_CN": "CN21",
+                "can_deactivate": true,
+                "blockers": []
+            },
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "TRANSPORT-0": {
+            "status": "PASSED",
+            "evidence": 405,
+            "feature": "F12.05",
+            "business_rules": [
+                39
+            ],
+            "goal": "Method\/action validation",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": [
+                "GET",
+                "create"
+            ],
+            "expected": 405,
+            "actual": 405,
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "TRANSPORT-1": {
+            "status": "PASSED",
+            "evidence": 405,
+            "feature": "F12.05",
+            "business_rules": [
+                39
+            ],
+            "goal": "Method\/action validation",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": [
+                "POST",
+                "active-list"
+            ],
+            "expected": 405,
+            "actual": 405,
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "TRANSPORT-2": {
+            "status": "PASSED",
+            "evidence": 404,
+            "feature": "F12.05",
+            "business_rules": [
+                39
+            ],
+            "goal": "Method\/action validation",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": [
+                "GET",
+                "unknown"
+            ],
+            "expected": 404,
+            "actual": 404,
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "TYPE-array": {
+            "status": "PASSED",
+            "evidence": 400,
+            "feature": "F12.02",
+            "business_rules": [
+                13
+            ],
+            "goal": "Required string and warehouse name limit",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": {
+                "Ten_CN": []
+            },
+            "expected": 400,
+            "actual": 400,
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "TYPE-empty": {
+            "status": "PASSED",
+            "evidence": 400,
+            "feature": "F12.02",
+            "business_rules": [
+                13
+            ],
+            "goal": "Required string and warehouse name limit",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": {
+                "Ten_CN": ""
+            },
+            "expected": 400,
+            "actual": 400,
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "TYPE-long": {
+            "status": "PASSED",
+            "evidence": 400,
+            "feature": "F12.02",
+            "business_rules": [
+                13
+            ],
+            "goal": "Required string and warehouse name limit",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": {
+                "Ten_CN": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+            },
+            "expected": 400,
+            "actual": 400,
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "TYPE-null": {
+            "status": "PASSED",
+            "evidence": 400,
+            "feature": "F12.02",
+            "business_rules": [
+                13
+            ],
+            "goal": "Required string and warehouse name limit",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": {
+                "Ten_CN": null
+            },
+            "expected": 400,
+            "actual": 400,
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "TYPE-number": {
+            "status": "PASSED",
+            "evidence": 400,
+            "feature": "F12.02",
+            "business_rules": [
+                13
+            ],
+            "goal": "Required string and warehouse name limit",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": {
+                "Ten_CN": 123
+            },
+            "expected": 400,
+            "actual": 400,
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "TYPE-spaces": {
+            "status": "PASSED",
+            "evidence": 400,
+            "feature": "F12.02",
+            "business_rules": [
+                13
+            ],
+            "goal": "Required string and warehouse name limit",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": {
+                "Ten_CN": " \t\n "
+            },
+            "expected": 400,
+            "actual": 400,
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "UPDATE-AUTH-0": {
+            "status": "PASSED",
+            "evidence": 401,
+            "feature": "F12.03",
+            "business_rules": [
+                17,
+                39
+            ],
+            "goal": "Reject update for guest\/customer\/staff",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": {
+                "role": 0
+            },
+            "expected": 401,
+            "actual": 401,
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "UPDATE-AUTH-1": {
+            "status": "PASSED",
+            "evidence": 403,
+            "feature": "F12.03",
+            "business_rules": [
+                17,
+                39
+            ],
+            "goal": "Reject update for guest\/customer\/staff",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": {
+                "role": 1
+            },
+            "expected": 403,
+            "actual": 403,
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "UPDATE-AUTH-2": {
+            "status": "PASSED",
+            "evidence": 403,
+            "feature": "F12.03",
+            "business_rules": [
+                17,
+                39
+            ],
+            "goal": "Reject update for guest\/customer\/staff",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": {
+                "role": 2
+            },
+            "expected": 403,
+            "actual": 403,
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "UPDATE-AUTH-3": {
+            "status": "PASSED",
+            "evidence": 403,
+            "feature": "F12.03",
+            "business_rules": [
+                17,
+                39
+            ],
+            "goal": "Reject update for guest\/customer\/staff",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": {
+                "role": 3
+            },
+            "expected": 403,
+            "actual": 403,
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "UPDATE-AUTH-4": {
+            "status": "PASSED",
+            "evidence": 403,
+            "feature": "F12.03",
+            "business_rules": [
+                17,
+                39
+            ],
+            "goal": "Reject update for guest\/customer\/staff",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": {
+                "role": 4
+            },
+            "expected": 403,
+            "actual": 403,
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "UPDATE-DUPLICATE": {
+            "status": "PASSED",
+            "evidence": 409,
+            "feature": "F12.03",
+            "business_rules": [
+                14
+            ],
+            "goal": "Reject duplicate address on edit",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": "CN21 -> address of CN22",
+            "expected": 409,
+            "actual": 409,
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "UPDATE-FORBIDDEN-0": {
+            "status": "PASSED",
+            "evidence": 403,
+            "feature": "F12.03",
+            "business_rules": [
+                17,
+                18,
+                21,
+                38
+            ],
+            "goal": "No partial update or cross-branch edit",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": {
+                "Ma_CN": "CN20",
+                "SDT": "0900000003"
+            },
+            "expected": 403,
+            "actual": 403,
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "UPDATE-FORBIDDEN-1": {
+            "status": "PASSED",
+            "evidence": 403,
+            "feature": "F12.03",
+            "business_rules": [
+                17,
+                18,
+                21,
+                38
+            ],
+            "goal": "No partial update or cross-branch edit",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": {
+                "Ma_CN": "CN01",
+                "Ten_CN": "Forbidden"
+            },
+            "expected": 403,
+            "actual": 403,
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "UPDATE-FORBIDDEN-2": {
+            "status": "PASSED",
+            "evidence": 403,
+            "feature": "F12.03",
+            "business_rules": [
+                17,
+                18,
+                21,
+                38
+            ],
+            "goal": "No partial update or cross-branch edit",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": {
+                "Ma_CN": "CN01",
+                "SDT": "0900000004",
+                "Ten_CN": "Forbidden"
+            },
+            "expected": 403,
+            "actual": 403,
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "UPDATE-FORBIDDEN-3": {
+            "status": "PASSED",
+            "evidence": 403,
+            "feature": "F12.03",
+            "business_rules": [
+                17,
+                18,
+                21,
+                38
+            ],
+            "goal": "No partial update or cross-branch edit",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": {
+                "Ma_CN": "CN01",
+                "Trang_Thai": "Ngừng Hoạt Động"
+            },
+            "expected": 403,
+            "actual": 403,
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "UPDATE-INVALID-0": {
+            "status": "PASSED",
+            "evidence": 404,
+            "feature": "F12.03",
+            "business_rules": [
+                10,
+                21
+            ],
+            "goal": "Unknown resource and immutable fields",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": {
+                "Ma_CN": "CN404",
+                "SDT": "0900000001"
+            },
+            "expected": 404,
+            "actual": 404,
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "UPDATE-INVALID-1": {
+            "status": "PASSED",
+            "evidence": 400,
+            "feature": "F12.03",
+            "business_rules": [
+                10,
+                21
+            ],
+            "goal": "Unknown resource and immutable fields",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": {
+                "Ma_CN": "CN21",
+                "Ma_Kho": "K999"
+            },
+            "expected": 400,
+            "actual": 400,
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "UPDATE-INVALID-2": {
+            "status": "PASSED",
+            "evidence": 400,
+            "feature": "F12.03",
+            "business_rules": [
+                10,
+                21
+            ],
+            "goal": "Unknown resource and immutable fields",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": {
+                "Ma_CN": "CN21",
+                "Trang_Thai": "Hoạt Động"
+            },
+            "expected": 400,
+            "actual": 400,
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "UPDATE-NAME": {
+            "status": "PASSED",
+            "evidence": 200,
+            "feature": "F12.03",
+            "business_rules": [
+                16,
+                19,
+                20,
+                10
+            ],
+            "goal": "Rename branch and warehouse, preserve IDs\/omitted data",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": {
+                "Ma_CN": "CN21",
+                "Ten_CN": "Tên mới"
+            },
+            "expected": 200,
+            "actual": 200,
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "UPDATE-NOOP": {
+            "status": "PASSED",
+            "evidence": 200,
+            "feature": "F12.03",
+            "business_rules": [
+                14
+            ],
+            "goal": "Same address\/value is not missing resource",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": "CN21 original address",
+            "expected": 200,
+            "actual": 200,
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "UPDATE-ROLLBACK": {
+            "status": "PASSED",
+            "evidence": "All table checksums unchanged",
+            "feature": "F12.03",
+            "business_rules": [
+                20
+            ],
+            "goal": "Warehouse rename failure rolls back branch",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": "Test-only trigger",
+            "expected": 500,
+            "actual": "All table checksums unchanged",
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "UPDATE-VT05-0": {
+            "status": "PASSED",
+            "evidence": 200,
+            "feature": "F12.03",
+            "business_rules": [
+                17,
+                38
+            ],
+            "goal": "Manager own contact update",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": {
+                "SDT": "0900000002"
+            },
+            "expected": 200,
+            "actual": 200,
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "UPDATE-VT05-1": {
+            "status": "PASSED",
+            "evidence": 200,
+            "feature": "F12.03",
+            "business_rules": [
+                17,
+                38
+            ],
+            "goal": "Manager own contact update",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": {
+                "Email": "manager@example.test"
+            },
+            "expected": 200,
+            "actual": 200,
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "VALIDATE-Dia_Chi": {
+            "status": "PASSED",
+            "evidence": 400,
+            "feature": "F12.02",
+            "business_rules": [
+                13,
+                10
+            ],
+            "goal": "Format\/length\/unknown key validation",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": {
+                "Dia_Chi": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+            },
+            "expected": 400,
+            "actual": 400,
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "VALIDATE-Email": {
+            "status": "PASSED",
+            "evidence": 400,
+            "feature": "F12.02",
+            "business_rules": [
+                13,
+                10
+            ],
+            "goal": "Format\/length\/unknown key validation",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": {
+                "Email": "invalid"
+            },
+            "expected": 400,
+            "actual": 400,
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "VALIDATE-Ma_CN": {
+            "status": "PASSED",
+            "evidence": 400,
+            "feature": "F12.02",
+            "business_rules": [
+                13,
+                10
+            ],
+            "goal": "Format\/length\/unknown key validation",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": {
+                "Ma_CN": "CN999"
+            },
+            "expected": 400,
+            "actual": 400,
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "VALIDATE-Phuong_Xa": {
+            "status": "PASSED",
+            "evidence": 400,
+            "feature": "F12.02",
+            "business_rules": [
+                13,
+                10
+            ],
+            "goal": "Format\/length\/unknown key validation",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": {
+                "Phuong_Xa": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+            },
+            "expected": 400,
+            "actual": 400,
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "VALIDATE-SDT": {
+            "status": "PASSED",
+            "evidence": 400,
+            "feature": "F12.02",
+            "business_rules": [
+                13,
+                10
+            ],
+            "goal": "Format\/length\/unknown key validation",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": {
+                "SDT": "123"
+            },
+            "expected": 400,
+            "actual": 400,
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "VALIDATE-Tinh_Thanh": {
+            "status": "PASSED",
+            "evidence": 400,
+            "feature": "F12.02",
+            "business_rules": [
+                13,
+                10
+            ],
+            "goal": "Format\/length\/unknown key validation",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": {
+                "Tinh_Thanh": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+            },
+            "expected": 400,
+            "actual": 400,
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "WRITE-AUTH-0-create": {
+            "status": "PASSED",
+            "evidence": 401,
+            "feature": "F12.02\/F12.04",
+            "business_rules": [
+                22,
+                39
+            ],
+            "goal": "Wrong role write rejected",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": {
+                "role": 0,
+                "action": "create"
+            },
+            "expected": 401,
+            "actual": 401,
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "WRITE-AUTH-0-update-status": {
+            "status": "PASSED",
+            "evidence": 401,
+            "feature": "F12.02\/F12.04",
+            "business_rules": [
+                22,
+                39
+            ],
+            "goal": "Wrong role write rejected",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": {
+                "role": 0,
+                "action": "update-status"
+            },
+            "expected": 401,
+            "actual": 401,
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "WRITE-AUTH-1-create": {
+            "status": "PASSED",
+            "evidence": 403,
+            "feature": "F12.02\/F12.04",
+            "business_rules": [
+                22,
+                39
+            ],
+            "goal": "Wrong role write rejected",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": {
+                "role": 1,
+                "action": "create"
+            },
+            "expected": 403,
+            "actual": 403,
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "WRITE-AUTH-1-update-status": {
+            "status": "PASSED",
+            "evidence": 403,
+            "feature": "F12.02\/F12.04",
+            "business_rules": [
+                22,
+                39
+            ],
+            "goal": "Wrong role write rejected",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": {
+                "role": 1,
+                "action": "update-status"
+            },
+            "expected": 403,
+            "actual": 403,
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "WRITE-AUTH-2-create": {
+            "status": "PASSED",
+            "evidence": 403,
+            "feature": "F12.02\/F12.04",
+            "business_rules": [
+                22,
+                39
+            ],
+            "goal": "Wrong role write rejected",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": {
+                "role": 2,
+                "action": "create"
+            },
+            "expected": 403,
+            "actual": 403,
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "WRITE-AUTH-2-update-status": {
+            "status": "PASSED",
+            "evidence": 403,
+            "feature": "F12.02\/F12.04",
+            "business_rules": [
+                22,
+                39
+            ],
+            "goal": "Wrong role write rejected",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": {
+                "role": 2,
+                "action": "update-status"
+            },
+            "expected": 403,
+            "actual": 403,
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "WRITE-AUTH-3-create": {
+            "status": "PASSED",
+            "evidence": 403,
+            "feature": "F12.02\/F12.04",
+            "business_rules": [
+                22,
+                39
+            ],
+            "goal": "Wrong role write rejected",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": {
+                "role": 3,
+                "action": "create"
+            },
+            "expected": 403,
+            "actual": 403,
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "WRITE-AUTH-3-update-status": {
+            "status": "PASSED",
+            "evidence": 403,
+            "feature": "F12.02\/F12.04",
+            "business_rules": [
+                22,
+                39
+            ],
+            "goal": "Wrong role write rejected",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": {
+                "role": 3,
+                "action": "update-status"
+            },
+            "expected": 403,
+            "actual": 403,
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "WRITE-AUTH-4-create": {
+            "status": "PASSED",
+            "evidence": 403,
+            "feature": "F12.02\/F12.04",
+            "business_rules": [
+                22,
+                39
+            ],
+            "goal": "Wrong role write rejected",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": {
+                "role": 4,
+                "action": "create"
+            },
+            "expected": 403,
+            "actual": 403,
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "WRITE-AUTH-4-update-status": {
+            "status": "PASSED",
+            "evidence": 403,
+            "feature": "F12.02\/F12.04",
+            "business_rules": [
+                22,
+                39
+            ],
+            "goal": "Wrong role write rejected",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": {
+                "role": 4,
+                "action": "update-status"
+            },
+            "expected": 403,
+            "actual": 403,
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "WRITE-AUTH-5-create": {
+            "status": "PASSED",
+            "evidence": 403,
+            "feature": "F12.02\/F12.04",
+            "business_rules": [
+                22,
+                39
+            ],
+            "goal": "Wrong role write rejected",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": {
+                "role": 5,
+                "action": "create"
+            },
+            "expected": 403,
+            "actual": 403,
+            "notes": "Backend test; no production writes or Frontend integration"
+        },
+        "WRITE-AUTH-5-update-status": {
+            "status": "PASSED",
+            "evidence": 403,
+            "feature": "F12.02\/F12.04",
+            "business_rules": [
+                22,
+                39
+            ],
+            "goal": "Wrong role write rejected",
+            "precondition": "Isolated MySQL 8.4, repository DDL, real Auth sessions; fixture mutations only",
+            "input": {
+                "role": 5,
+                "action": "update-status"
+            },
+            "expected": 403,
+            "actual": 403,
+            "notes": "Backend test; no production writes or Frontend integration"
+        }
+    },
+    "setup_failure": null,
+    "cleanup_failure": null,
+    "temporary_processes_stopped": true,
+    "temporary_files_removed": true,
+    "live_business_writes": false
+}

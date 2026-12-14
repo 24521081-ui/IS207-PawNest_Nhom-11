@@ -1,0 +1,3805 @@
+{
+    "task": "F16_F18",
+    "tested_at": "2026-12-14T13:49:21+07:00",
+    "base": "main@7b16000",
+    "environment": {
+        "live": {
+            "version": "8.4.11",
+            "db": "paw_nest",
+            "port": 3306,
+            "charset": "utf8mb4"
+        },
+        "live_schema": {
+            "Danh_Muc_Dich_Vu": "CREATE TABLE `danh_muc_dich_vu` (\n  `Ma_DM_DV` varchar(20) NOT NULL,\n  `Ten_DM_DV` varchar(100) NOT NULL,\n  `Mo_Ta` text,\n  `Trang_Thai` enum('Hoạt Động','Ngừng Hoạt Động') NOT NULL DEFAULT 'Hoạt Động',\n  `Ngay_Tao` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,\n  `Ngay_Cap_Nhat` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,\n  PRIMARY KEY (`Ma_DM_DV`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci",
+            "Dich_Vu": "CREATE TABLE `dich_vu` (\n  `Ma_DV` varchar(20) NOT NULL,\n  `Ma_DM_DV` varchar(20) NOT NULL,\n  `Ten_DV` varchar(150) NOT NULL,\n  `Gia_DV` decimal(15,2) NOT NULL,\n  `Thoi_Luong_Phut` int unsigned NOT NULL,\n  `Loai_TC_Tiep_Nhan` varchar(30) DEFAULT NULL,\n  `Mo_Ta` text,\n  `Trang_Thai` enum('Hoạt Động','Ngừng Hoạt Động') NOT NULL DEFAULT 'Hoạt Động',\n  `Ngay_Tao` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,\n  `Ngay_Cap_Nhat` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,\n  PRIMARY KEY (`Ma_DV`),\n  KEY `Ma_DM_DV` (`Ma_DM_DV`),\n  CONSTRAINT `dich_vu_ibfk_1` FOREIGN KEY (`Ma_DM_DV`) REFERENCES `danh_muc_dich_vu` (`Ma_DM_DV`),\n  CONSTRAINT `dich_vu_chk_1` CHECK (((`Gia_DV` >= 0) and (`Thoi_Luong_Phut` > 0)))\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci",
+            "Dich_Vu_Chi_Nhanh": "CREATE TABLE `dich_vu_chi_nhanh` (\n  `Ma_CN` varchar(20) NOT NULL,\n  `Ma_DV` varchar(20) NOT NULL,\n  `Dang_Mo` tinyint(1) NOT NULL DEFAULT '1',\n  PRIMARY KEY (`Ma_CN`,`Ma_DV`),\n  KEY `Ma_DV` (`Ma_DV`),\n  CONSTRAINT `dich_vu_chi_nhanh_ibfk_1` FOREIGN KEY (`Ma_CN`) REFERENCES `chi_nhanh` (`Ma_CN`),\n  CONSTRAINT `dich_vu_chi_nhanh_ibfk_2` FOREIGN KEY (`Ma_DV`) REFERENCES `dich_vu` (`Ma_DV`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci",
+            "Thu_Cung": "CREATE TABLE `thu_cung` (\n  `Ma_TC` varchar(20) NOT NULL,\n  `Ma_KH` varchar(20) NOT NULL,\n  `Ten_TC` varchar(100) NOT NULL,\n  `Loai` varchar(30) NOT NULL,\n  `Giong` varchar(100) DEFAULT NULL,\n  `Gioi_Tinh` varchar(15) DEFAULT NULL,\n  `Ngay_Sinh` date DEFAULT NULL,\n  `Can_Nang_Kg` decimal(6,2) DEFAULT NULL,\n  `Ghi_Chu_Suc_Khoe` text,\n  `Duong_Dan_Anh` varchar(500) DEFAULT NULL,\n  `Dang_Hoat_Dong` tinyint(1) NOT NULL DEFAULT '1',\n  `Ngay_Tao` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,\n  `Ngay_Cap_Nhat` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,\n  PRIMARY KEY (`Ma_TC`),\n  KEY `Ma_KH` (`Ma_KH`),\n  CONSTRAINT `thu_cung_ibfk_1` FOREIGN KEY (`Ma_KH`) REFERENCES `khach_hang` (`Ma_KH`),\n  CONSTRAINT `thu_cung_chk_1` CHECK ((`Can_Nang_Kg` > 0))\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci",
+            "CT_Dat_DV": "CREATE TABLE `ct_dat_dv` (\n  `Ma_CT_DV` varchar(20) NOT NULL,\n  `Ma_DL` varchar(20) NOT NULL,\n  `Ma_DV` varchar(20) NOT NULL,\n  `Ma_TC` varchar(20) NOT NULL,\n  `Bat_Dau_Du_Kien` datetime NOT NULL,\n  `Ket_Thuc_Du_Kien` datetime NOT NULL,\n  `Don_Gia_Khi_Dat` decimal(15,2) NOT NULL,\n  `Trang_Thai` enum('Chờ Xác Nhận','Đã Giữ Chỗ','Đang Thực Hiện','Hoàn Thành','Đã Hủy') NOT NULL DEFAULT 'Chờ Xác Nhận',\n  `Ghi_Chu` text,\n  `Ngay_Tao` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,\n  `Ngay_Cap_Nhat` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,\n  PRIMARY KEY (`Ma_CT_DV`),\n  UNIQUE KEY `Ma_DL` (`Ma_DL`,`Ma_CT_DV`),\n  KEY `Ma_DV` (`Ma_DV`),\n  KEY `Ma_TC` (`Ma_TC`),\n  CONSTRAINT `ct_dat_dv_ibfk_1` FOREIGN KEY (`Ma_DL`) REFERENCES `dat_lich` (`Ma_DL`),\n  CONSTRAINT `ct_dat_dv_ibfk_2` FOREIGN KEY (`Ma_DV`) REFERENCES `dich_vu` (`Ma_DV`),\n  CONSTRAINT `ct_dat_dv_ibfk_3` FOREIGN KEY (`Ma_TC`) REFERENCES `thu_cung` (`Ma_TC`),\n  CONSTRAINT `ct_dat_dv_chk_1` CHECK (((`Ket_Thuc_Du_Kien` > `Bat_Dau_Du_Kien`) and (`Don_Gia_Khi_Dat` >= 0)))\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+        },
+        "live_pet_types": [
+            "Chó",
+            "Mèo"
+        ],
+        "live_services": [
+            {
+                "Ma_DV": "DV01",
+                "Ma_DM_DV": "DMDV01",
+                "Ten_DV": "Tắm cơ bản",
+                "Gia_DV": "180000.00",
+                "Thoi_Luong_Phut": 60,
+                "Loai_TC_Tiep_Nhan": null
+            },
+            {
+                "Ma_DV": "DV02",
+                "Ma_DM_DV": "DMDV02",
+                "Ten_DV": "Cắt tỉa lông",
+                "Gia_DV": "350000.00",
+                "Thoi_Luong_Phut": 90,
+                "Loai_TC_Tiep_Nhan": null
+            },
+            {
+                "Ma_DV": "DV03",
+                "Ma_DM_DV": "DMDV01",
+                "Ten_DV": "Spa toàn diện",
+                "Gia_DV": "450000.00",
+                "Thoi_Luong_Phut": 120,
+                "Loai_TC_Tiep_Nhan": null
+            },
+            {
+                "Ma_DV": "DV04",
+                "Ma_DM_DV": "DMDV03",
+                "Ten_DV": "Vệ sinh tai",
+                "Gia_DV": "70000.00",
+                "Thoi_Luong_Phut": 20,
+                "Loai_TC_Tiep_Nhan": null
+            },
+            {
+                "Ma_DV": "DV05",
+                "Ma_DM_DV": "DMDV03",
+                "Ten_DV": "Cắt móng",
+                "Gia_DV": "60000.00",
+                "Thoi_Luong_Phut": 20,
+                "Loai_TC_Tiep_Nhan": null
+            },
+            {
+                "Ma_DV": "DV06",
+                "Ma_DM_DV": "DMDV02",
+                "Ten_DV": "Chải lông",
+                "Gia_DV": "120000.00",
+                "Thoi_Luong_Phut": 30,
+                "Loai_TC_Tiep_Nhan": null
+            }
+        ],
+        "live_public": [
+            {
+                "Ma_DV": "DV05",
+                "Ma_DM_DV": "DMDV03",
+                "Ten_DM_DV": "Vệ sinh",
+                "Ten_DV": "Cắt móng",
+                "Gia_DV": "60000.00",
+                "Thoi_Luong_Phut": 20,
+                "Loai_TC_Tiep_Nhan": null,
+                "Mo_Ta": null
+            },
+            {
+                "Ma_DV": "DV02",
+                "Ma_DM_DV": "DMDV02",
+                "Ten_DM_DV": "Cắt tỉa",
+                "Ten_DV": "Cắt tỉa lông",
+                "Gia_DV": "350000.00",
+                "Thoi_Luong_Phut": 90,
+                "Loai_TC_Tiep_Nhan": null,
+                "Mo_Ta": null
+            },
+            {
+                "Ma_DV": "DV06",
+                "Ma_DM_DV": "DMDV02",
+                "Ten_DM_DV": "Cắt tỉa",
+                "Ten_DV": "Chải lông",
+                "Gia_DV": "120000.00",
+                "Thoi_Luong_Phut": 30,
+                "Loai_TC_Tiep_Nhan": null,
+                "Mo_Ta": null
+            },
+            {
+                "Ma_DV": "DV03",
+                "Ma_DM_DV": "DMDV01",
+                "Ten_DM_DV": "Tắm và spa",
+                "Ten_DV": "Spa toàn diện",
+                "Gia_DV": "450000.00",
+                "Thoi_Luong_Phut": 120,
+                "Loai_TC_Tiep_Nhan": null,
+                "Mo_Ta": null
+            },
+            {
+                "Ma_DV": "DV01",
+                "Ma_DM_DV": "DMDV01",
+                "Ten_DM_DV": "Tắm và spa",
+                "Ten_DV": "Tắm cơ bản",
+                "Gia_DV": "180000.00",
+                "Thoi_Luong_Phut": 60,
+                "Loai_TC_Tiep_Nhan": null,
+                "Mo_Ta": null
+            },
+            {
+                "Ma_DV": "DV04",
+                "Ma_DM_DV": "DMDV03",
+                "Ten_DM_DV": "Vệ sinh",
+                "Ten_DV": "Vệ sinh tai",
+                "Gia_DV": "70000.00",
+                "Thoi_Luong_Phut": 20,
+                "Loai_TC_Tiep_Nhan": null,
+                "Mo_Ta": null
+            }
+        ],
+        "live_categories": [
+            {
+                "Ma_DM_DV": "DMDV02",
+                "Ten_DM_DV": "Cắt tỉa",
+                "Mo_Ta": null
+            },
+            {
+                "Ma_DM_DV": "DMDV01",
+                "Ten_DM_DV": "Tắm và spa",
+                "Mo_Ta": null
+            },
+            {
+                "Ma_DM_DV": "DMDV03",
+                "Ten_DM_DV": "Vệ sinh",
+                "Mo_Ta": null
+            }
+        ],
+        "live_read_status": "PASSED",
+        "schema_matches_official": {
+            "Danh_Muc_Dich_Vu": true,
+            "Dich_Vu": true,
+            "Dich_Vu_Chi_Nhanh": true,
+            "Thu_Cung": true,
+            "CT_Dat_DV": true
+        },
+        "test": {
+            "php": "8.2.12",
+            "mysql": "8.4.11",
+            "tables": 46,
+            "application_privileges": "SELECT\/LOCK TABLES; INSERT\/UPDATE only Danh_Muc_Dich_Vu,Dich_Vu,Dich_Vu_Chi_Nhanh",
+            "mysql_port": 63290,
+            "http_port": 54277,
+            "http_port_2": 54279
+        }
+    },
+    "source_sha256": {
+        "Config\/database.php": "f6adca5214290a9532530ccce2a31e2349b03241114bcd79a2de464f0ef9141a",
+        "app\/Core\/Auth.php": "b360c82460e22808bb53dee11332f20cba1138b4e971175c82df46866ac974a1",
+        "app\/Models\/TaiKhoan.php": "bbd5b6bad414191afca6c48354db93a6885bf686d1e911377af81126ee03fb17",
+        "app\/Controllers\/AuthController.php": "cb890287714abc286a131cb416a87bb0b79a5475fe0f31452da578960870e67c",
+        "public\/api\/auth.php": "f567f6f51c8c3626abbf608161ce8f880e5ac23835cbaf4223664103915d1f53",
+        "app\/Models\/ChiNhanh.php": "d3e72261dc2f020e5d0726f921de882287815b38c9c1b7bd4427fa2ebc509a81",
+        "app\/Controllers\/ChiNhanhController.php": "435299ace576f966906c4e249efada7b0678f649b9bae9e0ced3c1f08b6e01c9",
+        "public\/api\/chi-nhanh.php": "d65d4872ef1212faefedf28e1c13b9b5cd2f3247f0319aca69f7c4a2e2a797e0",
+        "app\/Models\/TonKho.php": "06488882f484ae2963c9b812cbddc6bab8766b9234bc38fc4cd7c2a7be4f208e",
+        "app\/Controllers\/TonKhoController.php": "533ef436002c6c5e07b5b6d77ef63aef02eb81019b28f81a298905f18306c984",
+        "public\/api\/ton-kho.php": "9496e481a1173931840eb76278dcc7af9dc0d247cd48c21f100ac559e554635c",
+        "app\/Models\/DanhMucDichVu.php": "81053188b28ed3a9154b146066bc16cc4c6d66fd390c3b42bb044ea4f2323473",
+        "app\/Models\/DichVu.php": "90bd9796c0c90ee36512082d2799b3808bd7f393df72844c04cb9158117ccd21",
+        "app\/Controllers\/DanhMucDichVuController.php": "4ef095a12576669f9e0be1c8e42ced1dc303c15dad883461b1243777543c21c8",
+        "app\/Controllers\/DichVuController.php": "f80293cb40d5c8fbb6c7ad786c5b791f0fa625672772795b4295efb68ec25a0c",
+        "public\/api\/danh-muc-dich-vu.php": "fc33512d7da495d95868215c1b2caa9e0d793a276f19f4bbe2c8cb76ba51e855",
+        "public\/api\/dich-vu.php": "644b0a3fed425451a6952ab5d3d4c65fea83c3bf5a685d9249f6aedb36233f18",
+        "test\/F16_F18.php": "78a2d0694fd1a9313dbcc9d0e6985c0acd4a6a90b6538d13ac00d69b45c606d4",
+        "test\/F16_F18_cases.php": "a0db13b785e5fb9b315f762fd5801003552b0a18f30209dbcac56ba8a2b501b8",
+        "database\/01_Tables.sql": "b2e532ec507c4141504a79077230b4e4b626b91d4bcba92df048d9137cfabe2f"
+    },
+    "implementation": "IMPLEMENTED",
+    "integration": "NOT_TESTED",
+    "cases": {
+        "INACTIVE-PARENT-EDIT": {
+            "status": "PASSED",
+            "evidence": "Edit existing inactive parent200; move into inactive409; remains hidden"
+        },
+        "LIVE-NO-WRITES": {
+            "status": "PASSED",
+            "evidence": {
+                "before": {
+                    "bang_gia_luu_tru": {
+                        "count": 12,
+                        "sha256": "40dcad6348bd44fc8ae223cf5c15e4e8b78fcd8d2b2429669bf41937520be0b2"
+                    },
+                    "bien_dong_tk": {
+                        "count": 197,
+                        "sha256": "531864e50f0942f46382018c68a9442cbeb5490945d5c3886c775144523cdc3c"
+                    },
+                    "chi_nhanh": {
+                        "count": 4,
+                        "sha256": "82bb836cf53e46b36ebe1b88ca4e18583dbce4af010587fc64339036adbf65c0"
+                    },
+                    "chien_dich_qg": {
+                        "count": 1,
+                        "sha256": "22b49ec39760867d415d74af0751c65ed88aa3b4b77d470c66cb50faf43ba8a1"
+                    },
+                    "ct_dat_dv": {
+                        "count": 3,
+                        "sha256": "85b1865390f6f07cc15f15634b91da7cbcfa7e566d260466ac6361a03e2620a8"
+                    },
+                    "ct_dat_phong": {
+                        "count": 3,
+                        "sha256": "294af9d558f32e41a2f83584d595f8ef48aaefdb0f8f1cf119ff516ce76edee7"
+                    },
+                    "ct_don_hang": {
+                        "count": 7,
+                        "sha256": "338e0d996f65965d94cd234fd2e9682faf19b5f4e20cdf23cf7d86e67dba5cd4"
+                    },
+                    "ct_gio_hang": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "ct_kiem_ke": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "ct_pnh": {
+                        "count": 187,
+                        "sha256": "d1c95850db5cbf046e07b05605f4fb38303bdbd2eb144b7ea84047f90c8a46ad"
+                    },
+                    "ct_tc_dat_phong": {
+                        "count": 3,
+                        "sha256": "cd1c886c18b6c4ee99e098121d9b9c4f06f5a0fc80722ce750129e4ae5ab4f68"
+                    },
+                    "ct_tra_hang": {
+                        "count": 1,
+                        "sha256": "e5e31aa9427b4b0368380af861dd1cf2e497eed66168dabda12f74eafa0dc16b"
+                    },
+                    "cthd": {
+                        "count": 7,
+                        "sha256": "10b54f3f63aaacc5f1b8162e438452d82c676de04c3aaf1d68fb4a30d46a877c"
+                    },
+                    "danh_muc_dich_vu": {
+                        "count": 3,
+                        "sha256": "4caea1d85b181ca2a9f20a7d6c311da541cbac87177c848cad9c3749a62eb47b"
+                    },
+                    "danh_muc_san_pham": {
+                        "count": 6,
+                        "sha256": "52b778bb0cd7b000b55d37705c95ee6ad0cc75a74eb702095c286392e8eaaadb"
+                    },
+                    "dat_lich": {
+                        "count": 5,
+                        "sha256": "ede59720a536ff09ec2f8d25721adee2dcab803c3fe6a40a9ff5d2f8916ee1eb"
+                    },
+                    "dia_chi_kh": {
+                        "count": 20,
+                        "sha256": "1d2d55909d2b818bb37d669f73facdaf5e717faf88746eb9f7300db25573c664"
+                    },
+                    "dich_vu": {
+                        "count": 6,
+                        "sha256": "7e2718216ea688972b78346c31d1637b34b80ee6942e381e8db5e6b654380f66"
+                    },
+                    "dich_vu_chi_nhanh": {
+                        "count": 24,
+                        "sha256": "26c07d925d0463ccd07414149d9624b9497a7ae99906331d3ad6c47c6ef1aa11"
+                    },
+                    "dinh_muc_vat_tu_dv": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "don_hang": {
+                        "count": 7,
+                        "sha256": "a0eb16a2e66446dce79c1d649394878fae9ae1d4a110594e5c6b09bfc49eb1d7"
+                    },
+                    "don_vi_nhan_qg": {
+                        "count": 1,
+                        "sha256": "0e4d20a7271954f1af1ccce93fcaa2991552d10fc3f500844a366d14be94fc1b"
+                    },
+                    "gio_hang": {
+                        "count": 10,
+                        "sha256": "d218e90dad3eceb99f3f3c75818ed380c061e4024f663e6dc98d2901e00c85da"
+                    },
+                    "hao_hut_vat_tu": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "hoa_don": {
+                        "count": 4,
+                        "sha256": "823e8aea981443a8f04dac5ee901a58f2b04a7c97721cce413e9a223fa70d8f9"
+                    },
+                    "khach_hang": {
+                        "count": 10,
+                        "sha256": "4ea576684391ef923a16defd8bd3786c1b75ff8cdbc9b5e6bdcac3a3642ef486"
+                    },
+                    "kho": {
+                        "count": 4,
+                        "sha256": "25846904c7a77c694244940ab331bd30ddcb6abbf181311b002b92877b8a8586"
+                    },
+                    "loai_phong": {
+                        "count": 3,
+                        "sha256": "fbe40f6db3d07719db7944816ace468921bf75620890437ee9c0621027a2b078"
+                    },
+                    "nhan_vien": {
+                        "count": 18,
+                        "sha256": "f681245251a8f0118fda669d99d3a13a54a6e67713fcffd420d9411afdfc3929"
+                    },
+                    "nhat_ky_luu_tru": {
+                        "count": 1,
+                        "sha256": "849284ee15a9c16d7546811e8317cc1d06e7190bfa605c963dd4b83adae2b44a"
+                    },
+                    "pc_dv": {
+                        "count": 1,
+                        "sha256": "33331ac37559001d10dddd96bb20df7a2c153f58ed4f25a1d8100456f969bb3d"
+                    },
+                    "phien_ban_sp": {
+                        "count": 44,
+                        "sha256": "ec61e94d4e5f90b94fddc2aa3e48d61d74a87f064ce2a3d3fe85b085e6ddbcef"
+                    },
+                    "phieu_kiem_ke": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "phieu_nh": {
+                        "count": 8,
+                        "sha256": "2f770df18db089659590ed17a738e93b64026e77444cda8ce2e8f26af8f814f9"
+                    },
+                    "phong": {
+                        "count": 24,
+                        "sha256": "8f77905b61e2edc9a8efecd0d9d590289dfe6d9a7d6d9552b9de150c1b817d7e"
+                    },
+                    "phu_thu_dat_lich": {
+                        "count": 1,
+                        "sha256": "99305c6ff746981b361585f2f637c2dea2890b534f3c5a272b3331c1ee0c8d5b"
+                    },
+                    "phuong_thuc_giao": {
+                        "count": 3,
+                        "sha256": "c38bb62d60fc1872808ea54a3355b2b44ccb4b5aaa1cb07921fdb89de019a681"
+                    },
+                    "quyen_gop": {
+                        "count": 2,
+                        "sha256": "57cef2b16e63d9aaea420bbf1e9d511effb7506c6cd2c4cf5a042dc3a9a6b90b"
+                    },
+                    "san_pham": {
+                        "count": 24,
+                        "sha256": "810ac88daf5eaba5e4869797cdffcd7b84b336f6a6fe3d8faea672d87555158e"
+                    },
+                    "tai_khoan": {
+                        "count": 28,
+                        "sha256": "3c0f3908fda6a842d4b57bc1a34447b113876d5e34515fa15a6a413049116307"
+                    },
+                    "thanh_toan": {
+                        "count": 9,
+                        "sha256": "51eb57cd7132bb265af4f0da96a87e5c87fa8738f0b9a38aebe2fba07d733de4"
+                    },
+                    "thu_cung": {
+                        "count": 25,
+                        "sha256": "7061b94297b5bd03801ede7bcc4a42900d962e011b42fce07e50d2414af184e1"
+                    },
+                    "ton_kho": {
+                        "count": 176,
+                        "sha256": "db4f9c9bf3cb8d9670665bd3b00d96738e57132249030ce34a488b7059916294"
+                    },
+                    "tra_hang": {
+                        "count": 1,
+                        "sha256": "a9137cf31b1beeb5b5a1ef9c7232c06235794376e04b51b55c125ee00451a4a0"
+                    },
+                    "vai_tro": {
+                        "count": 6,
+                        "sha256": "0929a78d4bb1c6affb561125b39bbfede11c330283ac59d366e1e3c5738d096d"
+                    },
+                    "voucher": {
+                        "count": 4,
+                        "sha256": "cf18fb787ea4043c017edb1c4775a2abfa4f5367d09e8e80ad4bee76aa058529"
+                    },
+                    "vw_bien_loi_nhuan_sku": {
+                        "count": 175,
+                        "sha256": "4d0a303a0332b2bf6dfe58ad614656ed8bc2c8dc7778b68cdf94bb478a122a91"
+                    },
+                    "vw_canh_bao_ton_kho": {
+                        "count": 2,
+                        "sha256": "969e588efea4196c2abf8cb2b2359eef96bcbc57a55da3cc34fb2a2449ad52d4"
+                    },
+                    "vw_doanh_thu_ban_hang": {
+                        "count": 2,
+                        "sha256": "933d34fd11e47787a1ba04e40cbc5e90d7bec35acbd4374956c4ffce5efc6203"
+                    },
+                    "vw_doanh_thu_dich_vu": {
+                        "count": 2,
+                        "sha256": "c3b96f0dd447b7d02a09268c1fe4a89ef147a7b950b0a9396431aaf7a90b8b89"
+                    },
+                    "vw_lai_gop_ban_hang": {
+                        "count": 2,
+                        "sha256": "782cd95296f790abd61faf928a9f21d4f2db2cc0772db22c76783eed7060ddb4"
+                    },
+                    "vw_luong_hien_tai": {
+                        "count": 5,
+                        "sha256": "792ad966367e996bab9cc0986b3544086b50cfbc4e742672ff09ea5cb8e70ab0"
+                    },
+                    "vw_thu_cung_dang_luu_tru": {
+                        "count": 1,
+                        "sha256": "5728e5c161141c2395b5d327d834e95b17e2254d196b540bfe7f40ecd59bc84f"
+                    },
+                    "vw_tien_do_chien_dich_qg": {
+                        "count": 1,
+                        "sha256": "22c69229466b75815f51c1805a85d4892d9f539ce8e09053913f793177698285"
+                    },
+                    "vw_ton_kho_chi_nhanh": {
+                        "count": 176,
+                        "sha256": "44a657e0a9af89b8f9b4bea81609fec90d5ed95f3926b97a0c1eb4b19ebb17c7"
+                    },
+                    "vw_tong_hop_hoa_don": {
+                        "count": 4,
+                        "sha256": "519af537e39fb92b495ffc6e1d5b486ac5903269cfe0d9425d4da0e09a6d9666"
+                    }
+                },
+                "after": {
+                    "bang_gia_luu_tru": {
+                        "count": 12,
+                        "sha256": "40dcad6348bd44fc8ae223cf5c15e4e8b78fcd8d2b2429669bf41937520be0b2"
+                    },
+                    "bien_dong_tk": {
+                        "count": 197,
+                        "sha256": "531864e50f0942f46382018c68a9442cbeb5490945d5c3886c775144523cdc3c"
+                    },
+                    "chi_nhanh": {
+                        "count": 4,
+                        "sha256": "82bb836cf53e46b36ebe1b88ca4e18583dbce4af010587fc64339036adbf65c0"
+                    },
+                    "chien_dich_qg": {
+                        "count": 1,
+                        "sha256": "22b49ec39760867d415d74af0751c65ed88aa3b4b77d470c66cb50faf43ba8a1"
+                    },
+                    "ct_dat_dv": {
+                        "count": 3,
+                        "sha256": "85b1865390f6f07cc15f15634b91da7cbcfa7e566d260466ac6361a03e2620a8"
+                    },
+                    "ct_dat_phong": {
+                        "count": 3,
+                        "sha256": "294af9d558f32e41a2f83584d595f8ef48aaefdb0f8f1cf119ff516ce76edee7"
+                    },
+                    "ct_don_hang": {
+                        "count": 7,
+                        "sha256": "338e0d996f65965d94cd234fd2e9682faf19b5f4e20cdf23cf7d86e67dba5cd4"
+                    },
+                    "ct_gio_hang": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "ct_kiem_ke": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "ct_pnh": {
+                        "count": 187,
+                        "sha256": "d1c95850db5cbf046e07b05605f4fb38303bdbd2eb144b7ea84047f90c8a46ad"
+                    },
+                    "ct_tc_dat_phong": {
+                        "count": 3,
+                        "sha256": "cd1c886c18b6c4ee99e098121d9b9c4f06f5a0fc80722ce750129e4ae5ab4f68"
+                    },
+                    "ct_tra_hang": {
+                        "count": 1,
+                        "sha256": "e5e31aa9427b4b0368380af861dd1cf2e497eed66168dabda12f74eafa0dc16b"
+                    },
+                    "cthd": {
+                        "count": 7,
+                        "sha256": "10b54f3f63aaacc5f1b8162e438452d82c676de04c3aaf1d68fb4a30d46a877c"
+                    },
+                    "danh_muc_dich_vu": {
+                        "count": 3,
+                        "sha256": "4caea1d85b181ca2a9f20a7d6c311da541cbac87177c848cad9c3749a62eb47b"
+                    },
+                    "danh_muc_san_pham": {
+                        "count": 6,
+                        "sha256": "52b778bb0cd7b000b55d37705c95ee6ad0cc75a74eb702095c286392e8eaaadb"
+                    },
+                    "dat_lich": {
+                        "count": 5,
+                        "sha256": "ede59720a536ff09ec2f8d25721adee2dcab803c3fe6a40a9ff5d2f8916ee1eb"
+                    },
+                    "dia_chi_kh": {
+                        "count": 20,
+                        "sha256": "1d2d55909d2b818bb37d669f73facdaf5e717faf88746eb9f7300db25573c664"
+                    },
+                    "dich_vu": {
+                        "count": 6,
+                        "sha256": "7e2718216ea688972b78346c31d1637b34b80ee6942e381e8db5e6b654380f66"
+                    },
+                    "dich_vu_chi_nhanh": {
+                        "count": 24,
+                        "sha256": "26c07d925d0463ccd07414149d9624b9497a7ae99906331d3ad6c47c6ef1aa11"
+                    },
+                    "dinh_muc_vat_tu_dv": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "don_hang": {
+                        "count": 7,
+                        "sha256": "a0eb16a2e66446dce79c1d649394878fae9ae1d4a110594e5c6b09bfc49eb1d7"
+                    },
+                    "don_vi_nhan_qg": {
+                        "count": 1,
+                        "sha256": "0e4d20a7271954f1af1ccce93fcaa2991552d10fc3f500844a366d14be94fc1b"
+                    },
+                    "gio_hang": {
+                        "count": 10,
+                        "sha256": "d218e90dad3eceb99f3f3c75818ed380c061e4024f663e6dc98d2901e00c85da"
+                    },
+                    "hao_hut_vat_tu": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "hoa_don": {
+                        "count": 4,
+                        "sha256": "823e8aea981443a8f04dac5ee901a58f2b04a7c97721cce413e9a223fa70d8f9"
+                    },
+                    "khach_hang": {
+                        "count": 10,
+                        "sha256": "4ea576684391ef923a16defd8bd3786c1b75ff8cdbc9b5e6bdcac3a3642ef486"
+                    },
+                    "kho": {
+                        "count": 4,
+                        "sha256": "25846904c7a77c694244940ab331bd30ddcb6abbf181311b002b92877b8a8586"
+                    },
+                    "loai_phong": {
+                        "count": 3,
+                        "sha256": "fbe40f6db3d07719db7944816ace468921bf75620890437ee9c0621027a2b078"
+                    },
+                    "nhan_vien": {
+                        "count": 18,
+                        "sha256": "f681245251a8f0118fda669d99d3a13a54a6e67713fcffd420d9411afdfc3929"
+                    },
+                    "nhat_ky_luu_tru": {
+                        "count": 1,
+                        "sha256": "849284ee15a9c16d7546811e8317cc1d06e7190bfa605c963dd4b83adae2b44a"
+                    },
+                    "pc_dv": {
+                        "count": 1,
+                        "sha256": "33331ac37559001d10dddd96bb20df7a2c153f58ed4f25a1d8100456f969bb3d"
+                    },
+                    "phien_ban_sp": {
+                        "count": 44,
+                        "sha256": "ec61e94d4e5f90b94fddc2aa3e48d61d74a87f064ce2a3d3fe85b085e6ddbcef"
+                    },
+                    "phieu_kiem_ke": {
+                        "count": 0,
+                        "sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3"
+                    },
+                    "phieu_nh": {
+                        "count": 8,
+                        "sha256": "2f770df18db089659590ed17a738e93b64026e77444cda8ce2e8f26af8f814f9"
+                    },
+                    "phong": {
+                        "count": 24,
+                        "sha256": "8f77905b61e2edc9a8efecd0d9d590289dfe6d9a7d6d9552b9de150c1b817d7e"
+                    },
+                    "phu_thu_dat_lich": {
+                        "count": 1,
+                        "sha256": "99305c6ff746981b361585f2f637c2dea2890b534f3c5a272b3331c1ee0c8d5b"
+                    },
+                    "phuong_thuc_giao": {
+                        "count": 3,
+                        "sha256": "c38bb62d60fc1872808ea54a3355b2b44ccb4b5aaa1cb07921fdb89de019a681"
+                    },
+                    "quyen_gop": {
+                        "count": 2,
+                        "sha256": "57cef2b16e63d9aaea420bbf1e9d511effb7506c6cd2c4cf5a042dc3a9a6b90b"
+                    },
+                    "san_pham": {
+                        "count": 24,
+                        "sha256": "810ac88daf5eaba5e4869797cdffcd7b84b336f6a6fe3d8faea672d87555158e"
+                    },
+                    "tai_khoan": {
+                        "count": 28,
+                        "sha256": "3c0f3908fda6a842d4b57bc1a34447b113876d5e34515fa15a6a413049116307"
+                    },
+                    "thanh_toan": {
+                        "count": 9,
+                        "sha256": "51eb57cd7132bb265af4f0da96a87e5c87fa8738f0b9a38aebe2fba07d733de4"
+                    },
+                    "thu_cung": {
+                        "count": 25,
+                        "sha256": "7061b94297b5bd03801ede7bcc4a42900d962e011b42fce07e50d2414af184e1"
+                    },
+                    "ton_kho": {
+                        "count": 176,
+                        "sha256": "db4f9c9bf3cb8d9670665bd3b00d96738e57132249030ce34a488b7059916294"
+                    },
+                    "tra_hang": {
+                        "count": 1,
+                        "sha256": "a9137cf31b1beeb5b5a1ef9c7232c06235794376e04b51b55c125ee00451a4a0"
+                    },
+                    "vai_tro": {
+                        "count": 6,
+                        "sha256": "0929a78d4bb1c6affb561125b39bbfede11c330283ac59d366e1e3c5738d096d"
+                    },
+                    "voucher": {
+                        "count": 4,
+                        "sha256": "cf18fb787ea4043c017edb1c4775a2abfa4f5367d09e8e80ad4bee76aa058529"
+                    },
+                    "vw_bien_loi_nhuan_sku": {
+                        "count": 175,
+                        "sha256": "4d0a303a0332b2bf6dfe58ad614656ed8bc2c8dc7778b68cdf94bb478a122a91"
+                    },
+                    "vw_canh_bao_ton_kho": {
+                        "count": 2,
+                        "sha256": "969e588efea4196c2abf8cb2b2359eef96bcbc57a55da3cc34fb2a2449ad52d4"
+                    },
+                    "vw_doanh_thu_ban_hang": {
+                        "count": 2,
+                        "sha256": "933d34fd11e47787a1ba04e40cbc5e90d7bec35acbd4374956c4ffce5efc6203"
+                    },
+                    "vw_doanh_thu_dich_vu": {
+                        "count": 2,
+                        "sha256": "c3b96f0dd447b7d02a09268c1fe4a89ef147a7b950b0a9396431aaf7a90b8b89"
+                    },
+                    "vw_lai_gop_ban_hang": {
+                        "count": 2,
+                        "sha256": "782cd95296f790abd61faf928a9f21d4f2db2cc0772db22c76783eed7060ddb4"
+                    },
+                    "vw_luong_hien_tai": {
+                        "count": 5,
+                        "sha256": "792ad966367e996bab9cc0986b3544086b50cfbc4e742672ff09ea5cb8e70ab0"
+                    },
+                    "vw_thu_cung_dang_luu_tru": {
+                        "count": 1,
+                        "sha256": "5728e5c161141c2395b5d327d834e95b17e2254d196b540bfe7f40ecd59bc84f"
+                    },
+                    "vw_tien_do_chien_dich_qg": {
+                        "count": 1,
+                        "sha256": "22c69229466b75815f51c1805a85d4892d9f539ce8e09053913f793177698285"
+                    },
+                    "vw_ton_kho_chi_nhanh": {
+                        "count": 176,
+                        "sha256": "44a657e0a9af89b8f9b4bea81609fec90d5ed95f3926b97a0c1eb4b19ebb17c7"
+                    },
+                    "vw_tong_hop_hoa_don": {
+                        "count": 4,
+                        "sha256": "519af537e39fb92b495ffc6e1d5b486ac5903269cfe0d9425d4da0e09a6d9666"
+                    }
+                }
+            }
+        },
+        "PROTECTED-FILES": {
+            "status": "PASSED",
+            "evidence": {
+                "app\/Models\/ChiNhanh.php": "d3e72261dc2f020e5d0726f921de882287815b38c9c1b7bd4427fa2ebc509a81",
+                "app\/Controllers\/ChiNhanhController.php": "435299ace576f966906c4e249efada7b0678f649b9bae9e0ced3c1f08b6e01c9",
+                "public\/api\/chi-nhanh.php": "d65d4872ef1212faefedf28e1c13b9b5cd2f3247f0319aca69f7c4a2e2a797e0",
+                "test\/F12_01_01.php": "bda24d71cb98e724b2ac2c1dda738cad3c2974599e595a9b6ae87d73241033d5",
+                "test\/F12_cases.php": "a3a8f8ab2e52779d87d411e022beea1d751e734107fa774657a1aa864fe9cf3e",
+                "docs\/testing\/F12-results.json": "c4eb007d732f6e7a808cfa2e3395e7be4af6b9fbc618baf4ed8861d928aac8ec",
+                "app\/Core\/Auth.php": "b360c82460e22808bb53dee11332f20cba1138b4e971175c82df46866ac974a1",
+                "config\/database.php": "f6adca5214290a9532530ccce2a31e2349b03241114bcd79a2de464f0ef9141a",
+                "database\/01_Tables.sql": "b2e532ec507c4141504a79077230b4e4b626b91d4bcba92df048d9137cfabe2f",
+                "app\/Models\/TonKho.php": "06488882f484ae2963c9b812cbddc6bab8766b9234bc38fc4cd7c2a7be4f208e",
+                "app\/Controllers\/TonKhoController.php": "533ef436002c6c5e07b5b6d77ef63aef02eb81019b28f81a298905f18306c984",
+                "public\/api\/ton-kho.php": "9496e481a1173931840eb76278dcc7af9dc0d247cd48c21f100ac559e554635c",
+                "test\/F14.php": "c5d0e25246008293b5fe87780dfd9cfdcda41043b81862067590e84934c92548",
+                "test\/F14_cases.php": "c527e694adec57a10ddd60bb85af341fbe343f46326a68276d49f6512c0dc98c",
+                "docs\/testing\/F14-results.json": "635849bfa5606e55bf5ae80d37b395b61669a09da484399d02c9838a29dddbe2"
+            }
+        },
+        "TC001": {
+            "status": "PASSED",
+            "evidence": [
+                {
+                    "Ma_DM_DV": "DMDV02",
+                    "Ten_DM_DV": "Cắt",
+                    "Mo_Ta": null
+                },
+                {
+                    "Ma_DM_DV": "DMDV01",
+                    "Ten_DM_DV": "Tắm",
+                    "Mo_Ta": null
+                }
+            ],
+            "goal": "Guest public categories",
+            "input": null,
+            "expected": [
+                "DMDV01",
+                "DMDV02"
+            ],
+            "actual": [
+                {
+                    "Ma_DM_DV": "DMDV02",
+                    "Ten_DM_DV": "Cắt",
+                    "Mo_Ta": null
+                },
+                {
+                    "Ma_DM_DV": "DMDV01",
+                    "Ten_DM_DV": "Tắm",
+                    "Mo_Ta": null
+                }
+            ],
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC002": {
+            "status": "PASSED",
+            "evidence": [
+                {
+                    "Ma_DV": "DV01",
+                    "Ma_DM_DV": "DMDV01",
+                    "Ten_DM_DV": "Tắm",
+                    "Ten_DV": "Dịch vụ 1",
+                    "Gia_DV": "150000.25",
+                    "Thoi_Luong_Phut": 30,
+                    "Loai_TC_Tiep_Nhan": "Chó",
+                    "Mo_Ta": null
+                },
+                {
+                    "Ma_DV": "DV10",
+                    "Ma_DM_DV": "DMDV01",
+                    "Ten_DM_DV": "Tắm",
+                    "Ten_DV": "Dịch vụ 10",
+                    "Gia_DV": "150000.25",
+                    "Thoi_Luong_Phut": 30,
+                    "Loai_TC_Tiep_Nhan": null,
+                    "Mo_Ta": null
+                },
+                {
+                    "Ma_DV": "DV02",
+                    "Ma_DM_DV": "DMDV02",
+                    "Ten_DM_DV": "Cắt",
+                    "Ten_DV": "Dịch vụ 2",
+                    "Gia_DV": "150000.25",
+                    "Thoi_Luong_Phut": 30,
+                    "Loai_TC_Tiep_Nhan": "Mèo",
+                    "Mo_Ta": null
+                },
+                {
+                    "Ma_DV": "DV03",
+                    "Ma_DM_DV": "DMDV01",
+                    "Ten_DM_DV": "Tắm",
+                    "Ten_DV": "Dịch vụ 3",
+                    "Gia_DV": "0.00",
+                    "Thoi_Luong_Phut": 30,
+                    "Loai_TC_Tiep_Nhan": "Cả Hai",
+                    "Mo_Ta": null
+                }
+            ],
+            "goal": "Guest public services",
+            "input": null,
+            "expected": [
+                "DV01",
+                "DV02",
+                "DV03",
+                "DV10"
+            ],
+            "actual": [
+                {
+                    "Ma_DV": "DV01",
+                    "Ma_DM_DV": "DMDV01",
+                    "Ten_DM_DV": "Tắm",
+                    "Ten_DV": "Dịch vụ 1",
+                    "Gia_DV": "150000.25",
+                    "Thoi_Luong_Phut": 30,
+                    "Loai_TC_Tiep_Nhan": "Chó",
+                    "Mo_Ta": null
+                },
+                {
+                    "Ma_DV": "DV10",
+                    "Ma_DM_DV": "DMDV01",
+                    "Ten_DM_DV": "Tắm",
+                    "Ten_DV": "Dịch vụ 10",
+                    "Gia_DV": "150000.25",
+                    "Thoi_Luong_Phut": 30,
+                    "Loai_TC_Tiep_Nhan": null,
+                    "Mo_Ta": null
+                },
+                {
+                    "Ma_DV": "DV02",
+                    "Ma_DM_DV": "DMDV02",
+                    "Ten_DM_DV": "Cắt",
+                    "Ten_DV": "Dịch vụ 2",
+                    "Gia_DV": "150000.25",
+                    "Thoi_Luong_Phut": 30,
+                    "Loai_TC_Tiep_Nhan": "Mèo",
+                    "Mo_Ta": null
+                },
+                {
+                    "Ma_DV": "DV03",
+                    "Ma_DM_DV": "DMDV01",
+                    "Ten_DM_DV": "Tắm",
+                    "Ten_DV": "Dịch vụ 3",
+                    "Gia_DV": "0.00",
+                    "Thoi_Luong_Phut": 30,
+                    "Loai_TC_Tiep_Nhan": "Cả Hai",
+                    "Mo_Ta": null
+                }
+            ],
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC003": {
+            "status": "PASSED",
+            "evidence": "VT01 same public DTO",
+            "goal": "Customer public view",
+            "input": "VT01",
+            "expected": 200,
+            "actual": "VT01 same public DTO",
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC004": {
+            "status": "PASSED",
+            "evidence": [
+                {
+                    "Ma_CN": "CN01",
+                    "Ten_CN": "Chi nhánh CN01"
+                }
+            ],
+            "goal": "Service one branch",
+            "input": "DV02",
+            "expected": [
+                "CN01"
+            ],
+            "actual": [
+                {
+                    "Ma_CN": "CN01",
+                    "Ten_CN": "Chi nhánh CN01"
+                }
+            ],
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC005": {
+            "status": "PASSED",
+            "evidence": [
+                {
+                    "Ma_CN": "CN01",
+                    "Ten_CN": "Chi nhánh CN01"
+                },
+                {
+                    "Ma_CN": "CN02",
+                    "Ten_CN": "Chi nhánh CN02"
+                }
+            ],
+            "goal": "Service multiple branches",
+            "input": "DV01",
+            "expected": [
+                "CN01",
+                "CN02"
+            ],
+            "actual": [
+                {
+                    "Ma_CN": "CN01",
+                    "Ten_CN": "Chi nhánh CN01"
+                },
+                {
+                    "Ma_CN": "CN02",
+                    "Ten_CN": "Chi nhánh CN02"
+                }
+            ],
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC006": {
+            "status": "PASSED",
+            "evidence": "One DV01 despite two branches",
+            "goal": "No duplicate service",
+            "input": "DV01",
+            "expected": 1,
+            "actual": "One DV01 despite two branches",
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC007": {
+            "status": "PASSED",
+            "evidence": "Absent list; detail404",
+            "goal": "Unavailable service hidden",
+            "input": "DV06",
+            "expected": 404,
+            "actual": "Absent list; detail404",
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC008": {
+            "status": "PASSED",
+            "evidence": "Absent list; detail404",
+            "goal": "Unavailable service hidden",
+            "input": "DV04",
+            "expected": 404,
+            "actual": "Absent list; detail404",
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC009": {
+            "status": "PASSED",
+            "evidence": "Absent list; detail404",
+            "goal": "Unavailable service hidden",
+            "input": "DV05",
+            "expected": 404,
+            "actual": "Absent list; detail404",
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC010": {
+            "status": "PASSED",
+            "evidence": "Absent list; detail404",
+            "goal": "Unavailable service hidden",
+            "input": "DV07",
+            "expected": 404,
+            "actual": "Absent list; detail404",
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC011": {
+            "status": "PASSED",
+            "evidence": "Absent list; detail404",
+            "goal": "Unavailable service hidden",
+            "input": "DV08",
+            "expected": 404,
+            "actual": "Absent list; detail404",
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC012": {
+            "status": "PASSED",
+            "evidence": "Absent list; detail404",
+            "goal": "Unavailable service hidden",
+            "input": "DV09",
+            "expected": 404,
+            "actual": "Absent list; detail404",
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC013": {
+            "status": "PASSED",
+            "evidence": "Absent",
+            "goal": "No available service category hidden",
+            "input": "DMDV04",
+            "expected": "Absent",
+            "actual": "Absent",
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC014": {
+            "status": "PASSED",
+            "evidence": "Absent",
+            "goal": "No available service category hidden",
+            "input": "DMDV05",
+            "expected": "Absent",
+            "actual": "Absent",
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC015": {
+            "status": "PASSED",
+            "evidence": [
+                {
+                    "Ma_DV": "DV01",
+                    "Ma_DM_DV": "DMDV01",
+                    "Ten_DM_DV": "Tắm",
+                    "Ten_DV": "Dịch vụ 1",
+                    "Gia_DV": "150000.25",
+                    "Thoi_Luong_Phut": 30,
+                    "Loai_TC_Tiep_Nhan": "Chó",
+                    "Mo_Ta": null
+                }
+            ],
+            "goal": "Branch filter",
+            "input": "CN02",
+            "expected": [
+                "DV01"
+            ],
+            "actual": [
+                {
+                    "Ma_DV": "DV01",
+                    "Ma_DM_DV": "DMDV01",
+                    "Ten_DM_DV": "Tắm",
+                    "Ten_DV": "Dịch vụ 1",
+                    "Gia_DV": "150000.25",
+                    "Thoi_Luong_Phut": 30,
+                    "Loai_TC_Tiep_Nhan": "Chó",
+                    "Mo_Ta": null
+                }
+            ],
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC016": {
+            "status": "PASSED",
+            "evidence": [
+                {
+                    "Ma_DV": "DV02",
+                    "Ma_DM_DV": "DMDV02",
+                    "Ten_DM_DV": "Cắt",
+                    "Ten_DV": "Dịch vụ 2",
+                    "Gia_DV": "150000.25",
+                    "Thoi_Luong_Phut": 30,
+                    "Loai_TC_Tiep_Nhan": "Mèo",
+                    "Mo_Ta": null
+                }
+            ],
+            "goal": "Category filter",
+            "input": "DMDV02",
+            "expected": [
+                "DV02"
+            ],
+            "actual": [
+                {
+                    "Ma_DV": "DV02",
+                    "Ma_DM_DV": "DMDV02",
+                    "Ten_DM_DV": "Cắt",
+                    "Ten_DV": "Dịch vụ 2",
+                    "Gia_DV": "150000.25",
+                    "Thoi_Luong_Phut": 30,
+                    "Loai_TC_Tiep_Nhan": "Mèo",
+                    "Mo_Ta": null
+                }
+            ],
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC017": {
+            "status": "PASSED",
+            "evidence": {
+                "dog": [
+                    "DV01",
+                    "DV03"
+                ],
+                "cat": [
+                    "DV02",
+                    "DV03"
+                ],
+                "unknown_null_excluded": true
+            },
+            "goal": "Pet filter includes Both, excludes unknown",
+            "input": "Chó\/Mèo",
+            "expected": [
+                "DV01",
+                "DV03"
+            ],
+            "actual": {
+                "dog": [
+                    "DV01",
+                    "DV03"
+                ],
+                "cat": [
+                    "DV02",
+                    "DV03"
+                ],
+                "unknown_null_excluded": true
+            },
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC018": {
+            "status": "PASSED",
+            "evidence": [
+                {
+                    "Ma_DV": "DV02",
+                    "Ma_DM_DV": "DMDV02",
+                    "Ten_DM_DV": "Cắt",
+                    "Ten_DV": "Dịch vụ 2",
+                    "Gia_DV": "150000.25",
+                    "Thoi_Luong_Phut": 30,
+                    "Loai_TC_Tiep_Nhan": "Mèo",
+                    "Mo_Ta": null
+                }
+            ],
+            "goal": "Name search literal wildcards",
+            "input": "Dịch vụ 2",
+            "expected": [
+                "DV02"
+            ],
+            "actual": [
+                {
+                    "Ma_DV": "DV02",
+                    "Ma_DM_DV": "DMDV02",
+                    "Ten_DM_DV": "Cắt",
+                    "Ten_DV": "Dịch vụ 2",
+                    "Gia_DV": "150000.25",
+                    "Thoi_Luong_Phut": 30,
+                    "Loai_TC_Tiep_Nhan": "Mèo",
+                    "Mo_Ta": null
+                }
+            ],
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC019": {
+            "status": "PASSED",
+            "evidence": [
+                {
+                    "Ma_DV": "DV01",
+                    "Ma_DM_DV": "DMDV01",
+                    "Ten_DM_DV": "Tắm",
+                    "Ten_DV": "Dịch vụ 1",
+                    "Gia_DV": "150000.25",
+                    "Thoi_Luong_Phut": 30,
+                    "Loai_TC_Tiep_Nhan": "Chó",
+                    "Mo_Ta": null
+                }
+            ],
+            "goal": "Combined filters",
+            "input": "CN01\/DMDV01\/Chó\/name1",
+            "expected": [
+                "DV01"
+            ],
+            "actual": [
+                {
+                    "Ma_DV": "DV01",
+                    "Ma_DM_DV": "DMDV01",
+                    "Ten_DM_DV": "Tắm",
+                    "Ten_DV": "Dịch vụ 1",
+                    "Gia_DV": "150000.25",
+                    "Thoi_Luong_Phut": 30,
+                    "Loai_TC_Tiep_Nhan": "Chó",
+                    "Mo_Ta": null
+                }
+            ],
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC020": {
+            "status": "PASSED",
+            "evidence": [],
+            "goal": "Empty list",
+            "input": "CN404",
+            "expected": [],
+            "actual": [],
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC021": {
+            "status": "PASSED",
+            "evidence": {
+                "Ma_DV": "DV01",
+                "Ma_DM_DV": "DMDV01",
+                "Ten_DM_DV": "Tắm",
+                "Ten_DV": "Dịch vụ 1",
+                "Gia_DV": "150000.25",
+                "Thoi_Luong_Phut": 30,
+                "Loai_TC_Tiep_Nhan": "Chó",
+                "Mo_Ta": null
+            },
+            "goal": "Valid detail",
+            "input": "DV01",
+            "expected": "decimal\/int",
+            "actual": {
+                "Ma_DV": "DV01",
+                "Ma_DM_DV": "DMDV01",
+                "Ten_DM_DV": "Tắm",
+                "Ten_DV": "Dịch vụ 1",
+                "Gia_DV": "150000.25",
+                "Thoi_Luong_Phut": 30,
+                "Loai_TC_Tiep_Nhan": "Chó",
+                "Mo_Ta": null
+            },
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC022": {
+            "status": "PASSED",
+            "evidence": "Both404",
+            "goal": "Detail applies branch\/pet conditions",
+            "input": "DV01\/CN03\/Mèo",
+            "expected": 404,
+            "actual": "Both404",
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC023": {
+            "status": "PASSED",
+            "evidence": [
+                {
+                    "Ma_CN": "CN01",
+                    "Ten_CN": "Chi nhánh CN01"
+                },
+                {
+                    "Ma_CN": "CN02",
+                    "Ten_CN": "Chi nhánh CN02"
+                }
+            ],
+            "goal": "Branches public projection",
+            "input": "DV01",
+            "expected": "Only Ma_CN\/Ten_CN",
+            "actual": [
+                {
+                    "Ma_CN": "CN01",
+                    "Ten_CN": "Chi nhánh CN01"
+                },
+                {
+                    "Ma_CN": "CN02",
+                    "Ten_CN": "Chi nhánh CN02"
+                }
+            ],
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC024": {
+            "status": "PASSED",
+            "evidence": {
+                "Ma_DV": "DV03",
+                "Ma_DM_DV": "DMDV01",
+                "Ten_DM_DV": "Tắm",
+                "Ten_DV": "Dịch vụ 3",
+                "Gia_DV": "0.00",
+                "Thoi_Luong_Phut": 30,
+                "Loai_TC_Tiep_Nhan": "Cả Hai",
+                "Mo_Ta": null
+            },
+            "goal": "Free service is valid",
+            "input": "DV03",
+            "expected": "0.00",
+            "actual": {
+                "Ma_DV": "DV03",
+                "Ma_DM_DV": "DMDV01",
+                "Ten_DM_DV": "Tắm",
+                "Ten_DV": "Dịch vụ 3",
+                "Gia_DV": "0.00",
+                "Thoi_Luong_Phut": 30,
+                "Loai_TC_Tiep_Nhan": "Cả Hai",
+                "Mo_Ta": null
+            },
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC025": {
+            "status": "PASSED",
+            "evidence": [
+                {
+                    "Ma_DM_DV": "DMDV02",
+                    "Ten_DM_DV": "Cắt",
+                    "Mo_Ta": null,
+                    "Trang_Thai": "Hoạt Động",
+                    "Ngay_Tao": "2026-12-14 13:49:12",
+                    "Ngay_Cap_Nhat": "2026-12-14 13:49:12"
+                },
+                {
+                    "Ma_DM_DV": "DMDV05",
+                    "Ten_DM_DV": "Chỉ đóng",
+                    "Mo_Ta": null,
+                    "Trang_Thai": "Hoạt Động",
+                    "Ngay_Tao": "2026-12-14 13:49:12",
+                    "Ngay_Cap_Nhat": "2026-12-14 13:49:12"
+                },
+                {
+                    "Ma_DM_DV": "DMDV03",
+                    "Ten_DM_DV": "Ngừng",
+                    "Mo_Ta": null,
+                    "Trang_Thai": "Ngừng Hoạt Động",
+                    "Ngay_Tao": "2026-12-14 13:49:12",
+                    "Ngay_Cap_Nhat": "2026-12-14 13:49:12"
+                },
+                {
+                    "Ma_DM_DV": "DMDV04",
+                    "Ten_DM_DV": "Rỗng",
+                    "Mo_Ta": null,
+                    "Trang_Thai": "Hoạt Động",
+                    "Ngay_Tao": "2026-12-14 13:49:12",
+                    "Ngay_Cap_Nhat": "2026-12-14 13:49:12"
+                },
+                {
+                    "Ma_DM_DV": "DMDV01",
+                    "Ten_DM_DV": "Tắm",
+                    "Mo_Ta": null,
+                    "Trang_Thai": "Hoạt Động",
+                    "Ngay_Tao": "2026-12-14 13:49:12",
+                    "Ngay_Cap_Nhat": "2026-12-14 13:49:12"
+                }
+            ],
+            "goal": "VT06 all categories",
+            "input": null,
+            "expected": 5,
+            "actual": [
+                {
+                    "Ma_DM_DV": "DMDV02",
+                    "Ten_DM_DV": "Cắt",
+                    "Mo_Ta": null,
+                    "Trang_Thai": "Hoạt Động",
+                    "Ngay_Tao": "2026-12-14 13:49:12",
+                    "Ngay_Cap_Nhat": "2026-12-14 13:49:12"
+                },
+                {
+                    "Ma_DM_DV": "DMDV05",
+                    "Ten_DM_DV": "Chỉ đóng",
+                    "Mo_Ta": null,
+                    "Trang_Thai": "Hoạt Động",
+                    "Ngay_Tao": "2026-12-14 13:49:12",
+                    "Ngay_Cap_Nhat": "2026-12-14 13:49:12"
+                },
+                {
+                    "Ma_DM_DV": "DMDV03",
+                    "Ten_DM_DV": "Ngừng",
+                    "Mo_Ta": null,
+                    "Trang_Thai": "Ngừng Hoạt Động",
+                    "Ngay_Tao": "2026-12-14 13:49:12",
+                    "Ngay_Cap_Nhat": "2026-12-14 13:49:12"
+                },
+                {
+                    "Ma_DM_DV": "DMDV04",
+                    "Ten_DM_DV": "Rỗng",
+                    "Mo_Ta": null,
+                    "Trang_Thai": "Hoạt Động",
+                    "Ngay_Tao": "2026-12-14 13:49:12",
+                    "Ngay_Cap_Nhat": "2026-12-14 13:49:12"
+                },
+                {
+                    "Ma_DM_DV": "DMDV01",
+                    "Ten_DM_DV": "Tắm",
+                    "Mo_Ta": null,
+                    "Trang_Thai": "Hoạt Động",
+                    "Ngay_Tao": "2026-12-14 13:49:12",
+                    "Ngay_Cap_Nhat": "2026-12-14 13:49:12"
+                }
+            ],
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC026": {
+            "status": "PASSED",
+            "evidence": {
+                "Ma_DM_DV": "DMDV06",
+                "Ten_DM_DV": "Chăm sóc mới",
+                "Mo_Ta": null,
+                "Trang_Thai": "Hoạt Động",
+                "Ngay_Tao": "2026-12-14 13:49:13",
+                "Ngay_Cap_Nhat": "2026-12-14 13:49:13"
+            },
+            "goal": "Create category",
+            "input": {
+                "Ten_DM_DV": "  Chăm   sóc mới "
+            },
+            "expected": 201,
+            "actual": {
+                "Ma_DM_DV": "DMDV06",
+                "Ten_DM_DV": "Chăm sóc mới",
+                "Mo_Ta": null,
+                "Trang_Thai": "Hoạt Động",
+                "Ngay_Tao": "2026-12-14 13:49:13",
+                "Ngay_Cap_Nhat": "2026-12-14 13:49:13"
+            },
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC027": {
+            "status": "PASSED",
+            "evidence": "DMDV06",
+            "goal": "Numeric identifier progression",
+            "input": null,
+            "expected": "DMDV06",
+            "actual": "DMDV06",
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC028": {
+            "status": "PASSED",
+            "evidence": "400",
+            "goal": "Empty category name",
+            "input": "  ",
+            "expected": 400,
+            "actual": "400",
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC029": {
+            "status": "PASSED",
+            "evidence": "400",
+            "goal": "Category name length",
+            "input": 101,
+            "expected": 400,
+            "actual": "400",
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC030": {
+            "status": "PASSED",
+            "evidence": "409",
+            "goal": "Normalized duplicate category",
+            "input": " CHĂM  SÓC MỚI ",
+            "expected": 409,
+            "actual": "409",
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC031": {
+            "status": "PASSED",
+            "evidence": {
+                "Ma_DM_DV": "DMDV06",
+                "Ten_DM_DV": "Tên mới",
+                "Mo_Ta": "Mô tả mới",
+                "Trang_Thai": "Hoạt Động",
+                "Ngay_Tao": "2026-12-14 13:49:13",
+                "Ngay_Cap_Nhat": "2026-12-14 13:49:13"
+            },
+            "goal": "Partial category update",
+            "input": "DMDV06",
+            "expected": "Rename\/description",
+            "actual": {
+                "Ma_DM_DV": "DMDV06",
+                "Ten_DM_DV": "Tên mới",
+                "Mo_Ta": "Mô tả mới",
+                "Trang_Thai": "Hoạt Động",
+                "Ngay_Tao": "2026-12-14 13:49:13",
+                "Ngay_Cap_Nhat": "2026-12-14 13:49:13"
+            },
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC032": {
+            "status": "PASSED",
+            "evidence": {
+                "Ma_DM_DV": "DMDV01",
+                "Ten_DM_DV": "Tắm",
+                "Mo_Ta": null,
+                "Trang_Thai": "Ngừng Hoạt Động",
+                "Ngay_Tao": "2026-12-14 13:49:12",
+                "Ngay_Cap_Nhat": "2026-12-14 13:49:13"
+            },
+            "goal": "Deactivate category",
+            "input": "DMDV01",
+            "expected": "Inactive",
+            "actual": {
+                "Ma_DM_DV": "DMDV01",
+                "Ten_DM_DV": "Tắm",
+                "Mo_Ta": null,
+                "Trang_Thai": "Ngừng Hoạt Động",
+                "Ngay_Tao": "2026-12-14 13:49:12",
+                "Ngay_Cap_Nhat": "2026-12-14 13:49:13"
+            },
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC033": {
+            "status": "PASSED",
+            "evidence": "404",
+            "goal": "Children hidden after category stop",
+            "input": "DV01",
+            "expected": 404,
+            "actual": "404",
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC034": {
+            "status": "PASSED",
+            "evidence": [
+                {
+                    "Ma_DV": "DV01",
+                    "Trang_Thai": "Hoạt Động"
+                },
+                {
+                    "Ma_DV": "DV02",
+                    "Trang_Thai": "Hoạt Động"
+                },
+                {
+                    "Ma_DV": "DV03",
+                    "Trang_Thai": "Hoạt Động"
+                },
+                {
+                    "Ma_DV": "DV04",
+                    "Trang_Thai": "Ngừng Hoạt Động"
+                },
+                {
+                    "Ma_DV": "DV05",
+                    "Trang_Thai": "Hoạt Động"
+                },
+                {
+                    "Ma_DV": "DV06",
+                    "Trang_Thai": "Hoạt Động"
+                },
+                {
+                    "Ma_DV": "DV07",
+                    "Trang_Thai": "Hoạt Động"
+                },
+                {
+                    "Ma_DV": "DV08",
+                    "Trang_Thai": "Hoạt Động"
+                },
+                {
+                    "Ma_DV": "DV09",
+                    "Trang_Thai": "Hoạt Động"
+                },
+                {
+                    "Ma_DV": "DV10",
+                    "Trang_Thai": "Hoạt Động"
+                }
+            ],
+            "goal": "Children states preserved",
+            "input": null,
+            "expected": "Unchanged",
+            "actual": [
+                {
+                    "Ma_DV": "DV01",
+                    "Trang_Thai": "Hoạt Động"
+                },
+                {
+                    "Ma_DV": "DV02",
+                    "Trang_Thai": "Hoạt Động"
+                },
+                {
+                    "Ma_DV": "DV03",
+                    "Trang_Thai": "Hoạt Động"
+                },
+                {
+                    "Ma_DV": "DV04",
+                    "Trang_Thai": "Ngừng Hoạt Động"
+                },
+                {
+                    "Ma_DV": "DV05",
+                    "Trang_Thai": "Hoạt Động"
+                },
+                {
+                    "Ma_DV": "DV06",
+                    "Trang_Thai": "Hoạt Động"
+                },
+                {
+                    "Ma_DV": "DV07",
+                    "Trang_Thai": "Hoạt Động"
+                },
+                {
+                    "Ma_DV": "DV08",
+                    "Trang_Thai": "Hoạt Động"
+                },
+                {
+                    "Ma_DV": "DV09",
+                    "Trang_Thai": "Hoạt Động"
+                },
+                {
+                    "Ma_DV": "DV10",
+                    "Trang_Thai": "Hoạt Động"
+                }
+            ],
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC035": {
+            "status": "PASSED",
+            "evidence": "Same config",
+            "goal": "Branch config preserved",
+            "input": null,
+            "expected": "Unchanged",
+            "actual": "Same config",
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC036": {
+            "status": "PASSED",
+            "evidence": "Parent restored, child states respected",
+            "goal": "Reactivate category without activating stopped children",
+            "input": "DMDV01",
+            "expected": "DV01 visible, DV04 hidden",
+            "actual": "Parent restored, child states respected",
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC037": {
+            "status": "PASSED",
+            "evidence": {
+                "Ma_DM_DV": "DMDV04",
+                "Ten_DM_DV": "Rỗng",
+                "Mo_Ta": null,
+                "Trang_Thai": "Hoạt Động",
+                "Ngay_Tao": "2026-12-14 13:49:12",
+                "Ngay_Cap_Nhat": "2026-12-14 13:49:12"
+            },
+            "goal": "Empty admin category remains",
+            "input": "DMDV04",
+            "expected": 200,
+            "actual": {
+                "Ma_DM_DV": "DMDV04",
+                "Ten_DM_DV": "Rỗng",
+                "Mo_Ta": null,
+                "Trang_Thai": "Hoạt Động",
+                "Ngay_Tao": "2026-12-14 13:49:12",
+                "Ngay_Cap_Nhat": "2026-12-14 13:49:12"
+            },
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC038": {
+            "status": "PASSED",
+            "evidence": {
+                "Ma_DV": "DV11",
+                "Ma_DM_DV": "DMDV01",
+                "Ten_DM_DV": "Tắm",
+                "Ten_DV": "Dịch vụ mới",
+                "Gia_DV": "123456.78",
+                "Thoi_Luong_Phut": 45,
+                "Loai_TC_Tiep_Nhan": "Chó",
+                "Mo_Ta": "Mô tả",
+                "Trang_Thai": "Hoạt Động",
+                "Danh_Muc_Trang_Thai": "Hoạt Động",
+                "Ngay_Tao": "2026-12-14 13:49:13",
+                "Ngay_Cap_Nhat": "2026-12-14 13:49:13"
+            },
+            "goal": "Create service",
+            "input": {
+                "Ma_DM_DV": "DMDV01",
+                "Ten_DV": "Dịch vụ mới",
+                "Gia_DV": "123456.78",
+                "Thoi_Luong_Phut": 45,
+                "Loai_TC_Tiep_Nhan": "Chó",
+                "Mo_Ta": "Mô tả"
+            },
+            "expected": 201,
+            "actual": {
+                "Ma_DV": "DV11",
+                "Ma_DM_DV": "DMDV01",
+                "Ten_DM_DV": "Tắm",
+                "Ten_DV": "Dịch vụ mới",
+                "Gia_DV": "123456.78",
+                "Thoi_Luong_Phut": 45,
+                "Loai_TC_Tiep_Nhan": "Chó",
+                "Mo_Ta": "Mô tả",
+                "Trang_Thai": "Hoạt Động",
+                "Danh_Muc_Trang_Thai": "Hoạt Động",
+                "Ngay_Tao": "2026-12-14 13:49:13",
+                "Ngay_Cap_Nhat": "2026-12-14 13:49:13"
+            },
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC039": {
+            "status": "PASSED",
+            "evidence": {
+                "Ma_DV": "DV11",
+                "Ma_DM_DV": "DMDV01",
+                "Ten_DM_DV": "Tắm",
+                "Ten_DV": "Dịch vụ mới",
+                "Gia_DV": "123456.78",
+                "Thoi_Luong_Phut": 45,
+                "Loai_TC_Tiep_Nhan": "Chó",
+                "Mo_Ta": "Mô tả",
+                "Trang_Thai": "Hoạt Động",
+                "Danh_Muc_Trang_Thai": "Hoạt Động",
+                "Ngay_Tao": "2026-12-14 13:49:13",
+                "Ngay_Cap_Nhat": "2026-12-14 13:49:13"
+            },
+            "goal": "New service active",
+            "input": null,
+            "expected": "Hoạt Động",
+            "actual": {
+                "Ma_DV": "DV11",
+                "Ma_DM_DV": "DMDV01",
+                "Ten_DM_DV": "Tắm",
+                "Ten_DV": "Dịch vụ mới",
+                "Gia_DV": "123456.78",
+                "Thoi_Luong_Phut": 45,
+                "Loai_TC_Tiep_Nhan": "Chó",
+                "Mo_Ta": "Mô tả",
+                "Trang_Thai": "Hoạt Động",
+                "Danh_Muc_Trang_Thai": "Hoạt Động",
+                "Ngay_Tao": "2026-12-14 13:49:13",
+                "Ngay_Cap_Nhat": "2026-12-14 13:49:13"
+            },
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC040": {
+            "status": "PASSED",
+            "evidence": "No config; detail404",
+            "goal": "New service not configured",
+            "input": null,
+            "expected": 0,
+            "actual": "No config; detail404",
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC041": {
+            "status": "PASSED",
+            "evidence": 404,
+            "goal": "Parent validation",
+            "input": "DMDV404",
+            "expected": 404,
+            "actual": 404,
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC042": {
+            "status": "PASSED",
+            "evidence": 409,
+            "goal": "Parent validation",
+            "input": "DMDV03",
+            "expected": 409,
+            "actual": 409,
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC043": {
+            "status": "PASSED",
+            "evidence": "409",
+            "goal": "Duplicate service same category",
+            "input": {
+                "Ma_DM_DV": "DMDV01",
+                "Ten_DV": "Dịch vụ mới",
+                "Gia_DV": "123456.78",
+                "Thoi_Luong_Phut": 45,
+                "Loai_TC_Tiep_Nhan": "Chó",
+                "Mo_Ta": "Mô tả"
+            },
+            "expected": 409,
+            "actual": "409",
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC044": {
+            "status": "PASSED",
+            "evidence": {
+                "Ma_DV": "DV12",
+                "Ma_DM_DV": "DMDV02",
+                "Ten_DM_DV": "Cắt",
+                "Ten_DV": "Dịch vụ 1",
+                "Gia_DV": "123456.78",
+                "Thoi_Luong_Phut": 45,
+                "Loai_TC_Tiep_Nhan": "Chó",
+                "Mo_Ta": "Mô tả",
+                "Trang_Thai": "Hoạt Động",
+                "Danh_Muc_Trang_Thai": "Hoạt Động",
+                "Ngay_Tao": "2026-12-14 13:49:14",
+                "Ngay_Cap_Nhat": "2026-12-14 13:49:14"
+            },
+            "goal": "Same name different category",
+            "input": "Dịch vụ 1 \/ DMDV02",
+            "expected": 201,
+            "actual": {
+                "Ma_DV": "DV12",
+                "Ma_DM_DV": "DMDV02",
+                "Ten_DM_DV": "Cắt",
+                "Ten_DV": "Dịch vụ 1",
+                "Gia_DV": "123456.78",
+                "Thoi_Luong_Phut": 45,
+                "Loai_TC_Tiep_Nhan": "Chó",
+                "Mo_Ta": "Mô tả",
+                "Trang_Thai": "Hoạt Động",
+                "Danh_Muc_Trang_Thai": "Hoạt Động",
+                "Ngay_Tao": "2026-12-14 13:49:14",
+                "Ngay_Cap_Nhat": "2026-12-14 13:49:14"
+            },
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC045": {
+            "status": "PASSED",
+            "evidence": {
+                "Ma_DV": "DV01",
+                "Ma_DM_DV": "DMDV01",
+                "Ten_DM_DV": "Tắm",
+                "Ten_DV": "Dịch vụ 1",
+                "Gia_DV": "150000.25",
+                "Thoi_Luong_Phut": 30,
+                "Loai_TC_Tiep_Nhan": "Chó",
+                "Mo_Ta": null,
+                "Trang_Thai": "Hoạt Động",
+                "Danh_Muc_Trang_Thai": "Hoạt Động",
+                "Ngay_Tao": "2026-12-14 13:49:12",
+                "Ngay_Cap_Nhat": "2026-12-14 13:49:12"
+            },
+            "goal": "Exclude current service from duplicate check",
+            "input": "DV01",
+            "expected": 200,
+            "actual": {
+                "Ma_DV": "DV01",
+                "Ma_DM_DV": "DMDV01",
+                "Ten_DM_DV": "Tắm",
+                "Ten_DV": "Dịch vụ 1",
+                "Gia_DV": "150000.25",
+                "Thoi_Luong_Phut": 30,
+                "Loai_TC_Tiep_Nhan": "Chó",
+                "Mo_Ta": null,
+                "Trang_Thai": "Hoạt Động",
+                "Danh_Muc_Trang_Thai": "Hoạt Động",
+                "Ngay_Tao": "2026-12-14 13:49:12",
+                "Ngay_Cap_Nhat": "2026-12-14 13:49:12"
+            },
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC046": {
+            "status": "PASSED",
+            "evidence": "409",
+            "goal": "Move causes duplicate",
+            "input": "DV01 to DMDV02",
+            "expected": 409,
+            "actual": "409",
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC047": {
+            "status": "PASSED",
+            "evidence": {
+                "Ma_DV": "DV11",
+                "Ma_DM_DV": "DMDV01",
+                "Ten_DM_DV": "Tắm",
+                "Ten_DV": "Dịch vụ mới",
+                "Gia_DV": "0.00",
+                "Thoi_Luong_Phut": 45,
+                "Loai_TC_Tiep_Nhan": "Chó",
+                "Mo_Ta": "Mô tả",
+                "Trang_Thai": "Hoạt Động",
+                "Danh_Muc_Trang_Thai": "Hoạt Động",
+                "Ngay_Tao": "2026-12-14 13:49:13",
+                "Ngay_Cap_Nhat": "2026-12-14 13:49:14"
+            },
+            "goal": "Zero price allowed",
+            "input": 0,
+            "expected": "0.00",
+            "actual": {
+                "Ma_DV": "DV11",
+                "Ma_DM_DV": "DMDV01",
+                "Ten_DM_DV": "Tắm",
+                "Ten_DV": "Dịch vụ mới",
+                "Gia_DV": "0.00",
+                "Thoi_Luong_Phut": 45,
+                "Loai_TC_Tiep_Nhan": "Chó",
+                "Mo_Ta": "Mô tả",
+                "Trang_Thai": "Hoạt Động",
+                "Danh_Muc_Trang_Thai": "Hoạt Động",
+                "Ngay_Tao": "2026-12-14 13:49:13",
+                "Ngay_Cap_Nhat": "2026-12-14 13:49:14"
+            },
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC048": {
+            "status": "PASSED",
+            "evidence": "All400",
+            "goal": "Invalid price",
+            "input": [
+                "-1"
+            ],
+            "expected": 400,
+            "actual": "All400",
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC049": {
+            "status": "PASSED",
+            "evidence": "All400",
+            "goal": "Invalid price",
+            "input": [
+                "10000000000000.00"
+            ],
+            "expected": 400,
+            "actual": "All400",
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC050": {
+            "status": "PASSED",
+            "evidence": "All400",
+            "goal": "Invalid price",
+            "input": [
+                "1e2",
+                "1,000",
+                "NaN",
+                "1.234",
+                1.5,
+                true
+            ],
+            "expected": 400,
+            "actual": "All400",
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC051": {
+            "status": "PASSED",
+            "evidence": "All400",
+            "goal": "Invalid duration",
+            "input": [
+                0
+            ],
+            "expected": 400,
+            "actual": "All400",
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC052": {
+            "status": "PASSED",
+            "evidence": "All400",
+            "goal": "Invalid duration",
+            "input": [
+                -1
+            ],
+            "expected": 400,
+            "actual": "All400",
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC053": {
+            "status": "PASSED",
+            "evidence": "All400",
+            "goal": "Invalid duration",
+            "input": [
+                "1.5",
+                1.5,
+                "1e2",
+                true,
+                "4294967296"
+            ],
+            "expected": 400,
+            "actual": "All400",
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC054": {
+            "status": "PASSED",
+            "evidence": "All accepted",
+            "goal": "Valid supported pet values",
+            "input": [
+                "Chó",
+                "Mèo",
+                "Cả Hai"
+            ],
+            "expected": 200,
+            "actual": "All accepted",
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC055": {
+            "status": "PASSED",
+            "evidence": "All400",
+            "goal": "Invalid\/unknown pet type",
+            "input": [
+                "Chim",
+                null,
+                "dog"
+            ],
+            "expected": 400,
+            "actual": "All400",
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC056": {
+            "status": "PASSED",
+            "evidence": {
+                "Ma_DV": "DV11",
+                "Ma_DM_DV": "DMDV01",
+                "Ten_DM_DV": "Tắm",
+                "Ten_DV": "Dịch vụ mới",
+                "Gia_DV": "9999999999999.99",
+                "Thoi_Luong_Phut": 45,
+                "Loai_TC_Tiep_Nhan": "Cả Hai",
+                "Mo_Ta": "Mô tả",
+                "Trang_Thai": "Hoạt Động",
+                "Danh_Muc_Trang_Thai": "Hoạt Động",
+                "Ngay_Tao": "2026-12-14 13:49:13",
+                "Ngay_Cap_Nhat": "2026-12-14 13:49:14"
+            },
+            "goal": "Price update exact decimal",
+            "input": "9999999999999.99",
+            "expected": "Exact max",
+            "actual": {
+                "Ma_DV": "DV11",
+                "Ma_DM_DV": "DMDV01",
+                "Ten_DM_DV": "Tắm",
+                "Ten_DV": "Dịch vụ mới",
+                "Gia_DV": "9999999999999.99",
+                "Thoi_Luong_Phut": 45,
+                "Loai_TC_Tiep_Nhan": "Cả Hai",
+                "Mo_Ta": "Mô tả",
+                "Trang_Thai": "Hoạt Động",
+                "Danh_Muc_Trang_Thai": "Hoạt Động",
+                "Ngay_Tao": "2026-12-14 13:49:13",
+                "Ngay_Cap_Nhat": "2026-12-14 13:49:14"
+            },
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC057": {
+            "status": "PASSED",
+            "evidence": {
+                "Ma_DV": "DV11",
+                "Ma_DM_DV": "DMDV01",
+                "Ten_DM_DV": "Tắm",
+                "Ten_DV": "Dịch vụ mới",
+                "Gia_DV": "9999999999999.99",
+                "Thoi_Luong_Phut": 4294967295,
+                "Loai_TC_Tiep_Nhan": "Cả Hai",
+                "Mo_Ta": "Mô tả",
+                "Trang_Thai": "Hoạt Động",
+                "Danh_Muc_Trang_Thai": "Hoạt Động",
+                "Ngay_Tao": "2026-12-14 13:49:13",
+                "Ngay_Cap_Nhat": "2026-12-14 13:49:14"
+            },
+            "goal": "Duration update UINT boundary",
+            "input": 4294967295,
+            "expected": 4294967295,
+            "actual": {
+                "Ma_DV": "DV11",
+                "Ma_DM_DV": "DMDV01",
+                "Ten_DM_DV": "Tắm",
+                "Ten_DV": "Dịch vụ mới",
+                "Gia_DV": "9999999999999.99",
+                "Thoi_Luong_Phut": 4294967295,
+                "Loai_TC_Tiep_Nhan": "Cả Hai",
+                "Mo_Ta": "Mô tả",
+                "Trang_Thai": "Hoạt Động",
+                "Danh_Muc_Trang_Thai": "Hoạt Động",
+                "Ngay_Tao": "2026-12-14 13:49:13",
+                "Ngay_Cap_Nhat": "2026-12-14 13:49:14"
+            },
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC058": {
+            "status": "PASSED",
+            "evidence": {
+                "Ma_DV": "DV11",
+                "Ma_DM_DV": "DMDV01",
+                "Ten_DM_DV": "Tắm",
+                "Ten_DV": "Dịch vụ mới",
+                "Gia_DV": "9999999999999.99",
+                "Thoi_Luong_Phut": 4294967295,
+                "Loai_TC_Tiep_Nhan": "Cả Hai",
+                "Mo_Ta": null,
+                "Trang_Thai": "Hoạt Động",
+                "Danh_Muc_Trang_Thai": "Hoạt Động",
+                "Ngay_Tao": "2026-12-14 13:49:13",
+                "Ngay_Cap_Nhat": "2026-12-14 13:49:14"
+            },
+            "goal": "Description nullable partial update",
+            "input": null,
+            "expected": null,
+            "actual": {
+                "Ma_DV": "DV11",
+                "Ma_DM_DV": "DMDV01",
+                "Ten_DM_DV": "Tắm",
+                "Ten_DV": "Dịch vụ mới",
+                "Gia_DV": "9999999999999.99",
+                "Thoi_Luong_Phut": 4294967295,
+                "Loai_TC_Tiep_Nhan": "Cả Hai",
+                "Mo_Ta": null,
+                "Trang_Thai": "Hoạt Động",
+                "Danh_Muc_Trang_Thai": "Hoạt Động",
+                "Ngay_Tao": "2026-12-14 13:49:13",
+                "Ngay_Cap_Nhat": "2026-12-14 13:49:14"
+            },
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC059": {
+            "status": "PASSED",
+            "evidence": "IDs server controlled",
+            "goal": "Reject ID control on create\/update",
+            "input": "Ma_DV supplied on create \/ New_Ma_DV on update",
+            "expected": 400,
+            "actual": "IDs server controlled",
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC060": {
+            "status": "PASSED",
+            "evidence": {
+                "Ma_DV": "DV11",
+                "Ma_DM_DV": "DMDV01",
+                "Ten_DM_DV": "Tắm",
+                "Ten_DV": "Dịch vụ mới",
+                "Gia_DV": "9999999999999.99",
+                "Thoi_Luong_Phut": 4294967295,
+                "Loai_TC_Tiep_Nhan": "Cả Hai",
+                "Mo_Ta": null,
+                "Trang_Thai": "Ngừng Hoạt Động",
+                "Danh_Muc_Trang_Thai": "Hoạt Động",
+                "Ngay_Tao": "2026-12-14 13:49:13",
+                "Ngay_Cap_Nhat": "2026-12-14 13:49:14"
+            },
+            "goal": "Stop service",
+            "input": "DV11",
+            "expected": "Inactive",
+            "actual": {
+                "Ma_DV": "DV11",
+                "Ma_DM_DV": "DMDV01",
+                "Ten_DM_DV": "Tắm",
+                "Ten_DV": "Dịch vụ mới",
+                "Gia_DV": "9999999999999.99",
+                "Thoi_Luong_Phut": 4294967295,
+                "Loai_TC_Tiep_Nhan": "Cả Hai",
+                "Mo_Ta": null,
+                "Trang_Thai": "Ngừng Hoạt Động",
+                "Danh_Muc_Trang_Thai": "Hoạt Động",
+                "Ngay_Tao": "2026-12-14 13:49:13",
+                "Ngay_Cap_Nhat": "2026-12-14 13:49:14"
+            },
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC061": {
+            "status": "PASSED",
+            "evidence": {
+                "Ma_DV": "DV11",
+                "Ma_DM_DV": "DMDV01",
+                "Ten_DM_DV": "Tắm",
+                "Ten_DV": "Dịch vụ mới",
+                "Gia_DV": "9999999999999.99",
+                "Thoi_Luong_Phut": 4294967295,
+                "Loai_TC_Tiep_Nhan": "Cả Hai",
+                "Mo_Ta": null,
+                "Trang_Thai": "Hoạt Động",
+                "Danh_Muc_Trang_Thai": "Hoạt Động",
+                "Ngay_Tao": "2026-12-14 13:49:13",
+                "Ngay_Cap_Nhat": "2026-12-14 13:49:14"
+            },
+            "goal": "Reactivate service",
+            "input": "DV11",
+            "expected": "Active",
+            "actual": {
+                "Ma_DV": "DV11",
+                "Ma_DM_DV": "DMDV01",
+                "Ten_DM_DV": "Tắm",
+                "Ten_DV": "Dịch vụ mới",
+                "Gia_DV": "9999999999999.99",
+                "Thoi_Luong_Phut": 4294967295,
+                "Loai_TC_Tiep_Nhan": "Cả Hai",
+                "Mo_Ta": null,
+                "Trang_Thai": "Hoạt Động",
+                "Danh_Muc_Trang_Thai": "Hoạt Động",
+                "Ngay_Tao": "2026-12-14 13:49:13",
+                "Ngay_Cap_Nhat": "2026-12-14 13:49:14"
+            },
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC062": {
+            "status": "PASSED",
+            "evidence": "404; row exists",
+            "goal": "No physical delete API",
+            "input": "delete",
+            "expected": 404,
+            "actual": "404; row exists",
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC063": {
+            "status": "PASSED",
+            "evidence": {
+                "Ma_DV": "DV11",
+                "Ma_DM_DV": "DMDV01",
+                "Ten_DM_DV": "Tắm",
+                "Ten_DV": "Dịch vụ mới",
+                "Gia_DV": "9999999999999.99",
+                "Thoi_Luong_Phut": 4294967295,
+                "Loai_TC_Tiep_Nhan": "Cả Hai",
+                "Mo_Ta": null,
+                "Trang_Thai": "Hoạt Động",
+                "Danh_Muc_Trang_Thai": "Hoạt Động",
+                "Ngay_Tao": "2026-12-14 13:49:13",
+                "Ngay_Cap_Nhat": "2026-12-14 13:49:14",
+                "Ma_CN": "CN01",
+                "Chi_Nhanh_Trang_Thai": "Hoạt Động",
+                "Da_Cau_Hinh": true,
+                "Dang_Mo": true,
+                "Du_Dieu_Kien_Cung_Cap": true
+            },
+            "goal": "First open creates config",
+            "input": "DV11",
+            "expected": "Configured\/open",
+            "actual": {
+                "Ma_DV": "DV11",
+                "Ma_DM_DV": "DMDV01",
+                "Ten_DM_DV": "Tắm",
+                "Ten_DV": "Dịch vụ mới",
+                "Gia_DV": "9999999999999.99",
+                "Thoi_Luong_Phut": 4294967295,
+                "Loai_TC_Tiep_Nhan": "Cả Hai",
+                "Mo_Ta": null,
+                "Trang_Thai": "Hoạt Động",
+                "Danh_Muc_Trang_Thai": "Hoạt Động",
+                "Ngay_Tao": "2026-12-14 13:49:13",
+                "Ngay_Cap_Nhat": "2026-12-14 13:49:14",
+                "Ma_CN": "CN01",
+                "Chi_Nhanh_Trang_Thai": "Hoạt Động",
+                "Da_Cau_Hinh": true,
+                "Dang_Mo": true,
+                "Du_Dieu_Kien_Cung_Cap": true
+            },
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC064": {
+            "status": "PASSED",
+            "evidence": {
+                "Ma_DV": "DV11",
+                "Ma_DM_DV": "DMDV01",
+                "Ten_DM_DV": "Tắm",
+                "Ten_DV": "Dịch vụ mới",
+                "Gia_DV": "9999999999999.99",
+                "Thoi_Luong_Phut": 4294967295,
+                "Loai_TC_Tiep_Nhan": "Cả Hai",
+                "Mo_Ta": null,
+                "Trang_Thai": "Hoạt Động",
+                "Danh_Muc_Trang_Thai": "Hoạt Động",
+                "Ngay_Tao": "2026-12-14 13:49:13",
+                "Ngay_Cap_Nhat": "2026-12-14 13:49:14",
+                "Ma_CN": "CN01",
+                "Chi_Nhanh_Trang_Thai": "Hoạt Động",
+                "Da_Cau_Hinh": true,
+                "Dang_Mo": true,
+                "Du_Dieu_Kien_Cung_Cap": true
+            },
+            "goal": "Reopen",
+            "input": "DV11",
+            "expected": true,
+            "actual": {
+                "Ma_DV": "DV11",
+                "Ma_DM_DV": "DMDV01",
+                "Ten_DM_DV": "Tắm",
+                "Ten_DV": "Dịch vụ mới",
+                "Gia_DV": "9999999999999.99",
+                "Thoi_Luong_Phut": 4294967295,
+                "Loai_TC_Tiep_Nhan": "Cả Hai",
+                "Mo_Ta": null,
+                "Trang_Thai": "Hoạt Động",
+                "Danh_Muc_Trang_Thai": "Hoạt Động",
+                "Ngay_Tao": "2026-12-14 13:49:13",
+                "Ngay_Cap_Nhat": "2026-12-14 13:49:14",
+                "Ma_CN": "CN01",
+                "Chi_Nhanh_Trang_Thai": "Hoạt Động",
+                "Da_Cau_Hinh": true,
+                "Dang_Mo": true,
+                "Du_Dieu_Kien_Cung_Cap": true
+            },
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC065": {
+            "status": "PASSED",
+            "evidence": {
+                "Ma_DV": "DV11",
+                "Ma_DM_DV": "DMDV01",
+                "Ten_DM_DV": "Tắm",
+                "Ten_DV": "Dịch vụ mới",
+                "Gia_DV": "9999999999999.99",
+                "Thoi_Luong_Phut": 4294967295,
+                "Loai_TC_Tiep_Nhan": "Cả Hai",
+                "Mo_Ta": null,
+                "Trang_Thai": "Hoạt Động",
+                "Danh_Muc_Trang_Thai": "Hoạt Động",
+                "Ngay_Tao": "2026-12-14 13:49:13",
+                "Ngay_Cap_Nhat": "2026-12-14 13:49:14",
+                "Ma_CN": "CN01",
+                "Chi_Nhanh_Trang_Thai": "Hoạt Động",
+                "Da_Cau_Hinh": true,
+                "Dang_Mo": false,
+                "Du_Dieu_Kien_Cung_Cap": false
+            },
+            "goal": "Close keeps row",
+            "input": "DV11",
+            "expected": false,
+            "actual": {
+                "Ma_DV": "DV11",
+                "Ma_DM_DV": "DMDV01",
+                "Ten_DM_DV": "Tắm",
+                "Ten_DV": "Dịch vụ mới",
+                "Gia_DV": "9999999999999.99",
+                "Thoi_Luong_Phut": 4294967295,
+                "Loai_TC_Tiep_Nhan": "Cả Hai",
+                "Mo_Ta": null,
+                "Trang_Thai": "Hoạt Động",
+                "Danh_Muc_Trang_Thai": "Hoạt Động",
+                "Ngay_Tao": "2026-12-14 13:49:13",
+                "Ngay_Cap_Nhat": "2026-12-14 13:49:14",
+                "Ma_CN": "CN01",
+                "Chi_Nhanh_Trang_Thai": "Hoạt Động",
+                "Da_Cau_Hinh": true,
+                "Dang_Mo": false,
+                "Du_Dieu_Kien_Cung_Cap": false
+            },
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC066": {
+            "status": "PASSED",
+            "evidence": {
+                "Ma_DV": "DV11",
+                "Ma_DM_DV": "DMDV01",
+                "Ten_DM_DV": "Tắm",
+                "Ten_DV": "Dịch vụ mới",
+                "Gia_DV": "9999999999999.99",
+                "Thoi_Luong_Phut": 4294967295,
+                "Loai_TC_Tiep_Nhan": "Cả Hai",
+                "Mo_Ta": null,
+                "Trang_Thai": "Hoạt Động",
+                "Danh_Muc_Trang_Thai": "Hoạt Động",
+                "Ngay_Tao": "2026-12-14 13:49:13",
+                "Ngay_Cap_Nhat": "2026-12-14 13:49:14",
+                "Ma_CN": "CN01",
+                "Chi_Nhanh_Trang_Thai": "Hoạt Động",
+                "Da_Cau_Hinh": true,
+                "Dang_Mo": true,
+                "Du_Dieu_Kien_Cung_Cap": true
+            },
+            "goal": "Repeated open",
+            "input": "DV11",
+            "expected": true,
+            "actual": {
+                "Ma_DV": "DV11",
+                "Ma_DM_DV": "DMDV01",
+                "Ten_DM_DV": "Tắm",
+                "Ten_DV": "Dịch vụ mới",
+                "Gia_DV": "9999999999999.99",
+                "Thoi_Luong_Phut": 4294967295,
+                "Loai_TC_Tiep_Nhan": "Cả Hai",
+                "Mo_Ta": null,
+                "Trang_Thai": "Hoạt Động",
+                "Danh_Muc_Trang_Thai": "Hoạt Động",
+                "Ngay_Tao": "2026-12-14 13:49:13",
+                "Ngay_Cap_Nhat": "2026-12-14 13:49:14",
+                "Ma_CN": "CN01",
+                "Chi_Nhanh_Trang_Thai": "Hoạt Động",
+                "Da_Cau_Hinh": true,
+                "Dang_Mo": true,
+                "Du_Dieu_Kien_Cung_Cap": true
+            },
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC067": {
+            "status": "PASSED",
+            "evidence": {
+                "Ma_DV": "DV11",
+                "Ma_DM_DV": "DMDV01",
+                "Ten_DM_DV": "Tắm",
+                "Ten_DV": "Dịch vụ mới",
+                "Gia_DV": "9999999999999.99",
+                "Thoi_Luong_Phut": 4294967295,
+                "Loai_TC_Tiep_Nhan": "Cả Hai",
+                "Mo_Ta": null,
+                "Trang_Thai": "Hoạt Động",
+                "Danh_Muc_Trang_Thai": "Hoạt Động",
+                "Ngay_Tao": "2026-12-14 13:49:13",
+                "Ngay_Cap_Nhat": "2026-12-14 13:49:14",
+                "Ma_CN": "CN01",
+                "Chi_Nhanh_Trang_Thai": "Hoạt Động",
+                "Da_Cau_Hinh": true,
+                "Dang_Mo": false,
+                "Du_Dieu_Kien_Cung_Cap": false
+            },
+            "goal": "Repeated close",
+            "input": "DV11",
+            "expected": false,
+            "actual": {
+                "Ma_DV": "DV11",
+                "Ma_DM_DV": "DMDV01",
+                "Ten_DM_DV": "Tắm",
+                "Ten_DV": "Dịch vụ mới",
+                "Gia_DV": "9999999999999.99",
+                "Thoi_Luong_Phut": 4294967295,
+                "Loai_TC_Tiep_Nhan": "Cả Hai",
+                "Mo_Ta": null,
+                "Trang_Thai": "Hoạt Động",
+                "Danh_Muc_Trang_Thai": "Hoạt Động",
+                "Ngay_Tao": "2026-12-14 13:49:13",
+                "Ngay_Cap_Nhat": "2026-12-14 13:49:14",
+                "Ma_CN": "CN01",
+                "Chi_Nhanh_Trang_Thai": "Hoạt Động",
+                "Da_Cau_Hinh": true,
+                "Dang_Mo": false,
+                "Du_Dieu_Kien_Cung_Cap": false
+            },
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC068": {
+            "status": "PASSED",
+            "evidence": 1,
+            "goal": "Composite uniqueness",
+            "input": "DV11",
+            "expected": 1,
+            "actual": 1,
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC069": {
+            "status": "PASSED",
+            "evidence": "409",
+            "goal": "Open ineligible rejected",
+            "input": [
+                "DV01",
+                "CN04"
+            ],
+            "expected": 409,
+            "actual": "409",
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC070": {
+            "status": "PASSED",
+            "evidence": "409",
+            "goal": "Open ineligible rejected",
+            "input": [
+                "DV04",
+                "CN01"
+            ],
+            "expected": 409,
+            "actual": "409",
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC071": {
+            "status": "PASSED",
+            "evidence": "409",
+            "goal": "Open ineligible rejected",
+            "input": [
+                "DV05",
+                "CN01"
+            ],
+            "expected": 409,
+            "actual": "409",
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC072": {
+            "status": "PASSED",
+            "evidence": [
+                {
+                    "Ma_CN": "CN02",
+                    "Ten_CN": "Chi nhánh CN02"
+                }
+            ],
+            "goal": "Close one branch preserves others",
+            "input": "DV01 CN01\/CN02",
+            "expected": "CN02 still public",
+            "actual": [
+                {
+                    "Ma_CN": "CN02",
+                    "Ten_CN": "Chi nhánh CN02"
+                }
+            ],
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC073": {
+            "status": "PASSED",
+            "evidence": [
+                {
+                    "Ma_CN": "CN01",
+                    "Dang_Mo": 1
+                },
+                {
+                    "Ma_CN": "CN02",
+                    "Dang_Mo": 1
+                }
+            ],
+            "goal": "Stop preserves Dang_Mo",
+            "input": "DV01",
+            "expected": "Same config",
+            "actual": [
+                {
+                    "Ma_CN": "CN01",
+                    "Dang_Mo": 1
+                },
+                {
+                    "Ma_CN": "CN02",
+                    "Dang_Mo": 1
+                }
+            ],
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC074": {
+            "status": "PASSED",
+            "evidence": [
+                {
+                    "Ma_CN": "CN01",
+                    "Dang_Mo": 1
+                },
+                {
+                    "Ma_CN": "CN02",
+                    "Dang_Mo": 1
+                }
+            ],
+            "goal": "Activate preserves config",
+            "input": "DV01",
+            "expected": "Same config",
+            "actual": [
+                {
+                    "Ma_CN": "CN01",
+                    "Dang_Mo": 1
+                },
+                {
+                    "Ma_CN": "CN02",
+                    "Dang_Mo": 1
+                }
+            ],
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC075": {
+            "status": "PASSED",
+            "evidence": "No configured services",
+            "goal": "New branch has no automatic configs",
+            "input": "CNNEW",
+            "expected": 0,
+            "actual": "No configured services",
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC076": {
+            "status": "PASSED",
+            "evidence": {
+                "missing": {
+                    "Ma_DV": "DV06",
+                    "Ma_DM_DV": "DMDV01",
+                    "Ten_DM_DV": "Tắm",
+                    "Ten_DV": "Dịch vụ 6",
+                    "Gia_DV": "150000.25",
+                    "Thoi_Luong_Phut": 30,
+                    "Loai_TC_Tiep_Nhan": "Chó",
+                    "Mo_Ta": null,
+                    "Trang_Thai": "Hoạt Động",
+                    "Danh_Muc_Trang_Thai": "Hoạt Động",
+                    "Ngay_Tao": "2026-12-14 13:49:12",
+                    "Ngay_Cap_Nhat": "2026-12-14 13:49:12",
+                    "Ma_CN": "CN01",
+                    "Chi_Nhanh_Trang_Thai": "Hoạt Động",
+                    "Da_Cau_Hinh": false,
+                    "Dang_Mo": false,
+                    "Du_Dieu_Kien_Cung_Cap": false
+                },
+                "closed": {
+                    "Ma_DV": "DV08",
+                    "Ma_DM_DV": "DMDV01",
+                    "Ten_DM_DV": "Tắm",
+                    "Ten_DV": "Dịch vụ 8",
+                    "Gia_DV": "150000.25",
+                    "Thoi_Luong_Phut": 30,
+                    "Loai_TC_Tiep_Nhan": "Chó",
+                    "Mo_Ta": null,
+                    "Trang_Thai": "Hoạt Động",
+                    "Danh_Muc_Trang_Thai": "Hoạt Động",
+                    "Ngay_Tao": "2026-12-14 13:49:12",
+                    "Ngay_Cap_Nhat": "2026-12-14 13:49:12",
+                    "Ma_CN": "CN01",
+                    "Chi_Nhanh_Trang_Thai": "Hoạt Động",
+                    "Da_Cau_Hinh": true,
+                    "Dang_Mo": false,
+                    "Du_Dieu_Kien_Cung_Cap": false
+                }
+            },
+            "goal": "Missing config distinct from closed",
+            "input": "DV06 vs DV08",
+            "expected": "false\/true Da_Cau_Hinh",
+            "actual": {
+                "missing": {
+                    "Ma_DV": "DV06",
+                    "Ma_DM_DV": "DMDV01",
+                    "Ten_DM_DV": "Tắm",
+                    "Ten_DV": "Dịch vụ 6",
+                    "Gia_DV": "150000.25",
+                    "Thoi_Luong_Phut": 30,
+                    "Loai_TC_Tiep_Nhan": "Chó",
+                    "Mo_Ta": null,
+                    "Trang_Thai": "Hoạt Động",
+                    "Danh_Muc_Trang_Thai": "Hoạt Động",
+                    "Ngay_Tao": "2026-12-14 13:49:12",
+                    "Ngay_Cap_Nhat": "2026-12-14 13:49:12",
+                    "Ma_CN": "CN01",
+                    "Chi_Nhanh_Trang_Thai": "Hoạt Động",
+                    "Da_Cau_Hinh": false,
+                    "Dang_Mo": false,
+                    "Du_Dieu_Kien_Cung_Cap": false
+                },
+                "closed": {
+                    "Ma_DV": "DV08",
+                    "Ma_DM_DV": "DMDV01",
+                    "Ten_DM_DV": "Tắm",
+                    "Ten_DV": "Dịch vụ 8",
+                    "Gia_DV": "150000.25",
+                    "Thoi_Luong_Phut": 30,
+                    "Loai_TC_Tiep_Nhan": "Chó",
+                    "Mo_Ta": null,
+                    "Trang_Thai": "Hoạt Động",
+                    "Danh_Muc_Trang_Thai": "Hoạt Động",
+                    "Ngay_Tao": "2026-12-14 13:49:12",
+                    "Ngay_Cap_Nhat": "2026-12-14 13:49:12",
+                    "Ma_CN": "CN01",
+                    "Chi_Nhanh_Trang_Thai": "Hoạt Động",
+                    "Da_Cau_Hinh": true,
+                    "Dang_Mo": false,
+                    "Du_Dieu_Kien_Cung_Cap": false
+                }
+            },
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC077": {
+            "status": "PASSED",
+            "evidence": {
+                "Ma_DV": "DV04",
+                "Ma_DM_DV": "DMDV01",
+                "Ten_DM_DV": "Tắm",
+                "Ten_DV": "Dịch vụ 4",
+                "Gia_DV": "150000.25",
+                "Thoi_Luong_Phut": 30,
+                "Loai_TC_Tiep_Nhan": "Chó",
+                "Mo_Ta": null,
+                "Trang_Thai": "Ngừng Hoạt Động",
+                "Danh_Muc_Trang_Thai": "Hoạt Động",
+                "Ngay_Tao": "2026-12-14 13:49:12",
+                "Ngay_Cap_Nhat": "2026-12-14 13:49:12",
+                "Ma_CN": "CN01",
+                "Chi_Nhanh_Trang_Thai": "Hoạt Động",
+                "Da_Cau_Hinh": true,
+                "Dang_Mo": true,
+                "Du_Dieu_Kien_Cung_Cap": false
+            },
+            "goal": "Configured open is not effective supply",
+            "input": "DV04",
+            "expected": "open true, effective false",
+            "actual": {
+                "Ma_DV": "DV04",
+                "Ma_DM_DV": "DMDV01",
+                "Ten_DM_DV": "Tắm",
+                "Ten_DV": "Dịch vụ 4",
+                "Gia_DV": "150000.25",
+                "Thoi_Luong_Phut": 30,
+                "Loai_TC_Tiep_Nhan": "Chó",
+                "Mo_Ta": null,
+                "Trang_Thai": "Ngừng Hoạt Động",
+                "Danh_Muc_Trang_Thai": "Hoạt Động",
+                "Ngay_Tao": "2026-12-14 13:49:12",
+                "Ngay_Cap_Nhat": "2026-12-14 13:49:12",
+                "Ma_CN": "CN01",
+                "Chi_Nhanh_Trang_Thai": "Hoạt Động",
+                "Da_Cau_Hinh": true,
+                "Dang_Mo": true,
+                "Du_Dieu_Kien_Cung_Cap": false
+            },
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC078": {
+            "status": "PASSED",
+            "evidence": "401",
+            "goal": "Guest admin denied",
+            "input": "list\/create",
+            "expected": 401,
+            "actual": "401",
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC079": {
+            "status": "PASSED",
+            "evidence": "403",
+            "goal": "Role denied",
+            "input": [
+                1,
+                "them"
+            ],
+            "expected": 403,
+            "actual": "403",
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC080": {
+            "status": "PASSED",
+            "evidence": "403",
+            "goal": "Role denied",
+            "input": [
+                2,
+                "cap-nhat"
+            ],
+            "expected": 403,
+            "actual": "403",
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC081": {
+            "status": "PASSED",
+            "evidence": "403",
+            "goal": "Role denied",
+            "input": [
+                3,
+                "cap-nhat"
+            ],
+            "expected": 403,
+            "actual": "403",
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC082": {
+            "status": "PASSED",
+            "evidence": "403",
+            "goal": "Role denied",
+            "input": [
+                4,
+                "cap-nhat-dich-vu-chi-nhanh"
+            ],
+            "expected": 403,
+            "actual": "403",
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC083": {
+            "status": "PASSED",
+            "evidence": {
+                "Ma_CN": "CN01",
+                "Danh_Sach_Dich_Vu": [
+                    {
+                        "Ma_DV": "DV01",
+                        "Ma_DM_DV": "DMDV01",
+                        "Ten_DM_DV": "Tắm",
+                        "Ten_DV": "Dịch vụ 1",
+                        "Gia_DV": "150000.25",
+                        "Thoi_Luong_Phut": 30,
+                        "Loai_TC_Tiep_Nhan": "Chó",
+                        "Mo_Ta": null,
+                        "Trang_Thai": "Hoạt Động",
+                        "Danh_Muc_Trang_Thai": "Hoạt Động",
+                        "Ngay_Tao": "2026-12-14 13:49:12",
+                        "Ngay_Cap_Nhat": "2026-12-14 13:49:15",
+                        "Ma_CN": "CN01",
+                        "Chi_Nhanh_Trang_Thai": "Hoạt Động",
+                        "Da_Cau_Hinh": true,
+                        "Dang_Mo": true,
+                        "Du_Dieu_Kien_Cung_Cap": true
+                    },
+                    {
+                        "Ma_DV": "DV12",
+                        "Ma_DM_DV": "DMDV02",
+                        "Ten_DM_DV": "Cắt",
+                        "Ten_DV": "Dịch vụ 1",
+                        "Gia_DV": "123456.78",
+                        "Thoi_Luong_Phut": 45,
+                        "Loai_TC_Tiep_Nhan": "Chó",
+                        "Mo_Ta": "Mô tả",
+                        "Trang_Thai": "Hoạt Động",
+                        "Danh_Muc_Trang_Thai": "Hoạt Động",
+                        "Ngay_Tao": "2026-12-14 13:49:14",
+                        "Ngay_Cap_Nhat": "2026-12-14 13:49:14",
+                        "Ma_CN": "CN01",
+                        "Chi_Nhanh_Trang_Thai": "Hoạt Động",
+                        "Da_Cau_Hinh": false,
+                        "Dang_Mo": false,
+                        "Du_Dieu_Kien_Cung_Cap": false
+                    },
+                    {
+                        "Ma_DV": "DV10",
+                        "Ma_DM_DV": "DMDV01",
+                        "Ten_DM_DV": "Tắm",
+                        "Ten_DV": "Dịch vụ 10",
+                        "Gia_DV": "150000.25",
+                        "Thoi_Luong_Phut": 30,
+                        "Loai_TC_Tiep_Nhan": null,
+                        "Mo_Ta": null,
+                        "Trang_Thai": "Hoạt Động",
+                        "Danh_Muc_Trang_Thai": "Hoạt Động",
+                        "Ngay_Tao": "2026-12-14 13:49:12",
+                        "Ngay_Cap_Nhat": "2026-12-14 13:49:12",
+                        "Ma_CN": "CN01",
+                        "Chi_Nhanh_Trang_Thai": "Hoạt Động",
+                        "Da_Cau_Hinh": true,
+                        "Dang_Mo": true,
+                        "Du_Dieu_Kien_Cung_Cap": true
+                    },
+                    {
+                        "Ma_DV": "DV02",
+                        "Ma_DM_DV": "DMDV02",
+                        "Ten_DM_DV": "Cắt",
+                        "Ten_DV": "Dịch vụ 2",
+                        "Gia_DV": "150000.25",
+                        "Thoi_Luong_Phut": 30,
+                        "Loai_TC_Tiep_Nhan": "Mèo",
+                        "Mo_Ta": null,
+                        "Trang_Thai": "Hoạt Động",
+                        "Danh_Muc_Trang_Thai": "Hoạt Động",
+                        "Ngay_Tao": "2026-12-14 13:49:12",
+                        "Ngay_Cap_Nhat": "2026-12-14 13:49:12",
+                        "Ma_CN": "CN01",
+                        "Chi_Nhanh_Trang_Thai": "Hoạt Động",
+                        "Da_Cau_Hinh": true,
+                        "Dang_Mo": true,
+                        "Du_Dieu_Kien_Cung_Cap": true
+                    },
+                    {
+                        "Ma_DV": "DV03",
+                        "Ma_DM_DV": "DMDV01",
+                        "Ten_DM_DV": "Tắm",
+                        "Ten_DV": "Dịch vụ 3",
+                        "Gia_DV": "0.00",
+                        "Thoi_Luong_Phut": 30,
+                        "Loai_TC_Tiep_Nhan": "Cả Hai",
+                        "Mo_Ta": null,
+                        "Trang_Thai": "Hoạt Động",
+                        "Danh_Muc_Trang_Thai": "Hoạt Động",
+                        "Ngay_Tao": "2026-12-14 13:49:12",
+                        "Ngay_Cap_Nhat": "2026-12-14 13:49:12",
+                        "Ma_CN": "CN01",
+                        "Chi_Nhanh_Trang_Thai": "Hoạt Động",
+                        "Da_Cau_Hinh": true,
+                        "Dang_Mo": true,
+                        "Du_Dieu_Kien_Cung_Cap": true
+                    },
+                    {
+                        "Ma_DV": "DV04",
+                        "Ma_DM_DV": "DMDV01",
+                        "Ten_DM_DV": "Tắm",
+                        "Ten_DV": "Dịch vụ 4",
+                        "Gia_DV": "150000.25",
+                        "Thoi_Luong_Phut": 30,
+                        "Loai_TC_Tiep_Nhan": "Chó",
+                        "Mo_Ta": null,
+                        "Trang_Thai": "Ngừng Hoạt Động",
+                        "Danh_Muc_Trang_Thai": "Hoạt Động",
+                        "Ngay_Tao": "2026-12-14 13:49:12",
+                        "Ngay_Cap_Nhat": "2026-12-14 13:49:12",
+                        "Ma_CN": "CN01",
+                        "Chi_Nhanh_Trang_Thai": "Hoạt Động",
+                        "Da_Cau_Hinh": true,
+                        "Dang_Mo": true,
+                        "Du_Dieu_Kien_Cung_Cap": false
+                    },
+                    {
+                        "Ma_DV": "DV05",
+                        "Ma_DM_DV": "DMDV03",
+                        "Ten_DM_DV": "Ngừng",
+                        "Ten_DV": "Dịch vụ 5",
+                        "Gia_DV": "150000.25",
+                        "Thoi_Luong_Phut": 30,
+                        "Loai_TC_Tiep_Nhan": "Chó",
+                        "Mo_Ta": null,
+                        "Trang_Thai": "Hoạt Động",
+                        "Danh_Muc_Trang_Thai": "Ngừng Hoạt Động",
+                        "Ngay_Tao": "2026-12-14 13:49:12",
+                        "Ngay_Cap_Nhat": "2026-12-14 13:49:12",
+                        "Ma_CN": "CN01",
+                        "Chi_Nhanh_Trang_Thai": "Hoạt Động",
+                        "Da_Cau_Hinh": true,
+                        "Dang_Mo": true,
+                        "Du_Dieu_Kien_Cung_Cap": false
+                    },
+                    {
+                        "Ma_DV": "DV06",
+                        "Ma_DM_DV": "DMDV01",
+                        "Ten_DM_DV": "Tắm",
+                        "Ten_DV": "Dịch vụ 6",
+                        "Gia_DV": "150000.25",
+                        "Thoi_Luong_Phut": 30,
+                        "Loai_TC_Tiep_Nhan": "Chó",
+                        "Mo_Ta": null,
+                        "Trang_Thai": "Hoạt Động",
+                        "Danh_Muc_Trang_Thai": "Hoạt Động",
+                        "Ngay_Tao": "2026-12-14 13:49:12",
+                        "Ngay_Cap_Nhat": "2026-12-14 13:49:12",
+                        "Ma_CN": "CN01",
+                        "Chi_Nhanh_Trang_Thai": "Hoạt Động",
+                        "Da_Cau_Hinh": false,
+                        "Dang_Mo": false,
+                        "Du_Dieu_Kien_Cung_Cap": false
+                    },
+                    {
+                        "Ma_DV": "DV07",
+                        "Ma_DM_DV": "DMDV01",
+                        "Ten_DM_DV": "Tắm",
+                        "Ten_DV": "Dịch vụ 7",
+                        "Gia_DV": "150000.25",
+                        "Thoi_Luong_Phut": 30,
+                        "Loai_TC_Tiep_Nhan": "Chó",
+                        "Mo_Ta": null,
+                        "Trang_Thai": "Hoạt Động",
+                        "Danh_Muc_Trang_Thai": "Hoạt Động",
+                        "Ngay_Tao": "2026-12-14 13:49:12",
+                        "Ngay_Cap_Nhat": "2026-12-14 13:49:12",
+                        "Ma_CN": "CN01",
+                        "Chi_Nhanh_Trang_Thai": "Hoạt Động",
+                        "Da_Cau_Hinh": false,
+                        "Dang_Mo": false,
+                        "Du_Dieu_Kien_Cung_Cap": false
+                    },
+                    {
+                        "Ma_DV": "DV08",
+                        "Ma_DM_DV": "DMDV01",
+                        "Ten_DM_DV": "Tắm",
+                        "Ten_DV": "Dịch vụ 8",
+                        "Gia_DV": "150000.25",
+                        "Thoi_Luong_Phut": 30,
+                        "Loai_TC_Tiep_Nhan": "Chó",
+                        "Mo_Ta": null,
+                        "Trang_Thai": "Hoạt Động",
+                        "Danh_Muc_Trang_Thai": "Hoạt Động",
+                        "Ngay_Tao": "2026-12-14 13:49:12",
+                        "Ngay_Cap_Nhat": "2026-12-14 13:49:12",
+                        "Ma_CN": "CN01",
+                        "Chi_Nhanh_Trang_Thai": "Hoạt Động",
+                        "Da_Cau_Hinh": true,
+                        "Dang_Mo": false,
+                        "Du_Dieu_Kien_Cung_Cap": false
+                    },
+                    {
+                        "Ma_DV": "DV09",
+                        "Ma_DM_DV": "DMDV05",
+                        "Ten_DM_DV": "Chỉ đóng",
+                        "Ten_DV": "Dịch vụ 9",
+                        "Gia_DV": "150000.25",
+                        "Thoi_Luong_Phut": 30,
+                        "Loai_TC_Tiep_Nhan": "Chó",
+                        "Mo_Ta": null,
+                        "Trang_Thai": "Hoạt Động",
+                        "Danh_Muc_Trang_Thai": "Hoạt Động",
+                        "Ngay_Tao": "2026-12-14 13:49:12",
+                        "Ngay_Cap_Nhat": "2026-12-14 13:49:12",
+                        "Ma_CN": "CN01",
+                        "Chi_Nhanh_Trang_Thai": "Hoạt Động",
+                        "Da_Cau_Hinh": false,
+                        "Dang_Mo": false,
+                        "Du_Dieu_Kien_Cung_Cap": false
+                    },
+                    {
+                        "Ma_DV": "DV11",
+                        "Ma_DM_DV": "DMDV01",
+                        "Ten_DM_DV": "Tắm",
+                        "Ten_DV": "Dịch vụ mới",
+                        "Gia_DV": "9999999999999.99",
+                        "Thoi_Luong_Phut": 4294967295,
+                        "Loai_TC_Tiep_Nhan": "Cả Hai",
+                        "Mo_Ta": null,
+                        "Trang_Thai": "Hoạt Động",
+                        "Danh_Muc_Trang_Thai": "Hoạt Động",
+                        "Ngay_Tao": "2026-12-14 13:49:13",
+                        "Ngay_Cap_Nhat": "2026-12-14 13:49:14",
+                        "Ma_CN": "CN01",
+                        "Chi_Nhanh_Trang_Thai": "Hoạt Động",
+                        "Da_Cau_Hinh": true,
+                        "Dang_Mo": false,
+                        "Du_Dieu_Kien_Cung_Cap": false
+                    }
+                ]
+            },
+            "goal": "VT05 own branch read",
+            "input": "CN01",
+            "expected": 200,
+            "actual": {
+                "Ma_CN": "CN01",
+                "Danh_Sach_Dich_Vu": [
+                    {
+                        "Ma_DV": "DV01",
+                        "Ma_DM_DV": "DMDV01",
+                        "Ten_DM_DV": "Tắm",
+                        "Ten_DV": "Dịch vụ 1",
+                        "Gia_DV": "150000.25",
+                        "Thoi_Luong_Phut": 30,
+                        "Loai_TC_Tiep_Nhan": "Chó",
+                        "Mo_Ta": null,
+                        "Trang_Thai": "Hoạt Động",
+                        "Danh_Muc_Trang_Thai": "Hoạt Động",
+                        "Ngay_Tao": "2026-12-14 13:49:12",
+                        "Ngay_Cap_Nhat": "2026-12-14 13:49:15",
+                        "Ma_CN": "CN01",
+                        "Chi_Nhanh_Trang_Thai": "Hoạt Động",
+                        "Da_Cau_Hinh": true,
+                        "Dang_Mo": true,
+                        "Du_Dieu_Kien_Cung_Cap": true
+                    },
+                    {
+                        "Ma_DV": "DV12",
+                        "Ma_DM_DV": "DMDV02",
+                        "Ten_DM_DV": "Cắt",
+                        "Ten_DV": "Dịch vụ 1",
+                        "Gia_DV": "123456.78",
+                        "Thoi_Luong_Phut": 45,
+                        "Loai_TC_Tiep_Nhan": "Chó",
+                        "Mo_Ta": "Mô tả",
+                        "Trang_Thai": "Hoạt Động",
+                        "Danh_Muc_Trang_Thai": "Hoạt Động",
+                        "Ngay_Tao": "2026-12-14 13:49:14",
+                        "Ngay_Cap_Nhat": "2026-12-14 13:49:14",
+                        "Ma_CN": "CN01",
+                        "Chi_Nhanh_Trang_Thai": "Hoạt Động",
+                        "Da_Cau_Hinh": false,
+                        "Dang_Mo": false,
+                        "Du_Dieu_Kien_Cung_Cap": false
+                    },
+                    {
+                        "Ma_DV": "DV10",
+                        "Ma_DM_DV": "DMDV01",
+                        "Ten_DM_DV": "Tắm",
+                        "Ten_DV": "Dịch vụ 10",
+                        "Gia_DV": "150000.25",
+                        "Thoi_Luong_Phut": 30,
+                        "Loai_TC_Tiep_Nhan": null,
+                        "Mo_Ta": null,
+                        "Trang_Thai": "Hoạt Động",
+                        "Danh_Muc_Trang_Thai": "Hoạt Động",
+                        "Ngay_Tao": "2026-12-14 13:49:12",
+                        "Ngay_Cap_Nhat": "2026-12-14 13:49:12",
+                        "Ma_CN": "CN01",
+                        "Chi_Nhanh_Trang_Thai": "Hoạt Động",
+                        "Da_Cau_Hinh": true,
+                        "Dang_Mo": true,
+                        "Du_Dieu_Kien_Cung_Cap": true
+                    },
+                    {
+                        "Ma_DV": "DV02",
+                        "Ma_DM_DV": "DMDV02",
+                        "Ten_DM_DV": "Cắt",
+                        "Ten_DV": "Dịch vụ 2",
+                        "Gia_DV": "150000.25",
+                        "Thoi_Luong_Phut": 30,
+                        "Loai_TC_Tiep_Nhan": "Mèo",
+                        "Mo_Ta": null,
+                        "Trang_Thai": "Hoạt Động",
+                        "Danh_Muc_Trang_Thai": "Hoạt Động",
+                        "Ngay_Tao": "2026-12-14 13:49:12",
+                        "Ngay_Cap_Nhat": "2026-12-14 13:49:12",
+                        "Ma_CN": "CN01",
+                        "Chi_Nhanh_Trang_Thai": "Hoạt Động",
+                        "Da_Cau_Hinh": true,
+                        "Dang_Mo": true,
+                        "Du_Dieu_Kien_Cung_Cap": true
+                    },
+                    {
+                        "Ma_DV": "DV03",
+                        "Ma_DM_DV": "DMDV01",
+                        "Ten_DM_DV": "Tắm",
+                        "Ten_DV": "Dịch vụ 3",
+                        "Gia_DV": "0.00",
+                        "Thoi_Luong_Phut": 30,
+                        "Loai_TC_Tiep_Nhan": "Cả Hai",
+                        "Mo_Ta": null,
+                        "Trang_Thai": "Hoạt Động",
+                        "Danh_Muc_Trang_Thai": "Hoạt Động",
+                        "Ngay_Tao": "2026-12-14 13:49:12",
+                        "Ngay_Cap_Nhat": "2026-12-14 13:49:12",
+                        "Ma_CN": "CN01",
+                        "Chi_Nhanh_Trang_Thai": "Hoạt Động",
+                        "Da_Cau_Hinh": true,
+                        "Dang_Mo": true,
+                        "Du_Dieu_Kien_Cung_Cap": true
+                    },
+                    {
+                        "Ma_DV": "DV04",
+                        "Ma_DM_DV": "DMDV01",
+                        "Ten_DM_DV": "Tắm",
+                        "Ten_DV": "Dịch vụ 4",
+                        "Gia_DV": "150000.25",
+                        "Thoi_Luong_Phut": 30,
+                        "Loai_TC_Tiep_Nhan": "Chó",
+                        "Mo_Ta": null,
+                        "Trang_Thai": "Ngừng Hoạt Động",
+                        "Danh_Muc_Trang_Thai": "Hoạt Động",
+                        "Ngay_Tao": "2026-12-14 13:49:12",
+                        "Ngay_Cap_Nhat": "2026-12-14 13:49:12",
+                        "Ma_CN": "CN01",
+                        "Chi_Nhanh_Trang_Thai": "Hoạt Động",
+                        "Da_Cau_Hinh": true,
+                        "Dang_Mo": true,
+                        "Du_Dieu_Kien_Cung_Cap": false
+                    },
+                    {
+                        "Ma_DV": "DV05",
+                        "Ma_DM_DV": "DMDV03",
+                        "Ten_DM_DV": "Ngừng",
+                        "Ten_DV": "Dịch vụ 5",
+                        "Gia_DV": "150000.25",
+                        "Thoi_Luong_Phut": 30,
+                        "Loai_TC_Tiep_Nhan": "Chó",
+                        "Mo_Ta": null,
+                        "Trang_Thai": "Hoạt Động",
+                        "Danh_Muc_Trang_Thai": "Ngừng Hoạt Động",
+                        "Ngay_Tao": "2026-12-14 13:49:12",
+                        "Ngay_Cap_Nhat": "2026-12-14 13:49:12",
+                        "Ma_CN": "CN01",
+                        "Chi_Nhanh_Trang_Thai": "Hoạt Động",
+                        "Da_Cau_Hinh": true,
+                        "Dang_Mo": true,
+                        "Du_Dieu_Kien_Cung_Cap": false
+                    },
+                    {
+                        "Ma_DV": "DV06",
+                        "Ma_DM_DV": "DMDV01",
+                        "Ten_DM_DV": "Tắm",
+                        "Ten_DV": "Dịch vụ 6",
+                        "Gia_DV": "150000.25",
+                        "Thoi_Luong_Phut": 30,
+                        "Loai_TC_Tiep_Nhan": "Chó",
+                        "Mo_Ta": null,
+                        "Trang_Thai": "Hoạt Động",
+                        "Danh_Muc_Trang_Thai": "Hoạt Động",
+                        "Ngay_Tao": "2026-12-14 13:49:12",
+                        "Ngay_Cap_Nhat": "2026-12-14 13:49:12",
+                        "Ma_CN": "CN01",
+                        "Chi_Nhanh_Trang_Thai": "Hoạt Động",
+                        "Da_Cau_Hinh": false,
+                        "Dang_Mo": false,
+                        "Du_Dieu_Kien_Cung_Cap": false
+                    },
+                    {
+                        "Ma_DV": "DV07",
+                        "Ma_DM_DV": "DMDV01",
+                        "Ten_DM_DV": "Tắm",
+                        "Ten_DV": "Dịch vụ 7",
+                        "Gia_DV": "150000.25",
+                        "Thoi_Luong_Phut": 30,
+                        "Loai_TC_Tiep_Nhan": "Chó",
+                        "Mo_Ta": null,
+                        "Trang_Thai": "Hoạt Động",
+                        "Danh_Muc_Trang_Thai": "Hoạt Động",
+                        "Ngay_Tao": "2026-12-14 13:49:12",
+                        "Ngay_Cap_Nhat": "2026-12-14 13:49:12",
+                        "Ma_CN": "CN01",
+                        "Chi_Nhanh_Trang_Thai": "Hoạt Động",
+                        "Da_Cau_Hinh": false,
+                        "Dang_Mo": false,
+                        "Du_Dieu_Kien_Cung_Cap": false
+                    },
+                    {
+                        "Ma_DV": "DV08",
+                        "Ma_DM_DV": "DMDV01",
+                        "Ten_DM_DV": "Tắm",
+                        "Ten_DV": "Dịch vụ 8",
+                        "Gia_DV": "150000.25",
+                        "Thoi_Luong_Phut": 30,
+                        "Loai_TC_Tiep_Nhan": "Chó",
+                        "Mo_Ta": null,
+                        "Trang_Thai": "Hoạt Động",
+                        "Danh_Muc_Trang_Thai": "Hoạt Động",
+                        "Ngay_Tao": "2026-12-14 13:49:12",
+                        "Ngay_Cap_Nhat": "2026-12-14 13:49:12",
+                        "Ma_CN": "CN01",
+                        "Chi_Nhanh_Trang_Thai": "Hoạt Động",
+                        "Da_Cau_Hinh": true,
+                        "Dang_Mo": false,
+                        "Du_Dieu_Kien_Cung_Cap": false
+                    },
+                    {
+                        "Ma_DV": "DV09",
+                        "Ma_DM_DV": "DMDV05",
+                        "Ten_DM_DV": "Chỉ đóng",
+                        "Ten_DV": "Dịch vụ 9",
+                        "Gia_DV": "150000.25",
+                        "Thoi_Luong_Phut": 30,
+                        "Loai_TC_Tiep_Nhan": "Chó",
+                        "Mo_Ta": null,
+                        "Trang_Thai": "Hoạt Động",
+                        "Danh_Muc_Trang_Thai": "Hoạt Động",
+                        "Ngay_Tao": "2026-12-14 13:49:12",
+                        "Ngay_Cap_Nhat": "2026-12-14 13:49:12",
+                        "Ma_CN": "CN01",
+                        "Chi_Nhanh_Trang_Thai": "Hoạt Động",
+                        "Da_Cau_Hinh": false,
+                        "Dang_Mo": false,
+                        "Du_Dieu_Kien_Cung_Cap": false
+                    },
+                    {
+                        "Ma_DV": "DV11",
+                        "Ma_DM_DV": "DMDV01",
+                        "Ten_DM_DV": "Tắm",
+                        "Ten_DV": "Dịch vụ mới",
+                        "Gia_DV": "9999999999999.99",
+                        "Thoi_Luong_Phut": 4294967295,
+                        "Loai_TC_Tiep_Nhan": "Cả Hai",
+                        "Mo_Ta": null,
+                        "Trang_Thai": "Hoạt Động",
+                        "Danh_Muc_Trang_Thai": "Hoạt Động",
+                        "Ngay_Tao": "2026-12-14 13:49:13",
+                        "Ngay_Cap_Nhat": "2026-12-14 13:49:14",
+                        "Ma_CN": "CN01",
+                        "Chi_Nhanh_Trang_Thai": "Hoạt Động",
+                        "Da_Cau_Hinh": true,
+                        "Dang_Mo": false,
+                        "Du_Dieu_Kien_Cung_Cap": false
+                    }
+                ]
+            },
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC084": {
+            "status": "PASSED",
+            "evidence": {
+                "Ma_DV": "DV06",
+                "Ma_DM_DV": "DMDV01",
+                "Ten_DM_DV": "Tắm",
+                "Ten_DV": "Dịch vụ 6",
+                "Gia_DV": "150000.25",
+                "Thoi_Luong_Phut": 30,
+                "Loai_TC_Tiep_Nhan": "Chó",
+                "Mo_Ta": null,
+                "Trang_Thai": "Hoạt Động",
+                "Danh_Muc_Trang_Thai": "Hoạt Động",
+                "Ngay_Tao": "2026-12-14 13:49:12",
+                "Ngay_Cap_Nhat": "2026-12-14 13:49:12",
+                "Ma_CN": "CN01",
+                "Chi_Nhanh_Trang_Thai": "Hoạt Động",
+                "Da_Cau_Hinh": true,
+                "Dang_Mo": true,
+                "Du_Dieu_Kien_Cung_Cap": true
+            },
+            "goal": "VT05 own branch open",
+            "input": "DV06\/CN01",
+            "expected": 200,
+            "actual": {
+                "Ma_DV": "DV06",
+                "Ma_DM_DV": "DMDV01",
+                "Ten_DM_DV": "Tắm",
+                "Ten_DV": "Dịch vụ 6",
+                "Gia_DV": "150000.25",
+                "Thoi_Luong_Phut": 30,
+                "Loai_TC_Tiep_Nhan": "Chó",
+                "Mo_Ta": null,
+                "Trang_Thai": "Hoạt Động",
+                "Danh_Muc_Trang_Thai": "Hoạt Động",
+                "Ngay_Tao": "2026-12-14 13:49:12",
+                "Ngay_Cap_Nhat": "2026-12-14 13:49:12",
+                "Ma_CN": "CN01",
+                "Chi_Nhanh_Trang_Thai": "Hoạt Động",
+                "Da_Cau_Hinh": true,
+                "Dang_Mo": true,
+                "Du_Dieu_Kien_Cung_Cap": true
+            },
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC085": {
+            "status": "PASSED",
+            "evidence": {
+                "Ma_DV": "DV06",
+                "Ma_DM_DV": "DMDV01",
+                "Ten_DM_DV": "Tắm",
+                "Ten_DV": "Dịch vụ 6",
+                "Gia_DV": "150000.25",
+                "Thoi_Luong_Phut": 30,
+                "Loai_TC_Tiep_Nhan": "Chó",
+                "Mo_Ta": null,
+                "Trang_Thai": "Hoạt Động",
+                "Danh_Muc_Trang_Thai": "Hoạt Động",
+                "Ngay_Tao": "2026-12-14 13:49:12",
+                "Ngay_Cap_Nhat": "2026-12-14 13:49:12",
+                "Ma_CN": "CN01",
+                "Chi_Nhanh_Trang_Thai": "Hoạt Động",
+                "Da_Cau_Hinh": true,
+                "Dang_Mo": false,
+                "Du_Dieu_Kien_Cung_Cap": false
+            },
+            "goal": "VT05 own branch close",
+            "input": "DV06\/CN01",
+            "expected": 200,
+            "actual": {
+                "Ma_DV": "DV06",
+                "Ma_DM_DV": "DMDV01",
+                "Ten_DM_DV": "Tắm",
+                "Ten_DV": "Dịch vụ 6",
+                "Gia_DV": "150000.25",
+                "Thoi_Luong_Phut": 30,
+                "Loai_TC_Tiep_Nhan": "Chó",
+                "Mo_Ta": null,
+                "Trang_Thai": "Hoạt Động",
+                "Danh_Muc_Trang_Thai": "Hoạt Động",
+                "Ngay_Tao": "2026-12-14 13:49:12",
+                "Ngay_Cap_Nhat": "2026-12-14 13:49:12",
+                "Ma_CN": "CN01",
+                "Chi_Nhanh_Trang_Thai": "Hoạt Động",
+                "Da_Cau_Hinh": true,
+                "Dang_Mo": false,
+                "Du_Dieu_Kien_Cung_Cap": false
+            },
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC086": {
+            "status": "PASSED",
+            "evidence": "All403",
+            "goal": "VT05 foreign branch denied",
+            "input": "CN02",
+            "expected": 403,
+            "actual": "All403",
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC087": {
+            "status": "PASSED",
+            "evidence": "403",
+            "goal": "VT05 cannot edit global service",
+            "input": "Gia_DV",
+            "expected": 403,
+            "actual": "403",
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC088": {
+            "status": "PASSED",
+            "evidence": "403",
+            "goal": "VT05 cannot edit global service",
+            "input": "Thoi_Luong_Phut",
+            "expected": 403,
+            "actual": "403",
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC089": {
+            "status": "PASSED",
+            "evidence": "400; all hashes unchanged",
+            "goal": "Reject whole branch request with forbidden fields",
+            "input": "Dang_Mo + Gia_DV",
+            "expected": 400,
+            "actual": "400; all hashes unchanged",
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC090": {
+            "status": "PASSED",
+            "evidence": "403",
+            "goal": "VT05 missing branch denied",
+            "input": null,
+            "expected": 403,
+            "actual": "403",
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC091": {
+            "status": "PASSED",
+            "evidence": {
+                "Ma_DV": "DV06",
+                "Ma_DM_DV": "DMDV01",
+                "Ten_DM_DV": "Tắm",
+                "Ten_DV": "Dịch vụ 6",
+                "Gia_DV": "150000.25",
+                "Thoi_Luong_Phut": 30,
+                "Loai_TC_Tiep_Nhan": "Chó",
+                "Mo_Ta": null,
+                "Trang_Thai": "Hoạt Động",
+                "Danh_Muc_Trang_Thai": "Hoạt Động",
+                "Ngay_Tao": "2026-12-14 13:49:12",
+                "Ngay_Cap_Nhat": "2026-12-14 13:49:12",
+                "Ma_CN": "CN02",
+                "Chi_Nhanh_Trang_Thai": "Hoạt Động",
+                "Da_Cau_Hinh": true,
+                "Dang_Mo": true,
+                "Du_Dieu_Kien_Cung_Cap": true
+            },
+            "goal": "VT06 manages all branches",
+            "input": "CN01\/CN02",
+            "expected": 200,
+            "actual": {
+                "Ma_DV": "DV06",
+                "Ma_DM_DV": "DMDV01",
+                "Ten_DM_DV": "Tắm",
+                "Ten_DV": "Dịch vụ 6",
+                "Gia_DV": "150000.25",
+                "Thoi_Luong_Phut": 30,
+                "Loai_TC_Tiep_Nhan": "Chó",
+                "Mo_Ta": null,
+                "Trang_Thai": "Hoạt Động",
+                "Danh_Muc_Trang_Thai": "Hoạt Động",
+                "Ngay_Tao": "2026-12-14 13:49:12",
+                "Ngay_Cap_Nhat": "2026-12-14 13:49:12",
+                "Ma_CN": "CN02",
+                "Chi_Nhanh_Trang_Thai": "Hoạt Động",
+                "Da_Cau_Hinh": true,
+                "Dang_Mo": true,
+                "Du_Dieu_Kien_Cung_Cap": true
+            },
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC092": {
+            "status": "PASSED",
+            "evidence": "Both403",
+            "goal": "CSRF missing\/wrong",
+            "input": "POST",
+            "expected": 403,
+            "actual": "Both403",
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC093": {
+            "status": "PASSED",
+            "evidence": "Existing and new login allowed; scoped read200",
+            "goal": "Inactive branch staff can log in\/read",
+            "input": "VT05 CN04",
+            "expected": 200,
+            "actual": "Existing and new login allowed; scoped read200",
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC094": {
+            "status": "PASSED",
+            "evidence": "Open409; close200",
+            "goal": "Inactive branch cannot open but can close",
+            "input": "CN04",
+            "expected": 409,
+            "actual": "Open409; close200",
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC095": {
+            "status": "PASSED",
+            "evidence": "Booking150000.25; service200000.99",
+            "goal": "Current price change preserves booking snapshot",
+            "input": "DV01 price",
+            "expected": "Don_Gia_Khi_Dat unchanged",
+            "actual": "Booking150000.25; service200000.99",
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC096": {
+            "status": "PASSED",
+            "evidence": {
+                "Bat_Dau_Du_Kien": "2026-12-20 10:00:00",
+                "Ket_Thuc_Du_Kien": "2026-12-20 10:30:00"
+            },
+            "goal": "Duration change preserves confirmed times",
+            "input": "DV01 duration60",
+            "expected": "10:00..10:30 unchanged",
+            "actual": {
+                "Bat_Dau_Du_Kien": "2026-12-20 10:00:00",
+                "Ket_Thuc_Du_Kien": "2026-12-20 10:30:00"
+            },
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC097": {
+            "status": "PASSED",
+            "evidence": "Held unchanged",
+            "goal": "Close\/stop does not cancel existing bookings",
+            "input": "DV01",
+            "expected": "Booking still held",
+            "actual": "Held unchanged",
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC098": {
+            "status": "PASSED",
+            "evidence": {
+                "ct_dat_dv": {
+                    "count": 1,
+                    "sha256": "733a5ee3d4c8132cbe828a2f907a37350289725e08dc684f2690d391a5a1bce6"
+                },
+                "cthd": {
+                    "count": 1,
+                    "sha256": "f809451f996a67d798b428a5934db5a710b0c691815ed7684a3e72ce5bbcea4f"
+                },
+                "dat_lich": {
+                    "count": 1,
+                    "sha256": "3db83763761d3dc3bf4abec6956fb7987a394436e4ec7335c8f9923ba03c8f66"
+                },
+                "hoa_don": {
+                    "count": 1,
+                    "sha256": "ac403608e53763f8d5742626caa9697b28afaad1e1459538e0db8037d96de101"
+                },
+                "thanh_toan": {
+                    "count": 1,
+                    "sha256": "72cc83fe7c443684900cdd567364bbfb2a819278df106b074f5a18ea7d428b65"
+                }
+            },
+            "goal": "Payments\/deposit\/refund unchanged",
+            "input": null,
+            "expected": "History hashes unchanged",
+            "actual": {
+                "ct_dat_dv": {
+                    "count": 1,
+                    "sha256": "733a5ee3d4c8132cbe828a2f907a37350289725e08dc684f2690d391a5a1bce6"
+                },
+                "cthd": {
+                    "count": 1,
+                    "sha256": "f809451f996a67d798b428a5934db5a710b0c691815ed7684a3e72ce5bbcea4f"
+                },
+                "dat_lich": {
+                    "count": 1,
+                    "sha256": "3db83763761d3dc3bf4abec6956fb7987a394436e4ec7335c8f9923ba03c8f66"
+                },
+                "hoa_don": {
+                    "count": 1,
+                    "sha256": "ac403608e53763f8d5742626caa9697b28afaad1e1459538e0db8037d96de101"
+                },
+                "thanh_toan": {
+                    "count": 1,
+                    "sha256": "72cc83fe7c443684900cdd567364bbfb2a819278df106b074f5a18ea7d428b65"
+                }
+            },
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC099": {
+            "status": "PASSED",
+            "evidence": {
+                "ct_dat_dv": {
+                    "count": 1,
+                    "sha256": "733a5ee3d4c8132cbe828a2f907a37350289725e08dc684f2690d391a5a1bce6"
+                },
+                "cthd": {
+                    "count": 1,
+                    "sha256": "f809451f996a67d798b428a5934db5a710b0c691815ed7684a3e72ce5bbcea4f"
+                },
+                "dat_lich": {
+                    "count": 1,
+                    "sha256": "3db83763761d3dc3bf4abec6956fb7987a394436e4ec7335c8f9923ba03c8f66"
+                },
+                "hoa_don": {
+                    "count": 1,
+                    "sha256": "ac403608e53763f8d5742626caa9697b28afaad1e1459538e0db8037d96de101"
+                },
+                "thanh_toan": {
+                    "count": 1,
+                    "sha256": "72cc83fe7c443684900cdd567364bbfb2a819278df106b074f5a18ea7d428b65"
+                }
+            },
+            "goal": "Historical invoice unchanged",
+            "input": null,
+            "expected": "History hashes unchanged",
+            "actual": {
+                "ct_dat_dv": {
+                    "count": 1,
+                    "sha256": "733a5ee3d4c8132cbe828a2f907a37350289725e08dc684f2690d391a5a1bce6"
+                },
+                "cthd": {
+                    "count": 1,
+                    "sha256": "f809451f996a67d798b428a5934db5a710b0c691815ed7684a3e72ce5bbcea4f"
+                },
+                "dat_lich": {
+                    "count": 1,
+                    "sha256": "3db83763761d3dc3bf4abec6956fb7987a394436e4ec7335c8f9923ba03c8f66"
+                },
+                "hoa_don": {
+                    "count": 1,
+                    "sha256": "ac403608e53763f8d5742626caa9697b28afaad1e1459538e0db8037d96de101"
+                },
+                "thanh_toan": {
+                    "count": 1,
+                    "sha256": "72cc83fe7c443684900cdd567364bbfb2a819278df106b074f5a18ea7d428b65"
+                }
+            },
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC100": {
+            "status": "PASSED",
+            "evidence": [
+                {
+                    "Ma_DM_DV": "DMDV07",
+                    "Ten_DM_DV": "Song song A",
+                    "Mo_Ta": null,
+                    "Trang_Thai": "Hoạt Động",
+                    "Ngay_Tao": "2026-12-14 13:49:17",
+                    "Ngay_Cap_Nhat": "2026-12-14 13:49:17"
+                },
+                {
+                    "Ma_DM_DV": "DMDV08",
+                    "Ten_DM_DV": "Song song B",
+                    "Mo_Ta": null,
+                    "Trang_Thai": "Hoạt Động",
+                    "Ngay_Tao": "2026-12-14 13:49:17",
+                    "Ngay_Cap_Nhat": "2026-12-14 13:49:17"
+                }
+            ],
+            "goal": "Concurrent generated IDs",
+            "input": "Two category creates",
+            "expected": "Two201 distinct numeric IDs",
+            "actual": [
+                {
+                    "Ma_DM_DV": "DMDV07",
+                    "Ten_DM_DV": "Song song A",
+                    "Mo_Ta": null,
+                    "Trang_Thai": "Hoạt Động",
+                    "Ngay_Tao": "2026-12-14 13:49:17",
+                    "Ngay_Cap_Nhat": "2026-12-14 13:49:17"
+                },
+                {
+                    "Ma_DM_DV": "DMDV08",
+                    "Ten_DM_DV": "Song song B",
+                    "Mo_Ta": null,
+                    "Trang_Thai": "Hoạt Động",
+                    "Ngay_Tao": "2026-12-14 13:49:17",
+                    "Ngay_Cap_Nhat": "2026-12-14 13:49:17"
+                }
+            ],
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC101": {
+            "status": "PASSED",
+            "evidence": [
+                201,
+                409
+            ],
+            "goal": "Concurrent normalized duplicate names",
+            "input": "Two service creates",
+            "expected": "201\/409",
+            "actual": [
+                201,
+                409
+            ],
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC102": {
+            "status": "PASSED",
+            "evidence": "Two200, one config",
+            "goal": "Concurrent same branch\/service open",
+            "input": "DV06\/CN01",
+            "expected": "Two200 one row",
+            "actual": "Two200, one config",
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC103": {
+            "status": "PASSED",
+            "evidence": {
+                "open": 409,
+                "stop": 200,
+                "public_detail": 404
+            },
+            "goal": "Concurrent open\/category deactivate",
+            "input": "DV06\/DMDV01",
+            "expected": "No invalid public availability",
+            "actual": {
+                "open": 409,
+                "stop": 200,
+                "public_detail": 404
+            },
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC104": {
+            "status": "PASSED",
+            "evidence": "Rollback\/no row\/lock released",
+            "goal": "Rollback on required write failure",
+            "input": "Injected failure after category INSERT",
+            "expected": "No committed row; lock released",
+            "actual": "Rollback\/no row\/lock released",
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC105": {
+            "status": "PASSED",
+            "evidence": "400; unchanged",
+            "goal": "No partial unauthorized write",
+            "input": "Valid change plus forbidden field",
+            "expected": "400 no mutation",
+            "actual": "400; unchanged",
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC106": {
+            "status": "PASSED",
+            "evidence": "All400",
+            "goal": "Missing required params",
+            "input": "detail\/create\/config",
+            "expected": 400,
+            "actual": "All400",
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC107": {
+            "status": "PASSED",
+            "evidence": "All400",
+            "goal": "Wrong scalar types",
+            "input": "bool\/string duration\/price\/flag",
+            "expected": 400,
+            "actual": "All400",
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC108": {
+            "status": "PASSED",
+            "evidence": "All400",
+            "goal": "Array query rejected",
+            "input": "ma_dv\/ma_cn\/loai_tc\/keyword",
+            "expected": 400,
+            "actual": "All400",
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC109": {
+            "status": "PASSED",
+            "evidence": "404\/empty",
+            "goal": "SQL injection literal",
+            "input": "' OR 1=1 --",
+            "expected": "404 or empty",
+            "actual": "404\/empty",
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC110": {
+            "status": "PASSED",
+            "evidence": "404",
+            "goal": "Unknown action",
+            "input": "delete\/missing",
+            "expected": 404,
+            "actual": "404",
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC111": {
+            "status": "PASSED",
+            "evidence": "405 Allow header",
+            "goal": "Method validation",
+            "input": "POST public-list \/ GET create",
+            "expected": 405,
+            "actual": "405 Allow header",
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC112": {
+            "status": "PASSED",
+            "evidence": {
+                "success": false,
+                "message": "Máy chủ không thể xử lý yêu cầu.",
+                "data": null,
+                "csrf_token": "bd2388d663e9919a71d2cc0c838788816260ad9e9825acc122f7ed00908ff399"
+            },
+            "goal": "Safe database error",
+            "input": "Rename only isolated table",
+            "expected": 500,
+            "actual": {
+                "success": false,
+                "message": "Máy chủ không thể xử lý yêu cầu.",
+                "data": null,
+                "csrf_token": "bd2388d663e9919a71d2cc0c838788816260ad9e9825acc122f7ed00908ff399"
+            },
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC113": {
+            "status": "PASSED",
+            "evidence": "Envelope\/cache\/types checked",
+            "goal": "JSON envelope\/no-store\/types",
+            "input": null,
+            "expected": "Exact keys",
+            "actual": "Envelope\/cache\/types checked",
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC114": {
+            "status": "PASSED",
+            "evidence": "Projection and minimum privilege",
+            "goal": "Public excludes administrative data",
+            "input": "danh-sach-cong-khai",
+            "expected": "Exact eight keys",
+            "actual": "Projection and minimum privilege",
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC115": {
+            "status": "PASSED",
+            "evidence": "Stored\/returned as text. Contract requires textContent\/escape; real FE render NOT_TESTED",
+            "goal": "Descriptions are plain text; FE must render safely",
+            "input": "<script>",
+            "expected": "JSON string, no HTML interpretation",
+            "actual": "Stored\/returned as text. Contract requires textContent\/escape; real FE render NOT_TESTED",
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC116": {
+            "status": "PASSED",
+            "evidence": "F12 HTTP200",
+            "goal": "F12 regression",
+            "input": "guest active-list; VT06 list",
+            "expected": "200",
+            "actual": "F12 HTTP200",
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC117": {
+            "status": "PASSED",
+            "evidence": {
+                "Ma_SKU": "SKU01",
+                "Ma_CN": "CN01",
+                "SL_Kha_Dung": "25.000"
+            },
+            "goal": "F14 regression",
+            "input": "SKU01\/CN01",
+            "expected": "25.000",
+            "actual": {
+                "Ma_SKU": "SKU01",
+                "Ma_CN": "CN01",
+                "SL_Kha_Dung": "25.000"
+            },
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC118": {
+            "status": "PASSED",
+            "evidence": "Real Auth unchanged",
+            "goal": "Auth regression",
+            "input": "me\/logout\/me",
+            "expected": "200\/200\/401",
+            "actual": "Real Auth unchanged",
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC119": {
+            "status": "PASSED",
+            "evidence": "Eight files linted",
+            "goal": "Lint new PHP",
+            "input": "Eight files",
+            "expected": "No syntax errors",
+            "actual": "Eight files linted",
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC120": {
+            "status": "PASSED",
+            "evidence": {
+                "batch_queries": 2,
+                "transaction": "Caller retained"
+            },
+            "goal": "Shared PHP helpers and caller TX",
+            "input": "DV02\/CN01",
+            "expected": "Exact values\/no TX ownership",
+            "actual": {
+                "batch_queries": 2,
+                "transaction": "Caller retained"
+            },
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC121": {
+            "status": "PASSED",
+            "evidence": {
+                "Ma_DV": "DV02",
+                "Ma_DM_DV": "DMDV02",
+                "Ten_DM_DV": "Cắt",
+                "Ten_DV": "Dịch vụ 2",
+                "Gia_DV": "150000.25",
+                "Thoi_Luong_Phut": 30,
+                "Loai_TC_Tiep_Nhan": "Mèo",
+                "Mo_Ta": null
+            },
+            "goal": "API versus SQL",
+            "input": "DV02",
+            "expected": "Exact projection",
+            "actual": {
+                "Ma_DV": "DV02",
+                "Ma_DM_DV": "DMDV02",
+                "Ten_DM_DV": "Cắt",
+                "Ten_DV": "Dịch vụ 2",
+                "Gia_DV": "150000.25",
+                "Thoi_Luong_Phut": 30,
+                "Loai_TC_Tiep_Nhan": "Mèo",
+                "Mo_Ta": null
+            },
+            "precondition": "Isolated MySQL, repository DDL, actual Auth and scoped write grants"
+        },
+        "TC122": {
+            "status": "NOT_TESTED",
+            "expected": "Real Mỹ\/Định UI integration after merge",
+            "actual": "Only Backend and HTTP tested; no consumer UI modified",
+            "evidence": "Scope F16\/F18 Backend"
+        },
+        "TC123": {
+            "status": "NOT_TESTED",
+            "expected": "Real Mỹ\/Định UI integration after merge",
+            "actual": "Only Backend and HTTP tested; no consumer UI modified",
+            "evidence": "Scope F16\/F18 Backend"
+        },
+        "TC124": {
+            "status": "NOT_TESTED",
+            "expected": "Real Mỹ\/Định UI integration after merge",
+            "actual": "Only Backend and HTTP tested; no consumer UI modified",
+            "evidence": "Scope F16\/F18 Backend"
+        },
+        "TC125": {
+            "status": "NOT_TESTED",
+            "expected": "Real Mỹ\/Định UI integration after merge",
+            "actual": "Only Backend and HTTP tested; no consumer UI modified",
+            "evidence": "Scope F16\/F18 Backend"
+        },
+        "TC126": {
+            "status": "NOT_TESTED",
+            "expected": "Real Mỹ\/Định UI integration after merge",
+            "actual": "Only Backend and HTTP tested; no consumer UI modified",
+            "evidence": "Scope F16\/F18 Backend"
+        },
+        "TC127": {
+            "status": "NOT_TESTED",
+            "expected": "Real Mỹ\/Định UI integration after merge",
+            "actual": "Only Backend and HTTP tested; no consumer UI modified",
+            "evidence": "Scope F16\/F18 Backend"
+        },
+        "TC128": {
+            "status": "NOT_TESTED",
+            "expected": "Real Mỹ\/Định UI integration after merge",
+            "actual": "Only Backend and HTTP tested; no consumer UI modified",
+            "evidence": "Scope F16\/F18 Backend"
+        },
+        "TC129": {
+            "status": "NOT_TESTED",
+            "expected": "Real Mỹ\/Định UI integration after merge",
+            "actual": "Only Backend and HTTP tested; no consumer UI modified",
+            "evidence": "Scope F16\/F18 Backend"
+        },
+        "TC130": {
+            "status": "NOT_TESTED",
+            "expected": "Real Mỹ\/Định UI integration after merge",
+            "actual": "Only Backend and HTTP tested; no consumer UI modified",
+            "evidence": "Scope F16\/F18 Backend"
+        },
+        "TC131": {
+            "status": "NOT_TESTED",
+            "expected": "Real Mỹ\/Định UI integration after merge",
+            "actual": "Only Backend and HTTP tested; no consumer UI modified",
+            "evidence": "Scope F16\/F18 Backend"
+        },
+        "TC132": {
+            "status": "NOT_TESTED",
+            "expected": "Real Mỹ\/Định UI integration after merge",
+            "actual": "Only Backend and HTTP tested; no consumer UI modified",
+            "evidence": "Scope F16\/F18 Backend"
+        },
+        "TC133": {
+            "status": "NOT_TESTED",
+            "expected": "Real Mỹ\/Định UI integration after merge",
+            "actual": "Only Backend and HTTP tested; no consumer UI modified",
+            "evidence": "Scope F16\/F18 Backend"
+        },
+        "TC134": {
+            "status": "NOT_TESTED",
+            "expected": "Real Mỹ\/Định UI integration after merge",
+            "actual": "Only Backend and HTTP tested; no consumer UI modified",
+            "evidence": "Scope F16\/F18 Backend"
+        }
+    },
+    "setup_failure": null,
+    "cleanup_failure": null,
+    "temporary_processes_stopped": true,
+    "temporary_files_removed": true,
+    "live_business_writes": false
+}

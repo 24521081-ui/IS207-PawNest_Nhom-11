@@ -1,0 +1,33 @@
+@echo off
+setlocal
+cd /d "%~dp0"
+title PawNest Local Server
+set "PHP_EXE=C:\xampp\php\php.exe"
+if not exist "%PHP_EXE%" (
+    where php.exe >nul 2>&1
+    if errorlevel 1 (
+        echo [ERROR] PHP not found.
+        pause
+        exit /b 1
+    )
+    set "PHP_EXE=php.exe"
+)
+if not exist "public\index.php" (
+    echo [ERROR] Place run.bat in the PawNest project root.
+    pause
+    exit /b 1
+)
+set "SESSION_DIR=%TEMP%\PawNest-local-sessions"
+if not exist "%SESSION_DIR%" mkdir "%SESSION_DIR%"
+if not exist "%SESSION_DIR%" (
+    echo [ERROR] Cannot create session directory.
+    pause
+    exit /b 1
+)
+echo PawNest: http://localhost:8000
+echo Make sure MySQL Server is running.
+echo Press Ctrl+C to stop the PHP server.
+start "PawNest Browser" /min powershell.exe -NoProfile -Command "Start-Sleep -Seconds 2; Start-Process 'http://localhost:8000'"
+"%PHP_EXE%" -d "session.save_path=%SESSION_DIR%" -S localhost:8000 -t public
+if errorlevel 1 pause
+endlocal

@@ -1,0 +1,1332 @@
+{
+    "tested_at": "2026-12-14T07:45:07+01:00",
+    "operations": 49,
+    "get": 31,
+    "post": 18,
+    "cases": [
+        {
+            "feature": "F17",
+            "endpoint": "public\/api\/bang-gia-luu-tru.php",
+            "action": "public-list",
+            "method": "GET",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F17",
+            "endpoint": "public\/api\/bang-gia-luu-tru.php",
+            "action": "danh-sach-cong-khai",
+            "method": "POST",
+            "expected": 405,
+            "actual": 405,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F17",
+            "endpoint": "public\/api\/bang-gia-luu-tru.php",
+            "action": "action-khong-ton-tai",
+            "method": "GET",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F19",
+            "endpoint": "public\/api\/bang-gia-luu-tru.php",
+            "action": "list",
+            "method": "GET",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F19",
+            "endpoint": "public\/api\/bang-gia-luu-tru.php",
+            "action": "danh-sach",
+            "method": "POST",
+            "expected": 405,
+            "actual": 405,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F19",
+            "endpoint": "public\/api\/bang-gia-luu-tru.php",
+            "action": "action-khong-ton-tai",
+            "method": "GET",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F19",
+            "endpoint": "public\/api\/bang-gia-luu-tru.php",
+            "action": "detail",
+            "method": "GET",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F19",
+            "endpoint": "public\/api\/bang-gia-luu-tru.php",
+            "action": "chi-tiet",
+            "method": "POST",
+            "expected": 405,
+            "actual": 405,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F19",
+            "endpoint": "public\/api\/bang-gia-luu-tru.php",
+            "action": "action-khong-ton-tai",
+            "method": "GET",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F19",
+            "endpoint": "public\/api\/bang-gia-luu-tru.php",
+            "action": "create",
+            "method": "POST",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F19",
+            "endpoint": "public\/api\/bang-gia-luu-tru.php",
+            "action": "them",
+            "method": "GET",
+            "expected": 405,
+            "actual": 405,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F19",
+            "endpoint": "public\/api\/bang-gia-luu-tru.php",
+            "action": "action-khong-ton-tai",
+            "method": "POST",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F19",
+            "endpoint": "public\/api\/bang-gia-luu-tru.php",
+            "action": "update",
+            "method": "POST",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F19",
+            "endpoint": "public\/api\/bang-gia-luu-tru.php",
+            "action": "cap-nhat",
+            "method": "GET",
+            "expected": 405,
+            "actual": 405,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F19",
+            "endpoint": "public\/api\/bang-gia-luu-tru.php",
+            "action": "action-khong-ton-tai",
+            "method": "POST",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F19",
+            "endpoint": "public\/api\/bang-gia-luu-tru.php",
+            "action": "update-status",
+            "method": "POST",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F19",
+            "endpoint": "public\/api\/bang-gia-luu-tru.php",
+            "action": "cap-nhat-trang-thai",
+            "method": "GET",
+            "expected": 405,
+            "actual": 405,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F19",
+            "endpoint": "public\/api\/bang-gia-luu-tru.php",
+            "action": "action-khong-ton-tai",
+            "method": "POST",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F14",
+            "endpoint": "public\/api\/ton-kho.php",
+            "action": "by-sku",
+            "method": "GET",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F14",
+            "endpoint": "public\/api\/ton-kho.php",
+            "action": "theo-sku",
+            "method": "POST",
+            "expected": 405,
+            "actual": 405,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F14",
+            "endpoint": "public\/api\/ton-kho.php",
+            "action": "action-khong-ton-tai",
+            "method": "GET",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F14",
+            "endpoint": "public\/api\/ton-kho.php",
+            "action": "availability",
+            "method": "GET",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F14",
+            "endpoint": "public\/api\/ton-kho.php",
+            "action": "kha-dung",
+            "method": "POST",
+            "expected": 405,
+            "actual": 405,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F14",
+            "endpoint": "public\/api\/ton-kho.php",
+            "action": "action-khong-ton-tai",
+            "method": "GET",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F14",
+            "endpoint": "public\/api\/ton-kho.php",
+            "action": "check-quantity",
+            "method": "GET",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F14",
+            "endpoint": "public\/api\/ton-kho.php",
+            "action": "kiem-tra-so-luong",
+            "method": "POST",
+            "expected": 405,
+            "actual": 405,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F14",
+            "endpoint": "public\/api\/ton-kho.php",
+            "action": "action-khong-ton-tai",
+            "method": "GET",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F14",
+            "endpoint": "public\/api\/ton-kho.php",
+            "action": "batch",
+            "method": "GET",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F14",
+            "endpoint": "public\/api\/ton-kho.php",
+            "action": "nhieu-sku",
+            "method": "POST",
+            "expected": 405,
+            "actual": 405,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F14",
+            "endpoint": "public\/api\/ton-kho.php",
+            "action": "action-khong-ton-tai",
+            "method": "GET",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F19",
+            "endpoint": "public\/api\/phong.php",
+            "action": "list",
+            "method": "GET",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F19",
+            "endpoint": "public\/api\/phong.php",
+            "action": "danh-sach",
+            "method": "POST",
+            "expected": 405,
+            "actual": 405,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F19",
+            "endpoint": "public\/api\/phong.php",
+            "action": "action-khong-ton-tai",
+            "method": "GET",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F19",
+            "endpoint": "public\/api\/phong.php",
+            "action": "detail",
+            "method": "GET",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F19",
+            "endpoint": "public\/api\/phong.php",
+            "action": "chi-tiet",
+            "method": "POST",
+            "expected": 405,
+            "actual": 405,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F19",
+            "endpoint": "public\/api\/phong.php",
+            "action": "action-khong-ton-tai",
+            "method": "GET",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F19",
+            "endpoint": "public\/api\/phong.php",
+            "action": "summary",
+            "method": "GET",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F19",
+            "endpoint": "public\/api\/phong.php",
+            "action": "tong-hop",
+            "method": "POST",
+            "expected": 405,
+            "actual": 405,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F19",
+            "endpoint": "public\/api\/phong.php",
+            "action": "action-khong-ton-tai",
+            "method": "GET",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F19",
+            "endpoint": "public\/api\/phong.php",
+            "action": "create",
+            "method": "POST",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F19",
+            "endpoint": "public\/api\/phong.php",
+            "action": "them",
+            "method": "GET",
+            "expected": 405,
+            "actual": 405,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F19",
+            "endpoint": "public\/api\/phong.php",
+            "action": "action-khong-ton-tai",
+            "method": "POST",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F19",
+            "endpoint": "public\/api\/phong.php",
+            "action": "update",
+            "method": "POST",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F19",
+            "endpoint": "public\/api\/phong.php",
+            "action": "cap-nhat",
+            "method": "GET",
+            "expected": 405,
+            "actual": 405,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F19",
+            "endpoint": "public\/api\/phong.php",
+            "action": "action-khong-ton-tai",
+            "method": "POST",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F19",
+            "endpoint": "public\/api\/phong.php",
+            "action": "update-status",
+            "method": "POST",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F19",
+            "endpoint": "public\/api\/phong.php",
+            "action": "cap-nhat-trang-thai",
+            "method": "GET",
+            "expected": 405,
+            "actual": 405,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F19",
+            "endpoint": "public\/api\/phong.php",
+            "action": "action-khong-ton-tai",
+            "method": "POST",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F17",
+            "endpoint": "public\/api\/loai-phong.php",
+            "action": "public-list",
+            "method": "GET",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F17",
+            "endpoint": "public\/api\/loai-phong.php",
+            "action": "danh-sach-cong-khai",
+            "method": "POST",
+            "expected": 405,
+            "actual": 405,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F17",
+            "endpoint": "public\/api\/loai-phong.php",
+            "action": "action-khong-ton-tai",
+            "method": "GET",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F17",
+            "endpoint": "public\/api\/loai-phong.php",
+            "action": "public-detail",
+            "method": "GET",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F17",
+            "endpoint": "public\/api\/loai-phong.php",
+            "action": "chi-tiet-cong-khai",
+            "method": "POST",
+            "expected": 405,
+            "actual": 405,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F17",
+            "endpoint": "public\/api\/loai-phong.php",
+            "action": "action-khong-ton-tai",
+            "method": "GET",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F17",
+            "endpoint": "public\/api\/loai-phong.php",
+            "action": "available-branches",
+            "method": "GET",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F17",
+            "endpoint": "public\/api\/loai-phong.php",
+            "action": "chi-nhanh-cung-cap",
+            "method": "POST",
+            "expected": 405,
+            "actual": 405,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F17",
+            "endpoint": "public\/api\/loai-phong.php",
+            "action": "action-khong-ton-tai",
+            "method": "GET",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F19",
+            "endpoint": "public\/api\/loai-phong.php",
+            "action": "list",
+            "method": "GET",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F19",
+            "endpoint": "public\/api\/loai-phong.php",
+            "action": "danh-sach",
+            "method": "POST",
+            "expected": 405,
+            "actual": 405,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F19",
+            "endpoint": "public\/api\/loai-phong.php",
+            "action": "action-khong-ton-tai",
+            "method": "GET",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F19",
+            "endpoint": "public\/api\/loai-phong.php",
+            "action": "detail",
+            "method": "GET",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F19",
+            "endpoint": "public\/api\/loai-phong.php",
+            "action": "chi-tiet",
+            "method": "POST",
+            "expected": 405,
+            "actual": 405,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F19",
+            "endpoint": "public\/api\/loai-phong.php",
+            "action": "action-khong-ton-tai",
+            "method": "GET",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F19",
+            "endpoint": "public\/api\/loai-phong.php",
+            "action": "create",
+            "method": "POST",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F19",
+            "endpoint": "public\/api\/loai-phong.php",
+            "action": "them",
+            "method": "GET",
+            "expected": 405,
+            "actual": 405,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F19",
+            "endpoint": "public\/api\/loai-phong.php",
+            "action": "action-khong-ton-tai",
+            "method": "POST",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F19",
+            "endpoint": "public\/api\/loai-phong.php",
+            "action": "update",
+            "method": "POST",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F19",
+            "endpoint": "public\/api\/loai-phong.php",
+            "action": "cap-nhat",
+            "method": "GET",
+            "expected": 405,
+            "actual": 405,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F19",
+            "endpoint": "public\/api\/loai-phong.php",
+            "action": "action-khong-ton-tai",
+            "method": "POST",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F16",
+            "endpoint": "public\/api\/dich-vu.php",
+            "action": "public-list",
+            "method": "GET",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F16",
+            "endpoint": "public\/api\/dich-vu.php",
+            "action": "danh-sach-cong-khai",
+            "method": "POST",
+            "expected": 405,
+            "actual": 405,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F16",
+            "endpoint": "public\/api\/dich-vu.php",
+            "action": "action-khong-ton-tai",
+            "method": "GET",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F16",
+            "endpoint": "public\/api\/dich-vu.php",
+            "action": "public-detail",
+            "method": "GET",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F16",
+            "endpoint": "public\/api\/dich-vu.php",
+            "action": "chi-tiet-cong-khai",
+            "method": "POST",
+            "expected": 405,
+            "actual": 405,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F16",
+            "endpoint": "public\/api\/dich-vu.php",
+            "action": "action-khong-ton-tai",
+            "method": "GET",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F16",
+            "endpoint": "public\/api\/dich-vu.php",
+            "action": "available-branches",
+            "method": "GET",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F16",
+            "endpoint": "public\/api\/dich-vu.php",
+            "action": "chi-nhanh-cung-cap",
+            "method": "POST",
+            "expected": 405,
+            "actual": 405,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F16",
+            "endpoint": "public\/api\/dich-vu.php",
+            "action": "action-khong-ton-tai",
+            "method": "GET",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F18",
+            "endpoint": "public\/api\/dich-vu.php",
+            "action": "list",
+            "method": "GET",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F18",
+            "endpoint": "public\/api\/dich-vu.php",
+            "action": "danh-sach",
+            "method": "POST",
+            "expected": 405,
+            "actual": 405,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F18",
+            "endpoint": "public\/api\/dich-vu.php",
+            "action": "action-khong-ton-tai",
+            "method": "GET",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F18",
+            "endpoint": "public\/api\/dich-vu.php",
+            "action": "detail",
+            "method": "GET",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F18",
+            "endpoint": "public\/api\/dich-vu.php",
+            "action": "chi-tiet",
+            "method": "POST",
+            "expected": 405,
+            "actual": 405,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F18",
+            "endpoint": "public\/api\/dich-vu.php",
+            "action": "action-khong-ton-tai",
+            "method": "GET",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F18",
+            "endpoint": "public\/api\/dich-vu.php",
+            "action": "create",
+            "method": "POST",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F18",
+            "endpoint": "public\/api\/dich-vu.php",
+            "action": "them",
+            "method": "GET",
+            "expected": 405,
+            "actual": 405,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F18",
+            "endpoint": "public\/api\/dich-vu.php",
+            "action": "action-khong-ton-tai",
+            "method": "POST",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F18",
+            "endpoint": "public\/api\/dich-vu.php",
+            "action": "update",
+            "method": "POST",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F18",
+            "endpoint": "public\/api\/dich-vu.php",
+            "action": "cap-nhat",
+            "method": "GET",
+            "expected": 405,
+            "actual": 405,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F18",
+            "endpoint": "public\/api\/dich-vu.php",
+            "action": "action-khong-ton-tai",
+            "method": "POST",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F18",
+            "endpoint": "public\/api\/dich-vu.php",
+            "action": "update-status",
+            "method": "POST",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F18",
+            "endpoint": "public\/api\/dich-vu.php",
+            "action": "cap-nhat-trang-thai",
+            "method": "GET",
+            "expected": 405,
+            "actual": 405,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F18",
+            "endpoint": "public\/api\/dich-vu.php",
+            "action": "action-khong-ton-tai",
+            "method": "POST",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F18",
+            "endpoint": "public\/api\/dich-vu.php",
+            "action": "branch-list",
+            "method": "GET",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F18",
+            "endpoint": "public\/api\/dich-vu.php",
+            "action": "theo-chi-nhanh",
+            "method": "POST",
+            "expected": 405,
+            "actual": 405,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F18",
+            "endpoint": "public\/api\/dich-vu.php",
+            "action": "action-khong-ton-tai",
+            "method": "GET",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F18",
+            "endpoint": "public\/api\/dich-vu.php",
+            "action": "service-branches",
+            "method": "GET",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F18",
+            "endpoint": "public\/api\/dich-vu.php",
+            "action": "chi-nhanh-theo-dich-vu",
+            "method": "POST",
+            "expected": 405,
+            "actual": 405,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F18",
+            "endpoint": "public\/api\/dich-vu.php",
+            "action": "action-khong-ton-tai",
+            "method": "GET",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F18",
+            "endpoint": "public\/api\/dich-vu.php",
+            "action": "update-branch-service",
+            "method": "POST",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F18",
+            "endpoint": "public\/api\/dich-vu.php",
+            "action": "cap-nhat-dich-vu-chi-nhanh",
+            "method": "GET",
+            "expected": 405,
+            "actual": 405,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F18",
+            "endpoint": "public\/api\/dich-vu.php",
+            "action": "action-khong-ton-tai",
+            "method": "POST",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F16",
+            "endpoint": "public\/api\/danh-muc-dich-vu.php",
+            "action": "public-list",
+            "method": "GET",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F16",
+            "endpoint": "public\/api\/danh-muc-dich-vu.php",
+            "action": "danh-sach-cong-khai",
+            "method": "POST",
+            "expected": 405,
+            "actual": 405,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F16",
+            "endpoint": "public\/api\/danh-muc-dich-vu.php",
+            "action": "action-khong-ton-tai",
+            "method": "GET",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F18",
+            "endpoint": "public\/api\/danh-muc-dich-vu.php",
+            "action": "list",
+            "method": "GET",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F18",
+            "endpoint": "public\/api\/danh-muc-dich-vu.php",
+            "action": "danh-sach",
+            "method": "POST",
+            "expected": 405,
+            "actual": 405,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F18",
+            "endpoint": "public\/api\/danh-muc-dich-vu.php",
+            "action": "action-khong-ton-tai",
+            "method": "GET",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F18",
+            "endpoint": "public\/api\/danh-muc-dich-vu.php",
+            "action": "detail",
+            "method": "GET",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F18",
+            "endpoint": "public\/api\/danh-muc-dich-vu.php",
+            "action": "chi-tiet",
+            "method": "POST",
+            "expected": 405,
+            "actual": 405,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F18",
+            "endpoint": "public\/api\/danh-muc-dich-vu.php",
+            "action": "action-khong-ton-tai",
+            "method": "GET",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F18",
+            "endpoint": "public\/api\/danh-muc-dich-vu.php",
+            "action": "create",
+            "method": "POST",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F18",
+            "endpoint": "public\/api\/danh-muc-dich-vu.php",
+            "action": "them",
+            "method": "GET",
+            "expected": 405,
+            "actual": 405,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F18",
+            "endpoint": "public\/api\/danh-muc-dich-vu.php",
+            "action": "action-khong-ton-tai",
+            "method": "POST",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F18",
+            "endpoint": "public\/api\/danh-muc-dich-vu.php",
+            "action": "update",
+            "method": "POST",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F18",
+            "endpoint": "public\/api\/danh-muc-dich-vu.php",
+            "action": "cap-nhat",
+            "method": "GET",
+            "expected": 405,
+            "actual": 405,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F18",
+            "endpoint": "public\/api\/danh-muc-dich-vu.php",
+            "action": "action-khong-ton-tai",
+            "method": "POST",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F18",
+            "endpoint": "public\/api\/danh-muc-dich-vu.php",
+            "action": "update-status",
+            "method": "POST",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F18",
+            "endpoint": "public\/api\/danh-muc-dich-vu.php",
+            "action": "cap-nhat-trang-thai",
+            "method": "GET",
+            "expected": 405,
+            "actual": 405,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F18",
+            "endpoint": "public\/api\/danh-muc-dich-vu.php",
+            "action": "action-khong-ton-tai",
+            "method": "POST",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F12",
+            "endpoint": "public\/api\/chi-nhanh.php",
+            "action": "list",
+            "method": "GET",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F12",
+            "endpoint": "public\/api\/chi-nhanh.php",
+            "action": "danh-sach",
+            "method": "POST",
+            "expected": 405,
+            "actual": 405,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F12",
+            "endpoint": "public\/api\/chi-nhanh.php",
+            "action": "action-khong-ton-tai",
+            "method": "GET",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F12",
+            "endpoint": "public\/api\/chi-nhanh.php",
+            "action": "active-list",
+            "method": "GET",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F12",
+            "endpoint": "public\/api\/chi-nhanh.php",
+            "action": "danh-sach-hoat-dong",
+            "method": "POST",
+            "expected": 405,
+            "actual": 405,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F12",
+            "endpoint": "public\/api\/chi-nhanh.php",
+            "action": "action-khong-ton-tai",
+            "method": "GET",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F12",
+            "endpoint": "public\/api\/chi-nhanh.php",
+            "action": "detail",
+            "method": "GET",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F12",
+            "endpoint": "public\/api\/chi-nhanh.php",
+            "action": "chi-tiet",
+            "method": "POST",
+            "expected": 405,
+            "actual": 405,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F12",
+            "endpoint": "public\/api\/chi-nhanh.php",
+            "action": "action-khong-ton-tai",
+            "method": "GET",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F12",
+            "endpoint": "public\/api\/chi-nhanh.php",
+            "action": "public-detail",
+            "method": "GET",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F12",
+            "endpoint": "public\/api\/chi-nhanh.php",
+            "action": "chi-tiet-cong-khai",
+            "method": "POST",
+            "expected": 405,
+            "actual": 405,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F12",
+            "endpoint": "public\/api\/chi-nhanh.php",
+            "action": "action-khong-ton-tai",
+            "method": "GET",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F12",
+            "endpoint": "public\/api\/chi-nhanh.php",
+            "action": "my-branch",
+            "method": "GET",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F12",
+            "endpoint": "public\/api\/chi-nhanh.php",
+            "action": "chi-nhanh-cua-toi",
+            "method": "POST",
+            "expected": 405,
+            "actual": 405,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F12",
+            "endpoint": "public\/api\/chi-nhanh.php",
+            "action": "action-khong-ton-tai",
+            "method": "GET",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F12",
+            "endpoint": "public\/api\/chi-nhanh.php",
+            "action": "create",
+            "method": "POST",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F12",
+            "endpoint": "public\/api\/chi-nhanh.php",
+            "action": "them",
+            "method": "GET",
+            "expected": 405,
+            "actual": 405,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F12",
+            "endpoint": "public\/api\/chi-nhanh.php",
+            "action": "action-khong-ton-tai",
+            "method": "POST",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F12",
+            "endpoint": "public\/api\/chi-nhanh.php",
+            "action": "update",
+            "method": "POST",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F12",
+            "endpoint": "public\/api\/chi-nhanh.php",
+            "action": "cap-nhat",
+            "method": "GET",
+            "expected": 405,
+            "actual": 405,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F12",
+            "endpoint": "public\/api\/chi-nhanh.php",
+            "action": "action-khong-ton-tai",
+            "method": "POST",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F12",
+            "endpoint": "public\/api\/chi-nhanh.php",
+            "action": "check-deactivate",
+            "method": "GET",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F12",
+            "endpoint": "public\/api\/chi-nhanh.php",
+            "action": "kiem-tra-ngung-hoat-dong",
+            "method": "POST",
+            "expected": 405,
+            "actual": 405,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F12",
+            "endpoint": "public\/api\/chi-nhanh.php",
+            "action": "action-khong-ton-tai",
+            "method": "GET",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F12",
+            "endpoint": "public\/api\/chi-nhanh.php",
+            "action": "update-status",
+            "method": "POST",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F12",
+            "endpoint": "public\/api\/chi-nhanh.php",
+            "action": "cap-nhat-trang-thai",
+            "method": "GET",
+            "expected": 405,
+            "actual": 405,
+            "status": "PASSED"
+        },
+        {
+            "feature": "F12",
+            "endpoint": "public\/api\/chi-nhanh.php",
+            "action": "action-khong-ton-tai",
+            "method": "POST",
+            "expected": 404,
+            "actual": 404,
+            "status": "PASSED"
+        }
+    ],
+    "live_business_writes": false
+}
