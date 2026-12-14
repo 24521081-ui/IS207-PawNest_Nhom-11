@@ -8,6 +8,31 @@ const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;
 const initial = () => structuredClone(source.initial);
 const STORAGE_KEY = source.accountId ? 'pawnest-demo-v1-' + source.accountId : 'pawnest-demo-v1';
 let state = initial();
+state.addresses = [];
+const cartCatalog = JSON.parse(document.getElementById('cart-catalog-data')?.textContent ?? 'null');
+const cartLineKey = item => item.sku ? JSON.stringify([item.id, item.sku, item.branch]) : String(item.id);
+function normalizeCartLine(item) {
+    if (!item || !Number.isSafeInteger(item.qty) || item.qty < 1) return null;
+    if (typeof item.id === 'string' && typeof item.sku === 'string' && typeof item.branch === 'string' && item.sku && item.branch)
+        return { id: item.id, sku: item.sku, branch: item.branch, qty: item.qty, selected: item.selected !== false };
+    const product = products.find(p => p.id === item.id);
+    return product ? { id: product.id, qty: Math.min(20, item.qty), selected: item.selected !== false, variant: product.variant } : null;
+}
+
+function purchaseDetails(item) {
+    if (!item.sku) {
+        const product = products.find(p => p.id === item.id);
+        return product ? { ...product, image: P.img(product.img), limit: 20 } : null;
+    }
+    const product = source.catalogProducts?.find(p => p.id === item.id);
+    const sku = cartCatalog?.variants?.[item.id]?.find(option => option.id === item.sku);
+    const branch = cartCatalog?.branches?.[item.branch];
+    const available = sku?.stock[item.branch];
+    if (!product || !sku || !branch || available == null)
+        return null;
+    return { name: product.name, image: product.image, price: Number(sku.price),
+        variant: sku.name + ' · ' + branch, limit: Math.floor(Number(available)) };
+}
 try {
     const stored = JSON.parse(localStorage.getItem(STORAGE_KEY));
     if (stored && typeof stored === 'object') {
@@ -19,13 +44,24 @@ try {
             if (Array.isArray(stored[key]))
                 state[key] = stored[key].filter(x => x && typeof x === 'object' && x.id != null);
         }
-        state.pets = state.pets.filter(p => ['Chó', 'Mèo'].includes(p.species) && Number.isFinite(Number(p.weight)) && p.weight > 0 && p.weight <= 100 && typeof p.name === 'string').map(p => ({ id: p.id, name: p.name, species: p.species, weight: Number(p.weight), img: p.species === 'Chó' ? 'dog.jpg' : 'cat.jpg' }));
-        state.cart = Array.isArray(stored.cart) ? stored.cart.filter(x => x && products.some(p => p.id === x.id)).map(x => ({ id: x.id, qty: Math.max(1, Math.min(20, Math.floor(Number(x.qty) || 1))), selected: x.selected !== false, variant: products.find(p => p.id === x.id).variant })) : [];
+        if (Array.isArray(stored.addresses)) {
+            state.addresses = stored.addresses.filter(item => item && typeof item.id === 'string' &&
+                ['name', 'phone', 'address'].every(key => typeof item[key] === 'string'));
+        }
+        state.pets = state.pets.filter(p => ['Chó', 'Mèo'].includes(p.species) && Number.isFinite(Number(p.weight)) && p.weight > 0 && p.weight <= 100 && typeof p.name === 'string').map(p => ({
+            id: p.id, name: p.name, species: p.species, weight: Number(p.weight),
+            breed: p.breed, sex: p.sex, birthday: p.birthday, note: p.note,
+            img: validPetPhoto(p.img) ? p.img : p.species === 'Chó' ? 'dog.jpg' : 'cat.jpg'
+        }));
+        state.cart = Array.isArray(stored.cart) ? stored.cart.map(normalizeCartLine).filter(Boolean) : [];
     }
 }
 catch { /* JSON hỏng hoặc trình duyệt chặn lưu trữ: vẫn mở được dữ liệu mẫu. */ }
+if (!state.addresses.length && state.profile.address) {
+    state.addresses.push({ id: 'default', ...state.profile, primary: true });
+}
 let quantity = 1, buyNow = null;
-let booking = { branch: 0, pet: state.pets[0]?.id ?? 0, stay: false, spa: false, checkin: '', checkout: '', room: '', service: '', spaDate: '', slot: '' };
+let booking = { branch: null, pet: state.pets[0]?.id ?? 0, stay: false, spa: false, checkin: '', checkout: '', room: '', service: '', spaDate: '', slot: '' };
 try {
     const draft = JSON.parse(sessionStorage.getItem('pawnest-booking-draft'));
     if (draft && typeof draft === 'object')
@@ -35,11 +71,15 @@ try {
     buyNow = JSON.parse(sessionStorage.getItem('pawnest-buy-now'));
 }
 catch { /* Bản nháp không bắt buộc. */ }
-if (!Number.isInteger(Number(booking.branch)) || booking.branch < 0 || booking.branch >= branches.length)
-    booking.branch = 0;
+if (!Number.isInteger(booking.branch) || !branches[booking.branch])
+    booking.branch = null;
 if (!state.pets.some(p => p.id == booking.pet))
     booking.pet = state.pets[0]?.id ?? 0;
 function icon(name) { return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[name] || paths.paw}"></path></svg>`; }
+function validPetPhoto(value) {
+    return typeof value === 'string' && value.length <= 280000 &&
+        /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(value);
+}
 function notify(message) {
     $('#toast').textContent = message;
     $('#toast').classList.add('show');
@@ -90,7 +130,22 @@ const P = {
         return result;
     },
     url(page, params = {}) { return 'index.php?' + new URLSearchParams({ trang: page, ...params }); },
+    staffUrl(page, params = {}) {
+        const query = new URLSearchParams(location.search);
+        query.delete('trang'); query.delete('role');
+        for (const [key, value] of Object.entries(params)) {
+            if (value === null || value === undefined) query.delete(key);
+            else query.set(key, String(value));
+        }
+        const previewRoles = ['VT02', 'VT03', 'VT04', 'VT05', 'VT06'];
+        if (source.admin?.preview === true && previewRoles.includes(source.admin.roleCode))
+            query.set('previewRole', source.admin.roleCode);
+        else query.delete('previewRole');
+        query.set('trang', page);
+        return 'index.php?' + query.toString();
+    },
     img(file) {
+        if (validPetPhoto(file)) return file;
         if (file.startsWith('tainguyen/'))
             return file;
         const folder = file.startsWith('art/') ? 'logo' : ({ 'dog.jpg': 'banners', 'cat.jpg': 'banners', 'spa.jpg': 'services', 'rescue.jpg': 'banners', 'room.jpg': 'rooms' }[file] || 'products');
@@ -183,15 +238,32 @@ function toggleSubmenu(button) {
     const open = button.parentElement.classList.toggle('open');
     button.setAttribute('aria-expanded', String(open));
 }
+const customerHeader = $('#header');
+let headerScrollAnchor = Math.max(0, window.scrollY);
+if (customerHeader) window.addEventListener('scroll', () => {
+    const position = Math.max(0, window.scrollY);
+    const distance = position - headerScrollAnchor;
+    if (position <= customerHeader.offsetHeight || customerHeader.querySelector('.mobile-open, :focus-visible')) {
+        customerHeader.classList.remove('is-scrolled-away');
+        headerScrollAnchor = position;
+    } else if (Math.abs(distance) >= 12) {
+        customerHeader.classList.toggle('is-scrolled-away', distance > 0);
+        headerScrollAnchor = position;
+    }
+}, { passive: true });
+customerHeader?.addEventListener('focusin', event => {
+    if (event.target.matches(':focus-visible')) customerHeader.classList.remove('is-scrolled-away');
+});
 let modalOpener = null, modalCleanup = null;
-function modal(html, authBackground = false) {
+function modal(html, authDialog = false) {
     if (!$('#modal').firstElementChild)
         modalOpener = document.activeElement;
     if (modalCleanup) {
         modalCleanup();
         modalCleanup = null;
     }
-    $('#modal').innerHTML = P.html(`<div class="modal-backdrop ${authBackground ? 'auth-bg' : ''}"><section class="modal-box ${authBackground ? 'auth' : ''}" role="dialog" aria-modal="true" aria-label="Hộp thoại PawNest" tabindex="-1"><button type="button" class="close iconbtn" aria-label="Đóng" onclick="closeModal()">${icon('close')}</button>${html}</section></div>`);
+    const label = authDialog ? 'Đăng nhập hoặc đăng ký PawNest' : 'Hộp thoại PawNest';
+    $('#modal').innerHTML = P.html(`<div class="modal-backdrop ${authDialog ? 'auth-backdrop' : ''}"><section class="modal-box ${authDialog ? 'auth-panel' : ''}" role="dialog" aria-modal="true" aria-label="${label}" tabindex="-1"><button type="button" class="close iconbtn" aria-label="Đóng" onclick="closeModal()">${icon('close')}</button>${html}</section></div>`);
     document.body.style.overflow = 'hidden';
     $('.modal-backdrop').addEventListener('click', e => {
         if (e.target === e.currentTarget)
@@ -213,9 +285,12 @@ function closeModal() {
 document.addEventListener('keydown', e => {
     if (e.key === 'Escape') {
         closeModal();
-        $('.account-pop')?.remove();
-        $('#header nav').classList.remove('mobile-open');
-        $('#header .menu-toggle').setAttribute('aria-expanded', 'false');
+        const menu = $('details.account-menu');
+        if (menu) menu.open = false;
+        else $('.account-pop')?.remove();
+        if (!$('#header')) return;
+        $('#header nav')?.classList.remove('mobile-open');
+        $('#header .menu-toggle')?.setAttribute('aria-expanded', 'false');
         $('#header').querySelectorAll('.navitem.open').forEach(item => { item.classList.remove('open'); item.querySelector('.mobile-expand')?.setAttribute('aria-expanded', 'false'); });
     }
     if (e.key === 'Tab' && $('.modal-box')) {
@@ -232,7 +307,12 @@ document.addEventListener('keydown', e => {
     }
 });
 document.addEventListener('click', e => {
-    if (!e.target.closest('.account-pop') && !e.target.closest('[aria-label="Tài khoản"]'))
+    const menu = $('details.account-menu');
+    if (menu) {
+        if (!menu.contains(e.target)) menu.open = false;
+        return;
+    }
+    if (!e.target.closest('.account-pop, #header button[onclick="accountMenu()"]'))
         $('.account-pop')?.remove();
 });
 window.addEventListener('storage', e => {

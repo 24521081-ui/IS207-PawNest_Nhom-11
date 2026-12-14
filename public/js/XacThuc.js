@@ -1,41 +1,213 @@
 'use strict';
 
-function auth(mode = 'login') {
-    const logo = `<a class="logo" href="#home">${icon('paw')} PawNest</a>`;
-    if (mode === 'forgot') {
-        modal(logo + '<h2>Quên mật khẩu</h2><p>Chức năng khôi phục mật khẩu chưa được triển khai.</p><button class="link" onclick="auth()">Quay lại đăng nhập</button>', true);
-        return;
+const authFields = {
+    name: 'Họ tên',
+    phone: 'Số điện thoại',
+    email: 'Email',
+    password: 'Mật khẩu',
+    password_confirmation: 'Nhập lại mật khẩu',
+};
+
+function authField(name, attributes, reveal = false) {
+    const input = `<input id="auth-${name}" name="${name}" aria-describedby="auth-${name}-error" required ${attributes}>`;
+    return `<div class="auth-field">
+        <label for="auth-${name}">${authFields[name]}</label>
+        ${reveal ? `<div class="auth-password">${input}<button type="button" data-auth-reveal aria-pressed="false" aria-label="Hiện mật khẩu">${icon('eye')}</button></div>` : input}
+        <p class="auth-field-error" id="auth-${name}-error" aria-live="polite" hidden></p>
+    </div>`;
+}
+
+function authMarkup(register, standalone) {
+    return `<div class="auth-brand">
+            <a class="logo" href="${P.url('trang-chu')}">${icon('paw')} PawNest</a>
+            ${standalone ? `<a class="auth-exit iconbtn" href="${P.url('trang-chu')}" aria-label="Về trang chủ">${icon('close')}</a>` : ''}
+        </div>
+        <div class="auth-switch" role="group" aria-label="Chế độ xác thực">
+            <button type="button" data-auth-mode="login" aria-pressed="${!register}">Đăng nhập</button>
+            <button type="button" data-auth-mode="register" aria-pressed="${register}">Đăng ký</button>
+        </div>
+        <form id="auth-form" novalidate>
+            <div class="auth-fields${register ? ' auth-fields-register' : ''}">
+                ${register ? authField('name', 'autocomplete="name" maxlength="100"') : ''}
+                ${register ? authField('phone', 'type="tel" autocomplete="tel" maxlength="10"') : ''}
+                ${authField('email', 'type="email" autocomplete="email" maxlength="254"')}
+                ${authField('password', `type="password" autocomplete="${register ? 'new-password' : 'current-password'}"`, true)}
+                ${register ? authField('password_confirmation', 'type="password" autocomplete="new-password"') : ''}
+            </div>
+            ${register ? '' : `<div class="auth-recovery"><a href="${P.url('quen-mat-khau')}" data-auth-recovery>Quên mật khẩu?</a></div>`}
+            <p id="auth-message" class="auth-message" role="alert" hidden></p>
+            <p id="auth-status" class="auth-status" role="status"></p>
+            <button type="submit" class="btn wide auth-submit">${register ? 'Đăng ký' : 'Đăng nhập'}</button>
+        </form>`;
+}
+
+function authValidation(input, form, register) {
+    const secret = input.name.startsWith('password');
+    const value = secret ? input.value : input.value.trim();
+    if (!value) {
+        const required = {
+            name: 'Vui lòng nhập họ tên.',
+            email: 'Vui lòng nhập email.',
+            phone: 'Vui lòng nhập số điện thoại.',
+            password: 'Vui lòng nhập mật khẩu.',
+            password_confirmation: 'Vui lòng nhập lại mật khẩu.',
+        };
+        return required[input.name];
     }
+    if (input.name === 'email' && (input.validity.typeMismatch || !/^[^@]+@[^@]+\.[^@]+$/.test(value)))
+        return 'Email không đúng định dạng.';
+    if (input.name === 'phone' && !/^0[0-9]{9}$/.test(value))
+        return 'Số điện thoại phải có 10 chữ số và bắt đầu bằng 0.';
+    if (input.name === 'password') {
+        if (value.includes('\0')) return 'Mật khẩu chứa ký tự không hợp lệ.';
+        if (register && [...value].length < 6) return 'Mật khẩu phải có ít nhất 6 ký tự.';
+        if (register && new TextEncoder().encode(value).length > 72)
+            return 'Mật khẩu quá dài. Hãy dùng tối đa 72 byte.';
+    }
+    if (input.name === 'password_confirmation' && value !== form.elements.password.value)
+        return 'Mật khẩu nhập lại chưa khớp.';
+    return '';
+}
+
+function auth(mode = 'login', { standalone = false, email = '', status = '', focusTab = false } = {}) {
     const register = mode === 'register';
-    modal(`${logo}<h2 style="margin-top:28px">Tài khoản PawNest</h2>
-        <div class="tabs"><button class="${register ? '' : 'active'}" onclick="auth()">Đăng nhập</button>
-        <button class="${register ? 'active' : ''}" onclick="auth('register')">Đăng ký</button></div>
-        <form id="auth-form">
-        ${register ? '<label class="field">Họ tên<input name="name" autocomplete="name" maxlength="100" required></label><label class="field">Số điện thoại<input name="phone" type="tel" autocomplete="tel" pattern="0[0-9]{9}" placeholder="0901234567" required></label>' : ''}
-        <label class="field">Email<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
-        <label class="field">Mật khẩu<div class="password"><input id="password" name="password" type="password" autocomplete="${register ? 'new-password' : 'current-password'}" ${register ? 'minlength="6"' : ''} required>
-        <button type="button" aria-label="Hiện hoặc ẩn mật khẩu" onclick="$('#password').type=$('#password').type==='password'?'text':'password'">${icon('eye')}</button></div></label>
-        ${register ? '' : '<button type="button" class="link" onclick="auth(\'forgot\')">Quên mật khẩu?</button>'}
-        <p id="auth-message" role="alert"></p><button type="submit" class="btn wide">${register ? 'Đăng ký' : 'Đăng nhập'}</button></form>`, true);
-    $('#auth-form').addEventListener('submit', async event => {
+    const markup = authMarkup(register, standalone);
+    const container = standalone ? $('#auth-page .auth-panel') : $('#modal');
+    if (standalone) {
+        container.innerHTML = markup;
+        container.setAttribute('aria-label', register ? 'Đăng ký PawNest' : 'Đăng nhập PawNest');
+    } else {
+        modal(markup, true);
+        const overlay = container.querySelector('.auth-backdrop');
+        // Safari can accept the CSS syntax without rendering SVG backdrop filters.
+        if (navigator.userAgentData?.brands.some(({ brand }) => brand === 'Chromium'))
+            overlay.classList.add('auth-refraction');
+        const viewport = window.visualViewport;
+        if (viewport) {
+            const fitViewport = () => {
+                overlay.style.setProperty('--auth-viewport-height', viewport.height + 'px');
+                overlay.style.setProperty('--auth-viewport-top', viewport.offsetTop + 'px');
+            };
+            fitViewport();
+            viewport.addEventListener('resize', fitViewport);
+            viewport.addEventListener('scroll', fitViewport);
+            modalCleanup = () => {
+                viewport.removeEventListener('resize', fitViewport);
+                viewport.removeEventListener('scroll', fitViewport);
+            };
+        }
+    }
+
+    const form = container.querySelector('#auth-form');
+    const inputs = [...form.querySelectorAll('input')];
+    const tabs = [...container.querySelectorAll('[data-auth-mode]')];
+    const submit = form.querySelector('[type=submit]');
+    const statusLine = form.querySelector('#auth-status');
+    const message = form.querySelector('#auth-message');
+    const touched = new Set();
+    const edited = new Set();
+    let sending = false;
+    form.elements.email.value = email;
+    statusLine.textContent = status;
+
+    form.querySelector('[data-auth-recovery]')?.addEventListener('click', event => {
+        // The current recovery route is informational and has no reset form.
         event.preventDefault();
-        const form = event.currentTarget;
-        const submit = form.querySelector('[type=submit]');
+        if (!sending) statusLine.textContent = 'Tính năng khôi phục mật khẩu chưa khả dụng';
+    });
+
+    function validate(input) {
+        const error = authValidation(input, form, register);
+        const feedback = form.querySelector('#' + input.id + '-error');
+        feedback.textContent = error;
+        feedback.hidden = !error;
+        if (error) input.setAttribute('aria-invalid', 'true');
+        else input.removeAttribute('aria-invalid');
+        return !error;
+    }
+
+    for (const input of inputs) {
+        input.addEventListener('blur', () => {
+            if (!sending && (input.value || edited.has(input) || touched.has(input))) {
+                touched.add(input);
+                validate(input);
+            }
+        });
+        input.addEventListener('input', () => {
+            edited.add(input);
+            if (touched.has(input)) validate(input);
+            const confirmation = form.elements.password_confirmation;
+            if (input.name === 'password' && touched.has(confirmation)) validate(confirmation);
+            message.hidden = true;
+        });
+    }
+
+    const reveal = form.querySelector('[data-auth-reveal]');
+    reveal.addEventListener('click', () => {
+        const input = form.elements.password;
+        input.type = input.type === 'password' ? 'text' : 'password';
+        reveal.setAttribute('aria-pressed', String(input.type === 'text'));
+        reveal.setAttribute('aria-label', input.type === 'text' ? 'Ẩn mật khẩu' : 'Hiện mật khẩu');
+    });
+
+    for (const tab of tabs) {
+        tab.addEventListener('click', () => {
+            if (tab.dataset.authMode !== mode)
+                auth(tab.dataset.authMode, { standalone, email: form.elements.email.value, focusTab: true });
+        });
+    }
+    if (focusTab) tabs.find(tab => tab.dataset.authMode === mode).focus();
+
+    form.addEventListener('submit', async event => {
+        event.preventDefault();
+        if (sending) return;
+        statusLine.textContent = '';
+        message.hidden = true;
+        const invalid = inputs.filter(input => {
+            touched.add(input);
+            return !validate(input);
+        });
+        if (invalid.length) {
+            invalid[0].focus();
+            return;
+        }
+
+        const body = Object.fromEntries(new FormData(form));
+        for (const key of ['name', 'email', 'phone']) {
+            if (key in body) body[key] = body[key].trim();
+        }
+        sending = true;
         submit.disabled = true;
+        tabs.forEach(tab => { tab.disabled = true; });
+        inputs.forEach(input => { input.readOnly = true; });
+        statusLine.textContent = register ? 'Đang đăng ký…' : 'Đang đăng nhập…';
         try {
-            const result = await P.api('api/auth.php?action=' + mode, {
-                method: 'POST', body: Object.fromEntries(new FormData(form))
-            });
+            const result = await P.api('api/auth.php?action=' + mode, { method: 'POST', body });
             if (register) {
-                auth();
-                $('#auth-message').textContent = result.message;
+                if (form.isConnected)
+                    auth('login', { standalone, email: body.email, status: result.message, focusTab: true });
             } else {
-                location.assign(P.url(result.data.Ma_VT === 'VT01' ? 'tai-khoan' : 'trang-chu'));
+                if (result.data.Ma_VT !== 'VT01' && P.page === 'dang-nhap' && new URLSearchParams(location.search).has('next')) {
+                    // Router kiểm tra đích theo phiên vừa đăng nhập.
+                    location.replace(location.href);
+                    return;
+                }
+                const dashboards={VT02:'le-tan-tong-quan',VT03:'care-dashboard',VT04:'warehouse-dashboard',VT05:'branch-dashboard',VT06:'system-dashboard'};
+                location.assign(result.data.Ma_VT === 'VT01'
+                    ? source.authReturn || P.url('tai-khoan')
+                    : P.url(dashboards[result.data.Ma_VT] || 'khu-nhan-vien'));
             }
         } catch (error) {
-            form.querySelector('#auth-message').textContent = error.message;
+            message.textContent = error instanceof TypeError
+                ? 'Không kết nối được máy chủ. Vui lòng thử lại.'
+                : !register && error.status === 401 ? 'Email hoặc mật khẩu không đúng' : error.message;
+            message.hidden = false;
         } finally {
+            statusLine.textContent = '';
+            sending = false;
             submit.disabled = false;
+            tabs.forEach(tab => { tab.disabled = false; });
+            inputs.forEach(input => { input.readOnly = false; });
         }
     });
 }
@@ -45,7 +217,10 @@ function accountMenu() {
     if ($('.account-pop')) return $('.account-pop').remove();
     const div = document.createElement('div');
     div.className = 'account-pop';
-    const links = source.role === 'VT01' ? `<a href="${P.url('tai-khoan')}">${icon('user')} Tài khoản của tôi</a><a href="${P.url('tai-khoan-lich-dat')}">Lịch đặt của tôi</a>` : '';
+    const links = source.role === 'VT01'
+        ? `<a href="${P.url('tai-khoan')}">${icon('user')} Tài khoản của tôi</a><a href="${P.url('tai-khoan-lich-dat')}">Lịch đặt của tôi</a>`
+        : ['VT02', 'VT03', 'VT04', 'VT05', 'VT06'].includes(source.role)
+            ? `<a href="${P.url('khu-nhan-vien')}">${icon('user')} Khu nhân viên</a>` : '';
     div.innerHTML = links + '<button type="button" onclick="logout()">Đăng xuất</button>';
     $('#header').appendChild(div);
 }
@@ -59,14 +234,48 @@ async function logout() {
     }
 }
 function searchModal() {
-    modal('<h2>Tìm kiếm sản phẩm</h2><input class="search" placeholder="Thử “bát”, “hạt”, “vòng cổ”..." aria-label="Tìm sản phẩm" oninput="searchResults(this.value)"><div class="search-results" id="search-results"><p class="hint">Nhập tên sản phẩm để tìm trong cửa hàng mẫu.</p></div>');
-    $('.search').focus();
+    modal(`<h2 id="search-title">Tìm kiếm sản phẩm</h2>
+        <form id="product-search">
+            <input class="search" type="search" name="q" aria-label="Tên sản phẩm" aria-describedby="search-hint" placeholder="Ví dụ: hạt, bát ăn, vòng cổ" autocomplete="off">
+            <p id="search-hint">Nhập tên sản phẩm để tìm trong cửa hàng.</p>
+        </form>
+        <p id="search-status" role="status"></p>
+        <div class="search-results" id="search-results" hidden></div>
+        <a class="link" id="search-catalog" hidden>Xem kết quả trong danh mục</a>`);
+    const dialog = $('.modal-box');
+    dialog.classList.add('product-search-modal');
+    dialog.setAttribute('aria-labelledby', 'search-title');
+    const form = $('#product-search');
+    const input = form.elements.q;
+    input.addEventListener('input', () => searchResults(input.value));
+    form.addEventListener('submit', event => {
+        event.preventDefault();
+        const links = dialog.querySelectorAll('.search-result');
+        if (links.length === 1) links[0].click();
+        else links[0]?.focus();
+    });
+    input.focus();
 }
 function searchResults(query) {
-    const list = query.trim() ? products.filter(p => p.name.toLocaleLowerCase('vi').includes(query.trim().toLocaleLowerCase('vi'))) : [];
-    P.mount('#search-results', list.length ? list.map(p => `<a class="search-result" href="${P.url('chi-tiet-san-pham', { id: p.id })}"><img src="${P.img(p.img)}" alt="${esc(p.name)}"><div><b>${esc(p.name)}</b>${money(p.price)}</div></a>`).join('') : empty(query ? 'Chưa tìm thấy sản phẩm' : 'Nhập tên sản phẩm'));
+    const term = query.trim().toLocaleLowerCase('vi');
+    const catalog = source.catalogProducts;
+    const list = term && catalog ? catalog.filter(p => p.name.toLocaleLowerCase('vi').includes(term)) : [];
+    $('#search-status').textContent = !term ? '' : list.length
+        ? `Tìm thấy ${list.length} sản phẩm.`
+        : catalog === null ? 'Chưa tải được danh mục. Hãy tải lại trang để thử lại.'
+            : 'Không tìm thấy sản phẩm. Hãy thử tên khác.';
+    $('#search-results').hidden = list.length === 0;
+    const catalogLink = $('#search-catalog');
+    const species = new URLSearchParams(location.search).get('thu-cung');
+    const catalogFilters = ['cho', 'meo'].includes(species) ? { q: term, 'thu-cung': species } : { q: term };
+    catalogLink.hidden = list.length === 0;
+    catalogLink.href = P.url('san-pham', catalogFilters);
+    P.mount('#search-results', list.map(p => `<a class="search-result" href="${P.url('chi-tiet-san-pham', { id: p.id })}">${p.image ? `<img src="${esc(p.image)}" alt="">` : ''}<div><b>${esc(p.name)}</b>Từ ${money(p.price)}</div></a>`).join(''));
 }
-if ($('#auth-page')) {
-    auth(P.page === 'dang-ky' ? 'register' : P.page === 'quen-mat-khau' ? 'forgot' : 'login');
-    // Trang đăng nhập trực tiếp vẫn có thể mở lại biểu mẫu sau khi đóng.
+const authPage = $('#auth-page');
+if (source.authReturn) {
+    $('#header button[onclick="accountMenu()"]').focus({ preventScroll: true });
+    auth(P.page === 'dang-ky' ? 'register' : 'login');
+} else if (authPage) {
+    auth(authPage.dataset.authMode, { standalone: true });
 }

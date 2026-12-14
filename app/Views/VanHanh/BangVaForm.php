@@ -1,0 +1,52 @@
+<section class="vh-card">
+    <div class="vh-toolbar">
+        <label class="field">Tìm trong danh sách<input id="vh-search" type="search" autocomplete="off"></label>
+        <?php foreach ($screenData['filters'] as $key): ?>
+            <label class="field"><?= h($screenData['fields'][$key]['label']) ?>
+                <select data-vh-filter="<?= h($key) ?>">
+                    <option value="">Tất cả</option>
+                    <?php foreach ($screenData['fields'][$key]['options'] as $value => $label): ?>
+                        <?php if ($laBanXemTruoc && $role === 'VT05' && $key === 'branch' && $value !== 'CN01') continue; ?>
+                        <option value="<?= h($value) ?>"><?= h($label) ?></option>
+                    <?php endforeach; ?>
+                </select>
+            </label>
+        <?php endforeach; ?>
+        <?php if ($laBanXemTruoc && empty($screenData['noCreate'])): ?>
+            <button class="btn" type="button" id="vh-add">Thêm mới</button>
+        <?php endif; ?>
+    </div>
+    <?php if (!empty($screenData['related'])): ?>
+        <div class="button-row vh-related">
+            <?php foreach ($screenData['related'] as $key => $text): ?>
+                <a class="btn outline sm" href="<?= h($laBanXemTruoc ? xemTruoc($key, $role) : url($key)) ?>"><?= h($text) ?></a>
+            <?php endforeach; ?>
+        </div>
+    <?php endif; ?>
+    <div class="vh-table-scroll" tabindex="0" role="region" aria-label="<?= h($pageTitle) ?>">
+        <table class="vh-table" role="table">
+            <thead><tr><th scope="col">Mã</th>
+                <?php foreach ($screenData['columns'] as $key): ?><th scope="col"><?= h($screenData['fields'][$key]['label']) ?></th><?php endforeach; ?>
+                <th scope="col">Thao tác</th>
+            </tr></thead>
+            <tbody id="vh-records"></tbody>
+        </table>
+    </div>
+    <div class="vh-pagination">
+        <span id="vh-count" role="status"></span>
+        <button type="button" class="btn outline sm" id="vh-prev">Trang trước</button>
+        <button type="button" class="btn outline sm" id="vh-next">Trang sau</button>
+    </div>
+</section>
+<dialog id="vh-dialog" aria-labelledby="vh-dialog-title">
+    <form id="vh-form">
+        <h2 id="vh-dialog-title"></h2>
+        <div id="vh-fields"></div>
+        <p class="error" id="vh-error" role="alert"></p>
+        <div class="button-row">
+            <button type="button" class="btn outline" id="vh-cancel"<?= $laBanXemTruoc ? '' : ' autofocus' ?>>Đóng</button>
+            <?php if ($laBanXemTruoc): ?><button type="submit" class="btn" id="vh-save">Lưu mẫu</button><?php endif; ?>
+        </div>
+    </form>
+</dialog>
+<script id="vh-data" type="application/json"><?= json_encode(['screen'=>$screen,'role'=>$role,'preview'=>$laBanXemTruoc,'config'=>$screenData,'lookups'=>$lookupRows,'skuRows'=>$skuRows], JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) ?></script>

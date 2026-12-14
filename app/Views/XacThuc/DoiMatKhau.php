@@ -1,1 +1,4 @@
-<div class="container section" id="auth-page"><div class="panel"><h2>Tài khoản PawNest</h2><p>Chức năng khôi phục mật khẩu chưa được triển khai.</p><button type="button" class="btn" onclick="auth('forgot')">Xem phản hồi khôi phục</button></div></div>
+<div class="container section">
+    <p>Chức năng khôi phục mật khẩu hiện chưa khả dụng trên giao diện.</p>
+    <a class="btn" href="<?= h(url('dang-nhap')) ?>">Quay lại đăng nhập</a>
+</div>

@@ -5,3 +5,4 @@
  * Liên quan: app/Views/layouts/KhungVanHanh.php; app/Views/VanHanh/TaiKhoanNhanVien/ChiTiet.php; public/js/TaiKhoanNhanVien.js.
  * Hiện trạng: Sườn giao diện, chưa có nội dung hoặc xử lý nghiệp vụ.
  */
+require dirname(__DIR__) . '/DanhSach.php';
