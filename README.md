@@ -103,9 +103,9 @@ Bên cạnh phía khách hàng, hệ thống dự kiến có khu vực dành cho
    }
    ```
 
-4. Chạy `php -S localhost:8000 -t public` từ gốc dự án, mở [PawNest local](http://localhost:8000). Để tạo tài khoản thử với trường xác nhận bắt buộc, dùng request đăng ký trong tài liệu API xác thực bên dưới, sau đó đăng nhập từ trang web. Thư mục `session.save_path` trong PHP cần có quyền ghi.
+4. Chạy `php -S localhost:8000 -t public` từ gốc dự án, mở [PawNest local](http://localhost:8000). Các URL API cũ mà giao diện còn gọi có file chuyển tiếp trong `public/api`. Để tạo tài khoản thử với trường xác nhận bắt buộc, dùng request đăng ký trong tài liệu API xác thực bên dưới, sau đó đăng nhập từ trang web. Thư mục `session.save_path` trong PHP cần có quyền ghi.
 
-Trên database thử mới tạo, nhóm có thể nạp [dữ liệu mẫu v3](database/08_Sample_Data_v3.sql) một lần. Hướng dẫn chạy thử sáu action API và kiểm tra tài khoản bằng Workbench có trong [bàn giao xác thực](docs/API_Auth.md).
+Trên database thử mới tạo, nhóm có thể nạp [dữ liệu mẫu v3](database/08_Sample_Data_v3.sql) một lần. Hợp đồng tám action Auth và cách kiểm tra tài khoản bằng Workbench có trong [bàn giao xác thực](docs/API_Auth.md).
 
 Quên mật khẩu dùng HMAC-SHA256 trên schema V3 hiện có. Cấu hình `PAWNEST_RESET_SECRET`, `PAWNEST_RESET_URL` và `PAWNEST_MAIL_FROM` cùng SMTP relay theo [hướng dẫn xác thực](docs/API_Auth.md).
 

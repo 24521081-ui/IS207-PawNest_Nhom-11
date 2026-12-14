@@ -1,25 +1,44 @@
 # Hợp đồng HTTP Auth và Frontend
 
-API Auth hiện cùng origin, một file định tuyến action. Bằng chứng tại `public/api/auth.php:13–59`, `app/Controllers/AuthController.php`, `public/js/Chung.js:67–89` và `public/js/XacThuc.js:5–55`. Hồ sơ riêng của Backend nằm trong [danh tính và guard](../.agents/skills/pawnest-development/references/authentication.md).
+API Auth dùng cùng origin và định tuyến theo `action` tại `public/api/xac-thuc.php`. Controller nằm ở `app/Controllers/XacThucController.php`. Frontend dùng `P.api` ở `public/js/Chung.js`. Quyền và thông tin công khai của phiên được mô tả trong [danh tính và guard](../.agents/skills/pawnest-development/references/authentication.md).
 
 ## API hiện có
 
-Base path `/api/auth.php?action=...`. Request dùng JSON object. Mọi trường body dưới đây là string, trừ trường không gửi. Cookie phiên tự gửi cùng origin.
+Dùng URL và action tiếng Việt cho request mới. `/api/auth.php` nạp trực tiếp `xac-thuc.php`, nơi tiếp nhận cả action cũ. Lời gọi từ `XacThuc.js` giữ nguyên method, body, cookie và CSRF trên PHP server local. [Bảng đổi tên và kiểm thử tương thích](integration/luong-naming-refactor.md).
+
+Base path `/api/xac-thuc.php?action=...`. Request dùng JSON object. Mọi trường body dưới đây là string, trừ trường không gửi. Cookie phiên tự gửi cùng origin.
 
 | Action và method | Request bắt buộc | Kết quả thành công | Lỗi đặc thù và liên kết UI |
 |---|---|---|---|
-| POST register | name, email, phone, password, password_confirmation | 201. data là Ma_TK, Ma_KH, Ma_VT (VT01). | 400 sai kiểu/format/confirm, 409 trùng email hoặc SĐT. Form JS hiện thiếu password_confirmation. |
-| POST login | identifier + password, hoặc email + password để tương thích. identifier ưu tiên nếu có cả hai. | 200. data là hồ sơ. Cookie và CSRF đổi khi login. | 400 dữ liệu không hợp lệ, 401 sai thông tin, 403 tài khoản không đủ trạng thái. UI hiện có input type=email, muốn dùng SĐT cần FE nối identifier. |
-| POST logout | Có thể bỏ body. Cần đã đăng nhập. | 200. data null và csrf_token null. | 401 nếu session không hợp lệ sau kiểm CSRF. UI gọi từ menu tài khoản. |
-| GET me | Cookie phiên nếu có. | 200. Hồ sơ hiện tại. | 401 cho khách, envelope vẫn có csrf_token dùng bootstrap. Layout hiện nhúng trạng thái, chưa cần API mỗi lần mở trang. |
-| POST forgot-password | email | 200. data null, thông báo tiếp nhận chung. | 400 email lỗi, 503 khi thiếu khóa/thiết lập mail. Email lạ, khóa, bị quota đều nhận cùng 200. UI hiện chưa có form gửi thật. |
-| POST reset-password | token, password, password_confirmation | 200. data null. Yêu cầu đăng nhập bằng mật khẩu mới. | 400 confirm sai hoặc token hỏng/hết hạn/đã mất hiệu lực, 503 thiếu khóa với token đúng cấu trúc. UI nhận fragment còn thiếu. |
+| POST dang-ky | name, email, phone, password, password_confirmation | 201. data là Ma_TK, Ma_KH, Ma_VT (VT01). | 400 sai kiểu/format/confirm, 409 trùng email hoặc SĐT. Form JS hiện thiếu password_confirmation. |
+| POST dang-nhap | identifier + password, hoặc email + password để tương thích. identifier ưu tiên nếu có cả hai. | 200. data là hồ sơ. Cookie và CSRF đổi khi login. | 400 dữ liệu không hợp lệ, 401 sai thông tin, 403 tài khoản không đủ trạng thái. UI hiện có input type=email, muốn dùng SĐT cần FE nối identifier. |
+| POST dang-xuat | Có thể bỏ body. Cần đã đăng nhập. | 200. data null và csrf_token null. | 401 nếu session không hợp lệ sau kiểm CSRF. UI gọi từ menu tài khoản. |
+| GET thong-tin-ca-nhan | Cookie phiên nếu có. | 200. Hồ sơ hiện tại. | 401 cho khách, envelope vẫn có csrf_token dùng bootstrap. Layout hiện nhúng trạng thái, chưa cần API mỗi lần mở trang. |
+| POST quen-mat-khau | email | 200. data null, thông báo tiếp nhận chung. Khi dịch vụ sẵn sàng, email lạ, tài khoản khóa hoặc vượt quota nhận cùng thông báo. | 400 email lỗi. 503 khi thiếu khóa, thiết lập mail không hợp lệ, kết nối/STARTTLS/xác thực SMTP lỗi hoặc SMTP từ chối thư. UI hiện chưa có form gửi thật. |
+| POST dat-lai-mat-khau | token, password, password_confirmation | 200. data null. Yêu cầu đăng nhập bằng mật khẩu mới. | 400 confirm sai hoặc token hỏng/hết hạn/đã mất hiệu lực, 503 thiếu khóa với token đúng cấu trúc. UI nhận fragment còn thiếu. |
+| POST cap-nhat-ho-so | name, email, phone | 200. `data` là hồ sơ đã lưu, cùng kiểu với `thong-tin-ca-nhan`. | 400 dữ liệu sai hoặc trường ngoài hợp đồng, 401 phiên không hợp lệ, 403 sai CSRF/quyền hoặc thiếu hồ sơ liên kết, 409 trùng email/SĐT. |
+| POST doi-mat-khau | current_password, password, password_confirmation | 200. `data` và `csrf_token` là `null`. Đăng nhập lại bằng mật khẩu mới. | 400 mật khẩu hiện tại sai, dữ liệu sai hoặc trường ngoài hợp đồng, 401 phiên không hợp lệ, 403 sai CSRF. |
 
-Mọi POST kiểm tra X-CSRF-Token, sai/thiếu trả 403. 404 action lạ. 405 sai HTTP method và có Allow. 500 cho lỗi ngoài dự kiến. Không thấy endpoint đổi mật khẩu từ phiên đang đăng nhập hoặc endpoint refresh token riêng. `reset-password` xác thực bằng token email và CSRF của session khách hoặc người dùng.
+Mọi POST kiểm tra `X-CSRF-Token` trước khi xử lý action. Sai hoặc thiếu CSRF trả 403. Action lạ trả 404. Sai phương thức trả 405 kèm `Allow`. Lỗi ngoài dự kiến trả 500. `dat-lai-mat-khau` xác thực bằng token email và CSRF của phiên khách hoặc người dùng.
+
+## Tài khoản cá nhân và đổi mật khẩu
+
+Backend Lương, consumer FE Mỹ theo Excel hàng 6. Phạm vi tự phục vụ theo Session. API đã triển khai trên nhánh `BE/luong` với schema V3. Hợp đồng dưới đây mô tả source hiện hành và là đầu vào để FE đối chiếu khi tích hợp.
+
+- **Xem hồ sơ.** Dùng `GET /api/xac-thuc.php?action=thong-tin-ca-nhan`. `Ma_TK` lấy từ Session. Phản hồi 200 chứa DTO như login. `SDT`, `Ma_KH`, `Ma_NV`, `Ma_CN` có thể là `null`.
+- **Cập nhật hồ sơ.** Dành cho cả sáu vai trò có hồ sơ liên kết với tài khoản trong Session. Gửi đủ `name`, `email`, `phone` dạng string. Backend trim, kiểm họ tên 1–100 ký tự, email hợp lệ tối đa 254 byte và SĐT gồm 10 chữ số bắt đầu bằng `0`. Các trường ngoài hợp đồng trả `400`. Với `VT01`, Backend đồng bộ `Tai_Khoan` và `Khach_Hang` trong một giao dịch. Với nhân viên, ba trường liên hệ nằm tại `Tai_Khoan`. Sửa dữ liệu liên hệ làm mới stamp của phiên đang dùng và thu hồi các phiên khác cùng token reset nội bộ đã cấp. Trùng email hoặc SĐT trả `409`. Email/SĐT mới có hiệu lực ngay cho login. Với khách hàng, HMAC token reset vẫn dùng email hiện tại.
+- **Đổi mật khẩu.** Dành cho tài khoản có phiên hợp lệ qua guard Auth, gồm khách hàng và nhân viên đủ điều kiện. Gửi `current_password`, `password` (mật khẩu mới) và `password_confirmation` dạng string. Mật khẩu mới và xác nhận phải khớp, giữ nguyên khoảng trắng, có ít nhất 6 ký tự, tối đa 72 byte và cấm NUL. Backend xác minh mật khẩu hiện tại, băm mật khẩu mới và chỉ ghi khi hash cũ còn khớp. Sau 200, cookie phiên hiện tại hết hiệu lực. Các phiên còn lại bị từ chối khi xác thực lần tiếp theo. Token reset ký với hash trước đó mất hiệu lực.
+
+### Bàn giao Frontend
+
+- Đọc và lưu qua `P.api('api/xac-thuc.php?action=thong-tin-ca-nhan')` và `P.api('api/xac-thuc.php?action=cap-nhat-ho-so', {method: 'POST', body: {name, email, phone}})`. Map `Ho_Ten`, `Email`, `SDT` từ `result.data` về form sau khi lưu. Form gửi đúng ba trường này. Với 400/409, hiển thị `message` và giữ dữ liệu người dùng đang sửa.
+- Gọi `P.api('api/xac-thuc.php?action=doi-mat-khau', {method: 'POST', body: {current_password, password, password_confirmation}})`. Khi thành công, xóa input mật khẩu và trạng thái đăng nhập phía UI, rồi chuyển đến màn đăng nhập. Khi 401, lấy phiên mới qua luồng đăng nhập. Khi 403 do CSRF, dùng bootstrap hợp lệ hoặc tải lại trang theo quy ước tích hợp.
+- Các request, JSON mẫu và kết quả kiểm thử nằm trong [tài liệu vận hành Auth](Auth_Operations.md#thêm-request-tài-khoản-cá-nhân-vào-collection-postman).
+- Quản lý cấp tài khoản nhân viên qua `nhan-vien.php?action=them`. Luồng email dùng lại reset HMAC, TTL và quota của Auth. [Hợp đồng cấp tài khoản](API.md#quản-lý-tài-khoản-và-hồ-sơ-nhân-viên)
 
 ## JSON thực tế và ví dụ đã ẩn giá trị riêng
 
-Request hợp lệ gửi tới POST register. Hai giá trị mật khẩu dưới đây là giá trị minh họa đã che, lúc chạy phải thay cùng mật khẩu thử.
+Request hợp lệ gửi tới POST dang-ky. Hai giá trị mật khẩu dưới đây là giá trị minh họa đã che, lúc chạy phải thay cùng mật khẩu thử.
 
 ```json
 {
@@ -64,22 +83,24 @@ Envelope hiện có `success:boolean`, `message:string`, `data: object|null`, `c
 
 ## Tích hợp và vận hành Auth
 
-Layout nhúng danh tính; khi client cần GET me độc lập, xem [bootstrap khi 401 và xử lý lỗi](../.agents/skills/pawnest-integration/references/transport-auth.md#papi-session-và-csrf). Register hiện thiếu trường xác nhận phía UI, input đăng nhập vẫn là email; FE cần thống nhất thay input/payload trước khi bật SĐT. UI reset và relay thật còn chờ. Forgot HTTP 200 xác nhận đã tiếp nhận yêu cầu, việc giao thư cần kiểm riêng.
+Layout nhúng danh tính; khi client cần GET thong-tin-ca-nhan độc lập, xem [bootstrap khi 401 và xử lý lỗi](../.agents/skills/pawnest-integration/references/transport-auth.md#papi-session-và-csrf). Register hiện thiếu trường xác nhận phía UI, input đăng nhập vẫn là email; FE cần thống nhất thay input/payload trước khi bật SĐT. Reset qua Postman dùng token lấy từ fragment `#token=…` trong thư. Trang giao diện nhận fragment vẫn chờ.
 
-Xem [cấu hình HMAC, hạn token, quota và mail](../.agents/skills/pawnest-development/references/auth-operations.md), [chữ ký PHP](../.agents/skills/pawnest-development/references/integration-contract.md) và [quyết định BE-REGISTER/BE-RESET](integration/pending-decisions.md).
+Forgot trả 200 với thông báo `Nếu tài khoản đủ điều kiện, bạn sẽ nhận được email hướng dẫn đặt lại mật khẩu.` Kết quả 200 biểu thị yêu cầu đã được xử lý theo điều kiện và quota. Việc thư vào inbox cần kiểm riêng. Request lỗi SMTP trả 503 với `success: false`, `data: null` và thông báo dịch vụ chung. Khách tiếp tục dùng cookie và CSRF theo envelope hiện có.
+
+Xem [vận hành Gmail SMTP, HMAC và Postman](Auth_Operations.md), [chữ ký PHP](../.agents/skills/pawnest-development/references/integration-contract.md) và [quyết định BE-REGISTER/BE-RESET](integration/pending-decisions.md).
 
 ## Chạy thử trên môi trường riêng
 
-Dùng [môi trường PHP/PDO](../.agents/skills/pawnest-development/references/environment.md) với MySQL thử đã được chuẩn bị. Chạy `php -S localhost:8000 -t public` từ gốc repo. Giữ cookie jar và cùng hostname khi gọi API độc lập, lấy CSRF theo [quy tắc bootstrap](../.agents/skills/pawnest-integration/references/transport-auth.md#papi-session-và-csrf) và gửi body JSON khi cần. Với reset, dùng [ca test và mail giả lập](../.agents/skills/pawnest-development/references/testing.md).
+Dùng [môi trường PHP/PDO](../.agents/skills/pawnest-development/references/environment.md) với MySQL thử đã được chuẩn bị. Chạy `php -S localhost:8000 -t public` từ gốc repo. Giữ cookie jar và cùng hostname khi gọi API độc lập, lấy CSRF theo [quy tắc bootstrap](../.agents/skills/pawnest-integration/references/transport-auth.md#papi-session-và-csrf) và gửi body JSON khi cần. Với reset, dùng [các bước kiểm thử Gmail SMTP bằng Postman](Auth_Operations.md#kiểm-thử-với-postman).
 
 | Lượt gọi | Request | Response mong đợi |
 |---|---|---|
-| POST register | JSON đăng ký ở trên | 201 và hai mã Ma_TK, Ma_KH |
-| POST register lại | Giữ email, đổi phone; sau đó đổi email, giữ phone | 409 cho từng trường hợp |
-| POST login | `{"email":"user@example.test","password":"<mật khẩu vừa đăng ký>"}` | 200 và thông tin tài khoản |
-| GET me | Cookie sau login | 200, cùng data với login |
-| POST logout | Cookie và token sau login, body có thể bỏ trống | `{"success":true,"message":"Đã đăng xuất.","data":null,"csrf_token":null}` |
-| GET me | Sau logout | 401, data null, có token cho phiên khách |
+| POST dang-ky | JSON đăng ký ở trên | 201 và hai mã Ma_TK, Ma_KH |
+| POST dang-ky lại | Giữ email, đổi phone; sau đó đổi email, giữ phone | 409 cho từng trường hợp |
+| POST dang-nhap | `{"email":"user@example.test","password":"<mật khẩu vừa đăng ký>"}` | 200 và thông tin tài khoản |
+| GET thong-tin-ca-nhan | Cookie sau login | 200, cùng data với login |
+| POST dang-xuat | Cookie và token sau login, body có thể bỏ trống | `{"success":true,"message":"Đã đăng xuất.","data":null,"csrf_token":null}` |
+| GET thong-tin-ca-nhan | Sau logout | 401, data null, có token cho phiên khách |
 
 Trong Workbench của DB thử, thay địa chỉ minh họa bằng email vừa dùng. Một lần đăng ký thành công trả đúng một hàng có Ma_KH, Ma_TK và VT01.
 
