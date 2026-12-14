@@ -30,7 +30,13 @@ function auth(mode = 'login') {
                 auth();
                 $('#auth-message').textContent = result.message;
             } else {
-                location.assign(P.url(result.data.Ma_VT === 'VT01' ? 'tai-khoan' : 'trang-chu'));
+                if (result.data.Ma_VT !== 'VT01' && P.page === 'dang-nhap' && new URLSearchParams(location.search).has('next')) {
+                    // Router kiểm tra đích theo phiên vừa đăng nhập.
+                    location.replace(location.href);
+                    return;
+                }
+                const dashboards={VT02:'le-tan-tong-quan',VT03:'care-dashboard',VT04:'warehouse-dashboard',VT05:'branch-dashboard',VT06:'system-dashboard'};
+                location.assign(P.url(dashboards[result.data.Ma_VT] || (result.data.Ma_VT === 'VT01' ? 'tai-khoan' : 'trang-chu')));
             }
         } catch (error) {
             form.querySelector('#auth-message').textContent = error.message;

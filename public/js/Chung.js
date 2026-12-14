@@ -90,6 +90,20 @@ const P = {
         return result;
     },
     url(page, params = {}) { return 'index.php?' + new URLSearchParams({ trang: page, ...params }); },
+    staffUrl(page, params = {}) {
+        const query = new URLSearchParams(location.search);
+        query.delete('trang'); query.delete('role');
+        for (const [key, value] of Object.entries(params)) {
+            if (value === null || value === undefined) query.delete(key);
+            else query.set(key, String(value));
+        }
+        const previewRoles = ['VT02', 'VT03', 'VT04', 'VT05', 'VT06'];
+        if (source.admin?.preview === true && previewRoles.includes(source.admin.roleCode))
+            query.set('previewRole', source.admin.roleCode);
+        else query.delete('previewRole');
+        query.set('trang', page);
+        return 'index.php?' + query.toString();
+    },
     img(file) {
         if (file.startsWith('tainguyen/'))
             return file;
@@ -213,7 +227,10 @@ function closeModal() {
 document.addEventListener('keydown', e => {
     if (e.key === 'Escape') {
         closeModal();
-        $('.account-pop')?.remove();
+        const menu = $('details.account-menu');
+        if (menu) menu.open = false;
+        else $('.account-pop')?.remove();
+        if (!$('#header')) return;
         $('#header nav').classList.remove('mobile-open');
         $('#header .menu-toggle').setAttribute('aria-expanded', 'false');
         $('#header').querySelectorAll('.navitem.open').forEach(item => { item.classList.remove('open'); item.querySelector('.mobile-expand')?.setAttribute('aria-expanded', 'false'); });
@@ -232,6 +249,11 @@ document.addEventListener('keydown', e => {
     }
 });
 document.addEventListener('click', e => {
+    const menu = $('details.account-menu');
+    if (menu) {
+        if (!menu.contains(e.target)) menu.open = false;
+        return;
+    }
     if (!e.target.closest('.account-pop') && !e.target.closest('[aria-label="Tài khoản"]'))
         $('.account-pop')?.remove();
 });
