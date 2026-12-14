@@ -93,7 +93,7 @@ Bên cạnh phía khách hàng, hệ thống dự kiến có khu vực dành cho
 
 ## Chạy PawNest trên máy local
 
-1. Dùng PHP 8.0 trở lên (máy phát triển dùng 8.2), bật `pdo_mysql`, `mbstring` và `session`. Kiểm tra bằng `php -v` và `php -m`. Frontend dùng HTML, CSS và JavaScript; trình duyệt cần hỗ trợ `fetch` và `structuredClone`.
+1. Dùng PHP 8.2 trở lên, bật `pdo_mysql`, `mbstring` và `session`. Kiểm tra bằng `php -v` và `php -m`. Frontend dùng HTML, CSS và JavaScript; trình duyệt cần hỗ trợ `fetch` và `structuredClone`.
 2. Kết nối MySQL Community Server 8.4.11 tại `127.0.0.1:3306`. Với `paw_nest` đã import, kiểm tra bằng `SELECT Ma_VT, Ten_VT FROM paw_nest.Vai_Tro ORDER BY Ma_VT;`. Với máy mới, tạo schema trống tên `paw_nest`, rồi chạy lần lượt các file 01 đến 06 trong [bộ SQL](database/) bằng MySQL Workbench. File 01 tạo bảng và chèn sáu vai trò. File 00 xóa database, bỏ qua bước này.
 3. Tại thư mục gốc, nếu chưa có cấu hình local, chạy lệnh PowerShell bên dưới. Mở bản sao và điền user, password MySQL của mình. Kết nối mặc định dùng `paw_nest` và UTF-8. Các biến môi trường `PAWNEST_DB_HOST`, `PAWNEST_DB_PORT`, `PAWNEST_DB_USER`, `PAWNEST_DB_PASSWORD` có thể ghi đè từng giá trị.
 
@@ -103,11 +103,15 @@ Bên cạnh phía khách hàng, hệ thống dự kiến có khu vực dành cho
    }
    ```
 
-4. Chạy `php -S localhost:8000 -t public` từ gốc dự án, mở [PawNest local](http://localhost:8000). Để tạo tài khoản thử với trường xác nhận bắt buộc, dùng request đăng ký trong tài liệu API xác thực bên dưới, sau đó đăng nhập từ trang web. Thư mục `session.save_path` trong PHP cần có quyền ghi.
+4. Chạy `php -S localhost:8000 -t public` từ gốc dự án, mở [PawNest local](http://localhost:8000). Các URL API cũ mà giao diện còn gọi có file chuyển tiếp trong `public/api`. Để tạo tài khoản thử với trường xác nhận bắt buộc, dùng request đăng ký trong tài liệu API xác thực bên dưới, sau đó đăng nhập từ trang web. Thư mục `session.save_path` trong PHP cần có quyền ghi.
 
-Trên database thử mới tạo, nhóm có thể nạp [dữ liệu mẫu v3](database/08_Sample_Data_v3.sql) một lần. Hướng dẫn chạy thử sáu action API và kiểm tra tài khoản bằng Workbench có trong [bàn giao xác thực](docs/API_Auth.md).
+Trên database thử mới tạo, nhóm có thể nạp [dữ liệu mẫu v3](database/08_Sample_Data_v3.sql) một lần. Hợp đồng tám action Auth và cách kiểm tra tài khoản bằng Workbench có trong [bàn giao xác thực](docs/API_Auth.md).
 
 Quên mật khẩu dùng HMAC-SHA256 trên schema V3 hiện có. Cấu hình `PAWNEST_RESET_SECRET`, `PAWNEST_RESET_URL` và `PAWNEST_MAIL_FROM` cùng SMTP relay theo [hướng dẫn xác thực](docs/API_Auth.md).
+
+Trên Windows có thể chạy `run.bat` tại gốc repository. Script dùng `C:\xampp\php\php.exe` nếu có, nếu không sẽ tìm `php.exe` trong PATH; MySQL vẫn phải được cài, chạy và cấu hình riêng theo bước 2–3. Script cấp thư mục session có quyền ghi trong `%TEMP%` và phục vụ `public` tại cổng 8000. Trên hệ điều hành khác dùng lệnh PHP ở bước 4.
+
+Backend F12/F14/F16/F17/F18/F19 cung cấp 49 operation dùng action tiếng Việt. Xem [bàn giao BE/minh](docs/backend/BE-minh-handover.md) và [API Contract 2.0](docs/backend/ActionNaming-v2.md). `Learn/` và `test/` là tài liệu/script thủ công cục bộ, không thuộc bản bàn giao; các đường dẫn đến chúng trong báo cáo lịch sử không phải dependency runtime. Kết quả kiểm thử đã lưu trong `docs/testing/`. Nhánh này chưa có `composer.json`/`composer.lock` và không require vendor; Composer của `BE/luong` sẽ được review khi tích hợp, không chép từ nhánh đó trong lần bàn giao này.
 
 <a id="phat-trien-nhom"></a>
 
