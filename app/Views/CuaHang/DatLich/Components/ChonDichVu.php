@@ -4,5 +4,9 @@
     <p id="service-status" role="status"></p>
     <label class="field">Ngày chăm sóc<input type="date" id="booking-spa-date"></label>
     <p id="spa-date-error" class="error"></p>
-    <p class="hint">Khung giờ còn trống chưa được xác nhận.</p>
+    <?php if (!empty($laDemoDatLich)): ?>
+        <label class="field">Khung giờ mẫu<select id="booking-slot"></select></label>
+    <?php else: ?>
+        <p class="hint">Khung giờ còn trống chưa được xác nhận.</p>
+    <?php endif; ?>
 </section>

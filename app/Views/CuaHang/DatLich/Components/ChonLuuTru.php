@@ -5,5 +5,7 @@
     <label class="field">Loại phòng<select id="booking-room"></select></label>
     <label class="field">Gói lưu trú<select id="booking-package"></select></label>
     <p id="room-status" role="status"></p>
-    <p class="hint">Giá theo gói niêm yết. Phòng trống theo ngày chưa được xác nhận.</p>
+    <?php if (empty($laDemoDatLich)): ?>
+        <p class="hint">Giá theo gói niêm yết. Phòng trống theo ngày chưa được xác nhận.</p>
+    <?php endif; ?>
 </section>

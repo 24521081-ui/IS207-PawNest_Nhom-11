@@ -15,6 +15,10 @@ function xemTruoc(string $screen, string $role): string
 {
     return 'xem-truoc-fe.php?' . http_build_query(['man' => $screen, 'vai-tro' => $role]);
 }
+if (($_GET['demo'] ?? null) === 'dat-lich') {
+    require THU_MUC_VIEWS . '/CuaHang/DatLich/Demo.php';
+    exit;
+}
 $roles = ['VT01' => 'Khách hàng', 'VT02' => 'Lễ tân', 'VT03' => 'Chăm sóc', 'VT04' => 'Kho', 'VT05' => 'Quản lý chi nhánh', 'VT06' => 'Tổng quản lý'];
 $role = is_string($_GET['vai-tro'] ?? null) && isset($roles[$_GET['vai-tro']]) ? $_GET['vai-tro'] : 'VT06';
 $screen = is_string($_GET['man'] ?? null) ? $_GET['man'] : 'nhan-vien';

@@ -1,5 +1,6 @@
 'use strict';
 
+const isBookingDemo = source.bookingDemo === true;
 const bookingLists = {
     branches: { key: '', rows: [], status: '' },
     services: { key: '', rows: [], status: '' },
@@ -20,7 +21,7 @@ if (['spa', 'luu-tru', 'ket-hop'].includes(modeFromUrl) &&
     booking.spa = modeFromUrl !== 'luu-tru';
     booking.stay = modeFromUrl !== 'spa';
 }
-booking.slot = '';
+if (!isBookingDemo) booking.slot = '';
 
 function selectedRow(rows, field, value) {
     return rows.find(row => row[field] === value);
@@ -61,6 +62,11 @@ function readBookingList(name, path) {
     const list = { key: path, status: path ? 'loading' : '', rows: [] };
     bookingLists[name] = list;
     if (!path) return;
+    if (isBookingDemo) {
+        list.rows = bookingDemo.catalog(name, path);
+        list.status = 'ready';
+        return;
+    }
     P.api(path).then(({ data }) => {
         if (!Array.isArray(data)) throw new Error('Danh sách trả về chưa hợp lệ.');
         list.rows = data;
@@ -90,23 +96,79 @@ function selectOptions(selector, rows, field, label, current, prompt) {
 }
 
 function renderBookingPets() {
+    const pets = isBookingDemo ? bookingDemo.pets : state.pets;
     let content;
-    if (source.role !== 'VT01') content = 'Đặt lịch dành cho tài khoản khách hàng.';
-    else if (petListStatus === 'expired') content = 'Phiên đăng nhập đã hết hạn. <a class="link" href="' +
+    if (!isBookingDemo && source.role !== 'VT01') content = 'Đặt lịch dành cho tài khoản khách hàng.';
+    else if (!isBookingDemo && petListStatus === 'expired') content = 'Phiên đăng nhập đã hết hạn. <a class="link" href="' +
         esc(P.url('dang-nhap', { next: 'dat-lich', ...loginParams })) + '">Đăng nhập lại</a>';
-    else if (petListStatus === 'error') content = esc(petListError) +
+    else if (!isBookingDemo && petListStatus === 'error') content = esc(petListError) +
         ' <button type="button" class="link" data-retry="pets">Tải lại danh sách thú</button>';
-    else if (petListStatus === 'loading') content = 'Đang tải danh sách thú cưng…';
-    else content = state.pets.map(pet => `<button type="button" class="choice pet-choice ${pet.id === booking.pet ? 'active' : ''}"
+    else if (!isBookingDemo && petListStatus === 'loading') content = 'Đang tải danh sách thú cưng…';
+    else content = pets.map(pet => `<button type="button" class="choice pet-choice ${pet.id === booking.pet ? 'active' : ''}"
         data-pet="${esc(pet.id)}" aria-pressed="${pet.id === booking.pet}"><img src="${esc(P.img(pet.img))}" alt="">
         <div><b>${esc(pet.name)}</b><span>${esc([pet.species, pet.weight && pet.weight + ' kg'].filter(Boolean).join(' · '))}</span></div></button>`).join('') || 'Chưa có thú cưng. Thêm hồ sơ để chọn thú cho lịch này.';
     P.mount('#booking-pets', content);
 }
 
+function bookingPet(id) {
+    if (isBookingDemo) return bookingDemo.pets.find(item => item.id === id);
+    return petListStatus === 'ready' && state.pets.find(item => item.id === id);
+}
+
+let demoSelection;
+let savingDemo = false;
+function updateBookingDemo({ pet, branch, room, rate, service, mode, today, summary }) {
+    const validStay = booking.checkin >= today && booking.checkout > booking.checkin;
+    const validSpaDate = booking.spaDate >= today;
+    const slots = service && validSpaDate && (!booking.stay || validStay)
+        ? bookingDemo.slots(booking.spaDate, Number(service.Thoi_Luong_Phut),
+            booking.stay ? booking.checkin : '', booking.stay ? booking.checkout : '')
+        : [];
+    if (!slots.some(item => item.time === booking.slot)) booking.slot = '';
+    selectOptions('#booking-slot', slots, 'time', row => row.time, booking.slot, 'Chọn khung giờ mẫu');
+    if (booking.spa) {
+        summary.push(['Giờ chăm sóc', booking.slot]);
+        if (booking.stay && service && validSpaDate && validStay && !slots.length) {
+            $('#spa-date-error').textContent = 'Không có suất mẫu nằm trọn trong kỳ lưu trú ngày này.';
+        }
+    }
+    const problem = !pet || !branch || !mode ? 'Chọn thú cưng, loại lịch và chi nhánh.'
+        : booking.stay && (!validStay || !room || !rate) ? 'Chọn kỳ lưu trú hợp lệ, loại phòng và gói.'
+        : booking.spa && (!validSpaDate || !service || !booking.slot) ? 'Chọn dịch vụ, ngày và khung giờ chăm sóc mẫu.' : '';
+    $('#booking-demo-status').textContent = savingDemo ? 'Đang lưu yêu cầu demo…' : problem || 'Thông tin đã sẵn sàng để gửi yêu cầu demo.';
+    $('#booking-submit').disabled = Boolean(problem) || savingDemo;
+    demoSelection = problem ? null : {
+        kind: { spa: 'Grooming', 'luu-tru': 'Lưu trú', 'ket-hop': 'Kết hợp' }[mode],
+        branchId: branch.Ma_CN, branch: branch.Ten_CN, pet: pet.name,
+        stay: booking.stay, checkin: booking.checkin, checkout: booking.checkout,
+        room: room?.Ten_Loai_Phong, rate: rate?.Ten_Goi,
+        spa: booking.spa, service: service?.Ten_DV, duration: service?.Thoi_Luong_Phut,
+        spaDate: booking.spaDate, slot: booking.slot
+    };
+}
+
+async function submitBookingDemo() {
+    render();
+    if (savingDemo || !demoSelection) return;
+    const record = { ...demoSelection, id: 'DL-DEMO-' + crypto.randomUUID(), status: 'pending' };
+    savingDemo = true;
+    render();
+    try {
+        await bookingDemo.update(records => records.unshift(record));
+    } catch {
+        savingDemo = false;
+        render();
+        $('#booking-demo-status').textContent = 'Chưa lưu được lịch demo. Vui lòng thử lại.';
+        return;
+    }
+    try { sessionStorage.removeItem(bookingDraftKey); } catch { /* Lịch đã lưu trong localStorage. */ }
+    location.assign(bookingDemo.url('ket-qua', { id: record.id }));
+}
+
 function renderBooking() {
     renderBookingPets();
-    const pet = petListStatus === 'ready' && state.pets.find(item => item.id === booking.pet);
-    readBookingList('branches', source.role === 'VT01' ? 'api/chi-nhanh.php?action=danh-sach-hoat-dong' : '');
+    const pet = bookingPet(booking.pet);
+    readBookingList('branches', (isBookingDemo || source.role === 'VT01') ? 'api/chi-nhanh.php?action=danh-sach-hoat-dong' : '');
     const branches = bookingLists.branches;
     if (branches.status === 'ready' && branchFromUrl !== null) {
         const legacyName = /^\d+$/.test(branchFromUrl) ? source.branches[Number(branchFromUrl)] : undefined;
@@ -173,7 +235,8 @@ function renderBooking() {
     const roomMessages = [listMessage('rooms', 'Chưa có loại phòng phù hợp.')];
     if (roomStatuses.some(item => item.status === 'missing')) {
         const profileUrl = P.url('tai-khoan-sua-thu-cung', { id: pet.id });
-        roomMessages.push('Để chọn loại phòng có giới hạn cân nặng, hãy bổ sung cân nặng trong <a class="link" href="' +
+        if (isBookingDemo) roomMessages.push('Thú mẫu thiếu cân nặng. Hãy chọn phòng không giới hạn hoặc chọn thú mẫu có cân nặng.');
+        else roomMessages.push('Để chọn loại phòng có giới hạn cân nặng, hãy bổ sung cân nặng trong <a class="link" href="' +
             esc(profileUrl) + '">Hồ sơ thú cưng</a>.');
     }
     if (roomStatuses.some(item => item.status === 'unknown')) {
@@ -199,6 +262,7 @@ function renderBooking() {
         ['Loại phòng', room?.Ten_Loai_Phong], ['Gói lưu trú', rate && rate.Ten_Goi + ' · ' + money(rate.Don_Gia)]);
     if (booking.spa) summary.push(['Ngày chăm sóc', booking.spaDate],
         ['Grooming', service && service.Ten_DV + ' · ' + money(service.Gia_DV)]);
+    if (isBookingDemo) updateBookingDemo({ pet, branch, room, rate, service, mode, today, summary });
     P.mount('#booking-summary', summary.map(([label, value]) =>
         `<div class="row small"><span>${esc(label)}</span><b>${esc(value || 'Chưa chọn')}</b></div>`).join(''));
     P.draft();
@@ -213,7 +277,7 @@ document.addEventListener('click', event => {
         return;
     }
     if (Object.hasOwn(bookingLists, retry)) bookingLists[retry].key = '';
-    if (pet && petListStatus === 'ready' && state.pets.some(item => item.id === pet)) booking.pet = pet;
+    if (pet && bookingPet(pet)) booking.pet = pet;
     if (branch && selectedRow(bookingLists.branches.rows, 'Ma_CN', branch)) {
         if (booking.branch !== branch) {
             booking.service = '';
@@ -246,6 +310,13 @@ for (const [id, key] of [['checkin','checkin'], ['checkout','checkout'], ['servi
         }
         render();
     });
+}
+if (isBookingDemo) {
+    $('#booking-slot').addEventListener('change', event => {
+        booking.slot = event.target.value;
+        render();
+    });
+    $('#booking-submit').addEventListener('click', submitBookingDemo);
 }
 P.pageRender = renderBooking;
 render();
