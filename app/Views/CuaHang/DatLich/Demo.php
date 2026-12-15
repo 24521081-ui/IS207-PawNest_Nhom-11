@@ -18,7 +18,7 @@ function url(string $page): string { return 'index.php?' . http_build_query(['tr
     <main class="customer-page">
         <header class="container customer-heading">
             <h1><?= h($previewPages[$previewPage]) ?> · Demo Đặt lịch</h1>
-            <p class="notice">Dữ liệu mẫu · Chỉ lưu trên trình duyệt này. Giờ nhận phòng 14:00 và trả phòng 12:00 là quy ước của kịch bản demo.</p>
+            <p class="notice">Dữ liệu mẫu · Chỉ lưu trên trình duyệt này. Giờ nhận phòng 14:00 và trả phòng 12:00 là quy ước của kịch bản demo. Kịch bản dùng cọc tối đa 50.000 ₫, xác nhận cọc trước khi duyệt và mô phỏng mỗi loại phòng có một suất tại mỗi chi nhánh.</p>
             <nav class="button-row" aria-label="Các màn demo đặt lịch">
                 <?php foreach (['dat-lich', 'lich-su', 'le-tan'] as $page): ?>
                     <a class="btn outline sm" href="xem-truoc-fe.php?demo=dat-lich&amp;man=<?= h($page) ?>"<?= $previewPage === $page ? ' aria-current="page"' : '' ?>><?= h($previewPages[$page]) ?></a>

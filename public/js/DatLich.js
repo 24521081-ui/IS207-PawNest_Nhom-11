@@ -116,6 +116,8 @@ function bookingPet(id) {
 }
 
 let demoSelection;
+let appliedVoucher = '';
+let voucherMessage = '';
 let savingDemo = false;
 function updateBookingDemo({ pet, branch, room, rate, service, mode, today, summary }) {
     const validStay = booking.checkin >= today && booking.checkout > booking.checkin;
@@ -135,12 +137,21 @@ function updateBookingDemo({ pet, branch, room, rate, service, mode, today, summ
     const problem = !pet || !branch || !mode ? 'Chọn thú cưng, loại lịch và chi nhánh.'
         : booking.stay && (!validStay || !room || !rate) ? 'Chọn kỳ lưu trú hợp lệ, loại phòng và gói.'
         : booking.spa && (!validSpaDate || !service || !booking.slot) ? 'Chọn dịch vụ, ngày và khung giờ chăm sóc mẫu.' : '';
+    const nights = validStay ? (Date.parse(booking.checkout) - Date.parse(booking.checkin)) / 86400000 : 0;
+    const subtotal = (booking.spa && service ? Number(service.Gia_DV) : 0)
+        + (booking.stay && rate ? nights * Number(rate.Don_Gia) : 0);
+    const quote = bookingDemo.quote(subtotal, appliedVoucher);
+    summary.push(['Tạm tính demo', money(quote.subtotal)], ['Giảm giá demo', money(quote.discount)],
+        ['Tổng demo', money(quote.total)]);
+    $('#booking-voucher-status').textContent = voucherMessage;
+    $('#remove-booking-voucher').disabled = !appliedVoucher;
     $('#booking-demo-status').textContent = savingDemo ? 'Đang lưu yêu cầu demo…' : problem || 'Thông tin đã sẵn sàng để gửi yêu cầu demo.';
     $('#booking-submit').disabled = Boolean(problem) || savingDemo;
     demoSelection = problem ? null : {
         kind: { spa: 'Grooming', 'luu-tru': 'Lưu trú', 'ket-hop': 'Kết hợp' }[mode],
         branchId: branch.Ma_CN, branch: branch.Ten_CN, pet: pet.name,
-        stay: booking.stay, checkin: booking.checkin, checkout: booking.checkout,
+        quote, deposit: { required: Math.min(50000, quote.total), status: 'unpaid' },
+        stay: booking.stay, checkin: booking.checkin, checkout: booking.checkout, roomId: room?.Ma_Loai_Phong,
         room: room?.Ten_Loai_Phong, rate: rate?.Ten_Goi,
         spa: booking.spa, service: service?.Ten_DV, duration: service?.Thoi_Luong_Phut,
         spaDate: booking.spaDate, slot: booking.slot
@@ -312,6 +323,33 @@ for (const [id, key] of [['checkin','checkin'], ['checkout','checkout'], ['servi
     });
 }
 if (isBookingDemo) {
+    const voucherInput = $('#booking-voucher');
+    const applyVoucher = () => {
+        const code = voucherInput.value.trim().toUpperCase();
+        const voucher = bookingDemo.vouchers[code];
+        appliedVoucher = voucher?.discount ? code : '';
+        voucherMessage = voucher?.message || (code ? 'Mã voucher demo không hợp lệ.' : 'Nhập mã voucher demo.');
+        voucherInput.setAttribute('aria-invalid', String(!appliedVoucher));
+        render();
+    };
+    $('#apply-booking-voucher').addEventListener('click', applyVoucher);
+    voucherInput.addEventListener('keydown', event => {
+        if (event.key === 'Enter') {
+            event.preventDefault();
+            applyVoucher();
+        }
+    });
+    voucherInput.addEventListener('input', () => {
+        appliedVoucher = '';
+        voucherMessage = '';
+        voucherInput.removeAttribute('aria-invalid');
+        render();
+    });
+    $('#remove-booking-voucher').addEventListener('click', () => {
+        voucherInput.value = '';
+        voucherInput.dispatchEvent(new Event('input'));
+        voucherInput.focus();
+    });
     $('#booking-slot').addEventListener('change', event => {
         booking.slot = event.target.value;
         render();
