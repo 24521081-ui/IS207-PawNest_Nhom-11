@@ -14,7 +14,7 @@
 | --- | --- | --- |
 | Lương | `xac-thuc.php` | [Session, CSRF, hồ sơ và đặt lại mật khẩu](API_Auth.md#api-hiện-có) |
 | Lương | `dia-chi.php`, `thu-cung.php`, `san-pham.php`, `nhan-vien.php`, `khach-hang.php`, `quan-tri-san-pham.php` | Các mục phía dưới |
-| Lương | `gio-hang.php`, `don-hang.php`, `anh.php` | [Giỏ](#giỏ-đa-chi-nhánh-và-mua-ngay), [đơn](#đơn-mua-hàng-và-trả-hàng), [ảnh](#ảnh-thú-cưng-sản-phẩm-và-sku) |
+| Lương | `gio-hang.php`, `don-hang.php`, `anh.php` | [Giỏ](#giỏ-đa-chi-nhánh-và-mua-ngay), [đơn](#đơn-mua-hàng-và-trả-hàng), [ảnh](#ảnh-thú-cưng-sản-phẩm-và-sku), [trạng thái triển khai](integration/decisions-15-12-luong.md) |
 | Minh | `chi-nhanh.php` | [F12](backend/F12.01.01.md) |
 | Minh | `ton-kho.php` | [F14](backend/F14.md) |
 | Minh | `danh-muc-dich-vu.php`, `dich-vu.php` | [F16/F18](backend/F16_F18.md) |

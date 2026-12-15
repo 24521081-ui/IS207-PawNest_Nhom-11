@@ -107,7 +107,7 @@ Bên cạnh phía khách hàng, hệ thống dự kiến có khu vực dành cho
 
 Trên database thử mới tạo, nhóm có thể nạp [dữ liệu mẫu v3](database/08_Sample_Data_v3.sql) một lần. Hợp đồng tám action Auth và cách kiểm tra tài khoản bằng Workbench có trong [bàn giao xác thực](docs/API_Auth.md).
 
-Quên mật khẩu dùng HMAC-SHA256 trên schema hiện có và PHPMailer qua SMTP STARTTLS. Chạy `composer install` ở thư mục gốc để cài dependency theo lockfile, rồi cấu hình khóa HMAC, URL đặt lại mật khẩu và SMTP theo [hướng dẫn vận hành Auth](docs/Auth_Operations.md).
+Quên mật khẩu dùng HMAC-SHA256 và PHPMailer qua SMTP STARTTLS. Chạy `composer install` rồi sao chép `Config/mail.example.php` thành `Config/mail.local.php` nếu chưa có. Điền thông tin SMTP, khóa HMAC và URL đặt lại trên máy mình. Git bỏ qua file local. Biến môi trường ghi đè theo từng khóa. [Hướng dẫn vận hành Auth](docs/Auth_Operations.md#cấu-hình-gmail-smtp-và-chạy-php).
 
 Trên Windows có thể chạy `run.bat` tại gốc repository. Script dùng `C:\xampp\php\php.exe` nếu có, nếu không sẽ tìm `php.exe` trong PATH; MySQL vẫn phải được cài, chạy và cấu hình riêng theo bước 2–3. Script cấp thư mục session có quyền ghi trong `%TEMP%` và phục vụ `public` tại cổng 8000. Trên hệ điều hành khác dùng lệnh PHP ở bước 4.
 

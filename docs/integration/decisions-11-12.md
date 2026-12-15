@@ -4,6 +4,8 @@ Ngày cập nhật 13/12/2026. Nhánh `BE/luong`, nền `7b16000` cùng các tha
 
 Trong bảng, **TESTED** là phần đã triển khai và đã qua ca HTTP/DB ghi dưới đây. **IMPLEMENTED** là phần có code. **NOT TESTED** đánh dấu ca chưa chạy. **PENDING** là quyết định còn cần nhóm chốt hoặc phạm vi để lượt sau. **BLOCKED** là phần cần schema mới. Các mục D–F được gắn mã theo nhóm nội dung của yêu cầu.
 
+Quyết định ngày 15/12 ưu tiên khi cùng chủ đề. Các bảng dưới giữ kết quả và phạm vi ở mốc thử đã ghi. [Triển khai ngày 15/12](decisions-15-12-luong.md)
+
 ## Ma trận A–D
 
 | Mã | Trước cập nhật | Sau cập nhật | Trạng thái |

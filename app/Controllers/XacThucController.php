@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 require_once __DIR__ . '/../Core/XacThuc.php';
+require_once __DIR__ . '/../../Config/mail.php';
 require_once __DIR__ . '/../Services/GuiMailDatLaiMatKhau.php';
 
 const THOI_HAN_DAT_LAI_MAT_KHAU = 900;
@@ -149,7 +150,7 @@ function doiMatKhauCaNhan(array $body): void
 
 function layKhoaDatLaiMatKhau(): string
 {
-    $khoaBiMat = getenv('PAWNEST_RESET_SECRET') ?: '';
+    $khoaBiMat = cauHinhMail()['reset_secret'];
     if (!preg_match('/\A[0-9a-fA-F]{64}\z/', $khoaBiMat)) {
         throw new LoiXacThuc('Dịch vụ đặt lại mật khẩu chưa được cấu hình.', 503);
     }
@@ -166,7 +167,7 @@ function kyTokenDatLaiMatKhau(string $payload, array $account, string $key): str
 
 function ghiNhanLuotDatLaiMatKhau(string $scope, string $id, string $key, int $limit): bool
 {
-    $dir = getenv('PAWNEST_RESET_RATE_DIR') ?: sys_get_temp_dir() . DIRECTORY_SEPARATOR .
+    $dir = cauHinhMail()['reset_rate_dir'] ?: sys_get_temp_dir() . DIRECTORY_SEPARATOR .
         'pawnest-reset-' . hash('sha256', dirname(__DIR__, 2));
     if (!is_dir($dir) && !@mkdir($dir, 0700, true) && !is_dir($dir)) {
         throw new RuntimeException('Không tạo được nơi lưu bộ đếm gửi email.');
@@ -207,7 +208,7 @@ function yeuCauDatLaiMatKhau(array $body, ?string $expectedAccountId = null): bo
         throw new LoiXacThuc('Email không hợp lệ.', 400);
     }
     $key = layKhoaDatLaiMatKhau();
-    $url = getenv('PAWNEST_RESET_URL') ?: '';
+    $url = cauHinhMail()['reset_url'];
     $scheme = parse_url($url, PHP_URL_SCHEME);
     $localHttp = $scheme === 'http' && in_array(parse_url($url, PHP_URL_HOST), ['localhost', '127.0.0.1'], true);
     if (!filter_var($url, FILTER_VALIDATE_URL) || ($scheme !== 'https' && !$localHttp) || str_contains($url, '#')) {

@@ -4,7 +4,7 @@ Nguồn là [Core xác thực](../../../../app/Core/XacThuc.php), `XacThucContro
 
 DTO phiên có `Ma_TK`, `Email`, `Ho_Ten`, `Ma_VT`, `Ten_VT` dạng string. `SDT/Ma_KH/Ma_NV/Ma_CN` có thể null. `Ma_TK` là mã tài khoản, `Ma_KH` là chủ hồ sơ/thú, `Ma_NV` là nhân viên, `Ma_CN` là chi nhánh. Giữ hash, mật khẩu và credential stamp trong backend.
 
-Cookie `pawnest_session` dùng cookie-only, strict mode, HttpOnly, SameSite=Lax và Secure khi HTTPS. Login đổi session ID, lưu `account_id` và `credential_stamp`, cấp CSRF mới. VT01 dùng SHA-256 của hash mật khẩu. Stamp nội bộ thêm vai trò, trạng thái, phiên bản tài khoản, mã nhân viên, chi nhánh và trạng thái làm việc. `nguoiDungHienTai()` gọi `timTaiKhoanTheoMa()` để đọc lại bản ghi. Thiếu/sai stamp hoặc tài khoản mất điều kiện làm phiên bị xóa, đổi session ID và trả null. Idle TTL nghiệp vụ và cách xử lý reverse proxy vẫn theo [quyết định mở](pending-decisions.md).
+Cookie `pawnest_session` dùng cookie-only, strict mode, HttpOnly, SameSite=Lax và Secure khi HTTPS. Login đổi session ID, lưu `account_id` và `credential_stamp`, cấp CSRF mới. Stamp VT01 dùng SHA-256 của hash mật khẩu và phiên bản tài khoản. Khóa/mở tăng phiên bản để thu hồi phiên và link reset cũ. Phiên/link VT01 phát hành trước thay đổi cần lấy lại. Stamp nội bộ thêm vai trò, trạng thái, phiên bản tài khoản, mã nhân viên, chi nhánh và trạng thái làm việc. `nguoiDungHienTai()` gọi `timTaiKhoanTheoMa()` để đọc lại bản ghi. Thiếu/sai stamp hoặc tài khoản mất điều kiện làm phiên bị xóa, đổi session ID và trả null. Idle TTL nghiệp vụ và cách xử lý reverse proxy vẫn theo [quyết định mở](pending-decisions.md).
 
 | Mã | Vai trò theo `Vai_Tro` | Phạm vi của `kiemTraPhamViDuLieu()` |
 | --- | --- | --- |

@@ -604,10 +604,20 @@ try {
     require THU_MUC_VIEWS . '/Errors/LoiServer.php';
     exit;
 }
-if (($user['Ma_VT'] ?? null) === 'VT02' && empty($adminPreview)
-    && in_array($trang, ['le-tan-khach-hang', 'le-tan-chi-tiet-khach-hang'], true)) {
-    $maKhach = thamSo('khach', thamSo('id'));
-    header('Location: ' . url('van-hanh-khach-hang', $maKhach === '' ? [] : ['khach' => $maKhach]));
+$trangQuanLyThat = [
+    'le-tan-khach-hang' => 'van-hanh-khach-hang',
+    'le-tan-chi-tiet-khach-hang' => 'van-hanh-khach-hang',
+    'branch-employees' => 'van-hanh-nhan-vien',
+    'branch-accounts' => 'van-hanh-nhan-vien',
+    'branch-customers' => 'van-hanh-khach-hang',
+    'system-customers' => 'van-hanh-khach-hang',
+    'system-products' => 'van-hanh-san-pham',
+];
+if ($user !== null && empty($adminPreview) && isset($trangQuanLyThat[$trang])
+    && ($cauHinh['role'] ?? null) === $user['Ma_VT']) {
+    $trangDich = $trangQuanLyThat[$trang];
+    $maKhach = $trangDich === 'van-hanh-khach-hang' ? thamSo('khach', thamSo('id')) : '';
+    header('Location: ' . url($trangDich, $maKhach === '' ? [] : ['khach' => $maKhach]));
     exit;
 }
 $duLieuBanDau['user'] = $user !== null;

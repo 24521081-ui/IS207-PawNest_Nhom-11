@@ -27,7 +27,7 @@ Bảng [nghiệm thu phía Lương](../../../../docs/integration/luong-review/lu
 
 Áp dụng [BE-STOCK-BRANCH](business-rules.md#be-stock-branch--chính-sách-kho-chính-thức). Trạng thái từng chữ ký/DTO và Service theo biên bản nghiệm thu, tách riêng khỏi xác nhận nghiệp vụ.
 
-`branchId` trong tra cứu tồn phải là chi nhánh khách lựa chọn, được server validate; không fallback sang tổng tồn hoặc kho khác khi thiếu hàng. DTO đọc nội bộ đề xuất dưới đây có giá vốn, không xuất nguyên DTO đó ra API công khai. API FE cần chốt tên trường/kiểu/null/lỗi, gắn rõ SKU, chi nhánh và số lượng khả dụng; không tự công bố endpoint mới. Khi đặt hàng Backend phải kiểm lại theo scope và cơ chế cạnh tranh đã chốt, kết quả đọc trước chỉ là thông tin tại thời điểm đọc. Thời điểm/thời hạn giữ tồn, giỏ nhiều chi nhánh và policy hủy vẫn PENDING, không suy từ các method giữ/hủy dưới đây.
+`branchId` trong tra cứu tồn phải là chi nhánh khách lựa chọn, được server validate; không fallback sang tổng tồn hoặc kho khác khi thiếu hàng. DTO đọc nội bộ đề xuất dưới đây có giá vốn, không xuất nguyên DTO đó ra API công khai. API FE cần chốt tên trường/kiểu/null/lỗi, gắn rõ SKU, chi nhánh và số lượng khả dụng; không tự công bố endpoint mới. Khi đặt hàng Backend phải kiểm lại theo scope và cơ chế cạnh tranh đã chốt, kết quả đọc trước chỉ là thông tin tại thời điểm đọc. Giỏ nhiều chi nhánh, điều kiện giữ và hủy theo [quyết định 15/12](../../../../docs/integration/decisions-15-12-luong.md). BE Lương dùng helper tồn hiện hành và procedure Minh trong phần điều phối COD. HTTP đặt đơn chờ adapter định vị và phương thức giao đã duyệt.
 
 | Chữ ký đề xuất | Output, điều kiện, side effect và SQL |
 |---|---|

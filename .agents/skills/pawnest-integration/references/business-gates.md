@@ -5,8 +5,8 @@ Quy tắc kho chi nhánh ở mục 1 có xác nhận Minh, phía Lương chấp 
 ## 1. Mua hàng và kho
 
 - Áp dụng [BE-STOCK-BRANCH](../../pawnest-development/references/business-rules.md#be-stock-branch--chính-sách-kho-chính-thức). Khi đọc SQL, `Kho.Ma_CN UNIQUE` chỉ ràng buộc tối đa một kho; kiểm điều kiện tạo kho cùng chi nhánh trước khi triển khai.
-- Hàng 21 Excel đề xuất thêm giỏ chưa giữ tồn. Hàng 22 đề xuất nhận SKU/chi nhánh/số lượng và chưa tạo đơn khi bấm Mua ngay. Cơ chế mua ngay, thời điểm/thời hạn giữ và chính sách hủy vẫn PENDING; chốt trước khi nối giao dịch. Danh sách chi nhánh đủ tồn, khoảng cách và ưu tiên gần nhất là PROPOSED.
-- Báo cáo trước nêu sắp xếp khoảng cách giảm dần và Mua ngay ưu tiên gần nhất. Thứ tự, nguồn địa chỉ, cách đo đường đi, trường distance và tie-break là PENDING. Dữ liệu mock không xác nhận khoảng cách thật.
+- Theo quyết định 15/12, thêm giỏ chưa giữ tồn và Mua ngay chưa tạo đơn. Giỏ và Mua ngay đã nối API Lương. Tạo đơn COD giữ hàng cùng transaction theo từng chi nhánh. Hủy COD áp dụng khi chưa thực xuất và đủ điều kiện xác minh tiền.
+- Khoảng cách Haversine xếp gần đến xa. Thiếu định vị, Mua ngay chọn chi nhánh đủ hàng có tồn cao nhất và phân xử bằng mã CN. Adapter định vị và cấu hình phí của môi trường đích còn BLOCKED.
 - CT_Gio_Hang PK Ma_GH/Ma_SKU/Ma_CN, Don_Hang có một Ma_CN. Giỏ có thể biểu diễn nhiều nhánh nhưng checkout tách hay giới hạn chưa chốt; không tự tạo đơn nhiều nhánh. Sau gọi giữ/xuất/hủy phải đúng trạng thái SQL và một writer. Event dọn giỏ không giải phóng giữ chỗ của đơn.
 - POS: lễ tân lập bill, ghi thanh toán và xuất kho chi nhánh của giao dịch, không kho tổng. SP online không dùng lại bừa; chờ luồng POS_OUT/snapshot cost/trạng thái/transaction. Trả hàng ghi nhận chứng từ, chỉ nhập lại phần đủ điều kiện vào kho đơn gốc; hoàn tiền riêng. Lương đề nghị SP là writer duy nhất RETURN_IN và tính bình quân, Minh cần xác nhận sửa hướng dẫn README mâu thuẫn.
 
@@ -30,14 +30,14 @@ Dùng bảng dưới để tìm việc cần chốt theo luồng; trạng thái 
 
 | ID | Owner/consumer | Cần chốt trước khi bật ghi thật |
 |---|---|---|
-| INT-01 | Minh + Lương + FE | Checkout nhiều nhánh, chính sách giỏ, thời điểm/hạn giữ tồn, hủy đơn chưa/đã giữ hoặc đã thu tiền, retry và idempotency. |
-| INT-02 | Minh + Lương + Mỹ/Định | Tồn theo branch, branch thiếu row hoặc ngừng hoạt động, khoảng cách + địa chỉ, thứ tự và tie-break mua ngay, lỗi 409/DTO. |
+| INT-01 | Minh + Lương + FE | Định vị và phí giao để bật checkout. Đối soát, hết hạn và hoàn tiền đối với đơn online. Transaction riêng từng CN và replay COD đã thử trên fixture. |
+| INT-02 | Minh + Lương + Mỹ/Định | Chốt adapter định vị và cấu hình phí giao. Sắp xếp Haversine và fallback tồn/mã CN đã có implementation. |
 | INT-03 | Minh + Lương | POS_OUT, chi nhánh actor, snapshot cost, thứ tự thanh toán/hóa đơn, transaction/replay; SP online không cover. |
-| INT-04 | Minh + Lương | Trả hàng: SP là writer RETURN_IN theo đề xuất Lương, thời hạn/số lượng/quyền/chi nhánh tiếp nhận, hoàn tiền. |
+| INT-04 | Minh + Lương | Trả toàn đơn và quyền duyệt đã có. Còn phân loại/tiếp nhận thực tế, xác nhận writer RETURN_IN và hoàn tiền. |
 | INT-05 | Minh + Lương + FE | Voucher phạm vi/kênh/phân bổ/lượt khi hủy, kiểm khóa, DTO lỗi. |
 | INT-06 | Minh + Lương + FE | Booking: điều kiện room/pet, slot, cọc/hạn, trạng thái, combo, lịch kết hợp, lịch sử thú cưng. |
 | INT-07 | Minh + Lương + FE | Payment DTO, nguồn DH/DL/QG, đối soát/refund, callback trễ, công nợ, in bill/replay, QR, giờ/rounding. |
-| INT-08 | Lương + FE | UI hiện gửi `password_confirmation` và đăng nhập email. Dùng `identifier` khi nối UI SĐT. Trang reset, vận hành SMTP/token ở môi trường đích, refresh session/CSRF và field errors/status vẫn chờ theo luồng. |
+| INT-08 | Lương + FE | UI gửi `password_confirmation` và `identifier`. Trang reset đã nối. Vận hành SMTP môi trường đích vẫn chờ kiểm thử. |
 | INT-09 | Cả nhóm | Quyền action/role/branch chi tiết, redirect nội bộ, Design System duyệt, quyền file chung, upload/pagination/filter. |
 | INT-10 | Minh + Lương | Namespace/autoload, DTO/error code và transaction Service, báo cáo KPI/định nghĩa thời gian. |
 
@@ -49,3 +49,5 @@ Dùng bảng dưới để tìm việc cần chốt theo luồng; trạng thái 
 - VoucherService::kiemTra: giữ sáu input, SP có lock nên W trong transaction cha; đề xuất output Ma_Voucher/Pham_Vi_Ap_Dung/Giam decimal-string, đọc OUT cùng PDO.
 
 Bảng phán định từng method ở [nghiệm thu phía Lương](../../../../docs/integration/luong-review/luong-backend-skill-acceptance.md). Chữ ký proposal giữ tại [Backend Service](../../pawnest-development/references/service-contract.md). Sáu DISCUSS đã ghi: giuDonHang, huyDonVaGiaiPhongTon, datCoc, conLai, hoanTien, xuLyHuy. Bốn proposal bổ sung từ Excel: lịch sử dịch vụ thú, xuatPOS, xacNhanQuyenGop, demTheoChiNhanh; chưa là implementation.
+
+[Quyết định triển khai 15/12](../../../../docs/integration/decisions-15-12-luong.md) áp dụng cho các luồng trong phạm vi Lương.

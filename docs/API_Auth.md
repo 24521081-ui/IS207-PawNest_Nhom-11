@@ -11,11 +11,11 @@ Base path `/api/xac-thuc.php?action=...`. Request dùng JSON object. Mọi trư�
 | Action và method | Request bắt buộc | Kết quả thành công | Lỗi đặc thù và liên kết UI |
 |---|---|---|---|
 | POST dang-ky | name, email, phone, password, password_confirmation | 201. data là Ma_TK, Ma_KH, Ma_VT (VT01). | 400 sai kiểu/format/confirm, 409 trùng email hoặc SĐT. Form JS gửi `password_confirmation` và kiểm khớp trước khi submit. |
-| POST dang-nhap | identifier + password, hoặc email + password để tương thích. identifier ưu tiên nếu có cả hai. | 200. data là hồ sơ. Cookie và CSRF đổi khi login. | 400 dữ liệu không hợp lệ, 401 sai thông tin, 403 tài khoản không đủ trạng thái. UI hiện có input type=email, muốn dùng SĐT cần FE nối identifier. |
+| POST dang-nhap | identifier + password, hoặc email + password để tương thích. identifier ưu tiên nếu có cả hai. | 200. data là hồ sơ. Cookie và CSRF đổi khi login. | 400 dữ liệu không hợp lệ, 401 sai thông tin, 403 tài khoản không đủ trạng thái. UI đăng nhập gửi `identifier` và nhận email hoặc SĐT. |
 | POST dang-xuat | Có thể bỏ body. Cần đã đăng nhập. | 200. data null và csrf_token null. | 401 nếu session không hợp lệ sau kiểm CSRF. UI gọi từ menu tài khoản. |
 | GET thong-tin-ca-nhan | Cookie phiên nếu có. | 200. Hồ sơ hiện tại. | 401 cho khách, envelope vẫn có csrf_token dùng bootstrap. Layout hiện nhúng trạng thái, chưa cần API mỗi lần mở trang. |
-| POST quen-mat-khau | email | 200. data null, thông báo tiếp nhận chung. Khi dịch vụ sẵn sàng, email lạ, tài khoản khóa hoặc vượt quota nhận cùng thông báo. | 400 email lỗi. 503 khi thiếu khóa, thiết lập mail không hợp lệ, kết nối/STARTTLS/xác thực SMTP lỗi hoặc SMTP từ chối thư. UI hiện chưa có form gửi thật. |
-| POST dat-lai-mat-khau | token, password, password_confirmation | 200. data null. Yêu cầu đăng nhập bằng mật khẩu mới. | 400 confirm sai hoặc token hỏng/hết hạn/đã mất hiệu lực, 503 thiếu khóa với token đúng cấu trúc. UI nhận fragment còn thiếu. |
+| POST quen-mat-khau | email | 200. data null, thông báo tiếp nhận chung. Khi dịch vụ sẵn sàng, email lạ, tài khoản khóa hoặc vượt quota nhận cùng thông báo. | 400 email lỗi. 503 khi thiếu khóa, thiết lập mail không hợp lệ, kết nối/STARTTLS/xác thực SMTP lỗi hoặc SMTP từ chối thư. Trang `quen-mat-khau` gọi API này. |
+| POST dat-lai-mat-khau | token, password, password_confirmation | 200. data null. Yêu cầu đăng nhập bằng mật khẩu mới. | 400 confirm sai hoặc token hỏng/hết hạn/đã mất hiệu lực, 503 thiếu khóa với token đúng cấu trúc. Trang `dat-lai-mat-khau` đọc token từ fragment rồi xóa fragment khỏi URL. |
 | POST cap-nhat-ho-so | name, email, phone | 200. `data` là hồ sơ đã lưu, cùng kiểu với `thong-tin-ca-nhan`. | 400 dữ liệu sai hoặc trường ngoài hợp đồng, 401 phiên không hợp lệ, 403 sai CSRF/quyền hoặc thiếu hồ sơ liên kết, 409 trùng email/SĐT. |
 | POST doi-mat-khau | current_password, password, password_confirmation | 200. `data` và `csrf_token` là `null`. Đăng nhập lại bằng mật khẩu mới. | 400 mật khẩu hiện tại sai, dữ liệu sai hoặc trường ngoài hợp đồng, 401 phiên không hợp lệ, 403 sai CSRF. |
 
@@ -99,7 +99,7 @@ Envelope hiện có `success:boolean`, `message:string`, `data: object|null`, `c
 
 ## Tích hợp và vận hành Auth
 
-Layout nhúng danh tính; khi client cần GET thong-tin-ca-nhan độc lập, xem [bootstrap khi 401 và xử lý lỗi](../.agents/skills/pawnest-integration/references/transport-auth.md#papi-session-và-csrf). Đăng ký từ UI gửi đủ trường xác nhận. UI đăng nhập hiện dùng input email. API hỗ trợ SĐT qua `identifier`. Reset qua Postman dùng token lấy từ fragment `#token=…` trong thư. Trang giao diện nhận fragment vẫn chờ.
+Layout nhúng danh tính; khi client cần GET thong-tin-ca-nhan độc lập, xem [bootstrap khi 401 và xử lý lỗi](../.agents/skills/pawnest-integration/references/transport-auth.md#papi-session-và-csrf). Đăng ký từ UI gửi đủ trường xác nhận. Đăng nhập qua UI gửi `identifier`. Khi thử reset qua Postman, lấy token từ fragment `#token=…` trong thư. Giao diện đọc fragment và xóa khỏi URL trước khi gửi POST.
 
 Forgot trả 200 với thông báo `Nếu tài khoản đủ điều kiện, bạn sẽ nhận được email hướng dẫn đặt lại mật khẩu.` Kết quả 200 biểu thị yêu cầu đã được xử lý theo điều kiện và quota. Việc thư vào inbox cần kiểm riêng. Request lỗi SMTP trả 503 với `success: false`, `data: null` và thông báo dịch vụ chung. Khách tiếp tục dùng cookie và CSRF theo envelope hiện có.
 
@@ -175,3 +175,7 @@ Chạy qua HTTP với các PHP worker và cookie jar độc lập, MySQL 8.4.11 
 | Sau reset | Hai phiên cũ gọi me trả 401; mật khẩu cũ trả 401; mật khẩu mới trả 200 | Pass |
 | Hồi quy phân quyền và logout | VT01 mở trang tài khoản được 200, đổi sang VT02 nhận 403; logout trả 200 rồi me trả 401 | Pass |
 | Gửi tới hộp thư thật và hoàn tất qua UI | Chờ cấu hình relay thật, trang nhận liên kết và trường confirm của Frontend | Not Tested |
+
+## Thu hồi phiên khi khóa hoặc mở khóa khách
+
+Stamp VT01 gồm hash mật khẩu và `Tai_Khoan.Ngay_Cap_Nhat`. Đổi trạng thái đẩy phiên bản tiến lên kể cả khi khóa rồi mở trong cùng giây. Token reset của cả sáu vai trò ký kèm stamp. Phiên và link reset VT01 phát hành trước lần triển khai cần lấy lại. Chỉnh thông tin liên hệ VT01 giữ phiên bản. Thay đổi email làm link reset cũ hết hiệu lực. [Phân quyền](PhanQuyen.md#api-đọc-khách-hàng-trong-vận-hành)

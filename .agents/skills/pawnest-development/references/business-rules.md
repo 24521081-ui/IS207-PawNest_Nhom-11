@@ -9,7 +9,7 @@ Các dòng BR01–BR22 là mô tả nguồn hiện tại, **PENDING** thống nh
 - PawNest không có kho tổng; mỗi chi nhánh có một kho riêng. Không triển khai điều chuyển hàng giữa các kho.
 - Bán hàng online dùng tồn tại chi nhánh khách hàng lựa chọn. Tồn khả dụng xác định theo cặp SKU và chi nhánh; không cộng gộp tồn các chi nhánh để phục vụ đặt hàng.
 - Frontend hiển thị số lượng tồn khả dụng cụ thể do Backend cung cấp cho SKU tại chi nhánh đã chọn. Backend kiểm tra lại tồn khả dụng khi thực hiện đặt hàng và quyết định kết quả tồn kho cuối cùng; Frontend không có quyền quyết định kết quả đó.
-- Giỏ hàng nhiều chi nhánh, thời điểm giữ tồn, thời hạn giữ tồn và chính sách hủy đơn vẫn **PENDING** tại [quyết định mở](pending-decisions.md). Hành vi giữ/hủy hiện có trong SQL không tự chốt các chính sách này.
+- Áp dụng [quyết định 15/12](../../../../docs/integration/decisions-15-12-luong.md) cho giỏ đa CN, tồn khi đặt và hủy trước xuất. Khoảng cách Haversine cần adapter được duyệt. Mua ngay thiếu khoảng cách chọn tồn khả dụng cao nhất, hòa theo mã CN. Đặt COD dùng transaction riêng với mỗi CN. Ghi thật chờ định vị và phương thức giao đã duyệt.
 
 ## Quy tắc quan sát từ code/SQL
 
@@ -17,7 +17,7 @@ Các dòng BR01–BR22 là mô tả nguồn hiện tại, **PENDING** thống nh
 | --- | --- | --- | --- |
 | BR01 | Tự đăng ký cấp VT01, hash mật khẩu; login kiểm tra trạng thái; khách/nhân viên cùng Tai_Khoan nhưng hồ sơ riêng | XacThucController.php; Models/TaiKhoan.php; SQL 01 Tai_Khoan/Khach_Hang/Nhan_Vien/Vai_Tro | Auth thực tế / Lương |
 | BR02 | Phạm vi khách Ma_KH, nhân viên Ma_CN; tổng quản lý vẫn qua quyền chức năng; không dùng request khai role | Core/XacThuc.php yeuCauVaiTro/kiemTraPhamViDuLieu; authentication.md | Auth và từng Service / Lương + consumer |
-| BR03 | Khách có tối đa một địa chỉ mặc định theo generated UNIQUE; không tự đổi cơ chế xóa hồ sơ có FK | 01 Dia_Chi_KH, Khach_Hang, Nhan_Vien, Thu_Cung | Tài khoản/khách/địa chỉ/nhân viên/thú cưng / Lương |
+| BR03 | Khách tự đặt hoặc bỏ mặc định. Checkout gợi ý mặc định trước, sau đó đối chiếu địa chỉ đơn online gần nhất và chỉ gợi ý khi khớp duy nhất | 01 Dia_Chi_KH, Khach_Hang, Nhan_Vien, Thu_Cung | Tài khoản/khách/địa chỉ/nhân viên/thú cưng / Lương |
 | BR04 | Mỗi chi nhánh có kho UNIQUE Ma_CN; tồn khả dụng=tồn thực tế-giữ chỗ và không âm | 01 Chi_Nhanh/Kho/Ton_Kho; 04 sp_bien_dong_ton | ChiNhanhService/KhoService / Minh |
 | BR05 | Nhập/kiểm kê/hao hụt phải theo chứng từ, trạng thái và lock; lịch sử biến động không sửa/xóa | 01 Phieu_NH/CT_PNH/Phieu_Kiem_Ke/CT_Kiem_Ke/Hao_Hut_Vat_Tu/Bien_Dong_TK; 03 trg_bien_dong_tk_update/delete; 04 sp_xac_nhan_* | KhoService / Minh |
 | BR06 | Sản phẩm phân biệt Bán Hàng/Vật Tư/Cả Hai, SKU có giá bán/trạng thái; server lấy giá thật, không total demo | 01 San_Pham/Phien_Ban_SP/Danh_Muc_San_Pham | SanPhamService / Lương; giá vốn / Minh |

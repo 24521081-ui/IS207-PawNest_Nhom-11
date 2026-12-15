@@ -1,6 +1,8 @@
 # Cấu hình và thông tin bảo mật
 /Config/database.local.php
 /config/database.local.php
+/Config/mail.local.php
+/config/mail.local.php
 .env
 .env.*
 !.env.example

@@ -1,8 +1,8 @@
 # Vận hành email đặt lại mật khẩu PawNest
 
-Service [GuiMailDatLaiMatKhau.php](../app/Services/GuiMailDatLaiMatKhau.php) nạp PHPMailer từ Composer và gửi thư tiếng Việt qua SMTP xác thực, STARTTLS và UTF-8. Thư chứa liên kết `#token=…` có hạn 900 giây. HMAC-SHA256 vẫn ràng buộc tài khoản, email và hash mật khẩu hiện tại. Đặt lại thành công làm mất hiệu lực các liên kết và phiên đăng nhập gắn với hash cũ.
+Service [GuiMailDatLaiMatKhau.php](../app/Services/GuiMailDatLaiMatKhau.php) nạp PHPMailer từ Composer và gửi thư tiếng Việt qua SMTP xác thực, STARTTLS và UTF-8. Thư chứa liên kết `#token=…` có hạn 900 giây. HMAC-SHA256 ràng buộc tài khoản, email, hash mật khẩu và credential stamp. Trang đặt lại đọc token từ fragment rồi xóa fragment khỏi URL. Đặt lại thành công làm mất hiệu lực các liên kết và phiên đăng nhập gắn với hash cũ.
 
-Backend kiểm cấu hình trước khi gọi SMTP. Với yêu cầu trong quota IP, ứng dụng xác thực SMTP trước khi tra tài khoản. Lỗi kết nối, TLS hoặc xác thực trả 503 chung. Khi gửi thư, lỗi SMTP cũng trả 503 chung và chỉ ghi nhóm lỗi vào log. Nếu máy chủ SMTP từ chối ở lệnh gửi dành riêng cho người nhận, mã 503 của lần gửi đó vẫn có thể khác mã 200 của một yêu cầu không cần gửi thư. Giới hạn vẫn là 5 yêu cầu/IP và 1 lần gửi/tài khoản trong 15 phút. Lần gửi bị từ chối vẫn tính lượt tài khoản. Các PHP worker cùng ứng dụng dùng chung khóa HMAC và thư mục quota. Nếu cần ghi đè thư mục mặc định dưới thư mục tạm của hệ điều hành, đặt `PAWNEST_RESET_RATE_DIR` thành đường dẫn riêng, có quyền ghi và nằm ngoài `public/`.
+Backend kiểm cấu hình trước khi gọi SMTP. Với yêu cầu trong quota IP, ứng dụng xác thực SMTP trước khi tra tài khoản. Lỗi kết nối, TLS hoặc xác thực trả 503 chung. Khi gửi thư, lỗi SMTP cũng trả 503 chung và chỉ ghi nhóm lỗi vào log. Nếu máy chủ SMTP từ chối ở lệnh gửi dành riêng cho người nhận, mã 503 của lần gửi đó vẫn có thể khác mã 200 của một yêu cầu không cần gửi thư. Giới hạn vẫn là 5 yêu cầu/IP và 1 lần gửi/tài khoản trong 15 phút. Lần gửi bị từ chối vẫn tính lượt tài khoản. Các PHP worker cùng ứng dụng dùng chung khóa HMAC và thư mục quota. Nếu cần ghi đè thư mục mặc định dưới thư mục tạm của hệ điều hành, dùng `reset_rate_dir` hoặc `PAWNEST_RESET_RATE_DIR` với đường dẫn ghi được nằm ngoài `public/`.
 
 ## Cài phụ thuộc trên Windows
 
@@ -12,42 +12,48 @@ Backend kiểm cấu hình trước khi gọi SMTP. Với yêu cầu trong quota
 
 ## Cấu hình Gmail SMTP và chạy PHP
 
-1. Bật Xác minh 2 bước trên tài khoản Gmail PawNest và tạo Google App Password riêng cho ứng dụng. Gmail dùng cổng 587 với STARTTLS. [Google App Password](https://support.google.com/accounts/answer/185833) · [Gmail SMTP](https://developers.google.com/workspace/gmail/imap/imap-smtp).
-2. Dùng `Config/database.local.php` hoặc các biến môi trường DB hiện có để trỏ vào MySQL thử đã chuẩn bị. Trong cùng cửa sổ PowerShell, đặt biến SMTP như bên dưới. Nhập địa chỉ Gmail PawNest và App Password trực tiếp tại máy. Dùng địa chỉ Gmail xác thực làm From. Nếu cần địa chỉ khác, dùng alias đã được cấu hình gửi trong Gmail.
+1. Bật Xác minh 2 bước trên tài khoản Gmail gửi thư và tạo App Password cho PawNest nếu tài khoản hỗ trợ. Dùng Gmail SMTP qua STARTTLS trên cổng 587. [Google App Password](https://support.google.com/accounts/answer/185833) · [Gmail SMTP](https://developers.google.com/workspace/gmail/imap/imap-smtp).
+2. Từ gốc repo, tạo file local một lần và kiểm tra Git bỏ qua file đó.
 
    ```powershell
-   $env:PAWNEST_SMTP_HOST = 'smtp.gmail.com'
-   $env:PAWNEST_SMTP_PORT = '587'
-   $env:PAWNEST_SMTP_ENCRYPTION = 'starttls'
-   $env:PAWNEST_SMTP_USERNAME = Read-Host 'Địa chỉ Gmail PawNest'
-   $gmailAppPassword = Read-Host 'Google App Password' -AsSecureString
-   $gmailCredential = [pscredential]::new($env:PAWNEST_SMTP_USERNAME, $gmailAppPassword)
-   $env:PAWNEST_SMTP_PASSWORD = $gmailCredential.GetNetworkCredential().Password -replace '\s', ''
-   Remove-Variable gmailAppPassword, gmailCredential
-   $env:PAWNEST_MAIL_FROM = $env:PAWNEST_SMTP_USERNAME
-
-   if (-not $env:PAWNEST_RESET_SECRET) {
-       $env:PAWNEST_RESET_SECRET = php -r 'echo bin2hex(random_bytes(32));'
+   if (-not (Test-Path -LiteralPath 'Config/mail.local.php')) {
+       Copy-Item -LiteralPath 'Config/mail.example.php' -Destination 'Config/mail.local.php'
    }
-   $env:PAWNEST_RESET_URL = 'http://localhost:8000/'
+   git check-ignore -v -- Config/mail.local.php
    ```
 
-   URL loopback trong ví dụ dùng để kiểm fragment và Postman trên máy thử. Khi vận hành, đặt `PAWNEST_RESET_URL` thành URL HTTPS của trang nhận fragment do Frontend cung cấp, bỏ phần fragment. Dùng cùng khóa HMAC 64 ký tự hex trên các worker. Thay khóa làm các liên kết đã phát mất hiệu lực.
-3. Khởi động PHP từ cửa sổ vừa đặt biến môi trường.
+3. Mở `Config/mail.local.php` trong editor. Điền Gmail vào `username` và `from`, điền App Password vào `password` sau khi bỏ khoảng trắng hiển thị. Có thể đặt `from` là alias đã được cấp quyền gửi. Giữ khóa HMAC đang dùng khi chuyển cấu hình để các link cũ tiếp tục hợp lệ. Nếu chưa có khóa, chạy lệnh sau một lần trên máy mình rồi lưu kết quả vào `reset_secret`.
 
    ```powershell
-   php -d display_errors=0 -S localhost:8000 -t public
+   php -r 'echo bin2hex(random_bytes(32)), PHP_EOL;'
    ```
 
-   Nếu PHP thiếu quyền ghi phiên, tạo thư mục riêng rồi chỉ định lúc chạy.
+   Giữ Gmail, App Password và khóa HMAC trong file local đã được Git bỏ qua hoặc hệ thống quản lý bí mật của môi trường triển khai. `mail.example.php` chỉ chứa giá trị mẫu. Các worker cùng môi trường phải dùng cùng khóa HMAC. Thay khóa làm link đã phát mất hiệu lực.
+4. Đặt `reset_url` thành URL đầy đủ của route đặt lại mật khẩu. Ví dụ dùng `http://localhost:8000/index.php?trang=dat-lai-mat-khau` khi PHP chạy trên cổng 8000. Môi trường triển khai dùng URL HTTPS tương ứng, gồm thư mục gốc nếu triển khai trong thư mục con. Bỏ fragment khỏi cấu hình vì Backend nối `#token=…` khi tạo thư.
 
-   ```powershell
-   $sessions = Join-Path $env:TEMP 'PawNest-local-sessions'
-   New-Item -ItemType Directory -Force -Path $sessions | Out-Null
-   php -d display_errors=0 -d "session.save_path=$sessions" -S localhost:8000 -t public
-   ```
+`Config/mail.php` ưu tiên biến môi trường **theo từng khóa** nếu biến đã được đặt, kể cả chuỗi rỗng. Khóa thiếu trong môi trường lấy từ `Config/mail.local.php`. Nếu PowerShell còn `PAWNEST_RESET_URL` từ hướng dẫn cũ, cập nhật hoặc gỡ biến đó để URL local có hiệu lực. Các biến đang dùng ở môi trường triển khai vẫn được hỗ trợ.
 
-   Khởi động lại PHP sau khi đổi biến môi trường. Khi gặp lỗi kết nối, kiểm tra kết quả `Test-NetConnection smtp.gmail.com -Port 587`, thiết lập CA của OpenSSL và App Password trên máy. Giữ xác minh chứng chỉ TLS và chế độ debug SMTP mặc định của ứng dụng. Giữ App Password, khóa HMAC và token ngoài log, URL truy vấn và dữ liệu chia sẻ.
+| Khóa file local | Biến môi trường |
+|---|---|
+| `host`, `port`, `encryption` | `PAWNEST_SMTP_HOST`, `PAWNEST_SMTP_PORT`, `PAWNEST_SMTP_ENCRYPTION` |
+| `username`, `password`, `from` | `PAWNEST_SMTP_USERNAME`, `PAWNEST_SMTP_PASSWORD`, `PAWNEST_MAIL_FROM` |
+| `reset_secret`, `reset_url`, `reset_rate_dir` | `PAWNEST_RESET_SECRET`, `PAWNEST_RESET_URL`, `PAWNEST_RESET_RATE_DIR` |
+
+Khởi động bằng lệnh dưới từ bất kỳ cửa sổ PowerShell nào mở ở gốc repo. Giữ document root là `public`. Cấu hình lưu trên đĩa được đọc lại khi chạy server mới.
+
+```powershell
+php -d display_errors=0 -S localhost:8000 -t public
+```
+
+Nếu PHP thiếu quyền ghi phiên, chỉ định thư mục phiên thử.
+
+```powershell
+$sessions = Join-Path $env:TEMP 'PawNest-local-sessions'
+New-Item -ItemType Directory -Force -Path $sessions | Out-Null
+php -d display_errors=0 -d "session.save_path=$sessions" -S localhost:8000 -t public
+```
+
+Khi gặp lỗi kết nối, kiểm tra cổng bằng `Test-NetConnection smtp.gmail.com -Port 587`, thiết lập CA của OpenSSL và App Password trên máy. Giữ xác minh TLS và chế độ debug SMTP mặc định. Gọi route `dat-lai-mat-khau` trên cùng hostname với cấu hình để kiểm tra trang nhận token trước khi thử gửi thư.
 
 ## Kiểm thử với Postman
 
@@ -56,10 +62,14 @@ Dùng `/api/xac-thuc.php` và action tiếng Việt trong Collection. Giữ meth
 Dùng Collection Auth hiện tại trong workspace Postman. Chỉnh base URL thành `http://localhost:8000` và giữ cookie jar cho hostname này. Repo không chứa bản export Collection. Nếu thiếu request ở workspace, tạo từ method, action và body trong [hợp đồng API Auth](API_Auth.md#api-hiện-có). Dùng một tài khoản trong MySQL thử có địa chỉ trùng với hộp thư đã xác nhận được phép nhận.
 
 1. Gọi `GET /api/xac-thuc.php?action=thong-tin-ca-nhan` khi chưa đăng nhập. Dùng `csrf_token` từ phản hồi 401 làm header `X-CSRF-Token` cho các POST cùng cookie. Khi login đổi phiên, dùng CSRF mới. Các request có body dùng `Content-Type: application/json`.
-2. Kiểm thiếu cấu hình bằng cách tạm bỏ một biến SMTP rồi khởi động PHP. Kiểm cấu hình không hợp lệ bằng cách đặt cổng thành `65536` rồi khởi động lại. Gọi `POST /api/xac-thuc.php?action=quen-mat-khau` với email kiểm thử và kiểm 503, `success: false`, thông báo chung. Khôi phục cấu hình đúng và khởi động lại. Dùng môi trường thử hoặc quota thử riêng để tránh số lượt cũ ảnh hưởng lần gửi thật.
+2. Trên môi trường thử, đặt `PAWNEST_SMTP_PORT` thành `65536` để kiểm cấu hình môi trường ghi đè local. Khởi động PHP và gọi `POST /api/xac-thuc.php?action=quen-mat-khau` với email kiểm thử. Kỳ vọng HTTP 503, `success: false` và thông báo chung. Gỡ biến thử, khởi động lại PHP chỉ với file local và tiếp tục kiểm gửi thư. Dùng thư mục quota thử riêng nếu cần tránh số lượt cũ.
 3. Đăng nhập bằng mật khẩu cũ và giữ một phiên riêng để kiểm thu hồi. Ở phiên khách, gọi `POST /api/xac-thuc.php?action=quen-mat-khau` với body `{"email":"<địa chỉ đã xác nhận>"}`. Kiểm 200 và email trong inbox hoặc Spam. Kiểm người gửi PawNest, nội dung tiếng Việt, hạn 15 phút và phần `#token=` của URL. Sao chép riêng giá trị sau `#token=` vào Postman Vault hoặc giữ cục bộ. [Postman Vault](https://learning.postman.com/docs/use/postman-vault/use-vault-secrets).
 4. Với cookie và CSRF của phiên khách, gọi `POST /api/xac-thuc.php?action=dat-lai-mat-khau` với `token`, `password` mới và `password_confirmation` trùng nhau. Kiểm 200. Gửi lại body với cùng token và kiểm 400. Gọi GET `/api/xac-thuc.php?action=thong-tin-ca-nhan` bằng cookie đã đăng nhập trước lúc reset và kiểm 401. Gọi POST `/api/xac-thuc.php?action=dang-nhap` với mật khẩu cũ để kiểm 401, rồi dùng mật khẩu mới để kiểm 200.
 5. Xin một liên kết mới sau khi qua giới hạn 1 lần gửi/tài khoản trong 15 phút. Để liên kết mới hết hạn ít nhất 15 phút mà chưa dùng rồi gửi reset. Kiểm 400. Kiểm thêm `dang-ky`, `dang-nhap` bằng email/SĐT, `thong-tin-ca-nhan`, `dang-xuat`, CSRF sai và email lạ. Với email lạ, chỉ dùng địa chỉ thử không thuộc khách hàng.
+
+## Nghiệm thu cấu hình local ngày 15/12/2026
+
+Kiểm thử với PHPMailer STARTTLS, SMTP giả lập và MySQL fixture trên loopback. Hai lần khởi động PHP đọc SMTP và HMAC từ `mail.local.php` mà không cần biến môi trường mail. Lần đầu gửi link có đúng route nhận token. Lần hai xác thực được link đã phát, chặn dùng lại và cho đăng nhập bằng mật khẩu mới. Cả hai lần gửi thư đều được SMTP giả lập nhận. Ca biến môi trường ghi đè, mật khẩu môi trường rỗng và cấu hình chỉ dùng biến môi trường đều đạt. File local trả 404 dưới document root `public`. Ca Gmail thật cần thông tin xác thực của môi trường đích.
 
 ## Nghiệm thu Backend ngày 11/12/2026
 

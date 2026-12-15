@@ -89,7 +89,7 @@ Use Case **Xem danh sách tài khoản khách hàng** ghi rõ quyền đọc cho
 
 Backend dùng `yeuCauVaiTro()` và yêu cầu hồ sơ nhân viên, cùng CN không `null` cho vai trò giới hạn. `Ma_CN` trong query chỉ được dùng để thu hẹp danh sách. Điều kiện `EXISTS` trên `Don_Hang` hoặc `Dat_Lich` cùng `Ma_KH`/`Ma_CN` kiểm phạm vi trong chính truy vấn danh sách và chi tiết. Từ chối đoán mã khách ngoài CN bằng `404` khi gọi detail. Lễ tân không lọc theo liên kết tài khoản hoặc tìm theo email. [API khách hàng](API.md#quản-lý-khách-hàng-vận-hành)
 
-Khách online chỉ được ghi địa chỉ hồ sơ và ghi chú qua API vận hành. Khóa/mở khách đã có API. Phần audit vẫn PENDING. Phạm vi khách chưa phát sinh giao dịch, liên kết hồ sơ và quyền đọc dữ liệu liên quan trong màn quản trị chờ `BE-AUTH-SCOPE`. [Quyết định 11–12/12](integration/decisions-11-12.md)
+Khách online chỉ được ghi địa chỉ hồ sơ và ghi chú qua API vận hành. Khóa/mở khách đã có API. Phần audit vẫn PENDING. Phạm vi khách chưa phát sinh giao dịch, liên kết hồ sơ và quyền đọc dữ liệu liên quan trong màn quản trị chờ `BE-AUTH-SCOPE`. [Quyết định 15/12](integration/decisions-15-12-luong.md)
 
 ## API quản trị danh mục, sản phẩm và SKU
 

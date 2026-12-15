@@ -20,11 +20,11 @@ const result = await P.api('api/xac-thuc.php?action=dang-nhap', {
 
 | Chủ đề | Cách xử lý |
 |---|---|
-| Bootstrap và phiên | Layout cấp `pawnest-data.csrfToken` từ `layCsrfToken()`. Login đổi phiên/token, logout hủy phiên. Postman giữ cookie jar cùng hostname và đọc `csrf_token` ở JSON 401 của GET `/api/xac-thuc.php?action=thong-tin-ca-nhan`, gửi POST với `X-CSRF-Token`, rồi lấy token mới từ login. `P.api()` chỉ cập nhật token khi thành công. Cơ chế refresh tự động còn PENDING. |
+| Bootstrap và phiên | Layout cấp `pawnest-data.csrfToken` từ `layCsrfToken()`. Login đổi phiên/token, logout hủy phiên. Postman giữ cookie jar cùng hostname và đọc `csrf_token` ở JSON 401 của GET `/api/xac-thuc.php?action=thong-tin-ca-nhan`, gửi POST với `X-CSRF-Token`, rồi lấy token mới từ login. `P.api()` cập nhật token khi JSON trả token mới, kể cả trên phản hồi lỗi. Không tự gửi lại POST. Màn bảo vệ chuyển người dùng về đăng nhập khi 401. |
 | Phương thức và query | Auth dùng GET/POST. PUT/PATCH/DELETE chỉ dùng khi contract và server có hỗ trợ; caller dựng query theo API, có thể dùng URLSearchParams. |
 | FormData, abort | Helper hiện nhận JSON, chưa hỗ trợ FormData trực tiếp hoặc `signal`. Auth chuyển form thành object; chốt helper với editor nếu API mới cần upload hoặc hủy. |
 | Retry | Với timeout hoặc hết phiên, xác minh trạng thái/request key trước khi gửi lại giao dịch ghi. Chống double submit chỉ hỗ trợ UX. |
-| Quên/reset | API dùng POST `quen-mat-khau` và POST `dat-lai-mat-khau` tại `/api/xac-thuc.php`. Landing UI còn PENDING. Hiển thị thông báo tiếp nhận chung; trang nhận link chỉ giữ fragment `#token=…` trong bộ nhớ, dọn khỏi thanh địa chỉ rồi gửi POST có cookie/CSRF. Giữ token/mật khẩu ngoài query, storage, log, analytics và widget bên thứ ba. Tra [vận hành reset](../../pawnest-development/references/auth-operations.md) cho hạn và cấu hình. |
+| Quên/reset | API dùng POST `quen-mat-khau` và POST `dat-lai-mat-khau` tại `/api/xac-thuc.php`. Landing UI đã dùng hai action này. Hiển thị thông báo tiếp nhận chung; trang nhận link chỉ giữ fragment `#token=…` trong bộ nhớ, dọn khỏi thanh địa chỉ rồi gửi POST có cookie/CSRF. Giữ token/mật khẩu ngoài query, storage, log, analytics và widget bên thứ ba. Tra [vận hành reset](../../pawnest-development/references/auth-operations.md) cho hạn và cấu hình. |
 
 ## Quy ước dữ liệu mới cần giữ nhất quán
 
@@ -36,3 +36,5 @@ const result = await P.api('api/xac-thuc.php?action=dang-nhap', {
 ## Phạm vi dữ liệu tại biên
 
 Backend dùng [guard và scope](../../pawnest-development/references/authentication.md) trên danh tính và bản ghi thật; ghi quyền theo action/role/chi nhánh/chủ trong contract và test cả truy cập sai ID. FE map quyền từ kết quả server để điều khiển UI. DTO khách loại hash, token nhạy cảm, CCCD, lương và giá vốn. Guest/POS không có Ma_KH cần hợp đồng riêng.
+
+Upload dùng `P.api(path, {method:'POST', body: formData})`. Trình duyệt tự tạo Content-Type và boundary. [Hợp đồng ảnh](../../../../docs/API.md#ảnh-thú-cưng-sản-phẩm-và-sku).

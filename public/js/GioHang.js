@@ -7,7 +7,7 @@ async function writeCart(id, action, delta = 0) {
     if (cartBusy || !item) return;
     const body = { sku_id: item.sku, branch_id: item.branch, version: item.version };
     if (action === 'cap-nhat') {
-        const quantity = item.qty + delta;
+        const quantity = delta < 0 ? Math.min(item.qty + delta, item.product.limit) : item.qty + delta;
         if (quantity < 1 || quantity > item.product.limit) return;
         body.quantity = quantity;
     }
@@ -58,7 +58,7 @@ function renderCart() {
         row.querySelector('[data-price]').textContent = product ? money(product.price) : 'Chưa có giá';
         row.querySelector('[data-quantity]').textContent = item.qty;
         row.querySelector('[data-qty="1"]').disabled = cartBusy || item.qty >= (product?.limit ?? 0);
-        row.querySelector('[data-qty="-1"]').disabled = cartBusy || !item.onSale || item.qty <= 1;
+        row.querySelector('[data-qty="-1"]').disabled = cartBusy || item.qty <= 1 || !product?.limit;
         row.querySelectorAll('[data-remove]').forEach(button => { button.disabled = cartBusy; });
         row.querySelector('[data-cart-stock]').textContent = !item.onSale ? 'Sản phẩm hoặc chi nhánh đã ngừng phục vụ.'
             : !product ? 'Chưa xác minh được sản phẩm hoặc tồn tại chi nhánh.'

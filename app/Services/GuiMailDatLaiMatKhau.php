@@ -5,22 +5,25 @@ use PHPMailer\PHPMailer\Exception as MailException;
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\SMTP;
 
+require_once __DIR__ . '/../../Config/mail.php';
+
 function taoMailerDatLaiMatKhau(): PHPMailer
 {
-    $host = trim(getenv('PAWNEST_SMTP_HOST') ?: '');
-    $port = filter_var(getenv('PAWNEST_SMTP_PORT'), FILTER_VALIDATE_INT, [
+    $cauHinh = cauHinhMail();
+    $host = trim($cauHinh['host']);
+    $port = filter_var($cauHinh['port'], FILTER_VALIDATE_INT, [
         'options' => ['min_range' => 1, 'max_range' => 65535],
     ]);
-    $encryption = strtolower(trim(getenv('PAWNEST_SMTP_ENCRYPTION') ?: ''));
-    $username = trim(getenv('PAWNEST_SMTP_USERNAME') ?: '');
-    $matKhau = getenv('PAWNEST_SMTP_PASSWORD');
-    $diaChiGui = trim(getenv('PAWNEST_MAIL_FROM') ?: '');
+    $encryption = strtolower(trim($cauHinh['encryption']));
+    $username = trim($cauHinh['username']);
+    $matKhau = $cauHinh['password'];
+    $diaChiGui = trim($cauHinh['from']);
     $autoload = dirname(__DIR__, 2) . '/vendor/autoload.php';
 
     if ((!filter_var($host, FILTER_VALIDATE_IP) &&
             !filter_var($host, FILTER_VALIDATE_DOMAIN, FILTER_FLAG_HOSTNAME)) ||
         $port === false || !in_array($encryption, ['starttls', 'tls'], true) ||
-        !filter_var($username, FILTER_VALIDATE_EMAIL) || $matKhau === false || trim($matKhau) === '' ||
+        !filter_var($username, FILTER_VALIDATE_EMAIL) || trim($matKhau) === '' ||
         !extension_loaded('openssl') || !is_readable($autoload)) {
         throw new LoiXacThuc('Dịch vụ gửi email chưa được cấu hình.', 503);
     }
