@@ -5,7 +5,16 @@ const bookingLists = {
     services: { key: '', rows: [], status: '' },
     rooms: { key: '', rows: [], status: '' }
 };
-const modeFromUrl = new URLSearchParams(location.search).get('dich-vu');
+const bookingQuery = new URLSearchParams(location.search);
+const modeFromUrl = bookingQuery.get('dich-vu');
+let branchFromUrl = bookingQuery.get('cn');
+let serviceFromUrl = bookingQuery.get('goi');
+let branchLinkInvalid = false;
+let serviceLinkInvalid = false;
+const loginParams = Object.fromEntries(
+    ['dich-vu', 'cn', 'goi'].filter(key => bookingQuery.has(key)).map(key => [key, bookingQuery.get(key)])
+);
+if (serviceFromUrl !== null) booking.service = '';
 if (['spa', 'luu-tru', 'ket-hop'].includes(modeFromUrl) &&
     performance.getEntriesByType('navigation')[0]?.type !== 'reload') {
     booking.spa = modeFromUrl !== 'luu-tru';
@@ -15,6 +24,35 @@ booking.slot = '';
 
 function selectedRow(rows, field, value) {
     return rows.find(row => row[field] === value);
+}
+
+function resolveBookingLink(rows, idField, nameField, id, legacyName) {
+    const direct = selectedRow(rows, idField, id);
+    if (direct || !legacyName) return direct;
+    // Tên cũ chỉ đủ để khôi phục khi khớp duy nhất với danh mục đang bán.
+    const matches = rows.filter(row => row[nameField] === legacyName);
+    return matches.length === 1 ? matches[0] : undefined;
+}
+
+function forgetBookingHint(...keys) {
+    for (const key of keys) {
+        bookingQuery.delete(key);
+        delete loginParams[key];
+    }
+    const search = bookingQuery.toString();
+    history.replaceState(history.state, '', location.pathname + (search ? '?' + search : '') + location.hash);
+}
+
+function roomWeightStatus(room, weight) {
+    const limits = [room.Can_Nang_Toi_Da_Kg, room.Tong_Can_Nang_Toi_Da];
+    if (limits.some(limit => limit !== null &&
+        ((typeof limit !== 'number' && typeof limit !== 'string') || !Number.isFinite(Number(limit)) || Number(limit) <= 0))) {
+        return 'unknown';
+    }
+    const restricted = limits.filter(limit => limit !== null);
+    if (!restricted.length) return 'allowed';
+    if (!(weight > 0)) return 'missing';
+    return restricted.every(limit => weight <= Number(limit)) ? 'allowed' : 'over';
 }
 
 // Each request owns its list until a different pet or branch replaces it.
@@ -55,7 +93,7 @@ function renderBookingPets() {
     let content;
     if (source.role !== 'VT01') content = 'Đặt lịch dành cho tài khoản khách hàng.';
     else if (petListStatus === 'expired') content = 'Phiên đăng nhập đã hết hạn. <a class="link" href="' +
-        esc(P.url('dang-nhap', { next: 'dat-lich' })) + '">Đăng nhập lại</a>';
+        esc(P.url('dang-nhap', { next: 'dat-lich', ...loginParams })) + '">Đăng nhập lại</a>';
     else if (petListStatus === 'error') content = esc(petListError) +
         ' <button type="button" class="link" data-retry="pets">Tải lại danh sách thú</button>';
     else if (petListStatus === 'loading') content = 'Đang tải danh sách thú cưng…';
@@ -70,6 +108,19 @@ function renderBooking() {
     const pet = petListStatus === 'ready' && state.pets.find(item => item.id === booking.pet);
     readBookingList('branches', source.role === 'VT01' ? 'api/chi-nhanh.php?action=danh-sach-hoat-dong' : '');
     const branches = bookingLists.branches;
+    if (branches.status === 'ready' && branchFromUrl !== null) {
+        const legacyName = /^\d+$/.test(branchFromUrl) ? source.branches[Number(branchFromUrl)] : undefined;
+        const linkedBranch = resolveBookingLink(branches.rows, 'Ma_CN', 'Ten_CN', branchFromUrl, legacyName);
+        const linkedBranchId = linkedBranch?.Ma_CN ?? null;
+        if (linkedBranchId !== booking.branch) {
+            booking.service = '';
+            booking.room = '';
+            booking.packageId = '';
+        }
+        booking.branch = linkedBranchId;
+        branchLinkInvalid = !linkedBranch;
+        branchFromUrl = null;
+    }
     const branch = selectedRow(branches.rows, 'Ma_CN', booking.branch);
     if (branches.status === 'ready' && !branch) booking.branch = null;
     P.mount('#booking-branches', listMessage('branches', 'Chưa có chi nhánh hoạt động.') ||
@@ -78,8 +129,10 @@ function renderBooking() {
 
     const mode = booking.stay && booking.spa ? 'ket-hop' : booking.stay ? 'luu-tru' : booking.spa ? 'spa' : '';
     for (const radio of document.querySelectorAll('#booking-types input')) radio.checked = radio.value === mode;
-    $('#booking-branch-hint').hidden = !mode || Boolean(pet && branch);
-    $('#booking-branch-hint').textContent = 'Chọn thú cưng và chi nhánh để xem dịch vụ phù hợp.';
+    $('#booking-branch-hint').hidden = !branchLinkInvalid && (!mode || Boolean(pet && branch));
+    $('#booking-branch-hint').textContent = branchLinkInvalid
+        ? 'Chi nhánh trong liên kết không còn khớp. Vui lòng chọn lại chi nhánh.'
+        : 'Chọn thú cưng và chi nhánh để xem dịch vụ phù hợp.';
     $('#stay-section').hidden = !(pet && branch && booking.stay);
     $('#spa-section').hidden = !(pet && branch && booking.spa);
     $('#booking-spa-step').textContent = booking.stay ? '5' : '4';
@@ -87,14 +140,24 @@ function renderBooking() {
     const query = new URLSearchParams({ action: 'danh-sach-cong-khai', ma_cn: booking.branch || '', loai_tc: pet?.species || '' });
     readBookingList('services', pet && branch && booking.spa ? 'api/dich-vu.php?' + query : '');
     query.set('so_luong_thu', '1');
-    if (Number(pet?.weight) > 0) {
+    const weight = Number(pet?.weight);
+    if (weight > 0) {
         query.set('can_nang_lon_nhat', pet.weight);
         query.set('tong_can_nang', pet.weight);
     }
     readBookingList('rooms', pet && branch && booking.stay ? 'api/loai-phong.php?' + query : '');
     const services = bookingLists.services, rooms = bookingLists.rooms;
+    if (services.status === 'ready' && serviceFromUrl !== null) {
+        const legacyName = source.services.find(item => item.id === serviceFromUrl)?.name;
+        const linkedService = resolveBookingLink(services.rows, 'Ma_DV', 'Ten_DV', serviceFromUrl, legacyName);
+        booking.service = linkedService?.Ma_DV ?? '';
+        serviceLinkInvalid = !linkedService;
+        serviceFromUrl = null;
+    }
     const service = selectedRow(services.rows, 'Ma_DV', booking.service);
-    const room = selectedRow(rooms.rows, 'Ma_Loai_Phong', booking.room);
+    const roomStatuses = rooms.rows.map(row => ({ row, status: roomWeightStatus(row, weight) }));
+    const eligibleRooms = roomStatuses.filter(item => item.status === 'allowed').map(item => item.row);
+    const room = selectedRow(eligibleRooms, 'Ma_Loai_Phong', booking.room);
     const rates = room?.Goi_Gia || [];
     const rate = selectedRow(rates, 'Ma_BG', booking.packageId);
     if (services.status === 'ready' && !service) booking.service = '';
@@ -102,10 +165,21 @@ function renderBooking() {
     if (rooms.status === 'ready' && !rate) booking.packageId = '';
     selectOptions('#booking-service', services.rows, 'Ma_DV', row =>
         row.Ten_DV + ' · ' + row.Thoi_Luong_Phut + ' phút · ' + money(row.Gia_DV), booking.service, 'Chọn dịch vụ');
-    selectOptions('#booking-room', rooms.rows, 'Ma_Loai_Phong', row => row.Ten_Loai_Phong, booking.room, 'Chọn loại phòng');
+    selectOptions('#booking-room', eligibleRooms, 'Ma_Loai_Phong', row => row.Ten_Loai_Phong, booking.room, 'Chọn loại phòng');
     selectOptions('#booking-package', rates, 'Ma_BG', row => row.Ten_Goi + ' · ' + money(row.Don_Gia), booking.packageId, 'Chọn gói');
-    P.mount('#service-status', listMessage('services', 'Chưa có dịch vụ phù hợp.'));
-    P.mount('#room-status', listMessage('rooms', 'Chưa có loại phòng phù hợp.'));
+    const serviceMessage = listMessage('services', 'Chưa có dịch vụ phù hợp.');
+    P.mount('#service-status', [serviceMessage, serviceLinkInvalid
+        ? 'Dịch vụ trong liên kết không còn khớp. Vui lòng chọn lại dịch vụ.' : ''].filter(Boolean).join(' '));
+    const roomMessages = [listMessage('rooms', 'Chưa có loại phòng phù hợp.')];
+    if (roomStatuses.some(item => item.status === 'missing')) {
+        const profileUrl = P.url('tai-khoan-sua-thu-cung', { id: pet.id });
+        roomMessages.push('Để chọn loại phòng có giới hạn cân nặng, hãy bổ sung cân nặng trong <a class="link" href="' +
+            esc(profileUrl) + '">Hồ sơ thú cưng</a>.');
+    }
+    if (roomStatuses.some(item => item.status === 'unknown')) {
+        roomMessages.push('Một số loại phòng chưa có đủ thông tin về giới hạn cân nặng.');
+    }
+    P.mount('#room-status', roomMessages.filter(Boolean).join(' '));
 
     const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Ho_Chi_Minh', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
     $('#booking-checkin').min = today;
@@ -140,7 +214,21 @@ document.addEventListener('click', event => {
     }
     if (Object.hasOwn(bookingLists, retry)) bookingLists[retry].key = '';
     if (pet && petListStatus === 'ready' && state.pets.some(item => item.id === pet)) booking.pet = pet;
-    if (branch && selectedRow(bookingLists.branches.rows, 'Ma_CN', branch)) booking.branch = branch;
+    if (branch && selectedRow(bookingLists.branches.rows, 'Ma_CN', branch)) {
+        if (booking.branch !== branch) {
+            booking.service = '';
+            booking.room = '';
+            booking.packageId = '';
+        }
+        booking.branch = branch;
+        branchLinkInvalid = false;
+        if (serviceFromUrl === null) {
+            serviceLinkInvalid = false;
+            forgetBookingHint('cn', 'goi');
+        } else {
+            forgetBookingHint('cn');
+        }
+    }
     render();
 });
 $('#booking-types').addEventListener('change', event => {
@@ -152,6 +240,10 @@ for (const [id, key] of [['checkin','checkin'], ['checkout','checkout'], ['servi
     ['spa-date','spaDate'], ['room','room'], ['package','packageId']]) {
     $('#booking-' + id).addEventListener('change', event => {
         booking[key] = event.target.value;
+        if (key === 'service') {
+            serviceLinkInvalid = false;
+            forgetBookingHint('goi');
+        }
         render();
     });
 }

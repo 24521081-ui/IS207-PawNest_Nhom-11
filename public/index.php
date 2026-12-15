@@ -435,16 +435,19 @@ $returnParams = static function (string $route) use ($danhSachTrang): array {
     return $params;
 };
 $adminPreview = false;
-$thamSoQuayLai = static function (string $trangDich) use ($danhSachTrang, $branches, $services): array {
+$thamSoQuayLai = static function (string $trangDich) use ($danhSachTrang): array {
     $file = $danhSachTrang[$trangDich]['file'] ?? '';
     if ($trangDich === 'dat-lich') {
         $loai = thamSo('dich-vu');
         $params = ['next' => 'dat-lich'];
         if (in_array($loai, ['spa', 'luu-tru', 'ket-hop'], true)) $params['dich-vu'] = $loai;
-        $chiNhanh = thamSo('cn');
-        if (ctype_digit($chiNhanh) && isset($branches[(int) $chiNhanh])) $params['cn'] = (int) $chiNhanh;
-        $service = thamSo('goi');
-        if ($loai === 'spa' && in_array($service, array_column($services, 'id'), true)) $params['goi'] = $service;
+        // Chuyển tiếp mã lựa chọn để form kiểm lại với danh mục thật sau khi đăng nhập.
+        foreach (['cn', 'goi'] as $key) {
+            if (array_key_exists($key, $_GET)) {
+                $value = thamSo($key);
+                $params[$key] = preg_match('/^[a-z0-9_-]{1,64}$/iD', $value) ? $value : '';
+            }
+        }
         return $params;
     }
     if (!str_starts_with($file, 'TaiKhoan/')) {
