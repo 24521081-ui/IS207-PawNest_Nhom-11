@@ -1,8 +1,18 @@
 # Service Contract liên phân hệ — đề xuất để review
 
-Tất cả class trong bảng là **PROPOSED**. Checkout hiện chưa có `app/Services/`. Toàn bộ Service dưới đây: PROPOSED / NOT_IMPLEMENTED / NOT_TESTED. Auth/Core và TaiKhoan là phần IMPLEMENTED được mô tả ở [hợp đồng nền](integration-contract.md). Đường dẫn dự kiến `app/Services/<TenClass>.php`. Chưa chốt namespace hay cơ chế autoload. Ví dụ tên method Việt không dấu nhằm chốt một giao diện chung thay cho hai nhóm chữ ký khác nhau đang có trong proposal.
+Các class nghiệp vụ đề xuất bên dưới giữ trạng thái **PROPOSED / NOT_IMPLEMENTED / NOT_TESTED**. Thư mục `app/Services/` hiện có `GuiMailDatLaiMatKhau.php`, cung cấp các hàm gửi thư, theo [hợp đồng nền](integration-contract.md#model-controller-và-service-mail). Chữ ký lookup đang có được liệt kê riêng. Namespace, cơ chế autoload ứng dụng và DTO của class đề xuất còn chờ thống nhất.
 
-Bảng [nghiệm thu phía Lương](../../../../docs/integration/luong-backend-skill-acceptance.md) phân loại 21 ACCEPTED, 4 CHANGE_REQUIRED, 6 DISCUSS, 15 NOT_REQUIRED. Chữ ký chấp thuận phía Lương vẫn cần owner/consumer xác nhận khi nối; CHANGE_REQUIRED là đề xuất đổi, DISCUSS chưa chốt. Auth có code; các class còn lại chưa có implementation.
+Bảng [nghiệm thu phía Lương](../../../../docs/integration/luong-review/luong-backend-skill-acceptance.md) phân loại 21 ACCEPTED, 4 CHANGE_REQUIRED, 6 DISCUSS, 15 NOT_REQUIRED. Chữ ký chấp thuận phía Lương vẫn cần owner/consumer xác nhận khi nối; CHANGE_REQUIRED là đề xuất đổi, DISCUSS chưa chốt. Áp dụng kết quả nghiệm thu trong phạm vi người xác nhận đã ghi.
+
+## Helper PHP đang chạy
+
+| Provider | Chữ ký | Consumer và điều kiện |
+| --- | --- | --- |
+| Lương, Core | `yeuCauDangNhap(): array`, `yeuCauVaiTro(array $roles): array`, `yeuCauVaiTroNhanVien(array $roles): array`, `kiemTraPhamViDuLieu(?string $customerId, ?string $branchId): void` | Minh/Lương dùng cho action, router và scope. Tra [hợp đồng PHP](integration-contract.md#pdo-và-core-xác-thực). |
+| Lương, khách/thú/nhân viên | `timHoSoKhachHang(PDO $pdo, string $maKH, ?string $maCN = null, bool $lock = false): ?array`, `timThuCungCuaKhachHang(string $maKH, string $maTC, bool $lock = false): ?array`, `timHoSoNhanVien(string $maNV, bool $lock = false, bool $sensitive = false): ?array` | Tra bản ghi phục vụ caller. Caller áp quyền action và scope. Kiểm trạng thái, trường nhạy cảm và yêu cầu khóa theo hợp đồng. |
+| Lương, sản phẩm/SKU | `timSanPhamTheoMa(PDO $pdo, string $id, bool $lock = false): ?array`, `timSkuSanPham(PDO $pdo, string $id, bool $lock = false): ?array` | Minh đọc mã và trạng thái hàng, kiểm điều kiện theo luồng kho/dịch vụ. |
+| Minh, chi nhánh và tồn | `layKhoTheoChiNhanh(string $maCN, ?PDO $pdo = null, bool $khoa = false): ?array`, `laySoLuongKhaDung(string $maSKU, string $maCN, ?PDO $pdo = null): string`, `kiemTraDuTonKho(string $maSKU, string $maCN, int|string $soLuong, ?PDO $pdo = null): bool` | Lương cấp mã đã xác minh và truyền cùng PDO khi có transaction. Tồn theo cặp SKU/CN. Tra [F14](../../../../docs/backend/F14.md). |
+| Minh, Grooming và lưu trú | `layThongTinDichVu(string $maDV, ?PDO $pdo = null, bool $lock = false): array`, `kiemTraDichVuTaiChiNhanh(string $maDV, string $maCN, ?PDO $pdo = null): bool`, `layThongTinLoaiPhong(string $id, ?PDO $pdo = null, bool $lock = false): array`, `layGiaTheoGio(string $id, ?PDO $pdo = null): array` | Caller lấy danh tính/chủ thú và kiểm scope trước khi dùng. Tra [Grooming](../../../../docs/backend/F16_F18.md) và [lưu trú](../../../../docs/backend/F17_F19_Shared_Contract_Luong.md) cho DTO, khóa và giới hạn. |
 
 ## Quy ước hợp đồng đề xuất
 
@@ -81,11 +91,10 @@ Những lookup này chịu sự kiểm soát quyền của caller. Trả null kh
 | SanPhamService `skuHoatDong(string $sku): bool` | True nếu cả SKU và sản phẩm thỏa trạng thái đang bán theo use case đã duyệt. Kiểm lúc xuất/nhập theo chính sách hàng ngừng bán. Không thay điều kiện tồn. |
 | DonHangService `lay(string $orderId): ?array` | Don_Hang: Ma_DH, Ma_KH nullable, Ma_CN, Kenh_Ban, Trang_Thai, Tien_Hang, Phi_Giao, Giam_Tien_Hang, Giam_Phi_Giao, Tong_Tien dạng string. Áp scope trước khi trả. |
 | DonHangService `chiTiet(string $orderId): array` | CT_Don_Hang: Ma_CT_DH string, Ma_SKU, Ten_Hang_Khi_Dat, So_Luong int, Don_Gia_Khi_Dat, Gia_Von_Khi_Ban nullable và Tien_Giam_Phan_Bo kiểu decimal string. Dùng snapshot cho hóa đơn. |
-| Auth · global `requireLogin()`, `requireRole(array $roles)`, `requireDataScope(?string $customerId, ?string $branchId)` | IMPLEMENTED; test guard là lịch sử Lương, chưa chạy lại trong đợt Skill. Trả hồ sơ/void với AuthError 401/403. Nguồn là phiên và MySQL qua TaiKhoan. Không tạo thêm Auth Service. |
 
 Cần chốt trước wiring các điều kiện POS, chính sách hủy/hoàn/voucher, tải DTO theo scope, và người chịu trách nhiệm transaction. Tập method ở trên là đầu vào thống nhất, tránh triển khai riêng các helper lặp chức năng lookup.
 
-## Khác biệt kế thừa chưa quyết định
+## Tên trong các bản đề xuất lịch sử
 
 Các bảng trên là candidate rút gọn từ review Lương sau phản hồi Minh. Bản nghiệm thu Lương xác định phần đồng ý và phần còn mở; phần cần quyết định nghiệp vụ phải chốt với Minh trước khi triển khai. Constructor PDO, tên Việt không dấu và DTO vẫn PROPOSED. Nếu chọn phương án khác, cập nhật tại đây và consumer, không tạo contract cạnh tranh.
 

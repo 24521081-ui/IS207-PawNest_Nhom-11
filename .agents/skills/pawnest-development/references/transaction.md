@@ -1,8 +1,8 @@
 # Transaction ownership
 
-Quy tắc Service liên phân hệ PROPOSED (BE-TRANSACTION); Services NOT_IMPLEMENTED. Nguồn hiện có: app/Models/TaiKhoan.php createCustomerAccount; database/04_Procedures.sql.
+Quy tắc điều phối Service liên phân hệ còn PROPOSED theo BE-TRANSACTION. Đối chiếu `app/Models/TaiKhoan.php`, `database/04_Procedures.sql` và transaction của Controller hiện hành trước khi tích hợp.
 
-Hiện createCustomerAccount() tự beginTransaction/commit/rollBack trên database(). Không gọi nó bên trong transaction mới trước khi owner Lương refactor được thống nhất; PDO không hỗ trợ nested transaction mặc định.
+Hiện taoTaiKhoanKhachHang() tự beginTransaction/commit/rollBack trên database(). Không gọi nó bên trong transaction mới trước khi owner Lương refactor được thống nhất; PDO không hỗ trợ nested transaction mặc định.
 
 13 Procedure đã đọc có SELECT ... FOR UPDATE và SIGNAL SQLSTATE 45000; không có lệnh START TRANSACTION/COMMIT/ROLLBACK hay EXIT HANDLER trong phần thân. Header yêu cầu BE mở READ COMMITTED trước CALL và rollback nếu lỗi. Cursor CONTINUE HANDLER NOT FOUND có trong một số procedure; không phải transaction rollback handler. CALL rồi closeCursor()/drain result sets trước truy vấn tiếp theo. Rà lại khi hash SQL đổi.
 

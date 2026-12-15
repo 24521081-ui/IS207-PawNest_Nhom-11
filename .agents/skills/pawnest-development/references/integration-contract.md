@@ -1,22 +1,29 @@
-# Hợp đồng nền đang chạy
+# Hợp đồng PHP hiện hành
 
-Skill 1.0.1 · source chuẩn main@839d2ca. Quyết định chọn kiến trúc: **CONFIRMED bởi Minh ngày 11/12/2026 theo yêu cầu trong phiên**. Đây không phải biên bản hai Backend ký toàn bộ contract nghiệp vụ.
+Hợp đồng dưới đây mô tả source sau refactor tên Backend. Quyết định chọn nền kiến trúc do Minh xác nhận ngày 11/12/2026. Các đề xuất nghiệp vụ và Service còn theo [quyết định mở](pending-decisions.md).
 
-Mọi symbol PHP dưới đây là global, nạp qua require_once; AuthError extends RuntimeException. Không có Database/Auth/Router/Response class hoặc DI container.
+## PDO và Core xác thực
 
-| Thành phần | File và giao diện đang có | Điều kiện, kết quả, lỗi, transaction |
+Các hàm là global và nạp qua `require_once`. `LoiXacThuc` kế thừa `RuntimeException`. Giữ đúng tên tham số đã công bố cho PHP named arguments.
+
+| File | Chữ ký | Hành vi |
 | --- | --- | --- |
-| PDO | Config/database.php, `database(): PDO` | Cache một instance/request; paw_nest, utf8mb4, exception, native prepares, FETCH_ASSOC. PDOException; không tự transaction. [Môi trường](environment.md). |
-| Session/danh tính | app/Core/Auth.php, `startAuthSession(): void`, `endAuthSession(): void`, `currentUser(): ?array`, `requireLogin(): array` | User/null; requireLogin ném AuthError 401; RuntimeException nếu session lỗi, PDOException từ DB. Không transaction ghi. |
-| Quyền/CSRF | Cùng file, `requireRole(array $roles): array`, `requireDataScope(?string $customerId, ?string $branchId): void`, `csrfToken(): string`, `checkCsrf(): void` | Quyền chức năng trước scope từ bản ghi thật. AuthError 401/403, X-CSRF-Token. [Auth](authentication.md). |
-| Model tài khoản | app/Models/TaiKhoan.php, `accountById(string $id, string $credentialStamp): ?array`, `credentialsByIdentifier(string $identifier, bool $isEmail): ?array` | Stamp bắt buộc. Credentials trả Ma_TK/Mat_Khau_Bam hoặc null, chỉ nội bộ. PDOException, truy vấn đọc. |
-| Đăng ký | Cùng Model, `createCustomerAccount(string $name, string $email, string $phone, string $hash): array` | Ma_TK/Ma_KH/Ma_VT, tự begin/commit/rollback hai INSERT; không gọi lồng transaction. |
-| Reset Model | Cùng Model, `activeResetAccount(string $identifier, bool $byEmail): ?array`, `updateResetPassword(array $account, string $newHash, int $expiresAt): bool` | Conditional UPDATE email/hash/trạng thái/hạn. HMAC hiện tại dùng cột gốc, không cần hai cột reset cũ. |
-| Controller | app/Controllers/AuthController.php, `authField(array $body, string $key): string`, `confirmedPassword(array $body): string`, `registerAccount(array $body): array`, `loginAccount(array $body): array`, `requestPasswordReset(array $body): void`, `resetPassword(array $body): void` | Hàm global dù tên file Controller. Validate, AuthError theo HTTP, lỗi DB lên adapter. Payload ở [API](api-contract.md). |
-| HTML | public/index.php, allowlist nội bộ theo query trang | Guard tài khoản VT01, khách redirect login. routes/web.php chưa nạp. Helper h/url/thamSo/tien/anh/icon ở index. |
-| JSON | public/api/auth.php, map action/method và switch | JSON object; CSRF trước POST; AuthError trước Throwable; lỗi ngoài dự kiến 500 chung. Chưa Request/Response helper. |
-| AJAX | public/js/Chung.js, `P.api(path, {method = 'GET', body} = {})` | Promise envelope/Error; cùng origin, JSON, token chỉ cập nhật khi thành công; [AJAX](ajax-conventions.md). |
+| [Config/database.php](../../../../Config/database.php) | `database(): PDO` | Một instance mỗi request, schema `paw_nest`, utf8mb4, exception, native prepares, FETCH_ASSOC. Caller quyết định transaction. |
+| [app/Core/XacThuc.php](../../../../app/Core/XacThuc.php) | `batDauPhienXacThuc(): void`, `ketThucPhienXacThuc(): void` | Mở phiên cookie-only hoặc xóa dữ liệu phiên và cookie. |
+| Cùng file | `nguoiDungHienTai(): ?array`, `yeuCauDangNhap(): array` | Đọc lại danh tính theo mã tài khoản/stamp. Guard ném `LoiXacThuc` 401 khi thiếu phiên hợp lệ. |
+| Cùng file | `yeuCauVaiTro(array $roles): array`, `yeuCauVaiTroNhanVien(array $roles): array` | Kiểm quyền action. Guard nhân viên kiểm thêm `Ma_NV`. Thiếu vai trò hoặc hồ sơ nhân viên nhận 403. Caller vẫn kiểm phạm vi theo action. |
+| Cùng file | `kiemTraPhamViDuLieu(?string $customerId, ?string $branchId): void` | So mã chủ hoặc chi nhánh của bản ghi DB theo vai trò. Gọi sau guard action. Ngoài phạm vi trả 403. |
+| Cùng file | `layCsrfToken(): string`, `kiemTraCsrf(): void` | Lấy token hoặc sinh token cho phiên. Kiểm header `X-CSRF-Token`, sai hoặc thiếu trả 403. |
 
-Các dòng trên IMPLEMENTED theo code. Smoke local ghi nhận ở đợt trước chỉ gồm kết nối đọc, trang chủ/CSS 200, khách me 401; xem [checklist](handover-checklist.md). Minh báo cáo ngày 11/12/2026 đã thử đăng nhập/đăng ký localhost nhưng chưa đủ ca và bằng chứng chi tiết; không gán PASSED cho ca chưa xác minh, xem [testing](testing.md). Không chạy test ứng dụng trong đợt tài liệu 1.0.1; lịch sử Auth phía Lương không chứng minh E2E đã chạy lại.
+## Model, Controller và Service mail
 
-Chữ ký Service, biến thể cũ, DTO và khác biệt chỉ duy trì tại [service-contract](service-contract.md): **PROPOSED / NOT_IMPLEMENTED / NOT_TESTED**. Quyết định theo chủ đề ở [pending-decisions](pending-decisions.md); không dùng Dxx đứng riêng vì hai bản cũ trùng ID khác nghĩa.
+| File | Chữ ký tiêu biểu | Hành vi |
+| --- | --- | --- |
+| [TaiKhoan.php](../../../../app/Models/TaiKhoan.php) | `timTaiKhoanTheoMa(string $id, string $credentialStamp, bool $lock = false): ?array`, `timThongTinDangNhap(string $identifier, bool $isEmail): ?array` | Lookup phiên yêu cầu stamp. Khi khóa, dùng transaction của caller. Credential nội bộ có hash và stamp. DTO phiên công khai chỉ có các field đã công bố. |
+| Cùng file | `taoTaiKhoanKhachHang(string $name, string $email, string $phone, string $hash): array` | Tạo tài khoản và hồ sơ VT01 trong transaction sở hữu bởi hàm, trả `Ma_TK/Ma_KH/Ma_VT`. |
+| Cùng file | `timTaiKhoanDuDieuKienDatLaiMatKhau(string $identifier, bool $byEmail): ?array`, `capNhatMatKhauKhiDatLai(array $account, string $newHash, int $expiresAt): bool` | Đọc tài khoản đủ điều kiện và ghi có điều kiện theo email/hash/trạng thái/hạn. Tài khoản nội bộ còn ràng buộc stamp. |
+| [XacThucController.php](../../../../app/Controllers/XacThucController.php) | `layTruongXacThuc(array $body, string $key): string`, `xacNhanMatKhau(array $body): string`, `dangKyTaiKhoan(array $body): array`, `dangNhapTaiKhoan(array $body): array` | Kiểm input, hash/verify, quản lý phiên và điều phối Model. |
+| Cùng file | `capNhatHoSoCaNhan(array $body): array`, `doiMatKhauCaNhan(array $body): void`, `yeuCauDatLaiMatKhau(array $body, ?string $expectedAccountId = null): bool`, `datLaiMatKhauBangToken(array $body): void` | Hồ sơ chính chủ, đổi hoặc đặt lại mật khẩu, quota và gửi link HMAC. Adapter chịu trách nhiệm phản hồi HTTP. |
+| [GuiMailDatLaiMatKhau.php](../../../../app/Services/GuiMailDatLaiMatKhau.php) | `taoMailerDatLaiMatKhau(): PHPMailer`, `ketNoiSmtpDatLaiMatKhau(PHPMailer $mailer): void`, `guiEmailDatLaiMatKhau(PHPMailer $mailer, string $recipient, string $link): void` | PHPMailer xác thực SMTP qua STARTTLS, lỗi dịch vụ trả 503 qua `LoiXacThuc`. |
+
+Lookup dùng chung cho Minh/Lương xem mục [Service Contract](service-contract.md#helper-php-đang-chạy). Với HTML, `public/index.php` có allowlist và guard cho cả khu khách và vận hành. Với JSON, dùng [danh mục endpoint](../../../../docs/API.md) và [hợp đồng xác thực](../../../../docs/API_Auth.md). FE dùng [P.api](../../pawnest-integration/references/transport-auth.md#papi-session-và-csrf). Kết quả kiểm chữ ký và hồi quy thuộc [bản refactor đã thử](../../../../docs/integration/luong-review/backend-vietnamese-naming-post-merge.md#hồi-quy).

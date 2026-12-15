@@ -1,22 +1,27 @@
-# Kiến trúc chuẩn source Lương
+# Kiến trúc Backend PawNest
 
-Nền main@839d2ca, được Minh chọn ngày 11/12/2026. Không áp relocation từ source Minh cũ.
+Giữ bố cục PHP MVC đã chọn tại `main@839d2ca`. Bảng dưới đây mô tả source sau merge fullstack và refactor tên Backend. [Bằng chứng đổi tên](../../../../docs/integration/luong-review/backend-vietnamese-naming-post-merge.md)
 
-| Đường dẫn hiện có | Vai trò |
+| Đường dẫn | Vai trò |
 | --- | --- |
-| Config/database.php, database.example.php | PDO và mẫu local; giữ Config chữ C hoa |
-| app/Core/Auth.php | Session/danh tính/role/scope/CSRF dưới dạng hàm |
-| app/Controllers/AuthController.php | Hàm validate/điều phối Auth |
-| app/Models/TaiKhoan.php | Prepared SQL và transaction đăng ký |
-| app/Views/{layouts,Components,CuaHang,TaiKhoan,VanHanh,XacThuc,Errors} | Render giao diện, giữ casing/bố cục |
-| public/index.php | HTML entry, allowlist nội bộ, demo và helper HTML |
-| public/api/auth.php | JSON Auth riêng, không qua routes/web.php |
-| public/js, public/tainguyen | JS/CSS/ảnh và dữ liệu demo trình duyệt |
-| routes/web.php | Trả bảng route; chưa được index nạp |
-| database | SQL hiện có; không đổi tên hoặc import lại |
+| `Config/database.php`, `Config/database.example.php` | PDO và cấu hình mẫu. `database(): PDO` cấp một instance trong mỗi request. |
+| `app/Core/XacThuc.php` | Session, danh tính, vai trò, phạm vi và CSRF. |
+| `app/Core/DieuHuongVanHanh.php` | Cấu hình route và menu đọc dữ liệu vận hành. |
+| `app/Controllers/XacThucController.php`, `app/Controllers/` | Validate, kiểm quyền và điều phối nghiệp vụ bằng hàm PHP. |
+| `app/Models/TaiKhoan.php`, `app/Models/` | Prepared SQL, lookup, transaction hiện có và dữ liệu nghiệp vụ. `DanhMucCongKhai.php` và `DocVanHanh.php` cấp dữ liệu dựng trang. |
+| `app/Services/GuiMailDatLaiMatKhau.php` | Hàm gửi mail qua PHPMailer. Các class nghiệp vụ trong Service Contract vẫn là đề xuất. |
+| `app/Views/layouts/`, `app/Views/Components/`, `app/Views/{CuaHang,TaiKhoan,VanHanh,XacThuc,Errors}/` | Layout, component và View PHP. Giữ casing thực tế khi require. |
+| `public/index.php` | Điểm vào HTML và allowlist theo query `trang`. Kiểm phiên/quyền trước khi dựng View cần bảo vệ. |
+| `public/api/` | Một file xử lý cho mỗi endpoint. Chỉ dùng endpoint và action tiếng Việt trong danh mục API. |
+| `public/js/`, `public/tainguyen/` | JS, CSS, ảnh và các fixture trình duyệt. |
+| `routes/web.php` | Bảng route tham chiếu. Allowlist chạy thực tế nằm trong `public/index.php`. |
+| `composer.json`, `composer.lock` | Dependency PHPMailer. Service mail nạp `vendor/autoload.php` khi cần. |
+| `database/` | Schema, routine, view, event và dữ liệu mẫu. |
 
-Luồng HTML: trình duyệt → index → guard khi cần → layout/view. Auth: Fetch → endpoint → Controller/Core → TaiKhoan → database() → MySQL → JSON. Nhiều màn nghiệp vụ còn demo; View tồn tại không chứng minh Backend đã có.
+```text
+HTML: Trình duyệt → public/index.php → Core xác thực khi cần → Model đọc → layout/View
+JSON: P.api → public/api/<endpoint>.php → Controller/Core → Model → database() → MySQL
+Reset: xac-thuc.php → XacThucController.php → GuiMailDatLaiMatKhau.php → PHPMailer/SMTP
+```
 
-Chưa có app/Services/, app/Middleware/, bộ Helpers, tests/, Composer manifest hoặc autoload ứng dụng. Controller điều phối, Model giữ SQL; nghiệp vụ nhiều Model cần chốt Service Contract trước tạo. Không tạo thư mục/lớp rỗng để khớp sơ đồ. Không SQL trong View hay tính giá/tồn chính thức bằng JS.
-
-Giữ `Config/database.php` và router hiện tại theo baseline. Ba Skill chia phạm vi tài liệu theo [AGENTS.md](../../../../AGENTS.md); cấu trúc runtime tiếp tục theo bảng trên.
+Dùng `require_once` để nạp PHP nội bộ. Bố cục hiện hành dùng hàm toàn cục, prepared SQL trong Model và điều phối ở Controller. Kiểm source trước khi dùng một Service được đề xuất. [Chữ ký hiện hành](integration-contract.md) · [Service Contract](service-contract.md) · [Danh mục API](../../../../docs/API.md)

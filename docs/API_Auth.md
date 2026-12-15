@@ -4,13 +4,13 @@ API Auth dùng cùng origin và định tuyến theo `action` tại `public/api/
 
 ## API hiện có
 
-Dùng URL và action tiếng Việt cho request mới. `/api/auth.php` nạp trực tiếp `xac-thuc.php`, nơi tiếp nhận cả action cũ. Lời gọi từ `XacThuc.js` giữ nguyên method, body, cookie và CSRF trên PHP server local. [Bảng đổi tên và kiểm thử tương thích](integration/luong-naming-refactor.md).
+Dùng `/api/xac-thuc.php` với các action trong bảng. Các lời gọi Auth từ `XacThuc.js`, `DatLich.js`, `LeTan.js` và `AdminConsole.js` đã dùng URL này. Method, body, cookie và CSRF giữ nguyên. [Bàn giao chuẩn hóa](integration/luong-review/backend-vietnamese-naming-post-merge.md).
 
 Base path `/api/xac-thuc.php?action=...`. Request dùng JSON object. Mọi trường body dưới đây là string, trừ trường không gửi. Cookie phiên tự gửi cùng origin.
 
 | Action và method | Request bắt buộc | Kết quả thành công | Lỗi đặc thù và liên kết UI |
 |---|---|---|---|
-| POST dang-ky | name, email, phone, password, password_confirmation | 201. data là Ma_TK, Ma_KH, Ma_VT (VT01). | 400 sai kiểu/format/confirm, 409 trùng email hoặc SĐT. Form JS hiện thiếu password_confirmation. |
+| POST dang-ky | name, email, phone, password, password_confirmation | 201. data là Ma_TK, Ma_KH, Ma_VT (VT01). | 400 sai kiểu/format/confirm, 409 trùng email hoặc SĐT. Form JS gửi `password_confirmation` và kiểm khớp trước khi submit. |
 | POST dang-nhap | identifier + password, hoặc email + password để tương thích. identifier ưu tiên nếu có cả hai. | 200. data là hồ sơ. Cookie và CSRF đổi khi login. | 400 dữ liệu không hợp lệ, 401 sai thông tin, 403 tài khoản không đủ trạng thái. UI hiện có input type=email, muốn dùng SĐT cần FE nối identifier. |
 | POST dang-xuat | Có thể bỏ body. Cần đã đăng nhập. | 200. data null và csrf_token null. | 401 nếu session không hợp lệ sau kiểm CSRF. UI gọi từ menu tài khoản. |
 | GET thong-tin-ca-nhan | Cookie phiên nếu có. | 200. Hồ sơ hiện tại. | 401 cho khách, envelope vẫn có csrf_token dùng bootstrap. Layout hiện nhúng trạng thái, chưa cần API mỗi lần mở trang. |
@@ -20,6 +20,22 @@ Base path `/api/xac-thuc.php?action=...`. Request dùng JSON object. Mọi trư�
 | POST doi-mat-khau | current_password, password, password_confirmation | 200. `data` và `csrf_token` là `null`. Đăng nhập lại bằng mật khẩu mới. | 400 mật khẩu hiện tại sai, dữ liệu sai hoặc trường ngoài hợp đồng, 401 phiên không hợp lệ, 403 sai CSRF. |
 
 Mọi POST kiểm tra `X-CSRF-Token` trước khi xử lý action. Sai hoặc thiếu CSRF trả 403. Action lạ trả 404. Sai phương thức trả 405 kèm `Allow`. Lỗi ngoài dự kiến trả 500. `dat-lai-mat-khau` xác thực bằng token email và CSRF của phiên khách hoặc người dùng.
+
+## Hợp đồng PHP của Core xác thực
+
+Nạp [app/Core/XacThuc.php](../app/Core/XacThuc.php) trong consumer PHP. `LoiXacThuc` kế thừa `RuntimeException` và giữ ngữ nghĩa HTTP 401/403 của guard.
+
+| Chữ ký | Hành vi |
+|---|---|
+| `batDauPhienXacThuc(): void` và `ketThucPhienXacThuc(): void` | Mở phiên cookie-only hoặc hủy phiên và cookie hiện tại. Giữ tên cookie `pawnest_session`. |
+| `layCsrfToken(): string` và `kiemTraCsrf(): void` | Lấy hoặc sinh token phiên và xác minh header `X-CSRF-Token`. Token lệch trả 403. |
+| `nguoiDungHienTai(): ?array` | Gọi trực tiếp `timTaiKhoanTheoMa(string $id, string $credentialStamp, bool $lock = false): ?array`. Đọc lại trạng thái và credential stamp, trả DTO hoặc null. |
+| `yeuCauDangNhap(): array` | Trả danh tính phiên hợp lệ hoặc ném `LoiXacThuc` 401. |
+| `yeuCauVaiTro(array $roles): array` | Kiểm danh sách vai trò của action và ném 403 khi role không được cấp. |
+| `yeuCauVaiTroNhanVien(array $roles): array` | Dùng guard vai trò và kiểm hồ sơ `Ma_NV`. Phạm vi chi nhánh tiếp tục được kiểm ở luồng gọi. |
+| `kiemTraPhamViDuLieu(?string $customerId, ?string $branchId): void` | So chủ của VT01 hoặc chi nhánh của VT02–VT05 với bản ghi đã đọc. VT06 qua bước scope sau khi đã kiểm quyền action. |
+
+Các lookup đã triển khai tiếp tục dùng một PDO. `timHoSoKhachHang(PDO $pdo, string $maKH, ?string $maCN = null, bool $lock = false): ?array`, `timThuCungCuaKhachHang(string $maKH, string $maTC, bool $lock = false): ?array`, `timHoSoNhanVien(string $maNV, bool $lock = false, bool $sensitive = false): ?array`, `timSanPhamTheoMa(PDO $pdo, string $id, bool $lock = false): ?array` và `timSkuSanPham(PDO $pdo, string $id, bool $lock = false): ?array` thay các wrapper tên tiếng Anh. Caller giữ điều kiện scope và transaction theo use case. Các class Service đề xuất chờ nhóm xác nhận như trước.
 
 ## Tài khoản cá nhân và đổi mật khẩu
 
@@ -61,7 +77,7 @@ Response HTTP 201 đúng schema và message từ endpoint. Mã và CSRF trong v�
 }
 ```
 
-Response HTTP 400 khi form hiện gửi thiếu confirm.
+Response HTTP 400 khi request thiếu trường xác nhận.
 
 ```json
 {
@@ -83,7 +99,7 @@ Envelope hiện có `success:boolean`, `message:string`, `data: object|null`, `c
 
 ## Tích hợp và vận hành Auth
 
-Layout nhúng danh tính; khi client cần GET thong-tin-ca-nhan độc lập, xem [bootstrap khi 401 và xử lý lỗi](../.agents/skills/pawnest-integration/references/transport-auth.md#papi-session-và-csrf). Register hiện thiếu trường xác nhận phía UI, input đăng nhập vẫn là email; FE cần thống nhất thay input/payload trước khi bật SĐT. Reset qua Postman dùng token lấy từ fragment `#token=…` trong thư. Trang giao diện nhận fragment vẫn chờ.
+Layout nhúng danh tính; khi client cần GET thong-tin-ca-nhan độc lập, xem [bootstrap khi 401 và xử lý lỗi](../.agents/skills/pawnest-integration/references/transport-auth.md#papi-session-và-csrf). Đăng ký từ UI gửi đủ trường xác nhận. UI đăng nhập hiện dùng input email. API hỗ trợ SĐT qua `identifier`. Reset qua Postman dùng token lấy từ fragment `#token=…` trong thư. Trang giao diện nhận fragment vẫn chờ.
 
 Forgot trả 200 với thông báo `Nếu tài khoản đủ điều kiện, bạn sẽ nhận được email hướng dẫn đặt lại mật khẩu.` Kết quả 200 biểu thị yêu cầu đã được xử lý theo điều kiện và quota. Việc thư vào inbox cần kiểm riêng. Request lỗi SMTP trả 503 với `success: false`, `data: null` và thông báo dịch vụ chung. Khách tiếp tục dùng cookie và CSRF theo envelope hiện có.
 

@@ -1,1 +1,1 @@
-<div id="history-view"><div class="panel"><p>Đang đọc lịch sử demo trong trình duyệt…</p></div></div>
+<div id="history-view"><div class="panel"><p>Đang tải đơn hàng…</p></div></div>

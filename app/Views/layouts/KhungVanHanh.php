@@ -67,9 +67,10 @@ if (!isset($cauHinh['role'])) {
     <script src="js/VanHanh.js" defer></script>
     <?php if (!$laBanXemTruoc): ?>
         <div id="modal"></div>
-        <script id="pawnest-data" type="application/json"><?= json_encode(['page'=>$trang,'accountId'=>$user['Ma_TK'],'role'=>$role,'csrfToken'=>csrfToken(),'products'=>$products,'branches'=>$branches,'paths'=>$paths,'initial'=>$duLieuBanDau], JSON_HEX_TAG | JSON_UNESCAPED_UNICODE) ?></script>
+        <script id="pawnest-data" type="application/json"><?= json_encode(['page'=>$trang,'accountId'=>$user['Ma_TK'],'role'=>$role,'csrfToken'=>layCsrfToken(),'products'=>$products,'branches'=>$branches,'paths'=>$paths,'initial'=>$duLieuBanDau], JSON_HEX_TAG | JSON_UNESCAPED_UNICODE) ?></script>
         <script src="js/Chung.js" defer></script>
         <script src="js/XacThuc.js" defer></script>
+        <?php if (!empty($screenData['liveEditor'])): ?><script src="js/VanHanhLuong.js" defer></script><?php endif; ?>
     <?php elseif ($allowed && $role === 'VT01'): ?>
         <div id="modal"></div>
         <?php $trangMau = ['ho-so'=>'tai-khoan-ho-so','dia-chi'=>'tai-khoan-dia-chi','thu-cung'=>'tai-khoan-thu-cung'][$screen]; ?>
@@ -229,7 +230,7 @@ if (in_array($roleCode, ['VT05','VT06'], true)) require THU_MUC_VIEWS . '/Compon
         'page' => $trang,
         'accountId' => $user['Ma_TK'] ?? null,
         'role' => $user['Ma_VT'] ?? null,
-        'csrfToken' => $adminPreview ? null : csrfToken(),
+        'csrfToken' => $adminPreview ? null : layCsrfToken(),
         'admin' => ['roleCode'=>$roleCode, 'roleTitle'=>$roleTitle, 'page'=>$cauHinh['adminPage'] ?? 'dashboard', 'pageTitle'=>$tenTrang, 'description'=>$cauHinh['moTa'] ?? '', 'branchCode'=>$branchCode, 'branchName'=>$branchName, 'employeeId'=>$user['Ma_NV'] ?? null, 'preview'=>(bool)($adminPreview ?? false)],
         'reception' => [
             'branchCode' => $branchCode,

@@ -103,7 +103,7 @@ async function submitBooking() {
     $('#booking-status').textContent = 'Đang kiểm tra phiên đăng nhập…';
     let user;
     try {
-        ({ data: user } = await P.api('api/auth.php?action=me'));
+        ({ data: user } = await P.api('api/xac-thuc.php?action=thong-tin-ca-nhan'));
     } catch (error) {
         if (error.status !== 401) {
             $('#booking-error').textContent = 'Chưa kiểm tra được phiên đăng nhập. Vui lòng thử lại.';

@@ -1,6 +1,6 @@
 # Quyết định và vấn đề còn mở
 
-Ngày 11/12/2026 · Skill 1.0.1. CONFIRMED phải ghi người/ngày/phạm vi; quyết định Minh trong phiên không phải chữ ký cả hai. Báo cáo Lương dùng AGREE/AGREE_WITH_CHANGES là ý kiến phía Lương, không tự chốt policy cho Minh. SUPERSEDED là phương án cũ không áp dụng, không có nghĩa đã sửa code.
+Ngày 11/12/2026 · Skill 1.0.1. Bảng giữ người xác nhận và trạng thái tại mốc quyết định. Ghi chú hiện trạng sau bảng đối chiếu source sau refactor. CONFIRMED phải ghi người/ngày/phạm vi; quyết định Minh trong phiên không phải chữ ký cả hai. Báo cáo Lương dùng AGREE/AGREE_WITH_CHANGES là ý kiến phía Lương, không tự chốt policy cho Minh. SUPERSEDED là phương án cũ không áp dụng, không có nghĩa đã sửa code.
 
 M/L trước Dxx chỉ Skill cũ Minh/Lương; ID INT/BE là chủ đề review Lương. Dxx hai bên có nghĩa khác nhau. Dùng ID có tên dưới đây cho công việc mới.
 
@@ -31,3 +31,10 @@ M/L trước Dxx chỉ Skill cũ Minh/Lương; ID INT/BE là chủ đề review 
 | BE-TIMEZONE (M:D03; L:D18) | PHP/DB/FE timezone, DATETIME/offset, rounding và thời điểm tính phí/event/voucher cần thống nhất | Minh + Lương | PENDING |
 
 Khi chốt: ghi người/ngày/commit hoặc hash, scope, input/output/lỗi/chủ transaction/test; cập nhật đúng reference liên quan. Không đổi cả bảng sang CONFIRMED chỉ vì Skill đã phát hành. Dependency bị chặn không dừng phần độc lập được giao.
+
+## Ghi chú implementation sau refactor
+
+- BE-REGISTER: form hiện gửi `password_confirmation`. Đợt Chrome sau merge đã kiểm sai xác nhận và đăng ký thành công. Dòng khảo sát cũ và báo cáo Minh ngày 11/12 giữ nguyên mốc riêng. Login bằng SĐT hiện có ở API qua `identifier`, UI login đang dùng email.
+- BE-RESET: PHPMailer/STARTTLS và hai action reset đã có, khớp [vận hành reset](auth-operations.md). Trang nhận fragment và nghiệm thu E2E của UI vẫn PENDING.
+- BE-LOOKUP và BE-SERVICE: [helper PHP hiện có](service-contract.md#helper-php-đang-chạy) phục vụ các luồng đã triển khai. Hợp đồng lookup/Service đề xuất, DTO và quyền cho luồng mới giữ trạng thái trong bảng.
+- Quy ước endpoint/action và guard hiện tại nằm ở [hợp đồng API](../../../../docs/API.md) và [chữ ký PHP](integration-contract.md). [Báo cáo refactor và kiểm thử](../../../../docs/integration/luong-review/backend-vietnamese-naming-post-merge.md).

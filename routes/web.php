@@ -4,7 +4,7 @@ declare(strict_types=1);
 return [
 'trang-chu' => ['ten' => 'Trang chủ', 'file' => 'CuaHang/TrangChu.php', 'js' => []],
 'san-pham' => ['ten' => 'Sản phẩm cho chó', 'file' => 'CuaHang/SanPham/DanhSach.php', 'js' => ['SanPham']],
-'chi-tiet-san-pham' => ['ten' => 'Chi tiết sản phẩm', 'file' => 'CuaHang/SanPham/ChiTietSP.php', 'js' => ['SanPham']],
+'chi-tiet-san-pham' => ['ten' => 'Chi tiết sản phẩm', 'file' => 'CuaHang/SanPham/ChiTietDanhMuc.php', 'js' => ['SanPham']],
 'gio-hang' => ['ten' => 'Giỏ hàng', 'file' => 'CuaHang/GioHang/DanhSach.php', 'js' => ['GioHang']],
 'dat-hang' => ['ten' => 'Thanh toán', 'file' => 'CuaHang/DatHang/Forms.php', 'js' => ['DatHang']],
 'ket-qua-dat-hang' => ['ten' => 'Kết quả xác nhận', 'file' => 'CuaHang/DatHang/KetQua.php', 'js' => ['ThanhToan']],
@@ -24,6 +24,7 @@ return [
 'dang-nhap' => ['ten' => 'Tài khoản PawNest', 'file' => 'XacThuc/DangNhap.php', 'js' => []],
 'dang-ky' => ['ten' => 'Tài khoản PawNest', 'file' => 'XacThuc/DangKy.php', 'js' => []],
 'quen-mat-khau' => ['ten' => 'Quên mật khẩu', 'file' => 'XacThuc/DoiMatKhau.php', 'js' => []],
+'dat-lai-mat-khau' => ['ten' => 'Đặt lại mật khẩu', 'file' => 'XacThuc/DoiMatKhau.php', 'js' => []],
 'tai-khoan' => ['ten' => 'Tài khoản khách hàng', 'file' => 'TaiKhoan/HoSo/ChiTiet.php', 'js' => ['TaiKhoan']],
 'tai-khoan-ho-so' => ['ten' => 'Thông tin & địa chỉ', 'file' => 'TaiKhoan/HoSo/Sua.php', 'js' => ['TaiKhoan']],
 'tai-khoan-thu-cung' => ['ten' => 'Thú cưng của tôi', 'file' => 'TaiKhoan/ThuCung/DanhSach.php', 'js' => ['TaiKhoan']],

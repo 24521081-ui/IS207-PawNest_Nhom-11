@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__ . '/TonKho.php';
 
 function docSanPhamCongKhai(PDO $db): array
 {
@@ -23,28 +24,37 @@ function docChiNhanhCongKhai(PDO $db): array
 
 function docSkuTheoChiNhanh(PDO $db, ?string $productId = null): array
 {
-    $query = $db->prepare("
-        SELECT s.Ma_SP product, s.Ma_SKU id, s.Ten_Phan_Loai name, s.Gia_Ban price, t.Ma_CN branch,
-            t.SL_Kha_Dung available
+    $truyVan = $db->prepare("
+        SELECT s.Ma_SP product, s.Ma_SKU id, s.Ten_Phan_Loai name, s.Gia_Ban price
         FROM Phien_Ban_SP s
         JOIN San_Pham p ON p.Ma_SP = s.Ma_SP
-        LEFT JOIN vw_ton_kho_chi_nhanh t ON t.Ma_SKU = s.Ma_SKU AND EXISTS (
-            SELECT 1 FROM Chi_Nhanh c WHERE c.Ma_CN = t.Ma_CN AND c.Trang_Thai = 'Hoạt Động')
         WHERE s.Trang_Thai = 'Hoạt Động'
             AND p.Trang_Thai = 'Hoạt Động' AND p.Loai_SP IN ('Bán Hàng', 'Cả Hai')"
-        . ($productId !== null ? ' AND s.Ma_SP = ?' : '') . ' ORDER BY s.Ma_SKU, t.Ma_CN');
-    $query->execute($productId !== null ? [$productId] : []);
-    $variants = [];
-    foreach ($query->fetchAll() as $row) {
-        $variants[$row['product']][$row['id']] ??= ['id'=>$row['id'], 'name'=>$row['name'], 'price'=>$row['price'], 'stock'=>[]];
-        if ($row['branch'] !== null) $variants[$row['product']][$row['id']]['stock'][$row['branch']] = $row['available'];
+        . ($productId !== null ? ' AND s.Ma_SP = ?' : '') . ' ORDER BY s.Ma_SKU');
+    $truyVan->execute($productId !== null ? [$productId] : []);
+    $cacDong = $truyVan->fetchAll();
+    if (!$cacDong) return [];
+    $cacChiNhanh = array_column(layTonKhoTheoSKU($cacDong[0]['id'], $db), 'Ma_CN');
+    $tonTheoSku = [];
+    $cacLo = array_chunk(array_column($cacDong, 'id'), 50);
+    foreach ($cacChiNhanh as $maCN) {
+        foreach ($cacLo as $lo) {
+            foreach (layTonKhoNhieuSKU($lo, $maCN, $db) as $ton) {
+                $tonTheoSku[$ton['Ma_SKU']][$maCN] = $ton['SL_Kha_Dung'];
+            }
+        }
     }
-    return array_map('array_values', $variants);
+    $cacBienThe = [];
+    foreach ($cacDong as $dong) {
+        $cacBienThe[$dong['product']][] = ['id'=>$dong['id'], 'name'=>$dong['name'], 'price'=>$dong['price'],
+            'stock'=>$tonTheoSku[$dong['id']] ?? []];
+    }
+    return $cacBienThe;
 }
 
-function docGroomingCongKhai(PDO $db, ?string $branch): array
+function docDichVuChamSocCongKhai(PDO $db, ?string $branch): array
 {
-    $query = $db->prepare("
+    $truyVan = $db->prepare("
         SELECT d.Ma_DV id, d.Ten_DV name, d.Gia_DV price, d.Thoi_Luong_Phut minutes,
             d.Loai_TC_Tiep_Nhan species, d.Mo_Ta description
         FROM Dich_Vu d JOIN Danh_Muc_Dich_Vu dm ON dm.Ma_DM_DV = d.Ma_DM_DV
@@ -52,13 +62,13 @@ function docGroomingCongKhai(PDO $db, ?string $branch): array
             SELECT 1 FROM Dich_Vu_Chi_Nhanh dc JOIN Chi_Nhanh c ON c.Ma_CN = dc.Ma_CN
             WHERE dc.Ma_DV = d.Ma_DV AND dc.Dang_Mo = 1 AND c.Trang_Thai = 'Hoạt Động'"
             . ($branch === null ? '' : ' AND dc.Ma_CN = ?') . ') ORDER BY d.Ma_DV');
-    $query->execute($branch === null ? [] : [$branch]);
-    return $query->fetchAll();
+    $truyVan->execute($branch === null ? [] : [$branch]);
+    return $truyVan->fetchAll();
 }
 
 function docLuuTruCongKhai(PDO $db, ?string $branch): array
 {
-    $query = $db->prepare("
+    $truyVan = $db->prepare("
         SELECT l.Ma_Loai_Phong id, l.Ten_Loai_Phong name, l.Mo_Ta description,
             l.Loai_TC_Tiep_Nhan species, l.Suc_Chua_Toi_Da capacity, l.Can_Nang_Toi_Da_Kg weight,
             g.Ten_Goi package, g.So_Gio hours, g.Don_Gia price
@@ -69,16 +79,16 @@ function docLuuTruCongKhai(PDO $db, ?string $branch): array
             WHERE p.Ma_Loai_Phong = l.Ma_Loai_Phong AND p.Trang_Thai <> 'Ngừng Hoạt Động'
                 AND c.Trang_Thai = 'Hoạt Động'"
             . ($branch === null ? '' : ' AND p.Ma_CN = ?') . ') ORDER BY l.Ma_Loai_Phong, g.So_Gio');
-    $query->execute($branch === null ? [] : [$branch]);
-    $rooms = [];
-    foreach ($query->fetchAll() as $row) {
-        $rooms[$row['id']] ??= [
-            'name'=>$row['name'], 'description'=>$row['description'], 'species'=>$row['species'],
-            'capacity'=>$row['capacity'], 'weight'=>$row['weight'], 'packages'=>[],
+    $truyVan->execute($branch === null ? [] : [$branch]);
+    $cacPhong = [];
+    foreach ($truyVan->fetchAll() as $dong) {
+        $cacPhong[$dong['id']] ??= [
+            'name'=>$dong['name'], 'description'=>$dong['description'], 'species'=>$dong['species'],
+            'capacity'=>$dong['capacity'], 'weight'=>$dong['weight'], 'packages'=>[],
         ];
-        if ($row['hours'] !== null) {
-            $rooms[$row['id']]['packages'][] = ['name'=>$row['package'], 'hours'=>$row['hours'], 'price'=>$row['price']];
+        if ($dong['hours'] !== null) {
+            $cacPhong[$dong['id']]['packages'][] = ['name'=>$dong['package'], 'hours'=>$dong['hours'], 'price'=>$dong['price']];
         }
     }
-    return array_values($rooms);
+    return array_values($cacPhong);
 }

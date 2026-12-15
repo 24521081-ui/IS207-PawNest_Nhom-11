@@ -1,6 +1,6 @@
 # Quy tắc giao tiếp FE–BE
 
-Auth triển khai tại baseline ở [hợp đồng API Auth](../../../../docs/API_Auth.md). Dùng [mẫu hợp đồng](contract-template.md) cho từng API mới. Đối chiếu source và phiên bản trước khi ghép; chốt method/URL, trường/nullable, scope, lỗi và UI states với owner/consumer. Dùng path theo document root, không hardcode host/cổng hay dùng `P.url()` để dựng API.
+Dùng file endpoint và action tiếng Việt trong [danh mục API](../../../../docs/API.md), với bảng trường/HTTP status riêng tại [hợp đồng Auth](../../../../docs/API_Auth.md). Dùng [mẫu hợp đồng](contract-template.md) cho từng API mới. Đối chiếu source và phiên bản trước khi ghép; chốt method/URL, trường/nullable, scope, lỗi và UI states với owner/consumer. Dùng path theo document root, không hardcode host/cổng hay dùng `P.url()` để dựng API.
 
 ## HTTP JSON và lỗi
 
@@ -13,18 +13,18 @@ Auth triển khai tại baseline ở [hợp đồng API Auth](../../../../docs/A
 `P.api(path, {method = 'GET', body} = {})` ở `public/js/Chung.js` dùng Fetch và cookie cùng origin, Accept JSON, JSON.stringify và Content-Type JSON khi có body. Helper gửi `X-CSRF-Token` cho method khác GET/HEAD. Chỉ trả envelope và áp token mới khi HTTP OK và `success === true`. Lỗi HTTP JSON có `Error.status`; lỗi mạng/parse có thể thiếu status. Giữ helper này làm điểm gọi chung.
 
 ```javascript
-const result = await P.api('api/auth.php?action=login', {
+const result = await P.api('api/xac-thuc.php?action=dang-nhap', {
     method: 'POST', body: {email, password}
 });
 ```
 
 | Chủ đề | Cách xử lý |
 |---|---|
-| Bootstrap và phiên | Layout cấp CSRF qua `pawnest-data`; login đổi phiên/token, logout hủy phiên. Client độc lập giữ cookie jar và đọc token ở envelope GET me 401 nếu server cấp. Helper hiện chưa lấy token từ response lỗi. Cơ chế refresh cần chốt; dùng bootstrap hợp lệ hoặc tải lại nếu phù hợp. |
+| Bootstrap và phiên | Layout cấp `pawnest-data.csrfToken` từ `layCsrfToken()`. Login đổi phiên/token, logout hủy phiên. Postman giữ cookie jar cùng hostname và đọc `csrf_token` ở JSON 401 của GET `/api/xac-thuc.php?action=thong-tin-ca-nhan`, gửi POST với `X-CSRF-Token`, rồi lấy token mới từ login. `P.api()` chỉ cập nhật token khi thành công. Cơ chế refresh tự động còn PENDING. |
 | Phương thức và query | Auth dùng GET/POST. PUT/PATCH/DELETE chỉ dùng khi contract và server có hỗ trợ; caller dựng query theo API, có thể dùng URLSearchParams. |
 | FormData, abort | Helper hiện nhận JSON, chưa hỗ trợ FormData trực tiếp hoặc `signal`. Auth chuyển form thành object; chốt helper với editor nếu API mới cần upload hoặc hủy. |
 | Retry | Với timeout hoặc hết phiên, xác minh trạng thái/request key trước khi gửi lại giao dịch ghi. Chống double submit chỉ hỗ trợ UX. |
-| Quên/reset | Hiển thị thông báo tiếp nhận chung; trang nhận link chỉ giữ fragment `#token=…` trong bộ nhớ, dọn khỏi thanh địa chỉ rồi gửi POST có cookie/CSRF. Giữ token/mật khẩu ngoài query, storage, log, analytics và widget bên thứ ba. Tra [vận hành reset](../../pawnest-development/references/auth-operations.md) cho hạn và cấu hình. |
+| Quên/reset | API dùng POST `quen-mat-khau` và POST `dat-lai-mat-khau` tại `/api/xac-thuc.php`. Landing UI còn PENDING. Hiển thị thông báo tiếp nhận chung; trang nhận link chỉ giữ fragment `#token=…` trong bộ nhớ, dọn khỏi thanh địa chỉ rồi gửi POST có cookie/CSRF. Giữ token/mật khẩu ngoài query, storage, log, analytics và widget bên thứ ba. Tra [vận hành reset](../../pawnest-development/references/auth-operations.md) cho hạn và cấu hình. |
 
 ## Quy ước dữ liệu mới cần giữ nhất quán
 

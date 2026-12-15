@@ -13,4 +13,6 @@ Dùng bảng dưới để chọn Skill. Với mỗi nhiệm vụ, tra đúng h�
 
 Chỉ mở reference cần cho nhiệm vụ. Skill hướng dẫn cách làm, `docs/` ghi hiện trạng và hợp đồng cụ thể, Excel theo dõi phân công/tiến độ/deadline, source thể hiện triển khai. Khi lệch nhau, ghi điểm lệch và tra [quyết định mở](.agents/skills/pawnest-development/references/pending-decisions.md).
 
+Dùng [quy ước tên Backend](.agents/skills/pawnest-development/references/coding-conventions.md), [chữ ký PHP hiện hành](.agents/skills/pawnest-development/references/integration-contract.md) và [danh mục API](docs/API.md) khi viết hướng dẫn hoặc ví dụ tích hợp. Request mới dùng endpoint và action tiếng Việt chính thức. Các báo cáo lịch sử giữ nguyên bằng chứng tại mốc đã ghi. [Đối chiếu refactor sau merge](docs/integration/luong-review/backend-vietnamese-naming-post-merge.md).
+
 Làm phần độc lập được giao trong lúc chờ dependency. Chốt editor cho file chung và bàn giao theo [quy trình Git, nhật ký và nghiệm thu](.agents/skills/pawnest-integration/references/handover.md).

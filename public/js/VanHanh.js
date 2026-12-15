@@ -76,6 +76,7 @@ if (vhConfig) {
                 ? `<a class="btn outline sm" href="${escape(config.detailUrl)}&amp;khach=${encodeURIComponent(row.id)}#chi-tiet-khach">Chi tiết</a>`
                 : `<button class="btn outline sm" type="button" data-action="detail" data-id="${escape(row.id)}">Chi tiết</button>`}
             ${preview ? `<button class="btn outline sm" type="button" data-action="edit" data-id="${escape(row.id)}">Sửa</button>` : ''}
+            ${config.liveEditor ? `<button class="btn outline sm" type="button" data-live-record="${escape(row.id)}">Thao tác</button>` : ''}
             ${preview && config.toggle ? `<button class="btn outline sm vh-danger" type="button" data-action="toggle" data-id="${escape(row.id)}">${escape(config.toggle[row.status === 'active' ? 0 : 1])}</button>` : ''}
             </td></tr>`).join('') || `<tr><td colspan="${config.columns.length + 2}">Không có mục phù hợp.</td></tr>`;
         get('vh-count').textContent = `${matches.length} mục · Trang ${page + 1}/${pages}`;
@@ -105,6 +106,7 @@ if (vhConfig) {
         const toggle = mode === 'toggle';
         const details = mode === 'detail';
         get('vh-dialog-title').textContent = toggle ? config.toggle[row.status === 'active' ? 0 : 1] + '?' : details ? 'Chi tiết ' + row.id : row ? 'Chỉnh sửa ' + row.id : 'Thêm mục mới';
+        if (!preview && config.liveEditor) get('vh-save').hidden = true;
         if (preview) {
             get('vh-save').textContent = toggle ? 'Xác nhận' : 'Lưu mẫu';
             get('vh-save').hidden = details;

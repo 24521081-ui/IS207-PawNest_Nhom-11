@@ -1,6 +1,6 @@
 # Môi trường local
 
-Máy Minh kiểm trong phiên 11/12/2026: PHP C:\xampp\php\php.exe 8.2.12, php.ini C:\xampp\php\php.ini; có PDO/pdo_mysql/session/mbstring/json/filter. MySQL Server 8.4.11, 127.0.0.1:3306, paw_nest, utf8mb4. Máy Lương cần tự xác minh; MariaDB client không chứng minh server tương thích.
+Bản refactor được thử với PHP 8.2.12 và MySQL 8.4.11 biệt lập. Kiểm `php -v`, `php --ini` và `php -m` trên máy đang chạy. Dùng PHP 8.2 trở lên trong dòng 8.x với PDO/pdo_mysql, session, mbstring và openssl cho mail. `composer install` lấy dependency từ lockfile, `composer check-platform-reqs` kiểm yêu cầu runtime. [Cấu hình SMTP](../../../../docs/Auth_Operations.md) · [Môi trường kiểm thử refactor](../../../../docs/integration/luong-review/backend-vietnamese-naming-post-merge.md#hồi-quy)
 
 ## Credential
 
@@ -24,6 +24,6 @@ New-Item -ItemType Directory -Force -Path $sessions | Out-Null
 & 'C:\xampp\php\php.exe' -d "session.save_path=$sessions" -S localhost:8000 -t public
 ```
 
-Mở http://localhost:8000, giữ cùng hostname cho cookie, document root public. Trong phiên này C:\xampp\tmp bị từ chối ghi; override đã cho trang chủ/CSS 200 và khách me 401. Không kết luận mọi máy XAMPP đều lỗi quyền. Dừng terminal thì cần khởi động lại; cổng có thể chọn theo máy, không hardcode JS.
+Có thể dùng `run.bat` hoặc lệnh trên. Giữ cùng hostname cho cookie và document root `public`. Kiểm trang chủ, tài nguyên tĩnh và GET `/api/xac-thuc.php?action=thong-tin-ca-nhan` với phiên khách trả JSON 401. Giữ base URL theo môi trường, tránh hardcode host/cổng trong JS.
 
 Timezone nghiệp vụ còn BE-TIMEZONE: quan sát cũ PHP Europe/Berlin, DB SYSTEM, FE Asia/Ho_Chi_Minh chưa phải quy ước chung. Không tự sửa php.ini/giờ nghiệp vụ. Reset dùng Unix timestamp; [cấu hình reset](auth-operations.md).

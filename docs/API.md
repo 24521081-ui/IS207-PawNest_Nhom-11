@@ -1,14 +1,26 @@
 # API PawNest
 
-- **14/12/2026 — Breaking Change, Contract 2.0:** [49 operation F12/F14/F16/F17/F18/F19](backend/ActionNaming-v2.md) đổi sang action tiếng Việt. Action tiếng Anh trả 404, không có alias; Auth giữ nguyên. Bản bàn giao và ma trận từng operation ở tài liệu này.
-
-- [Auth API](API_Auth.md) ghi hợp đồng HTTP có code tại baseline `839d2ca`.
-Các ví dụ API và Postman dùng URL và action tiếng Việt. Bảy URL cũ có file chuyển tiếp trong `public/api`, dùng cùng endpoint và kiểm tra quyền như URL tiếng Việt. Các URL này chạy với lệnh `php -S localhost:8000 -t public`. [Bảng đối chiếu và nghiệm thu tương thích](integration/luong-naming-refactor.md).
+- **15/12/2026.** Mốc refactor có 14 endpoint và 103 action tiếng Việt. Đợt triển khai quyết định sau đó bổ sung hợp đồng ghi trong tài liệu này. Tên endpoint và action đã loại bỏ tiếp tục trả lỗi. Chạy local bằng `php -S localhost:8000 -t public`. [Danh mục endpoint và đối chiếu tên cũ](integration/luong-review/backend-vietnamese-naming-post-merge.md).
+- 49 operation của Minh theo [API Contract 2.0](backend/ActionNaming-v2.md). Bảng xuất phát của 54 action Lương nằm ở [bàn giao trước hợp nhất](integration/luong-naming-refactor.md).
 
 - [Auth API](API_Auth.md) ghi hợp đồng HTTP hiện hành. Kết quả thực tế được ghi trong [nghiệm thu Auth qua Postman](Auth_Operations.md#nghiệm-thu-thủ-công-auth-qua-postman).
 - [Quy tắc tích hợp](../.agents/skills/pawnest-integration/references/transport-auth.md) và [mẫu hợp đồng](../.agents/skills/pawnest-integration/references/contract-template.md) dùng khi cung cấp API mới. Đăng ký mỗi hợp đồng đã xác nhận tại đây hoặc dẫn đến đúng tài liệu chức năng.
-- [Chữ ký PHP](../.agents/skills/pawnest-development/references/integration-contract.md) và [Shared Service Contract](../.agents/skills/pawnest-development/references/service-contract.md) phục vụ BE nội bộ. Theo dõi hợp đồng còn mở tại [quyết định](integration/pending-decisions.md).
+- [Chữ ký Core đang chạy](API_Auth.md#hợp-đồng-php-của-core-xác-thực) và [Shared Service Contract đề xuất](../.agents/skills/pawnest-development/references/service-contract.md) phục vụ BE nội bộ. Theo dõi hợp đồng còn mở tại [quyết định](integration/pending-decisions.md).
 - [Ma trận quyết định 11–12/12 và nghiệm thu bổ sung](integration/decisions-11-12.md) ghi các quyết định nghiệp vụ và kết quả kiểm thử trước đợt đổi tên. Kết quả hồi quy tên API nằm trong [bàn giao refactor](integration/luong-naming-refactor.md#kiểm-thử).
+
+## Điểm đọc hợp đồng
+
+| Provider | Endpoint | Chi tiết |
+| --- | --- | --- |
+| Lương | `xac-thuc.php` | [Session, CSRF, hồ sơ và đặt lại mật khẩu](API_Auth.md#api-hiện-có) |
+| Lương | `dia-chi.php`, `thu-cung.php`, `san-pham.php`, `nhan-vien.php`, `khach-hang.php`, `quan-tri-san-pham.php` | Các mục phía dưới |
+| Lương | `gio-hang.php`, `don-hang.php`, `anh.php` | [Giỏ](#giỏ-đa-chi-nhánh-và-mua-ngay), [đơn](#đơn-mua-hàng-và-trả-hàng), [ảnh](#ảnh-thú-cưng-sản-phẩm-và-sku) |
+| Minh | `chi-nhanh.php` | [F12](backend/F12.01.01.md) |
+| Minh | `ton-kho.php` | [F14](backend/F14.md) |
+| Minh | `danh-muc-dich-vu.php`, `dich-vu.php` | [F16/F18](backend/F16_F18.md) |
+| Minh | `loai-phong.php`, `phong.php`, `bang-gia-luu-tru.php` | [F17/F19](backend/F17_F19_Backend.md) |
+
+Các file trên nằm dưới `/api/` và dùng query `action`. Tra [transport](../.agents/skills/pawnest-integration/references/transport-auth.md) cho `P.api()` và [hướng dẫn Postman](Auth_Operations.md#kiểm-thử-với-postman) cho cookie/CSRF.
 
 ## Địa chỉ nhận hàng
 
@@ -16,7 +28,7 @@ Backend Lương, consumer FE Mỹ theo Excel hàng 7. API đã triển khai trê
 
 ### Endpoint, phương thức và quyền
 
-Base path `/api/dia-chi.php`. Sáu action yêu cầu cookie `pawnest_session` của khách hàng `VT01` có hồ sơ `Khach_Hang` liên kết. Backend xác định `Ma_KH` từ danh tính đã xác thực trên Session và lọc mọi địa chỉ theo chủ sở hữu. POST dùng `X-CSRF-Token` của cùng phiên. Khi có body, gửi `Content-Type: application/json`.
+Base path `/api/dia-chi.php`. Tám action yêu cầu cookie `pawnest_session` của khách hàng `VT01` có hồ sơ `Khach_Hang` liên kết. Backend xác định `Ma_KH` từ danh tính đã xác thực trên Session và lọc mọi địa chỉ theo chủ sở hữu. POST dùng `X-CSRF-Token` của cùng phiên. Khi có body, gửi `Content-Type: application/json`.
 
 | Method và query | Body | Thành công |
 |---|---|---|
@@ -26,6 +38,8 @@ Base path `/api/dia-chi.php`. Sáu action yêu cầu cookie `pawnest_session` c�
 | `POST ?action=cap-nhat&id=<Ma_DC>` | Dữ liệu địa chỉ | `200`, `data` là địa chỉ đã lưu. |
 | `POST ?action=xoa&id=<Ma_DC>` | Bỏ trống hoặc `{}` | `200`, `data: null`. |
 | `POST ?action=dat-mac-dinh&id=<Ma_DC>` | Bỏ trống hoặc `{}` | `200`, `data` là địa chỉ vừa được chọn, `Mac_Dinh: true`. |
+| `POST ?action=bo-mac-dinh` | Bỏ trống hoặc `{}` | `200`, `data: null`. |
+| `GET ?action=goi-y-thanh-toan` | — | `200`, DTO địa chỉ gợi ý hoặc `null`. |
 
 `id` lấy từ `data.Ma_DC`, là chuỗi thập phân dương trong miền `BIGINT UNSIGNED`, dạng chuẩn không có số 0 ở đầu. FE giữ nguyên kiểu chuỗi khi truyền ID.
 
@@ -103,8 +117,7 @@ Ví dụ `404` khi `id` hợp lệ nhưng khách hàng hiện tại không có �
 
 Backend khóa dòng `Khach_Hang` bằng `FOR UPDATE` trước các thao tác ghi và kiểm địa chỉ theo `Ma_KH`. `dat-mac-dinh` hạ cờ cũ và đặt cờ mới trong một giao dịch. Hai lần đặt đồng thời của cùng khách hàng chạy tuần tự. UNIQUE trên `Ma_KH_Mac_Dinh` duy trì tối đa một địa chỉ mặc định. Gọi lại `dat-mac-dinh` cho địa chỉ đang mặc định trả `200`.
 
-- **C1.** `them` tự đặt `Mac_Dinh: true` nếu khách chưa có địa chỉ. Kiểm tra và đặt cờ sau khi khóa cùng một dòng khách hàng.
-- **C2 BLOCKED.** V3 thiếu thời điểm cập nhật địa chỉ. `xoa` giữ cờ của các địa chỉ còn lại, nên danh sách có thể có 0 địa chỉ mặc định. [Đề xuất migration](integration/decisions-11-12.md#schema-cần-minh-duyệt)
+- **A1 ngày 15/12.** Tạo địa chỉ giữ `Mac_Dinh: false`. Xóa mặc định hoặc gọi `bo-mac-dinh` có thể để 0 mặc định. Checkout ưu tiên mặc định, tiếp đến đối chiếu địa chỉ của đơn online gần nhất với sổ địa chỉ chính chủ. Kết quả chỉ có khi khớp duy nhất. DTO `null` yêu cầu khách tự chọn. [Quyết định hiện hành](integration/decisions-15-12-luong.md)
 
 ### Tạo request trong Postman
 
@@ -178,7 +191,7 @@ Backend trim khoảng trắng viền của các giá trị chuỗi. Khi tạo, c
 | `weight_kg` | `Can_Nang_Kg` | Chuỗi thập phân hoặc `null`. Giá trị từ `0.01` đến `9999.99`, tối đa 4 chữ số phần nguyên và 2 chữ số phần lẻ. Dùng dấu chấm. Response chuẩn hóa hai chữ số phần lẻ. |
 | `health_notes` | `Ghi_Chu_Suc_Khoe` | String tối đa 65.535 byte UTF-8 hoặc `null`. |
 
-`Duong_Dan_Anh` là đường dẫn đã lưu hoặc `null` và chỉ đọc trong API này. FE dùng ảnh mặc định theo loài khi chưa có ảnh dùng được. Ví dụ ảnh cũ có thể là đường dẫn tài nguyên có sẵn. Chính sách ghi đường dẫn và upload ảnh còn PENDING.
+`Duong_Dan_Anh` là đường dẫn đã lưu hoặc `null` và chỉ đọc trong API này. FE dùng ảnh mặc định theo loài khi chưa có ảnh dùng được. Ví dụ ảnh cũ có thể là đường dẫn tài nguyên có sẵn. Dùng [API ảnh](#ảnh-thú-cưng-sản-phẩm-và-sku) để cập nhật, với kiểm tra chủ sở hữu.
 
 ### Response mẫu
 
@@ -314,7 +327,7 @@ if (pm.response.code === 201 && body.success === true && typeof body.data?.Ma_TC
 - **Minh.** Shared Service Contract đề xuất `ThuCungService::lay` và `thuocKhach`. `timThuCungCuaKhachHang($maKH, $maTC, true)` trong Model hiện trả hồ sơ theo cặp `Ma_KH`/`Ma_TC` hoặc `null`. Trong giao dịch booking, dùng cùng PDO, đọc khóa hàng và kiểm `Dang_Hoat_Dong` trước khi ghi chi tiết. Mã khách lấy từ quyền của luồng booking. Dùng `Ma_TC`, `Ten_TC`, `Loai` và `Can_Nang_Kg` từ kết quả. Đối với lịch sử, lookup theo chủ có thể đọc cả hồ sơ ngừng hoạt động. `DatLichService::lichSuTheoThuCung` vẫn là phần bàn giao từ Minh.
 - **Mỹ.** Nối màn cá nhân qua `P.api` và dùng nguyên chuỗi `Ma_TC`/`Can_Nang_Kg`. Sau sửa hoặc ngừng, tải lại danh sách. Dùng thông báo `409` khi có lịch và giữ hồ sơ đang hiển thị. Khi thiếu ảnh hợp lệ, dùng ảnh mặc định theo loài.
 - **Định.** Luồng chọn thú trong giao diện đặt lịch/lưu trú chỉ dùng hồ sơ đang hoạt động. Phần lịch sử vận hành lấy dữ liệu từ luồng booking và phạm vi quyền tương ứng.
-- **PENDING.** Chốt danh mục giới tính, mở rộng loài nếu cần và cơ chế upload dùng chung theo INT-09. [Quyết định 11–12/12](integration/decisions-11-12.md)
+- **PENDING.** Chốt danh mục giới tính và mở rộng loài nếu cần. Upload dùng API ảnh dùng chung. [Quyết định 11–12/12](integration/decisions-11-12.md)
 
 ### Kết quả kiểm thử Backend ngày 12/12/2026
 
@@ -576,7 +589,7 @@ PHP 8.2.12 và MySQL 8.4.11 biệt lập trên loopback. DDL chọn lọc từ V
 
 ### Phần việc còn lại ngày 12/12
 
-Phần vòng đời nhân viên còn audit, nghỉ việc và bàn giao/thay thế VT05. API Catalog hàng 14 còn tích hợp FE. Hàng 13, 15 và 17–20 do Minh phụ trách. [Trạng thái theo từng quyết định](integration/decisions-11-12.md)
+Audit và luồng ghi nghỉ việc vẫn chờ. Thay VT05, tiếp nhận lại và chỉnh lương dùng các action bổ sung dưới đây. Catalog sử dụng dữ liệu thật. Hàng 13, 15 và 17–20 do Minh phụ trách. [Trạng thái theo từng quyết định](integration/decisions-11-12.md)
 
 ## Quản lý khách hàng vận hành
 
@@ -679,7 +692,7 @@ Chạy lần lượt với `VT06`, `VT05` và `VT02` để so phạm vi, DTO và
 - **Minh.** `timHoSoKhachHang(PDO $pdo, string $maKH, ?string $maCN = null): ?array` đọc danh tính và liên kết `VT01` cho mã hồ sơ hợp lệ, trả `null` nếu vắng hoặc ngoài CN được chỉ định. Đây là ánh xạ Model cho lookup [Shared Service Contract](../.agents/skills/pawnest-development/references/service-contract.md#lương-cung-cấp-minh-sử-dụng). Caller kiểm quyền trước và truyền PDO của giao dịch. `null` chỉ bỏ bộ lọc chi nhánh khi caller đã xác minh phạm vi theo nghiệp vụ. Booking của khách cần kiểm chủ sở hữu từ Session. Khi xử lý booking/thanh toán đã có, kiểm CN từ chứng từ nghiệp vụ.
 - **Định.** Dùng `P.api('api/khach-hang.php?action=danh-sach')` và `chi-tiet` với `Ma_KH` nguyên dạng. `Ma_TK: null` biểu thị chưa liên kết tài khoản. Hiển thị các field có trong DTO của từng vai trò. Dùng `data.pagination` để đổi trang, giữ filter/sort khi gọi lại.
 - **Mỹ.** `thong-tin-ca-nhan`, API tự sửa hồ sơ, địa chỉ và thú cưng vẫn phục vụ khách hàng. API quản trị độc lập theo quyền nội bộ.
-- **PENDING.** Quyền nhìn thấy khách mới tạo tại CN trước khi có giao dịch, liên kết sau xác minh và quyền đọc địa chỉ/thú cưng trong màn vận hành. Khóa/mở khóa khách **BLOCKED** bởi schema audit. [Quyết định 11–12/12](integration/decisions-11-12.md)
+- **BLOCKED.** Khách chưa có giao dịch thiếu dữ liệu CN tạo hồ sơ. Liên kết cần xác minh danh tính. Quyền đọc địa chỉ/thú cưng ngoài phạm vi hiện hành tiếp tục chờ. Khóa/mở đã triển khai bằng schema hiện có, phần audit vẫn PENDING. [Quyết định 15/12](integration/decisions-15-12-luong.md)
 
 ### Kết quả HTTP ngày 13/12/2026
 
@@ -801,7 +814,7 @@ Tạo SKU khởi tạo tồn bằng 0 nếu mọi chi nhánh đều hoạt độ
 - **Minh.** Dùng `timSanPhamTheoMa(PDO $pdo, string $id, bool $lock = false)` và `timSkuSanPham(PDO $pdo, string $id, bool $lock = false)` từ `SanPham.php`. Lookup SKU trả cả trạng thái cha, SKU và loại sản phẩm, giá dạng string. Caller giữ transaction, kiểm quyền CN/chứng từ và dùng cùng PDO. Khi nối nghiệp vụ kho, cần thống nhất điều kiện ghi vào SKU/sản phẩm ngừng hoạt động và thứ tự khóa. Kho tiếp tục sở hữu tồn và giá vốn. [Shared Service Contract](../.agents/skills/pawnest-development/references/service-contract.md#lương-cung-cấp-minh-sử-dụng)
 - **Mỹ.** Dùng ba GET công khai trong `san-pham.php` theo hợp đồng hiện hành. Trạng thái sản phẩm thay đổi có hiệu lực ở lần GET kế tiếp.
 - **Định.** Dùng `P.api('api/quan-tri-san-pham.php?action=danh-sach')` và các action GET tương ứng. Dùng `Ma_SP` khi ngừng hoạt động và tải lại danh sách sau `200`. Với `409`, hiển thị `message` của server và giữ sản phẩm trong danh sách.
-- **PENDING.** Upload ảnh theo INT-09, đổi loại khi đã có SKU, thao tác khi thiếu kho hoặc kho/chi nhánh ngừng và backfill cho kho mới. Giá vốn do nghiệp vụ kho quản lý. [Quyết định 11–12/12](integration/decisions-11-12.md)
+- Đổi loại có SKU dùng kiểm tồn, tham chiếu và lịch sử dưới khóa. Upload dùng API ảnh. Ngoại lệ khi thiếu kho hoặc kho/chi nhánh ngừng còn PENDING. Khởi tạo kho mới cùng tồn 0 là dependency Minh. Giá vốn do nghiệp vụ kho quản lý. [Quyết định 11–12/12](integration/decisions-11-12.md)
 
 ### Hướng dẫn Postman
 
@@ -844,3 +857,41 @@ PHP 8.2.12, MySQL 8.4.11 biệt lập trên loopback, DDL chọn lọc từ V3, 
 ### Phần việc còn lại của kế hoạch 12/12
 
 Hàng 16 còn ảnh dùng chung, đổi loại khi đã có SKU, chính sách kho thiếu/ngừng/kho mới và tích hợp màn Định. Hàng 14 cần nối Catalog công khai với FE của Mỹ. [Trạng thái theo từng quyết định](integration/decisions-11-12.md)
+
+
+## Giỏ đa chi nhánh và Mua ngay
+
+`/api/gio-hang.php` yêu cầu VT01 có hồ sơ khách. Mọi POST dùng JSON và CSRF cùng cookie phiên.
+
+| Action | Method | Request | `data` |
+|---|---|---|---|
+| `danh-sach` | GET | Không nhận mã khách. | `{items, quantity}`. |
+| `them` | POST | `{sku_id, branch_id, quantity}` | Giỏ sau khi cộng số lượng hoặc tạo dòng theo SKU/CN. |
+| `cap-nhat` | POST | `{sku_id, branch_id, quantity, version}` | Giỏ sau khi cập nhật đúng phiên bản. |
+| `xoa` | POST | `{sku_id, branch_id, version}` | Giỏ sau khi xóa đúng phiên bản. |
+| `mua-ngay` | POST | `{sku_id, quantity, address_id?}` | `Ma_SP, Ma_SKU, Ma_CN, Ten_CN, So_Luong, SL_Kha_Dung, Gia_Ban, Khoang_Cach, Tieu_Chi`. |
+
+Dòng giỏ có `Ma_SP`, `Ma_SKU`, `Ma_CN`, `Ten_SP`, `Ten_Phan_Loai`, `Ten_CN`, `Duong_Dan_Anh`, `So_Luong` kiểu số nguyên dương, `Gia_Ban` và `SL_Kha_Dung` dạng DECIMAL string, `Lan_Cap_Nhat`, `Han_Luu`, `Ma_Phien`, `Dang_Ban` và `Co_The_Dat`. Gửi nguyên `Ma_Phien` dưới khóa JSON `version` khi sửa/xóa. Dòng cũ có thể mang `null` trước lần ghi đầu. `409` khi không còn tồn hoặc phiên bản đã thay đổi. Đọc loại ngay dòng hết hạn, kể cả trước khi event chạy. `mua-ngay` trả `Tieu_Chi: "ton-kho"` và `Khoang_Cach: null` khi chưa có geocoding. Ca này ưu tiên tồn cao nhất đủ số lượng, hòa theo mã CN. Mua ngay không tạo đơn và không thay đổi giỏ.
+
+## Đơn mua hàng và trả hàng
+
+| Action `/api/don-hang.php` | Method | Request | Quyền và kết quả |
+|---|---|---|---|
+| `danh-sach` | GET | `page` mặc định 1 | VT01. `{items, has_more, page}`, 20 đơn online mỗi trang. |
+| `chi-tiet` | GET | `id` | VT01 chủ đơn. Bản chụp đơn và `items`. Đơn ngoài phạm vi trả 404. |
+| `dat-don` | POST | `{address_id, shipping_id, source, payment, request_key, note?, lines}`. Mỗi dòng có `sku_id, branch_id, quantity, price, version?, voucher?`. | Hợp đồng chuẩn bị cho COD. HTTP hiện trả 503 khi chưa có định vị và cấu hình phí giao. |
+| `huy-don` | POST | `id`, body `{reason}` | VT01 chủ đơn. Hủy COD chưa xuất ở một trong ba trạng thái cho phép, khi an toàn về thanh toán. `{Ma_DH, Trang_Thai}`. |
+| `yeu-cau-tra-hang` | POST | `id`, body `{reason}` | VT01 chủ đơn hoàn thành. Trả 201 với `{Ma_TH, Ma_DH, Trang_Thai}`. Server lấy toàn bộ dòng từ đơn. |
+| `duyet-tra-hang` | POST | `id` của phiếu trả, body `{}` | VT05 cùng CN hoặc VT06. `{Ma_TH, Ma_DH, Trang_Thai}`. |
+
+Với adapter định vị và phương thức giao đã duyệt, `dat-don` dùng `source: "gio-hang"` hoặc `"mua-ngay"`, `payment: "COD"`, `price` dạng chuỗi DECIMAL đã xác nhận và `request_key` 16–64 ký tự ASCII chữ/số/gạch ngang/gạch dưới. `data.branches[]` có `{Ma_CN, success, replayed, order}` khi thành công hoặc `{Ma_CN, success:false, status, message}` khi lỗi. Giữ key khi gửi lại. Mỗi CN dùng transaction riêng. Đơn thành công được đối chiếu lại khi replay. Dòng giỏ chỉ xóa đúng phiên bản sau giữ tồn thành công cùng transaction. Lỗi giá yêu cầu đọc lại và xác nhận. Một voucher tối đa cho mỗi đơn, dùng procedure Minh. Xác nhận thanh toán trước và nhận hàng trả chưa mở.
+
+## Ảnh thú cưng, sản phẩm và SKU
+
+`POST /api/anh.php?action=tai-anh&loai=thu-cung|san-pham|sku&id=<ma>` nhận multipart có trường `image`, trả `{Duong_Dan_Anh}`. Dùng `P.api(path, {method:'POST', body: formData})` để trình duyệt tự gửi boundary, hoặc Postman Body → form-data với trường `image` kiểu File và CSRF cùng cookie. VT01 chỉ ghi ảnh thú cưng đang hoạt động của mình, VT06 có hồ sơ nhân viên ghi ảnh sản phẩm/SKU. GET hoặc HEAD đường dẫn trả về đọc ảnh Catalog đang hoạt động, hoặc ảnh riêng theo quyền. JPEG/PNG/WebP tối đa 5 MB, kiểm MIME và giải mã/ghi lại qua GD. Cấu hình `PAWNEST_UPLOAD_DIR` trỏ vào thư mục ghi được ngoài `public/`, mặc định `var/anh`. Bật `fileinfo`, GD có WebP, `upload_max_filesize` tối thiểu 5M và `post_max_size` lớn hơn 5M. Lỗi validation trả 400 hoặc 413, thiếu bộ xử lý trả 503. Ảnh mới được dọn khi giao dịch cập nhật lỗi, ảnh cũ được giữ nguyên.
+
+## Bổ sung quản lý khách hàng và nhân viên
+
+- `POST /api/khach-hang.php?action=cap-nhat-trang-thai&id=<Ma_KH>` nhận `{status}` bằng `Hoạt Động` hoặc `Khóa`. VT06 toàn hệ thống, VT05 theo CN có giao dịch. Khi khóa, kiểm đơn và lịch đang mở ở mọi CN. Tài khoản offline trả 409. Chi tiết VT05/VT06 bổ sung `Dia_Chi`, `Ghi_Chu`. DTO VT02 giữ mã, tên, SĐT.
+- `POST /api/nhan-vien.php?action=thay-quan-ly&id=<NV cũ>` nhận `{replacement_id, role, status?, handover_confirmed:true}`. `role` là VT02–VT04 của quản lý cũ. Có thể gửi `status: "Khóa"` để khóa cùng lúc. BE kiểm việc mở và cấp VT05 cho người thay thế cùng CN trong một transaction. Trả hồ sơ nhân viên cũ đã cập nhật.
+- `POST /api/nhan-vien.php?action=quay-lai-lam-viec&id=<Ma_NV>` nhận `{branch_id, role, reset_password?}`, trả hồ sơ cũ được kích hoạt lại. Nếu `reset_password: true`, trả thêm `initial_password` một lần theo `Cache-Control: no-store`. `POST ...?action=cap-nhat-luong&id=<Ma_NV>` nhận `{base_salary}` dạng DECIMAL string và trả hồ sơ có `Luong_Co_Ban`. Ba action này chỉ cấp VT06.

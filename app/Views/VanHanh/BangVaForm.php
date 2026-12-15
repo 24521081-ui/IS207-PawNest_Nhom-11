@@ -12,8 +12,8 @@
                 </select>
             </label>
         <?php endforeach; ?>
-        <?php if ($laBanXemTruoc && empty($screenData['noCreate'])): ?>
-            <button class="btn" type="button" id="vh-add">Thêm mới</button>
+        <?php if (($laBanXemTruoc && empty($screenData['noCreate'])) || !empty($screenData['liveEditor'])): ?>
+            <button class="btn" type="button" id="<?= $laBanXemTruoc ? 'vh-add' : 'vh-live-add' ?>">Thêm mới</button>
         <?php endif; ?>
     </div>
     <?php if (!empty($screenData['related'])): ?>
@@ -45,8 +45,11 @@
         <p class="error" id="vh-error" role="alert"></p>
         <div class="button-row">
             <button type="button" class="btn outline" id="vh-cancel"<?= $laBanXemTruoc ? '' : ' autofocus' ?>>Đóng</button>
-            <?php if ($laBanXemTruoc): ?><button type="submit" class="btn" id="vh-save">Lưu mẫu</button><?php endif; ?>
+            <?php if ($laBanXemTruoc || !empty($screenData['liveEditor'])): ?>
+                <button type="submit" class="btn" id="vh-save"<?= $laBanXemTruoc ? '' : ' hidden' ?>><?= $laBanXemTruoc ? 'Lưu mẫu' : 'Lưu' ?></button>
+            <?php endif; ?>
         </div>
     </form>
 </dialog>
 <script id="vh-data" type="application/json"><?= json_encode(['screen'=>$screen,'role'=>$role,'preview'=>$laBanXemTruoc,'config'=>$screenData,'lookups'=>$lookupRows,'skuRows'=>$skuRows], JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) ?></script>
+

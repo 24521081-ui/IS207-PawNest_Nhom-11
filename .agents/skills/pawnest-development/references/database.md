@@ -1,6 +1,6 @@
 # Database và PDO
 
-Nền main@839d2ca giữ SQL tại database/ theo source Lương; không di chuyển/import lại. ac34cb7/344b13f chỉ là lịch sử. Tên bộ SQL là V3, header 01 ghi v4 và 08 ghi Sample Data v3. Hai bên cần xác nhận theo commit và checksum file. Kết nối PDO đã xác nhận `paw_nest`, MySQL 8.4.11, utf8mb4. Chưa xác minh cấu trúc toàn bộ database trên máy khác.
+Source sau refactor tiếp tục dùng `Config/database.php` và SQL tại `database/`, theo nền kiến trúc đã chọn tại `main@839d2ca`. ac34cb7/344b13f chỉ là lịch sử. Tên bộ SQL là V3, header 01 ghi v4 và 08 ghi Sample Data v3. Hai bên cần xác nhận theo commit và checksum file. Kết nối PDO đã xác nhận `paw_nest`, MySQL 8.4.11, utf8mb4. Chưa xác minh cấu trúc toàn bộ database trên máy khác.
 
 ## Danh mục theo script
 

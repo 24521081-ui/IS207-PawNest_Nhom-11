@@ -13,21 +13,21 @@ function taoMailerDatLaiMatKhau(): PHPMailer
     ]);
     $encryption = strtolower(trim(getenv('PAWNEST_SMTP_ENCRYPTION') ?: ''));
     $username = trim(getenv('PAWNEST_SMTP_USERNAME') ?: '');
-    $password = getenv('PAWNEST_SMTP_PASSWORD');
-    $from = trim(getenv('PAWNEST_MAIL_FROM') ?: '');
+    $matKhau = getenv('PAWNEST_SMTP_PASSWORD');
+    $diaChiGui = trim(getenv('PAWNEST_MAIL_FROM') ?: '');
     $autoload = dirname(__DIR__, 2) . '/vendor/autoload.php';
 
     if ((!filter_var($host, FILTER_VALIDATE_IP) &&
             !filter_var($host, FILTER_VALIDATE_DOMAIN, FILTER_FLAG_HOSTNAME)) ||
         $port === false || !in_array($encryption, ['starttls', 'tls'], true) ||
-        !filter_var($username, FILTER_VALIDATE_EMAIL) || $password === false || trim($password) === '' ||
+        !filter_var($username, FILTER_VALIDATE_EMAIL) || $matKhau === false || trim($matKhau) === '' ||
         !extension_loaded('openssl') || !is_readable($autoload)) {
-        throw new AuthError('Dịch vụ gửi email chưa được cấu hình.', 503);
+        throw new LoiXacThuc('Dịch vụ gửi email chưa được cấu hình.', 503);
     }
 
     require_once $autoload;
-    if (!class_exists(PHPMailer::class) || !PHPMailer::validateAddress($from)) {
-        throw new AuthError('Dịch vụ gửi email chưa được cấu hình.', 503);
+    if (!class_exists(PHPMailer::class) || !PHPMailer::validateAddress($diaChiGui)) {
+        throw new LoiXacThuc('Dịch vụ gửi email chưa được cấu hình.', 503);
     }
 
     $mailer = new PHPMailer(true);
@@ -37,12 +37,12 @@ function taoMailerDatLaiMatKhau(): PHPMailer
     $mailer->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
     $mailer->SMTPAuth = true;
     $mailer->Username = $username;
-    $mailer->Password = $password;
+    $mailer->Password = $matKhau;
     $mailer->SMTPDebug = SMTP::DEBUG_OFF;
     $mailer->Timeout = 10;
     $mailer->getSMTPInstance()->Timelimit = 10;
     $mailer->CharSet = PHPMailer::CHARSET_UTF8;
-    $mailer->setFrom($from, 'PawNest');
+    $mailer->setFrom($diaChiGui, 'PawNest');
     return $mailer;
 }
 
@@ -54,7 +54,7 @@ function ketNoiSmtpDatLaiMatKhau(PHPMailer $mailer): void
         }
     } catch (MailException) {
         error_log('PawNest auth: reset SMTP connection, TLS or authentication failed.');
-        throw new AuthError('Dịch vụ gửi email tạm thời không khả dụng.', 503);
+        throw new LoiXacThuc('Dịch vụ gửi email tạm thời không khả dụng.', 503);
     }
 }
 
@@ -112,6 +112,6 @@ function guiEmailDatLaiMatKhau(PHPMailer $mailer, string $recipient, string $lin
         }
     } catch (MailException) {
         error_log('PawNest auth: reset SMTP delivery failed.');
-        throw new AuthError('Dịch vụ gửi email tạm thời không khả dụng.', 503);
+        throw new LoiXacThuc('Dịch vụ gửi email tạm thời không khả dụng.', 503);
     }
 }

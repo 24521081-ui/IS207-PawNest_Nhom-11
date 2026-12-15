@@ -20,6 +20,7 @@ function normalizeCartLine(item) {
 }
 
 function purchaseDetails(item) {
+    if (item.product) return item.product;
     if (!item.sku) {
         const product = products.find(p => p.id === item.id);
         return product ? { ...product, image: P.img(product.img), limit: 20 } : null;
@@ -36,15 +37,15 @@ function purchaseDetails(item) {
 try {
     const stored = JSON.parse(localStorage.getItem(STORAGE_KEY));
     if (stored && typeof stored === 'object') {
-        for (const key of ['name', 'email', 'phone', 'address']) {
+        for (const key of source.role === 'VT01' ? [] : ['name', 'email', 'phone', 'address']) {
             if (typeof stored.profile?.[key] === 'string')
                 state.profile[key] = stored.profile[key];
         }
-        for (const key of ['pets', 'orders', 'bookings', 'donations']) {
+        for (const key of source.role === 'VT01' ? ['bookings', 'donations'] : ['pets', 'orders', 'bookings', 'donations']) {
             if (Array.isArray(stored[key]))
                 state[key] = stored[key].filter(x => x && typeof x === 'object' && x.id != null);
         }
-        if (Array.isArray(stored.addresses)) {
+        if (source.role !== 'VT01' && Array.isArray(stored.addresses)) {
             state.addresses = stored.addresses.filter(item => item && typeof item.id === 'string' &&
                 ['name', 'phone', 'address'].every(key => typeof item[key] === 'string'));
         }
@@ -53,7 +54,7 @@ try {
             breed: p.breed, sex: p.sex, birthday: p.birthday, note: p.note,
             img: validPetPhoto(p.img) ? p.img : p.species === 'Chó' ? 'dog.jpg' : 'cat.jpg'
         }));
-        state.cart = Array.isArray(stored.cart) ? stored.cart.map(normalizeCartLine).filter(Boolean) : [];
+        state.cart = [];
     }
 }
 catch { /* JSON hỏng hoặc trình duyệt chặn lưu trữ: vẫn mở được dữ liệu mẫu. */ }
@@ -93,7 +94,13 @@ function updateHeader() {
 }
 function save() {
     try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        const { cart, addresses: savedAddresses, ...drafts } = state;
+        if (source.role === 'VT01') {
+            delete drafts.profile;
+            delete drafts.pets;
+            delete drafts.orders;
+        }
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(drafts));
         updateHeader();
         return true;
     }
@@ -108,11 +115,12 @@ const P = {
         const headers = { Accept: 'application/json' };
         if (method !== 'GET' && method !== 'HEAD')
             headers['X-CSRF-Token'] = source.csrfToken;
-        if (body !== undefined)
+        const formData = body instanceof FormData;
+        if (body !== undefined && !formData)
             headers['Content-Type'] = 'application/json';
         const response = await fetch(path, {
             method, headers, mode: 'same-origin', credentials: 'same-origin',
-            body: body === undefined ? undefined : JSON.stringify(body)
+            body: formData || body === undefined ? body : JSON.stringify(body)
         });
         let result;
         try {
@@ -120,14 +128,21 @@ const P = {
         } catch {
             throw new Error('Phản hồi API không phải JSON (HTTP ' + response.status + ').');
         }
+        if (typeof result?.csrf_token === 'string')
+            source.csrfToken = result.csrf_token;
         if (!response.ok || result?.success !== true) {
             const error = new Error(result?.message || 'Yêu cầu API thất bại.');
             error.status = response.status;
             throw error;
         }
-        if ('csrf_token' in result)
-            source.csrfToken = result.csrf_token;
         return result;
+    },
+    profileError(error) {
+        if (error.status === 401) {
+            location.assign(P.url('dang-nhap', { next: P.page }));
+            return;
+        }
+        notify(error.message);
     },
     url(page, params = {}) { return 'index.php?' + new URLSearchParams({ trang: page, ...params }); },
     staffUrl(page, params = {}) {
@@ -145,7 +160,7 @@ const P = {
         return 'index.php?' + query.toString();
     },
     img(file) {
-        if (validPetPhoto(file)) return file;
+        if (validPetPhoto(file) || /^api\/anh\.php\?ten=[a-f0-9]{48}\.(jpg|png|webp)$/.test(file)) return file;
         if (file.startsWith('tainguyen/'))
             return file;
         const folder = file.startsWith('art/') ? 'logo' : ({ 'dog.jpg': 'banners', 'cat.jpg': 'banners', 'spa.jpg': 'services', 'rescue.jpg': 'banners', 'room.jpg': 'rooms' }[file] || 'products');
@@ -340,3 +355,44 @@ function confirmResetDemo() {
     location.assign(P.url('trang-chu'));
 }
 updateHeader();
+
+
+let cartRevision = 0;
+const cartSelectionKey = 'pawnest-cart-selection-' + source.accountId;
+function saveCartSelection() {
+    try {
+        sessionStorage.setItem(cartSelectionKey, JSON.stringify(state.cart.filter(item => item.selected).map(cartLineKey)));
+    } catch { /* Lựa chọn chỉ cần cho tab hiện tại. */ }
+}
+function applyServerCart(data, addedKey = null) {
+    cartRevision++;
+    let selected = new Set(state.cart.filter(item => item.selected).map(cartLineKey));
+    if (!state.cart.length) {
+        try {
+            const stored = JSON.parse(sessionStorage.getItem(cartSelectionKey));
+            if (Array.isArray(stored)) selected = new Set(stored);
+        } catch { /* Giỏ vẫn hoạt động khi không có lựa chọn trước. */ }
+    }
+    state.cart = data.items.map(row => {
+        const item = { id: row.Ma_SP, sku: row.Ma_SKU, branch: row.Ma_CN, qty: row.So_Luong,
+            version: row.Ma_Phien, available: row.Co_The_Dat, onSale: row.Dang_Ban,
+            product: { name: row.Ten_SP,
+                image: row.Duong_Dan_Anh ? P.img(row.Duong_Dan_Anh) : source.catalogProducts?.find(p => p.id === row.Ma_SP)?.image,
+                variant: row.Ten_Phan_Loai + ' · ' + row.Ten_CN,
+                price: row.Gia_Ban, limit: row.Dang_Ban ? Math.floor(Number(row.SL_Kha_Dung)) : 0 } };
+        const key = cartLineKey(item);
+        item.selected = item.available && (key === addedKey || selected.has(key));
+        return item;
+    });
+    saveCartSelection();
+    updateHeader();
+}
+
+async function loadServerCart() {
+    if (source.role !== 'VT01') return;
+    const revision = cartRevision;
+    const { data } = await P.api('api/gio-hang.php?action=danh-sach');
+    if (revision === cartRevision) applyServerCart(data);
+}
+if (source.role === 'VT01' && !['gio-hang', 'dat-hang', 'thanh-toan'].includes(P.page))
+    void loadServerCart().catch(() => {});

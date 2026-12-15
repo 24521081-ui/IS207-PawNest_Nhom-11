@@ -2,6 +2,7 @@
     <div class="breadcrumb"><a href="<?= h(url('trang-chu')) ?>">Trang chủ</a> / Giỏ hàng</div>
     <div class="layout">
         <div>
+            <p class="hint" id="cart-status" role="status"></p>
             <div class="panel" id="cart-panel" hidden>
                 <label class="hint"><input type="checkbox" id="cart-all"> Chọn tất cả (<span id="cart-count">0</span> sản phẩm)</label>
                 <div id="cart-items"></div>

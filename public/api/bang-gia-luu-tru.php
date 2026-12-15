@@ -3,18 +3,18 @@ declare(strict_types=1);
 require_once dirname(__DIR__,2).'/app/Controllers/BangGiaLuuTruController.php';
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
-$status=200;$data=null;$token=null;
+$maHttp=200;$duLieu=null;$tokenCsrf=null;
 try {
-    $token=csrfToken();$methods=['danh-sach-cong-khai'=>'GET','danh-sach'=>'GET','chi-tiet'=>'GET','them'=>'POST','cap-nhat'=>'POST','cap-nhat-trang-thai'=>'POST'];$action=$_GET['action']??'';
-    if(!is_string($action) || !isset($methods[$action])){throw new LuuTruException('Không tìm thấy API.',404);}
-    if($_SERVER['REQUEST_METHOD']!==$methods[$action]){header('Allow: '.$methods[$action]);throw new LuuTruException('Sai phương thức HTTP.',405);}
-    $body=[];
-    if($methods[$action]==='POST'){
-        yeuCauVaiTroNhanVien(['VT06']);checkCsrf();$decoded=json_decode(file_get_contents('php://input'));
-        if(!$decoded instanceof stdClass){throw new LuuTruException('Body phải là một JSON object.',400);}$body=(array)$decoded;
+    $tokenCsrf=layCsrfToken();$cacPhuongThuc=['danh-sach-cong-khai'=>'GET','danh-sach'=>'GET','chi-tiet'=>'GET','them'=>'POST','cap-nhat'=>'POST','cap-nhat-trang-thai'=>'POST'];$hanhDong=$_GET['action']??'';
+    if(!is_string($hanhDong) || !isset($cacPhuongThuc[$hanhDong])){throw new LoiLuuTru('Không tìm thấy API.',404);}
+    if($_SERVER['REQUEST_METHOD']!==$cacPhuongThuc[$hanhDong]){header('Allow: '.$cacPhuongThuc[$hanhDong]);throw new LoiLuuTru('Sai phương thức HTTP.',405);}
+    $noiDung=[];
+    if($cacPhuongThuc[$hanhDong]==='POST'){
+        yeuCauVaiTroNhanVien(['VT06']);kiemTraCsrf();$duLieuDaGiaiMa=json_decode(file_get_contents('php://input'));
+        if(!$duLieuDaGiaiMa instanceof stdClass){throw new LoiLuuTru('Body phải là một JSON object.',400);}$noiDung=(array)$duLieuDaGiaiMa;
     }
-    $data=xuLyBangGiaLuuTru($action,$_GET,$body);$status=$action==='them'?201:200;$message='Xử lý dữ liệu lưu trú thành công.';
-}catch(LuuTruException|AuthError $e){$status=$e->getCode();$message=$e->getMessage();}
-catch(Throwable $e){$status=500;$message='Máy chủ không thể xử lý yêu cầu.';error_log('PawNest luu-tru: '.get_class($e).' '.$e->getCode());}
-http_response_code($status);
-echo json_encode(['success'=>$status<400,'message'=>$message,'data'=>$data,'csrf_token'=>$token],JSON_UNESCAPED_UNICODE);
+    $duLieu=xuLyBangGiaLuuTru($hanhDong,$_GET,$noiDung);$maHttp=$hanhDong==='them'?201:200;$thongBao='Xử lý dữ liệu lưu trú thành công.';
+}catch(LoiLuuTru|LoiXacThuc $e){$maHttp=$e->getCode();$thongBao=$e->getMessage();}
+catch(Throwable $e){$maHttp=500;$thongBao='Máy chủ không thể xử lý yêu cầu.';error_log('PawNest luu-tru: '.get_class($e).' '.$e->getCode());}
+http_response_code($maHttp);
+echo json_encode(['success'=>$maHttp<400,'message'=>$thongBao,'data'=>$duLieu,'csrf_token'=>$tokenCsrf],JSON_UNESCAPED_UNICODE);

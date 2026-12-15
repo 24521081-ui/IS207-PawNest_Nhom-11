@@ -1,0 +1,32 @@
+# Đồng bộ tài liệu PawNest sau refactor Backend
+
+Đối chiếu working tree `merge/test`, HEAD `493898e`, với [báo cáo chuẩn hóa Backend](luong-review/backend-vietnamese-naming-post-merge.md) và [review fullstack](luong-review/fullstack-post-merge-review.md). Đợt này cập nhật nội dung tài liệu. Phiên bản Backend 1.0.1, Frontend Final và Integration 1.0.0-rc.1 cùng bố cục ba thư mục Skill được giữ nguyên.
+
+## Nội dung đã đồng bộ
+
+- Dùng `app/Core/XacThuc.php`, `XacThucController.php`, `LoiXacThuc` và chữ ký thực tế của Core/Model/Service mail. Tách helper PHP đang chạy khỏi class Service đề xuất. Đồng bộ cây thư mục, luồng HTML/JSON, một PDO và quyền theo role/chi nhánh/chủ.
+- Danh mục hiện hành có 14 endpoint, 103 action tiếng Việt. Ví dụ `P.api()` và Postman dùng URL/action chính thức. Giữ Session, CSRF, tên key JSON, DTO, mã nghiệp vụ, tên tham số PHP và các tên kỹ thuật đang dùng.
+- Phân biệt FE gọi API thật, trang đọc MySQL qua PHP và màn còn dùng mock. Ghi nơi sở hữu Auth/lookup của Lương, tồn/chi nhánh/dịch vụ của Minh và consumer Mỹ/Định theo Excel.
+- Hướng dẫn đặt lại mật khẩu dùng PHPMailer/Composer và SMTP STARTTLS. Cấu hình Gmail và chuỗi lấy token trong Postman nằm ở [hướng dẫn vận hành](../Auth_Operations.md). Landing reset, các Service đề xuất và các chính sách nghiệp vụ PENDING giữ nguyên trạng thái.
+- Sửa liên kết sau khi các báo cáo được chuyển vào `luong-review/`. Hai báo cáo gần nhất chỉ đổi đích link. Bằng chứng HTTP, JSON và kết quả lịch sử giữ nguyên.
+
+## File Markdown đã sửa
+
+| Nhóm | File |
+| --- | --- |
+| Backend Skill | [SKILL.md](../../.agents/skills/pawnest-development/SKILL.md), [api-contract.md](../../.agents/skills/pawnest-development/references/api-contract.md), [architecture.md](../../.agents/skills/pawnest-development/references/architecture.md), [auth-operations.md](../../.agents/skills/pawnest-development/references/auth-operations.md), [authentication.md](../../.agents/skills/pawnest-development/references/authentication.md), [business-rules.md](../../.agents/skills/pawnest-development/references/business-rules.md), [coding-conventions.md](../../.agents/skills/pawnest-development/references/coding-conventions.md), [database.md](../../.agents/skills/pawnest-development/references/database.md), [dependency-matrix.md](../../.agents/skills/pawnest-development/references/dependency-matrix.md), [environment.md](../../.agents/skills/pawnest-development/references/environment.md), [file-ownership.md](../../.agents/skills/pawnest-development/references/file-ownership.md), [frontend-integration.md](../../.agents/skills/pawnest-development/references/frontend-integration.md), [integration-contract.md](../../.agents/skills/pawnest-development/references/integration-contract.md), [pending-decisions.md](../../.agents/skills/pawnest-development/references/pending-decisions.md), [responsibilities.md](../../.agents/skills/pawnest-development/references/responsibilities.md), [service-contract.md](../../.agents/skills/pawnest-development/references/service-contract.md), [sources-and-decisions.md](../../.agents/skills/pawnest-development/references/sources-and-decisions.md), [testing.md](../../.agents/skills/pawnest-development/references/testing.md), [transaction.md](../../.agents/skills/pawnest-development/references/transaction.md) |
+| Frontend Skill | [SKILL.md](../../.agents/skills/pawnest-fe/SKILL.md), [frontend-conventions.md](../../.agents/skills/pawnest-fe/references/frontend-conventions.md) |
+| Integration Skill | [SKILL.md](../../.agents/skills/pawnest-integration/SKILL.md), [business-gates.md](../../.agents/skills/pawnest-integration/references/business-gates.md), [contract-template.md](../../.agents/skills/pawnest-integration/references/contract-template.md), [feature-map.md](../../.agents/skills/pawnest-integration/references/feature-map.md), [handover.md](../../.agents/skills/pawnest-integration/references/handover.md), [team-ownership.md](../../.agents/skills/pawnest-integration/references/team-ownership.md), [transport-auth.md](../../.agents/skills/pawnest-integration/references/transport-auth.md) |
+| Tài liệu dự án | [AGENTS.md](../../AGENTS.md), [README.md](../../README.md), [API.md](../API.md), [API_Auth.md](../API_Auth.md), [Auth_Operations.md](../Auth_Operations.md), [Backend_CodeGuide_Luong.md](../Backend_CodeGuide_Luong.md), [PhanQuyen.md](../PhanQuyen.md), [F12.01.01.md](../backend/F12.01.01.md), [F14.md](../backend/F14.md), [F16_F18.md](../backend/F16_F18.md), [F17_F19_Backend.md](../backend/F17_F19_Backend.md), [F17_F19_Shared_Contract_Luong.md](../backend/F17_F19_Shared_Contract_Luong.md), [frontend-integration-input.md](../frontend/frontend-integration-input.md), [backend-vietnamese-naming-post-merge.md](../integration/luong-review/backend-vietnamese-naming-post-merge.md), [fullstack-post-merge-review.md](../integration/luong-review/fullstack-post-merge-review.md), [pawnest-integration-adoption.md](../integration/pawnest-integration-adoption.md) |
+
+Đã rà soát toàn bộ 32 file Markdown trong ba thư mục Skill. Bốn reference không cần sửa gồm `ajax-conventions.md`, `auth-test-history.md`, `git-workflow.md` và `handover-checklist.md`. Báo cáo đồng bộ này được thêm riêng để ghi phạm vi.
+
+## Tên cũ giữ lại có chủ đích
+
+- Bảng chuyển đổi và báo cáo theo mốc vẫn ghi tên cũ để nhận diện phiên bản đã thử. Ví dụ gồm [bàn giao tên trước merge](luong-naming-refactor.md), [review Backend](backend-post-merge-review.md), [đối chiếu trước/sau](luong-review/backend-vietnamese-naming-post-merge.md) và các phần lịch sử F12–F19. Các liên kết phải dùng hiện nay được dẫn đến danh mục API mới.
+- Mục tên trong bản đề xuất lịch sử của [Service Contract](../../.agents/skills/pawnest-development/references/service-contract.md#tên-trong-các-bản-đề-xuất-lịch-sử) giữ tên để đối chiếu hai đề xuất. Các ID tham chiếu M/L:Dxx giữ để tra quyết định cũ. Tên hàm SQL còn chạy được ghi theo schema.
+- `pawnest-data.csrfToken` và `csrf_token` vẫn là key dữ liệu hiện hành. Hàm PHP cấp token là `layCsrfToken()`.
+
+## Kiểm tra
+
+Chạy `quick_validate.py` cho cả ba Skill và `git diff --check`. Kiểm liên kết nội bộ, chữ ký lấy từ source, ví dụ request và inventory 14 file/103 action. Đối chiếu 9 chữ ký Core, 26 chữ ký trong hợp đồng PHP tổng thể và 16 chữ ký ghi đầy đủ trong bảng helper. So sánh 23 dòng quyết định và metadata/tiêu đề phiên bản của ba Skill với HEAD. Các thay đổi source có sẵn trong working tree được đối chiếu byte trước và sau cập nhật tài liệu. Đợt này xác thực tài liệu và không chạy lại ứng dụng.

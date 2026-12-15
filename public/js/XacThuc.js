@@ -4,6 +4,7 @@ const authFields = {
     name: 'Họ tên',
     phone: 'Số điện thoại',
     email: 'Email',
+    identifier: 'Email hoặc số điện thoại',
     password: 'Mật khẩu',
     password_confirmation: 'Nhập lại mật khẩu',
 };
@@ -30,7 +31,8 @@ function authMarkup(register, standalone) {
             <div class="auth-fields${register ? ' auth-fields-register' : ''}">
                 ${register ? authField('name', 'autocomplete="name" maxlength="100"') : ''}
                 ${register ? authField('phone', 'type="tel" autocomplete="tel" maxlength="10"') : ''}
-                ${authField('email', 'type="email" autocomplete="email" maxlength="254"')}
+                ${register ? authField('email', 'type="email" autocomplete="email" maxlength="254"')
+                    : authField('identifier', 'type="text" autocomplete="username" maxlength="254"')}
                 ${authField('password', `type="password" autocomplete="${register ? 'new-password' : 'current-password'}"`, true)}
                 ${register ? authField('password_confirmation', 'type="password" autocomplete="new-password"') : ''}
             </div>
@@ -48,6 +50,7 @@ function authValidation(input, form, register) {
         const required = {
             name: 'Vui lòng nhập họ tên.',
             email: 'Vui lòng nhập email.',
+            identifier: 'Vui lòng nhập email hoặc số điện thoại.',
             phone: 'Vui lòng nhập số điện thoại.',
             password: 'Vui lòng nhập mật khẩu.',
             password_confirmation: 'Vui lòng nhập lại mật khẩu.',
@@ -56,6 +59,8 @@ function authValidation(input, form, register) {
     }
     if (input.name === 'email' && (input.validity.typeMismatch || !/^[^@]+@[^@]+\.[^@]+$/.test(value)))
         return 'Email không đúng định dạng.';
+    if (input.name === 'identifier' && !/^0[0-9]{9}$/.test(value) && !/^[^@]+@[^@]+\.[^@]+$/.test(value))
+        return 'Nhập email hợp lệ hoặc số điện thoại 10 chữ số.';
     if (input.name === 'phone' && !/^0[0-9]{9}$/.test(value))
         return 'Số điện thoại phải có 10 chữ số và bắt đầu bằng 0.';
     if (input.name === 'password') {
@@ -107,14 +112,9 @@ function auth(mode = 'login', { standalone = false, email = '', status = '', foc
     const touched = new Set();
     const edited = new Set();
     let sending = false;
-    form.elements.email.value = email;
+    const accountField = form.elements[register ? 'email' : 'identifier'];
+    accountField.value = email;
     statusLine.textContent = status;
-
-    form.querySelector('[data-auth-recovery]')?.addEventListener('click', event => {
-        // The current recovery route is informational and has no reset form.
-        event.preventDefault();
-        if (!sending) statusLine.textContent = 'Tính năng khôi phục mật khẩu chưa khả dụng';
-    });
 
     function validate(input) {
         const error = authValidation(input, form, register);
@@ -153,7 +153,7 @@ function auth(mode = 'login', { standalone = false, email = '', status = '', foc
     for (const tab of tabs) {
         tab.addEventListener('click', () => {
             if (tab.dataset.authMode !== mode)
-                auth(tab.dataset.authMode, { standalone, email: form.elements.email.value, focusTab: true });
+                auth(tab.dataset.authMode, { standalone, email: accountField.value, focusTab: true });
         });
     }
     if (focusTab) tabs.find(tab => tab.dataset.authMode === mode).focus();
@@ -173,7 +173,7 @@ function auth(mode = 'login', { standalone = false, email = '', status = '', foc
         }
 
         const body = Object.fromEntries(new FormData(form));
-        for (const key of ['name', 'email', 'phone']) {
+        for (const key of ['name', 'email', 'phone', 'identifier']) {
             if (key in body) body[key] = body[key].trim();
         }
         sending = true;
@@ -182,7 +182,7 @@ function auth(mode = 'login', { standalone = false, email = '', status = '', foc
         inputs.forEach(input => { input.readOnly = true; });
         statusLine.textContent = register ? 'Đang đăng ký…' : 'Đang đăng nhập…';
         try {
-            const result = await P.api('api/auth.php?action=' + mode, { method: 'POST', body });
+            const result = await P.api('api/xac-thuc.php?action=' + (register ? 'dang-ky' : 'dang-nhap'), { method: 'POST', body });
             if (register) {
                 if (form.isConnected)
                     auth('login', { standalone, email: body.email, status: result.message, focusTab: true });
@@ -227,7 +227,7 @@ function accountMenu() {
 
 async function logout() {
     try {
-        await P.api('api/auth.php?action=logout', { method: 'POST' });
+        await P.api('api/xac-thuc.php?action=dang-xuat', { method: 'POST' });
         location.assign(P.url('trang-chu'));
     } catch (error) {
         notify(error.message);
@@ -278,4 +278,43 @@ if (source.authReturn) {
     auth(P.page === 'dang-ky' ? 'register' : 'login');
 } else if (authPage) {
     auth(authPage.dataset.authMode, { standalone: true });
+}
+
+const recoveryForm = $('#recovery-form');
+if (recoveryForm) {
+    const reset = recoveryForm.dataset.action === 'dat-lai-mat-khau';
+    const token = reset ? new URLSearchParams(location.hash.slice(1)).get('token') : null;
+    if (reset && location.hash) history.replaceState(null, '', location.pathname + location.search);
+    const message = recoveryForm.querySelector('[role="status"]');
+    const button = recoveryForm.querySelector('button[type="submit"]');
+    if (reset && !token) {
+        message.textContent = 'Liên kết thiếu mã đặt lại mật khẩu. Hãy yêu cầu liên kết mới.';
+        button.disabled = true;
+    }
+    recoveryForm.addEventListener('submit', async event => {
+        event.preventDefault();
+        if (button.disabled || !recoveryForm.reportValidity()) return;
+        const body = Object.fromEntries(new FormData(recoveryForm));
+        if (reset) {
+            if (body.password !== body.password_confirmation) {
+                message.textContent = 'Mật khẩu nhập lại chưa khớp.';
+                return;
+            }
+            body.token = token;
+        }
+        button.disabled = true;
+        message.textContent = 'Đang xử lý…';
+        try {
+            const result = await P.api('api/xac-thuc.php?action=' + recoveryForm.dataset.action, { method: 'POST', body });
+            message.textContent = result.message;
+            recoveryForm.reset();
+            if (reset) {
+                recoveryForm.querySelectorAll('input').forEach(input => { input.disabled = true; });
+                return;
+            }
+        } catch (error) {
+            message.textContent = error.message;
+        }
+        button.disabled = false;
+    });
 }

@@ -1,10 +1,10 @@
 # Quy tắc nghiệp vụ có bằng chứng
 
-Các dòng BR01–BR22 là mô tả nguồn hiện tại, **PENDING** thống nhất hai phía; riêng chính sách kho BE-STOCK-BRANCH dưới đây đã được Minh xác nhận. Service dưới đây là owner dự kiến và NOT_IMPLEMENTED trừ auth. Đọc đúng phân hệ cần làm. Không có Use Case/Activity/Sequence/ERD riêng được tìm thấy trong docs hiện tại; không khẳng định đã đối chiếu nội dung ZIP hay tài liệu ngoài repository.
+Các dòng BR01–BR22 là mô tả nguồn hiện tại, **PENDING** thống nhất hai phía; riêng chính sách kho BE-STOCK-BRANCH dưới đây đã được Minh xác nhận. Các class Service trong [proposal](service-contract.md) vẫn là đề xuất. Code hiện có gồm Core xác thực, các API và helper đã ghi trong [hợp đồng hiện hành](integration-contract.md).
 
 ## BE-STOCK-BRANCH — chính sách kho chính thức
 
-**CONFIRMED bởi Minh ngày 11/12/2026**, theo yêu cầu cập nhật 1.0.1. Lương chấp thuận quy tắc kho trong [bản nghiệm thu](../../../../docs/integration/luong-backend-skill-acceptance.md). Đây là trạng thái nghiệp vụ, tách riêng với implementation và kiểm thử.
+**CONFIRMED bởi Minh ngày 11/12/2026**, theo yêu cầu cập nhật 1.0.1. Lương chấp thuận quy tắc kho trong [bản nghiệm thu](../../../../docs/integration/luong-review/luong-backend-skill-acceptance.md). Đây là trạng thái nghiệp vụ, tách riêng với implementation và kiểm thử.
 
 - PawNest không có kho tổng; mỗi chi nhánh có một kho riêng. Không triển khai điều chuyển hàng giữa các kho.
 - Bán hàng online dùng tồn tại chi nhánh khách hàng lựa chọn. Tồn khả dụng xác định theo cặp SKU và chi nhánh; không cộng gộp tồn các chi nhánh để phục vụ đặt hàng.
@@ -15,8 +15,8 @@ Các dòng BR01–BR22 là mô tả nguồn hiện tại, **PENDING** thống nh
 
 | ID | Quy tắc từ nguồn | Nguồn và Database liên quan | Service/Owner dự kiến |
 | --- | --- | --- | --- |
-| BR01 | Tự đăng ký cấp VT01, hash mật khẩu; login kiểm tra trạng thái; khách/nhân viên cùng Tai_Khoan nhưng hồ sơ riêng | AuthController.php; Models/TaiKhoan.php; SQL 01 Tai_Khoan/Khach_Hang/Nhan_Vien/Vai_Tro | Auth thực tế / Lương |
-| BR02 | Phạm vi khách Ma_KH, nhân viên Ma_CN; tổng quản lý vẫn qua quyền chức năng; không dùng request khai role | Core/Auth.php requireRole/requireDataScope; authentication.md | Auth và từng Service / Lương + consumer |
+| BR01 | Tự đăng ký cấp VT01, hash mật khẩu; login kiểm tra trạng thái; khách/nhân viên cùng Tai_Khoan nhưng hồ sơ riêng | XacThucController.php; Models/TaiKhoan.php; SQL 01 Tai_Khoan/Khach_Hang/Nhan_Vien/Vai_Tro | Auth thực tế / Lương |
+| BR02 | Phạm vi khách Ma_KH, nhân viên Ma_CN; tổng quản lý vẫn qua quyền chức năng; không dùng request khai role | Core/XacThuc.php yeuCauVaiTro/kiemTraPhamViDuLieu; authentication.md | Auth và từng Service / Lương + consumer |
 | BR03 | Khách có tối đa một địa chỉ mặc định theo generated UNIQUE; không tự đổi cơ chế xóa hồ sơ có FK | 01 Dia_Chi_KH, Khach_Hang, Nhan_Vien, Thu_Cung | Tài khoản/khách/địa chỉ/nhân viên/thú cưng / Lương |
 | BR04 | Mỗi chi nhánh có kho UNIQUE Ma_CN; tồn khả dụng=tồn thực tế-giữ chỗ và không âm | 01 Chi_Nhanh/Kho/Ton_Kho; 04 sp_bien_dong_ton | ChiNhanhService/KhoService / Minh |
 | BR05 | Nhập/kiểm kê/hao hụt phải theo chứng từ, trạng thái và lock; lịch sử biến động không sửa/xóa | 01 Phieu_NH/CT_PNH/Phieu_Kiem_Ke/CT_Kiem_Ke/Hao_Hut_Vat_Tu/Bien_Dong_TK; 03 trg_bien_dong_tk_update/delete; 04 sp_xac_nhan_* | KhoService / Minh |

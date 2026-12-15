@@ -4,17 +4,16 @@
     <form id="checkout-form" class="layout">
         <div>
             <div class="panel"><img class="form-decoration cartoon-peek" src="<?= h(anh('art/dog.svg')) ?>" alt=""><h2>Thông tin nhận hàng</h2>
-                <div class="two"><label class="field">Họ và tên<input name="name" required maxlength="100" autocomplete="name"></label><label class="field">Số điện thoại<input name="phone" required pattern="[0-9 +]{9,14}" autocomplete="tel"></label></div>
-                <label class="field">Thành phố<input value="TP. Hồ Chí Minh" readonly></label>
-                <label class="field">Địa chỉ nhận hàng tại TP.HCM<input name="address" required maxlength="250" placeholder="Số nhà, tên đường, phường / xã" autocomplete="street-address"></label>
+                <label class="field">Địa chỉ nhận hàng<select name="address_id" required><option value="">Chọn địa chỉ</option></select></label>
+                <p class="hint" id="checkout-address"></p>
+                <a class="btn outline sm" href="<?= h(url('tai-khoan-dia-chi')) ?>">Sổ địa chỉ</a>
                 <label class="field">Lời nhắn<textarea name="note" maxlength="1000" placeholder="Điều bạn muốn PawNest lưu ý..."></textarea></label>
             </div>
             <div class="panel"><h2>Phương thức thanh toán</h2>
-                <label class="row"><span>Thanh toán khi nhận hàng (COD)</span><input type="radio" name="payment" value="COD" checked onchange="document.getElementById('prepay').hidden=true"></label>
-                <label class="row"><span>Thanh toán trước</span><input type="radio" name="payment" value="Thanh toán trước" onchange="document.getElementById('prepay').hidden=false"></label>
-                <div id="prepay" class="notice" hidden><b>Minh họa thanh toán trước</b><br>Khi triển khai chính thức, thông tin thanh toán sẽ xuất hiện ở đây. Demo không cung cấp tài khoản chuyển tiền, không thu tiền và không xác nhận đã thanh toán.</div>
+                <label class="row"><span>Thanh toán khi nhận hàng (COD)</span><input type="radio" name="payment" value="COD" checked></label>
+                <label class="row"><span>Thanh toán trước đang chờ kết nối đối soát</span><input type="radio" name="payment" value="Trực Tuyến" disabled></label>
             </div>
         </div>
-        <aside class="summary"><h2>Đơn hàng của bạn</h2><div id="checkout-items"></div><div class="row small"><span>Tạm tính</span><span id="checkout-subtotal">0 ₫</span></div><div class="row small"><span>Giao hàng TP.HCM (mẫu)</span><span>30.000 ₫</span></div><div class="row total"><span>Tổng cộng</span><span id="checkout-total">0 ₫</span></div><button class="btn wide" type="submit">Xác nhận đơn demo</button><p class="hint" style="margin:15px 0 0">Chỉ minh họa thao tác. Không thu tiền, gửi email hay tạo đơn giao hàng thật.</p></aside>
+        <aside class="summary"><h2>Đơn hàng của bạn</h2><div id="checkout-items"></div><div class="row small"><span>Tạm tính</span><span id="checkout-subtotal">0 ₫</span></div><div class="row small"><span>Phí giao từng chi nhánh</span><span>Chưa xác định</span></div><div class="row total"><span>Tổng cộng</span><span id="checkout-total">Chưa xác định</span></div><button class="btn wide" type="submit" disabled>Xác nhận đơn</button><p class="hint" id="checkout-status" role="status">Đang tải thông tin thanh toán…</p></aside>
     </form>
 </div>

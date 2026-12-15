@@ -32,4 +32,4 @@ Chỉ ghi phần liên quan trong nhật ký task, cập nhật tài liệu ch�
 
 ## Tiến độ và phiên bản
 
-Đọc mốc tiến độ, deadline, kết quả cần đạt và ghi chú phân công ở sheet **Kế hoạch** trong Excel; tra [hướng dẫn đọc bảng](team-ownership.md). Đối chiếu phiên bản và commit với [bàn giao bộ Skill](../../../../docs/integration/skill-system-handover.md).
+Đọc mốc tiến độ, deadline, kết quả cần đạt và ghi chú phân công ở sheet **Kế hoạch** trong Excel; tra [hướng dẫn đọc bảng](team-ownership.md). Đối chiếu phiên bản chính thức với [bàn giao bộ Skill](../../../../docs/integration/skill-system-handover.md). Tên runtime và kết quả đợt refactor thuộc [báo cáo sau merge](../../../../docs/integration/luong-review/backend-vietnamese-naming-post-merge.md). Khi sửa hướng dẫn, kiểm liên kết, endpoint/action và chữ ký với source. Giữ bằng chứng và kết luận của các mốc trước theo phạm vi test gốc.

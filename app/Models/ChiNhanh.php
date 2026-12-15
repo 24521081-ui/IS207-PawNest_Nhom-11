@@ -2,7 +2,7 @@
 declare(strict_types=1);
 require_once __DIR__ . '/../../Config/database.php';
 
-class ChiNhanhException extends RuntimeException
+class LoiChiNhanh extends RuntimeException
 {
     public function __construct(string $message, int $status = 409, public readonly ?array $data = null)
     {
@@ -22,24 +22,24 @@ function danhSachChiNhanhHoatDong(string $keyword = '', ?PDO $pdo = null): array
 
 function truyVanDanhSachChiNhanh(bool $public, string $keyword, ?string $trangThai, PDO $pdo): array
 {
-    $fields = $public ? 'Ma_CN, Ten_CN, Dia_Chi, Phuong_Xa, Tinh_Thanh, SDT, Email, Trang_Thai'
+    $cacTruong = $public ? 'Ma_CN, Ten_CN, Dia_Chi, Phuong_Xa, Tinh_Thanh, SDT, Email, Trang_Thai'
         : 'Ma_CN, Ten_CN, Dia_Chi, SDT, Email, Trang_Thai, Ngay_Tao, Ngay_Cap_Nhat, Phuong_Xa, Tinh_Thanh';
-    $where = [];
-    $params = [];
+    $dieuKienLoc = [];
+    $thamSoTruyVan = [];
     if ($trangThai !== null) {
-        $where[] = 'Trang_Thai = ?';
-        $params[] = $trangThai;
+        $dieuKienLoc[] = 'Trang_Thai = ?';
+        $thamSoTruyVan[] = $trangThai;
     }
     if ($keyword !== '') {
-        $where[] = "(Ma_CN LIKE ? ESCAPE '!' OR Ten_CN LIKE ? ESCAPE '!'
+        $dieuKienLoc[] = "(Ma_CN LIKE ? ESCAPE '!' OR Ten_CN LIKE ? ESCAPE '!'
             OR CONCAT_WS(' ', Dia_Chi, Phuong_Xa, Tinh_Thanh) LIKE ? ESCAPE '!')";
         $value = '%' . str_replace(['!', '%', '_'], ['!!', '!%', '!_'], $keyword) . '%';
-        array_push($params, $value, $value, $value);
+        array_push($thamSoTruyVan, $value, $value, $value);
     }
-    $stmt = $pdo->prepare('SELECT ' . $fields . ' FROM Chi_Nhanh'
-        . ($where ? ' WHERE ' . implode(' AND ', $where) : '') . ' ORDER BY Ma_CN ASC');
-    $stmt->execute($params);
-    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    $cauLenh = $pdo->prepare('SELECT ' . $cacTruong . ' FROM Chi_Nhanh'
+        . ($dieuKienLoc ? ' WHERE ' . implode(' AND ', $dieuKienLoc) : '') . ' ORDER BY Ma_CN ASC');
+    $cauLenh->execute($thamSoTruyVan);
+    return $cauLenh->fetchAll(PDO::FETCH_ASSOC);
 }
 
 function chiNhanhYeuCauTransaction(PDO $pdo): void
@@ -55,11 +55,11 @@ function chiTietChiNhanh(string $maCN, ?PDO $pdo = null, bool $khoa = false): ?a
     if ($khoa) {
         chiNhanhYeuCauTransaction($pdo);
     }
-    $stmt = $pdo->prepare('SELECT Ma_CN, Ten_CN, Dia_Chi, SDT, Email, Trang_Thai,
+    $cauLenh = $pdo->prepare('SELECT Ma_CN, Ten_CN, Dia_Chi, SDT, Email, Trang_Thai,
             Ngay_Tao, Ngay_Cap_Nhat, Phuong_Xa, Tinh_Thanh
         FROM Chi_Nhanh WHERE Ma_CN = ?' . ($khoa ? ' FOR UPDATE' : ''));
-    $stmt->execute([$maCN]);
-    return $stmt->fetch(PDO::FETCH_ASSOC) ?: null;
+    $cauLenh->execute([$maCN]);
+    return $cauLenh->fetch(PDO::FETCH_ASSOC) ?: null;
 }
 
 function chiNhanhTonTai(string $maCN, ?PDO $pdo = null): bool
@@ -69,8 +69,8 @@ function chiNhanhTonTai(string $maCN, ?PDO $pdo = null): bool
 
 function chiNhanhHoatDong(string $maCN, ?PDO $pdo = null): bool
 {
-    $row = chiTietChiNhanh($maCN, $pdo);
-    return $row !== null && $row['Trang_Thai'] === 'Hoạt Động';
+    $dong = chiTietChiNhanh($maCN, $pdo);
+    return $dong !== null && $dong['Trang_Thai'] === 'Hoạt Động';
 }
 
 function layKhoTheoChiNhanh(string $maCN, ?PDO $pdo = null, bool $khoa = false): ?array
@@ -79,25 +79,25 @@ function layKhoTheoChiNhanh(string $maCN, ?PDO $pdo = null, bool $khoa = false):
     if ($khoa) {
         chiNhanhYeuCauTransaction($pdo);
     }
-    $stmt = $pdo->prepare('SELECT Ma_Kho, Ma_CN, Ten_Kho, Trang_Thai FROM Kho WHERE Ma_CN = ?'
+    $cauLenh = $pdo->prepare('SELECT Ma_Kho, Ma_CN, Ten_Kho, Trang_Thai FROM Kho WHERE Ma_CN = ?'
         . ($khoa ? ' FOR UPDATE' : ''));
-    $stmt->execute([$maCN]);
-    return $stmt->fetch(PDO::FETCH_ASSOC) ?: null;
+    $cauLenh->execute([$maCN]);
+    return $cauLenh->fetch(PDO::FETCH_ASSOC) ?: null;
 }
 
 // Consumer gọi trước mọi ghi nghiệp vụ, dùng cùng PDO và giữ khóa tới commit/rollback.
 function khoaChiNhanhHoatDong(string $maCN, PDO $pdo): array
 {
     chiNhanhYeuCauTransaction($pdo);
-    $row = chiTietChiNhanh($maCN, $pdo, true);
-    if ($row === null) {
-        throw new ChiNhanhException('Không tìm thấy chi nhánh.', 404);
+    $dong = chiTietChiNhanh($maCN, $pdo, true);
+    if ($dong === null) {
+        throw new LoiChiNhanh('Không tìm thấy chi nhánh.', 404);
     }
     $kho = layKhoTheoChiNhanh($maCN, $pdo, true);
-    if ($row['Trang_Thai'] !== 'Hoạt Động' || $kho === null || $kho['Trang_Thai'] !== 'Hoạt Động') {
-        throw new ChiNhanhException('Chi nhánh hoặc kho không sẵn sàng phát sinh giao dịch.');
+    if ($dong['Trang_Thai'] !== 'Hoạt Động' || $kho === null || $kho['Trang_Thai'] !== 'Hoạt Động') {
+        throw new LoiChiNhanh('Chi nhánh hoặc kho không sẵn sàng phát sinh giao dịch.');
     }
-    return $row + ['Kho' => $kho];
+    return $dong + ['Kho' => $kho];
 }
 
 function chuanHoaDiaChiChiNhanh(string $value): string
@@ -107,14 +107,14 @@ function chuanHoaDiaChiChiNhanh(string $value): string
 
 function kiemTraTrungDiaChiChiNhanh(array $input, ?string $exclude, PDO $pdo): void
 {
-    $stmt = $pdo->prepare('SELECT Ma_CN, Dia_Chi, Phuong_Xa, Tinh_Thanh FROM Chi_Nhanh ORDER BY Ma_CN');
-    $stmt->execute();
-    $fields = ['Dia_Chi', 'Phuong_Xa', 'Tinh_Thanh'];
-    $key = array_map(static fn($field) => chuanHoaDiaChiChiNhanh($input[$field]), $fields);
-    foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) as $row) {
-        if ($row['Ma_CN'] !== $exclude
-            && array_map(static fn($field) => chuanHoaDiaChiChiNhanh($row[$field]), $fields) === $key) {
-            throw new ChiNhanhException('Địa chỉ chi nhánh đã tồn tại.');
+    $cauLenh = $pdo->prepare('SELECT Ma_CN, Dia_Chi, Phuong_Xa, Tinh_Thanh FROM Chi_Nhanh ORDER BY Ma_CN');
+    $cauLenh->execute();
+    $cacTruong = ['Dia_Chi', 'Phuong_Xa', 'Tinh_Thanh'];
+    $key = array_map(static fn($field) => chuanHoaDiaChiChiNhanh($input[$field]), $cacTruong);
+    foreach ($cauLenh->fetchAll(PDO::FETCH_ASSOC) as $dong) {
+        if ($dong['Ma_CN'] !== $exclude
+            && array_map(static fn($field) => chuanHoaDiaChiChiNhanh($dong[$field]), $cacTruong) === $key) {
+            throw new LoiChiNhanh('Địa chỉ chi nhánh đã tồn tại.');
         }
     }
 }
@@ -128,11 +128,11 @@ function sinhMaChiNhanhKho(PDO $pdo, bool $kho = false): string
         throw new LogicException('Sinh mã cần khóa ghi F12.');
     }
     $table = $kho ? 'Kho' : 'Chi_Nhanh';
-    $column = $kho ? 'Ma_Kho' : 'Ma_CN';
+    $cot = $kho ? 'Ma_Kho' : 'Ma_CN';
     $prefix = $kho ? 'K' : 'CN';
     $max = '0';
-    foreach ($pdo->query("SELECT $column FROM $table")->fetchAll(PDO::FETCH_COLUMN) as $id) {
-        if (preg_match('/^' . $prefix . '([0-9]+)$/D', $id, $match)) {
+    foreach ($pdo->query("SELECT $cot FROM $table")->fetchAll(PDO::FETCH_COLUMN) as $maBanGhi) {
+        if (preg_match('/^' . $prefix . '([0-9]+)$/D', $maBanGhi, $match)) {
             $number = ltrim($match[1], '0') ?: '0';
             if (strlen($number) > strlen($max) || (strlen($number) === strlen($max) && strcmp($number, $max) > 0)) {
                 $max = $number;
@@ -152,11 +152,11 @@ function sinhMaChiNhanhKho(PDO $pdo, bool $kho = false): string
     if ($carry) {
         $next = '1' . $next;
     }
-    $id = $prefix . str_pad($next, 2, '0', STR_PAD_LEFT);
-    if (strlen($id) > 20) {
-        throw new ChiNhanhException('Đã hết phạm vi mã định danh chi nhánh hoặc kho.');
+    $maBanGhi = $prefix . str_pad($next, 2, '0', STR_PAD_LEFT);
+    if (strlen($maBanGhi) > 20) {
+        throw new LoiChiNhanh('Đã hết phạm vi mã định danh chi nhánh hoặc kho.');
     }
-    return $id;
+    return $maBanGhi;
 }
 
 function themChiNhanhVaKho(array $input, PDO $pdo): string
@@ -165,37 +165,37 @@ function themChiNhanhVaKho(array $input, PDO $pdo): string
     kiemTraTrungDiaChiChiNhanh($input, null, $pdo);
     $maCN = sinhMaChiNhanhKho($pdo);
     $maKho = sinhMaChiNhanhKho($pdo, true);
-    $stmt = $pdo->prepare("INSERT INTO Chi_Nhanh (Ma_CN, Ten_CN, Dia_Chi, Phuong_Xa, Tinh_Thanh, SDT, Email, Trang_Thai)
+    $cauLenh = $pdo->prepare("INSERT INTO Chi_Nhanh (Ma_CN, Ten_CN, Dia_Chi, Phuong_Xa, Tinh_Thanh, SDT, Email, Trang_Thai)
         VALUES (?, ?, ?, ?, ?, ?, ?, 'Hoạt Động')");
-    $stmt->execute([$maCN, $input['Ten_CN'], $input['Dia_Chi'], $input['Phuong_Xa'], $input['Tinh_Thanh'], $input['SDT'], $input['Email']]);
-    $stmt = $pdo->prepare("INSERT INTO Kho (Ma_Kho, Ma_CN, Ten_Kho, Trang_Thai) VALUES (?, ?, ?, 'Hoạt Động')");
-    $stmt->execute([$maKho, $maCN, 'Kho ' . $input['Ten_CN']]);
+    $cauLenh->execute([$maCN, $input['Ten_CN'], $input['Dia_Chi'], $input['Phuong_Xa'], $input['Tinh_Thanh'], $input['SDT'], $input['Email']]);
+    $cauLenh = $pdo->prepare("INSERT INTO Kho (Ma_Kho, Ma_CN, Ten_Kho, Trang_Thai) VALUES (?, ?, ?, 'Hoạt Động')");
+    $cauLenh->execute([$maKho, $maCN, 'Kho ' . $input['Ten_CN']]);
     return $maCN;
 }
 
 function capNhatBanGhiChiNhanh(string $maCN, array $input, PDO $pdo): void
 {
     chiNhanhYeuCauTransaction($pdo);
-    $allowed = ['Ten_CN', 'Dia_Chi', 'Phuong_Xa', 'Tinh_Thanh', 'SDT', 'Email'];
-    if (!$input || array_diff(array_keys($input), $allowed)) {
+    $duocPhep = ['Ten_CN', 'Dia_Chi', 'Phuong_Xa', 'Tinh_Thanh', 'SDT', 'Email'];
+    if (!$input || array_diff(array_keys($input), $duocPhep)) {
         throw new LogicException('Thuộc tính cập nhật không hợp lệ.');
     }
     $set = implode(', ', array_map(static fn($key) => "$key = ?", array_keys($input)));
-    $stmt = $pdo->prepare('UPDATE Chi_Nhanh SET ' . $set . ' WHERE Ma_CN = ?');
-    $stmt->execute([...array_values($input), $maCN]);
+    $cauLenh = $pdo->prepare('UPDATE Chi_Nhanh SET ' . $set . ' WHERE Ma_CN = ?');
+    $cauLenh->execute([...array_values($input), $maCN]);
     if (isset($input['Ten_CN'])) {
-        $stmt = $pdo->prepare('UPDATE Kho SET Ten_Kho = ? WHERE Ma_CN = ?');
-        $stmt->execute(['Kho ' . $input['Ten_CN'], $maCN]);
+        $cauLenh = $pdo->prepare('UPDATE Kho SET Ten_Kho = ? WHERE Ma_CN = ?');
+        $cauLenh->execute(['Kho ' . $input['Ten_CN'], $maCN]);
     }
 }
 
 function capNhatTrangThaiChiNhanhKho(string $maCN, string $trangThai, PDO $pdo): void
 {
     chiNhanhYeuCauTransaction($pdo);
-    $stmt = $pdo->prepare('UPDATE Chi_Nhanh SET Trang_Thai = ? WHERE Ma_CN = ?');
-    $stmt->execute([$trangThai, $maCN]);
-    $stmt = $pdo->prepare('UPDATE Kho SET Trang_Thai = ? WHERE Ma_CN = ?');
-    $stmt->execute([$trangThai, $maCN]);
+    $cauLenh = $pdo->prepare('UPDATE Chi_Nhanh SET Trang_Thai = ? WHERE Ma_CN = ?');
+    $cauLenh->execute([$trangThai, $maCN]);
+    $cauLenh = $pdo->prepare('UPDATE Kho SET Trang_Thai = ? WHERE Ma_CN = ?');
+    $cauLenh->execute([$trangThai, $maCN]);
 }
 
 function kiemTraDieuKienNgungHoatDong(string $maCN, ?PDO $pdo = null, bool $khoa = false): array
@@ -204,13 +204,13 @@ function kiemTraDieuKienNgungHoatDong(string $maCN, ?PDO $pdo = null, bool $khoa
     if ($khoa) {
         chiNhanhYeuCauTransaction($pdo);
     }
-    $row = chiTietChiNhanh($maCN, $pdo, $khoa);
-    if ($row === null) {
-        throw new ChiNhanhException('Không tìm thấy chi nhánh.', 404);
+    $dong = chiTietChiNhanh($maCN, $pdo, $khoa);
+    if ($dong === null) {
+        throw new LoiChiNhanh('Không tìm thấy chi nhánh.', 404);
     }
     $warehouse = layKhoTheoChiNhanh($maCN, $pdo, $khoa);
     $blockers = [];
-    if ($warehouse === null || $warehouse['Trang_Thai'] !== $row['Trang_Thai']) {
+    if ($warehouse === null || $warehouse['Trang_Thai'] !== $dong['Trang_Thai']) {
         $blockers[] = ['code' => 'WAREHOUSE_INCONSISTENT', 'message' => 'Liên kết hoặc trạng thái kho không hợp lệ.', 'count' => 1];
     }
     $checks = [
@@ -240,16 +240,16 @@ function kiemTraDieuKienNgungHoatDong(string $maCN, ?PDO $pdo = null, bool $khoa
             ['PHYSICAL_STOCK', 'Kho còn tồn thực tế khác 0.',
                 'SELECT Ma_SKU FROM Ton_Kho WHERE Ma_Kho = ? AND SL_Ton_Thuc_Te <> 0', [$maKho]]);
     }
-    foreach ($checks as [$code, $message, $sql, $params]) {
-        $stmt = $pdo->prepare($sql . ($khoa ? ' FOR UPDATE' : ''));
-        $stmt->execute($params);
-        $count = count($stmt->fetchAll(PDO::FETCH_COLUMN));
+    foreach ($checks as [$code, $message, $cauSql, $thamSoTruyVan]) {
+        $cauLenh = $pdo->prepare($cauSql . ($khoa ? ' FOR UPDATE' : ''));
+        $cauLenh->execute($thamSoTruyVan);
+        $count = count($cauLenh->fetchAll(PDO::FETCH_COLUMN));
         if ($count > 0) {
-            $index = array_search($code, array_column($blockers, 'code'), true);
-            if ($index === false) {
+            $chiSo = array_search($code, array_column($blockers, 'code'), true);
+            if ($chiSo === false) {
                 $blockers[] = ['code' => $code, 'message' => $message, 'count' => $count];
             } else {
-                $blockers[$index]['count'] += $count;
+                $blockers[$chiSo]['count'] += $count;
             }
         }
     }

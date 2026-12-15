@@ -10,7 +10,7 @@ function truongPhongLuuTru(): string
 function layThongTinPhong(string $id, ?PDO $pdo = null, bool $lock = false): array
 {
     $pdo??=database();if($lock){chiNhanhYeuCauTransaction($pdo);}
-    $q=$pdo->prepare('SELECT '.truongPhongLuuTru().' FROM Phong p JOIN Chi_Nhanh c ON c.Ma_CN=p.Ma_CN JOIN Loai_Phong l ON l.Ma_Loai_Phong=p.Ma_Loai_Phong WHERE p.Ma_Phong=?'.($lock?' FOR UPDATE':''));$q->execute([maLuuTru($id)]);$r=$q->fetch(PDO::FETCH_ASSOC);if(!$r){throw new LuuTruException('Không tìm thấy phòng.',404);}return $r;
+    $q=$pdo->prepare('SELECT '.truongPhongLuuTru().' FROM Phong p JOIN Chi_Nhanh c ON c.Ma_CN=p.Ma_CN JOIN Loai_Phong l ON l.Ma_Loai_Phong=p.Ma_Loai_Phong WHERE p.Ma_Phong=?'.($lock?' FOR UPDATE':''));$q->execute([maLuuTru($id)]);$r=$q->fetch(PDO::FETCH_ASSOC);if(!$r){throw new LoiLuuTru('Không tìm thấy phòng.',404);}return $r;
 }
 function kiemTraPhongTonTai(string $id, ?PDO $pdo = null): bool
 {
@@ -21,10 +21,10 @@ function kiemTraPhongHoatDong(array $room): bool { return $room['Chi_Nhanh_Trang
 
 function danhSachPhong(array $f = [], ?PDO $pdo = null): array
 {
-    $where=[];$params=[];
-    foreach(['ma_cn'=>'p.Ma_CN','ma_loai_phong'=>'p.Ma_Loai_Phong','trang_thai'=>'p.Trang_Thai'] as $k=>$col){if(isset($f[$k])){$where[]="$col=?";$params[]=$f[$k];}}
-    if(isset($f['keyword'])){$where[]="(p.Ten_Phong LIKE ? ESCAPE '!' OR p.Khu_Vuc LIKE ? ESCAPE '!')";$v='%'.str_replace(['!','%','_'],['!!','!%','!_'],$f['keyword']).'%';array_push($params,$v,$v);}
-    $q=($pdo??database())->prepare('SELECT '.truongPhongLuuTru().' FROM Phong p JOIN Chi_Nhanh c ON c.Ma_CN=p.Ma_CN JOIN Loai_Phong l ON l.Ma_Loai_Phong=p.Ma_Loai_Phong'.($where?' WHERE '.implode(' AND ',$where):'').' ORDER BY p.Ma_CN,p.Ten_Phong,p.Ma_Phong');$q->execute($params);return $q->fetchAll(PDO::FETCH_ASSOC);
+    $dieuKienLoc=[];$thamSoTruyVan=[];
+    foreach(['ma_cn'=>'p.Ma_CN','ma_loai_phong'=>'p.Ma_Loai_Phong','trang_thai'=>'p.Trang_Thai'] as $k=>$col){if(isset($f[$k])){$dieuKienLoc[]="$col=?";$thamSoTruyVan[]=$f[$k];}}
+    if(isset($f['keyword'])){$dieuKienLoc[]="(p.Ten_Phong LIKE ? ESCAPE '!' OR p.Khu_Vuc LIKE ? ESCAPE '!')";$v='%'.str_replace(['!','%','_'],['!!','!%','!_'],$f['keyword']).'%';array_push($thamSoTruyVan,$v,$v);}
+    $q=($pdo??database())->prepare('SELECT '.truongPhongLuuTru().' FROM Phong p JOIN Chi_Nhanh c ON c.Ma_CN=p.Ma_CN JOIN Loai_Phong l ON l.Ma_Loai_Phong=p.Ma_Loai_Phong'.($dieuKienLoc?' WHERE '.implode(' AND ',$dieuKienLoc):'').' ORDER BY p.Ma_CN,p.Ten_Phong,p.Ma_Phong');$q->execute($thamSoTruyVan);return $q->fetchAll(PDO::FETCH_ASSOC);
 }
 
 function dieuKienLichLuuTruChuaXong(): string
@@ -50,11 +50,11 @@ function kiemTraAnhHuongTieuChuanPhong(string $typeId, array $proposed, PDO $pdo
         JOIN Dat_Lich d ON d.Ma_DL=b.Ma_DL LEFT JOIN CT_TC_Dat_Phong x ON x.Ma_CT_DP=b.Ma_CT_DP
         LEFT JOIN Thu_Cung t ON t.Ma_TC=x.Ma_TC WHERE p.Ma_Loai_Phong=? AND '.dieuKienLichLuuTruChuaXong().' ORDER BY b.Ma_CT_DP,t.Ma_TC FOR UPDATE');$q->execute([$typeId]);$groups=[];
     foreach($q->fetchAll(PDO::FETCH_ASSOC) as $r){
-        if(in_array($r['Lich_Trang_Thai'],['Hoàn Thành','Đã Hủy','Từ Chối'],true)){throw new LuuTruException('Lịch cha và chi tiết chưa kết thúc không nhất quán. Cần đối soát trước khi đổi tiêu chuẩn.',409);}
-        if($r['Ma_TC']===null || $r['Ma_KH']!==$r['Chu_Dat']){throw new LuuTruException('Thiếu dữ liệu thú cưng hoặc chủ lịch không nhất quán.',409);}
+        if(in_array($r['Lich_Trang_Thai'],['Hoàn Thành','Đã Hủy','Từ Chối'],true)){throw new LoiLuuTru('Lịch cha và chi tiết chưa kết thúc không nhất quán. Cần đối soát trước khi đổi tiêu chuẩn.',409);}
+        if($r['Ma_TC']===null || $r['Ma_KH']!==$r['Chu_Dat']){throw new LoiLuuTru('Thiếu dữ liệu thú cưng hoặc chủ lịch không nhất quán.',409);}
         $groups[$r['Ma_CT_DP']][]=['Ma_KH'=>$r['Ma_KH'],'Loai'=>$r['Loai'],'Can_Nang_Kg'=>$r['Can_Nang_Kg']];
     }
-    foreach($groups as $pets){$check=kiemTraTieuChuanLuuTru($proposed,$pets);if(!$check['Phu_Hop']){throw new LuuTruException('Tiêu chuẩn mới không phù hợp lịch đặt còn hiệu lực hoặc thiếu dữ liệu để xác nhận.',409);}}
+    foreach($groups as $cacThuCung){$check=kiemTraTieuChuanLuuTru($proposed,$cacThuCung);if(!$check['Phu_Hop']){throw new LoiLuuTru('Tiêu chuẩn mới không phù hợp lịch đặt còn hiệu lực hoặc thiếu dữ liệu để xác nhận.',409);}}
 }
 
 function themPhong(array $input, PDO $pdo): string

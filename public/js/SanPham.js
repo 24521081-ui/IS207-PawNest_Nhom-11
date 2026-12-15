@@ -85,27 +85,21 @@ function stockLimit(sku, branch) {
     return available == null ? 0 : Math.floor(Number(available));
 }
 
-function canAddCatalogLine(line, limit) {
-    const count = state.cart.find(item => cartLineKey(item) === cartLineKey(line))?.qty ?? 0;
-    return Number.isSafeInteger(line.qty) && line.qty > 0 && count + line.qty <= limit;
+async function requireCustomerForPurchase(productId) {
+    if (source.role === 'VT01') return true;
+    if (!source.accountId) location.assign(P.url('dang-nhap', { next: 'chi-tiet-san-pham', id: productId }));
+    else notify('Mua hàng dành cho tài khoản khách hàng.');
+    return false;
 }
 
-function saveCatalogLine(line, limit) {
-    if (!canAddCatalogLine(line, limit)) {
-        return 'Số lượng trong giỏ sẽ vượt tồn khả dụng tại chi nhánh đã chọn.';
-    }
-    const previous = state.cart;
-    const existing = previous.find(item => cartLineKey(item) === cartLineKey(line));
-    state.cart = existing
-        ? previous.map(item => item === existing ? { ...line, qty: item.qty + line.qty } : item)
-        : [...previous, line];
-    if (!save()) {
-        state.cart = previous;
-        return 'Không lưu được giỏ hàng. Hãy kiểm tra quyền lưu trữ của trình duyệt rồi thử lại.';
-    }
+async function saveCatalogLine(line) {
+    if (!await requireCustomerForPurchase(line.id)) return false;
+    const body = { sku_id: line.sku, branch_id: line.branch, quantity: line.qty };
+    const { data, message } = await P.api('api/gio-hang.php?action=them', { method: 'POST', body });
+    applyServerCart(data, cartLineKey(line));
     rememberPurchaseChoice(line);
-    notify('Đã thêm vào giỏ hàng');
-    return '';
+    notify(message);
+    return true;
 }
 
 function setupCatalogPurchase(form, id, variants, branchNames, choice, onAdded) {
@@ -117,6 +111,7 @@ function setupCatalogPurchase(form, id, variants, branchNames, choice, onAdded) 
     const add = form.querySelector('[type="submit"]');
     const buy = form.querySelector('[data-buy-now]');
     const number = new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 3 });
+    let sending = false;
     const activeSku = () => variants.find(sku => sku.id === skuField.value);
     const selectedBranch = () => form.querySelector('[name="branch"]:checked')?.value ?? '';
     const line = () => ({ id, sku: skuField.value, branch: selectedBranch(), qty: qty ? qty.valueAsNumber : 1, selected: true });
@@ -128,15 +123,15 @@ function setupCatalogPurchase(form, id, variants, branchNames, choice, onAdded) 
         const item = line();
         const limit = stockLimit(activeSku(), item.branch);
         const valid = Number.isSafeInteger(item.qty) && item.qty > 0 && item.qty <= limit;
+        const maxStock = Math.max(0, ...Object.keys(branchNames).map(branch => stockLimit(activeSku(), branch)));
         if (qty) {
-            if (limit) qty.max = limit;
+            if (maxStock) qty.max = maxStock;
             else qty.removeAttribute('max');
-            qty.disabled = !limit;
+            qty.disabled = !maxStock;
         }
-        add.disabled = !valid || !canAddCatalogLine(item, limit);
-        if (buy) buy.disabled = !valid;
-        message(limit && !valid ? 'Nhập số lượng từ 1 đến ' + number.format(limit) + ' theo tồn chi nhánh.'
-            : valid && add.disabled ? 'Số lượng trong giỏ sẽ vượt tồn khả dụng tại chi nhánh đã chọn.' : '');
+        add.disabled = sending || !valid;
+        if (buy) buy.disabled = sending || !Number.isSafeInteger(item.qty) || item.qty < 1 || item.qty > maxStock;
+        if (!sending) message(limit && !valid ? 'Nhập số lượng từ 1 đến ' + number.format(limit) + ' theo tồn chi nhánh.' : '');
     }
     function showSku(preferredBranch) {
         const sku = activeSku();
@@ -183,26 +178,44 @@ function setupCatalogPurchase(form, id, variants, branchNames, choice, onAdded) 
     qty?.addEventListener('input', updateControls);
     showSku(choice?.branch);
 
-    form.addEventListener('submit', event => {
+    form.addEventListener('submit', async event => {
         event.preventDefault();
         updateControls();
         if (add.disabled) return;
-        const item = line();
-        const error = saveCatalogLine(item, stockLimit(activeSku(), item.branch));
-        if (error) message(error);
-        else if (onAdded) onAdded();
-        else updateControls();
-    });
-    buy?.addEventListener('click', () => {
+        sending = true;
         updateControls();
-        if (buy.disabled) return;
-        const item = line();
+        let problem;
         try {
-            sessionStorage.setItem('pawnest-buy-now', JSON.stringify([item]));
-            rememberPurchaseChoice(item);
+            if (await saveCatalogLine(line())) onAdded?.();
+        } catch (error) {
+            if (error.status === 401) P.profileError(error);
+            problem = error.message;
+        } finally {
+            sending = false;
+            updateControls();
+            if (problem) message(problem);
+        }
+    });
+    buy?.addEventListener('click', async () => {
+        updateControls();
+        if (buy.disabled || !await requireCustomerForPurchase(id)) return;
+        sending = true;
+        updateControls();
+        try {
+            const item = line();
+            const { data } = await P.api('api/gio-hang.php?action=mua-ngay', {
+                method: 'POST', body: { sku_id: item.sku, quantity: item.qty }
+            });
+            sessionStorage.setItem('pawnest-buy-now', JSON.stringify([{
+                id: data.Ma_SP, sku: data.Ma_SKU, branch: data.Ma_CN, qty: data.So_Luong,
+                price: data.Gia_Ban, branchName: data.Ten_CN, criterion: data.Tieu_Chi
+            }]));
             go('checkout');
-        } catch {
-            message('Không mở được thanh toán. Hãy kiểm tra quyền lưu trữ của trình duyệt rồi thử lại.');
+        } catch (error) {
+            if (error.status === 401) P.profileError(error);
+            sending = false;
+            updateControls();
+            message(error.message);
         }
     });
 }
@@ -236,7 +249,7 @@ if (productFilters) {
 }
 
 const quickTemplate = $('#catalog-quick-template');
-if (quickTemplate) $('.catalog').addEventListener('click', event => {
+if (quickTemplate) $('.catalog').addEventListener('click', async event => {
     const trigger = event.target.closest('[data-quick-product]');
     if (!trigger || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
@@ -251,9 +264,15 @@ if (quickTemplate) $('.catalog').addEventListener('click', event => {
         ?? (possible.length === 1 ? possible[0] : null);
     if (choice) {
         const line = { id, ...choice, qty: 1, selected: true };
-        const sku = variants.find(item => item.id === choice.sku);
-        const error = saveCatalogLine(line, stockLimit(sku, line.branch));
-        if (error) notify(error);
+        if (trigger.dataset.sending) return;
+        trigger.dataset.sending = 'true';
+        try {
+            await saveCatalogLine(line);
+        } catch (error) {
+            P.profileError(error);
+        } finally {
+            delete trigger.dataset.sending;
+        }
         return;
     }
     trigger.focus();

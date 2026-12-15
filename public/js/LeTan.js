@@ -676,7 +676,7 @@ async function leTanLogout() {
     const button = document.querySelector('#staff-logout');
     if (button) { button.disabled = true; button.setAttribute('aria-busy', 'true'); }
     try {
-        await P.api('api/auth.php?action=logout', { method: 'POST' });
+        await P.api('api/xac-thuc.php?action=dang-xuat', { method: 'POST' });
         location.assign(P.url('trang-chu'));
     } catch (error) {
         notify(error.message || 'Không thể đăng xuất.');

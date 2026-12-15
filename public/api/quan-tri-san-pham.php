@@ -4,37 +4,16 @@ require_once dirname(__DIR__, 2) . '/app/Controllers/QuanTriSanPhamController.ph
 
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
-$data = null;
-$token = null;
-$status = 200;
+$duLieu = null;
+$tokenCsrf = null;
+$maHttp = 200;
 try {
-    $token = csrfToken();
+    $tokenCsrf = layCsrfToken();
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-        checkCsrf();
+        kiemTraCsrf();
     }
-    $action = $_GET['action'] ?? '';
-    $biDanh = [
-        'categories' => 'danh-muc',
-        'category-detail' => 'chi-tiet-danh-muc',
-        'list' => 'danh-sach',
-        'detail' => 'chi-tiet',
-        'sku-detail' => 'chi-tiet-sku',
-        'create-category' => 'them-danh-muc',
-        'update-category' => 'cap-nhat-danh-muc',
-        'delete-category' => 'xoa-danh-muc',
-        'create-product' => 'them-san-pham',
-        'update-product' => 'cap-nhat-san-pham',
-        'delete-product' => 'xoa-san-pham',
-        'deactivate-product' => 'ngung-hoat-dong-san-pham',
-        'restore-product' => 'khoi-phuc-san-pham',
-        'create-sku' => 'them-sku',
-        'update-sku' => 'cap-nhat-sku',
-        'delete-sku' => 'xoa-sku',
-        'deactivate-sku' => 'ngung-hoat-dong-sku',
-        'restore-sku' => 'khoi-phuc-sku',
-    ];
-    $action = is_string($action) ? ($biDanh[$action] ?? $action) : $action;
-    $routes = [
+    $hanhDong = $_GET['action'] ?? '';
+    $cacTuyen = [
         'danh-muc' => ['GET', 'Đã tải danh mục quản trị.'],
         'chi-tiet-danh-muc' => ['GET', 'Đã tải chi tiết danh mục.'],
         'danh-sach' => ['GET', 'Đã tải danh sách sản phẩm quản trị.'],
@@ -54,33 +33,33 @@ try {
         'ngung-hoat-dong-sku' => ['POST', 'SKU đã ngừng hoạt động.'],
         'khoi-phuc-sku' => ['POST', 'Đã khôi phục SKU.'],
     ];
-    if (!is_string($action) || !isset($routes[$action])) {
-        throw new AuthError('Không tìm thấy API.', 404);
+    if (!is_string($hanhDong) || !isset($cacTuyen[$hanhDong])) {
+        throw new LoiXacThuc('Không tìm thấy API.', 404);
     }
-    [$method, $message] = $routes[$action];
-    if ($_SERVER['REQUEST_METHOD'] !== $method) {
-        header('Allow: ' . $method);
-        throw new AuthError('Sai phương thức HTTP.', 405);
+    [$phuongThuc, $thongBao] = $cacTuyen[$hanhDong];
+    if ($_SERVER['REQUEST_METHOD'] !== $phuongThuc) {
+        header('Allow: ' . $phuongThuc);
+        throw new LoiXacThuc('Sai phương thức HTTP.', 405);
     }
-    $body = [];
-    if ($method === 'POST') {
-        $decoded = json_decode(file_get_contents('php://input'));
-        if (!$decoded instanceof stdClass) {
-            throw new AuthError('Body phải là một JSON object.', 400);
+    $noiDung = [];
+    if ($phuongThuc === 'POST') {
+        $duLieuDaGiaiMa = json_decode(file_get_contents('php://input'));
+        if (!$duLieuDaGiaiMa instanceof stdClass) {
+            throw new LoiXacThuc('Body phải là một JSON object.', 400);
         }
-        $body = (array) $decoded;
+        $noiDung = (array) $duLieuDaGiaiMa;
     }
-    $data = xuLyYeuCauQuanTriSanPham($action, $_GET, $body);
-    $status = str_starts_with($action, 'them-') ? 201 : 200;
-} catch (AuthError $e) {
-    $status = $e->getCode();
-    $message = $e->getMessage();
-    $token = csrfToken();
+    $duLieu = xuLyYeuCauQuanTriSanPham($hanhDong, $_GET, $noiDung);
+    $maHttp = str_starts_with($hanhDong, 'them-') ? 201 : 200;
+} catch (LoiXacThuc $e) {
+    $maHttp = $e->getCode();
+    $thongBao = $e->getMessage();
+    $tokenCsrf = layCsrfToken();
 } catch (Throwable $e) {
-    $status = 500;
-    $message = 'Máy chủ không thể xử lý yêu cầu.';
+    $maHttp = 500;
+    $thongBao = 'Máy chủ không thể xử lý yêu cầu.';
     error_log('PawNest product-admin: ' . get_class($e) . ' ' . $e->getCode());
 }
-http_response_code($status);
-echo json_encode(['success' => $status < 400, 'message' => $message,
-    'data' => $data, 'csrf_token' => $token], JSON_UNESCAPED_UNICODE);
+http_response_code($maHttp);
+echo json_encode(['success' => $maHttp < 400, 'message' => $thongBao,
+    'data' => $duLieu, 'csrf_token' => $tokenCsrf], JSON_UNESCAPED_UNICODE);

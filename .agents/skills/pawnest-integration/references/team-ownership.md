@@ -16,8 +16,8 @@ Nguồn là sheet **Kế hoạch** trong `BanGiao/PawNest_KeHoach_FE_BE_ChiTiet.
 | Nhóm file | Owner nghiệp vụ hoặc phụ trách theo đầu vào | Editor file chung |
 |---|---|---|
 | `Config/database.php`, cấu hình mẫu, `database/` | Minh điều phối, Lương review tác động Auth/Model | Theo task; config local do từng máy giữ |
-| `app/Core/Auth.php`, `app/Controllers/AuthController.php`, `app/Models/TaiKhoan.php`, `public/api/auth.php` | Lương ở Backend, Minh kiểm consumer quyền | Lương cho code Auth thuộc phạm vi đã giao |
-| `public/js/XacThuc.js`, `app/Views/XacThuc/` | Mỹ phụ trách màn đăng nhập/đăng ký. Phối hợp Định cho layout nội bộ, Lương cho contract | Editor chung hoặc màn reset chưa xác nhận |
+| `app/Core/XacThuc.php`, `app/Controllers/XacThucController.php`, `app/Models/TaiKhoan.php`, `app/Services/GuiMailDatLaiMatKhau.php`, `public/api/xac-thuc.php` | Lương ở Backend, Minh kiểm consumer quyền | Lương cho code Auth thuộc phạm vi đã giao |
+| `public/js/XacThuc.js`, `app/Views/XacThuc/` | Mỹ phụ trách màn đăng nhập/đăng ký theo Excel. Phối hợp Định cho layout nội bộ, Lương cho contract. `DatLich.js`, `LeTan.js` và `AdminConsole.js` cũng dùng API xác thực | Editor chung hoặc màn reset chưa xác nhận |
 | `public/index.php`, `routes/web.php`, `README.md`, `.gitignore` | Minh + Lương review nền, FE review route/màn liên quan | **PENDING** mỗi đợt |
 | `public/js/Chung.js`, `ThanhToan.js`, `app/Views/layouts/`, `Components/`, CSS chung | Mỹ + Định theo consumer, Lương/Minh review nếu ảnh hưởng API | **PENDING** mỗi đợt |
 | `AGENTS.md`, ba Skill và docs API | Minh điều phối, Lương review Backend và nguồn đã tích hợp; Mỹ/Định review Frontend; bốn thành viên review thay đổi hợp đồng qua biên | Chốt editor theo task |

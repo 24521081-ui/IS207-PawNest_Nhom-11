@@ -1,73 +1,84 @@
 'use strict';
 
 const addressList = $('#address-list');
+const addressStatus = $('#address-status');
+let addressItems = [];
+let addressBusy = false;
 
-function renderAddresses() {
-    P.mount('#address-list', state.addresses.length ? state.addresses.map(item => `
-        <article class="panel">
-            <h3>${esc(item.name)} ${item.primary ? '<span class="pill">Mặc định</span>' : ''}</h3>
-            <p>${esc(item.phone)} · ${esc(item.address)}</p>
-            <div class="button-row">
-                <button class="btn outline sm" type="button" data-address-action="edit" data-id="${esc(item.id)}">Sửa</button>
-                ${item.primary ? '' : `<button class="btn outline sm" type="button" data-address-action="default" data-id="${esc(item.id)}">Đặt mặc định</button>`}
-                <button class="btn outline sm" type="button" data-address-action="delete" data-id="${esc(item.id)}">Xóa</button>
-            </div>
-        </article>`).join('') : '<p class="hint">Bạn chưa lưu địa chỉ nhận hàng.</p>');
+async function loadAddresses() {
+    addressStatus.textContent = 'Đang tải địa chỉ…';
+    try {
+        const { data } = await P.api('api/dia-chi.php?action=danh-sach');
+        addressItems = data;
+        P.mount('#address-list', addressItems.length ? addressItems.map(item => `
+            <article class="panel">
+                <h3>${esc(item.Ten_Nguoi_Nhan)} ${item.Mac_Dinh ? '<span class="pill">Mặc định</span>' : ''}</h3>
+                <p>${esc([item.SDT, item.Dia_Chi, item.Phuong_Xa, item.Tinh_Thanh].join(' · '))}</p>
+                <div class="button-row">
+                    <button class="btn outline sm" type="button" data-address-action="edit" data-id="${esc(item.Ma_DC)}">Sửa</button>
+                    <button class="btn outline sm" type="button" data-address-action="${item.Mac_Dinh ? 'bo-mac-dinh' : 'dat-mac-dinh'}" data-id="${esc(item.Ma_DC)}">${item.Mac_Dinh ? 'Bỏ mặc định' : 'Đặt mặc định'}</button>
+                    <button class="btn outline sm" type="button" data-address-action="xoa" data-id="${esc(item.Ma_DC)}">Xóa</button>
+                </div>
+            </article>`).join('') : '<p class="hint">Bạn chưa lưu địa chỉ nhận hàng.</p>');
+        addressStatus.textContent = '';
+    } catch (error) {
+        addressStatus.textContent = error.message;
+        if (error.status === 401) P.profileError(error);
+    }
 }
 
-function saveAddresses(items, preferred, message) {
-    const primary = items.find(item => item.id === preferred) || items.find(item => item.primary) || items[0];
-    const previous = state.addresses;
-    const previousAddress = state.profile.address;
-    state.addresses = items.map(item => ({ ...item, primary: item.id === primary?.id }));
-    state.profile.address = primary?.address || '';
-    if (!save()) {
-        state.addresses = previous;
-        state.profile.address = previousAddress;
-        return;
+async function writeAddress(action, id, body, feedback = addressStatus) {
+    if (addressBusy) return;
+    addressBusy = true;
+    feedback.textContent = 'Đang lưu…';
+    try {
+        const params = new URLSearchParams({ action });
+        if (id) params.set('id', id);
+        const result = await P.api('api/dia-chi.php?' + params, { method: 'POST', body });
+        closeModal();
+        await loadAddresses();
+        notify(result.message);
+    } catch (error) {
+        feedback.textContent = error.message;
+        if (error.status === 401) P.profileError(error);
+    } finally {
+        addressBusy = false;
     }
-    closeModal();
-    renderAddresses();
-    notify(message);
 }
 
 function addressForm(item) {
     modal(`<h2>${item ? 'Sửa địa chỉ' : 'Thêm địa chỉ'}</h2>
         <form id="address-form">
-            <label class="field">Người nhận<input name="name" value="${esc(item?.name)}" maxlength="100" required></label>
-            <label class="field">Số điện thoại<input name="phone" type="tel" value="${esc(item?.phone)}" pattern="0[0-9]{9}" required></label>
-            <label class="field">Địa chỉ<textarea name="address" maxlength="250" required>${esc(item?.address)}</textarea></label>
-            <p class="error" role="alert" id="address-error"></p>
-            <button class="btn" type="submit">Lưu địa chỉ mẫu</button>
+            <label class="field">Người nhận<input name="recipient_name" value="${esc(item?.Ten_Nguoi_Nhan)}" maxlength="100" required></label>
+            <label class="field">Số điện thoại<input name="phone" type="tel" value="${esc(item?.SDT)}" pattern="0[0-9]{9}" required></label>
+            <label class="field">Địa chỉ<textarea name="address" maxlength="255" required>${esc(item?.Dia_Chi)}</textarea></label>
+            <div class="two">
+                <label class="field">Tỉnh / thành phố<input name="province" value="${esc(item?.Tinh_Thanh)}" maxlength="100" required></label>
+                <label class="field">Phường / xã<input name="ward" value="${esc(item?.Phuong_Xa)}" maxlength="100" required></label>
+            </div>
+            <p class="error" role="status" id="address-error"></p>
+            <button class="btn" type="submit">Lưu địa chỉ</button>
         </form>`);
     $('#address-form').addEventListener('submit', event => {
         event.preventDefault();
-        const { name, phone, address } = Object.fromEntries(new FormData(event.currentTarget));
-        if (!name.trim() || !address.trim()) {
-            $('#address-error').textContent = 'Nhập tên người nhận và địa chỉ.';
-            return;
-        }
-        const next = { id: item?.id || P.id('DC'), name: name.trim(), phone, address: address.trim(), primary: !!item?.primary };
-        saveAddresses(item ? state.addresses.map(row => row.id === next.id ? next : row) : [...state.addresses, next], null, 'Đã lưu địa chỉ mẫu.');
+        if (!event.currentTarget.reportValidity()) return;
+        const body = Object.fromEntries(new FormData(event.currentTarget));
+        void writeAddress(item ? 'cap-nhat' : 'them', item?.Ma_DC, body, $('#address-error'));
     });
 }
 
 $('#address-add').addEventListener('click', () => addressForm());
 addressList.addEventListener('click', event => {
     const button = event.target.closest('[data-address-action]');
-    const item = state.addresses.find(row => row.id === button?.dataset.id);
-    if (!item) return;
-    switch (button.dataset.addressAction) {
-        case 'edit':
-            addressForm(item);
-            break;
-        case 'default':
-            saveAddresses(state.addresses, item.id, 'Đã đặt địa chỉ mặc định.');
-            break;
-        case 'delete':
-            modal(`<h2>Xóa địa chỉ?</h2><p>${esc(item.address)}</p><div class="button-row"><button class="btn outline" type="button" onclick="closeModal()">Giữ lại</button><button class="btn" type="button" id="address-delete-confirm">Xóa địa chỉ</button></div>`);
-            $('#address-delete-confirm').addEventListener('click', () => saveAddresses(state.addresses.filter(row => row.id !== item.id), null, 'Đã xóa địa chỉ mẫu.'));
-            break;
+    const item = addressItems.find(row => row.Ma_DC === button?.dataset.id);
+    if (!item || addressBusy) return;
+    const action = button.dataset.addressAction;
+    if (action === 'edit') addressForm(item);
+    else if (action === 'xoa') {
+        modal(`<h2>Xóa địa chỉ?</h2><p>${esc(item.Dia_Chi)}</p><div class="button-row"><button class="btn outline" type="button" onclick="closeModal()">Giữ lại</button><button class="btn" type="button" id="address-delete-confirm">Xóa địa chỉ</button></div><p id="address-delete-error" role="status"></p>`);
+        $('#address-delete-confirm').addEventListener('click', () => writeAddress(action, item.Ma_DC, {}, $('#address-delete-error')));
+    } else {
+        void writeAddress(action, action === 'bo-mac-dinh' ? null : item.Ma_DC, {});
     }
 });
-renderAddresses();
+void loadAddresses();

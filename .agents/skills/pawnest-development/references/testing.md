@@ -18,11 +18,17 @@ Concurrency cần hai connection/client thật, mock không chứng minh lock. R
 
 Mẫu kết quả: ID | ngày/môi trường | commit + hash nếu working tree | SQL hash | tiền điều kiện | expected/actual | PASSED/FAILED/BLOCKED/NOT_TESTED | evidence | owner. Bằng chứng lịch sử khác test mới. Checklist hiện hành ở [Integration handover](../../pawnest-integration/references/handover.md); chuẩn hóa Minh và review Auth Lương chỉ là lịch sử, không tái dùng trạng thái PASS cho code/máy khác.
 
+## Kiểm hồi quy hợp đồng hiện hành
+
+- Cài dependency từ lockfile theo [môi trường local](environment.md). Kiểm require/include theo đường dẫn thật, class/hàm bằng Reflection và giữ tên, kiểu, mặc định tham số của hợp đồng đã công bố.
+- Dùng endpoint/action trong [danh mục API](../../../../docs/API.md). Client độc lập giữ cookie jar và token qua GET `/api/xac-thuc.php?action=thong-tin-ca-nhan`, ghi nhận JSON 401 có token trước login. So `Allow`, JSON/status khi sai method/action và kết quả quyền theo sáu vai trò khi liên quan.
+- Kiểm Chrome và Network cho luồng FE đã nối. Tách kết quả API, HTML đọc qua Model và UI ghi E2E. [Báo cáo fullstack](../../../../docs/integration/luong-review/fullstack-post-merge-review.md) · [Hồi quy đổi tên](../../../../docs/integration/luong-review/backend-vietnamese-naming-post-merge.md)
+
 ## Báo cáo localhost của Minh — 11/12/2026
 
 Minh báo cáo đã thực hiện kiểm thử **đăng nhập và đăng ký trên localhost**. Đây là kết quả do Minh báo cáo, chưa có đầy đủ test case và bằng chứng chi tiết; không tự suy diễn mọi ca đều thành công. Chưa có expected/actual từng ca, payload/luồng UI hay API, commit/hash bản thử, môi trường chi tiết và bằng chứng HTTP/DB. Ghi nhận báo cáo **chưa được xác minh**, không gán PASSED cho các trường hợp chưa xác minh; ca chi tiết là **NOT_TESTED trong đợt cập nhật tài liệu 1.0.1**. Không chạy lại Auth hoặc ghi DB trong nhiệm vụ này.
 
-Phát hiện form thiếu password_confirmation từ khảo sát trước vẫn cần đối chiếu với ca Minh đã thử; báo cáo trên chưa chứng minh lỗi đã được xử lý. Lịch sử phía Lương tại [auth-test-history](auth-test-history.md) và smoke môi trường tại [checklist](handover-checklist.md) giữ phạm vi riêng.
+Khảo sát cùng mốc ghi nhận form thiếu `password_confirmation`. Kết quả của mốc đó độc lập với hồi quy Chrome sau merge được liên kết ở trên. Lịch sử phía Lương tại [auth-test-history](auth-test-history.md) và smoke môi trường tại [checklist](handover-checklist.md) giữ phạm vi riêng.
 
 ## Ca tích hợp kho cần chuẩn bị, chưa thực hiện
 

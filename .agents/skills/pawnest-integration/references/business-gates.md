@@ -37,7 +37,7 @@ Dùng bảng dưới để tìm việc cần chốt theo luồng; trạng thái 
 | INT-05 | Minh + Lương + FE | Voucher phạm vi/kênh/phân bổ/lượt khi hủy, kiểm khóa, DTO lỗi. |
 | INT-06 | Minh + Lương + FE | Booking: điều kiện room/pet, slot, cọc/hạn, trạng thái, combo, lịch kết hợp, lịch sử thú cưng. |
 | INT-07 | Minh + Lương + FE | Payment DTO, nguồn DH/DL/QG, đối soát/refund, callback trễ, công nợ, in bill/replay, QR, giờ/rounding. |
-| INT-08 | Lương + FE | Confirm register, identifier, trang reset và relay/token, refresh session/CSRF, field errors/status. |
+| INT-08 | Lương + FE | UI hiện gửi `password_confirmation` và đăng nhập email. Dùng `identifier` khi nối UI SĐT. Trang reset, vận hành SMTP/token ở môi trường đích, refresh session/CSRF và field errors/status vẫn chờ theo luồng. |
 | INT-09 | Cả nhóm | Quyền action/role/branch chi tiết, redirect nội bộ, Design System duyệt, quyền file chung, upload/pagination/filter. |
 | INT-10 | Minh + Lương | Namespace/autoload, DTO/error code và transaction Service, báo cáo KPI/định nghĩa thời gian. |
 
@@ -48,4 +48,4 @@ Dùng bảng dưới để tìm việc cần chốt theo luồng; trạng thái 
 - ThanhToanService::ghiNhan: giữ signature hiện hành, chỉ từ provider đã xác thực/đối soát hợp lệ; kiểm gateway/reference/trạng thái/số tiền, chống ghi đúp.
 - VoucherService::kiemTra: giữ sáu input, SP có lock nên W trong transaction cha; đề xuất output Ma_Voucher/Pham_Vi_Ap_Dung/Giam decimal-string, đọc OUT cùng PDO.
 
-Bảng phán định từng method ở [nghiệm thu phía Lương](../../../../docs/integration/luong-backend-skill-acceptance.md). Chữ ký proposal giữ tại [Backend Service](../../pawnest-development/references/service-contract.md). Sáu DISCUSS đã ghi: giuDonHang, huyDonVaGiaiPhongTon, datCoc, conLai, hoanTien, xuLyHuy. Bốn proposal bổ sung từ Excel: lịch sử dịch vụ thú, xuatPOS, xacNhanQuyenGop, demTheoChiNhanh; chưa là implementation.
+Bảng phán định từng method ở [nghiệm thu phía Lương](../../../../docs/integration/luong-review/luong-backend-skill-acceptance.md). Chữ ký proposal giữ tại [Backend Service](../../pawnest-development/references/service-contract.md). Sáu DISCUSS đã ghi: giuDonHang, huyDonVaGiaiPhongTon, datCoc, conLai, hoanTien, xuLyHuy. Bốn proposal bổ sung từ Excel: lịch sử dịch vụ thú, xuatPOS, xacNhanQuyenGop, demTheoChiNhanh; chưa là implementation.

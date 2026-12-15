@@ -4,7 +4,7 @@ Tài liệu dành cho sinh viên đã biết cú pháp PHP cơ bản và muốn 
 
 **Mốc đọc source** ngày 13/12/2026, nhánh `BE/luong`, HEAD `7b16000`, cùng thay đổi có sẵn trong working tree trước khi tạo hướng dẫn. Git xác nhận nội dung đã commit bằng lịch sử tác giả và diff. Với file chưa commit, phạm vi được đối chiếu với bàn giao Lương và source, còn tác giả Git là **UNVERIFIED**. Kết quả thử lấy từ biên bản của các đợt trước, theo đúng môi trường được ghi.
 
-Các chương đọc source và thực hành đã cập nhật theo tên Backend hiện hành. Xem alias và kết quả kiểm thử tại [bàn giao đổi tên](integration/luong-naming-refactor.md).
+Tên runtime hiện hành dùng PascalCase tiếng Việt không dấu cho file/class nghiệp vụ, camelCase cho hàm và biến cục bộ nghiệp vụ, kebab-case cho file/action API. Giữ các thuật ngữ kỹ thuật như PDO, SKU, CSRF, Controller, kiểu và tên tham số đã công bố, khóa JSON, Session, SQL và tên từ thư viện. [Bàn giao chuẩn hóa và kiểm thử](integration/luong-review/backend-vietnamese-naming-post-merge.md).
 
 ## Mục lục
 
@@ -119,7 +119,6 @@ PawNest/
 ├── AGENTS.md  [NEW-LUONG] [SHARED] · Quy tắc chọn skill và phân công
 ├── app/
 │   ├── Controllers/
-│   │   ├── AuthController.php  · Alias đường dẫn PHP theo hợp đồng cũ
 │   │   ├── XacThucController.php  · Controller xác thực
 │   │   ├── DiaChiKhachHangController.php  [NEW-LUONG] [UNVERIFIED] · Controller DiaChiKhachHang
 │   │   ├── KhachHangController.php  [NEW-LUONG] [UNVERIFIED] · Controller KhachHang
@@ -128,7 +127,7 @@ PawNest/
 │   │   ├── SanPhamController.php  [NEW-LUONG] [UNVERIFIED] · Controller SanPham
 │   │   └── ThuCungController.php  [NEW-LUONG] [UNVERIFIED] · Controller ThuCung
 │   ├── Core/
-│   │   └── Auth.php  [NEW-LUONG] · Session, CSRF và guard
+│   │   └── XacThuc.php  [NEW-LUONG] · Session, CSRF và guard
 │   ├── Models/
 │   │   ├── DiaChiKhachHang.php  [NEW-LUONG] [UNVERIFIED] · Truy vấn PDO DiaChiKhachHang
 │   │   ├── KhachHang.php  [NEW-LUONG] [UNVERIFIED] · Truy vấn PDO KhachHang
@@ -321,10 +320,12 @@ PawNest/
 │   ├── integration/
 │   │   ├── decisions-11-12.md  [NEW-LUONG] [SHARED] [UNVERIFIED] · Tài liệu decisions-11-12
 │   │   ├── handover-checklist.md  [NEW-LUONG] [SHARED] · Tài liệu handover-checklist
-│   │   ├── luong-backend-skill-acceptance.md  [NEW-LUONG] [SHARED] · Tài liệu luong-backend-skill-acceptance
 │   │   ├── luong-review/
+│   │   │   ├── backend-vietnamese-naming-post-merge.md  · Chuẩn hóa tên và hồi quy
+│   │   │   ├── fullstack-post-merge-review.md  · Rà soát tích hợp fullstack
 │   │   │   ├── luong-auth-contract.md  [NEW-LUONG] [SHARED] · Tài liệu luong-auth-contract
 │   │   │   ├── luong-backend-review.md  [NEW-LUONG] [SHARED] · Tài liệu luong-backend-review
+│   │   │   ├── luong-backend-skill-acceptance.md  [NEW-LUONG] [SHARED] · Nghiệm thu Backend Skill
 │   │   │   ├── luong-integration-input.md  [NEW-LUONG] [SHARED] · Tài liệu luong-integration-input
 │   │   │   ├── luong-service-requirements.md  [NEW-LUONG] [SHARED] · Tài liệu luong-service-requirements
 │   │   │   ├── luong-shared-core-review.md  [NEW-LUONG] [SHARED] · Tài liệu luong-shared-core-review
@@ -413,13 +414,6 @@ PawNest/
 │       └── ux.js  [EXISTING] [FE] · Tài nguyên đối chiếu giao diện
 ├── public/
 │   ├── api/
-│   │   ├── auth.php  · Chuyển tiếp đến xac-thuc.php
-│   │   ├── addresses.php  · Chuyển tiếp đến dia-chi.php
-│   │   ├── pets.php  · Chuyển tiếp đến thu-cung.php
-│   │   ├── products.php  · Chuyển tiếp đến san-pham.php
-│   │   ├── customers.php  · Chuyển tiếp đến khach-hang.php
-│   │   ├── staff.php  · Chuyển tiếp đến nhan-vien.php
-│   │   ├── product-admin.php  · Chuyển tiếp đến quan-tri-san-pham.php
 │   │   ├── dia-chi.php  [NEW-LUONG] [UNVERIFIED] · Địa chỉ của khách
 │   │   ├── xac-thuc.php  [NEW-LUONG] [MODIFIED-LUONG] · Phiên, tài khoản và reset
 │   │   ├── khach-hang.php  [NEW-LUONG] [UNVERIFIED] · Khách tại quầy
@@ -510,7 +504,7 @@ PawNest/
 |---|---|
 | Điểm vào HTML và router | `public/index.php` đọc `trang`, chọn cấu hình trong `$danhSachTrang`, qua guard rồi nạp layout và View. |
 | API endpoint | Script `public/api/*.php` nhận HTTP trực tiếp. Kiểm action và method, đọc `php://input`, bắt lỗi, đặt status và `json_encode`. |
-| Core | `app/Core/Auth.php` bắt đầu phiên, xác định user, xác minh CSRF, kiểm đăng nhập, vai trò và phạm vi. |
+| Core | `app/Core/XacThuc.php` bắt đầu phiên, xác định user, xác minh CSRF, kiểm đăng nhập, vai trò và phạm vi. |
 | Controller | Kiểm dữ liệu theo action, kiểm quyền trên bản ghi, gọi Model/Service và điều phối transaction nếu chức năng cần. |
 | Model | Tạo statement, bind tham số, lấy bản ghi và trả dữ liệu đã chọn. Một số Model Auth sở hữu transaction nhiều bảng. |
 | Service | Tích hợp bên ngoài. `GuiMailDatLaiMatKhau.php` đọc cấu hình SMTP, tạo mail và gọi PHPMailer. |
@@ -521,16 +515,16 @@ PawNest/
 sequenceDiagram
     participant F as Frontend hoặc Postman
     participant A as public/api/dia-chi.php
-    participant H as app/Core/Auth.php
+    participant H as app/Core/XacThuc.php
     participant C as DiaChiKhachHangController.php
     participant M as DiaChiKhachHang.php
     participant P as Config/database.php
     participant D as MySQL
     F->>A: POST action=set-default và id
     A->>A: Kiểm action và method
-    A->>H: csrfToken() và checkCsrf()
+    A->>H: layCsrfToken() và kiemTraCsrf()
     A->>C: xuLyYeuCauDiaChi(action, queryId, body)
-    C->>H: requireRole cho VT01
+    C->>H: yeuCauVaiTro cho VT01
     H-->>C: Danh tính có Ma_KH
     C->>P: database() và beginTransaction()
     C->>M: khoaHoSoChuDiaChi() rồi timDiaChiCuaKhachHang()
@@ -542,7 +536,7 @@ sequenceDiagram
     A-->>F: HTTP 200 và JSON
 ```
 
-Ví dụ xuyên suốt là `POST /api/dia-chi.php?action=dat-mac-dinh&id=1` trong DB thử với địa chỉ thuộc user. `id` là mã địa chỉ, còn chủ sở hữu lấy từ `requireRole(['VT01'])`. Endpoint đọc query/body, Controller từ chối body có trường thừa, Model lọc đồng thời `Ma_KH` và `Ma_DC`. Nếu địa chỉ nằm ngoài phạm vi, Controller nhận `null` và ném `AuthError` 404. Nếu ghi thất bại, transaction rollback trước khi endpoint trả JSON. [Điểm vào địa chỉ](../public/api/dia-chi.php) · [Controller](../app/Controllers/DiaChiKhachHangController.php#L42) · [Model](../app/Models/DiaChiKhachHang.php)
+Ví dụ xuyên suốt là `POST /api/dia-chi.php?action=dat-mac-dinh&id=1` trong DB thử với địa chỉ thuộc user. `id` là mã địa chỉ, còn chủ sở hữu lấy từ `yeuCauVaiTro(['VT01'])`. Endpoint đọc query/body, Controller từ chối body có trường thừa, Model lọc đồng thời `Ma_KH` và `Ma_DC`. Nếu địa chỉ nằm ngoài phạm vi, Controller nhận `null` và ném `LoiXacThuc` 404. Nếu ghi thất bại, transaction rollback trước khi endpoint trả JSON. [Điểm vào địa chỉ](../public/api/dia-chi.php) · [Controller](../app/Controllers/DiaChiKhachHangController.php#L42) · [Model](../app/Models/DiaChiKhachHang.php)
 
 `require_once` nạp định nghĩa hàm một lần trong request. Nhiều API đi qua Controller rồi Core và Model, vì vậy cách này tránh định nghĩa lại hàm. `require` ở router/layout chạy file giao diện trong phạm vi biến hiện tại. `routes/web.php` trả một mảng khi được nạp thử. Composer autoload được Service mail nạp khi cần PHPMailer. Các hàm ứng dụng vẫn dùng include PHP tường minh, thể hiện bằng `require` hoặc `require_once` ở đầu mỗi file.
 
@@ -563,14 +557,14 @@ Cột trạng thái ghi commit thêm đường dẫn sớm nhất xác định �
 | 7 | [app/Controllers/KhachHangController.php](../app/Controllers/KhachHangController.php) · Working tree (untracked) | Khách vận hành | Kiểm quyền tra cứu/ghi khách tại quầy | xuLyYeuCauKhachHang, luuHoSoKhachTaiQuay | khach-hang.php | Khach_Hang, Tai_Khoan, Don_Hang, Dat_Lich | Thực thi phạm vi giao dịch từ DB |
 | 8 | [app/Controllers/NhanVienController.php](../app/Controllers/NhanVienController.php) · Working tree (untracked) | Nhân viên | Vai trò/phạm vi, cấp thông tin đăng nhập và điều chuyển | xuLyYeuCauNhanVien, doiVaiTroNhanVien, doiTrangThaiTaiKhoanNhanVien | nhan-vien.php | Tai_Khoan, Nhan_Vien, Chi_Nhanh, bảng công việc | Kiểm actor/đích trước khi ghi |
 | 9 | [app/Controllers/QuanTriSanPhamController.php](../app/Controllers/QuanTriSanPhamController.php) · Working tree (untracked) | Catalog quản trị | Điều phối danh mục, sản phẩm, SKU, transaction vòng đời | xuLyYeuCauQuanTriSanPham, luuDuLieuQuanTriSanPham, xuLyTrangThaiSanPhamHoacSku | quan-tri-san-pham.php | Danh mục, sản phẩm, SKU, kho, lịch sử bán | Bảo vệ quyền VT06 và các thao tác nhiều bảng |
-| 10 | [app/Controllers/SanPhamController.php](../app/Controllers/SanPhamController.php) · Working tree (untracked) | Catalog | Đọc công khai, kiểm query/sắp xếp | xuLyYeuCauCatalog, docMaDanhMucHoacSanPham, docPhanTrangSanPham | san-pham.php, QuanTriSanPhamController.php | Danh_Muc_San_Pham, San_Pham, Phien_Ban_SP | Nối các GET công khai với bộ lọc hợp lệ |
+| 10 | [app/Controllers/SanPhamController.php](../app/Controllers/SanPhamController.php) · Working tree (untracked) | Catalog | Đọc công khai, kiểm query/sắp xếp | xuLyYeuCauDanhMucSanPham, docMaDanhMucHoacSanPham, docPhanTrangSanPham | san-pham.php, QuanTriSanPhamController.php | Danh_Muc_San_Pham, San_Pham, Phien_Ban_SP | Nối các GET công khai với bộ lọc hợp lệ |
 | 11 | [app/Controllers/ThuCungController.php](../app/Controllers/ThuCungController.php) · Working tree (untracked) | Thú cưng | CRUD, xóa/ẩn, khôi phục theo lịch | xuLyYeuCauThuCung, kiemTraDuLieuThuCung | thu-cung.php | Thu_Cung, bảng lịch và phân công | Kiểm chủ và vòng đời trong một transaction |
-| 12 | [app/Core/Auth.php](../app/Core/Auth.php) · Commit `efeff01` | Auth | Cookie, CSRF, danh tính, vai trò và phạm vi | currentUser, requireRole, requireDataScope | API, Controller, public/index.php | Tai_Khoan, Vai_Tro, Khach_Hang, Nhan_Vien, Chi_Nhanh qua Model | Dùng chung một nguồn xác thực |
+| 12 | [app/Core/XacThuc.php](../app/Core/XacThuc.php) · Commit `efeff01` | Auth | Cookie, CSRF, danh tính, vai trò và phạm vi | nguoiDungHienTai, yeuCauVaiTro, kiemTraPhamViDuLieu | API, Controller, public/index.php | Tai_Khoan, Vai_Tro, Khach_Hang, Nhan_Vien, Chi_Nhanh qua Model | Dùng chung một nguồn xác thực |
 | 13 | [app/Models/DiaChiKhachHang.php](../app/Models/DiaChiKhachHang.php) · Working tree (untracked) | Địa chỉ | CRUD theo chủ và cờ mặc định | timDiaChiCuaKhachHang, khoaHoSoChuDiaChi, datDiaChiMacDinh | DiaChiKhachHangController.php | Dia_Chi_KH, Khach_Hang | Prepared SQL và DTO ổn định |
 | 14 | [app/Models/KhachHang.php](../app/Models/KhachHang.php) · Working tree (untracked) | Khách vận hành | Truy vấn phạm vi, phân trang, ghi hồ sơ | timHoSoKhachHang, danhSachKhachHang, themHoSoKhachTaiQuay | KhachHangController.php | Khach_Hang, Tai_Khoan, Don_Hang, Dat_Lich | Dùng lại điều kiện phạm vi SQL |
 | 15 | [app/Models/NhanVien.php](../app/Models/NhanVien.php) · Working tree (untracked) | Nhân viên | Đọc nhân viên, khóa, ghi hồ sơ, kiểm công việc | timHoSoNhanVien, nhanVienCoViecDangXuLy, chuyenChiNhanhNhanVien | NhanVienController.php | Nhan_Vien, Tai_Khoan, Chi_Nhanh, chứng từ/lịch/đơn | Mô tả dữ liệu mục tiêu tập trung |
 | 16 | [app/Models/SanPham.php](../app/Models/SanPham.php) · Working tree (untracked) | Catalog và quản trị | SQL công khai/nội bộ, lịch sử, tồn và biến thể | danhSachSanPhamCongKhai, timSanPhamTheoMa, timSkuSanPham, khoiTaoTonKhoSku | SanPhamController.php, QuanTriSanPhamController.php | Danh mục, sản phẩm, SKU, kho, đơn/trả, chứng từ | Dùng chung lookup theo PDO và bảo toàn lịch sử |
-| 17 | [app/Models/TaiKhoan.php](../app/Models/TaiKhoan.php) · Commit `efeff01` | Auth | Truy vấn tài khoản, stamp và cập nhật hồ sơ | timTaiKhoanTheoMa, taoTaiKhoanKhachHang, capNhatMatKhauKhiDatLai | Core/Auth.php, XacThucController.php, các Controller ghi nội bộ qua Auth Core | Tai_Khoan, Vai_Tro, Nhan_Vien, Khach_Hang, Chi_Nhanh | Giữ credential trong tầng dữ liệu |
+| 17 | [app/Models/TaiKhoan.php](../app/Models/TaiKhoan.php) · Commit `efeff01` | Auth | Truy vấn tài khoản, stamp và cập nhật hồ sơ | timTaiKhoanTheoMa, taoTaiKhoanKhachHang, capNhatMatKhauKhiDatLai | Core/XacThuc.php, XacThucController.php, các Controller ghi nội bộ qua Auth Core | Tai_Khoan, Vai_Tro, Nhan_Vien, Khach_Hang, Chi_Nhanh | Giữ credential trong tầng dữ liệu |
 | 18 | [app/Models/ThuCung.php](../app/Models/ThuCung.php) · Working tree (untracked) | Thú cưng | SQL theo Ma_KH, trạng thái lịch, khóa hàng | timThuCungCuaKhachHang, layTrangThaiLichDatCuaThuCung, capNhatTrangThaiThuCung | ThuCungController.php | Thu_Cung, Dat_Lich, CT_Dat_DV, PC_DV, CT_Dat_Phong, CT_TC_Dat_Phong | Giữ hợp đồng lookup cùng PDO với Minh |
 | 19 | [app/Services/GuiMailDatLaiMatKhau.php](../app/Services/GuiMailDatLaiMatKhau.php) · Working tree (untracked) | Email | Kiểm cấu hình, kết nối SMTP và dựng thư | taoMailerDatLaiMatKhau, ketNoiSmtpDatLaiMatKhau, guiEmailDatLaiMatKhau | XacThucController.php | — | Tách SMTP và HTML khỏi xác thực |
 | 20 | [composer.json](../composer.json) · Working tree (untracked) | Dependency | Khai báo platform và PHPMailer | — | Composer | — | Cài đúng dependency |
@@ -583,7 +577,7 @@ Cột trạng thái ghi commit thêm đường dẫn sớm nhất xác định �
 | 27 | [docs/frontend/frontend-skill-update-report.md](../docs/frontend/frontend-skill-update-report.md) · Commit `22d2254` | Bàn giao/Skill | Tài liệu frontend-skill-update-report | — | Nhóm dự án | — | Ghi nhận quy ước, bằng chứng hoặc đầu vào tích hợp |
 | 28 | [docs/integration/decisions-11-12.md](../docs/integration/decisions-11-12.md) · Working tree (untracked) | Nghiệp vụ | Ma trận A1–F12, schema đề xuất và nghiệm thu | — | BE/FE | Bảng theo từng quyết định | Theo dõi dependency, trạng thái và bàn giao |
 | 29 | [docs/integration/handover-checklist.md](../docs/integration/handover-checklist.md) · Commit `839d2ca` | Bàn giao/Skill | Tài liệu handover-checklist | — | Nhóm dự án | — | Ghi nhận quy ước, bằng chứng hoặc đầu vào tích hợp |
-| 30 | [docs/integration/luong-backend-skill-acceptance.md](../docs/integration/luong-backend-skill-acceptance.md) · Commit `22d2254` | Bàn giao/Skill | Tài liệu luong-backend-skill-acceptance | — | Nhóm dự án | — | Ghi nhận quy ước, bằng chứng hoặc đầu vào tích hợp |
+| 30 | [Nghiệm thu Backend Skill của Lương](integration/luong-review/luong-backend-skill-acceptance.md) · Commit `22d2254` | Bàn giao/Skill | Tài liệu luong-backend-skill-acceptance | — | Nhóm dự án | — | Ghi nhận quy ước, bằng chứng hoặc đầu vào tích hợp |
 | 31 | [docs/integration/luong-review/luong-auth-contract.md](../docs/integration/luong-review/luong-auth-contract.md) · Commit `839d2ca` | Bàn giao/Skill | Tài liệu luong-auth-contract | — | Nhóm dự án | — | Ghi nhận quy ước, bằng chứng hoặc đầu vào tích hợp |
 | 32 | [docs/integration/luong-review/luong-backend-review.md](../docs/integration/luong-review/luong-backend-review.md) · Commit `839d2ca` | Bàn giao/Skill | Tài liệu luong-backend-review | — | Nhóm dự án | — | Ghi nhận quy ước, bằng chứng hoặc đầu vào tích hợp |
 | 33 | [docs/integration/luong-review/luong-integration-input.md](../docs/integration/luong-review/luong-integration-input.md) · Commit `839d2ca` | Bàn giao/Skill | Tài liệu luong-integration-input | — | Nhóm dự án | — | Ghi nhận quy ước, bằng chứng hoặc đầu vào tích hợp |
@@ -602,7 +596,7 @@ Cột trạng thái ghi commit thêm đường dẫn sớm nhất xác định �
 | 46 | [public/api/khach-hang.php](../public/api/khach-hang.php) · Working tree (untracked) | customers | Kiểm action/method, parse body và trả JSON | xuLyYeuCauKhachHang (gọi ở KhachHangController.php) | Trình duyệt/Postman | Khach_Hang, Tai_Khoan, Don_Hang, Dat_Lich | Điểm vào HTTP tách khỏi View |
 | 47 | [public/api/thu-cung.php](../public/api/thu-cung.php) · Working tree (untracked) | pets | Kiểm action/method, parse body và trả JSON | xuLyYeuCauThuCung (gọi ở ThuCungController.php) | Trình duyệt/Postman | Thu_Cung, các bảng đặt lịch | Điểm vào HTTP tách khỏi View |
 | 48 | [public/api/quan-tri-san-pham.php](../public/api/quan-tri-san-pham.php) · Working tree (untracked) | product-admin | Kiểm action/method, parse body và trả JSON | xuLyYeuCauQuanTriSanPham (gọi ở QuanTriSanPhamController.php) | Trình duyệt/Postman | Danh mục, sản phẩm, SKU, kho và chứng từ | Điểm vào HTTP tách khỏi View |
-| 49 | [public/api/san-pham.php](../public/api/san-pham.php) · Working tree (untracked) | products | Kiểm action/method, parse body và trả JSON | xuLyYeuCauCatalog (gọi ở SanPhamController.php) | Trình duyệt/Postman | Danh_Muc_San_Pham, San_Pham, Phien_Ban_SP | Điểm vào HTTP tách khỏi View |
+| 49 | [public/api/san-pham.php](../public/api/san-pham.php) · Working tree (untracked) | products | Kiểm action/method, parse body và trả JSON | xuLyYeuCauDanhMucSanPham (gọi ở SanPhamController.php) | Trình duyệt/Postman | Danh_Muc_San_Pham, San_Pham, Phien_Ban_SP | Điểm vào HTTP tách khỏi View |
 | 50 | [public/api/nhan-vien.php](../public/api/nhan-vien.php) · Working tree (untracked) | staff | Kiểm action/method, parse body và trả JSON | xuLyYeuCauNhanVien (gọi ở NhanVienController.php) | Trình duyệt/Postman | Tai_Khoan, Nhan_Vien, Chi_Nhanh và bảng công việc | Điểm vào HTTP tách khỏi View |
 | 51 | [routes/web.php](../routes/web.php) · Commit `839d2ca` | Router | Bảng tra route trang tham chiếu | — | Tệp tham chiếu, PHP runtime chưa nạp | — | Tập trung bản đồ route trên giấy |
 
@@ -656,7 +650,7 @@ Bảng này dành cho file có trước phần việc của Lương. File Git x�
 
 | STT | Đường dẫn | Chức năng ban đầu | Nội dung thay đổi | Hàm hoặc điểm đổi | Lý do | Ảnh hưởng |
 |---|---|---|---|---|---|---|
-| 1 | [app/Views/layouts/KhungCuaHang.php](../app/Views/layouts/KhungCuaHang.php) | Layout HTML cửa hàng | Nhúng trạng thái FE và dữ liệu khởi tạo | csrfToken (lời gọi) | Bootstrap CSRF và UI theo trang | Chung.js, index.php, Auth |
+| 1 | [app/Views/layouts/KhungCuaHang.php](../app/Views/layouts/KhungCuaHang.php) | Layout HTML cửa hàng | Nhúng trạng thái FE và dữ liệu khởi tạo | layCsrfToken (lời gọi) | Bootstrap CSRF và UI theo trang | Chung.js, index.php, Auth |
 | 2 | [app/Views/TaiKhoan/HoSo/ChiTiet.php](../app/Views/TaiKhoan/HoSo/ChiTiet.php) | Màn hồ sơ | Hiển thị thông tin từ dữ liệu phiên | — | Dùng thông tin xác thực từ server | index.php và state trang |
 | 3 | [app/Views/XacThuc/DangKy.php](../app/Views/XacThuc/DangKy.php) | Màn tạo tài khoản | Điều chỉnh form/hiển thị phù hợp Auth bước đầu | — | Nối màn vào luồng server | XacThuc.js |
 | 4 | [app/Views/XacThuc/DangNhap.php](../app/Views/XacThuc/DangNhap.php) | Màn login | Điều chỉnh form/hiển thị phù hợp Auth bước đầu | — | Nối màn vào luồng server | XacThuc.js |
@@ -671,10 +665,10 @@ Bảng này dành cho file có trước phần việc của Lương. File Git x�
 | 13 | [database/08_Sample_Data_v3.sql](../database/08_Sample_Data_v3.sql) | Bộ SQL V3 dưới PawNest_SQL_v3/ | 839d2ca đổi đường dẫn R100 | — | Đặt SQL vào database/ | README, đường dẫn import, nội dung SQL giữ nguyên |
 | 14 | [database/09_Test_Cases.sql](../database/09_Test_Cases.sql) | Bộ SQL V3 dưới PawNest_SQL_v3/ | 839d2ca đổi đường dẫn R100 | — | Đặt SQL vào database/ | README, đường dẫn import, nội dung SQL giữ nguyên |
 | 15 | [database/README.txt](../database/README.txt) | Bộ SQL V3 dưới PawNest_SQL_v3/ | 839d2ca đổi đường dẫn R100 | — | Đặt SQL vào database/ | README, đường dẫn import, nội dung SQL giữ nguyên |
-| 16 | [public/index.php](../public/index.php) | Router/View với dữ liệu mẫu | efeff01 nối danh tính và guard tài khoản. Working tree kiểm route VanHanh theo vai trò nội bộ, Ma_NV và Ma_CN | currentUser, requireRole (lời gọi) | Chặn truy cập trực tiếp trước khi dựng HTML | Core/Auth.php, layout, View lỗi, FE bootstrap |
+| 16 | [public/index.php](../public/index.php) | Router/View với dữ liệu mẫu | efeff01 nối danh tính và guard tài khoản. Working tree kiểm route VanHanh theo vai trò nội bộ, Ma_NV và Ma_CN | nguoiDungHienTai, yeuCauVaiTro (lời gọi) | Chặn truy cập trực tiếp trước khi dựng HTML | Core/XacThuc.php, layout, View lỗi, FE bootstrap |
 | 17 | [public/js/Chung.js](../public/js/Chung.js) | State và helper trình duyệt | efeff01 bổ sung phiên/CSRF trong P.api và lấy trạng thái từ trang | P.api | Gọi HTTP cùng origin và tái dùng envelope | XacThuc.js và layout |
 | 18 | [public/js/TaiKhoan.js](../public/js/TaiKhoan.js) | Tương tác tài khoản và state | Bỏ thông báo gắn nhãn tài khoản mẫu trong efeff01 | — | Phù hợp với trạng thái tài khoản từ trang | Màn tài khoản |
-| 19 | [public/js/XacThuc.js](../public/js/XacThuc.js) | Tương tác màn đăng nhập/đăng ký | Nối form với API Auth trong efeff01 | P.api (lời gọi) | Dùng danh tính do server xác thực | auth.php, form Auth |
+| 19 | [public/js/XacThuc.js](../public/js/XacThuc.js) | Tương tác màn đăng nhập/đăng ký | Nối form với API Auth trong efeff01 | P.api (lời gọi) | Dùng danh tính do server xác thực | xac-thuc.php, form Auth |
 | 20 | [README.md](../README.md) | Giới thiệu đồ án | Thêm cấu hình local, setup, Auth, đường dẫn hướng dẫn và phối hợp nhóm | — | Đưa người mới đến đúng môi trường | Config, Auth, docs |
 
 ### Tiến trình của các file đã được thêm ở chương 4
@@ -686,7 +680,7 @@ Bảng này dành cho file có trước phần việc của Lương. File Git x�
 | Sửa lỗi và tương thích | Xác nhận mật khẩu, bind SQL, xử lý đổi session, TTL/quota, lỗi SMTP và UTF-8 được thể hiện trong bản hiện hành. Bằng chứng lịch sử kiểm thử nằm ở tài liệu Auth. Chi tiết thứ tự sửa giữa các lượt chưa commit là UNVERIFIED nếu chỉ nhìn Git. |
 | Quyết định A–F | Bổ sung các luồng nhân viên, khách tại quầy, vòng đời thú cưng, mặc định địa chỉ, CRUD Catalog và tồn SKU. Các thay đổi trên file chưa track được đối chiếu theo bàn giao và source, chưa có commit riêng. |
 
-`git diff` với HEAD trước hướng dẫn cho thấy bảy file tracked được sửa gồm `AuthController.php`, `TaiKhoan.php`, `auth.php`, `public/index.php`, `API.md`, `API_Auth.md` và `PhanQuyen.md`. `app/Core/Auth.php` có lịch sử chỉnh ở `839d2ca` và hiện sạch so với HEAD. [Nghiệm thu Auth](Auth_Operations.md) · [Quyết định 11–12/12](integration/decisions-11-12.md)
+Ở mốc khảo sát trước merge, diff ghi nhận các thay đổi cho Controller xác thực, Model tài khoản, adapter Auth, router và ba tài liệu API/quyền. Core còn mang tên `app/Core/Auth.php` ở mốc `839d2ca`. [Nghiệm thu Auth](Auth_Operations.md) · [Quyết định 11–12/12](integration/decisions-11-12.md)
 
 <a id="chuong-06"></a>
 
@@ -702,42 +696,42 @@ Nạp cấu hình local bằng require có điều kiện. Các Model gọi data
 |---|---|---|---|---|---|---|
 | [`database(): PDO`](../Config/database.php#L4) | — | `PDO` | PDO dùng lại trong request, charset utf8mb4, exception mode | PDO::__construct | Schema paw_nest | Mở kết nối khi gọi lần đầu |
 
-### [app/Core/Auth.php](../app/Core/Auth.php)
+### [app/Core/XacThuc.php](../app/Core/XacThuc.php)
 
-Nạp Models/TaiKhoan.php. Dùng từ index.php, API và Controller. AuthError kế thừa RuntimeException, dùng constructor kế thừa để giữ message và HTTP status. Không có property hoặc constructor riêng. Model trả DTO phiên. Session/CSRF ở chương 7.
+Nạp Models/TaiKhoan.php. Dùng từ index.php, API và Controller. LoiXacThuc kế thừa RuntimeException, dùng constructor kế thừa để giữ message và HTTP status. Không có property hoặc constructor riêng. Model trả DTO phiên. Session/CSRF ở chương 7.
 
 | Chữ ký và vị trí | Tham số | Trả về | Chức năng và điều kiện | Gọi tiếp | Bảng DB | Side effect |
 |---|---|---|---|---|---|---|
-| [`startAuthSession(): void`](../app/Core/Auth.php#L7) | — | `void` | Mở phiên cookie-only khi cần | session_name, session_start | — | Khởi tạo Session và cookie |
-| [`csrfToken(): string`](../app/Core/Auth.php#L22) | — | `string` | Lấy hoặc sinh CSRF từ random_bytes(32) | startAuthSession | — | Có thể ghi $_SESSION |
-| [`checkCsrf(): void`](../app/Core/Auth.php#L28) | — | `void` | So header với token của phiên, sai trả 403 | csrfToken, hash_equals | — | Có thể bootstrap token |
-| [`endAuthSession(): void`](../app/Core/Auth.php#L35) | — | `void` | Kết thúc phiên đang dùng | startAuthSession, setcookie, session_destroy | — | Xóa state và cookie phiên |
-| [`currentUser(): ?array`](../app/Core/Auth.php#L45) | — | `?array` | Đối chiếu account_id và stamp với DB | accountById gọi timTaiKhoanTheoMa, session_regenerate_id | Tai_Khoan, hồ sơ và vai trò | Xóa phiên lỗi và đổi mã phiên |
-| [`requireLogin(): array`](../app/Core/Auth.php#L59) | — | `array` | Trả DTO đối với phiên hợp lệ hoặc lỗi 401 | currentUser | Qua TaiKhoan | — |
-| [`requireRole(array $roles): array`](../app/Core/Auth.php#L64) | `$roles` | `array` | Thêm kiểm tra danh sách vai trò hoặc 403 | requireLogin | Qua TaiKhoan | — |
-| [`requireDataScope(?string $customerId, ?string $branchId): void`](../app/Core/Auth.php#L74) | `$customerId`, `$branchId` | `void` | So chủ hoặc CN lấy từ bản ghi, VT06 qua bước scope | requireLogin | Qua TaiKhoan | Dùng sau khi đã kiểm chức năng |
+| [`batDauPhienXacThuc(): void`](../app/Core/XacThuc.php#L7) | — | `void` | Mở phiên cookie-only khi cần | session_name, session_start | — | Khởi tạo Session và cookie |
+| [`layCsrfToken(): string`](../app/Core/XacThuc.php#L22) | — | `string` | Lấy hoặc sinh CSRF từ random_bytes(32) | batDauPhienXacThuc | — | Có thể ghi $_SESSION |
+| [`kiemTraCsrf(): void`](../app/Core/XacThuc.php#L28) | — | `void` | So header với token của phiên, sai trả 403 | layCsrfToken, hash_equals | — | Có thể bootstrap token |
+| [`ketThucPhienXacThuc(): void`](../app/Core/XacThuc.php#L35) | — | `void` | Kết thúc phiên đang dùng | batDauPhienXacThuc, setcookie, session_destroy | — | Xóa state và cookie phiên |
+| [`nguoiDungHienTai(): ?array`](../app/Core/XacThuc.php#L45) | — | `?array` | Đối chiếu account_id và stamp với DB | timTaiKhoanTheoMa, session_regenerate_id | Tai_Khoan, hồ sơ và vai trò | Xóa phiên lỗi và đổi mã phiên |
+| [`yeuCauDangNhap(): array`](../app/Core/XacThuc.php#L59) | — | `array` | Trả DTO đối với phiên hợp lệ hoặc lỗi 401 | nguoiDungHienTai | Qua TaiKhoan | — |
+| [`yeuCauVaiTro(array $roles): array`](../app/Core/XacThuc.php#L64) | `$roles` | `array` | Thêm kiểm tra danh sách vai trò hoặc 403 | yeuCauDangNhap | Qua TaiKhoan | — |
+| [`kiemTraPhamViDuLieu(?string $customerId, ?string $branchId): void`](../app/Core/XacThuc.php#L83) | `$customerId`, `$branchId` | `void` | So chủ hoặc CN lấy từ bản ghi, VT06 qua bước scope | yeuCauDangNhap | Qua TaiKhoan | Dùng sau khi đã kiểm chức năng |
 
 ### [app/Models/TaiKhoan.php](../app/Models/TaiKhoan.php)
 
-Nạp Config/database.php. Core/Auth.php, XacThucController.php và thao tác nội bộ dùng trực tiếp hoặc qua Core. ACCOUNT_STAMP_SQL, ACCOUNT_STAFF_JOIN và ACCOUNT_NEXT_REVISION_SQL gom logic SQL dùng lại. Lock/timestamp bảo vệ quyền nội bộ khi dữ liệu đổi. Các hàm credential là dữ liệu nội bộ, DTO timTaiKhoanTheoMa mới là dữ liệu được công khai. Lỗi unique 1062 được Controller chuyển 409.
+Nạp Config/database.php. Core/XacThuc.php, XacThucController.php và thao tác nội bộ dùng trực tiếp hoặc qua Core. SQL_DAU_XAC_THUC_TAI_KHOAN, SQL_LIEN_KET_TAI_KHOAN_NHAN_VIEN và SQL_PHIEN_BAN_TAI_KHOAN_KE_TIEP gom logic SQL dùng lại. Lock/timestamp bảo vệ quyền nội bộ khi dữ liệu đổi. Các hàm credential là dữ liệu nội bộ, DTO timTaiKhoanTheoMa mới là dữ liệu được công khai. Lỗi unique 1062 được Controller chuyển 409.
 
 | Chữ ký và vị trí | Tham số | Trả về | Chức năng và điều kiện | Gọi tiếp | Bảng DB | Side effect |
 |---|---|---|---|---|---|---|
-| [`timTaiKhoanTheoMa(string $id, string $credentialStamp, bool $lock = false): ?array`](../app/Models/TaiKhoan.php#L12) | `$id`, `$credentialStamp`, `$lock` | `?array` | Chỉ đọc DTO của account hợp lệ theo stamp, hỗ trợ khóa | database, ACCOUNT_STAMP_SQL | Tai_Khoan, Vai_Tro, Khach_Hang, Nhan_Vien, Chi_Nhanh | Có thể khóa t và n |
+| [`timTaiKhoanTheoMa(string $id, string $credentialStamp, bool $lock = false): ?array`](../app/Models/TaiKhoan.php#L12) | `$id`, `$credentialStamp`, `$lock` | `?array` | Chỉ đọc DTO của account hợp lệ theo stamp, hỗ trợ khóa | database, SQL_DAU_XAC_THUC_TAI_KHOAN | Tai_Khoan, Vai_Tro, Khach_Hang, Nhan_Vien, Chi_Nhanh | Có thể khóa t và n |
 | [`timThongTinDangNhap(string $identifier, bool $isEmail): ?array`](../app/Models/TaiKhoan.php#L26) | `$identifier`, `$isEmail` | `?array` | Tìm email/SĐT để kiểm mật khẩu | database | Tai_Khoan, Nhan_Vien | Kết quả nội bộ chứa hash và stamp |
 | [`timTaiKhoanDuDieuKienDatLaiMatKhau(string $identifier, bool $byEmail): ?array`](../app/Models/TaiKhoan.php#L35) | `$identifier`, `$byEmail` | `?array` | Đọc credential cho tài khoản đang hoạt động, theo email hoặc ID | database | Tai_Khoan, Nhan_Vien | Kết quả nội bộ chứa hash và stamp |
 | [`capNhatMatKhauKhiDatLai(array $account, string $newHash, int $expiresAt): bool`](../app/Models/TaiKhoan.php#L45) | `$account`, `$newHash`, `$expiresAt` | `bool` | Đổi hash khi token còn hạn và DB vẫn trùng email/hash/stamp | PDO::prepare, rowCount | Tai_Khoan, Nhan_Vien | UPDATE có điều kiện |
 | [`capNhatMatKhauTaiKhoan(string $id, string $oldHash, string $newHash, string $credentialStamp): bool`](../app/Models/TaiKhoan.php#L57) | `$id`, `$oldHash`, `$newHash`, `$credentialStamp` | `bool` | Đổi hash khi mật khẩu cũ và stamp vẫn khớp | PDO::prepare, rowCount | Tai_Khoan, Nhan_Vien | UPDATE có điều kiện |
 | [`capNhatHoSoKhachHang(string $maTK, string $maKH, string $credentialStamp, string $name, string $email, string $phone): ?array`](../app/Models/TaiKhoan.php#L66) | `$maTK`, `$maKH`, `$credentialStamp`, `$name`, `$email`, `$phone` | `?array` | Khóa cặp TK/KH rồi đồng bộ ba trường liên hệ | database, timTaiKhoanTheoMa | Tai_Khoan, Khach_Hang | Sở hữu transaction |
 | [`themTaiKhoan(string $role, string $name, string $email, string $phone, string $hash): string`](../app/Models/TaiKhoan.php#L105) | `$role`, `$name`, `$email`, `$phone`, `$hash` | `string` | Tạo Ma_TK và INSERT account với hash caller đưa vào | random_bytes, database | Tai_Khoan | Tham gia transaction caller |
-| [`capNhatLienHeTaiKhoanNhanVien(string $id, string $name, string $email, string $phone): void`](../app/Models/TaiKhoan.php#L114) | `$id`, `$name`, `$email`, `$phone` | `void` | Đổi liên hệ và tăng revision ở Ngay_Cap_Nhat | database, ACCOUNT_NEXT_REVISION_SQL | Tai_Khoan | Ghi tài khoản |
+| [`capNhatLienHeTaiKhoanNhanVien(string $id, string $name, string $email, string $phone): void`](../app/Models/TaiKhoan.php#L114) | `$id`, `$name`, `$email`, `$phone` | `void` | Đổi liên hệ và tăng revision ở Ngay_Cap_Nhat | database, SQL_PHIEN_BAN_TAI_KHOAN_KE_TIEP | Tai_Khoan | Ghi tài khoản |
 | [`capNhatLienHeCaNhanNhanVien(string $id, string $stamp, string $name, string $email, string $phone): ?array`](../app/Models/TaiKhoan.php#L121) | `$id`, `$stamp`, `$name`, `$email`, `$phone` | `?array` | Kiểm stamp dưới khóa và lấy DTO/stamp mới | timTaiKhoanTheoMa, capNhatLienHeTaiKhoanNhanVien, timTaiKhoanDuDieuKienDatLaiMatKhau | Tai_Khoan, Nhan_Vien | Sở hữu transaction |
 | [`capNhatQuyenTaiKhoanNhanVien(string $id, ?string $role, ?string $status): void`](../app/Models/TaiKhoan.php#L147) | `$id`, `$role`, `$status` | `void` | Đổi role/status nếu có, luôn tăng revision | database | Tai_Khoan | Ghi tài khoản và ảnh hưởng phiên |
 | [`taoTaiKhoanKhachHang(string $name, string $email, string $phone, string $hash): array`](../app/Models/TaiKhoan.php#L154) | `$name`, `$email`, `$phone`, `$hash` | `array` | Tạo cặp tài khoản/hồ sơ khách cùng nhau | themTaiKhoan, database | Tai_Khoan, Khach_Hang | Sở hữu transaction |
 
 ### [app/Controllers/XacThucController.php](../app/Controllers/XacThucController.php)
 
-Nạp Core/Auth.php và Services/GuiMailDatLaiMatKhau.php. xac-thuc.php gọi trực tiếp. Nhân viên và khách tại quầy dùng lại helper. Hai hằng PASSWORD_RESET_TTL và PASSWORD_RESET_PURPOSE khóa mục đích và thời hạn token. Controller dùng AuthError cho 400, 401, 403, 409, 503. Register, login, profile và reset có ví dụ ở chương 8.
+Nạp Core/XacThuc.php và Services/GuiMailDatLaiMatKhau.php. xac-thuc.php gọi trực tiếp. Nhân viên và khách tại quầy dùng lại helper. Hai hằng THOI_HAN_DAT_LAI_MAT_KHAU và MUC_DICH_DAT_LAI_MAT_KHAU khóa mục đích và thời hạn token. Controller dùng LoiXacThuc cho 400, 401, 403, 409, 503. Register, login, profile và reset có ví dụ ở chương 8.
 
 | Chữ ký và vị trí | Tham số | Trả về | Chức năng và điều kiện | Gọi tiếp | Bảng DB | Side effect |
 |---|---|---|---|---|---|---|
@@ -747,7 +741,7 @@ Nạp Core/Auth.php và Services/GuiMailDatLaiMatKhau.php. xac-thuc.php gọi tr
 | [`xacNhanMatKhau(array $body): string`](../app/Controllers/XacThucController.php#L27) | `$body` | `string` | Kiểm xác nhận, độ dài 6 ký tự đến 72 byte và NUL | layTruongXacThuc | — | 400 với input sai |
 | [`dangKyTaiKhoan(array $body): array`](../app/Controllers/XacThucController.php#L39) | `$body` | `array` | Validate rồi tạo khách VT01 | layTruongXacThuc, xacNhanMatKhau, taoTaiKhoanKhachHang | Tai_Khoan, Khach_Hang | 201 qua endpoint, 409 khi trùng |
 | [`dangNhapTaiKhoan(array $body): array`](../app/Controllers/XacThucController.php#L58) | `$body` | `array` | Ưu tiên identifier và dùng email legacy khi thiếu. Xác minh hash và trạng thái | timThongTinDangNhap, password_verify, timTaiKhoanTheoMa | Tai_Khoan và liên kết | Đổi session ID, lưu stamp |
-| [`capNhatHoSoCaNhan(array $body): array`](../app/Controllers/XacThucController.php#L86) | `$body` | `array` | Chỉ nhận name/email/phone của phiên sáu vai trò | requireLogin, capNhatHoSoKhachHang, capNhatLienHeCaNhanNhanVien | Tai_Khoan, Khach_Hang hoặc Nhan_Vien | Ghi liên hệ, cập nhật stamp phiên nhân viên |
+| [`capNhatHoSoCaNhan(array $body): array`](../app/Controllers/XacThucController.php#L86) | `$body` | `array` | Chỉ nhận name/email/phone của phiên sáu vai trò | yeuCauDangNhap, capNhatHoSoKhachHang, capNhatLienHeCaNhanNhanVien | Tai_Khoan, Khach_Hang hoặc Nhan_Vien | Ghi liên hệ, cập nhật stamp phiên nhân viên |
 | [`doiMatKhauCaNhan(array $body): void`](../app/Controllers/XacThucController.php#L125) | `$body` | `void` | Xác minh mật khẩu cũ và ghi hash mới với điều kiện stamp | timTaiKhoanDuDieuKienDatLaiMatKhau, password_verify, capNhatMatKhauTaiKhoan | Tai_Khoan | Phiên/token cũ mất hiệu lực, endpoint đóng phiên |
 | [`layKhoaDatLaiMatKhau(): string`](../app/Controllers/XacThucController.php#L150) | — | `string` | Đọc 64 ký tự hex từ cấu hình | hex2bin | — | 503 khi thiếu hoặc sai |
 | [`kyTokenDatLaiMatKhau(string $payload, array $account, string $key): string`](../app/Controllers/XacThucController.php#L159) | `$payload`, `$account`, `$key` | `string` | Ký payload, email, hash, thêm stamp cho nội bộ | hash_hmac | Thông tin account từ Model | — |
@@ -758,27 +752,27 @@ Nạp Core/Auth.php và Services/GuiMailDatLaiMatKhau.php. xac-thuc.php gọi tr
 
 ### [app/Services/GuiMailDatLaiMatKhau.php](../app/Services/GuiMailDatLaiMatKhau.php)
 
-Import PHPMailer, SMTP và alias MailException. taoMailerDatLaiMatKhau() nạp vendor/autoload.php có điều kiện. AuthController gọi cả ba hàm. Không có truy vấn DB hoặc transaction trong Service. PHPMailer có property cấu hình Host, Port, SMTPSecure, SMTPAuth, Timeout, CharSet, Body và AltBody. Code cấu hình STARTTLS, tắt SMTP debug và đổi lỗi mail sang AuthError 503. Ví dụ qua forgot-password hoặc staff create delivery=email.
+Import PHPMailer, SMTP và alias MailException. taoMailerDatLaiMatKhau() nạp vendor/autoload.php có điều kiện. XacThucController gọi cả ba hàm. Không có truy vấn DB hoặc transaction trong Service. PHPMailer có property cấu hình Host, Port, SMTPSecure, SMTPAuth, Timeout, CharSet, Body và AltBody. Code cấu hình STARTTLS, tắt SMTP debug và đổi lỗi mail sang LoiXacThuc 503. Ví dụ qua `quen-mat-khau` hoặc action `them` của nhân viên với `delivery=email`.
 
 | Chữ ký và vị trí | Tham số | Trả về | Chức năng và điều kiện | Gọi tiếp | Bảng DB | Side effect |
 |---|---|---|---|---|---|---|
 | [`taoMailerDatLaiMatKhau(): PHPMailer`](../app/Services/GuiMailDatLaiMatKhau.php#L8) | — | `PHPMailer` | Kiểm env và tạo PHPMailer để gửi SMTP STARTTLS | vendor/autoload.php, PHPMailer | — | Nạp thư viện khi cần, 503 nếu thiếu cấu hình |
-| [`ketNoiSmtpDatLaiMatKhau(PHPMailer $mailer): void`](../app/Services/GuiMailDatLaiMatKhau.php#L49) | `$mailer` | `void` | Mở kết nối SMTP và xử lý lỗi TLS/relay | PHPMailer::smtpConnect | — | I/O mạng, lỗi chuyển AuthError 503 |
+| [`ketNoiSmtpDatLaiMatKhau(PHPMailer $mailer): void`](../app/Services/GuiMailDatLaiMatKhau.php#L49) | `$mailer` | `void` | Mở kết nối SMTP và xử lý lỗi TLS/relay | PHPMailer::smtpConnect | — | I/O mạng, lỗi chuyển LoiXacThuc 503 |
 | [`guiEmailDatLaiMatKhau(PHPMailer $mailer, string $recipient, string $link): void`](../app/Services/GuiMailDatLaiMatKhau.php#L61) | `$mailer`, `$recipient`, `$link` | `void` | Khai báo người nhận, HTML escaped, AltBody và gửi | htmlspecialchars, PHPMailer::send | — | I/O SMTP |
 
 ### [app/Controllers/DiaChiKhachHangController.php](../app/Controllers/DiaChiKhachHangController.php)
 
-Nạp Core/Auth.php và Models/DiaChiKhachHang.php. dia-chi.php gọi. Lấy Ma_KH từ Session. Địa chỉ ngoài chủ là 404. Body theo kiemTraDuLieuDiaChi(). Các POST chạy READ COMMITTED và khóa Khach_Hang trước. Ví dụ set-default ở chương 3.
+Nạp Core/XacThuc.php và Models/DiaChiKhachHang.php. dia-chi.php gọi. Lấy Ma_KH từ Session. Địa chỉ ngoài chủ là 404. Body theo kiemTraDuLieuDiaChi(). Các POST chạy READ COMMITTED và khóa Khach_Hang trước. Ví dụ set-default ở chương 3.
 
 | Chữ ký và vị trí | Tham số | Trả về | Chức năng và điều kiện | Gọi tiếp | Bảng DB | Side effect |
 |---|---|---|---|---|---|---|
 | [`docMaDiaChi(mixed $id): string`](../app/Controllers/DiaChiKhachHangController.php#L6) | `$id` | `string` | Kiểm chuỗi số tới giới hạn BIGINT UNSIGNED | preg_match, strcmp | — | 400 nếu ID sai |
 | [`kiemTraDuLieuDiaChi(array $body): array`](../app/Controllers/DiaChiKhachHangController.php#L15) | `$body` | `array` | Kiểm trường bắt buộc, tối đa, SĐT, loại địa chỉ | mb_strlen | — | 400 nếu sai hoặc có trường ngoài hợp đồng |
-| [`xuLyYeuCauDiaChi(string $action, mixed $queryId, array $body): ?array`](../app/Controllers/DiaChiKhachHangController.php#L42) | `$action`, `$queryId`, `$body` | `?array` | Kiểm VT01 và chủ. Điều phối CRUD/đặt mặc định | requireRole, khoaHoSoChuDiaChi, timDiaChiCuaKhachHang, datDiaChiMacDinh | Dia_Chi_KH, Khach_Hang | Transaction READ COMMITTED với ghi |
+| [`xuLyYeuCauDiaChi(string $action, mixed $queryId, array $body): ?array`](../app/Controllers/DiaChiKhachHangController.php#L42) | `$action`, `$queryId`, `$body` | `?array` | Kiểm VT01 và chủ. Điều phối CRUD/đặt mặc định | yeuCauVaiTro, khoaHoSoChuDiaChi, timDiaChiCuaKhachHang, datDiaChiMacDinh | Dia_Chi_KH, Khach_Hang | Transaction READ COMMITTED với ghi |
 
 ### [app/Models/DiaChiKhachHang.php](../app/Models/DiaChiKhachHang.php)
 
-Nạp Config/database.php. Controller địa chỉ gọi. CUSTOMER_ADDRESS_COLUMNS đặt hình dạng DTO. Xuất Ma_DC dạng string tránh mất chính xác. Model tham gia transaction của Controller.
+Nạp Config/database.php. Controller địa chỉ gọi. COT_DIA_CHI_KHACH_HANG đặt hình dạng DTO. Xuất Ma_DC dạng string tránh mất chính xác. Model tham gia transaction của Controller.
 
 | Chữ ký và vị trí | Tham số | Trả về | Chức năng và điều kiện | Gọi tiếp | Bảng DB | Side effect |
 |---|---|---|---|---|---|---|
@@ -794,13 +788,13 @@ Nạp Config/database.php. Controller địa chỉ gọi. CUSTOMER_ADDRESS_COLUM
 
 ### [app/Controllers/ThuCungController.php](../app/Controllers/ThuCungController.php)
 
-Nạp Core/Auth.php và Models/ThuCung.php. thu-cung.php gọi. VT01, ID của chủ. POST có transaction. Chặn hồ sơ hoạt động có lịch mở bằng 409, quản lý ẩn/xóa/khôi phục và trả DTO hoặc null. Ví dụ chương 8.
+Nạp Core/XacThuc.php và Models/ThuCung.php. thu-cung.php gọi. VT01, ID của chủ. POST có transaction. Chặn hồ sơ hoạt động có lịch mở bằng 409, quản lý ẩn/xóa/khôi phục và trả DTO hoặc null. Ví dụ chương 8.
 
 | Chữ ký và vị trí | Tham số | Trả về | Chức năng và điều kiện | Gọi tiếp | Bảng DB | Side effect |
 |---|---|---|---|---|---|---|
 | [`docMaThuCung(mixed $id): string`](../app/Controllers/ThuCungController.php#L6) | `$id` | `string` | Kiểm ID thú cưng 1–20 ký tự | preg_match | — | 400 nếu sai |
 | [`kiemTraDuLieuThuCung(array $body, bool $creating): array`](../app/Controllers/ThuCungController.php#L14) | `$body`, `$creating` | `array` | Map input sang cột đã cho phép, kiểm loài, ngày, cân nặng | mb_strlen, checkdate | — | 400 khi sai |
-| [`xuLyYeuCauThuCung(string $action, mixed $queryId, array $body): ?array`](../app/Controllers/ThuCungController.php#L74) | `$action`, `$queryId`, `$body` | `?array` | CRUD theo chủ và quyết định xóa/ẩn/khôi phục | requireRole, timThuCungCuaKhachHang, layTrangThaiLichDatCuaThuCung | Thu_Cung và lịch/phân công | Transaction khi ghi |
+| [`xuLyYeuCauThuCung(string $action, mixed $queryId, array $body): ?array`](../app/Controllers/ThuCungController.php#L74) | `$action`, `$queryId`, `$body` | `?array` | CRUD theo chủ và quyết định xóa/ẩn/khôi phục | yeuCauVaiTro, timThuCungCuaKhachHang, layTrangThaiLichDatCuaThuCung | Thu_Cung và lịch/phân công | Transaction khi ghi |
 
 ### [app/Models/ThuCung.php](../app/Models/ThuCung.php)
 
@@ -809,23 +803,23 @@ Nạp Config/database.php. Controller thú cưng gọi. timThuCungCuaKhachHang(.
 | Chữ ký và vị trí | Tham số | Trả về | Chức năng và điều kiện | Gọi tiếp | Bảng DB | Side effect |
 |---|---|---|---|---|---|---|
 | [`chuanHoaDuLieuThuCung(array $row): array`](../app/Models/ThuCung.php#L22) | `$row` | `array` | Giữ decimal cân nặng dạng chuỗi và cờ boolean | Ép kiểu PHP | — | — |
-| [`danhSachThuCungCuaKhachHang(string $maKH, bool $active = true): array`](../app/Models/ThuCung.php#L29) | `$maKH`, `$active` | `array` | Danh sách hoạt động hoặc danh sách ẩn đủ khôi phục | CUSTOMER_PET_OPEN_BOOKING, chuanHoaDuLieuThuCung | Thu_Cung và lịch | — |
+| [`danhSachThuCungCuaKhachHang(string $maKH, bool $active = true): array`](../app/Models/ThuCung.php#L29) | `$maKH`, `$active` | `array` | Danh sách hoạt động hoặc danh sách ẩn đủ khôi phục | DIEU_KIEN_THU_CUNG_CO_LICH_MO, chuanHoaDuLieuThuCung | Thu_Cung và lịch | — |
 | [`timThuCungCuaKhachHang(string $maKH, string $maTC, bool $lock = false): ?array`](../app/Models/ThuCung.php#L38) | `$maKH`, `$maTC`, `$lock` | `?array` | Tìm thú theo chủ, có thể khóa trước khi ghi lịch | database, chuanHoaDuLieuThuCung | Thu_Cung | FOR UPDATE khi lock=true |
 | [`themThuCungCuaKhachHang(string $maKH, array $fields): string`](../app/Models/ThuCung.php#L47) | `$maKH`, `$fields` | `string` | Sinh Ma_TC và tạo hồ sơ | random_bytes, database | Thu_Cung | INSERT |
-| [`capNhatThuCungCuaKhachHang(string $maKH, string $maTC, array $fields): void`](../app/Models/ThuCung.php#L58) | `$maKH`, `$maTC`, `$fields` | `void` | Chỉ cập nhật cột được phép và thú còn hoạt động | CUSTOMER_PET_EDITABLE_COLUMNS, execute | Thu_Cung | UPDATE |
-| [`layTrangThaiLichDatCuaThuCung(string $maTC): array`](../app/Models/ThuCung.php#L67) | `$maTC` | `array` | Phân biệt đã có lịch và còn lịch/công việc mở | CUSTOMER_PET_OPEN_BOOKING | Thu_Cung, CT_Dat_DV, PC_DV, CT_TC_Dat_Phong, CT_Dat_Phong, Dat_Lich | Caller gọi sau khóa thú |
+| [`capNhatThuCungCuaKhachHang(string $maKH, string $maTC, array $fields): void`](../app/Models/ThuCung.php#L58) | `$maKH`, `$maTC`, `$fields` | `void` | Chỉ cập nhật cột được phép và thú còn hoạt động | COT_THU_CUNG_DUOC_SUA, execute | Thu_Cung | UPDATE |
+| [`layTrangThaiLichDatCuaThuCung(string $maTC): array`](../app/Models/ThuCung.php#L67) | `$maTC` | `array` | Phân biệt đã có lịch và còn lịch/công việc mở | DIEU_KIEN_THU_CUNG_CO_LICH_MO | Thu_Cung, CT_Dat_DV, PC_DV, CT_TC_Dat_Phong, CT_Dat_Phong, Dat_Lich | Caller gọi sau khóa thú |
 | [`capNhatTrangThaiThuCung(string $maKH, string $maTC, bool $active): void`](../app/Models/ThuCung.php#L77) | `$maKH`, `$maTC`, `$active` | `void` | Đổi cờ hoạt động theo chủ | PDO::execute | Thu_Cung | Ẩn/khôi phục, giữ khóa ngoại lịch |
 | [`xoaThuCungCuaKhachHang(string $maKH, string $maTC): void`](../app/Models/ThuCung.php#L83) | `$maKH`, `$maTC` | `void` | Xóa hàng thú không có lịch | PDO::execute | Thu_Cung | DELETE trong transaction |
 
 ### [app/Controllers/SanPhamController.php](../app/Controllers/SanPhamController.php)
 
-Nạp Core/Auth.php và Models/SanPham.php. san-pham.php gọi. Controller quản trị nạp để tái sử dụng helper và Model. GET công khai. Lọc input theo action, trả 400 với query/thứ tự lỗi, 404 nếu mã sản phẩm không có kết quả đủ điều kiện. Ví dụ san-pham.php?action=danh-sach&price=mid.
+Nạp Core/XacThuc.php và Models/SanPham.php. san-pham.php gọi. Controller quản trị nạp để tái sử dụng helper và Model. GET công khai. Lọc input theo action, trả 400 với query/thứ tự lỗi, 404 nếu mã sản phẩm không có kết quả đủ điều kiện. Ví dụ san-pham.php?action=danh-sach&price=mid.
 
 | Chữ ký và vị trí | Tham số | Trả về | Chức năng và điều kiện | Gọi tiếp | Bảng DB | Side effect |
 |---|---|---|---|---|---|---|
 | [`docMaDanhMucHoacSanPham(mixed $id, string $parameter): string`](../app/Controllers/SanPhamController.php#L6) | `$id`, `$parameter` | `string` | Kiểm ID tối đa 20 ký tự | preg_match | — | 400 nếu sai |
 | [`docPhanTrangSanPham(mixed $value, string $parameter, int $max): int`](../app/Controllers/SanPhamController.php#L14) | `$value`, `$parameter`, `$max` | `int` | Kiểm page/page_size | preg_match | — | 400 nếu sai |
-| [`xuLyYeuCauCatalog(string $action, array $query): array`](../app/Controllers/SanPhamController.php#L22) | `$action`, `$query` | `array` | Chọn nhánh categories/list/detail và kiểm query | danhSachDanhMucCongKhai, danhSachSanPhamCongKhai, chiTietSanPhamCongKhai | Danh mục, SP, SKU | Chỉ đọc |
+| [`xuLyYeuCauDanhMucSanPham(string $action, array $query): array`](../app/Controllers/SanPhamController.php#L22) | `$action`, `$query` | `array` | Chọn nhánh categories/list/detail và kiểm query | danhSachDanhMucCongKhai, danhSachSanPhamCongKhai, chiTietSanPhamCongKhai | Danh mục, SP, SKU | Chỉ đọc |
 
 ### [app/Models/SanPham.php](../app/Models/SanPham.php)
 
@@ -833,17 +827,17 @@ Nạp Config/database.php. Hai Controller Catalog công khai và quản trị g�
 
 | Chữ ký và vị trí | Tham số | Trả về | Chức năng và điều kiện | Gọi tiếp | Bảng DB | Side effect |
 |---|---|---|---|---|---|---|
-| [`danhSachDanhMucCongKhai(): array`](../app/Models/SanPham.php#L19) | — | `array` | Đếm sản phẩm bán được theo danh mục | CATALOG_SELLABLE_PRODUCT, prepare | Danh_Muc_San_Pham, San_Pham, Phien_Ban_SP | — |
-| [`danhSachSanPhamCongKhai(?string $categoryId, string $keyword, ?string $price, string $sort, int $page, int $pageSize): array`](../app/Models/SanPham.php#L29) | `$categoryId`, `$keyword`, `$price`, `$sort`, `$page`, `$pageSize` | `array` | Filter giá/từ khóa/danh mục, sắp xếp và phân trang | CATALOG_SORT, CATALOG_PRICE, bindValue | Danh_Muc_San_Pham, San_Pham, Phien_Ban_SP | — |
-| [`chiTietSanPhamCongKhai(string $maSP): ?array`](../app/Models/SanPham.php#L82) | `$maSP` | `?array` | Trả chi tiết sản phẩm bán được và SKU hoạt động | CATALOG_ACTIVE_SKU_JOIN, prepare | Danh_Muc_San_Pham, San_Pham, Phien_Ban_SP | — |
-| [`danhSachDanhMucQuanTri(): array`](../app/Models/SanPham.php#L119) | — | `array` | Trả danh mục gồm cột nội bộ và số SP | PRODUCT_CATEGORY_COLUMNS, database | Danh_Muc_San_Pham, San_Pham | — |
-| [`timDanhMucTheoMa(string $id, bool $lock = false): ?array`](../app/Models/SanPham.php#L127) | `$id`, `$lock` | `?array` | Đọc một danh mục, khóa khi được yêu cầu | PRODUCT_CATEGORY_COLUMNS, fetch | Danh_Muc_San_Pham, San_Pham | Có thể khóa |
-| [`danhSachSanPhamQuanTri(array $filters, int $page, int $size): array`](../app/Models/SanPham.php#L135) | `$filters`, `$page`, `$size` | `array` | Tra danh sách cả mục đã ngừng và chưa có SKU | CTE, MANAGED_PRODUCT_SORT, bindValue | Danh_Muc_San_Pham, San_Pham, Phien_Ban_SP | — |
+| [`danhSachDanhMucCongKhai(): array`](../app/Models/SanPham.php#L19) | — | `array` | Đếm sản phẩm bán được theo danh mục | DIEU_KIEN_SAN_PHAM_DUOC_BAN, prepare | Danh_Muc_San_Pham, San_Pham, Phien_Ban_SP | — |
+| [`danhSachSanPhamCongKhai(?string $categoryId, string $keyword, ?string $price, string $sort, int $page, int $pageSize): array`](../app/Models/SanPham.php#L29) | `$categoryId`, `$keyword`, `$price`, `$sort`, `$page`, `$pageSize` | `array` | Filter giá/từ khóa/danh mục, sắp xếp và phân trang | SAP_XEP_SAN_PHAM_CONG_KHAI, LOC_GIA_SAN_PHAM_CONG_KHAI, bindValue | Danh_Muc_San_Pham, San_Pham, Phien_Ban_SP | — |
+| [`chiTietSanPhamCongKhai(string $maSP): ?array`](../app/Models/SanPham.php#L82) | `$maSP` | `?array` | Trả chi tiết sản phẩm bán được và SKU hoạt động | SQL_LIEN_KET_SKU_HOAT_DONG, prepare | Danh_Muc_San_Pham, San_Pham, Phien_Ban_SP | — |
+| [`danhSachDanhMucQuanTri(): array`](../app/Models/SanPham.php#L119) | — | `array` | Trả danh mục gồm cột nội bộ và số SP | COT_DANH_MUC_SAN_PHAM, database | Danh_Muc_San_Pham, San_Pham | — |
+| [`timDanhMucTheoMa(string $id, bool $lock = false): ?array`](../app/Models/SanPham.php#L127) | `$id`, `$lock` | `?array` | Đọc một danh mục, khóa khi được yêu cầu | COT_DANH_MUC_SAN_PHAM, fetch | Danh_Muc_San_Pham, San_Pham | Có thể khóa |
+| [`danhSachSanPhamQuanTri(array $filters, int $page, int $size): array`](../app/Models/SanPham.php#L135) | `$filters`, `$page`, `$size` | `array` | Tra danh sách cả mục đã ngừng và chưa có SKU | CTE, SAP_XEP_SAN_PHAM_QUAN_TRI, bindValue | Danh_Muc_San_Pham, San_Pham, Phien_Ban_SP | — |
 | [`timSanPhamTheoMa(PDO $pdo, string $id, bool $lock = false): ?array`](../app/Models/SanPham.php#L180) | `$pdo`, `$id`, `$lock` | `?array` | Đọc chi tiết SP qua PDO caller, tùy chọn khóa p | PDO::prepare | San_Pham, Danh_Muc_San_Pham | Có thể khóa SP |
-| [`timSkuSanPham(PDO $pdo, string $id, bool $lock = false): ?array`](../app/Models/SanPham.php#L189) | `$pdo`, `$id`, `$lock` | `?array` | Đọc SKU kèm trạng thái và loại SP cha | SKU_READ_COLUMNS, PDO::prepare | Phien_Ban_SP, San_Pham | Có thể khóa SKU và cha |
-| [`danhSachSkuCuaSanPham(PDO $pdo, string $id, bool $lock = false): array`](../app/Models/SanPham.php#L197) | `$pdo`, `$id`, `$lock` | `array` | Đọc các SKU của một sản phẩm | SKU_READ_COLUMNS, PDO::prepare | Phien_Ban_SP | Có thể khóa tập SKU |
+| [`timSkuSanPham(PDO $pdo, string $id, bool $lock = false): ?array`](../app/Models/SanPham.php#L189) | `$pdo`, `$id`, `$lock` | `?array` | Đọc SKU kèm trạng thái và loại SP cha | COT_DOC_SKU, PDO::prepare | Phien_Ban_SP, San_Pham | Có thể khóa SKU và cha |
+| [`danhSachSkuCuaSanPham(PDO $pdo, string $id, bool $lock = false): array`](../app/Models/SanPham.php#L197) | `$pdo`, `$id`, `$lock` | `array` | Đọc các SKU của một sản phẩm | COT_DOC_SKU, PDO::prepare | Phien_Ban_SP | Có thể khóa tập SKU |
 | [`coRangBuocNgungBan(PDO $pdo, string $id, ?string $maSKU = null): bool`](../app/Models/SanPham.php#L205) | `$pdo`, `$id`, `$maSKU` | `bool` | Kiểm tồn/giữ chỗ, phiếu, đơn/trả mở và định mức | FOR UPDATE, fetchColumn | Ton_Kho, CT_PNH, CT_Kiem_Ke, Hao_Hut_Vat_Tu, CT_Don_Hang, CT_Tra_Hang, Dinh_Muc_Vat_Tu_DV và bảng cha | Khóa các bản ghi liên quan |
-| [`luuBanGhiCatalog(PDO $pdo, string $entity, string $id, array $fields, bool $create = false): void`](../app/Models/SanPham.php#L242) | `$pdo`, `$entity`, `$id`, `$fields`, `$create` | `void` | Ghi bảng và cột do action đã map | match, PDO::prepare | Danh_Muc_San_Pham hoặc San_Pham hoặc Phien_Ban_SP | INSERT/UPDATE |
+| [`luuBanGhiQuanTriSanPham(PDO $pdo, string $entity, string $id, array $fields, bool $create = false): void`](../app/Models/SanPham.php#L242) | `$pdo`, `$entity`, `$id`, `$fields`, `$create` | `void` | Ghi bảng và cột do action đã map | match, PDO::prepare | Danh_Muc_San_Pham hoặc San_Pham hoặc Phien_Ban_SP | INSERT/UPDATE |
 | [`trungPhanLoaiSku(PDO $pdo, string $maSP, string $id, array $variant): bool`](../app/Models/SanPham.php#L259) | `$pdo`, `$maSP`, `$id`, `$variant` | `bool` | So tổ hợp tên, size, màu trong cùng SP, kể cả NULL | So NULL bằng toán tử <=> | Phien_Ban_SP | Đọc có khóa |
 | [`danhSachKhoKhoiTaoSku(PDO $pdo): array`](../app/Models/SanPham.php#L267) | `$pdo` | `array` | Đọc mọi CN và kho tương ứng kèm trạng thái | LEFT JOIN, FOR UPDATE | Chi_Nhanh, Kho | Khóa tập cần kiểm |
 | [`khoiTaoTonKhoSku(PDO $pdo, string $maSKU, array $cacMaKho): void`](../app/Models/SanPham.php#L273) | `$pdo`, `$maSKU`, `$cacMaKho` | `void` | Tạo từng khóa ghép Ma_Kho/Ma_SKU bằng thông số mặc định | PDO::prepare, execute | Ton_Kho | INSERT trong cùng transaction tạo SKU |
@@ -860,24 +854,24 @@ Nạp XacThucController.php và Models/NhanVien.php. nhan-vien.php gọi. Hằng
 | [`docPhanTrangNhanVien(mixed $value, string $field, int $max): int`](../app/Controllers/NhanVienController.php#L19) | `$value`, `$field`, `$max` | `int` | Kiểm phân trang | preg_match | — | 400 nếu sai |
 | [`kiemTraLienHeNhanVien(array $body): array`](../app/Controllers/NhanVienController.php#L27) | `$body` | `array` | Validate tên, email và SĐT nhân viên | layTruongXacThuc, emailHopLe, soDienThoaiHopLe | — | 400 nếu sai |
 | [`kiemTraDuLieuNhanVien(array $body, ?array $record = null): array`](../app/Controllers/NhanVienController.php#L39) | `$body`, `$record` | `array` | Kiểm ngày sinh/ngày làm, độ dài, CCCD tùy trường | checkdate, mb_strlen | — | Chỉ xuất field đã nhận |
-| [`timNhanVienTrongPhamVi(string $id, array $actor, bool $lock, bool $sensitive = false): array`](../app/Controllers/NhanVienController.php#L81) | `$id`, `$actor`, `$lock`, `$sensitive` | `array` | Đọc đích, kiểm role cấp dưới và CN | timHoSoNhanVien, requireDataScope | Nhan_Vien, Tai_Khoan, Vai_Tro, Chi_Nhanh | Có thể khóa đích |
-| [`docYeuCauDanhSachNhanVien(array $actor, array $query): array`](../app/Controllers/NhanVienController.php#L92) | `$actor`, `$query` | `array` | Kiểm phân trang, lọc và buộc phạm vi VT05 | docPhanTrangNhanVien, danhSachNhanVien, requireDataScope | Nhan_Vien và liên kết | — |
+| [`timNhanVienTrongPhamVi(string $id, array $actor, bool $lock, bool $sensitive = false): array`](../app/Controllers/NhanVienController.php#L81) | `$id`, `$actor`, `$lock`, `$sensitive` | `array` | Đọc đích, kiểm role cấp dưới và CN | timHoSoNhanVien, kiemTraPhamViDuLieu | Nhan_Vien, Tai_Khoan, Vai_Tro, Chi_Nhanh | Có thể khóa đích |
+| [`docYeuCauDanhSachNhanVien(array $actor, array $query): array`](../app/Controllers/NhanVienController.php#L92) | `$actor`, `$query` | `array` | Kiểm phân trang, lọc và buộc phạm vi VT05 | docPhanTrangNhanVien, danhSachNhanVien, kiemTraPhamViDuLieu | Nhan_Vien và liên kết | — |
 | [`doiVaiTroNhanVien(array $target, string $role): void`](../app/Controllers/NhanVienController.php#L119) | `$target`, `$role` | `void` | Cấp vai trò vận hành hoặc bổ nhiệm VT05 đủ điều kiện | timChiNhanhDangHoatDong, chiNhanhCoQuanLy, nhanVienCoViecDangXuLy, capNhatQuyenTaiKhoanNhanVien | Nhan_Vien, Tai_Khoan, Chi_Nhanh và công việc | Đổi role, tăng revision trong transaction của xuLyYeuCauNhanVien |
 | [`doiTrangThaiTaiKhoanNhanVien(array $target, string $status): void`](../app/Controllers/NhanVienController.php#L143) | `$target`, `$status` | `void` | Khóa/mở tài khoản VT02–VT04 theo điều kiện | nhanVienCoViecDangXuLy, timChiNhanhDangHoatDong, capNhatQuyenTaiKhoanNhanVien | Tai_Khoan, Nhan_Vien, Chi_Nhanh và công việc | Ghi trạng thái và tăng revision |
-| [`xuLyYeuCauNhanVien(string $action, array $query, array $body): array`](../app/Controllers/NhanVienController.php#L164) | `$action`, `$query`, `$body` | `array` | Điều phối CRUD có giới hạn, role, status, transfer và cấp thông tin đăng nhập | requireRole, timNhanVienTrongPhamVi, themTaiKhoan, chuyenChiNhanhNhanVien, yeuCauDatLaiMatKhau | Tai_Khoan, Nhan_Vien, Chi_Nhanh và công việc | Transaction ghi, mail sau commit |
+| [`xuLyYeuCauNhanVien(string $action, array $query, array $body): array`](../app/Controllers/NhanVienController.php#L164) | `$action`, `$query`, `$body` | `array` | Điều phối CRUD có giới hạn, role, status, transfer và cấp thông tin đăng nhập | yeuCauVaiTro, timNhanVienTrongPhamVi, themTaiKhoan, chuyenChiNhanhNhanVien, yeuCauDatLaiMatKhau | Tai_Khoan, Nhan_Vien, Chi_Nhanh và công việc | Transaction ghi, mail sau commit |
 
 ### [app/Models/NhanVien.php](../app/Models/NhanVien.php)
 
-Nạp Config/database.php. Controller nhân viên gọi. STAFF_LIST_COLUMNS và STAFF_FROM chọn DTO. STAFF_PROFILE_FIELDS map cột. timHoSoNhanVien có cờ sensitive chỉ được Controller bật cho detail đã kiểm phạm vi. Query nhanVienCoViecDangXuLy dùng EXISTS, phần kiểm quyền do caller sở hữu.
+Nạp Config/database.php. Controller nhân viên gọi. COT_DANH_SACH_NHAN_VIEN và NGUON_DOC_NHAN_VIEN chọn DTO. TRUONG_HO_SO_NHAN_VIEN map cột. timHoSoNhanVien có cờ sensitive chỉ được Controller bật cho detail đã kiểm phạm vi. Query nhanVienCoViecDangXuLy dùng EXISTS, phần kiểm quyền do caller sở hữu.
 
 | Chữ ký và vị trí | Tham số | Trả về | Chức năng và điều kiện | Gọi tiếp | Bảng DB | Side effect |
 |---|---|---|---|---|---|---|
 | [`danhSachNhanVien(bool $global, ?string $branch, array $filters, int $page, int $size): array`](../app/Models/NhanVien.php#L14) | `$global`, `$branch`, `$filters`, `$page`, `$size` | `array` | Lọc roster, scope, phân trang | CTE, bindValue, fetchAll | Nhan_Vien, Tai_Khoan, Vai_Tro, Chi_Nhanh | — |
-| [`timHoSoNhanVien(string $maNV, bool $lock = false, bool $sensitive = false): ?array`](../app/Models/NhanVien.php#L53) | `$maNV`, `$lock`, `$sensitive` | `?array` | Đọc hồ sơ hợp nhất, tùy chọn khóa hoặc trường nhạy cảm | STAFF_FROM, database | Nhan_Vien, Tai_Khoan, Vai_Tro, Chi_Nhanh | Có thể khóa t và n |
+| [`timHoSoNhanVien(string $maNV, bool $lock = false, bool $sensitive = false): ?array`](../app/Models/NhanVien.php#L53) | `$maNV`, `$lock`, `$sensitive` | `?array` | Đọc hồ sơ hợp nhất, tùy chọn khóa hoặc trường nhạy cảm | NGUON_DOC_NHAN_VIEN, database | Nhan_Vien, Tai_Khoan, Vai_Tro, Chi_Nhanh | Có thể khóa t và n |
 | [`chuyenChiNhanhNhanVien(string $id, string $branch): void`](../app/Models/NhanVien.php#L62) | `$id`, `$branch` | `void` | Ghi CN đích đã xác định trong transaction | PDO::execute | Nhan_Vien | Chỉ đổi hồ sơ nhân viên |
 | [`timChiNhanhDangHoatDong(string $maCN): ?string`](../app/Models/NhanVien.php#L68) | `$maCN` | `?string` | Lấy mã CN chuẩn khi còn hoạt động | PDO::fetchColumn | Chi_Nhanh | Khóa bản ghi |
 | [`themHoSoNhanVien(string $maTK, string $branch, array $profile): string`](../app/Models/NhanVien.php#L76) | `$maTK`, `$branch`, `$profile` | `string` | Sinh mã NV và gắn account/CN | random_bytes, PDO::execute | Nhan_Vien | INSERT |
-| [`capNhatHoSoNhanVien(string $id, array $profile): void`](../app/Models/NhanVien.php#L86) | `$id`, `$profile` | `void` | Ghi trường hồ sơ whitelist theo action | STAFF_PROFILE_FIELDS, prepare | Nhan_Vien | UPDATE một phần |
+| [`capNhatHoSoNhanVien(string $id, array $profile): void`](../app/Models/NhanVien.php#L86) | `$id`, `$profile` | `void` | Ghi trường hồ sơ whitelist theo action | TRUONG_HO_SO_NHAN_VIEN, prepare | Nhan_Vien | UPDATE một phần |
 | [`chiNhanhCoQuanLy(string $branch): bool`](../app/Models/NhanVien.php#L99) | `$branch` | `bool` | Kiểm VT05 đã gắn chi nhánh dưới khóa | PDO::fetchColumn | Nhan_Vien, Tai_Khoan | Dùng trong giao dịch bổ nhiệm |
 | [`nhanVienCoViecDangXuLy(string $id): bool`](../app/Models/NhanVien.php#L107) | `$id` | `bool` | Kiểm công việc chưa đóng có gắn Ma_NV | CTE và EXISTS | Lịch, phân công, kho, đơn/trả và Thanh_Toan | Đọc điều kiện bàn giao |
 
@@ -891,15 +885,15 @@ Nạp XacThucController.php và Models/KhachHang.php. khach-hang.php gọi. VT02
 | [`docPhanTrangKhachHang(mixed $value, string $field, int $max): int`](../app/Controllers/KhachHangController.php#L14) | `$value`, `$field`, `$max` | `int` | Kiểm số trang dương và giới hạn | preg_match | — | 400 nếu sai |
 | [`kiemTraDuLieuKhachTaiQuay(array $body, bool $create): array`](../app/Controllers/KhachHangController.php#L22) | `$body`, `$create` | `array` | Map tên/liên hệ/địa chỉ/ghi chú sang cột cố định | soDienThoaiHopLe, emailHopLe | — | 400 nếu sai |
 | [`luuHoSoKhachTaiQuay(array $actor, ?string $branch, ?string $id, array $fields): array`](../app/Controllers/KhachHangController.php#L49) | `$actor`, `$branch`, `$id`, `$fields` | `array` | Kiểm lại actor dưới khóa, tạo offline hoặc sửa đúng scope | timTaiKhoanTheoMa, timHoSoKhachHang, themHoSoKhachTaiQuay, capNhatHoSoKhachTaiQuay | Khach_Hang, Tai_Khoan, Don_Hang, Dat_Lich | Transaction, chặn sửa liên hệ khách online |
-| [`xuLyYeuCauKhachHang(string $action, array $query, array $body = []): array`](../app/Controllers/KhachHangController.php#L82) | `$action`, `$query`, `$body` | `array` | Kiểm role, hồ sơ và CN, chọn DTO phù hợp | requireRole, requireDataScope, danhSachKhachHang, luuHoSoKhachTaiQuay | Khach_Hang và giao dịch | GET chỉ đọc, POST gọi hàm ghi |
+| [`xuLyYeuCauKhachHang(string $action, array $query, array $body = []): array`](../app/Controllers/KhachHangController.php#L82) | `$action`, `$query`, `$body` | `array` | Kiểm role, hồ sơ và CN, chọn DTO phù hợp | yeuCauVaiTro, kiemTraPhamViDuLieu, danhSachKhachHang, luuHoSoKhachTaiQuay | Khach_Hang và giao dịch | GET chỉ đọc, POST gọi hàm ghi |
 
 ### [app/Models/KhachHang.php](../app/Models/KhachHang.php)
 
-Nạp Config/database.php. Controller khách gọi. CUSTOMER_VALID_LINK loại liên kết sai role. CUSTOMER_BRANCH_SCOPE kiểm EXISTS Don_Hang/Dat_Lich. Lookup nhận PDO của caller. Phân trang có tổng sau filter.
+Nạp Config/database.php. Controller khách gọi. DIEU_KIEN_LIEN_KET_KHACH_HANG loại liên kết sai role. PHAM_VI_KHACH_HANG_THEO_CHI_NHANH kiểm EXISTS Don_Hang/Dat_Lich. Lookup nhận PDO của caller. Phân trang có tổng sau filter.
 
 | Chữ ký và vị trí | Tham số | Trả về | Chức năng và điều kiện | Gọi tiếp | Bảng DB | Side effect |
 |---|---|---|---|---|---|---|
-| [`timHoSoKhachHang(PDO $pdo, string $maKH, ?string $maCN = null, bool $lock = false): ?array`](../app/Models/KhachHang.php#L18) | `$pdo`, `$maKH`, `$maCN`, `$lock` | `?array` | Đọc một hồ sơ và tùy chọn điều kiện giao dịch tại CN | CUSTOMER_BRANCH_SCOPE, prepare, fetch | Khach_Hang, Tai_Khoan, Don_Hang, Dat_Lich | Có thể khóa k |
+| [`timHoSoKhachHang(PDO $pdo, string $maKH, ?string $maCN = null, bool $lock = false): ?array`](../app/Models/KhachHang.php#L18) | `$pdo`, `$maKH`, `$maCN`, `$lock` | `?array` | Đọc một hồ sơ và tùy chọn điều kiện giao dịch tại CN | PHAM_VI_KHACH_HANG_THEO_CHI_NHANH, prepare, fetch | Khach_Hang, Tai_Khoan, Don_Hang, Dat_Lich | Có thể khóa k |
 | [`themHoSoKhachTaiQuay(PDO $pdo, string $id, array $fields): void`](../app/Models/KhachHang.php#L31) | `$pdo`, `$id`, `$fields` | `void` | INSERT hồ sơ với tập cột đã được Controller map | PDO::prepare | Khach_Hang | Ma_TK theo mặc định NULL |
 | [`capNhatHoSoKhachTaiQuay(PDO $pdo, string $id, array $fields): void`](../app/Models/KhachHang.php#L39) | `$pdo`, `$id`, `$fields` | `void` | UPDATE một phần theo tập cột cho phép | PDO::prepare | Khach_Hang | Ghi theo ID đã kiểm quyền |
 | [`danhSachKhachHang(?string $maCN, bool $supportOnly, array $filters, int $page, int $size): array`](../app/Models/KhachHang.php#L46) | `$maCN`, `$supportOnly`, `$filters`, `$page`, `$size` | `array` | Tra danh sách, phân trang và tìm kiếm theo quyền | CTE, bindValue, fetchAll | Khach_Hang, Tai_Khoan, Don_Hang, Dat_Lich | — |
@@ -912,13 +906,13 @@ Nạp SanPhamController.php, qua đó có Auth và SanPham Model. quan-tri-san-p
 |---|---|---|---|---|---|---|
 | [`docYeuCauDanhSachSanPhamQuanTri(array $query): array`](../app/Controllers/QuanTriSanPhamController.php#L5) | `$query` | `array` | Kiểm query lọc trang nội bộ | danhSachSanPhamQuanTri, docPhanTrangSanPham | Danh mục, SP, SKU | — |
 | [`kiemTraDuLieuQuanTriSanPham(string $entity, array $body, bool $create): array`](../app/Controllers/QuanTriSanPhamController.php#L30) | `$entity`, `$body`, `$create` | `array` | Kiểm body, map cột cố định, DECIMAL dạng chuỗi | docMaDanhMucHoacSanPham, preg_match, mb_strlen | — | 400 nếu thiếu hoặc sai |
-| [`xuLyTrangThaiSanPhamHoacSku(PDO $pdo, string $action, string $entity, array $record, array $skus): array`](../app/Controllers/QuanTriSanPhamController.php#L75) | `$pdo`, `$action`, `$entity`, `$record`, `$skus` | `array` | Khôi phục, ngừng hoặc xóa dựa trên tồn/lịch sử | coRangBuocNgungBan, skuCoLichSuGiaoDich, xoaSkuChuaSuDung, luuBanGhiCatalog | San_Pham, SKU, kho, chứng từ, giỏ | Ghi/xóa trong transaction của luuDuLieuQuanTriSanPham |
-| [`luuDuLieuQuanTriSanPham(array $actor, string $action, ?string $id, array $body): array`](../app/Controllers/QuanTriSanPhamController.php#L114) | `$actor`, `$action`, `$id`, `$body` | `array` | Khóa actor và bản ghi, xác minh FK/biến thể và thực hiện thao tác | timTaiKhoanTheoMa, timSanPhamTheoMa, timSkuSanPham, luuBanGhiCatalog, khoiTaoTonKhoSku | Catalog và phụ thuộc kho/bán | Sở hữu transaction REPEATABLE READ |
-| [`xuLyYeuCauQuanTriSanPham(string $action, array $query, array $body = []): array`](../app/Controllers/QuanTriSanPhamController.php#L222) | `$action`, `$query`, `$body` | `array` | Chặn role ngoài VT06, phân nhánh GET và POST | requireRole, docYeuCauDanhSachSanPhamQuanTri, luuDuLieuQuanTriSanPham | Danh mục, SP, SKU và phụ thuộc | Điều phối |
+| [`xuLyTrangThaiSanPhamHoacSku(PDO $pdo, string $action, string $entity, array $record, array $skus): array`](../app/Controllers/QuanTriSanPhamController.php#L75) | `$pdo`, `$action`, `$entity`, `$record`, `$skus` | `array` | Khôi phục, ngừng hoặc xóa dựa trên tồn/lịch sử | coRangBuocNgungBan, skuCoLichSuGiaoDich, xoaSkuChuaSuDung, luuBanGhiQuanTriSanPham | San_Pham, SKU, kho, chứng từ, giỏ | Ghi/xóa trong transaction của luuDuLieuQuanTriSanPham |
+| [`luuDuLieuQuanTriSanPham(array $actor, string $action, ?string $id, array $body): array`](../app/Controllers/QuanTriSanPhamController.php#L114) | `$actor`, `$action`, `$id`, `$body` | `array` | Khóa actor và bản ghi, xác minh FK/biến thể và thực hiện thao tác | timTaiKhoanTheoMa, timSanPhamTheoMa, timSkuSanPham, luuBanGhiQuanTriSanPham, khoiTaoTonKhoSku | Catalog và phụ thuộc kho/bán | Sở hữu transaction REPEATABLE READ |
+| [`xuLyYeuCauQuanTriSanPham(string $action, array $query, array $body = []): array`](../app/Controllers/QuanTriSanPhamController.php#L222) | `$action`, `$query`, `$body` | `array` | Chặn role ngoài VT06, phân nhánh GET và POST | yeuCauVaiTro, docYeuCauDanhSachSanPhamQuanTri, luuDuLieuQuanTriSanPham | Danh mục, SP, SKU và phụ thuộc | Điều phối |
 
 ### [public/index.php](../public/index.php)
 
-Nạp Core/Auth.php và layout đã chọn. Layout tiếp tục nạp View và component. Trình duyệt gọi trực tiếp. Định nghĩa THU_MUC_GOC, THU_MUC_VIEWS và dữ liệu mẫu. Mảng $danhSachTrang là whitelist. HTTP chuyển hướng login, 403 khi role bị chặn, 404 khi route lạ, 500 khi exception hoặc file lỗi. Trả HTML, không thực hiện giao dịch.
+Nạp Core/XacThuc.php và layout đã chọn. Layout tiếp tục nạp View và component. Trình duyệt gọi trực tiếp. Định nghĩa THU_MUC_GOC, THU_MUC_VIEWS và dữ liệu mẫu. Mảng $danhSachTrang là whitelist. HTTP chuyển hướng login, 403 khi role bị chặn, 404 khi route lạ, 500 khi exception hoặc file lỗi. Trả HTML, không thực hiện giao dịch.
 
 | Chữ ký và vị trí | Tham số | Trả về | Chức năng và điều kiện | Gọi tiếp | Bảng DB | Side effect |
 |---|---|---|---|---|---|---|
@@ -934,13 +928,13 @@ Nạp Core/Auth.php và layout đã chọn. Layout tiếp tục nạp View và c
 
 | File | Nạp hoặc được gọi bởi | Kiểm tra, kết quả, lỗi và cách thử |
 |---|---|---|
-| [public/api/xac-thuc.php](../public/api/xac-thuc.php) | HTTP trực tiếp, require_once `XacThucController.php` | Kiểm method/action, gọi `dangKyTaiKhoan`. Trả JSON, bắt AuthError hoặc 500. Bảng ở chương 10 nêu body, quyền và trạng thái. DB qua Controller/Model gồm Tai_Khoan, Khach_Hang, Nhan_Vien. |
-| [public/api/dia-chi.php](../public/api/dia-chi.php) | HTTP trực tiếp, require_once `DiaChiKhachHangController.php` | Kiểm method/action, gọi `xuLyYeuCauDiaChi`. Trả JSON, bắt AuthError hoặc 500. Bảng ở chương 10 nêu body, quyền và trạng thái. DB qua Controller/Model gồm Dia_Chi_KH, Khach_Hang. |
-| [public/api/thu-cung.php](../public/api/thu-cung.php) | HTTP trực tiếp, require_once `ThuCungController.php` | Kiểm method/action, gọi `xuLyYeuCauThuCung`. Trả JSON, bắt AuthError hoặc 500. Bảng ở chương 10 nêu body, quyền và trạng thái. DB qua Controller/Model gồm Thu_Cung, các bảng đặt lịch. |
-| [public/api/san-pham.php](../public/api/san-pham.php) | HTTP trực tiếp, require_once `SanPhamController.php` | Kiểm method/action, gọi `xuLyYeuCauCatalog`. Trả JSON, bắt AuthError hoặc 500. Bảng ở chương 10 nêu body, quyền và trạng thái. DB qua Controller/Model gồm Danh_Muc_San_Pham, San_Pham, Phien_Ban_SP. |
-| [public/api/nhan-vien.php](../public/api/nhan-vien.php) | HTTP trực tiếp, require_once `NhanVienController.php` | Kiểm method/action, gọi `xuLyYeuCauNhanVien`. Trả JSON, bắt AuthError hoặc 500. Bảng ở chương 10 nêu body, quyền và trạng thái. DB qua Controller/Model gồm Tai_Khoan, Nhan_Vien, Chi_Nhanh và bảng công việc. |
-| [public/api/khach-hang.php](../public/api/khach-hang.php) | HTTP trực tiếp, require_once `KhachHangController.php` | Kiểm method/action, gọi `xuLyYeuCauKhachHang`. Trả JSON, bắt AuthError hoặc 500. Bảng ở chương 10 nêu body, quyền và trạng thái. DB qua Controller/Model gồm Khach_Hang, Tai_Khoan, Don_Hang, Dat_Lich. |
-| [public/api/quan-tri-san-pham.php](../public/api/quan-tri-san-pham.php) | HTTP trực tiếp, require_once `QuanTriSanPhamController.php` | Kiểm method/action, gọi `xuLyYeuCauQuanTriSanPham`. Trả JSON, bắt AuthError hoặc 500. Bảng ở chương 10 nêu body, quyền và trạng thái. DB qua Controller/Model gồm Danh mục, sản phẩm, SKU, kho và chứng từ. |
+| [public/api/xac-thuc.php](../public/api/xac-thuc.php) | HTTP trực tiếp, require_once `XacThucController.php` | Kiểm method/action, gọi `dangKyTaiKhoan`. Trả JSON, bắt LoiXacThuc hoặc 500. Bảng ở chương 10 nêu body, quyền và trạng thái. DB qua Controller/Model gồm Tai_Khoan, Khach_Hang, Nhan_Vien. |
+| [public/api/dia-chi.php](../public/api/dia-chi.php) | HTTP trực tiếp, require_once `DiaChiKhachHangController.php` | Kiểm method/action, gọi `xuLyYeuCauDiaChi`. Trả JSON, bắt LoiXacThuc hoặc 500. Bảng ở chương 10 nêu body, quyền và trạng thái. DB qua Controller/Model gồm Dia_Chi_KH, Khach_Hang. |
+| [public/api/thu-cung.php](../public/api/thu-cung.php) | HTTP trực tiếp, require_once `ThuCungController.php` | Kiểm method/action, gọi `xuLyYeuCauThuCung`. Trả JSON, bắt LoiXacThuc hoặc 500. Bảng ở chương 10 nêu body, quyền và trạng thái. DB qua Controller/Model gồm Thu_Cung, các bảng đặt lịch. |
+| [public/api/san-pham.php](../public/api/san-pham.php) | HTTP trực tiếp, require_once `SanPhamController.php` | Kiểm method/action, gọi `xuLyYeuCauDanhMucSanPham`. Trả JSON, bắt LoiXacThuc hoặc 500. Bảng ở chương 10 nêu body, quyền và trạng thái. DB qua Controller/Model gồm Danh_Muc_San_Pham, San_Pham, Phien_Ban_SP. |
+| [public/api/nhan-vien.php](../public/api/nhan-vien.php) | HTTP trực tiếp, require_once `NhanVienController.php` | Kiểm method/action, gọi `xuLyYeuCauNhanVien`. Trả JSON, bắt LoiXacThuc hoặc 500. Bảng ở chương 10 nêu body, quyền và trạng thái. DB qua Controller/Model gồm Tai_Khoan, Nhan_Vien, Chi_Nhanh và bảng công việc. |
+| [public/api/khach-hang.php](../public/api/khach-hang.php) | HTTP trực tiếp, require_once `KhachHangController.php` | Kiểm method/action, gọi `xuLyYeuCauKhachHang`. Trả JSON, bắt LoiXacThuc hoặc 500. Bảng ở chương 10 nêu body, quyền và trạng thái. DB qua Controller/Model gồm Khach_Hang, Tai_Khoan, Don_Hang, Dat_Lich. |
+| [public/api/quan-tri-san-pham.php](../public/api/quan-tri-san-pham.php) | HTTP trực tiếp, require_once `QuanTriSanPhamController.php` | Kiểm method/action, gọi `xuLyYeuCauQuanTriSanPham`. Trả JSON, bắt LoiXacThuc hoặc 500. Bảng ở chương 10 nêu body, quyền và trạng thái. DB qua Controller/Model gồm Danh mục, sản phẩm, SKU, kho và chứng từ. |
 | [routes/web.php](../routes/web.php) | PHP có thể require để lấy mảng | File trả metadata route tham chiếu. `public/index.php` hiện tự khai báo whitelist. |
 | [Config/database.example.php](../Config/database.example.php) | Người phát triển dùng làm mẫu | Trả mảng có host, port, user, password. Không thực hiện kết nối. Bản sao local được `database()` nạp. |
 | [composer.json](../composer.json), [composer.lock](../composer.lock) | Composer | Manifest đặt `php ^8.2`, OpenSSL và PHPMailer. Lockfile chốt phiên bản. Dùng `composer install` để sinh `vendor/autoload.php`. |
@@ -951,13 +945,13 @@ Nạp Core/Auth.php và layout đã chọn. Layout tiếp tục nạp View và c
 Đổi revision nội bộ dùng biểu thức sau. Chọn giá trị lớn hơn giữa giờ hiện tại và phiên bản cũ cộng một giây để hai lần thay đổi liên tiếp trong cùng giây vẫn làm stamp khác. Nếu chỉ băm trạng thái và quyền hiện tại, một lần khóa rồi mở có thể đưa dữ liệu về đúng bộ giá trị trước đó. [TaiKhoan.php](../app/Models/TaiKhoan.php#L10)
 
 ```php
-const ACCOUNT_NEXT_REVISION_SQL = 'GREATEST(CURRENT_TIMESTAMP, Ngay_Cap_Nhat + INTERVAL 1 SECOND)';
+const SQL_PHIEN_BAN_TAI_KHOAN_KE_TIEP = 'GREATEST(CURRENT_TIMESTAMP, Ngay_Cap_Nhat + INTERVAL 1 SECOND)';
 ```
 
 Khi đọc hoặc sửa địa chỉ, phép kiểm quyền sở hữu nằm trong điều kiện SQL. Nếu chỉ tra `Ma_DC`, ID hợp lệ vẫn có thể thuộc người khác. Hai placeholder nhận dữ liệu qua `execute`. `FOR UPDATE` hữu ích khi cùng PDO có transaction đang mở. [DiaChiKhachHang.php](../app/Models/DiaChiKhachHang.php#L22)
 
 ```php
-    $sql = 'SELECT ' . CUSTOMER_ADDRESS_COLUMNS . ' FROM Dia_Chi_KH
+    $sql = 'SELECT ' . COT_DIA_CHI_KHACH_HANG . ' FROM Dia_Chi_KH
         WHERE Ma_KH = ? AND Ma_DC = CAST(CAST(? AS CHAR) AS UNSIGNED)';
     $stmt = database()->prepare($sql . ($lock ? ' FOR UPDATE' : ''));
     $stmt->execute([$maKH, $maDC]);
@@ -982,9 +976,9 @@ Ví dụ an toàn để học lookup nội bộ là đọc `timSkuSanPham($db, $
 
 **Authentication** trả lời ai đang gọi. **Authorization** quyết định người đó được làm gì trên dữ liệu nào. Sau login, PHP tạo lại session ID. Cookie `pawnest_session` giữ ID phiên, cookie có `HttpOnly`, `SameSite=Lax`, path `/` và Secure khi server nhận HTTPS. `$_SESSION` giữ `account_id`, `credential_stamp` và `csrf`. Nơi lưu nội dung Session phụ thuộc cấu hình PHP, môi trường thử thường dùng file trong `session.save_path`. Cookie chỉ là khóa truy cập kho phiên do PHP quản lý.
 
-`currentUser()` đọc mã và stamp trong phiên rồi gọi `accountById()`. Alias này gọi `timTaiKhoanTheoMa()` để đối chiếu DB. `requireLogin()` trả 401 nếu không xác thực. `requireRole()` kiểm action bằng danh sách role do server quy định. `requireDataScope()` so Ma_KH hoặc Ma_CN lấy từ bản ghi tin cậy, VT06 qua scope sau khi quyền chức năng đã được kiểm. Controller địa chỉ/thú cưng lọc Ma_KH trực tiếp trong SQL. Danh bạ khách vận hành xác định scope CN qua đơn hoặc lịch tại CN đó.
+`nguoiDungHienTai()` đọc mã và stamp trong phiên rồi gọi `timTaiKhoanTheoMa()` để đối chiếu DB. `yeuCauDangNhap()` trả 401 nếu không xác thực. `yeuCauVaiTro()` kiểm action bằng danh sách role do server quy định. `kiemTraPhamViDuLieu()` so Ma_KH hoặc Ma_CN lấy từ bản ghi tin cậy, VT06 qua scope sau khi quyền chức năng đã được kiểm. Controller địa chỉ/thú cưng lọc Ma_KH trực tiếp trong SQL. Danh bạ khách vận hành xác định scope CN qua đơn hoặc lịch tại CN đó.
 
-**Credential stamp** là dấu phiên bản credential. VT01 dùng SHA-256 của hash mật khẩu. Nhân viên kết hợp hash, role, trạng thái, revision, mã nhân viên, chi nhánh và trạng thái làm việc. Mật khẩu thay đổi làm stamp khác. Với nội bộ, đổi liên hệ/role/status/CN cũng làm stamp thay đổi. Khi stamp không còn khớp, `currentUser()` xóa trạng thái phiên và đổi session ID. Mô hình hiện tại cần bổ sung revision khách trước khi mở khóa/mở tài khoản khách hàng theo A7.
+**Credential stamp** là dấu phiên bản credential. VT01 dùng SHA-256 của hash mật khẩu. Nhân viên kết hợp hash, role, trạng thái, revision, mã nhân viên, chi nhánh và trạng thái làm việc. Mật khẩu thay đổi làm stamp khác. Với nội bộ, đổi liên hệ/role/status/CN cũng làm stamp thay đổi. Khi stamp không còn khớp, `nguoiDungHienTai()` xóa trạng thái phiên và đổi session ID. Mô hình hiện tại cần bổ sung revision khách trước khi mở khóa/mở tài khoản khách hàng theo A7.
 
 | Mã | Quyền theo vai trò liên quan tài liệu này |
 |---|---|
@@ -995,21 +989,21 @@ Ví dụ an toàn để học lookup nội bộ là đọc `timSkuSanPham($db, $
 | VT05 | Quản lý trong CN, thao tác nhân viên VT02–VT04 được cấp và hồ sơ khách theo giao dịch. |
 | VT06 | Quản trị rộng hơn theo action. Đổi role, chuyển CN được phép và quản trị Catalog. |
 
-[Core/Auth.php](../app/Core/Auth.php) · [Model tài khoản](../app/Models/TaiKhoan.php) · [Phân quyền](PhanQuyen.md)
+[Core/XacThuc.php](../app/Core/XacThuc.php) · [Model tài khoản](../app/Models/TaiKhoan.php) · [Phân quyền](PhanQuyen.md)
 
 ### 7.3. CSRF
 
-**Cross-Site Request Forgery** là tình huống trình duyệt tự gửi cookie phiên trong một request bị kích hoạt từ ngữ cảnh khác. Với POST nghiệp vụ, PawNest cần cả cookie và giá trị `X-CSRF-Token` khớp phiên. `csrfToken()` lấy hoặc sinh giá trị từ `random_bytes(32)`, `checkCsrf()` so qua `hash_equals()`. Khung trang nhúng giá trị cho `P.api()`. Postman dùng `csrf_token` trong JSON và cùng cookie jar.
+**Cross-Site Request Forgery** là tình huống trình duyệt tự gửi cookie phiên trong một request bị kích hoạt từ ngữ cảnh khác. Với POST nghiệp vụ, PawNest cần cả cookie và giá trị `X-CSRF-Token` khớp phiên. `layCsrfToken()` lấy hoặc sinh giá trị từ `random_bytes(32)`, `kiemTraCsrf()` so qua `hash_equals()`. Khung trang nhúng giá trị cho `P.api()`. Postman dùng `csrf_token` trong JSON và cùng cookie jar.
 
 | Tình huống | Hành vi thấy trong code |
 |---|---|
 | Khách gọi GET `thong-tin-ca-nhan` | Thường 401 nhưng có `csrf_token` để bootstrap POST. |
-| Đăng nhập | Đổi session ID, thay `$_SESSION`, `xac-thuc.php` gọi lại `csrfToken()`. |
-| Đăng xuất hoặc đổi mật khẩu trong phiên | `endAuthSession()` hủy phiên/cookie, thành công trả `csrf_token: null`. |
+| Đăng nhập | Đổi session ID, thay `$_SESSION`, `xac-thuc.php` gọi lại `layCsrfToken()`. |
+| Đăng xuất hoặc đổi mật khẩu trong phiên | `ketThucPhienXacThuc()` hủy phiên/cookie, thành công trả `csrf_token: null`. |
 | Reset bằng link | Action reset giữ quy trình xác thực token reset và CSRF riêng. Thay hash làm phiên cũ bị từ chối ở lần xác thực tiếp theo. |
 | Lỗi API | Nhiều endpoint trả token trong envelope lỗi. `P.api()` hiện ném lỗi trước nhánh cập nhật token cho response thất bại. |
 
-[Auth.php](../app/Core/Auth.php#L22) · [Auth endpoint](../public/api/xac-thuc.php) · [Khung cửa hàng](../app/Views/layouts/KhungCuaHang.php#L43) · [Chung.js](../public/js/Chung.js#L67)
+[Auth.php](../app/Core/XacThuc.php#L22) · [Auth endpoint](../public/api/xac-thuc.php) · [Khung cửa hàng](../app/Views/layouts/KhungCuaHang.php#L43) · [Chung.js](../public/js/Chung.js#L67)
 
 ### 7.4. Mật khẩu và Gmail SMTP
 
@@ -1035,16 +1029,16 @@ Các path trong bảng bắt đầu từ web root. Mã trong ví dụ là placeh
 |---|---|---|---|---|
 | 1 | Đăng ký tài khoản khách. Người dùng chưa cần đăng nhập. | `POST /api/xac-thuc.php?action=dang-ky`, JSON có `name,email,phone,password,password_confirmation`. 201 với `Ma_TK, Ma_KH, Ma_VT` là VT01. | `dangKyTaiKhoan → xacNhanMatKhau → taoTaiKhoanKhachHang → themTaiKhoan`. INSERT `Tai_Khoan` + `Khach_Hang` cùng giao dịch. | 400 với input/confirm sai, 409 trùng email/SĐT. Form FE hiện chưa gửi xác nhận phù hợp. |
 | 2 | Đăng nhập bằng email hoặc SĐT. | `POST /api/xac-thuc.php?action=dang-nhap`, `{"identifier":"0900000109","password":"<mật khẩu thử>"}`. 200 DTO phiên. | `dangNhapTaiKhoan → timThongTinDangNhap → password_verify → timTaiKhoanTheoMa → session_regenerate_id`. Ghi account ID và stamp. | 400 lỗi input, 401 sai credential, 403 nếu tài khoản/nhân viên bị từ chối. Hỗ trợ email legacy khi thiếu identifier. |
-| 3 | Đăng xuất. User có phiên. | `POST /api/xac-thuc.php?action=dang-xuat`, body trống. 200 với `data: null`, `csrf_token: null`. | Endpoint gọi `requireLogin → endAuthSession`, xóa cookie và phiên hiện tại. | 401 khi phiên đã hết, 403 CSRF, phiên thiết bị khác vẫn có thể tồn tại. |
-| 4 | Xác thực và phân quyền. | `GET /api/xac-thuc.php?action=thong-tin-ca-nhan`. 200 DTO phiên hoặc 401 cho khách. | `requireLogin → currentUser → accountById → timTaiKhoanTheoMa` kiểm trạng thái và stamp rồi JOIN role/hồ sơ. Các Controller dùng `requireRole` và kiểm scope. | Sai role hoặc scope thường là 403, một số nghiệp vụ trả 404 để giới hạn khả năng suy ra bản ghi. |
+| 3 | Đăng xuất. User có phiên. | `POST /api/xac-thuc.php?action=dang-xuat`, body trống. 200 với `data: null`, `csrf_token: null`. | Endpoint gọi `yeuCauDangNhap → ketThucPhienXacThuc`, xóa cookie và phiên hiện tại. | 401 khi phiên đã hết, 403 CSRF, phiên thiết bị khác vẫn có thể tồn tại. |
+| 4 | Xác thực và phân quyền. | `GET /api/xac-thuc.php?action=thong-tin-ca-nhan`. 200 DTO phiên hoặc 401 cho khách. | `yeuCauDangNhap → nguoiDungHienTai → timTaiKhoanTheoMa` kiểm trạng thái và stamp rồi JOIN role/hồ sơ. Các Controller dùng `yeuCauVaiTro` và kiểm scope. | Sai role hoặc scope thường là 403, một số nghiệp vụ trả 404 để giới hạn khả năng suy ra bản ghi. |
 | 5 | Quên mật khẩu. Nhận email và CSRF phiên khách hoặc đăng nhập. | `POST /api/xac-thuc.php?action=quen-mat-khau`, `{"email":"demo@example.test"}`. 200 thông báo chung, `data: null`. | `yeuCauDatLaiMatKhau → taoMailerDatLaiMatKhau → ghiNhanLuotDatLaiMatKhau → ketNoiSmtpDatLaiMatKhau → timTaiKhoanDuDieuKienDatLaiMatKhau → kyTokenDatLaiMatKhau → guiEmailDatLaiMatKhau`. | 400 email sai, 503 lỗi cấu hình/SMTP. Tài khoản lạ, khóa, vượt quota đều có thể nhận phản hồi 200 chung. FE nhận fragment PENDING. |
 | 6 | Reset mật khẩu bằng link. | `POST /api/xac-thuc.php?action=dat-lai-mat-khau`, `{"token":"<token thử>","password":"<mới>","password_confirmation":"<mới>"}`. 200 `data: null`. | `datLaiMatKhauBangToken → docDuLieuTokenDatLaiMatKhau → timTaiKhoanDuDieuKienDatLaiMatKhau → kyTokenDatLaiMatKhau → capNhatMatKhauKhiDatLai`. Một UPDATE có điều kiện. | 400 token hỏng/hết hạn/đã dùng, 503 nếu khóa cấu hình thiếu với token đúng cấu trúc. |
-| 7 | Đổi mật khẩu bằng credential hiện tại. | `POST /api/xac-thuc.php?action=doi-mat-khau`, body có `current_password,password,password_confirmation`. 200 `data: null`, token CSRF null. | `doiMatKhauCaNhan → timTaiKhoanDuDieuKienDatLaiMatKhau → password_verify → capNhatMatKhauTaiKhoan`. Script gọi `endAuthSession`. | 400 mật khẩu hiện tại/confirm sai, 401 phiên mất hiệu lực, 403 CSRF. |
+| 7 | Đổi mật khẩu bằng credential hiện tại. | `POST /api/xac-thuc.php?action=doi-mat-khau`, body có `current_password,password,password_confirmation`. 200 `data: null`, token CSRF null. | `doiMatKhauCaNhan → timTaiKhoanDuDieuKienDatLaiMatKhau → password_verify → capNhatMatKhauTaiKhoan`. Script gọi `ketThucPhienXacThuc`. | 400 mật khẩu hiện tại/confirm sai, 401 phiên mất hiệu lực, 403 CSRF. |
 | 8 | Xem/sửa liên hệ của mình, sáu role có hồ sơ hợp lệ. | `GET thong-tin-ca-nhan`, `POST cap-nhat-ho-so` trên Auth. Body `{"name":"Khách thử","email":"demo@example.test","phone":"0900000109"}`. 200 DTO user. | `capNhatHoSoCaNhan → capNhatHoSoKhachHang` đồng bộ TK/KH, hoặc `capNhatLienHeCaNhanNhanVien` cập nhật TK rồi sửa stamp phiên hiện tại. | 400 trường ngoài hợp đồng, 409 liên hệ trùng. Vai trò, CN và trạng thái ngoài phạm vi cập nhật. |
 | 9 | Quản lý địa chỉ của VT01. | `POST /api/dia-chi.php?action=them` có `recipient_name,phone,address,province,ward`. 201 có `Ma_DC` string và `Mac_Dinh` boolean. | `xuLyYeuCauDiaChi → khoaHoSoChuDiaChi → themDiaChiKhachHang → datDiaChiMacDinh` nếu đây là địa chỉ đầu. GET gọi Model theo Ma_KH. | 404 ID ngoài chủ, 400 ID/field sai. C2 BLOCKED, xóa mặc định có thể còn 0 mặc định. |
 | 10 | Quản lý thú cưng của VT01. | `POST /api/thu-cung.php?action=them`, `{"name":"Miu","species":"Mèo","weight_kg":"3.25"}`. 201 DTO. `GET ngung-hoat-dong` lấy danh sách khôi phục, `POST khoi-phuc&id=<Ma_TC>` trả 200 DTO hoạt động. | `xuLyYeuCauThuCung → timThuCungCuaKhachHang(..., true) → layTrangThaiLichDatCuaThuCung` trước xóa/khôi phục. Xóa trả null, xóa cứng nếu chưa có tham chiếu, ẩn nếu chỉ có lịch đóng. | 409 lịch/công việc mở hoặc tranh chấp, 404 ngoài chủ. Upload và lịch sử chi tiết từ Minh còn chờ. |
-| 11 | Guard khu vực vận hành. | Request HTML theo `index.php?trang=<route>`. Redirect login với khách nếu route được đăng ký và thuộc phạm vi bảo vệ. Slug vận hành chưa đăng ký trả 404. | `currentUser → requireRole` dùng tập role cho từng route `VanHanh/`, kiểm Ma_NV/CN trước khi dựng layout. | Whitelist thực tế hiện chưa có mục VanHanh. Guard đã thử bằng route fixture, chưa phải route vận hành đầy đủ. API vận hành tự bảo vệ. |
-| 12 | Catalog công khai, ai cũng đọc được. | `GET /api/san-pham.php?action=danh-sach&q=bát&page=1`. 200 gồm `items` và `pagination`. `chi-tiet&id=<Ma_SP>` có danh sách SKU bán được. | `xuLyYeuCauCatalog → danhSachDanhMucCongKhai/danhSachSanPhamCongKhai/chiTietSanPhamCongKhai`. SELECT danh mục, SP hoạt động bán hàng/cả hai, SKU hoạt động. | 400 query sai, 404 sản phẩm không đủ điều kiện. Dữ liệu tồn theo CN thuộc Minh, nối màn FE còn chờ. |
+| 11 | Guard khu vực vận hành. | Request HTML theo `index.php?trang=<route>`. Redirect login với khách nếu route được đăng ký và thuộc phạm vi bảo vệ. Slug vận hành chưa đăng ký trả 404. | `nguoiDungHienTai → yeuCauVaiTro` dùng tập role cho từng route `VanHanh/`, kiểm Ma_NV/CN trước khi dựng layout. | Whitelist thực tế hiện chưa có mục VanHanh. Guard đã thử bằng route fixture, chưa phải route vận hành đầy đủ. API vận hành tự bảo vệ. |
+| 12 | Catalog công khai, ai cũng đọc được. | `GET /api/san-pham.php?action=danh-sach&q=bát&page=1`. 200 gồm `items` và `pagination`. `chi-tiet&id=<Ma_SP>` có danh sách SKU bán được. | `xuLyYeuCauDanhMucSanPham → danhSachDanhMucCongKhai/danhSachSanPhamCongKhai/chiTietSanPhamCongKhai`. SELECT danh mục, SP hoạt động bán hàng/cả hai, SKU hoạt động. | 400 query sai, 404 sản phẩm không đủ điều kiện. Dữ liệu tồn theo CN thuộc Minh, nối màn FE còn chờ. |
 | 13 | Quản lý tài khoản nhân viên, VT05/VT06. | `GET /api/nhan-vien.php?action=danh-sach`. `POST cap-nhat-tai-khoan&id=<Ma_NV>` gửi `name,email,phone`. 200 roster/DTO. | `xuLyYeuCauNhanVien → docYeuCauDanhSachNhanVien/timNhanVienTrongPhamVi → capNhatLienHeTaiKhoanNhanVien` khi dữ liệu đổi. | VT05 chỉ VT02–VT04 cùng CN. VT06 tra cả VT05. 409 liên hệ trùng, ngoài CN 403. |
 | 14 | Cấp mật khẩu nhân viên tự động, VT05/VT06. | `POST /api/nhan-vien.php?action=them`, body `name,email,phone,role,delivery,branch_id` theo quyền. 201 có `delivery_status` và chỉ chế độ `show` có `initial_password`. | `xuLyYeuCauNhanVien → kiemTraLienHeNhanVien/kiemTraDuLieuNhanVien → themTaiKhoan → themHoSoNhanVien → commit → yeuCauDatLaiMatKhau` khi email. | 409 liên hệ/CCCD trùng. SMTP không cấp được vẫn 201 `not_sent`, dùng quên mật khẩu để gửi lại. |
 | 15 | Xem và sửa hồ sơ nhân viên, VT05/VT06 theo scope. | `GET /api/nhan-vien.php?action=chi-tiet&id=<Ma_NV>`. `POST cap-nhat-ho-so&id=<Ma_NV>` với `{"address":"Địa chỉ thử","notes":null}`. | `timNhanVienTrongPhamVi → timHoSoNhanVien` hoặc `kiemTraDuLieuNhanVien → capNhatHoSoNhanVien`. | Chi tiết được cấp quyền có CCCD/lương. Sửa CCCD/lương bị từ chối, nghỉ việc BLOCKED. |
@@ -1052,10 +1046,10 @@ Các path trong bảng bắt đầu từ web root. Mã trong ví dụ là placeh
 | 17 | Khóa/mở tài khoản nhân viên trong phạm vi. | `POST /api/nhan-vien.php?action=cap-nhat-trang-thai&id=<Ma_NV>`, `{"status":"Khóa"}` hoặc `"Hoạt Động"`. | `timNhanVienTrongPhamVi → doiTrangThaiTaiKhoanNhanVien → capNhatQuyenTaiKhoanNhanVien`. Kiểm công việc khi khóa và điều kiện hoạt động khi mở. | Target VT02–VT04, VT05 cùng CN hoặc VT06. Tự sửa bị từ chối. Audit và khóa khách BLOCKED. |
 | 18 | Chuyển CN nhân viên. | `POST /api/nhan-vien.php?action=chuyen-chi-nhanh&id=<Ma_NV>`, `{"branch_id":"CN02"}`. 200 DTO có `Ma_CN` mới. | `xuLyYeuCauNhanVien → timNhanVienTrongPhamVi → timChiNhanhDangHoatDong → nhanVienCoViecDangXuLy → chuyenChiNhanhNhanVien → capNhatQuyenTaiKhoanNhanVien`. Ghi cùng giao dịch. | VT06 chuyển VT02–VT04 hoạt động, hai CN khác nhau và hoạt động. Còn việc 409. Chứng từ giữ CN gốc. |
 | 19 | Khách hàng tại quầy. | `POST /api/khach-hang.php?action=them`, `{"name":"Khách thử","phone":"0900000109"}`. 201 DTO. `cap-nhat&id=<Ma_KH>` nhận phần trường được cấp. | `xuLyYeuCauKhachHang → kiemTraDuLieuKhachTaiQuay → luuHoSoKhachTaiQuay → timHoSoKhachHang/themHoSoKhachTaiQuay/capNhatHoSoKhachTaiQuay`. | VT02/05/06. VT02/05 cần giao dịch tại CN để xem/sửa hồ sơ có sẵn. Link tài khoản và nhìn thấy hồ sơ mới trước giao dịch PENDING. |
-| 20 | Quản trị danh mục. | `POST /api/quan-tri-san-pham.php?action=them-danh-muc`, `{"name":"Đồ chơi"}`. 201 có `Ma_DM_SP`. | `xuLyYeuCauQuanTriSanPham → luuDuLieuQuanTriSanPham → kiemTraDuLieuQuanTriSanPham → luuBanGhiCatalog`. Xóa theo FK. | VT06 có hồ sơ. 409 nếu danh mục còn SP. |
+| 20 | Quản trị danh mục. | `POST /api/quan-tri-san-pham.php?action=them-danh-muc`, `{"name":"Đồ chơi"}`. 201 có `Ma_DM_SP`. | `xuLyYeuCauQuanTriSanPham → luuDuLieuQuanTriSanPham → kiemTraDuLieuQuanTriSanPham → luuBanGhiQuanTriSanPham`. Xóa theo FK. | VT06 có hồ sơ. 409 nếu danh mục còn SP. |
 | 21 | Quản trị sản phẩm. | `POST /api/quan-tri-san-pham.php?action=them-san-pham`, `{"name":"Bát thử","category_id":"DM01","type":"Bán Hàng","unit":"Cái"}`. 201 DTO. Delete trả `disposition`. | `luuDuLieuQuanTriSanPham → timSanPhamTheoMa/danhSachSkuCuaSanPham → xuLyTrangThaiSanPhamHoacSku` với xóa/ẩn/khôi phục. | VT06. Tồn/hàng giữ/đơn/trả/phiếu mở hoặc định mức tham chiếu chặn 409. Hàng có lịch sử thì ẩn. Đổi loại sản phẩm đã có SKU PENDING. |
-| 22 | Quản trị SKU. | `POST /api/quan-tri-san-pham.php?action=cap-nhat-sku&id=<Ma_SKU>`, `{"price":"99999.25","size":"S"}`. 200 SKU. | `luuDuLieuQuanTriSanPham → timSanPhamTheoMa/timSkuSanPham → trungPhanLoaiSku → luuBanGhiCatalog`. State dùng `xuLyTrangThaiSanPhamHoacSku`. | VT06, giá chuỗi DECIMAL(15,2). Trùng tổ hợp hoặc cha đang ngừng khi khôi phục SKU trả 409. Giá vốn ở kho. |
-| 23 | Khởi tạo tồn cùng SKU. | `POST /api/quan-tri-san-pham.php?action=them-sku`, `{"product_id":"SP01","name":"Mặc định","price":"120000.25"}`. 201 SKU. | `luuDuLieuQuanTriSanPham → luuBanGhiCatalog → danhSachKhoKhoiTaoSku → khoiTaoTonKhoSku → commit`. Dùng khóa Ma_Kho/Ma_SKU. | 409 và rollback khi thiếu/khóa chi nhánh hoặc kho, không tạo biến động kho. Kho mới/backfill còn chờ. |
+| 22 | Quản trị SKU. | `POST /api/quan-tri-san-pham.php?action=cap-nhat-sku&id=<Ma_SKU>`, `{"price":"99999.25","size":"S"}`. 200 SKU. | `luuDuLieuQuanTriSanPham → timSanPhamTheoMa/timSkuSanPham → trungPhanLoaiSku → luuBanGhiQuanTriSanPham`. State dùng `xuLyTrangThaiSanPhamHoacSku`. | VT06, giá chuỗi DECIMAL(15,2). Trùng tổ hợp hoặc cha đang ngừng khi khôi phục SKU trả 409. Giá vốn ở kho. |
+| 23 | Khởi tạo tồn cùng SKU. | `POST /api/quan-tri-san-pham.php?action=them-sku`, `{"product_id":"SP01","name":"Mặc định","price":"120000.25"}`. 201 SKU. | `luuDuLieuQuanTriSanPham → luuBanGhiQuanTriSanPham → danhSachKhoKhoiTaoSku → khoiTaoTonKhoSku → commit`. Dùng khóa Ma_Kho/Ma_SKU. | 409 và rollback khi thiếu/khóa chi nhánh hoặc kho, không tạo biến động kho. Kho mới/backfill còn chờ. |
 
 Ví dụ shape của phản hồi (chỉ là phản hồi đăng ký minh họa, mã và token đã thay bằng nhãn).
 
@@ -1082,7 +1076,7 @@ sequenceDiagram
     participant M as TaiKhoan.php
     participant D as MySQL
     U->>A: POST dang-ky
-    A->>A: checkCsrf() và giải mã JSON
+    A->>A: kiemTraCsrf() và giải mã JSON
     A->>C: dangKyTaiKhoan(body)
     C->>C: xacNhanMatKhau() và password_hash()
     C->>M: taoTaiKhoanKhachHang()
@@ -1106,15 +1100,15 @@ sequenceDiagram
     participant A as public/api/xac-thuc.php
     participant C as XacThucController.php
     participant M as TaiKhoan.php
-    participant H as app/Core/Auth.php
+    participant H as app/Core/XacThuc.php
     U->>A: POST dang-nhap
-    A->>H: checkCsrf()
+    A->>H: kiemTraCsrf()
     A->>C: dangNhapTaiKhoan(body)
     C->>M: timThongTinDangNhap(identifier, isEmail)
     C->>C: password_verify()
     C->>M: timTaiKhoanTheoMa(id, stamp)
     C->>C: session_regenerate_id(true) và lưu stamp
-    A->>H: csrfToken()
+    A->>H: layCsrfToken()
     A-->>U: 200 DTO, cookie và CSRF mới
 ```
 
@@ -1152,15 +1146,15 @@ sequenceDiagram
     participant A as public/api/xac-thuc.php
     participant C as XacThucController.php
     participant M as TaiKhoan.php
-    participant H as app/Core/Auth.php
+    participant H as app/Core/XacThuc.php
     U->>A: POST doi-mat-khau
-    A->>H: checkCsrf()
+    A->>H: kiemTraCsrf()
     A->>C: doiMatKhauCaNhan(body)
-    C->>H: requireLogin()
+    C->>H: yeuCauDangNhap()
     C->>M: timTaiKhoanDuDieuKienDatLaiMatKhau(id, false)
     C->>C: So stamp, password_verify() và password_hash()
     C->>M: capNhatMatKhauTaiKhoan()
-    A->>H: endAuthSession()
+    A->>H: ketThucPhienXacThuc()
     A-->>U: 200 và csrf_token null
 ```
 
@@ -1274,7 +1268,7 @@ sequenceDiagram
     U->>A: POST them-sku
     A->>C: xuLyYeuCauQuanTriSanPham() rồi luuDuLieuQuanTriSanPham()
     C->>M: timSanPhamTheoMa() và trungPhanLoaiSku()
-    C->>M: luuBanGhiCatalog() tạo SKU
+    C->>M: luuBanGhiQuanTriSanPham() tạo SKU
     C->>M: danhSachKhoKhoiTaoSku()
     M->>D: Khóa Chi_Nhanh và Kho
     alt Mọi CN và kho đủ điều kiện
@@ -1309,7 +1303,7 @@ sequenceDiagram
         C->>C: DELETE San_Pham và commit()
         A-->>U: 200 disposition deleted
     else Ngừng, hoặc delete cần giữ lịch sử
-        C->>M: luuBanGhiCatalog() đổi trạng thái
+        C->>M: luuBanGhiQuanTriSanPham() đổi trạng thái
         C->>C: commit()
         A-->>U: 200 DTO
     end
@@ -1324,7 +1318,7 @@ Tài liệu bàn giao gọi bộ SQL là V3 theo `08_Sample_Data_v3.sql` và cá
 | Bảng | Mục đích | Khóa chính | Khóa ngoại | Cột quan trọng | Ràng buộc cần hiểu | Model/Controller và API |
 |---|---|---|---|---|---|---|
 | [Vai_Tro](../database/01_Tables.sql#L61) | Sáu mã quyền | `Ma_VT` | — | Ten_VT | Ma_VT là khóa, sáu vai trò seed ở 01 | TaiKhoan và NhanVien · Auth/Staff đọc |
-| [Tai_Khoan](../database/01_Tables.sql#L72) | Credential và thông tin liên hệ | `Ma_TK` | `Ma_VT → Vai_Tro.Ma_VT` | Email, SDT, Mat_Khau_Bam, Trang_Thai, Ngay_Cap_Nhat | Email và SDT UNIQUE, trạng thái Hoạt Động/Khóa | TaiKhoan/AuthController, NhanVienController · Auth/Staff đọc ghi, Customers đọc liên kết |
+| [Tai_Khoan](../database/01_Tables.sql#L72) | Credential và thông tin liên hệ | `Ma_TK` | `Ma_VT → Vai_Tro.Ma_VT` | Email, SDT, Mat_Khau_Bam, Trang_Thai, Ngay_Cap_Nhat | Email và SDT UNIQUE, trạng thái Hoạt Động/Khóa | TaiKhoan, XacThucController và NhanVienController đọc/ghi. KhachHangController đọc liên kết. |
 | [Chi_Nhanh](../database/01_Tables.sql#L89) | Chi nhánh hoạt động | `Ma_CN` | — | Ten_CN, Trang_Thai, Dia_Chi | Là phạm vi CN, V3 hiện thiếu tọa độ | TaiKhoan/NhanVien/SanPham · Auth/Staff đọc, Product Admin đọc và khóa |
 | [Nhan_Vien](../database/01_Tables.sql#L135) | Hồ sơ và công việc nhân viên | `Ma_NV` | `Ma_TK → Tai_Khoan.Ma_TK`, `Ma_CN → Chi_Nhanh.Ma_CN` | Ma_TK, Ma_CN, CCCD, Luong_Co_Ban, Ngay_Nghi_Viec, Trang_Thai | Tài khoản và CCCD UNIQUE, lương không âm, CN nullable | NhanVien/TaiKhoan · Staff đọc ghi, Auth liên kết |
 | [Khach_Hang](../database/01_Tables.sql#L118) | Khách online hoặc tại quầy | `Ma_KH` | `Ma_TK → Tai_Khoan.Ma_TK` | Ma_TK, Ho_Ten, SDT, Email, Dia_Chi, Ghi_Chu | Ma_TK UNIQUE nullable, email/SĐT hồ sơ không UNIQUE | TaiKhoan, KhachHang, DiaChiKhachHang · Auth/Customers ghi, Addresses khóa chủ |
@@ -1511,20 +1505,20 @@ Chương 14 tách kiểm thử HTTP, Postman thủ công, tích hợp UI và dep
 
 | File nguồn | File được gọi | Function hoặc method | Mục đích |
 |---|---|---|---|
-| `public/index.php` | `app/Core/Auth.php` | `currentUser`, `requireRole` | Xác thực trước khi render HTML |
+| `public/index.php` | `app/Core/XacThuc.php` | `nguoiDungHienTai`, `yeuCauVaiTro` | Xác thực trước khi render HTML |
 | `public/index.php` | `app/Views/layouts/KhungTaiKhoan.php`, `KhungCuaHang.php` | `require $fileKhung` | Chạy layout theo nhóm trang, tiếp tục nạp nội dung |
 | `public/api/xac-thuc.php` | `XacThucController.php`, qua đó nạp `Auth.php` | `dangNhapTaiKhoan`, `dangKyTaiKhoan`, `capNhatHoSoCaNhan`, `doiMatKhauCaNhan`, `yeuCauDatLaiMatKhau`, `datLaiMatKhauBangToken` | Nghiệp vụ Auth và tài khoản cá nhân |
-| `XacThucController.php`, `Core/Auth.php` | `Models/TaiKhoan.php` | `timTaiKhoanTheoMa`, alias `accountById`, `timTaiKhoanDuDieuKienDatLaiMatKhau`, `capNhatMatKhauTaiKhoan` và các hàm tài khoản | Đối chiếu trạng thái, truy vấn credential hoặc ghi có điều kiện |
+| `XacThucController.php`, `Core/XacThuc.php` | `Models/TaiKhoan.php` | `timTaiKhoanTheoMa`, `timTaiKhoanDuDieuKienDatLaiMatKhau`, `capNhatMatKhauTaiKhoan` và các hàm tài khoản | Đối chiếu trạng thái, truy vấn credential hoặc ghi có điều kiện |
 | `XacThucController.php` | `GuiMailDatLaiMatKhau.php` | `taoMailerDatLaiMatKhau`, `ketNoiSmtpDatLaiMatKhau`, `guiEmailDatLaiMatKhau` | Gửi thư qua PHPMailer |
 | `GuiMailDatLaiMatKhau.php` | `vendor/autoload.php` | `PHPMailer::smtpConnect`, `send` | Khởi tạo thư viện lúc cần gửi |
-| `DiaChiKhachHangController.php` | `Core/Auth.php`, `Models/DiaChiKhachHang.php` | `requireRole`, `khoaHoSoChuDiaChi`, `datDiaChiMacDinh` | Quyền chủ, khóa và cờ mặc định |
-| `ThuCungController.php` | `Core/Auth.php`, `Models/ThuCung.php` | `requireRole`, `timThuCungCuaKhachHang`, `layTrangThaiLichDatCuaThuCung` | Quyền chủ và trạng thái lịch |
+| `DiaChiKhachHangController.php` | `Core/XacThuc.php`, `Models/DiaChiKhachHang.php` | `yeuCauVaiTro`, `khoaHoSoChuDiaChi`, `datDiaChiMacDinh` | Quyền chủ, khóa và cờ mặc định |
+| `ThuCungController.php` | `Core/XacThuc.php`, `Models/ThuCung.php` | `yeuCauVaiTro`, `timThuCungCuaKhachHang`, `layTrangThaiLichDatCuaThuCung` | Quyền chủ và trạng thái lịch |
 | `NhanVienController.php` | `XacThucController.php`, `Models/NhanVien.php`, `Models/TaiKhoan.php` qua Auth | `xuLyYeuCauNhanVien`, `timHoSoNhanVien`, `themTaiKhoan`, `yeuCauDatLaiMatKhau` | Tài khoản và hồ sơ cùng giao dịch, gửi mail sau đó |
 | `KhachHangController.php` | `XacThucController.php`, `Models/KhachHang.php`, `Models/TaiKhoan.php` qua Auth | `soDienThoaiHopLe`, `timHoSoKhachHang`, `timTaiKhoanTheoMa`, `luuHoSoKhachTaiQuay` | Validate và scope chi nhánh trên dữ liệu thật |
-| `SanPhamController.php` | `Core/Auth.php`, `Models/SanPham.php` | `xuLyYeuCauCatalog`, `chiTietSanPhamCongKhai` | Catalog công khai dùng AuthError, GET lấy CSRF từ API |
+| `SanPhamController.php` | `Core/XacThuc.php`, `Models/SanPham.php` | `xuLyYeuCauDanhMucSanPham`, `chiTietSanPhamCongKhai` | Catalog công khai dùng LoiXacThuc, GET lấy CSRF từ API |
 | `QuanTriSanPhamController.php` | `SanPhamController.php`, `Models/SanPham.php` và Auth qua dependency | `docMaDanhMucHoacSanPham`, `timSanPhamTheoMa`, `timSkuSanPham`, `timTaiKhoanTheoMa` | Tái dùng kiểm ID, trạng thái SKU và credential |
 | Các Model | `Config/database.php` | `database`, hoặc dùng PDO đã truyền từ caller | Cùng kết nối DB trong phạm vi request |
-| `XacThuc.js` | `Chung.js`, URL `/api/auth.php` | `P.api()` | File chuyển tiếp nạp `xac-thuc.php` trong cùng request. FE cập nhật CSRF qua `P.api()`. |
+| `XacThuc.js` | `Chung.js`, URL `/api/xac-thuc.php` | `P.api()` | Form gọi trực tiếp adapter xác thực. FE cập nhật CSRF qua `P.api()`. |
 | Consumer nghiệp vụ Minh khi tích hợp | `Models/ThuCung.php`, `NhanVien.php`, `KhachHang.php`, `SanPham.php` | `timThuCungCuaKhachHang`, `timHoSoNhanVien`, `timHoSoKhachHang`, `timSanPhamTheoMa`, `timSkuSanPham` | Lookup chủ, CN, trạng thái và hỗ trợ khóa. Các chữ ký này có trong source, consumer liên phân hệ cần nghiệm thu |
 
 ```mermaid
@@ -1532,7 +1526,7 @@ flowchart LR
     J["XacThuc.js"] --> P["Chung.js · P.api()"]
     P --> A["public/api/xac-thuc.php"]
     A --> C["XacThucController.php"]
-    A --> H["app/Core/Auth.php"]
+    A --> H["app/Core/XacThuc.php"]
     C --> H
     H --> M["TaiKhoan.php"]
     C --> S["GuiMailDatLaiMatKhau.php"]
@@ -1545,7 +1539,7 @@ flowchart LR
     B --> C["DiaChiKhachHang.php"]
     P["thu-cung.php"] --> Q["ThuCungController.php"]
     Q --> R["ThuCung.php"]
-    B --> H["Core/Auth.php"]
+    B --> H["Core/XacThuc.php"]
     Q --> H
     C --> D["Config/database.php"]
     R --> D
@@ -1570,11 +1564,11 @@ Thay `database()` tác động mọi Model. Đổi DTO `timTaiKhoanTheoMa()` ho�
 | Cơ chế hiện có | Minh chứng và giới hạn |
 |---|---|
 | Authentication và Session | `dangNhapTaiKhoan` gọi `password_verify`, đổi ID phiên rồi lưu mã tài khoản/stamp. Cookie bảo vệ phía trình duyệt. Triển khai HTTPS còn phụ thuộc môi trường server. |
-| Authorization | `requireRole` kiểm quyền chức năng. `requireDataScope` hoặc SQL scope kiểm quyền trên bản ghi. UI ẩn nút chỉ hỗ trợ trải nghiệm. |
-| CSRF | `checkCsrf` đối chiếu token trong Session. POST nội bộ kiểm cookie và token. Một số endpoint check CSRF trước route/action nên lỗi có thể là 403 trước 404. |
-| Credential Stamp | `ACCOUNT_STAMP_SQL` và `ACCOUNT_NEXT_REVISION_SQL` thu hồi phiên nội bộ theo quyền, trạng thái và phiên bản. Khóa khách và audit chờ schema. |
+| Authorization | `yeuCauVaiTro` kiểm quyền chức năng. `kiemTraPhamViDuLieu` hoặc SQL scope kiểm quyền trên bản ghi. UI ẩn nút chỉ hỗ trợ trải nghiệm. |
+| CSRF | `kiemTraCsrf` đối chiếu token trong Session. POST nội bộ kiểm cookie và token. Một số endpoint check CSRF trước route/action nên lỗi có thể là 403 trước 404. |
+| Credential Stamp | `SQL_DAU_XAC_THUC_TAI_KHOAN` và `SQL_PHIEN_BAN_TAI_KHOAN_KE_TIEP` thu hồi phiên nội bộ theo quyền, trạng thái và phiên bản. Khóa khách và audit chờ schema. |
 | HMAC và mật khẩu | `kyTokenDatLaiMatKhau` ký token có TTL, `capNhatMatKhauKhiDatLai` ghi có điều kiện. `password_hash`/verify dùng hash hiện tại. Secret, token và thông tin đăng nhập thử nên giữ ở nơi riêng. |
-| Prepared statement | Giá trị user được bind, các fragment cột/sort lấy từ map cố định. Ví dụ `CUSTOMER_LIST_SORT` và `CATALOG_SORT`. |
+| Prepared statement | Giá trị user được bind, các fragment cột/sort lấy từ map cố định. Ví dụ `SAP_XEP_DANH_SACH_KHACH_HANG` và `SAP_XEP_SAN_PHAM_CONG_KHAI`. |
 | Chủ sở hữu, CN | `timDiaChiCuaKhachHang` và `timThuCungCuaKhachHang` lọc cả ID và Ma_KH. VT02/05 ở danh bạ chỉ thấy khách có giao dịch thật ở CN. |
 | Validation | Các Controller kiểm type, giới hạn, enum, ngày và DECIMAL. Nhiều route whitelist trường. `dangKyTaiKhoan` và `dangNhapTaiKhoan` đọc trường cần dùng, behavior từ chối field thừa tùy action. |
 | Race condition | Khóa Khach_Hang khi đổi cờ địa chỉ, khóa thú khi sửa vòng đời, khóa account/chi nhánh khi điều chuyển, khóa SP/SKU/tồn khi quản trị. UNIQUE/FK ở SQL là lớp bảo vệ tiếp theo. Tranh chấp với consumer booking/kho cần test tích hợp. |
@@ -1685,10 +1679,10 @@ Ba đề xuất schema gồm audit trạng thái tài khoản, timestamp địa 
 | 1 | [Config/database.php](../Config/database.php), `database()` | DSN, env, PDO, static và error mode | Mẫu local và Model | Hàm nào bảo đảm các tầng dùng cùng PDO? |
 | 2 | [public/index.php](../public/index.php), `$danhSachTrang`, `thamSo` | Query, whitelist và layout | [routes/web.php](../routes/web.php), View | Tệp nào thực sự quyết định route HTML hôm nay? |
 | 3 | [TaiKhoan.php](../app/Models/TaiKhoan.php), `timTaiKhoanTheoMa`, `timThongTinDangNhap` | JOIN role/hồ sơ, DTO và stamp | Bảng Tai_Khoan, Nhan_Vien, Khach_Hang | DTO nào chứa hash nội bộ, DTO nào đi ra HTTP? |
-| 4 | [Auth.php](../app/Core/Auth.php), `currentUser`, `checkCsrf` | Authentication, authorization, Session | TaiKhoan Model và auth endpoint | Cookie có giữ toàn bộ thông tin user không? |
-| 5 | [XacThucController.php](../app/Controllers/XacThucController.php), `dangKyTaiKhoan`, `dangNhapTaiKhoan` | Validation, hash, AuthError | Model TK và Service mail | Trùng email được phát hiện ở đâu và đưa ra status nào? |
+| 4 | [Auth.php](../app/Core/XacThuc.php), `nguoiDungHienTai`, `kiemTraCsrf` | Authentication, authorization, Session | TaiKhoan Model và auth endpoint | Cookie có giữ toàn bộ thông tin user không? |
+| 5 | [XacThucController.php](../app/Controllers/XacThucController.php), `dangKyTaiKhoan`, `dangNhapTaiKhoan` | Validation, hash, LoiXacThuc | Model TK và Service mail | Trùng email được phát hiện ở đâu và đưa ra status nào? |
 | 6 | [public/api/xac-thuc.php](../public/api/xac-thuc.php), `$methods`, `switch` | HTTP, query parameter, JSON và cookie | [Chung.js](../public/js/Chung.js), `P.api` | Sau login FE dùng token CSRF nào? |
-| 7 | [SanPhamController.php](../app/Controllers/SanPhamController.php), `xuLyYeuCauCatalog` | Query allowlist và DTO đọc | SanPham Model, san-pham.php | Vì sao một sản phẩm ngừng không đọc công khai được? |
+| 7 | [SanPhamController.php](../app/Controllers/SanPhamController.php), `xuLyYeuCauDanhMucSanPham` | Query allowlist và DTO đọc | SanPham Model, san-pham.php | Vì sao một sản phẩm ngừng không đọc công khai được? |
 | 8 | [DiaChiKhachHangController.php](../app/Controllers/DiaChiKhachHangController.php), `xuLyYeuCauDiaChi` rồi [ThuCungController.php](../app/Controllers/ThuCungController.php), `xuLyYeuCauThuCung` | Transaction, khóa chủ/hàng, xóa/ẩn | Hai Model tương ứng | Hai request đồng thời tranh quyền đổi cờ ở dòng nào? |
 | 9 | [NhanVienController.php](../app/Controllers/NhanVienController.php), `xuLyYeuCauNhanVien` và [QuanTriSanPhamController.php](../app/Controllers/QuanTriSanPhamController.php), `luuDuLieuQuanTriSanPham` | Phạm vi chi nhánh, kiểm công việc, vòng đời và kho | NhanVien/TaiKhoan/SanPham Model | Vì sao gửi email phải đứng sau commit và tạo tồn đứng trong transaction? |
 | 10 | [Service Contract](../.agents/skills/pawnest-development/references/service-contract.md), phần Lương cung cấp | Cùng PDO, ownership transaction và hợp đồng đề xuất | Cập nhật nghiệp vụ A–F | Hàm lookup nào có code, method nào mới là đề xuất? |
@@ -1702,11 +1696,11 @@ Ba đề xuất schema gồm audit trạng thái tài khoản, timestamp địa 
 | Vì sao sử dụng MVC? | PHP cần vừa render HTML vừa xử lý nghiệp vụ. Chia View để hiển thị, Controller để kiểm/điều phối và Model để truy vấn giúp đọc luồng rồi thử API độc lập. Ví dụ địa chỉ đi từ script HTTP đến Controller rồi Model. [Controller địa chỉ](../app/Controllers/DiaChiKhachHangController.php) |
 | Vì sao tách Model, Controller và API? | API nắm HTTP và JSON, Controller nắm quyền/validation/transaction, Model nắm câu SQL. Thao tác đặt mặc định gọi các hàm Model chuyên về dữ liệu địa chỉ. [dia-chi.php](../public/api/dia-chi.php) · [Model địa chỉ](../app/Models/DiaChiKhachHang.php) |
 | Vì sao dùng PDO? | PDO cho prepared statement, fetch kiểu mảng và transaction trên một connection. `database()` bảo đảm các tầng chia sẻ cùng PDO. [Config](../Config/database.php#L4) |
-| Vì sao Session thay vì JWT? | Dự án web cùng origin dùng cookie và PHP Session sẵn có. `currentUser()` đối chiếu DB mỗi lần cần xác thực, thuận tiện kiểm trạng thái và thu hồi phiên theo stamp. [Auth Core](../app/Core/Auth.php#L45) |
+| Vì sao Session thay vì JWT? | Dự án web cùng origin dùng cookie và PHP Session sẵn có. `nguoiDungHienTai()` đối chiếu DB mỗi lần cần xác thực, thuận tiện kiểm trạng thái và thu hồi phiên theo stamp. [Auth Core](../app/Core/XacThuc.php#L45) |
 | Mật khẩu lưu thế nào? | `dangKyTaiKhoan()` băm trước khi gọi Model, `dangNhapTaiKhoan()` xác minh bằng `password_verify()`. DB lưu `Mat_Khau_Bam`. Tạo nhân viên sinh mật khẩu riêng rồi dùng cùng cơ chế băm. [Auth Controller](../app/Controllers/XacThucController.php) · [Staff Controller](../app/Controllers/NhanVienController.php) |
-| Vì sao cần CSRF? | Trình duyệt tự mang cookie. Header `X-CSRF-Token` phải khớp phiên để lệnh POST kèm giá trị mà trang PawNest cấp. [checkCsrf](../app/Core/Auth.php#L28) |
+| Vì sao cần CSRF? | Trình duyệt tự mang cookie. Header `X-CSRF-Token` phải khớp phiên để lệnh POST kèm giá trị mà trang PawNest cấp. [kiemTraCsrf](../app/Core/XacThuc.php#L28) |
 | Credential Stamp có tác dụng gì? | So phiên đang dùng với trạng thái credential hiện tại. Revision nội bộ đổi theo access/CN để cookie cũ vẫn bị từ chối khi thay đổi rồi quay về. [Model tài khoản](../app/Models/TaiKhoan.php#L6) |
-| Sáu vai trò được thực thi thế nào? | `requireRole()` kiểm danh sách role ở từng Router/Controller. Sau đó `requireDataScope()` hoặc SQL kiểm bản ghi được phép. [Auth Core](../app/Core/Auth.php#L64) · [Phân quyền](PhanQuyen.md) |
+| Sáu vai trò được thực thi thế nào? | `yeuCauVaiTro()` kiểm danh sách role ở từng Router/Controller. Sau đó `kiemTraPhamViDuLieu()` hoặc SQL kiểm bản ghi được phép. [Auth Core](../app/Core/XacThuc.php#L64) · [Phân quyền](PhanQuyen.md) |
 | Kiểm CN ở đâu? | `timNhanVienTrongPhamVi()` dùng CN từ DB. `timHoSoKhachHang()` dùng `EXISTS` với đơn hoặc lịch của CN. Ma_CN của actor lấy từ phiên đã đối chiếu DB. [Staff Controller](../app/Controllers/NhanVienController.php#L81) · [KhachHang Model](../app/Models/KhachHang.php#L18) |
 | Vì sao cần transaction? | Tạo tài khoản/khách cần hai INSERT thống nhất. Đổi cờ địa chỉ cần hai UPDATE. Nếu thao tác sau thất bại, rollback đưa các bảng về trạng thái trước request. [taoTaiKhoanKhachHang](../app/Models/TaiKhoan.php#L154) · [datDiaChiMacDinh](../app/Models/DiaChiKhachHang.php#L75) |
 | Làm sao tránh nhiều địa chỉ mặc định? | Khóa `Khach_Hang` trước, hạ cờ cũ/nâng cờ mới và commit cùng nhau. Cột sinh `Ma_KH_Mac_Dinh` có UNIQUE. [Controller](../app/Controllers/DiaChiKhachHangController.php#L42) · [DDL](../database/01_Tables.sql#L158) |

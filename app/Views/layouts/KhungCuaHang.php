@@ -46,7 +46,9 @@ $buocMua = match ($trang) {
         <?php if ($laTaiKhoan): ?>
         <div class="container">
             <div class="breadcrumb"><a href="<?= h(url('trang-chu')) ?>">Trang chủ</a> / Tài khoản</div>
-            <div class="notice" id="account-notice">Bạn đã đăng nhập. Các thao tác chỉnh sửa hồ sơ trên trang này vẫn là bản demo.</div>
+            <?php if (in_array($trang, ['tai-khoan-lich-dat', 'tai-khoan-chi-tiet-lich-dat', 'tai-khoan-quyen-gop', 'tai-khoan-chi-tiet-quyen-gop'], true)): ?>
+                <div class="notice" id="account-notice">Màn này đang sử dụng dữ liệu demo.</div>
+            <?php endif; ?>
             <div class="account-layout">
                 <?php require THU_MUC_VIEWS . '/Components/MenuTaiKhoan.php'; ?>
                 <div><?php require $fileNoiDung; ?></div>
@@ -59,7 +61,7 @@ $buocMua = match ($trang) {
     <?php if ($laTrangMuaHang): ?>
         <script id="cart-catalog-data" type="application/json"><?= json_encode(['variants'=>$bienTheGioHang, 'branches'=>$danhMucChiNhanh], JSON_HEX_TAG | JSON_UNESCAPED_UNICODE) ?></script>
     <?php endif; ?>
-    <script id="pawnest-data" type="application/json"><?= json_encode(['products'=>$products,'catalogProducts'=>$danhMucSanPham === null ? null : array_map(static fn($p) => ['id'=>$p['id'], 'name'=>$p['name'], 'price'=>$p['price'], 'image'=>$p['image'], 'illustrative'=>$p['illustrative']], $danhMucSanPham),'groups'=>$groups,'branches'=>$branches,'addresses'=>$addresses,'services'=>$services,'rooms'=>$rooms,'initial'=>$duLieuBanDau,'paths'=>$paths,'page'=>$trang,'accountId'=>$user['Ma_TK'] ?? null,'role'=>$user['Ma_VT'] ?? null,'csrfToken'=>csrfToken(),'authReturn'=>$authReturn], JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?></script>
+    <script id="pawnest-data" type="application/json"><?= json_encode(['products'=>$products,'catalogProducts'=>$danhMucSanPham === null ? null : array_map(static fn($p) => ['id'=>$p['id'], 'name'=>$p['name'], 'price'=>$p['price'], 'image'=>$p['image'], 'illustrative'=>$p['illustrative']], $danhMucSanPham),'groups'=>$groups,'branches'=>$branches,'addresses'=>$addresses,'services'=>$services,'rooms'=>$rooms,'initial'=>$duLieuBanDau,'paths'=>$paths,'page'=>$trang,'accountId'=>$user['Ma_TK'] ?? null,'role'=>$user['Ma_VT'] ?? null,'csrfToken'=>layCsrfToken(),'authReturn'=>$authReturn], JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?></script>
     <script src="js/Chung.js" defer></script>
     <script src="js/XacThuc.js" defer></script>
     <?php foreach ($cauHinh['js'] as $module): ?><script src="js/<?= h($module) ?>.js" defer></script><?php endforeach; ?>

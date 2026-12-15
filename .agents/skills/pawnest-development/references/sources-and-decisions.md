@@ -1,10 +1,10 @@
 # Nguồn kế thừa và kết quả hợp nhất
 
-Backend Skill 1.0.1, ngày 11/12/2026, cập nhật trực tiếp từ 1.0.0. Baseline code main@839d2ca; working tree sạch trước đợt docs 1.0.0 và đã có thay đổi tài liệu khi bắt đầu đợt 1.0.1. Nhiệm vụ Minh: giữ Backend Skill/source Lương/branch main, không sửa source/SQL/Database, không commit/push/merge. Đây là quyết định tài liệu của Minh, không giả là chữ ký chung về Service Contract.
+Các mục bên dưới ghi lịch sử hợp nhất Backend Skill 1.0.1 ngày 11/12/2026. Tra [báo cáo refactor](../../../../docs/integration/luong-review/backend-vietnamese-naming-post-merge.md) cho tên source hiện hành. Baseline code main@839d2ca; working tree sạch trước đợt docs 1.0.0 và đã có thay đổi tài liệu khi bắt đầu đợt 1.0.1. Nhiệm vụ Minh: giữ Backend Skill/source Lương/branch main, không sửa source/SQL/Database, không commit/push/merge. Đây là quyết định tài liệu của Minh, không giả là chữ ký chung về Service Contract.
 
 ## Đồng bộ vào bộ ba Skill
 
-Bản này được giữ ở đường dẫn Backend hiện hành cùng Frontend Final và Integration 1.0.0-rc.1. [Nghiệm thu phía Lương](../../../../docs/integration/luong-backend-skill-acceptance.md) đã xác nhận quy tắc kho và nền, chấp thuận từng method. [Phân công theo Excel](../../pawnest-integration/references/team-ownership.md) là căn cứ theo màn. Các mục bên dưới ghi lịch sử gói Minh. Nguồn đang dùng xem tại [bàn giao bộ Skill](../../../../docs/integration/skill-system-handover.md).
+Bản này được giữ ở đường dẫn Backend hiện hành cùng Frontend Final và Integration 1.0.0-rc.1. [Nghiệm thu phía Lương](../../../../docs/integration/luong-review/luong-backend-skill-acceptance.md) đã xác nhận quy tắc kho và nền, chấp thuận từng method. [Phân công theo Excel](../../pawnest-integration/references/team-ownership.md) là căn cứ theo màn. Các mục bên dưới ghi lịch sử gói Minh. Nguồn đang dùng xem tại [bàn giao bộ Skill](../../../../docs/integration/skill-system-handover.md).
 
 ## Nguồn cập nhật 1.0.1
 

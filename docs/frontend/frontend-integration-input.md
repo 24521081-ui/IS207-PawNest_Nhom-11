@@ -1,5 +1,7 @@
 # Frontend Integration Input — PawNest
 
+> Khảo sát lịch sử ngày 11/12/2026. Khi tích hợp với checkout hiện hành, dùng [bản đồ FE–BE](../../.agents/skills/pawnest-integration/references/feature-map.md), [review fullstack](../integration/luong-review/fullstack-post-merge-review.md) và [API tiếng Việt sau refactor](../API.md).
+
 Ngày 11/12/2026 · đầu vào để Minh xây dựng Integration Skill chung; tài liệu này không phải Integration Skill. Thành viên theo xác nhận của Mỹ: Mỹ/Định làm FE; Minh/Lương làm BE. Owner chi tiết theo trang/file **Chưa xác nhận**.
 
 ## 1. Mốc khảo sát và cách đọc trạng thái

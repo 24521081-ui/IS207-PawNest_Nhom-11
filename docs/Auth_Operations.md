@@ -1,6 +1,6 @@
 # Vận hành email đặt lại mật khẩu PawNest
 
-Backend gửi thư tiếng Việt qua PHPMailer với xác thực SMTP, STARTTLS, UTF-8 và tên người gửi PawNest. Thư chứa liên kết `#token=…` có hạn 900 giây. HMAC-SHA256 vẫn ràng buộc tài khoản, email và hash mật khẩu hiện tại. Đặt lại thành công làm mất hiệu lực các liên kết và phiên đăng nhập gắn với hash cũ.
+Service [GuiMailDatLaiMatKhau.php](../app/Services/GuiMailDatLaiMatKhau.php) nạp PHPMailer từ Composer và gửi thư tiếng Việt qua SMTP xác thực, STARTTLS và UTF-8. Thư chứa liên kết `#token=…` có hạn 900 giây. HMAC-SHA256 vẫn ràng buộc tài khoản, email và hash mật khẩu hiện tại. Đặt lại thành công làm mất hiệu lực các liên kết và phiên đăng nhập gắn với hash cũ.
 
 Backend kiểm cấu hình trước khi gọi SMTP. Với yêu cầu trong quota IP, ứng dụng xác thực SMTP trước khi tra tài khoản. Lỗi kết nối, TLS hoặc xác thực trả 503 chung. Khi gửi thư, lỗi SMTP cũng trả 503 chung và chỉ ghi nhóm lỗi vào log. Nếu máy chủ SMTP từ chối ở lệnh gửi dành riêng cho người nhận, mã 503 của lần gửi đó vẫn có thể khác mã 200 của một yêu cầu không cần gửi thư. Giới hạn vẫn là 5 yêu cầu/IP và 1 lần gửi/tài khoản trong 15 phút. Lần gửi bị từ chối vẫn tính lượt tài khoản. Các PHP worker cùng ứng dụng dùng chung khóa HMAC và thư mục quota. Nếu cần ghi đè thư mục mặc định dưới thư mục tạm của hệ điều hành, đặt `PAWNEST_RESET_RATE_DIR` thành đường dẫn riêng, có quyền ghi và nằm ngoài `public/`.
 
@@ -51,15 +51,15 @@ Backend kiểm cấu hình trước khi gọi SMTP. Với yêu cầu trong quota
 
 ## Kiểm thử với Postman
 
-Đổi URL và tham số `action` trong Collection theo ví dụ dưới đây. Giữ method, body, cookie jar và các biến CSRF hiện có. [Bảng đổi tên và hướng dẫn chuyển đổi](integration/luong-naming-refactor.md#đối-chiếu-endpoint-và-action).
+Dùng `/api/xac-thuc.php` và action tiếng Việt trong Collection. Giữ method, body, cookie jar và biến CSRF. [Ma trận endpoint hiện hành](integration/luong-review/backend-vietnamese-naming-post-merge.md#các-api-chính-thức).
 
 Dùng Collection Auth hiện tại trong workspace Postman. Chỉnh base URL thành `http://localhost:8000` và giữ cookie jar cho hostname này. Repo không chứa bản export Collection. Nếu thiếu request ở workspace, tạo từ method, action và body trong [hợp đồng API Auth](API_Auth.md#api-hiện-có). Dùng một tài khoản trong MySQL thử có địa chỉ trùng với hộp thư đã xác nhận được phép nhận.
 
 1. Gọi `GET /api/xac-thuc.php?action=thong-tin-ca-nhan` khi chưa đăng nhập. Dùng `csrf_token` từ phản hồi 401 làm header `X-CSRF-Token` cho các POST cùng cookie. Khi login đổi phiên, dùng CSRF mới. Các request có body dùng `Content-Type: application/json`.
 2. Kiểm thiếu cấu hình bằng cách tạm bỏ một biến SMTP rồi khởi động PHP. Kiểm cấu hình không hợp lệ bằng cách đặt cổng thành `65536` rồi khởi động lại. Gọi `POST /api/xac-thuc.php?action=quen-mat-khau` với email kiểm thử và kiểm 503, `success: false`, thông báo chung. Khôi phục cấu hình đúng và khởi động lại. Dùng môi trường thử hoặc quota thử riêng để tránh số lượt cũ ảnh hưởng lần gửi thật.
 3. Đăng nhập bằng mật khẩu cũ và giữ một phiên riêng để kiểm thu hồi. Ở phiên khách, gọi `POST /api/xac-thuc.php?action=quen-mat-khau` với body `{"email":"<địa chỉ đã xác nhận>"}`. Kiểm 200 và email trong inbox hoặc Spam. Kiểm người gửi PawNest, nội dung tiếng Việt, hạn 15 phút và phần `#token=` của URL. Sao chép riêng giá trị sau `#token=` vào Postman Vault hoặc giữ cục bộ. [Postman Vault](https://learning.postman.com/docs/use/postman-vault/use-vault-secrets).
-4. Với cookie và CSRF của phiên khách, gọi `POST /api/xac-thuc.php?action=dat-lai-mat-khau` với `token`, `password` mới và `password_confirmation` trùng nhau. Kiểm 200. Gửi lại body với cùng token và kiểm 400. Gọi `GET thong-tin-ca-nhan` bằng cookie đã đăng nhập trước lúc reset và kiểm 401. Gọi login với mật khẩu cũ để kiểm 401, rồi dùng mật khẩu mới để kiểm 200.
-5. Xin một liên kết mới sau khi qua giới hạn 1 lần gửi/tài khoản trong 15 phút. Để liên kết mới hết hạn ít nhất 15 phút mà chưa dùng rồi gửi reset. Kiểm 400. Kiểm thêm register, login bằng email/SĐT, me, logout, CSRF sai và email lạ. Với email lạ, chỉ dùng địa chỉ thử không thuộc khách hàng.
+4. Với cookie và CSRF của phiên khách, gọi `POST /api/xac-thuc.php?action=dat-lai-mat-khau` với `token`, `password` mới và `password_confirmation` trùng nhau. Kiểm 200. Gửi lại body với cùng token và kiểm 400. Gọi GET `/api/xac-thuc.php?action=thong-tin-ca-nhan` bằng cookie đã đăng nhập trước lúc reset và kiểm 401. Gọi POST `/api/xac-thuc.php?action=dang-nhap` với mật khẩu cũ để kiểm 401, rồi dùng mật khẩu mới để kiểm 200.
+5. Xin một liên kết mới sau khi qua giới hạn 1 lần gửi/tài khoản trong 15 phút. Để liên kết mới hết hạn ít nhất 15 phút mà chưa dùng rồi gửi reset. Kiểm 400. Kiểm thêm `dang-ky`, `dang-nhap` bằng email/SĐT, `thong-tin-ca-nhan`, `dang-xuat`, CSRF sai và email lạ. Với email lạ, chỉ dùng địa chỉ thử không thuộc khách hàng.
 
 ## Nghiệm thu Backend ngày 11/12/2026
 

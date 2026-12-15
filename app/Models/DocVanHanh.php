@@ -1,5 +1,8 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__ . '/../Controllers/NhanVienController.php';
+require_once __DIR__ . '/../Controllers/KhachHangController.php';
+require_once __DIR__ . '/../Controllers/QuanTriSanPhamController.php';
 
 /**
  * Đọc danh sách vận hành sau khi router đã kiểm quyền xem màn.
@@ -7,8 +10,11 @@ declare(strict_types=1);
  */
 function docDanhSachVanHanh(PDO $db, string $screen, ?string $branch, ?string $staffId): array
 {
-    $where = $branch === null ? '' : ' WHERE ';
-    [$sql, $columns, $filters] = match ($screen) {
+    if (in_array($screen, ['nhan-vien', 'khach-hang', 'san-pham', 'danh-muc-san-pham'], true)) {
+        return docDanhSachQuanLyLuong($screen);
+    }
+    $dieuKienLoc = $branch === null ? '' : ' WHERE ';
+    [$cauSql, $cacCot, $boLoc] = match ($screen) {
         'lich-chi-nhanh' => [
             'SELECT l.Ma_DL id, l.Ngay_Tao created, l.Trang_Thai status,
                     (SELECT COUNT(*) FROM CT_Dat_DV d WHERE d.Ma_DL = l.Ma_DL) grooming,
@@ -40,32 +46,11 @@ function docDanhSachVanHanh(PDO $db, string $screen, ?string $branch, ?string $s
              FROM Tai_Khoan t JOIN Vai_Tro v ON v.Ma_VT = t.Ma_VT ORDER BY t.Ma_TK',
             ['name'=>'Họ tên','email'=>'Email','role'=>'Vai trò','status'=>'Trạng thái'], ['role','status'],
         ],
-        'nhan-vien' => [
-            'SELECT n.Ma_NV id, t.Ho_Ten name, t.SDT phone, v.Ten_VT role, c.Ten_CN branch,
-                    n.Trang_Thai status, t.Ma_TK account
-             FROM Nhan_Vien n JOIN Tai_Khoan t ON t.Ma_TK = n.Ma_TK
-             JOIN Vai_Tro v ON v.Ma_VT = t.Ma_VT LEFT JOIN Chi_Nhanh c ON c.Ma_CN = n.Ma_CN'
-             . ($branch === null ? '' : $where . 'n.Ma_CN = ? AND t.Ma_VT IN (\'VT02\', \'VT03\', \'VT04\', \'VT05\')') . ' ORDER BY n.Ma_NV',
-            ['name'=>'Họ tên','phone'=>'Điện thoại','role'=>'Vai trò','branch'=>'Chi nhánh','status'=>'Trạng thái'], ['branch','role','status'],
-        ],
-        'khach-hang' => [
-            'SELECT k.Ma_KH id, k.Ho_Ten name, k.Email email, k.SDT phone,
-                    (SELECT COUNT(*) FROM Dia_Chi_KH a WHERE a.Ma_KH = k.Ma_KH) addresses,
-                    (SELECT COUNT(*) FROM Thu_Cung p WHERE p.Ma_KH = k.Ma_KH) pets
-             FROM Khach_Hang k ORDER BY k.Ma_KH',
-            ['name'=>'Họ tên','email'=>'Email','phone'=>'Điện thoại','addresses'=>'Số địa chỉ','pets'=>'Số thú cưng'], [],
-        ],
         'chi-nhanh' => [
             'SELECT c.Ma_CN id, c.Ten_CN name, c.Dia_Chi address, c.SDT phone, c.Trang_Thai status, k.Ten_Kho stock
              FROM Chi_Nhanh c LEFT JOIN Kho k ON k.Ma_CN = c.Ma_CN'
-             . ($branch === null ? '' : $where . 'c.Ma_CN = ?') . ' ORDER BY c.Ma_CN',
+             . ($branch === null ? '' : $dieuKienLoc . 'c.Ma_CN = ?') . ' ORDER BY c.Ma_CN',
             ['name'=>'Chi nhánh','address'=>'Địa chỉ','phone'=>'Điện thoại','stock'=>'Kho liên kết','status'=>'Trạng thái'], ['status'],
-        ],
-        'san-pham' => [
-            'SELECT p.Ma_SP id, p.Ten_SP name, d.Ten_DM_SP category, p.Loai_SP kind, p.Trang_Thai status,
-                    (SELECT MIN(s.Gia_Ban) FROM Phien_Ban_SP s WHERE s.Ma_SP = p.Ma_SP) price, p.Mo_Ta note
-             FROM San_Pham p JOIN Danh_Muc_San_Pham d ON d.Ma_DM_SP = p.Ma_DM_SP ORDER BY p.Ma_SP',
-            ['name'=>'Sản phẩm','category'=>'Danh mục','kind'=>'Loại','price'=>'Giá SKU thấp nhất','status'=>'Trạng thái'], ['category','kind','status'],
         ],
         'sku' => [
             'SELECT s.Ma_SKU id, p.Ten_SP product, s.Ten_Phan_Loai name, s.Gia_Ban price, s.Trang_Thai status
@@ -78,20 +63,20 @@ function docDanhSachVanHanh(PDO $db, string $screen, ?string $branch, ?string $s
                     IF(dc.Dang_Mo, 'Đang cung cấp', 'Tạm ngừng') offering, d.Mo_Ta note
              FROM Dich_Vu_Chi_Nhanh dc JOIN Dich_Vu d ON d.Ma_DV = dc.Ma_DV
              JOIN Danh_Muc_Dich_Vu m ON m.Ma_DM_DV = d.Ma_DM_DV JOIN Chi_Nhanh c ON c.Ma_CN = dc.Ma_CN"
-             . ($branch === null ? '' : $where . 'dc.Ma_CN = ?') . ' ORDER BY c.Ma_CN, d.Ma_DV',
+             . ($branch === null ? '' : $dieuKienLoc . 'dc.Ma_CN = ?') . ' ORDER BY c.Ma_CN, d.Ma_DV',
             ['name'=>'Dịch vụ','category'=>'Danh mục','branch'=>'Chi nhánh','price'=>'Giá','duration'=>'Phút','offering'=>'Cung cấp tại chi nhánh'], ['branch','category','offering'],
         ],
         'phong' => [
             'SELECT p.Ma_Phong id, p.Ten_Phong name, c.Ten_CN branch, l.Ten_Loai_Phong type, p.Khu_Vuc area, p.Trang_Thai status
              FROM Phong p JOIN Chi_Nhanh c ON c.Ma_CN = p.Ma_CN JOIN Loai_Phong l ON l.Ma_Loai_Phong = p.Ma_Loai_Phong'
-             . ($branch === null ? '' : $where . 'p.Ma_CN = ?') . ' ORDER BY p.Ma_Phong',
+             . ($branch === null ? '' : $dieuKienLoc . 'p.Ma_CN = ?') . ' ORDER BY p.Ma_Phong',
             ['name'=>'Phòng','branch'=>'Chi nhánh','type'=>'Loại phòng','area'=>'Khu vực','status'=>'Trạng thái'], ['branch','type','status'],
         ],
         'loai-phong' => [
             'SELECT l.Ma_Loai_Phong id, l.Ten_Loai_Phong name, l.Suc_Chua_Toi_Da capacity,
                     l.Can_Nang_Toi_Da_Kg weight, l.Tong_Can_Nang_Toi_Da total
              FROM Loai_Phong l'
-             . ($branch === null ? '' : $where . 'EXISTS (SELECT 1 FROM Phong p WHERE p.Ma_Loai_Phong = l.Ma_Loai_Phong AND p.Ma_CN = ?)')
+             . ($branch === null ? '' : $dieuKienLoc . 'EXISTS (SELECT 1 FROM Phong p WHERE p.Ma_Loai_Phong = l.Ma_Loai_Phong AND p.Ma_CN = ?)')
              . ' ORDER BY l.Ma_Loai_Phong',
             ['name'=>'Loại phòng','capacity'=>'Sức chứa','weight'=>'Kg mỗi bé','total'=>'Tổng kg tối đa'], [],
         ],
@@ -99,40 +84,108 @@ function docDanhSachVanHanh(PDO $db, string $screen, ?string $branch, ?string $s
             "SELECT g.Ma_BG id, g.Ten_Goi name, l.Ten_Loai_Phong type, g.So_Gio hours,
                     g.Don_Gia price, IF(g.Dang_Hoat_Dong, 'Áp dụng', 'Ngừng áp dụng') status
              FROM Bang_Gia_Luu_Tru g JOIN Loai_Phong l ON l.Ma_Loai_Phong = g.Ma_Loai_Phong"
-             . ($branch === null ? '' : $where . 'EXISTS (SELECT 1 FROM Phong p WHERE p.Ma_Loai_Phong = g.Ma_Loai_Phong AND p.Ma_CN = ?)')
+             . ($branch === null ? '' : $dieuKienLoc . 'EXISTS (SELECT 1 FROM Phong p WHERE p.Ma_Loai_Phong = g.Ma_Loai_Phong AND p.Ma_CN = ?)')
              . ' ORDER BY l.Ma_Loai_Phong, g.So_Gio',
             ['name'=>'Gói','type'=>'Loại phòng','hours'=>'Số giờ','price'=>'Đơn giá (₫)','status'=>'Trạng thái'], ['type','status'],
         ],
     };
-    $query = $db->prepare($sql);
-    $params = $screen === 'viec-cham-soc' ? [$branch, $staffId] : ($branch === null ? [] : [$branch]);
-    $query->execute($params);
-    $rows = $query->fetchAll();
-    $fields = [];
-    foreach ($columns + ['account'=>'Tài khoản liên kết', 'note'=>'Mô tả'] as $key => $label) {
-        if (!isset($columns[$key]) && !array_key_exists($key, $rows[0] ?? [])) continue;
-        $fields[$key] = ['label' => $label, 'type'=>'text', 'options'=>[]];
+    $truyVan = $db->prepare($cauSql);
+    $thamSoTruyVan = $screen === 'viec-cham-soc' ? [$branch, $staffId] : ($branch === null ? [] : [$branch]);
+    $truyVan->execute($thamSoTruyVan);
+    $cacDong = $truyVan->fetchAll();
+    $cacTruong = [];
+    foreach ($cacCot + ['account'=>'Tài khoản liên kết', 'note'=>'Mô tả'] as $khoa => $label) {
+        if (!isset($cacCot[$khoa]) && !array_key_exists($khoa, $cacDong[0] ?? [])) continue;
+        $cacTruong[$khoa] = ['label' => $label, 'type'=>'text', 'options'=>[]];
     }
-    foreach ($filters as $key) {
-        foreach ($rows as $row) {
-            if ($row[$key] !== null && $row[$key] !== '') $fields[$key]['options'][$row[$key]] = $row[$key];
+    foreach ($boLoc as $khoa) {
+        foreach ($cacDong as $dong) {
+            if ($dong[$khoa] !== null && $dong[$khoa] !== '') $cacTruong[$khoa]['options'][$dong[$khoa]] = $dong[$khoa];
         }
     }
-    return ['fields'=>$fields, 'columns'=>array_keys($columns), 'filters'=>$filters, 'rows'=>$rows];
+    return ['fields'=>$cacTruong, 'columns'=>array_keys($cacCot), 'filters'=>$boLoc, 'rows'=>$cacDong];
 }
 
 function docChiTietKhachHangVanHanh(PDO $db, string $customerId): ?array
 {
-    $customer = $db->prepare('SELECT Ho_Ten FROM Khach_Hang WHERE Ma_KH = ?');
-    $customer->execute([$customerId]);
-    $name = $customer->fetchColumn();
-    if ($name === false) return null;
+    $actor = yeuCauVaiTroNhanVien(['VT02', 'VT05', 'VT06']);
+    try {
+        $khach = xuLyYeuCauKhachHang('chi-tiet', ['id' => $customerId]);
+    } catch (LoiXacThuc $e) {
+        if (in_array($e->getCode(), [400, 404], true)) return null;
+        throw $e;
+    }
+    $ten = $khach['Ho_Ten'];
+    if ($actor['Ma_VT'] !== 'VT06') {
+        return ['name' => $ten, 'directory' => array_intersect_key($khach, array_flip(['Ma_KH', 'SDT', 'Email']))];
+    }
 
-    $addresses = $db->prepare('SELECT Ten_Nguoi_Nhan, Dia_Chi, Phuong_Xa, Tinh_Thanh, Mac_Dinh
+    $cacDiaChi = $db->prepare('SELECT Ten_Nguoi_Nhan, Dia_Chi, Phuong_Xa, Tinh_Thanh, Mac_Dinh
         FROM Dia_Chi_KH WHERE Ma_KH = ? ORDER BY Mac_Dinh DESC, Ma_DC');
-    $addresses->execute([$customerId]);
-    $pets = $db->prepare('SELECT Ten_TC, Loai, Giong FROM Thu_Cung
+    $cacDiaChi->execute([$customerId]);
+    $cacThuCung = $db->prepare('SELECT Ten_TC, Loai, Giong FROM Thu_Cung
         WHERE Ma_KH = ? AND Dang_Hoat_Dong = 1 ORDER BY Ten_TC, Ma_TC');
-    $pets->execute([$customerId]);
-    return ['name'=>$name, 'addresses'=>$addresses->fetchAll(), 'pets'=>$pets->fetchAll()];
+    $cacThuCung->execute([$customerId]);
+    return ['name'=>$ten, 'addresses'=>$cacDiaChi->fetchAll(), 'pets'=>$cacThuCung->fetchAll()];
+}
+
+function docDanhSachQuanLyLuong(string $man): array
+{
+    [$endpoint, $hanhDong, $cacTruong, $boLoc] = match ($man) {
+        'nhan-vien' => ['nhan-vien', 'danh-sach', [
+            'name'=>['Ho_Ten','Họ tên'], 'phone'=>['SDT','Điện thoại'], 'role'=>['Ten_VT','Vai trò'],
+            'branch'=>['Ten_CN','Chi nhánh'], 'status'=>['Trang_Thai_Tai_Khoan','Tài khoản'], 'work'=>['Trang_Thai_Lam_Viec','Công việc'],
+        ], ['role', 'branch', 'status', 'work']],
+        'khach-hang' => ['khach-hang', 'danh-sach', [
+            'name'=>['Ho_Ten','Họ tên'], 'phone'=>['SDT','Điện thoại'], 'email'=>['Email','Email'],
+            'status'=>['Trang_Thai_Tai_Khoan','Tài khoản'],
+        ], ['status']],
+        'san-pham' => ['quan-tri-san-pham', 'danh-sach', [
+            'name'=>['Ten_SP','Sản phẩm'], 'category'=>['Ten_DM_SP','Danh mục'], 'kind'=>['Loai_SP','Loại'],
+            'price'=>['Gia_Ban_Tu','Giá SKU thấp nhất'], 'status'=>['Trang_Thai','Trạng thái'],
+        ], ['category', 'kind', 'status']],
+        'danh-muc-san-pham' => ['quan-tri-san-pham', 'danh-muc', [
+            'name'=>['Ten_DM_SP','Danh mục'], 'note'=>['Mo_Ta','Mô tả'],
+        ], []],
+    };
+    $danhTinh = yeuCauDangNhap();
+    if ($man === 'khach-hang' && $danhTinh['Ma_VT'] === 'VT02') {
+        unset($cacTruong['email'], $cacTruong['status']);
+        $boLoc = [];
+    }
+    $lay = static fn (array $query): array => match ($endpoint) {
+        'nhan-vien' => xuLyYeuCauNhanVien($hanhDong, $query, []),
+        'khach-hang' => xuLyYeuCauKhachHang($hanhDong, $query),
+        'quan-tri-san-pham' => xuLyYeuCauQuanTriSanPham($hanhDong, $query),
+    };
+    $cacDong = [];
+    if ($hanhDong === 'danh-muc') {
+        $cacDong = $lay([]);
+    } else {
+        // Cùng ràng buộc phân trang và phạm vi với API hiện hành.
+        for ($trang = 1; $trang <= 10000; $trang++) {
+            $ketQua = $lay(['page' => (string) $trang, 'page_size' => '100']);
+            array_push($cacDong, ...$ketQua['items']);
+            if ($trang >= $ketQua['pagination']['total_pages']) break;
+        }
+    }
+    $ma = match ($man) {
+        'nhan-vien' => 'Ma_NV', 'khach-hang' => 'Ma_KH', 'san-pham' => 'Ma_SP', 'danh-muc-san-pham' => 'Ma_DM_SP',
+    };
+    $fields = $rows = [];
+    foreach ($cacTruong as $khoa => [$cot, $label]) {
+        $fields[$khoa] = ['label' => $label, 'type' => 'text', 'options' => []];
+    }
+    foreach ($cacDong as $dong) {
+        $row = ['id' => $dong[$ma]];
+        foreach ($cacTruong as $khoa => [$cot]) {
+            $row[$khoa] = $dong[$cot] ?? null;
+            if (in_array($khoa, $boLoc, true) && $row[$khoa] !== null) {
+                $fields[$khoa]['options'][$row[$khoa]] = $row[$khoa];
+            }
+        }
+        if ($man === 'khach-hang') $row['linked'] = isset($dong['Ma_TK']);
+        $rows[] = $row;
+    }
+    return ['fields'=>$fields, 'columns'=>array_keys($fields), 'filters'=>$boLoc, 'rows'=>$rows];
 }

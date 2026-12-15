@@ -9,24 +9,24 @@ function xuLyBangGiaLuuTru(string $action, array $query = [], array $body = []):
     if($action==='danh-sach'){return danhSachBangGiaLuuTru(boLocLuuTru($query));}
     if($action==='chi-tiet'){return layThongTinGoiLuuTru(maLuuTru($query['ma_bg']??null));}
     if($action==='them'){
-        $input=duLieuLuuTru($body,'price',true);
-        return giaoDichLuuTru(static function(PDO $p)use($input):array{
-            $type=layThongTinLoaiPhong($input['Ma_Loai_Phong'],$p,true);$input['Ma_Loai_Phong']=$type['Ma_Loai_Phong'];$id=themGoiGiaLuuTru($input,$p);
-            return ['Goi_Gia'=>layThongTinGoiLuuTru($id,$p),'warnings'=>canhBaoBangGiaLuuTru($type['Ma_Loai_Phong'],$p)];
+        $duLieuDauVao=duLieuLuuTru($body,'price',true);
+        return giaoDichLuuTru(static function(PDO $p)use($duLieuDauVao):array{
+            $loai=layThongTinLoaiPhong($duLieuDauVao['Ma_Loai_Phong'],$p,true);$duLieuDauVao['Ma_Loai_Phong']=$loai['Ma_Loai_Phong'];$maBanGhi=themGoiGiaLuuTru($duLieuDauVao,$p);
+            return ['Goi_Gia'=>layThongTinGoiLuuTru($maBanGhi,$p),'warnings'=>canhBaoBangGiaLuuTru($loai['Ma_Loai_Phong'],$p)];
         });
     }
-    if(!in_array($action,['cap-nhat','cap-nhat-trang-thai'],true)){throw new LuuTruException('Không tìm thấy API.',404);}
-    $id=maLuuTru($body['Ma_BG']??null);unset($body['Ma_BG']);
-    if($action==='cap-nhat-trang-thai'){if(array_keys($body)!==['Dang_Hoat_Dong'] || !is_bool($body['Dang_Hoat_Dong'])){throw new LuuTruException('Dang_Hoat_Dong phải là JSON boolean.',400);}$input=$body;}
-    else{$input=duLieuLuuTru($body,'price',false);}
-    return giaoDichLuuTru(static function(PDO $p)use($id,$input,$action):array{
-        $snapshot=layThongTinGoiLuuTru($id,$p);$type=layThongTinLoaiPhong($snapshot['Ma_Loai_Phong'],$p,true);$current=layThongTinGoiLuuTru($id,$p,true);$id=$current['Ma_BG'];
-        if($action==='cap-nhat' || ($input['Dang_Hoat_Dong']??false)===true){gioGoiLuuTru($input['So_Gio']??$current['So_Gio']);}
-        if(isset($input['So_Gio']) && $input['So_Gio']!==$current['So_Gio']){
-            if(kiemTraGoiGiaDaDuocSuDung($id,$p)){throw new LuuTruException('Gói giá đã có giao dịch, không thay đổi số giờ.',409);}
-            kiemTraTrungGoiGia($type['Ma_Loai_Phong'],$input['So_Gio'],$id,$p);
+    if(!in_array($action,['cap-nhat','cap-nhat-trang-thai'],true)){throw new LoiLuuTru('Không tìm thấy API.',404);}
+    $maBanGhi=maLuuTru($body['Ma_BG']??null);unset($body['Ma_BG']);
+    if($action==='cap-nhat-trang-thai'){if(array_keys($body)!==['Dang_Hoat_Dong'] || !is_bool($body['Dang_Hoat_Dong'])){throw new LoiLuuTru('Dang_Hoat_Dong phải là JSON boolean.',400);}$duLieuDauVao=$body;}
+    else{$duLieuDauVao=duLieuLuuTru($body,'price',false);}
+    return giaoDichLuuTru(static function(PDO $p)use($maBanGhi,$duLieuDauVao,$action):array{
+        $snapshot=layThongTinGoiLuuTru($maBanGhi,$p);$loai=layThongTinLoaiPhong($snapshot['Ma_Loai_Phong'],$p,true);$hienTai=layThongTinGoiLuuTru($maBanGhi,$p,true);$maBanGhi=$hienTai['Ma_BG'];
+        if($action==='cap-nhat' || ($duLieuDauVao['Dang_Hoat_Dong']??false)===true){gioGoiLuuTru($duLieuDauVao['So_Gio']??$hienTai['So_Gio']);}
+        if(isset($duLieuDauVao['So_Gio']) && $duLieuDauVao['So_Gio']!==$hienTai['So_Gio']){
+            if(kiemTraGoiGiaDaDuocSuDung($maBanGhi,$p)){throw new LoiLuuTru('Gói giá đã có giao dịch, không thay đổi số giờ.',409);}
+            kiemTraTrungGoiGia($loai['Ma_Loai_Phong'],$duLieuDauVao['So_Gio'],$maBanGhi,$p);
         }
-        capNhatLuuTru('price',$id,$input,$current,$p);
-        return ['Goi_Gia'=>layThongTinGoiLuuTru($id,$p),'warnings'=>canhBaoBangGiaLuuTru($type['Ma_Loai_Phong'],$p)];
+        capNhatLuuTru('price',$maBanGhi,$duLieuDauVao,$hienTai,$p);
+        return ['Goi_Gia'=>layThongTinGoiLuuTru($maBanGhi,$p),'warnings'=>canhBaoBangGiaLuuTru($loai['Ma_Loai_Phong'],$p)];
     });
 }

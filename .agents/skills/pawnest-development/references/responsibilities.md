@@ -1,6 +1,6 @@
 # Phân công nghiệp vụ kế thừa
 
-Phân công Backend đối chiếu sheet Kế hoạch và nghiệm thu Lương. [Phân công đầy đủ của bốn thành viên](../../pawnest-integration/references/team-ownership.md). Lịch và phân công chi tiết là kế hoạch; editor shared cần xác nhận theo task.
+Phân công Backend đối chiếu sheet Kế hoạch và nghiệm thu Lương. Phạm vi dưới đây gồm cả nghiệp vụ đang triển khai và nghiệp vụ dự kiến. Tra [ma trận dependency hiện hành](dependency-matrix.md) trước khi dùng một helper hoặc endpoint. [Phân công đầy đủ của bốn thành viên](../../pawnest-integration/references/team-ownership.md). Lịch và phân công chi tiết là kế hoạch; editor shared cần xác nhận theo task.
 
 | Owner dự kiến | Phạm vi | Phối hợp |
 | --- | --- | --- |

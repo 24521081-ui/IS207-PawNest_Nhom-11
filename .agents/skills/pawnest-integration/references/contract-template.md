@@ -6,7 +6,7 @@ Mỗi API mới ghi một mục trong [danh mục API](../../../../docs/API.md) 
 ## [Mã chức năng / use case]
 - Owner BE / consumer FE / người review:
 - Route HTML + View + JS:
-- HTTP method + URL + Content-Type:
+- HTTP method + URL tiếng Việt + action tiếng Việt + Content-Type:
 - Trạng thái contract: PROPOSED | PENDING | CONFIRMED
 - Implementation: NOT_IMPLEMENTED | IN_PROGRESS | IMPLEMENTED
 - Test: NOT_TESTED | PASSED | FAILED | BLOCKED
@@ -26,10 +26,10 @@ Mỗi API mới ghi một mục trong [danh mục API](../../../../docs/API.md) 
 
 Với luồng đọc chỉ cần các mục có liên quan; không tạo thủ tục phê duyệt nặng. Với ghi kho/tiền/phòng, yêu cầu dependency, transaction, side effect và test rollback/replay rõ trước nối thật. Không để field ví dụ làm hợp đồng chính thức.
 
-## Ví dụ contract đã có: Auth me
+## Ví dụ hợp đồng đã triển khai: danh tính phiên
 
-Tra GET me tại [bảng API Auth](../../../../docs/API_Auth.md#api-hiện-có), gồm hồ sơ nullable và bootstrap phiên khách. Dùng trạng thái đã có code ở baseline; ghi test mới theo ca và môi trường thực tế.
+`GET /api/xac-thuc.php?action=thong-tin-ca-nhan` trả hồ sơ nullable khi có phiên hợp lệ. Khách nhận JSON 401 với CSRF bootstrap. Tham chiếu [API Auth](../../../../docs/API_Auth.md#api-hiện-có) và [giao tiếp FE–BE](transport-auth.md#papi-session-và-csrf) cho DTO và Postman.
 
-## Ví dụ lập hợp đồng mới: tồn một SKU theo chi nhánh
+## Ví dụ hợp đồng đã triển khai: tồn một SKU theo chi nhánh
 
-Chỉ là mẫu nhu cầu, PROPOSED / NOT_IMPLEMENTED / NOT_TESTED: đọc theo SKU + chi nhánh hoặc danh sách nhánh cung cấp; data phải định danh Ma_SKU, Ma_CN và số khả dụng cùng kiểu/độ chính xác được chốt. Không trả giá vốn. FE cần loading, 0 tồn, nhánh không có row, lỗi mạng và response cũ. Minh (BE kho) + Lương (consumer checkout) + FE phải thống nhất URL/method/trường/null/error trước khi gọi endpoint thật. Không tự đặt URL, không giả lập response thật khi chưa có API.
+`GET /api/ton-kho.php?action=kha-dung&ma_sku=<Ma_SKU>&ma_cn=<Ma_CN>` là tra cứu công khai theo một cặp mã. `data` có `Ma_SKU`, `Ma_CN` và `SL_Kha_Dung` là DECIMAL string 3 chữ số lẻ. Cặp hợp lệ chưa có dòng tồn trả `0.000`. Tra [F14](../../../../docs/backend/F14.md) cho lỗi và các action liên quan. Đây là API đọc đã có. Catalog hiện có đường đọc qua PHP, còn policy ghi checkout và giữ tồn cần chốt theo [điểm chặn tích hợp](business-gates.md).

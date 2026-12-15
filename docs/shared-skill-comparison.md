@@ -37,7 +37,7 @@ Phân loại: IDENTICAL = giống trong phạm vi kiểm tra; COMPATIBLE = khác
 
 | Nội dung / phân loại | Minh | Lương | Bằng chứng và ảnh hưởng/rủi ro | Đề xuất / người xác nhận |
 | --- | --- | --- | --- | --- |
-| MVC — COMPATIBLE | Core/config tách, routes nạp | MVC hàm tương tự | app/Controllers chỉ AuthController; Models chỉ TaiKhoan; chưa Services/Middleware/Helpers hoặc autoload/namespace cả hai | Tái sử dụng code; thêm Service đúng nhu cầu / Minh+Lương |
+| MVC — COMPATIBLE | Core/config tách, routes nạp | MVC hàm tương tự | app/Controllers chỉ XacThucController; Models chỉ TaiKhoan; chưa Services/Middleware/Helpers hoặc autoload/namespace cả hai | Tái sử dụng code; thêm Service đúng nhu cầu / Minh+Lương |
 | Config path — CONFLICT | config/database.php trả array; Core/Database.php khai báo database | Config/database.php khai báo database và đọc local | M:TaiKhoan.php:3 require Core; L:TaiKhoan.php:3 require ../../Config; nạp hai nơi trùng hàm | Đề xuất config chữ thường theo cấu trúc mục tiêu, Core quản lý PDO; sửa require/ignore đồng bộ sau duyệt / cả hai |
 | PDO API — COMPATIBLE | database():PDO, static/utf8mb4/exception/native/FETCH_ASSOC; có DB_NAME | Cùng signature/options, schema paw_nest cố định | M:Core/Database.php, config/database.php; L:Config/database.php | Một nơi định nghĩa database(), không tạo Database class thứ hai / cả hai |
 | Session — CONFLICT | account_id/csrf | Thêm credential_stamp | Core/Auth.php:45, Controller M:35 L:54/78; phiên trước nâng cấp thiếu stamp phải login lại | Chốt thu hồi phiên/rollout đủ nhóm file / Lương+Minh |

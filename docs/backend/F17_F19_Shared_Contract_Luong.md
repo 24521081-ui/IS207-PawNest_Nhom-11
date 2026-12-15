@@ -5,6 +5,10 @@
 
 Các hàm dưới **đã có implementation và PASSED độc lập** (F01–F17, B09–12, E08, G13/G17 trong [TestReport](../testing/F17_F19_TestReport.md)). Không gọi HTTP nội bộ. Nguồn HTTP/quyết định [Backend](F17_F19_Backend.md); đây là giao diện PHP consumer, không khai báo class Service chưa tồn tại.
 
+## Dependency Core từ bản merge fullstack
+
+Consumer PHP dùng [Core xác thực hiện hành](../API_Auth.md#hợp-đồng-php-của-core-xác-thực) để xác thực và kiểm phạm vi trước khi gọi các helper lưu trú. Trong bản chuẩn hóa, exception nghiệp vụ của lưu trú là `LoiLuuTru`; chữ ký, DTO, điều kiện khóa và quy tắc transaction bên dưới vẫn áp dụng. Các class trong Shared Service Contract tiếp tục ở trạng thái đề xuất. [Đối chiếu và kiểm thử](../integration/luong-review/backend-vietnamese-naming-post-merge.md)
+
 ## Import và điều kiện chung
 
 Caller ở `app/Controllers` tương lai:
@@ -56,7 +60,7 @@ Tổng hợp nhiều thú: không cộng số thú của các booking khác nhau
 
 PriceAdmin: Ma_BG,Ma_Loai_Phong,Ten_Goi string; So_Gio int; Don_Gia string2decimal; Dang_Hoat_Dongbool. TypeAdmin: ID/name/pet/limits/description/timestamps, không state. RoomAdmin có branch/type/state/area/timestamps và standards, không dữ liệu cá nhân. Giá gói theo phòng, không nhân count pets. Không tối ưu gói hoặc tính phí thực tế.
 
-Exception: `LuuTruException extends RuntimeException`, getCode400/404/409 theo điều kiện; `PDOException` propagate, không thànhfalse/empty/0; `LogicException` khi lock/TX/allowlist sai; `TypeError` khi PHP caller sai kiểu. Getter missing khác limitNULL/price missing. HTTP adapter che PDO thành500 chung; consumer không trả rawPDO message cho FE. Helper predicate precondition mã tồn tại dùng riêng existence/getter trước, không coi false là DB đã đọc thành công nếu có exception.
+Exception: `LoiLuuTru extends RuntimeException`, getCode400/404/409 theo điều kiện; `PDOException` propagate, không thànhfalse/empty/0; `LogicException` khi lock/TX/allowlist sai; `TypeError` khi PHP caller sai kiểu. Getter missing khác limitNULL/price missing. HTTP adapter che PDO thành500 chung; consumer không trả rawPDO message cho FE. Helper predicate precondition mã tồn tại dùng riêng existence/getter trước, không coi false là DB đã đọc thành công nếu có exception.
 
 ## Hàm query/ghi nội bộ và quyền transaction
 
@@ -80,7 +84,7 @@ F19 test thực tế hai server chứng minh them ID/duplicate-name/duplicate-ho
 
 ## Ownership, NULL và dependency Auth
 
-Loại phòng NULL nhận cả chó và mèo theo Q04; grooming NULL tiếp tục unknown theo xác nhận trước của Minh, không đổi helper grooming. Phòng khác loài vẫn cấm dù loại nhận cảhai. Owner/pet phải đọc từ Lương khi booking: requireLogin/currentUser để lấy Ma_KH actor, đọc Thu_Cung theo DB, kiểm belongs/current active, không tin Ma_KH/Ma_TC/weight trong request; staff flow phải chốt actor/scope riêng. Chưa triển khai lookupService giả hoặc petCRUD.
+Loại phòng NULL nhận cả chó và mèo theo Q04; grooming NULL tiếp tục unknown theo xác nhận trước của Minh, không đổi helper grooming. Phòng khác loài vẫn cấm dù loại nhận cảhai. Owner/pet phải đọc từ Lương khi booking: yeuCauDangNhap/nguoiDungHienTai để lấy Ma_KH actor, đọc Thu_Cung theo DB, kiểm belongs/current active, không tin Ma_KH/Ma_TC/weight trong request; staff flow phải chốt actor/scope riêng. Chưa triển khai lookupService giả hoặc petCRUD.
 
 Chưa có helper allocation/availabilityrange/createbooking/hold/checkin/checkout/tínhtiền vì ngoài F17/F19. Không đánh dấu stub IMPLEMENTED. F17 chỉ catalog standards/prices; F19 thay cấu hình không sửa snapshot `CT_Dat_Phong` hoặc generated fields. Consumer cần các cột giá/giờ snapshot hiện có khi xác nhận giao dịch, không dùng giá master mới để tính lại lịch cũ.
 

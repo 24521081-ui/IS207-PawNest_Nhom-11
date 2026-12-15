@@ -2,6 +2,16 @@
 
 INDEPENDENT chạy logic riêng với schema/fixture. CONTRACT_REQUIRED cần signature chốt. IMPLEMENTATION_REQUIRED cần implementation thật khi chạy. INTEGRATION_REQUIRED cần hai bên kiểm thử đầu cuối.
 
+## Dependency đã có trong source
+
+| Provider | Consumer | Điểm gọi |
+| --- | --- | --- |
+| Lương, Core xác thực và Model lookup | API vận hành Minh/Lương, router và layout | `yeuCauVaiTro()`, `yeuCauVaiTroNhanVien()`, `kiemTraPhamViDuLieu()` và [helper PHP hiện có](service-contract.md#helper-php-đang-chạy). |
+| Lương, API xác thực | `XacThuc.js`, `DatLich.js`, `LeTan.js`, `AdminConsole.js` | `api/xac-thuc.php`, action tiếng Việt theo [hợp đồng Auth](../../../../docs/API_Auth.md). |
+| Lương, Catalog/SKU; Minh, tồn/chi nhánh/dịch vụ/lưu trú | FE Mỹ/Định | API đọc có trong [danh mục chung](../../../../docs/API.md). Một số màn đọc qua Model PHP; tra [luồng FE–BE](../../pawnest-integration/references/feature-map.md) trước khi yêu cầu endpoint hoặc thay mock. |
+
+## Dependency cần chốt theo luồng
+
 | Luồng | Bên dẫn / bên cung cấp | Phụ thuộc | Phân loại và cách làm song song |
 |---|---|---|---|
 | Chi nhánh, tồn/giá vốn, nhập, kiểm kê, hao hụt, danh mục dịch vụ, loại/phòng/gói, tính phí lưu trú, báo cáo, logic tài chính | Minh | SQL, fixture | INDEPENDENT cho Model/Service. Endpoint thật cần guard từ Lương. |

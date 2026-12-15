@@ -263,6 +263,7 @@ function anh(string $file): string {
     return 'tainguyen/images/' . ($folders[$file] ?? 'products') . '/' . basename($file);
 }
 function anhDanhMuc(?string $path): ?string {
+    if ($path !== null && preg_match('~\Aapi/anh\.php\?ten=[a-f0-9]{48}\.(?:jpg|png|webp)\z~', $path)) return $path;
     if ($path === null || !preg_match('~\A(?:tainguyen/images/(?:[a-z0-9_-]+/)*)?[a-z0-9_.-]+\.(?:png|jpe?g|webp|avif)\z~i', $path)) return null;
     $path = str_contains($path, '/') ? $path : anh($path);
     return is_file(__DIR__ . '/' . $path) ? $path : null;
@@ -321,7 +322,7 @@ function theSanPham(array $p): void { ?>
 $danhSachTrang = [
 'trang-chu' => ['ten' => 'Trang chủ', 'file' => 'CuaHang/TrangChu.php', 'js' => []],
 'san-pham' => ['ten' => 'Sản phẩm cho chó', 'file' => 'CuaHang/SanPham/DanhSach.php', 'js' => ['SanPham']],
-'chi-tiet-san-pham' => ['ten' => 'Chi tiết sản phẩm', 'file' => 'CuaHang/SanPham/ChiTietSP.php', 'js' => ['SanPham']],
+'chi-tiet-san-pham' => ['ten' => 'Chi tiết sản phẩm', 'file' => 'CuaHang/SanPham/ChiTietDanhMuc.php', 'js' => ['SanPham']],
 'gio-hang' => ['ten' => 'Giỏ hàng', 'file' => 'CuaHang/GioHang/DanhSach.php', 'js' => ['GioHang']],
 'dat-hang' => ['ten' => 'Thanh toán', 'file' => 'CuaHang/DatHang/Forms.php', 'js' => ['DatHang']],
 'ket-qua-dat-hang' => ['ten' => 'Kết quả xác nhận', 'file' => 'CuaHang/DatHang/KetQua.php', 'js' => ['ThanhToan']],
@@ -341,6 +342,7 @@ $danhSachTrang = [
 'dang-nhap' => ['ten' => 'Tài khoản PawNest', 'file' => 'XacThuc/DangNhap.php', 'js' => []],
 'dang-ky' => ['ten' => 'Tài khoản PawNest', 'file' => 'XacThuc/DangKy.php', 'js' => []],
 'quen-mat-khau' => ['ten' => 'Quên mật khẩu', 'file' => 'XacThuc/DoiMatKhau.php', 'js' => []],
+'dat-lai-mat-khau' => ['ten' => 'Đặt lại mật khẩu', 'file' => 'XacThuc/DoiMatKhau.php', 'js' => []],
 'khu-nhan-vien' => ['ten' => 'Khu nhân viên', 'file' => 'VanHanh/TongQuan/TrangChinh.php', 'js' => []],
 'tai-khoan' => ['ten' => 'Tài khoản khách hàng', 'file' => 'TaiKhoan/HoSo/ChiTiet.php', 'js' => ['TaiKhoan']],
 'tai-khoan-ho-so' => ['ten' => 'Thông tin & địa chỉ', 'file' => 'TaiKhoan/HoSo/Sua.php', 'js' => ['TaiKhoan']],
@@ -456,14 +458,14 @@ $thamSoQuayLai = static function (string $trangDich) use ($danhSachTrang, $branc
 $authReturn = '';
 $trangVanHanh = ['khu-nhan-vien', ...array_keys($dieuHuongVanHanh)];
 $menuVanHanh = [];
-require_once THU_MUC_GOC . '/app/Core/Auth.php';
+require_once THU_MUC_GOC . '/app/Core/XacThuc.php';
 try {
     if (in_array($trang, $trangVanHanh, true)) {
         header('Cache-Control: no-store');
 
         try {
-            $user = requireRole(['VT02', 'VT03', 'VT04', 'VT05', 'VT06']);
-        } catch (AuthError $e) {
+            $user = yeuCauVaiTro(['VT02', 'VT03', 'VT04', 'VT05', 'VT06']);
+        } catch (LoiXacThuc $e) {
             if ($e->getCode() === 401) {
                 header('Location: ' . url('dang-nhap'));
                 exit;
@@ -472,11 +474,11 @@ try {
         }
 
         if (empty($user['Ma_NV'])) {
-            throw new AuthError('Tài khoản chưa được gán mã nhân viên.', 403);
+            throw new LoiXacThuc('Tài khoản chưa được gán mã nhân viên.', 403);
         }
 
         if ($user['Ma_VT'] !== 'VT06' && empty($user['Ma_CN'])) {
-            throw new AuthError('Tài khoản nhân viên chưa được gán chi nhánh.', 403);
+            throw new LoiXacThuc('Tài khoản nhân viên chưa được gán chi nhánh.', 403);
         }
 
         $menuVanHanh = array_filter($dieuHuongVanHanh, static function (array $muc) use ($user): bool {
@@ -486,10 +488,10 @@ try {
         });
 
         if (isset($dieuHuongVanHanh[$trang]) && !isset($menuVanHanh[$trang])) {
-            throw new AuthError('Màn hình ngoài phạm vi quản lý.', 403);
+            throw new LoiXacThuc('Màn hình ngoài phạm vi quản lý.', 403);
         }
     } else {
-        $user = currentUser();
+        $user = nguoiDungHienTai();
     }
 
     if ($user && $user['Ma_VT'] !== 'VT01' && $trang === 'dang-nhap') {
@@ -537,29 +539,31 @@ try {
         }
 
         if (!isset($previewDashboards[$requiredRole])) {
-            throw new AuthError('Chức năng chưa được cấp quyền.', 403);
+            throw new LoiXacThuc('Chức năng chưa được cấp quyền.', 403);
         }
 
         if (!$adminPreview) {
-            $user = requireRole([$requiredRole]);
+            $user = yeuCauVaiTro([$requiredRole]);
         }
 
         if (in_array($requiredRole, ['VT02', 'VT03', 'VT04', 'VT05', 'VT06'], true)
             && empty($user['Ma_NV'])) {
-            throw new AuthError('Tài khoản chưa được gán mã nhân viên.', 403);
+            throw new LoiXacThuc('Tài khoản chưa được gán mã nhân viên.', 403);
         }
 
         if (($user['Ma_VT'] ?? null) !== $requiredRole) {
-            throw new AuthError('Bạn không có quyền sử dụng chức năng này.', 403);
+            throw new LoiXacThuc('Bạn không có quyền sử dụng chức năng này.', 403);
         }
 
         if (in_array($requiredRole, ['VT02', 'VT03', 'VT04', 'VT05'], true)
             && empty($user['Ma_CN'])) {
-            throw new AuthError('Tài khoản nhân viên chưa được gán chi nhánh.', 403);
+            throw new LoiXacThuc('Tài khoản nhân viên chưa được gán chi nhánh.', 403);
         }
     }
 
-    if ($cauHinh && (str_starts_with($cauHinh['file'], 'TaiKhoan/') || in_array($trang, ['dat-lich', 'ket-qua-dat-lich'], true))) {
+    $laTrangTaiKhoan = $cauHinh && str_starts_with($cauHinh['file'], 'TaiKhoan/');
+    $laTrangVanHanh = $cauHinh && str_starts_with($cauHinh['file'], 'VanHanh/');
+    if ($cauHinh && ($laTrangTaiKhoan || in_array($trang, ['dat-lich', 'ket-qua-dat-lich'], true))) {
         header('Cache-Control: no-store');
 
         if (!$user) {
@@ -568,13 +572,13 @@ try {
             exit;
         }
         if ($laTrangTaiKhoan) {
-            requireRole(['VT01']);
+            yeuCauVaiTro(['VT01']);
         } elseif ($laTrangVanHanh) {
             // Chỉ các vai trò nội bộ được khai báo cho route mới có quyền vào trang.
             $vaiTro = array_intersect(['VT02', 'VT03', 'VT04', 'VT05', 'VT06'], $cauHinh['vaiTro'] ?? []);
-            $user = requireRole($vaiTro);
+            $user = yeuCauVaiTro($vaiTro);
             if ($user['Ma_NV'] === null || ($user['Ma_VT'] !== 'VT06' && $user['Ma_CN'] === null)) {
-                throw new AuthError('Tài khoản chưa có hồ sơ nhân viên hoặc chi nhánh phù hợp.', 403);
+                throw new LoiXacThuc('Tài khoản chưa có hồ sơ nhân viên hoặc chi nhánh phù hợp.', 403);
             }
         }
     }
@@ -591,13 +595,19 @@ try {
             }
         }
     }
-} catch (AuthError $e) {
+} catch (LoiXacThuc $e) {
     $user ??= null;
     http_response_code($e->getCode());
     $cauHinh = ['ten'=>'Không có quyền', 'file'=>'Errors/KhongCoQuyen.php', 'js'=>[]];
 } catch (Throwable $e) {
     http_response_code(500);
     require THU_MUC_VIEWS . '/Errors/LoiServer.php';
+    exit;
+}
+if (($user['Ma_VT'] ?? null) === 'VT02' && empty($adminPreview)
+    && in_array($trang, ['le-tan-khach-hang', 'le-tan-chi-tiet-khach-hang'], true)) {
+    $maKhach = thamSo('khach', thamSo('id'));
+    header('Location: ' . url('van-hanh-khach-hang', $maKhach === '' ? [] : ['khach' => $maKhach]));
     exit;
 }
 $duLieuBanDau['user'] = $user !== null;
@@ -654,7 +664,7 @@ $bienTheGioHang = null;
 $chiNhanhDanhMuc = thamSo('cn');
 $laDanhMucDichVu = in_array($trang, ['dich-vu', 'luu-tru'], true);
 $idSanPham = thamSo('id');
-$laChiTietThat = $trang === 'chi-tiet-san-pham' && !ctype_digit($idSanPham);
+$laChiTietThat = $trang === 'chi-tiet-san-pham';
 try {
     $danhMucSanPham = array_map('ganAnhDanhMuc', docSanPhamCongKhai(database()));
 } catch (PDOException $e) {
@@ -671,7 +681,7 @@ if ($laDanhMucDichVu || $laChiTietThat || $laTrangMuaHang) {
             } else {
                 $branch = $chiNhanhDanhMuc !== '' ? $chiNhanhDanhMuc : null;
                 $danhMucDichVu = $trang === 'dich-vu'
-                    ? docGroomingCongKhai(database(), $branch)
+                    ? docDichVuChamSocCongKhai(database(), $branch)
                     : docLuuTruCongKhai(database(), $branch);
             }
         } elseif ($laChiTietThat) {
@@ -679,7 +689,7 @@ if ($laDanhMucDichVu || $laChiTietThat || $laTrangMuaHang) {
         } else {
             $bienTheGioHang = docSkuTheoChiNhanh(database());
         }
-    } catch (PDOException $e) {
+    } catch (PDOException | LoiTonKho $e) {
         http_response_code(503);
         error_log('PawNest catalog detail: ' . $e->getCode());
     }
@@ -695,16 +705,14 @@ if ($trang === 'san-pham') {
     if ($danhMucSanPham === null) http_response_code(503);
 }
 if ($trang === 'chi-tiet-san-pham') {
-    $nguonSanPham = $laChiTietThat ? ($danhMucSanPham ?? []) : $products;
+    $nguonSanPham = $danhMucSanPham ?? [];
     $sanPham = array_values(array_filter($nguonSanPham, fn($p) => (string) $p['id'] === $idSanPham))[0] ?? null;
     if (!$sanPham) {
-        $loiDanhMuc = $laChiTietThat && $danhMucSanPham === null;
+        $loiDanhMuc = $danhMucSanPham === null;
         http_response_code($loiDanhMuc ? 503 : 404);
         $cauHinh = $loiDanhMuc
             ? ['ten'=>'Chưa tải được sản phẩm', 'file'=>'Errors/LoiServer.php', 'js'=>[]]
             : ['ten'=>'Không tìm thấy sản phẩm', 'file'=>'Errors/KhongTimThay.php', 'js'=>[]];
-    } elseif ($laChiTietThat) {
-        $cauHinh['file'] = 'CuaHang/SanPham/ChiTietDanhMuc.php';
     }
 }
 $tenTrang = $cauHinh['ten'];

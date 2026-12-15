@@ -1,41 +1,37 @@
 # Bản đồ tích hợp PawNest
 
-Nguồn đối chiếu gồm Frontend Integration Input, nghiệm thu BE phía Lương, baseline 839d2ca và sheet Kế hoạch. [Phân công theo màn và editor](team-ownership.md). API ngoài Auth cần hợp đồng theo từng tính năng.
+Nguồn hiện hành là source và [danh mục API sau refactor](../../../../docs/API.md). Dùng [phân công theo Excel](team-ownership.md) để định tuyến owner/editor. Bảng mô tả luồng có code và phần còn demo. Kết quả chạy thuộc [review fullstack](../../../../docs/integration/luong-review/fullstack-post-merge-review.md) và [hồi quy refactor](../../../../docs/integration/luong-review/backend-vietnamese-naming-post-merge.md).
 
-| Luồng | FE màn/file tham chiếu | BE phụ trách theo báo cáo | Dữ liệu/hành động cần hợp đồng | Hiện trạng khảo sát |
-|---|---|---|---|---|
-| Auth | XacThuc.js, Chung.js, XacThuc/ | Lương | 6 action Auth, session, redirect | Có API; lệch confirm/reset |
-| Hồ sơ/địa chỉ/thú cưng | TaiKhoan.js, TaiKhoan/ | Lương | hồ sơ, địa chỉ mặc định, pet CRUD/chủ, lịch sử dịch vụ Minh cấp | Cập nhật demo, địa chỉ còn sườn |
-| Nhân viên/tài khoản/quyền | VanHanh/, layout/menu | Lương; Minh review scope | danh sách, thêm/sửa, trạng thái, role/CN | Sườn nội bộ |
-| Chi nhánh | ChiNhanh.js, CuaHang/ChiNhanh/ | Minh | địa chỉ/giờ/liên hệ, trạng thái và kho | Mock |
-| Catalog/SKU | SanPham.js, CuaHang/SanPham/ | Lương; tồn Minh | list/filter/detail, giá/ảnh, tồn theo SKU/branch, khoảng cách | Mock giới hạn 20 |
-| Giỏ/mua ngay/checkout | Chung.js, GioHang.js, DatHang.js | Lương; Minh tồn/voucher | SKU/CN/qty, lựa chọn và quote, giao, lỗi thiếu tồn, trạng thái | Demo local |
-| Đơn/đổi trạng thái | DonHang.js, ThanhToan.js, TaiKhoan/DonHang/, VanHanh/ | Lương; Minh xuất/hóa đơn | list/detail, snapshot, hủy/xuất, phạm vi owner | Demo/sườn |
-| Dịch vụ/phòng/giá | CuaHang/DichVu, LuuTru, VanHanh/ | Minh | dịch vụ theo CN, loại phòng, gói, giới hạn, khả dụng | Mock/sườn |
-| Booking | DatLich.js, CuaHang/DatLich/ và TaiKhoan/LichDat/ | Minh; Lương pet/user/NV | Grooming/phòng/kết hợp, check/quote, cọc, lịch, hủy | Mock |
-| Lễ tân/chăm sóc | VanHanh/LichDat/, nhật ký lưu trú | Minh; Lương NV | duyệt/nhận/trả, phân công, nhật ký, phụ thu, hao hụt | Sườn |
-| Kho/nhập/kiểm kê | VanHanh/Kho/, Kho.js | Minh; Lương SKU/NV | tồn, phiếu, chi tiết, duyệt, biến động | Sườn; điều chuyển ngoài phạm vi nghiệp vụ hiện hành |
-| POS | VanHanh/ | Lương điều phối; Minh kho/tiền/bill | giỏ tại quầy, SKU, qty, thanh toán và in bill | Chưa có luồng thật |
-| Trả hàng | VanHanh/, lịch sử đơn | Lương; Minh nhận kho/hoàn | nguồn đơn, lý do, qty, nhận lại, hoàn | Chưa nối |
-| Voucher/cọc/thanh toán/bill | DatHang.js, DatLich.js, ThanhToan.js, giao dịch | Minh; Lương order/donation | quote, giao dịch, đối soát, refund, chi tiết bill | Demo/thiếu UI |
-| Quyên góp | QuyenGop.js, ThanhToan.js, TaiKhoan/QuyenGop/ | Lương; Minh xác nhận tiền | đơn vị/chiến dịch, QR, giao dịch, lịch sử | Demo |
-| Dashboard/báo cáo | VanHanh/BaoCao/ | Minh; Lương nguồn đơn/trả/QG | chỉ số, thời gian, phạm vi CN/hệ thống | Sườn |
+| Luồng | Consumer FE | Provider và contract | Hiện trạng |
+| --- | --- | --- | --- |
+| Xác thực | `XacThuc.js`, `DatLich.js`, `LeTan.js`, `AdminConsole.js` | Lương, `xac-thuc.php` và Core `XacThuc.php` | JS gọi đăng ký có xác nhận, đăng nhập email, đăng xuất và kiểm phiên trước đặt lịch. SĐT qua API, reset landing và form ghi hồ sơ/đổi mật khẩu còn thiếu kết nối UI. |
+| Hồ sơ, địa chỉ, thú cưng | `TaiKhoan.js`, `DiaChi.js`, `app/Views/TaiKhoan/` | Lương, `xac-thuc.php`, `dia-chi.php`, `thu-cung.php`. Minh dự kiến cung cấp lịch sử dịch vụ thú. | Hồ sơ gốc lấy Session. Form sửa, địa chỉ và hồ sơ thú ghi demo. |
+| Tài khoản, nhân viên, khách | `app/Views/VanHanh/`, layout và portal theo role | Lương, `nhan-vien.php`, `khach-hang.php` | Có dữ liệu đọc qua PHP ở nhóm `van-hanh-*`. Các portal còn fixture và màn ghi chưa gọi API CRUD. |
+| Chi nhánh | `ChiNhanh.js`, cửa hàng và bảng vận hành | Minh, `chi-nhanh.php` | Trang danh sách/chi tiết cửa hàng còn dữ liệu mẫu. Bảng vận hành và bộ lọc CN ở danh mục có đường đọc MySQL. |
+| Catalog, SKU và tồn | `SanPham.js`, View danh mục và chi tiết | Lương, `san-pham.php` và `quan-tri-san-pham.php`; Minh, `ton-kho.php` | Danh mục và chi tiết theo mã thật đọc dữ liệu PHP/Model, giá và tồn theo SKU/CN. Đường demo còn tồn tại và CRUD vận hành chưa nối. |
+| Grooming, phòng và giá | View `CuaHang/DichVu`, `CuaHang/LuuTru` và `VanHanh/` | Minh, `danh-muc-dich-vu.php`, `dich-vu.php`, `loai-phong.php`, `phong.php`, `bang-gia-luu-tru.php` | Danh mục và các bảng đọc có nguồn PHP. Chi tiết/ghi và sai lệch điều kiện công khai của HTML theo review fullstack. |
+| Giỏ, mua ngay, checkout và đơn | `Chung.js`, `GioHang.js`, `DatHang.js`, `DonHang.js` | Lương điều phối, Minh tồn/voucher/hóa đơn | State demo hoặc bản nháp trình duyệt, chưa có luồng HTTP ghi thật. |
+| Booking, Lễ tân, chăm sóc | `DatLich.js`, `LichDat.js`, Views và portal role | Minh booking/phân công, Lương danh tính/chủ thú/NV | Form gọi API kiểm phiên. Tạo lịch, slot, lưu trú, thu ngân và các bước xử lý nghiệp vụ vẫn là demo hoặc PENDING. |
+| Kho, POS và trả hàng | Portal kho/lễ tân, Views vận hành | Minh tồn/phiếu/giá vốn/tiền, Lương SKU/NV/đơn POS/trả | Bảng tồn có dữ liệu đọc theo CN. Các bước ghi, phê duyệt, xuất nhập và giao dịch demo chưa phải luồng thật. |
+| Voucher, cọc, thanh toán, hóa đơn, quyên góp, báo cáo | `DatHang.js`, `DatLich.js`, `ThanhToan.js`, `QuyenGop.js`, portal quản trị | Minh tài chính và báo cáo, Lương nguồn đơn/trả/quyên góp | UI có mô phỏng. Phần HTTP giao dịch và kiểm thử đầu-cuối còn PENDING theo từng luồng. |
 
-Tra route/View/CSS/JS/events và mock tại [kiểm kê Frontend](../../../../docs/frontend/frontend-integration-input.md). Layout cửa hàng nhúng `pawnest-data`; `Chung.js` giữ state demo, `DatLich.js` giữ bản nháp lịch, `SanPham.js` lưu mua ngay trong sessionStorage. Router tài khoản VT01 chạy ở baseline; VanHanh mới có sườn.
+`KhungCuaHang.php` và `KhungVanHanh.php` cấp `pawnest-data`, gồm `csrfToken` lấy từ `layCsrfToken()` ở layout có phiên thật. `Chung.js` dùng `P.api()` và giữ state demo. `DatLich.js` giữ bản nháp theo phiên trình duyệt, `SanPham.js` lưu lựa chọn mua ngay. Dùng [dữ liệu và quy tắc transport](transport-auth.md) khi thay một consumer.
 
-## Giao diện sáu vai trò — phạm vi thiết kế, chưa là ACL chính thức
+## Sáu vai trò và hướng tích hợp
 
-| Role | Màn cần xây dựng/kiểm tra | Scope server |
-|---|---|---|
-| VT01 Khách hàng | cửa hàng, booking, giỏ, đơn, tài khoản, pet, quyên góp | bản ghi đúng chủ; catalog công khai theo contract |
-| VT02 Lễ tân | lịch, tiếp nhận/trả, POS, bill/thu tiền theo quyền | chi nhánh actor |
-| VT03 Chăm sóc | lịch phân công, nhật ký, grooming, hao hụt | chi nhánh và phân công nếu nghiệp vụ yêu cầu |
-| VT04 Kho | tồn, nhập, kiểm kê, biến động, nghiệp vụ kho được cấp | chi nhánh actor |
-| VT05 Quản lý chi nhánh | dashboard, nhân viên/phòng/dịch vụ, duyệt theo quyền | chi nhánh actor |
-| VT06 Tổng quản lý | dashboard toàn hệ thống, chi nhánh, danh mục, báo cáo | toàn hệ thống khi action cho phép |
+Các route hiện có qua guard HTML. Quyền từng action và dữ liệu theo chi nhánh/chủ nằm ở Backend. [Phân quyền hiện hành](../../../../docs/PhanQuyen.md)
 
-Mỹ/Định duyệt layout nội bộ dùng chung, sidebar/header/menu, bảng/form/modal/status, responsive; không tạo sáu hệ component. Token ghi nhận #003459, #fff8eb, #f7dba7, Be Vietnam Pro/Arial; chưa là duyệt thiết kế cuối. BE xác nhận từng action, view/create/edit/approve/cancel và scope trong contract. FE không tự cấp quyền vì thấy menu.
+| Role | Giao diện liên quan | Scope cần đối chiếu |
+| --- | --- | --- |
+| VT01 | Cửa hàng, tài khoản, booking, giỏ, đơn và quyên góp | Đúng chủ bản ghi, catalog công khai theo contract. |
+| VT02 | Lễ tân, lịch, POS, bill và thanh toán | Chi nhánh của actor và quyền action. |
+| VT03 | Chăm sóc, lịch phân công, nhật ký, vệ sinh | Chi nhánh và phân công nếu nghiệp vụ yêu cầu. |
+| VT04 | Kho, tồn, nhập, kiểm kê và biến động | Chi nhánh của actor. |
+| VT05 | Quản lý chi nhánh, dashboard, nhân viên, phòng và dịch vụ | Chi nhánh của actor và quyền action. |
+| VT06 | Tổng quản lý, chi nhánh, danh mục và báo cáo | Toàn hệ thống khi action cho phép. |
 
-## Dependency nội bộ BE liên quan tích hợp
+Dùng layout nội bộ chung, token thiết kế và component hiện có. Mỹ/Định review những màn cần thay đổi. [Quy ước Frontend](../../pawnest-fe/references/frontend-conventions.md)
 
-Tra provider, consumer và tình trạng từng chữ ký ở [Shared Service Contract](../../pawnest-development/references/service-contract.md) và [nghiệm thu Lương](../../../../docs/integration/luong-backend-skill-acceptance.md). Baseline có Auth guard; các PHP Service đề xuất cần kiểm implementation trước khi gọi. Xem [điểm chặn tích hợp](business-gates.md).
+## Dependency PHP giữa Minh và Lương
+
+Tra [Core và lookup](../../pawnest-development/references/integration-contract.md), [helper triển khai và proposal](../../pawnest-development/references/service-contract.md) và [điểm chặn tích hợp](business-gates.md). Giữ việc cấp quyền và kiểm phạm vi ở Backend, kể cả khi menu FE đã ẩn.

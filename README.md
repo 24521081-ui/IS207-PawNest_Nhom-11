@@ -111,7 +111,7 @@ Quên mật khẩu dùng HMAC-SHA256 trên schema hiện có và PHPMailer qua S
 
 Trên Windows có thể chạy `run.bat` tại gốc repository. Script dùng `C:\xampp\php\php.exe` nếu có, nếu không sẽ tìm `php.exe` trong PATH; MySQL vẫn phải được cài, chạy và cấu hình riêng theo bước 2–3. Script cấp thư mục session có quyền ghi trong `%TEMP%` và phục vụ `public` tại cổng 8000. Trên hệ điều hành khác dùng lệnh PHP ở bước 4.
 
-Backend Minh cung cấp 49 operation dùng action tiếng Việt theo [API Contract 2.0](docs/backend/ActionNaming-v2.md). Backend Lương có 54 action và các URL tương thích theo [bàn giao đổi tên](docs/integration/luong-naming-refactor.md). Nhánh tích hợp có `composer.json` và `composer.lock`. Luồng gửi email nạp `vendor/autoload.php` khi cần. Xem [kiểm thử sau merge](docs/integration/backend-post-merge-review.md) và kết quả từng nhóm trước merge trong `docs/testing/`.
+Backend dùng 14 endpoint và 103 action tiếng Việt. Xem [hợp đồng API](docs/API.md) và [bảng chuyển đổi sau merge](docs/integration/luong-review/backend-vietnamese-naming-post-merge.md) để cập nhật Postman hoặc client cũ. Chạy local bằng `run.bat` hoặc `php -S localhost:8000 -t public`. Nhánh tích hợp có `composer.json` và `composer.lock`. Luồng gửi email nạp `vendor/autoload.php` khi cần. Xem [kiểm thử sau merge](docs/integration/backend-post-merge-review.md) và kết quả từng nhóm trước merge trong `docs/testing/`.
 
 <a id="phat-trien-nhom"></a>
 
