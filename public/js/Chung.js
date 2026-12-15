@@ -62,9 +62,10 @@ if (!state.addresses.length && state.profile.address) {
     state.addresses.push({ id: 'default', ...state.profile, primary: true });
 }
 let quantity = 1, buyNow = null;
-let booking = { branch: null, pet: state.pets[0]?.id ?? 0, stay: false, spa: false, checkin: '', checkout: '', room: '', service: '', spaDate: '', slot: '' };
+const bookingDraftKey = 'pawnest-booking-draft:' + (source.accountId || 'guest');
+let booking = { branch: null, pet: '', packageId: '', stay: false, spa: false, checkin: '', checkout: '', room: '', service: '', spaDate: '', slot: '' };
 try {
-    const draft = JSON.parse(sessionStorage.getItem('pawnest-booking-draft'));
+    const draft = JSON.parse(sessionStorage.getItem(bookingDraftKey));
     if (draft && typeof draft === 'object')
         for (const key of Object.keys(booking))
             if (key in draft)
@@ -72,10 +73,8 @@ try {
     buyNow = JSON.parse(sessionStorage.getItem('pawnest-buy-now'));
 }
 catch { /* Bản nháp không bắt buộc. */ }
-if (!Number.isInteger(booking.branch) || !branches[booking.branch])
-    booking.branch = null;
-if (!state.pets.some(p => p.id == booking.pet))
-    booking.pet = state.pets[0]?.id ?? 0;
+booking.pet = String(booking.pet ?? '');
+
 function icon(name) { return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[name] || paths.paw}"></path></svg>`; }
 function validPetPhoto(value) {
     return typeof value === 'string' && value.length <= 280000 &&
@@ -170,7 +169,7 @@ const P = {
     date() { return new Date().toLocaleDateString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' }); },
     draft() {
         try {
-            sessionStorage.setItem('pawnest-booking-draft', JSON.stringify(booking));
+            sessionStorage.setItem(bookingDraftKey, JSON.stringify(booking));
         }
         catch { }
     },
@@ -348,7 +347,7 @@ function confirmResetDemo() {
         return;
     }
     try {
-        sessionStorage.removeItem('pawnest-booking-draft');
+        sessionStorage.removeItem(bookingDraftKey);
         sessionStorage.removeItem('pawnest-buy-now');
     }
     catch { }

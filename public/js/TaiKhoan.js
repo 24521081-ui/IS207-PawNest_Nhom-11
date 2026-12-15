@@ -1,16 +1,32 @@
 'use strict';
 
 function petFromApi(row) {
-    return { id: row.Ma_TC, name: row.Ten_TC, species: row.Loai, breed: row.Giong,
+    return { id: String(row.Ma_TC), name: row.Ten_TC, species: row.Loai, breed: row.Giong,
         sex: row.Gioi_Tinh, birthday: row.Ngay_Sinh, weight: row.Can_Nang_Kg,
         note: row.Ghi_Chu_Suc_Khoe, img: row.Duong_Dan_Anh || (row.Loai === 'Chó' ? 'dog.jpg' : 'cat.jpg') };
 }
 
+let petListStatus = 'loading';
+let petListError = '';
+let petRequest = 0;
 async function refreshPets() {
-    const { data } = await P.api('api/thu-cung.php?action=danh-sach');
-    state.pets = data.map(petFromApi);
-    if (!state.pets.some(pet => pet.id === booking.pet)) booking.pet = state.pets[0]?.id ?? 0;
-    render();
+    const request = ++petRequest;
+    petListStatus = 'loading';
+    if (P.page === 'dat-lich') render();
+    try {
+        const { data } = await P.api('api/thu-cung.php?action=danh-sach');
+        if (request !== petRequest) return;
+        state.pets = data.map(petFromApi);
+        if (!state.pets.some(pet => pet.id === booking.pet)) booking.pet = '';
+        petListStatus = 'ready';
+        render();
+    } catch (error) {
+        if (request !== petRequest) return;
+        petListStatus = error.status === 401 ? 'expired' : 'error';
+        petListError = error.message;
+        if (P.page === 'dat-lich') render();
+        throw error;
+    }
 }
 
 function petModal(id) {
@@ -55,7 +71,7 @@ function petModal(id) {
             const params = new URLSearchParams({ action: persistedId ? 'cap-nhat' : 'them' });
             if (persistedId) params.set('id', persistedId);
             const response = await P.api('api/thu-cung.php?' + params, { method: 'POST', body });
-            persistedId = response.data.Ma_TC;
+            persistedId = String(response.data.Ma_TC);
             saved = true;
             if (photo.size) {
                 const upload = new FormData();
@@ -160,7 +176,7 @@ if (source.role === 'VT01' && ($('#account-pets') || P.page === 'dat-lich')) {
         else notify('Không tìm thấy hồ sơ thú cưng.');
     }).catch(error => {
         if ($('#account-pets')) $('#account-pets').textContent = error.message;
-        if (error.status === 401) P.profileError(error);
+        if (P.page !== 'dat-lich' && error.status === 401) P.profileError(error);
     });
 }
 const profileForm = $('#profile-form');
