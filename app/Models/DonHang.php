@@ -22,15 +22,45 @@ function docCacDongDonHang(PDO $pdo, string $maDH): array
     return $cauLenh->fetchAll();
 }
 
-function danhSachDonMuaHang(PDO $pdo, string $maKH, int $trang): array
+function danhSachDonMuaHang(PDO $pdo, string $maKH, int $trang, bool $dangXuLy = false): array
 {
     $cauLenh = $pdo->prepare('SELECT ' . TRUONG_DON_HANG_KHACH . " FROM Don_Hang
-        WHERE Ma_KH = ? AND Kenh_Ban = 'Trực Tuyến' ORDER BY Ngay_Tao DESC, Ma_DH DESC LIMIT 21 OFFSET ?");
+        WHERE Ma_KH = ? AND Kenh_Ban = 'Trực Tuyến'"
+        . ($dangXuLy ? " AND Trang_Thai IN ('Chờ Thanh Toán','Chờ Xử Lý','Đang Chuẩn Bị','Đang Giao')" : '')
+        . ' ORDER BY Ngay_Tao DESC, Ma_DH DESC LIMIT 21 OFFSET ?');
     $cauLenh->bindValue(1, $maKH);
     $cauLenh->bindValue(2, ($trang - 1) * 20, PDO::PARAM_INT);
     $cauLenh->execute();
     $cacDon = $cauLenh->fetchAll();
     return ['items' => array_slice($cacDon, 0, 20), 'has_more' => count($cacDon) > 20, 'page' => $trang];
+}
+
+/** Phạm vi chi nhánh do Controller xác định từ phiên nhân viên. Chỉ đọc. */
+function danhSachDonHangVanHanh(PDO $pdo,?string $branch,int $page,string $search,string $status,string $group):array
+{
+    $where=["Kenh_Ban='Trực Tuyến'"];$params=[];
+    if($branch!==null){$where[]='Ma_CN=?';$params[]=$branch;}
+    if($status!==''){$where[]='Trang_Thai=?';$params[]=$status;}
+    if($group==='dang-xu-ly')$where[]="Trang_Thai IN ('Chờ Thanh Toán','Chờ Xử Lý','Đang Chuẩn Bị','Đang Giao')";
+    if($search!==''){
+        $needle='%'.str_replace(['!','%','_'],['!!','!%','!_'],$search).'%';
+        $where[]="(Ma_DH LIKE ? ESCAPE '!' OR Ten_Nguoi_Nhan LIKE ? ESCAPE '!' OR SDT_Nguoi_Nhan LIKE ? ESCAPE '!')";
+        array_push($params,$needle,$needle,$needle);
+    }
+    $condition=implode(' AND ',$where);
+    $q=$pdo->prepare("SELECT COUNT(*) FROM Don_Hang WHERE $condition");$q->execute($params);$total=(int)$q->fetchColumn();
+    $offset=($page-1)*20;
+    $q=$pdo->prepare("SELECT ".TRUONG_DON_HANG_KHACH." FROM Don_Hang WHERE $condition ORDER BY Ngay_Tao DESC,Ma_DH DESC LIMIT 20 OFFSET $offset");
+    $q->execute($params);
+    return ['items'=>$q->fetchAll(),'pagination'=>['page'=>$page,'total'=>$total,'total_pages'=>(int)ceil($total/20)]];
+}
+
+function docDonHangVanHanh(PDO $pdo,?string $branch,string $id):array
+{
+    $q=$pdo->prepare('SELECT '.TRUONG_DON_HANG_KHACH." FROM Don_Hang WHERE Ma_DH=? AND Kenh_Ban='Trực Tuyến'".($branch===null?'':' AND Ma_CN=?'));
+    $q->execute($branch===null?[$id]:[$id,$branch]);$row=$q->fetch();
+    if(!$row)throw new LoiXacThuc('Không tìm thấy đơn trong phạm vi của bạn.',404);
+    return $row+['items'=>docCacDongDonHang($pdo,$id)];
 }
 
 function donHangDaXuatKho(PDO $pdo, string $maDH): bool

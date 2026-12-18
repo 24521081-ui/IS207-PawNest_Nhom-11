@@ -11,6 +11,8 @@ try {
     $cacTuyen = [
         'danh-sach' => ['GET', 'Đã tải danh sách đơn.'],
         'chi-tiet' => ['GET', 'Đã tải đơn hàng.'],
+        'danh-sach-van-hanh' => ['GET', 'Đã tải đơn hàng vận hành.'],
+        'chi-tiet-van-hanh' => ['GET', 'Đã tải đơn hàng vận hành.'],
         'dat-don' => ['POST', 'Đã xử lý yêu cầu theo từng chi nhánh.'],
         'huy-don' => ['POST', 'Đã hủy đơn.'],
         'yeu-cau-tra-hang' => ['POST', 'Đã gửi yêu cầu trả hàng.'],

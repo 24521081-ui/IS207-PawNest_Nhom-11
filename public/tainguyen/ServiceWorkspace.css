@@ -1,0 +1,123 @@
+@import url('NgayGio.css');
+.service-stats {display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.service-stats .stat {min-height:100px;display:flex;flex-direction:column;justify-content:center;background:#fff;border:1px solid #dbe4e5;border-radius:8px;padding:16px;text-decoration:none;color:inherit}
+.service-stats .stat b {font-size:1.65rem}
+.service-code {font-family:ui-monospace,Consolas,monospace;font-size:.86em;overflow-wrap:anywhere}
+.service-row,.service-filter,.service-tabs,.service-money {display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.service-row {justify-content:space-between}
+.service-tabs {border-bottom:1px solid #dce3e4;margin:0 0 16px;gap:4px}
+.service-tabs button,.service-tabs a {background:transparent;border:0;padding:12px 16px;color:#40545c;cursor:pointer;border-bottom:3px solid transparent}
+.service-tabs [aria-pressed=true],.service-tabs [aria-current=page] {border-color:#28695f;color:#28695f;font-weight:700}
+.service-badge {display:inline-flex;padding:5px 10px;background:#eaf0f4;color:#365565;border-radius:5px;font-size:.83rem;font-weight:600}
+.service-badge[data-status="Hoàn Thành"],.service-badge[data-status="Đã Xác Nhận"] {background:#e4f3e9;color:#236742}
+.service-badge[data-status="Đang Thực Hiện"],.service-badge[data-status="Đang Lưu Trú"] {background:#e3eef9;color:#215a8d}
+.service-badge[data-status="Đã Hủy"],.service-badge[data-status="Hết hạn giữ chỗ"] {background:#fce8e6;color:#9c3025}
+.service-badge[data-status="Chờ đặt cọc"],.service-badge[data-status="Chờ xác nhận"] {background:#fff3cf;color:#805905}
+.service-money {background:#f5f8f8;border-radius:6px;margin:12px 0;padding:14px;align-items:stretch}
+.service-money>div {flex:1;min-width:110px;display:flex;flex-direction:column;gap:4px}
+.service-money small,.service-notifications small,.service-alerts small {color:#60737a;display:block}
+.service-history-card h2 {font-size:1.32rem;margin:0}
+.service-filter {margin-bottom:12px}
+.service-filter>input {flex:1;min-width:180px;padding:10px 12px;border:1px solid #cbd6da;border-radius:6px;font:inherit}
+.service-filter label {display:flex;flex-direction:column;gap:4px;font-size:.83rem;color:#465c65}
+.staff-body #service-workspace .btn,.staff-body .van-hanh .btn {background:#23384d;color:white;border:1px solid #23384d;border-radius:6px;padding:9px 13px;cursor:pointer;font:inherit}
+.staff-body #service-workspace .btn.secondary,.staff-body .van-hanh .btn.outline {background:white;color:#23384d;border:1px solid #cbd6da}
+.staff-body #service-workspace .btn:disabled,.staff-body .van-hanh .btn:disabled {opacity:.5;cursor:default}
+.staff-body #service-workspace .link {color:#285b68;background:transparent;border:0;text-decoration:underline;cursor:pointer}
+.staff-body #service-workspace form label {min-width:0}
+.staff-body #service-workspace form select,.staff-body #service-workspace form textarea {width:100%;max-width:560px;border:1px solid #cbd6da;border-radius:6px;padding:10px;background:#fff}
+.staff-body #service-workspace form[data-service-form] {display:grid;gap:8px;max-width:560px;margin-top:12px}
+.staff-body #service-workspace form[data-service-form] button {justify-self:start}
+.service-filter details {position:relative}
+.service-filter details[open] {flex-basis:100%;display:grid;gap:8px}
+.service-filter details summary {cursor:pointer;font-weight:600}
+#service-workspace {display:grid;gap:12px;min-width:0}
+.staff-body.service-workspace-live .staff-shell .staff-content {background:#f3f6f7}
+#service-workspace>button {justify-self:start}
+#service-workspace>p:empty,#service-workspace>div:empty {display:none}
+#service-workspace>h2,#service-workspace>p {margin:0}
+#service-workspace .service-stats {gap:10px}
+#service-workspace .service-stats .stat {min-height:82px;padding:12px}
+#staff-order-view .panel {background:#fff;border:1px solid #dce4e6;border-radius:8px;padding:18px}
+#staff-order-view .btn {background:#23384d;color:#fff;border:1px solid #23384d;border-radius:6px;padding:9px 13px;cursor:pointer}
+#staff-order-view .btn.secondary {background:white;color:#23384d;border:1px solid #cbd6da}
+#staff-order-view .btn:disabled {opacity:.5}
+#staff-order-view .service-table-wrap {margin-bottom:12px}
+#service-workspace .panel {margin:0;background:#fff;border:1px solid #dce4e6;border-radius:8px;padding:18px;box-shadow:none}
+#service-workspace h2 {font-size:1.22rem;margin:0 0 12px}
+#service-workspace article {border-bottom:1px solid #e2e8e9;padding:10px 0}
+.service-table-wrap {overflow:auto;max-width:100%;background:#fff;border:1px solid #dce4e6;border-radius:8px}
+.service-table {border-collapse:collapse;width:100%;font-size:.9rem}
+.service-table th,.service-table td {text-align:left;padding:12px;border-bottom:1px solid #e3e8e9;vertical-align:top}
+.service-table th {background:#f4f7f8;font-weight:600;white-space:nowrap;color:#374d54}
+.service-table tr:last-child td {border-bottom:0}
+.service-table tbody tr:hover {background:#f7fbfb}
+.service-table td small {display:block;color:#60737a}
+.service-notifications {list-style:none;margin:0;padding:0}
+.service-notifications li {padding:10px 0;border-bottom:1px solid #dce4e6}
+.service-alerts {position:relative}
+.service-alerts summary {cursor:pointer;white-space:nowrap;font-size:.9rem}
+.service-alerts summary span {background:#e4f2ee;border-radius:6px;padding:3px 8px}
+.service-alerts>div {position:absolute;right:0;top:100%;z-index:50;width:min(390px,85vw);max-height:60vh;overflow:auto;background:white;border:1px solid #dce4e6;border-radius:8px;padding:16px;box-shadow:0 6px 20px #20384018}
+.service-alerts a {display:block;padding:10px 0;border-bottom:1px solid #e3e8e9;color:inherit}
+.service-alerts small {overflow-wrap:anywhere}
+.service-alerts a[data-read=false],.service-notifications a[data-read=false] {font-weight:700;color:#173c5a}
+.service-alerts a[data-read=true],.service-notifications a[data-read=true] {font-weight:400;color:#53676d}
+@media(max-width:760px){.service-table {min-width:760px}.service-tabs button {padding:8px 10px}.service-money {gap:8px}.service-alerts summary {font-size:.8rem}}
+
+/* Các màn hình dịch vụ dùng chung bảng, bộ lọc và trạng thái phòng. */
+#service-workspace {grid-template-columns:minmax(0,1fr);font-size:14px;line-height:1.45;color:#263e48}
+#service-workspace .panel,#staff-order-view .panel {padding:14px;min-width:0}
+#service-workspace h2 {font-size:16px;margin:0 0 10px}
+#service-workspace p {margin:5px 0}
+#service-workspace .service-row {justify-content:flex-start}
+#service-workspace .service-stats {grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr))}
+#service-workspace .service-stats .stat {gap:2px;border-left:3px solid #31867b;min-height:84px}
+#service-workspace .stat:hover,#service-workspace .room-card:hover {outline:2px solid #418e8a}
+#service-workspace .stat b {font-size:24px;line-height:1.2}
+.service-table :is(td,th) {padding:9px 10px;vertical-align:middle;font-size:13px}
+.service-table :is(small,b) {line-height:1.6}
+.service-code,.service-amount,.service-badge,.service-table .btn {white-space:nowrap}
+.service-badge {font-size:12px;padding:4px 8px}
+#service-workspace .service-tabs {margin:0;gap:0}
+#service-workspace .service-tabs button {padding:8px 12px}
+#service-workspace .service-filter {align-items:end;gap:10px;margin:0}
+#service-workspace form :is(input,select),.staff-body #service-workspace form select {border:1px solid #ccd7dd;color:#263e48;border-radius:6px;background:white;font:inherit;font-size:13px;padding:7px 9px;height:36px;max-width:100%;width:auto;min-width:0}
+#service-workspace form.service-filter>input {min-width:150px}
+.staff-body #service-workspace .btn,#staff-order-view .btn {font-size:13px;font-weight:600;padding:7px 12px;min-height:34px}
+#service-workspace form.service-filter[data-service-form] {display:flex;max-width:none;margin-top:12px}
+#assignment-form .service-table-wrap {margin:8px 0 14px}
+#assignment-form select[data-job] {min-width:260px;max-width:365px;width:100%}
+#assignment-form [data-why] {margin-top:3px;color:#26695e}
+.workload,.room-grid {display:grid;grid-template-columns:repeat(auto-fill,minmax(min(198px,100%),1fr));gap:10px}
+.workload span {border-left:2px solid #a1c7c6;padding-left:10px}
+.workload small {display:block;color:#526977}
+.room-card {display:flex;flex-direction:column;gap:4px;padding:11px 13px;text-align:left;border-radius:8px;cursor:pointer;font:inherit;border:1px solid #dce4e6;border-top:3px solid currentColor;min-height:86px}
+.room-card b {display:flex;justify-content:space-between;gap:10px;color:#1c3745;font-size:15px;width:100%}
+.room-card small {color:#425762;font-size:12px;font-weight:400}
+.room-card.ready {color:#18714c;background:#effaf4}
+.room-card.soon {color:#225da1;background:#edf5ff}
+.room-card.occupied {color:#a5470b;background:#fff1e6}
+.room-card.clean {color:#855d00;background:#fff9d7}
+.room-card.off {color:#54606b;background:#e9edf0}
+.service-empty {padding:28px;background:white;text-align:center;border:1px dashed #b6c7cf;border-radius:8px}
+.care-log,.service-note {border-left:3px solid #3e9283;padding:6px 12px!important;white-space:pre-wrap;overflow-wrap:anywhere;background:#f6fafb}
+.care-log time {color:#566b77;font-size:13px}
+#service-error {color:#a43622}
+#account-pets {grid-template-columns:repeat(auto-fill,minmax(min(290px,100%),1fr));gap:12px}
+#account-pets .pet-choice {padding:12px;align-items:center;gap:12px}
+#account-pets .pet-choice img {height:60px;width:60px;object-fit:cover;border-radius:50%}
+#account-pets .button-row {display:flex;gap:14px;margin-top:8px}
+#account-pets .button-row [data-pet-action=delete] {color:#a23c32}
+@media(max-width:680px){
+  #service-workspace .service-stats,.room-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #service-workspace .panel {padding:10px}
+  .room-card b {flex-wrap:wrap;gap:3px}
+  #service-workspace form.service-filter label {flex:1 1 120px}
+}
+
+@media(min-width:1200px){
+  #service-workspace .service-stats:has(>a:nth-child(8)) {grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+.service-badge:is([data-status="Đã bàn giao"],[data-status="Đã thanh toán đủ"],[data-status="Đã phân công"]) {background:#e1f4ea;color:#1c6348}
+.service-badge:is([data-status="Chờ thanh toán"],[data-status="Cần đối soát"]) {background:#fff1cc;color:#804f08}

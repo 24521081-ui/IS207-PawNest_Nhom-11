@@ -352,11 +352,13 @@ $danhSachTrang = [
 'tai-khoan-sua-thu-cung' => ['ten' => 'Thú cưng của tôi', 'file' => 'TaiKhoan/ThuCung/Sua.php', 'js' => ['TaiKhoan']],
 'tai-khoan-don-hang' => ['ten' => 'Đơn hàng', 'file' => 'TaiKhoan/DonHang/DanhSach.php', 'js' => ['ThanhToan', 'DonHang']],
 'tai-khoan-chi-tiet-don-hang' => ['ten' => 'Đơn hàng', 'file' => 'TaiKhoan/DonHang/ChiTiet.php', 'js' => ['ThanhToan', 'DonHang']],
-'tai-khoan-lich-dat' => ['ten' => 'Lịch đặt', 'file' => 'TaiKhoan/LichDat/DanhSach.php', 'js' => ['ThanhToan', 'LichDat']],
+'tai-khoan-lich-dat' => ['ten' => 'Lịch đặt của tôi', 'file' => 'TaiKhoan/LichDat/DanhSach.php', 'js' => ['ThanhToan', 'LichDat']],
 'tai-khoan-chi-tiet-lich-dat' => ['ten' => 'Lịch đặt', 'file' => 'TaiKhoan/LichDat/ChiTiet.php', 'js' => ['ThanhToan', 'LichDat']],
 'tai-khoan-quyen-gop' => ['ten' => 'Lịch sử quyên góp', 'file' => 'TaiKhoan/QuyenGop/DanhSach.php', 'js' => ['ThanhToan', 'QuyenGop']],
 'tai-khoan-chi-tiet-quyen-gop' => ['ten' => 'Lịch sử quyên góp', 'file' => 'TaiKhoan/QuyenGop/ChiTiet.php', 'js' => ['ThanhToan', 'QuyenGop']],
 'le-tan-tong-quan' => ['role' => 'VT02', 'ten' => 'Tổng quan lễ tân', 'file' => 'VanHanh/TongQuan.php', 'js' => ['LeTan']],
+'le-tan-phan-cong' => ['role' => 'VT02', 'ten' => 'Phân công nhân viên', 'file' => 'VanHanh/VongDoiDichVu.php', 'js' => []],
+'le-tan-thanh-toan' => ['role' => 'VT02', 'ten' => 'Thanh toán dịch vụ', 'file' => 'VanHanh/VongDoiDichVu.php', 'js' => []],
 'le-tan-lich-dat' => ['role' => 'VT02', 'ten' => 'Lịch đặt dịch vụ', 'file' => 'VanHanh/LichDat/DanhSach.php', 'js' => ['LeTan']],
 'le-tan-chi-tiet-lich-dat' => ['role' => 'VT02', 'ten' => 'Chi tiết lịch đặt', 'file' => 'VanHanh/LichDat/ChiTiet.php', 'js' => ['LeTan']],
 'le-tan-don-hang' => ['role' => 'VT02', 'ten' => 'Đơn hàng sản phẩm', 'file' => 'VanHanh/DonHang/DanhSach.php', 'js' => ['LeTan']],
@@ -394,6 +396,8 @@ $adminRouteConfig = [
 'branch-profile'=>['role'=>'VT05','page'=>'profile','ten'=>'Hồ sơ cá nhân','moTa'=>'Thông tin phiên đăng nhập.'],
 'system-dashboard'=>['role'=>'VT06','page'=>'dashboard','ten'=>'Tổng quan hệ thống','moTa'=>'Tổng hợp hoạt động toàn hệ thống.'],
 'system-branches'=>['role'=>'VT06','page'=>'branches','ten'=>'Quản lý chi nhánh','moTa'=>'Theo dõi tình trạng hoạt động của từng chi nhánh.'],
+'system-rooms'=>['role'=>'VT06','page'=>'rooms','ten'=>'Phòng lưu trú toàn hệ thống','moTa'=>'Trạng thái phòng tại các chi nhánh.'],
+'system-orders'=>['role'=>'VT06','page'=>'orders','ten'=>'Đơn hàng trực tuyến','moTa'=>'Đơn hàng trong hệ thống.'],
 'system-customers'=>['role'=>'VT06','page'=>'customers','ten'=>'Quản lý khách hàng','moTa'=>'Tra cứu khách hàng và thú cưng theo chi nhánh.'],
 'system-products'=>['role'=>'VT06','page'=>'products','ten'=>'Quản lý sản phẩm','moTa'=>'Tra cứu sản phẩm theo mã, tên hoặc danh mục.'],
 'system-services'=>['role'=>'VT06','page'=>'services','ten'=>'Dịch vụ grooming','moTa'=>'Tra cứu thời lượng và giá dịch vụ.'],
@@ -441,10 +445,11 @@ $thamSoQuayLai = static function (string $trangDich) use ($danhSachTrang, $branc
         $loai = thamSo('dich-vu');
         $params = ['next' => 'dat-lich'];
         if (in_array($loai, ['spa', 'luu-tru', 'ket-hop'], true)) $params['dich-vu'] = $loai;
-        $chiNhanh = thamSo('cn');
-        if (ctype_digit($chiNhanh) && isset($branches[(int) $chiNhanh])) $params['cn'] = (int) $chiNhanh;
-        $service = thamSo('goi');
-        if ($loai === 'spa' && in_array($service, array_column($services, 'id'), true)) $params['goi'] = $service;
+        $resume = thamSo('tiep-tuc');
+        if (preg_match('/^[a-z0-9-]{1,20}$/iD', $resume)) $params['tiep-tuc'] = $resume;
+        $request = thamSo('yeu-cau');
+        if (preg_match('/^[a-z0-9-]{1,20}$/iD', $request)) $params['yeu-cau'] = $request;
+        if (thamSo('ban-nhap') === '1') $params['ban-nhap'] = '1';
         return $params;
     }
     if (!str_starts_with($file, 'TaiKhoan/')) {
@@ -562,24 +567,23 @@ try {
     }
 
     $laTrangTaiKhoan = $cauHinh && str_starts_with($cauHinh['file'], 'TaiKhoan/');
-    $laTrangVanHanh = $cauHinh && str_starts_with($cauHinh['file'], 'VanHanh/');
     if ($cauHinh && ($laTrangTaiKhoan || in_array($trang, ['dat-lich', 'ket-qua-dat-lich'], true))) {
         header('Cache-Control: no-store');
 
+        $trangDich = $trang;
+        if ($trang === 'ket-qua-dat-lich') {
+            $trangDich = preg_match('/^[a-z0-9-]{1,20}$/iD', thamSo('id'))
+                ? 'tai-khoan-chi-tiet-lich-dat' : 'tai-khoan-lich-dat';
+        }
         if (!$user) {
-            $trangDich = $trang === 'ket-qua-dat-lich' ? 'dat-lich' : $trang;
             header('Location: ' . url('dang-nhap', $thamSoQuayLai($trangDich)));
             exit;
         }
-        if ($laTrangTaiKhoan) {
-            yeuCauVaiTro(['VT01']);
-        } elseif ($laTrangVanHanh) {
-            // Chỉ các vai trò nội bộ được khai báo cho route mới có quyền vào trang.
-            $vaiTro = array_intersect(['VT02', 'VT03', 'VT04', 'VT05', 'VT06'], $cauHinh['vaiTro'] ?? []);
-            $user = yeuCauVaiTro($vaiTro);
-            if ($user['Ma_NV'] === null || ($user['Ma_VT'] !== 'VT06' && $user['Ma_CN'] === null)) {
-                throw new LoiXacThuc('Tài khoản chưa có hồ sơ nhân viên hoặc chi nhánh phù hợp.', 403);
-            }
+        $user = yeuCauVaiTro(['VT01']);
+        if ($trang === 'ket-qua-dat-lich') {
+            $params = $trangDich === 'tai-khoan-chi-tiet-lich-dat' ? ['id' => thamSo('id')] : [];
+            header('Location: ' . url($trangDich, $params));
+            exit;
         }
     }
     if (in_array($trang, ['dang-nhap', 'dang-ky'], true)) {
@@ -658,6 +662,11 @@ if ($cauHinh && str_starts_with($cauHinh['file'], 'VanHanh/')) {
             error_log('PawNest workspace: ' . $trang . ' ' . $e->getCode());
         }
     }
+    $cauHinh['role'] = $role;
+    $tenTrang = $pageTitle;
+    $tieuDeTrang = $pageTitle . ' | PawNest';
+    $fileNoiDung = $fileVanHanh;
+    $sharedDirectory = true;
     require THU_MUC_VIEWS . '/layouts/KhungVanHanh.php';
     exit;
 }

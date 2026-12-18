@@ -4,6 +4,19 @@ require_once __DIR__ . '/DatDonHangController.php';
 
 function xuLyDonHang(string $hanhDong, array $query, array $body): array
 {
+    if (in_array($hanhDong,['danh-sach-van-hanh','chi-tiet-van-hanh'],true)) {
+        $actor=yeuCauVaiTroNhanVien(['VT02','VT05','VT06']);
+        $branch=$actor['Ma_VT']==='VT06'?null:($actor['Ma_CN']??throw new LoiXacThuc('Thiếu chi nhánh.',403));
+        if($hanhDong==='chi-tiet-van-hanh'){
+            if(array_diff(array_keys($query),['action','id']))throw new LoiXacThuc('Bộ lọc không hợp lệ.',400);
+            return docDonHangVanHanh(database(),$branch,docMaDanhMucHoacSanPham($query['id']??null,'id'));
+        }
+        if(array_diff(array_keys($query),['action','page','q','trang_thai','nhom']))throw new LoiXacThuc('Bộ lọc không hợp lệ.',400);
+        $page=filter_var($query['page']??1,FILTER_VALIDATE_INT,['options'=>['min_range'=>1,'max_range'=>10000]]);
+        $q=$query['q']??'';$status=$query['trang_thai']??'';$group=$query['nhom']??'';
+        if(!$page||!is_string($q)||mb_strlen($q)>100||!in_array($status,['','Chờ Thanh Toán','Chờ Xử Lý','Đang Chuẩn Bị','Đang Giao','Hoàn Thành','Đã Hủy'],true)||!in_array($group,['','dang-xu-ly'],true))throw new LoiXacThuc('Bộ lọc không hợp lệ.',400);
+        return danhSachDonHangVanHanh(database(),$branch,$page,trim($q),$status,$group);
+    }
     if ($hanhDong === 'duyet-tra-hang') {
         $actor = yeuCauVaiTroNhanVien(['VT05', 'VT06']);
         return duyetYeuCauTraHang($actor, docMaDanhMucHoacSanPham($query['id'] ?? null, 'id'), $body);
@@ -15,7 +28,9 @@ function xuLyDonHang(string $hanhDong, array $query, array $body): array
         if (!is_string($trang) || !preg_match('/\A[1-9][0-9]{0,3}\z/', $trang)) {
             throw new LoiXacThuc('Trang không hợp lệ.', 400);
         }
-        return danhSachDonMuaHang($pdo, $khach['Ma_KH'], (int) $trang);
+        $nhom = $query['nhom'] ?? '';
+        if (!in_array($nhom, ['', 'dang-xu-ly'], true)) throw new LoiXacThuc('Nhóm đơn hàng không hợp lệ.', 400);
+        return danhSachDonMuaHang($pdo, $khach['Ma_KH'], (int) $trang, $nhom === 'dang-xu-ly');
     }
     if ($hanhDong === 'dat-don') {
         return datDonNhieuChiNhanh($pdo, $khach, $body, null);

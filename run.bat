@@ -17,6 +17,8 @@ if not exist "public\index.php" (
     pause
     exit /b 1
 )
+rem Use the local Lifecycle demo launcher only on a configured demo workspace.
+if exist "test\BookingFinal-runtime.tmp" if exist "test\Service-start-local.ps1" goto demo
 set "SESSION_DIR=%TEMP%\PawNest-local-sessions"
 if not exist "%SESSION_DIR%" mkdir "%SESSION_DIR%"
 if not exist "%SESSION_DIR%" (
@@ -31,3 +33,8 @@ start "PawNest Browser" /min powershell.exe -NoProfile -Command "Start-Sleep -Se
 "%PHP_EXE%" -d "session.save_path=%SESSION_DIR%" -S localhost:8000 -t public
 if errorlevel 1 pause
 endlocal
+exit /b
+
+:demo
+powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File "%~dp0test\Service-start-local.ps1" -OpenBrowser
+exit /b %errorlevel%

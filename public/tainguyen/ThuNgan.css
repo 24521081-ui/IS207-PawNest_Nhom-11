@@ -63,7 +63,7 @@
 .role-vt02 .bill-table td:is(:nth-child(2),:nth-child(4),:nth-child(5)) small,
 .role-vt02 .bill-table td:is(:nth-child(4),:nth-child(5)) { white-space:nowrap; }
 .role-vt02 .bill-table td:last-child .staff-button { margin:2px 0; }
-.role-vt02 .staff-nav-link[href*="le-tan-tong-quan"] {
+.role-vt02 .staff-nav-link[href*="le-tan-thanh-toan"] {
     --icon:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8'><path d='M5 3h14v18l-4-2-3 2-3-2-4 2zM8 8h8M8 12h8'/></svg>");
 }
 .role-vt02 .staff-nav-link[href*="tab=history"] {

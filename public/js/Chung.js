@@ -65,7 +65,7 @@ let quantity = 1, buyNow = null;
 let booking = { branch: null, pet: state.pets[0]?.id ?? 0, stay: false, spa: false, checkin: '', checkout: '', room: '', service: '', spaDate: '', slot: '' };
 try {
     const draft = JSON.parse(sessionStorage.getItem('pawnest-booking-draft'));
-    if (draft && typeof draft === 'object')
+    if (source.page !== 'dat-lich' && draft && typeof draft === 'object' && !draft.version)
         for (const key of Object.keys(booking))
             if (key in draft)
                 booking[key] = draft[key];
@@ -133,6 +133,7 @@ const P = {
         if (!response.ok || result?.success !== true) {
             const error = new Error(result?.message || 'Yêu cầu API thất bại.');
             error.status = response.status;
+            error.data = result?.data;
             throw error;
         }
         return result;
@@ -167,10 +168,131 @@ const P = {
         return 'tainguyen/images/' + folder + '/' + file.split('/').pop();
     },
     id(prefix) { return prefix + '-' + crypto.randomUUID().slice(0, 8).toUpperCase(); },
-    date() { return new Date().toLocaleDateString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh' }); },
-    draft() {
+    date() { return this.serviceTime(new Date().toISOString()).slice(0,10); },
+    // Giá trị gửi API luôn là YYYY-MM-DD, không phụ thuộc ngôn ngữ của trình duyệt.
+    dateFields(container) {
+        for(const field of container.querySelectorAll('input[type=date]')){
+            if(field.closest('.vn-date'))continue;
+            const wrap=document.createElement('span'),text=document.createElement('input');
+            wrap.className='vn-date';
+            text.type='text';text.placeholder='DD/MM/YYYY';text.maxLength=10;
+            text.setAttribute('aria-label',field.closest('label')?.firstChild?.textContent||'Ngày');
+            field.before(wrap);wrap.append(text,field);
+            field.setAttribute('aria-label','Chọn ngày trên lịch');
+            field.title='Chọn ngày trên lịch';
+            const display=()=>{
+                text.disabled=field.disabled;
+                text.value=field.value.split('-').reverse().join('/');
+                text.setCustomValidity('');
+            };
+            display();
+            field.addEventListener('change',display);
+            field.addEventListener('input',display);
+            new MutationObserver(()=>{text.disabled=field.disabled;}).observe(field,{attributes:true,attributeFilter:['disabled']});
+            text.addEventListener('input',()=>{
+                const value=text.value.trim(),iso=value.split('/').reverse().join('-');
+                const old=field.value;
+                field.value=/^\d{4}-\d{2}-\d{2}$/.test(iso)?iso:'';
+                const invalid=value!==''&&(!field.value||!field.validity.valid);
+                if(invalid)field.value='';
+                if(old!==field.value){
+                    field.dispatchEvent(new Event('change',{bubbles:true}));
+                    if(invalid)text.value=value;
+                }
+                text.setCustomValidity(invalid?'Nhập ngày hợp lệ theo DD/MM/YYYY.':'');
+            });
+            text.addEventListener('change',()=>text.reportValidity());
+            field.addEventListener('click',()=>{if(field.showPicker)try{field.showPicker();}catch{}});
+        }
+    },
+    serviceTime(value) {
+        if (!value) return 'Chưa ghi nhận';
+        const iso = value.replace(' ', 'T');
+        const instant = new Date(/(?:Z|[+-]\d\d:\d\d)$/.test(iso) ? iso : iso + '+07:00');
+        if (!Number.isFinite(instant.getTime())) return 'Chưa xác định';
+        const parts = Object.fromEntries(new Intl.DateTimeFormat('en-GB', {
+            timeZone:'Asia/Ho_Chi_Minh', year:'numeric', month:'2-digit', day:'2-digit',
+            hour:'2-digit', minute:'2-digit', hourCycle:'h23'
+        }).formatToParts(instant).map(x=>[x.type,x.value]));
+        return `${parts.day}/${parts.month}/${parts.year} ${parts.hour}:${parts.minute}`;
+    },
+    serviceDuration(start,end) {
+        const stamp=v=>Date.parse(v.replace(' ','T')+(/(?:Z|[+-]\d\d:\d\d)$/.test(v)?'':'+07:00'));
+        const minutes=start&&end?Math.round((stamp(end)-stamp(start))/60000):0;
+        if(!(minutes>0))return '—';
+        return [minutes>=60?Math.floor(minutes/60)+' giờ':'',minutes%60?minutes%60+' phút':''].filter(Boolean).join(' ');
+    },
+    shortCode(id) {
+        const text=String(id||'');
+        return text.length>12 ? text.slice(0,2)+'…'+text.slice(-6) : text;
+    },
+    serviceCode(id) {
+        return `<span class="service-code" title="${esc(id)}">${esc(this.shortCode(id))}</span>`;
+    },
+    bookingStage(row) {
+        if(row.Trang_Thai==='Hoàn Thành')return 'Đã bàn giao';
+        if(row.Trang_Thai==='Đã Xác Nhận'&&(row.Da_Phan_Cong||row.So_Phan_Cong&&!row.Can_Phan_Cong))return 'Đã phân công';
+        if(row.Trang_Thai!=='Đang Thực Hiện')return row.Trang_Thai;
+        if(row.Hoa_Don)return Number(row.Chi_Phi?.Con_Lai)>0?'Chờ thanh toán':'Chờ bàn giao';
+        if(Number(row.Dang_Luu_Tru))return Number(row.Dang_Grooming)?'Lưu trú và Grooming':'Đang lưu trú';
+        if(Number(row.Dang_Grooming))return 'Đang Grooming';
+        return Number(row.Da_Xong)?'Chờ lập hóa đơn':'Đã tiếp nhận';
+    },
+    bookingPaymentClosed(status, holdStatus) {
+        return ['Đã Hủy', 'Từ Chối'].includes(status) ||
+            (status === 'Chờ Duyệt' && ['HET_HAN', 'DA_HUY'].includes(holdStatus));
+    },
+    pendingBookings(legacyOnly = false) {
+        if (!source.accountId || source.role !== 'VT01') return [];
+        const records = new Map();
+        const keys = ['pawnest-stay-pending', 'pawnest-grooming-pending'];
+        if (!legacyOnly) keys.push('pawnest-booking-pending-' + source.accountId);
+        for (const key of keys) {
+            try {
+                const saved = JSON.parse(sessionStorage.getItem(key));
+                for (const pending of Array.isArray(saved) ? saved : [saved]) {
+                    if (pending?.accountId === String(source.accountId) && /^[a-z0-9-]{1,20}$/i.test(pending.body?.ma_dl ?? '') &&
+                        ['spa', 'luu-tru', 'ket-hop'].includes(pending.body.hinh_thuc) && Array.isArray(pending.body.ma_thu_cung)) {
+                        records.set(pending.body.ma_dl, pending);
+                    }
+                }
+            } catch { /* Storage không khả dụng. */ }
+        }
+        return [...records.values()];
+    },
+    savePendingBooking(pending) {
         try {
-            sessionStorage.setItem('pawnest-booking-draft', JSON.stringify(booking));
+            const records = P.pendingBookings().filter(item => item.body.ma_dl !== pending.body.ma_dl);
+            records.push(pending);
+            sessionStorage.setItem('pawnest-booking-pending-' + source.accountId, JSON.stringify(records));
+            P.removeLegacyPendingBooking(pending.body.ma_dl);
+        } catch { /* Vẫn giữ yêu cầu trong memory của trang. */ }
+    },
+    clearPendingBooking(id) {
+        try {
+            sessionStorage.setItem('pawnest-booking-pending-' + source.accountId,
+                JSON.stringify(P.pendingBookings().filter(item => item.body.ma_dl !== id)));
+            P.removeLegacyPendingBooking(id);
+        } catch { }
+    },
+    removeLegacyPendingBooking(id) {
+        for (const key of ['pawnest-stay-pending', 'pawnest-grooming-pending']) {
+            try {
+                const saved = JSON.parse(sessionStorage.getItem(key));
+                if (saved?.accountId === String(source.accountId) && saved.body?.ma_dl === id) sessionStorage.removeItem(key);
+            } catch { }
+        }
+    },
+    draft() {
+        if (source.page !== 'dat-lich' || !Array.isArray(booking.ma_thu_cung)) return;
+        try {
+            if (!source.accountId || source.role !== 'VT01') {
+                sessionStorage.removeItem('pawnest-booking-draft');
+                return;
+            }
+            sessionStorage.setItem('pawnest-booking-draft', JSON.stringify({ version: 1,
+                accountId: String(source.accountId), ma_thu_cung: booking.ma_thu_cung,
+                hinh_thuc: booking.hinh_thuc, ma_cn: booking.ma_cn }));
         }
         catch { }
     },
@@ -219,8 +341,10 @@ function routeURL(route) {
     }
     else
         page = pages[kind];
-    if (kind === 'booking' && a)
-        params['dich-vu'] = a === 'stay' ? 'luu-tru' : 'spa';
+    if (kind === 'booking') {
+        const mode = {stay:'luu-tru', spa:'spa', grooming:'spa', combined:'ket-hop', 'luu-tru':'luu-tru', 'ket-hop':'ket-hop'}[a];
+        if (mode) params['dich-vu'] = mode;
+    }
     for (const [key, value] of new URLSearchParams(query))
         params[{ group: 'nhom', type: 'loai-sp' }[key] || key] = value;
     return P.url(page || 'trang-chu', params);
@@ -329,6 +453,17 @@ document.addEventListener('click', e => {
     }
     if (!e.target.closest('.account-pop, #header button[onclick="accountMenu()"]'))
         $('.account-pop')?.remove();
+});
+window.addEventListener('pageshow',e=>{if(e.persisted&&source.accountId)location.reload();});
+let sessionChecking=false;
+document.addEventListener('visibilitychange',async()=>{
+    if(document.hidden||!source.accountId||source.admin?.preview||sessionChecking)return;
+    sessionChecking=true;
+    try{
+        const {data}=await P.api('api/xac-thuc.php?action=thong-tin-ca-nhan');
+        if(String(data.Ma_TK)!==String(source.accountId)||data.Ma_VT!==source.role)location.reload();
+    }catch(error){if(error.status===401||error.status===403)location.reload();}
+    finally{sessionChecking=false;}
 });
 window.addEventListener('storage', e => {
     if (e.key === STORAGE_KEY)

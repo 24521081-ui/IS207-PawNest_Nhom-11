@@ -28,7 +28,9 @@ function kiemTraGoiGiaHopLe(array $price, string $typeId): bool
 }
 function kiemTraGoiGiaDaDuocSuDung(string $id, ?PDO $pdo = null): bool
 {
-    $q=($pdo??database())->prepare('SELECT 1 FROM CT_Dat_Phong WHERE Ma_BG=? LIMIT 1');$q->execute([maLuuTru($id)]);return (bool)$q->fetchColumn();
+    $pdo??=database();$id=maLuuTru($id);$q=$pdo->prepare('SELECT 1 FROM CT_Dat_Phong WHERE Ma_BG=? LIMIT 1');$q->execute([$id]);if($q->fetchColumn())return true;
+    if((int)$pdo->query("SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='CT_Goi_Gia_Dat_Phong'")->fetchColumn()===0)return false;
+    $q=$pdo->prepare('SELECT 1 FROM CT_Goi_Gia_Dat_Phong WHERE Ma_BG=? LIMIT 1');$q->execute([$id]);return (bool)$q->fetchColumn();
 }
 function kiemTraTrungGoiGia(string $typeId, int $hours, ?string $exclude, PDO $pdo): void
 {

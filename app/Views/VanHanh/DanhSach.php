@@ -23,6 +23,19 @@
                 <h2><?= h($chiTietKhachHang['name']) ?></h2>
                 <?php if (isset($chiTietKhachHang['directory'])): ?>
                     <p><?= h(implode(' · ', array_filter($chiTietKhachHang['directory']))) ?></p>
+                    <h3>Thú cưng đã sử dụng dịch vụ tại chi nhánh</h3>
+                    <?php if (!$chiTietKhachHang['pets']): ?><p>Chưa có hồ sơ thú trong lịch của chi nhánh.</p><?php endif; ?>
+                    <ul>
+                        <?php foreach($chiTietKhachHang['pets'] as $pet): ?>
+                            <li><strong><?= h($pet['Ten_TC']) ?></strong> · <?= h($pet['Loai']) ?> · <?= h($pet['Giong']??'') ?> · <?= h($pet['Can_Nang_Kg']??'Chưa cập nhật') ?> kg<?php if($pet['Ghi_Chu_Suc_Khoe']): ?><p><?= h($pet['Ghi_Chu_Suc_Khoe']) ?></p><?php endif; ?></li>
+                        <?php endforeach; ?>
+                    </ul>
+                    <h3>Lịch dịch vụ gần đây tại chi nhánh</h3>
+                    <ul>
+                        <?php foreach($chiTietKhachHang['bookings'] as $booking): ?>
+                            <li><a href="<?= h(url($role==='VT02'?'le-tan-chi-tiet-lich-dat':'branch-bookings',['id'=>$booking['Ma_DL']])) ?>" title="<?= h($booking['Ma_DL']) ?>"><?= h(strlen($booking['Ma_DL'])>12?'DL…'.substr($booking['Ma_DL'],-6):$booking['Ma_DL']) ?></a> · <?= h($booking['Trang_Thai']) ?> · <?= h((new DateTimeImmutable($booking['Ngay_Tao']))->format('d/m/Y H:i')) ?></li>
+                        <?php endforeach; ?>
+                    </ul>
                 <?php else: ?>
                 <h3>Địa chỉ</h3>
                 <?php if (!$chiTietKhachHang['addresses']): ?><p>Chưa có địa chỉ.</p><?php endif; ?>

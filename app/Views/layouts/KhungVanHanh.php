@@ -90,17 +90,16 @@ $branchNames = [
     'CN04' => 'PawNest Bình Thạnh',
 ];
 $branchCode = (string) ($user['Ma_CN'] ?? '');
-$branchName = $branchCode === '' ? 'Toàn hệ thống' : ($branchNames[$branchCode] ?? 'Chi nhánh chưa được gán');
-$roleCode = (string) ($user['Ma_VT'] ?? '');
-// Đường dẫn tổng quan cũ vẫn mở lịch chăm sóc trong cùng phiên.
-if ($roleCode === 'VT03' && $trang === 'care-dashboard') {
-    $trang = 'care-assignments';
-    $cauHinh = $danhSachTrang[$trang];
-    $tenTrang = $cauHinh['ten'];
-    $tieuDeTrang = $tenTrang . ' | PawNest';
+$branchName = $branchCode === '' ? 'Toàn hệ thống' : ($branchNames[$branchCode] ?? $branchCode);
+if ($branchCode !== '' && empty($adminPreview)) {
+    $branchQuery = database()->prepare('SELECT Ten_CN FROM Chi_Nhanh WHERE Ma_CN=?');
+    $branchQuery->execute([$branchCode]);
+    $branchName = $branchQuery->fetchColumn() ?: $branchCode;
 }
+$roleCode = (string) ($user['Ma_VT'] ?? '');
+$sharedDirectory = $sharedDirectory ?? false;
 $roomMap = $roleCode === 'VT02' && $trang === 'le-tan-lich-dat' && thamSo('tab') === 'rooms';
-$billingPage = $roleCode === 'VT02' && $trang === 'le-tan-tong-quan';
+$billingPage = !empty($adminPreview) && $roleCode === 'VT02' && $trang === 'le-tan-tong-quan';
 $billingHistory = $billingPage && thamSo('tab') === 'history';
 if ($billingPage) {
     $tenTrang = $billingHistory ? 'Lịch sử giao dịch' : 'Thanh toán';
@@ -125,14 +124,22 @@ if (!empty($adminPreview)) {
     $staffProfile['email'] = $alias . '@example.local';
 }
 $staffName = (string) ($staffProfile['name'] ?? 'Nhân viên');
+$serviceLive = empty($adminPreview) && in_array($trang, [
+    'le-tan-lich-dat','le-tan-chi-tiet-lich-dat','le-tan-tong-quan','le-tan-phan-cong','le-tan-thanh-toan','care-dashboard',
+    'care-assignments','care-services','care-stays','care-rooms','care-pets',
+    'branch-dashboard','branch-bookings','branch-reports','branch-rooms','system-dashboard','system-reports','system-rooms'
+], true) && in_array(thamSo('view'), ['', 'services', 'stays', 'reports'], true);
+$staffOrderLive=empty($adminPreview)&&in_array($trang,['le-tan-don-hang','le-tan-chi-tiet-don-hang','branch-orders','system-orders'],true);
+if($staffOrderLive)$fileNoiDung=THU_MUC_VIEWS.'/VanHanh/DonHang/VanHanh.php';
+if ($serviceLive) {
+    $fileNoiDung = THU_MUC_VIEWS . '/VanHanh/VongDoiDichVu.php';
+    $billingPage = false;
+    $billingHistory = false;
+}
 $roleTitles = ['VT02'=>'Nhân viên lễ tân','VT03'=>'Nhân viên chăm sóc','VT04'=>'Nhân viên kho','VT05'=>'Quản lý chi nhánh','VT06'=>'Tổng quản lý'];
 $roleTitle = $roleTitles[$roleCode] ?? 'Khu vực vận hành';
 $staffUrl = static function (string $route, array $params = []) use ($adminPreview, $roleCode): string {
-    $query = $_GET;
-    if ($roleCode === 'VT03') unset($query['careDetail']);
-    if ($roleCode === 'VT02') unset($query['tab'], $query['bill'], $query['q'], $query['id'], $query['queue'], $query['status'], $query['date'], $query['kind']);
-    unset($query['trang'], $query['role'], $query['previewRole']);
-    $query = array_replace($query, $params);
+    $query = $params;
     if ($adminPreview) $query['previewRole'] = $roleCode;
     return url($route, $query);
 };
@@ -141,7 +148,16 @@ if ($roleCode === 'VT04' && in_array($trang, ['warehouse-dashboard', 'warehouse-
     exit;
 }
 $stocktakePage = $roleCode === 'VT04' && $trang === 'warehouse-stocktake';
-if (in_array($roleCode, ['VT05','VT06'], true)) require THU_MUC_VIEWS . '/Components/ManagementPages.php';
+if (in_array($roleCode, ['VT05','VT06'], true)) {
+    $originalTitle = $tenTrang;
+    require THU_MUC_VIEWS . '/Components/ManagementPages.php';
+    if ($sharedDirectory || $staffOrderLive || $trang === 'branch-bookings') {
+        if ($trang === 'van-hanh-khach-hang') $managementPage = 'customers';
+        if ($trang === 'van-hanh-nhan-vien') $managementPage = 'employees';
+        $tenTrang = $originalTitle;
+        $tieuDeTrang = $tenTrang . ' | PawNest';
+    }
+}
 ?>
 <!doctype html>
 <html lang="vi">
@@ -154,6 +170,7 @@ if (in_array($roleCode, ['VT05','VT06'], true)) require THU_MUC_VIEWS . '/Compon
     <link rel="stylesheet" href="tainguyen/VanHanhBase.css">
     <link rel="stylesheet" href="tainguyen/VanHanh.css">
     <link rel="stylesheet" href="tainguyen/AdminConsole.css">
+    <link rel="stylesheet" href="tainguyen/ServiceWorkspace.css">
     <?php if (in_array($roleCode, ['VT02', 'VT03', 'VT04'], true)): ?><link rel="stylesheet" href="tainguyen/StaffOpsTheme.css"><?php endif; ?>
     <?php if ($roleCode === 'VT03'): ?><link rel="stylesheet" href="tainguyen/ChamSoc.css"><?php endif; ?>
     <link rel="stylesheet" href="tainguyen/MenuTaiKhoan.css">
@@ -165,7 +182,7 @@ if (in_array($roleCode, ['VT05','VT06'], true)) require THU_MUC_VIEWS . '/Compon
         <script src="js/Stocktake.js" defer></script>
     <?php endif; ?>
 </head>
-<body class="staff-body role-<?= h(strtolower($roleCode)) ?><?= in_array($roleCode, ['VT02', 'VT03', 'VT04'], true) ? ' staff-ops-theme' : '' ?><?= !empty($adminPreview) ? ' is-preview' : '' ?>">
+<body class="staff-body<?= $serviceLive||$staffOrderLive||$sharedDirectory?' service-workspace-live':'' ?> role-<?= h(strtolower($roleCode)) ?><?= in_array($roleCode, ['VT02', 'VT03', 'VT04'], true) ? ' staff-ops-theme' : '' ?><?= !empty($adminPreview) ? ' is-preview' : '' ?>">
     <a class="skip-link" href="#staff-main">Đến nội dung chính</a>
     <div class="staff-shell">
         <aside class="staff-sidebar" id="staff-sidebar" aria-label="Điều hướng vận hành">
@@ -198,12 +215,15 @@ if (in_array($roleCode, ['VT05','VT06'], true)) require THU_MUC_VIEWS . '/Compon
                 <?php endif; ?>
                 <div class="staff-account">
                     <div class="staff-branch"><span class="staff-live-dot"></span><?= h($branchName) ?></div>
+                    <?php if (empty($adminPreview) && in_array($roleCode,['VT02','VT03','VT05','VT06'],true)): ?>
+                    <details class="service-alerts"><summary>Thông báo <span id="service-alert-count">…</span></summary><div id="service-alert-list" aria-live="polite">Đang tải…</div></details>
+                    <?php endif; ?>
                     <?php require THU_MUC_VIEWS . '/Components/TaiKhoanHeader.php'; ?>
                 </div>
             </header>
             <main id="staff-main" class="staff-content">
-                <div class="staff-content-inner">
-                    <?php if ($roomMap): ?>
+                <div class="staff-content-inner<?= $sharedDirectory ? ' van-hanh' : '' ?>">
+                    <?php if ($roomMap && !$serviceLive): ?>
                         <section id="reception-rooms" aria-label="Sơ đồ phòng lưu trú">Đang tải sơ đồ phòng…</section>
                     <?php else: ?>
                         <?php require $fileNoiDung; ?>
@@ -239,6 +259,15 @@ if (in_array($roleCode, ['VT05','VT06'], true)) require THU_MUC_VIEWS . '/Compon
         ],
     ], JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?></script>
     <script src="js/Chung.js" defer></script>
+    <?php if (empty($adminPreview) && in_array($roleCode,['VT02','VT03','VT05','VT06'],true)): ?><script src="js/ServiceHeader.js" defer></script><?php endif; ?>
+    <?php if ($sharedDirectory): ?>
+    <script src="js/VanHanh.js" defer></script>
+    <?php if (!empty($screenData['liveEditor'])): ?><script src="js/VanHanhLuong.js" defer></script><?php endif; ?>
+    <?php elseif ($staffOrderLive): ?>
+    <script src="js/DonHangVanHanh.js" defer></script>
+    <?php elseif ($serviceLive): ?>
+    <script src="js/VongDoiDichVu.js" defer></script>
+    <?php else: ?>
     <?php if (isset($managementPage)): ?>
     <script src="js/StaffDemo.js" defer></script>
     <script src="js/Management.js" defer></script>
@@ -250,6 +279,7 @@ if (in_array($roleCode, ['VT05','VT06'], true)) require THU_MUC_VIEWS . '/Compon
     <?php if ($roomMap): ?>
     <script src="js/AdminConsole.js" defer></script>
     <script src="js/PhongLeTan.js" defer></script>
+    <?php endif; ?>
     <?php endif; ?>
 </body>
 </html>

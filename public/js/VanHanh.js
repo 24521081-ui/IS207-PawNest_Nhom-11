@@ -71,7 +71,7 @@ if (vhConfig) {
         const pages = Math.max(1, Math.ceil(matches.length / pageSize));
         page = Math.min(page, pages - 1);
         get('vh-records').innerHTML = matches.slice(page * pageSize, (page + 1) * pageSize).map(row => `
-            <tr><th scope="row">${escape(row.id)}</th>${config.columns.map(name => `<td data-label="${escape(config.fields[name].label)}">${tableValue(name, row)}</td>`).join('')}
+            <tr><th scope="row" title="${escape(row.id)}">${escape(['khach-hang','nhan-vien'].includes(screen)&&typeof P!=='undefined'?P.shortCode(row.id):row.id)}</th>${config.columns.map(name => `<td data-label="${escape(config.fields[name].label)}">${tableValue(name, row)}</td>`).join('')}
             <td class="vh-actions">${config.detailUrl
                 ? `<a class="btn outline sm" href="${escape(config.detailUrl)}&amp;khach=${encodeURIComponent(row.id)}#chi-tiet-khach">Chi tiết</a>`
                 : `<button class="btn outline sm" type="button" data-action="detail" data-id="${escape(row.id)}">Chi tiết</button>`}

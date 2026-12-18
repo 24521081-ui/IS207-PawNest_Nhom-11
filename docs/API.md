@@ -1,5 +1,7 @@
 # API PawNest
 
+Đợt Service Lifecycle 18/12/2026 bổ sung [`api/dich-vu-dat-lich.php`](integration/service-lifecycle.md): lịch sử, scope các vai trò, tiếp nhận/phân công/chăm sóc, voucher, phụ thu, hóa đơn, thanh toán thử phần còn lại, bàn giao và vệ sinh phòng. Các action booking/cọc tại `api/dat-lich.php` được giữ lại.
+
 - **15/12/2026.** Mốc refactor có 14 endpoint và 103 action tiếng Việt. Đợt triển khai quyết định sau đó bổ sung hợp đồng ghi trong tài liệu này. Tên endpoint và action đã loại bỏ tiếp tục trả lỗi. Chạy local bằng `php -S localhost:8000 -t public`. [Danh mục endpoint và đối chiếu tên cũ](integration/luong-review/backend-vietnamese-naming-post-merge.md).
 - 49 operation của Minh theo [API Contract 2.0](backend/ActionNaming-v2.md). Bảng xuất phát của 54 action Lương nằm ở [bàn giao trước hợp nhất](integration/luong-naming-refactor.md).
 

@@ -1,0 +1,33 @@
+-- PawNest / dữ liệu đầu vào cho SERVICE_LIFECYCLE_SAMPLE_DATA.php (MySQL 8.4).
+-- SELECT độc lập chỉ xem kế hoạch. CLI tính giá, kiểm tra tài nguyên và ghi trọn lô.
+-- Gio là giờ phục vụ tại VN, Ngay là độ lệch từ hôm nay. NULL dùng mốc theo phút.
+-- Có cả phòng và DV: chỉ thú đầu tiên Grooming. Hai thú cùng phòng đã đồng ý ở chung.
+WITH kich_ban (So, Buoc, Ma_CN, Ma_KH, Thu_1, Thu_2, DV, LP, So_Gio, Ngay, Gio, Voucher, Phu_Thu) AS (
+    SELECT  1,'cho_duyet','CN01','KHbf0000000000000001','TCbf0000000000000001',NULL,'DV01',NULL,0,2,10,NULL,0
+    UNION ALL SELECT  2,'da_giao','CN02','KH01','TC01','TC11','DV01',NULL,0,1,14,NULL,0
+    UNION ALL SELECT  3,'sap_nhan','CN03','KH09','TC09',NULL,NULL,'LP01',24,NULL,NULL,NULL,0
+    UNION ALL SELECT  4,'dang_o','CN04','KH06','TC06','TC16',NULL,'LP02',24,NULL,NULL,NULL,0
+    UNION ALL SELECT  5,'mot_phan','CN01','KHbf0000000000000003','TCbf000000000000000c','TCbf000000000000000d','DV01','LP02',48,NULL,NULL,NULL,0
+    UNION ALL SELECT  6,'xong_spa','CN03','KHbf0000000000000002','TCbf0000000000000004','TCbf0000000000000005','DV01','LP02',48,-1,10,NULL,0
+    UNION ALL SELECT  7,'da_nhan','CN02','KH04','TC04',NULL,NULL,'LP01',24,NULL,NULL,NULL,0
+    UNION ALL SELECT  8,'da_giao','CN01','KH07','TC07',NULL,'DV02',NULL,0,1,9,NULL,0
+    UNION ALL SELECT  9,'dang_lam','CN04','KH08','TC08',NULL,'DV03',NULL,0,NULL,NULL,NULL,0
+    UNION ALL SELECT 10,'con_no','CN02','KH03','TC13',NULL,'DV02',NULL,0,-1,16,NULL,35000
+    UNION ALL SELECT 11,'cho_tra','CN03','KH10','TC20',NULL,NULL,'LP03',4,NULL,NULL,NULL,0
+    UNION ALL SELECT 12,'het_han','CN03','KH04','TC14',NULL,'DV01',NULL,0,3,13,NULL,0
+    UNION ALL SELECT 13,'da_huy','CN04','KH09','TC19',NULL,NULL,'LP03',24,3,10,NULL,0
+    UNION ALL SELECT 14,'giu_cho','CN01','KHbf0000000000000004','TCbf000000000000000f',NULL,'DV01',NULL,0,4,15,NULL,0
+    UNION ALL SELECT 15,'lich_su','CN01','KHbf0000000000000001','TCbf0000000000000001',NULL,'DV02',NULL,0,-2,10,'GROOM30',0
+    UNION ALL SELECT 16,'lich_su','CN02','KH10','TC10',NULL,NULL,'LP03',72,-5,9,'STAY50',0
+    UNION ALL SELECT 17,'lich_su','CN01','KH01','TC21',NULL,NULL,'LP02',24,-34,11,NULL,0
+    UNION ALL SELECT 18,'lich_su','CN02','KH04','TC24',NULL,'DV01',NULL,0,-33,9,NULL,0
+    UNION ALL SELECT 19,'lich_su','CN03','KH03','TC23',NULL,'DV02',NULL,0,-32,15,NULL,0
+    UNION ALL SELECT 20,'lich_su','CN04','KH05','TC05',NULL,NULL,'LP03',24,-35,9,NULL,0
+    UNION ALL SELECT 21,'lich_su','CN01','KH08','TC08',NULL,'DV01','LP01',6,-8,9,NULL,0
+    UNION ALL SELECT 22,'lich_su','CN02','KH07','TC17',NULL,'DV03','LP02',8,-7,9,NULL,0
+    UNION ALL SELECT 23,'lich_su','CN03','KH06','TC06','TC16','DV01','LP02',6,-4,9,NULL,0
+    UNION ALL SELECT 24,'lich_su','CN04','KH09','TC19',NULL,'DV02','LP03',8,-3,10,NULL,35000
+)
+SELECT *, CONCAT('DLdeca',LPAD(So,14,'0')) AS Ma_DL FROM kich_ban
+-- Lịch đang làm để cuối vì thuật toán coi Grooming thực tế chưa kết thúc là cần đối soát.
+ORDER BY Buoc<>'lich_su', FIELD(Buoc,'dang_lam','giu_cho'), Ngay, So;

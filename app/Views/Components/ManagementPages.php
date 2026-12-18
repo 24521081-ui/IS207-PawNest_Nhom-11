@@ -4,6 +4,9 @@ $system = $roleCode === 'VT06';
 $managementPages = $system ? [
     'dashboard' => ['Tổng quan hệ thống', '⌂'],
     'branches' => ['Chi nhánh', '◈'],
+    'rooms' => ['Phòng lưu trú', '▦'],
+    'customers' => ['Khách hàng', '♧'],
+    'orders' => ['Đơn hàng', '▤'],
     'finance' => ['Doanh thu và lợi nhuận', '₫', 'reports'],
     'sales' => ['Thống kê bán hàng', '▤', 'reports'],
     'services' => ['Thống kê dịch vụ', '✦', 'reports'],
@@ -13,6 +16,9 @@ $managementPages = $system ? [
     'reports' => ['So sánh chi nhánh', '⌁'],
 ] : [
     'dashboard' => ['Tổng quan', '⌂'],
+    'bookings' => ['Lịch đặt', '▦'],
+    'customers' => ['Khách hàng', '♧'],
+    'orders' => ['Đơn hàng', '▤'],
     'employees' => ['Nhân viên', '♙'],
     'accounts' => ['Tài khoản nhân viên', '◎'],
     'services' => ['Dịch vụ', '✦', 'dashboard'],

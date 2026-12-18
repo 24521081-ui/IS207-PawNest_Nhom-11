@@ -9,11 +9,17 @@ function petFromApi(row) {
 async function refreshPets() {
     const { data } = await P.api('api/thu-cung.php?action=danh-sach');
     state.pets = data.map(petFromApi);
-    if (!state.pets.some(pet => pet.id === booking.pet)) booking.pet = state.pets[0]?.id ?? 0;
+    if (!Array.isArray(booking.ma_thu_cung) && !state.pets.some(pet => pet.id === booking.pet))
+        booking.pet = state.pets[0]?.id ?? 0;
     render();
 }
 
-function petModal(id) {
+let petEditorSaving = false;
+function petModal(id, options = {}) {
+    if (petEditorSaving) {
+        notify('Hồ sơ đang được lưu. Vui lòng chờ kết quả trước khi mở lại.');
+        return;
+    }
     if (source.role !== 'VT01') {
         if (!source.accountId) location.assign(P.url('dang-nhap', { next: P.page }));
         else notify('Hồ sơ thú cưng dành cho tài khoản khách hàng.');
@@ -36,11 +42,12 @@ function petModal(id) {
             <p class="error" role="status"></p>
             <button type="submit" class="btn wide">Lưu hồ sơ</button>
         </form>`);
+    P.dateFields($('#pet-form'));
     $('#pet-form').addEventListener('submit', async event => {
         event.preventDefault();
         const form = event.currentTarget;
         const submit = form.querySelector('[type="submit"]');
-        if (submit.disabled || !form.reportValidity()) return;
+        if (petEditorSaving || submit.disabled || !form.reportValidity()) return;
         const { photo, ...fields } = Object.fromEntries(new FormData(form));
         const feedback = form.querySelector('[role="status"]');
         if (photo.size > 5 * 1024 * 1024) {
@@ -49,32 +56,47 @@ function petModal(id) {
         }
         const body = Object.fromEntries(Object.entries(fields).map(([key, value]) => [key, value.trim() || null]));
         submit.disabled = true;
+        petEditorSaving = true;
         feedback.textContent = 'Đang lưu…';
         let saved = false;
         try {
+            const { data: account } = await P.api('api/xac-thuc.php?action=thong-tin-ca-nhan');
+            if (account.Ma_VT !== 'VT01' || String(account.Ma_TK) !== String(source.accountId)) {
+                throw new Error('Tài khoản đã thay đổi. Vui lòng tải lại trang trước khi lưu hồ sơ.');
+            }
             const params = new URLSearchParams({ action: persistedId ? 'cap-nhat' : 'them' });
             if (persistedId) params.set('id', persistedId);
             const response = await P.api('api/thu-cung.php?' + params, { method: 'POST', body });
             persistedId = response.data.Ma_TC;
             saved = true;
+            // Profile đã commit dù upload/refresh sau đó có thể thất bại.
+            const updated = petFromApi(response.data);
+            const existing = state.pets.findIndex(item => item.id === persistedId);
+            if (existing < 0) state.pets.unshift(updated);
+            else state.pets[existing] = updated;
+            if (options.onSaved) await options.onSaved(response.data, pet);
             if (photo.size) {
                 const upload = new FormData();
                 upload.append('image', photo);
                 const query = new URLSearchParams({ action: 'tai-anh', loai: 'thu-cung', id: persistedId });
                 await P.api('api/anh.php?' + query, { method: 'POST', body: upload });
             }
-            booking.pet = persistedId;
-            booking.room = '';
-            booking.slot = '';
-            P.draft();
+            if (!options.onSaved) {
+                booking.pet = persistedId;
+                booking.room = '';
+                booking.slot = '';
+                P.draft();
+            }
             await refreshPets();
-            closeModal();
+            if (form.isConnected) closeModal();
             notify(response.message);
         } catch (error) {
             if (saved) void refreshPets().catch(() => {});
             feedback.textContent = saved ? 'Hồ sơ đã lưu. ' + error.message : error.message;
+            if (!form.isConnected) notify(feedback.textContent);
             if (error.status === 401) P.profileError(error);
         } finally {
+            petEditorSaving = false;
             submit.disabled = false;
         }
     });
@@ -130,7 +152,7 @@ if ($('#account-pets')) {
         if (!pet) return;
         if (button.dataset.petAction === 'edit') petModal(pet.id);
         if (button.dataset.petAction === 'detail') {
-            modal(`<h2>${esc(pet.name)}</h2><p>${esc([pet.species, pet.breed, pet.sex, pet.weight && pet.weight + ' kg'].filter(Boolean).join(' · '))}</p><p>Ngày sinh: ${esc(pet.birthday || 'Chưa ghi')}</p><p>${esc(pet.note)}</p>`);
+            modal(`<h2>${esc(pet.name)}</h2><p>${esc([pet.species, pet.breed, pet.sex, pet.weight && pet.weight + ' kg'].filter(Boolean).join(' · '))}</p><p>Ngày sinh: ${esc(pet.birthday?.split('-').reverse().join('/') || 'Chưa ghi')}</p><p>${esc(pet.note)}</p>`);
         }
         if (button.dataset.petAction === 'delete') {
             modal(`<h2>Xóa hồ sơ của ${esc(pet.name)}?</h2><div class="button-row"><button class="btn outline" type="button" onclick="closeModal()">Giữ lại</button><button class="btn" type="button" id="pet-delete">Xóa hồ sơ</button></div><p class="error" id="pet-delete-error" role="status"></p>`);
@@ -205,7 +227,50 @@ passwordPreview?.addEventListener('submit', event => {
     notify('Dữ liệu hợp lệ. Bản xem trước không đổi mật khẩu.');
 });
 document.querySelectorAll('[data-profile-name]').forEach(el => el.textContent = state.profile.name);
-document.querySelectorAll('[data-count]').forEach(el => el.textContent = state[el.dataset.count].length);
+const accountOverview = document.getElementById('account-overview');
+if (accountOverview) {
+    try{const saved=JSON.parse(sessionStorage.getItem('pawnest-booking-draft'));if(saved?.accountId===String(source.accountId)&&saved.ma_thu_cung?.length)document.getElementById('continue-booking-draft').hidden=false;}catch{}
+    const pendingRequests = P.pendingBookings();
+    if (pendingRequests.length) {
+        P.mount('#pending-booking-requests', pendingRequests.map(({body}) => `<p><a class="btn outline" href="${esc(P.url('dat-lich',{'ban-nhap':1,'yeu-cau':body.ma_dl}))}">Kiểm tra yêu cầu ${P.serviceCode(body.ma_dl)}</a></p>`).join(''));
+        document.getElementById('pending-booking-requests').hidden = false;
+    }
+    let overviewRevision = 0;
+    async function loadOverview() {
+        const rev = ++overviewRevision;
+        const feedback = document.getElementById('overview-feedback');
+        accountOverview.querySelectorAll('[data-count]').forEach(el => el.textContent = '…');
+        feedback.textContent = 'Đang tải tổng quan…';
+        try {
+            const {data} = await P.api('api/dich-vu-dat-lich.php?action=tong-quan');
+            if (rev !== overviewRevision) return;
+            const values = {...data.Khach_Hang,...data.Nhom,
+                bookings:data.Trang_Thai.reduce((sum,row)=>sum+Number(row.So_Lich),0)};
+            accountOverview.querySelectorAll('[data-count]').forEach(el=>{
+                el.textContent = values[el.dataset.count] ?? '—';
+            });
+            P.mount('#overview-notifications',data.Thong_Bao.map(n=>`<li><a data-notice="${esc(n.Ma_Thong_Bao)}" data-read="${n.Da_Doc}" href="${esc(P.url(n.Ma_DH?'tai-khoan-chi-tiet-don-hang':'tai-khoan-chi-tiet-lich-dat',{id:n.Ma_DH||n.Ma_DL}))}">${esc(n.Noi_Dung)}</a><small>${P.serviceCode(n.Ma_DL||n.Ma_DH)} · ${P.serviceTime(n.Thoi_Diem)}</small></li>`).join('')||'<li>Chưa có cập nhật dịch vụ.</li>');
+            feedback.textContent = '';
+        } catch(error) {
+            if(rev!==overviewRevision)return;
+            accountOverview.querySelectorAll('[data-count]').forEach(el=>el.textContent='—');
+            feedback.textContent=error.message;
+            if(error.status===401)P.profileError(error);
+        }
+    }
+    document.getElementById('overview-notifications').addEventListener('click',async event=>{
+        const link=event.target.closest('a[data-notice]');
+        if(!link||event.ctrlKey||event.metaKey||event.altKey||event.shiftKey)return;
+        event.preventDefault();
+        try{await P.api('api/dich-vu-dat-lich.php?action=danh-dau-da-doc',{method:'POST',body:{ma_thong_bao:link.dataset.notice}});}catch(error){notify(error.message);}
+        location.assign(link.href);
+    });
+    document.getElementById('overview-refresh').addEventListener('click',loadOverview);
+
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadOverview();});
+    setInterval(()=>{if(!document.hidden)loadOverview();},30000);
+    void loadOverview();
+}
 
 const passwordForm = $('#change-password-form');
 passwordForm?.addEventListener('submit', async event => {
