@@ -8,10 +8,10 @@ require_once __DIR__ . '/../Controllers/QuanTriSanPhamController.php';
  * Đọc danh sách vận hành sau khi router đã kiểm quyền xem màn.
  * Mọi truy vấn chi nhánh nhận mã từ phiên đăng nhập.
  */
-function docDanhSachVanHanh(PDO $db, string $screen, ?string $branch, ?string $staffId): array
+function docDanhSachVanHanh(PDO $db, string $screen, ?string $branch, ?string $staffId, array $query = []): array
 {
-    if (in_array($screen, ['nhan-vien', 'khach-hang', 'san-pham', 'danh-muc-san-pham'], true)) {
-        return docDanhSachQuanLyLuong($screen);
+    if (in_array($screen, ['tai-khoan', 'nhan-vien', 'khach-hang', 'san-pham', 'danh-muc-san-pham'], true)) {
+        return docDanhSachQuanLyLuong($screen, $query);
     }
     $dieuKienLoc = $branch === null ? '' : ' WHERE ';
     [$cauSql, $cacCot, $boLoc] = match ($screen) {
@@ -40,11 +40,6 @@ function docDanhSachVanHanh(PDO $db, string $screen, ?string $branch, ?string $s
              JOIN Phien_Ban_SP s ON s.Ma_SKU = t.Ma_SKU JOIN San_Pham p ON p.Ma_SP = s.Ma_SP
              WHERE k.Ma_CN = ? ORDER BY s.Ma_SKU",
             ['name'=>'Sản phẩm','variant'=>'Phân loại','actual'=>'Tồn thực tế','reserved'=>'Đã giữ','available'=>'Khả dụng','status'=>'Tình trạng tồn'], ['status'],
-        ],
-        'tai-khoan' => [
-            'SELECT t.Ma_TK id, t.Ho_Ten name, t.Email email, v.Ten_VT role, t.Trang_Thai status
-             FROM Tai_Khoan t JOIN Vai_Tro v ON v.Ma_VT = t.Ma_VT ORDER BY t.Ma_TK',
-            ['name'=>'Họ tên','email'=>'Email','role'=>'Vai trò','status'=>'Trạng thái'], ['role','status'],
         ],
         'chi-nhanh' => [
             'SELECT c.Ma_CN id, c.Ten_CN name, c.Dia_Chi address, c.SDT phone, c.Trang_Thai status, k.Ten_Kho stock
@@ -106,32 +101,23 @@ function docDanhSachVanHanh(PDO $db, string $screen, ?string $branch, ?string $s
     return ['fields'=>$cacTruong, 'columns'=>array_keys($cacCot), 'filters'=>$boLoc, 'rows'=>$cacDong];
 }
 
-function docChiTietKhachHangVanHanh(PDO $db, string $customerId): ?array
+function docChiTietKhachHangVanHanh(string $customerId): ?array
 {
-    $actor = yeuCauVaiTroNhanVien(['VT02', 'VT05', 'VT06']);
     try {
-        $khach = xuLyYeuCauKhachHang('chi-tiet', ['id' => $customerId]);
+        return xuLyYeuCauKhachHang('chi-tiet', ['id' => $customerId]);
     } catch (LoiXacThuc $e) {
         if (in_array($e->getCode(), [400, 404], true)) return null;
         throw $e;
     }
-    $ten = $khach['Ho_Ten'];
-    if ($actor['Ma_VT'] !== 'VT06') {
-        return ['name' => $ten, 'directory' => array_intersect_key($khach, array_flip(['Ma_KH', 'SDT', 'Email']))];
-    }
-
-    $cacDiaChi = $db->prepare('SELECT Ten_Nguoi_Nhan, Dia_Chi, Phuong_Xa, Tinh_Thanh, Mac_Dinh
-        FROM Dia_Chi_KH WHERE Ma_KH = ? ORDER BY Mac_Dinh DESC, Ma_DC');
-    $cacDiaChi->execute([$customerId]);
-    $cacThuCung = $db->prepare('SELECT Ten_TC, Loai, Giong FROM Thu_Cung
-        WHERE Ma_KH = ? AND Dang_Hoat_Dong = 1 ORDER BY Ten_TC, Ma_TC');
-    $cacThuCung->execute([$customerId]);
-    return ['name'=>$ten, 'addresses'=>$cacDiaChi->fetchAll(), 'pets'=>$cacThuCung->fetchAll()];
 }
 
-function docDanhSachQuanLyLuong(string $man): array
+function docDanhSachQuanLyLuong(string $man, array $query = []): array
 {
     [$endpoint, $hanhDong, $cacTruong, $boLoc] = match ($man) {
+        'tai-khoan' => ['xac-thuc', 'danh-sach-tai-khoan', [
+            'name'=>['Ho_Ten','Họ tên'], 'email'=>['Email','Email'], 'phone'=>['SDT','Điện thoại'],
+            'role'=>['Ma_VT','Vai trò'], 'status'=>['Trang_Thai','Trạng thái'],
+        ], ['role', 'status']],
         'nhan-vien' => ['nhan-vien', 'danh-sach', [
             'name'=>['Ho_Ten','Họ tên'], 'phone'=>['SDT','Điện thoại'], 'role'=>['Ten_VT','Vai trò'],
             'branch'=>['Ten_CN','Chi nhánh'], 'status'=>['Trang_Thai_Tai_Khoan','Tài khoản'], 'work'=>['Trang_Thai_Lam_Viec','Công việc'],
@@ -149,17 +135,31 @@ function docDanhSachQuanLyLuong(string $man): array
         ], []],
     };
     $danhTinh = yeuCauDangNhap();
-    if ($man === 'khach-hang' && $danhTinh['Ma_VT'] === 'VT02') {
-        unset($cacTruong['email'], $cacTruong['status']);
-        $boLoc = [];
+    $phanTrangMayChu = in_array($man, ['tai-khoan', 'khach-hang'], true);
+    $thamSoTrang = [];
+    if ($man === 'khach-hang') {
+        if ($danhTinh['Ma_VT'] === 'VT02') {
+            unset($cacTruong['email'], $cacTruong['status']);
+            $boLoc = [];
+        } else {
+            $cacTruong['account'] = ['Lien_Ket','Liên kết'];
+            $boLoc[] = 'account';
+        }
     }
     $lay = static fn (array $query): array => match ($endpoint) {
+        'xac-thuc' => docTaiKhoanQuanTri($hanhDong, $query),
         'nhan-vien' => xuLyYeuCauNhanVien($hanhDong, $query, []),
         'khach-hang' => xuLyYeuCauKhachHang($hanhDong, $query),
         'quan-tri-san-pham' => xuLyYeuCauQuanTriSanPham($hanhDong, $query),
     };
     $cacDong = [];
-    if ($hanhDong === 'danh-muc') {
+    if ($phanTrangMayChu) {
+        $thamSoTrang = array_filter(array_intersect_key($query, array_flip(['q', 'page', 'page_size', ...$boLoc])),
+            static fn (mixed $giaTri): bool => $giaTri !== '');
+        $ketQua = $lay($thamSoTrang);
+        $cacDong = $ketQua['items'];
+        $phanTrang = $ketQua['pagination'];
+    } elseif ($hanhDong === 'danh-muc') {
         $cacDong = $lay([]);
     } else {
         // Cùng ràng buộc phân trang và phạm vi với API hiện hành.
@@ -170,22 +170,36 @@ function docDanhSachQuanLyLuong(string $man): array
         }
     }
     $ma = match ($man) {
-        'nhan-vien' => 'Ma_NV', 'khach-hang' => 'Ma_KH', 'san-pham' => 'Ma_SP', 'danh-muc-san-pham' => 'Ma_DM_SP',
+        'tai-khoan' => 'Ma_TK', 'nhan-vien' => 'Ma_NV', 'khach-hang' => 'Ma_KH', 'san-pham' => 'Ma_SP', 'danh-muc-san-pham' => 'Ma_DM_SP',
     };
     $fields = $rows = [];
     foreach ($cacTruong as $khoa => [$cot, $label]) {
         $fields[$khoa] = ['label' => $label, 'type' => 'text', 'options' => []];
     }
+    if ($phanTrangMayChu && isset($fields['status'])) {
+        $fields['status']['options'] = ['Hoạt Động' => 'Hoạt Động', 'Khóa' => 'Khóa'];
+    }
+    if ($man === 'tai-khoan') {
+        $fields['role']['options'] = array_column(database()->query('SELECT Ma_VT, Ten_VT FROM Vai_Tro ORDER BY Ma_VT')->fetchAll(), 'Ten_VT', 'Ma_VT');
+    }
+    if (isset($fields['account'])) {
+        $fields['account']['options'] = ['linked' => 'Đã liên kết', 'unlinked' => 'Tại quầy'];
+    }
     foreach ($cacDong as $dong) {
         $row = ['id' => $dong[$ma]];
+        if (isset($fields['account'])) $dong['Lien_Ket'] = isset($dong['Ma_TK']) ? 'linked' : 'unlinked';
         foreach ($cacTruong as $khoa => [$cot]) {
             $row[$khoa] = $dong[$cot] ?? null;
-            if (in_array($khoa, $boLoc, true) && $row[$khoa] !== null) {
+            if (!$phanTrangMayChu && in_array($khoa, $boLoc, true) && $row[$khoa] !== null) {
                 $fields[$khoa]['options'][$row[$khoa]] = $row[$khoa];
             }
         }
-        if ($man === 'khach-hang') $row['linked'] = isset($dong['Ma_TK']);
         $rows[] = $row;
     }
-    return ['fields'=>$fields, 'columns'=>array_keys($fields), 'filters'=>$boLoc, 'rows'=>$rows];
+    $duLieu = ['fields'=>$fields, 'columns'=>array_keys($fields), 'filters'=>$boLoc, 'rows'=>$rows];
+    if ($phanTrangMayChu) {
+        $duLieu['serverPage'] = $phanTrang;
+        $duLieu['serverQuery'] = $thamSoTrang;
+    }
+    return $duLieu;
 }

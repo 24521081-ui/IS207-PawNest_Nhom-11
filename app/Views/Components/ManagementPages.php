@@ -21,15 +21,25 @@ $managementPages = $system ? [
     'products' => ['Sản phẩm', '◈', 'dashboard'],
     'donations' => ['Quyên góp', '♡', 'dashboard'],
     'inventory' => ['Kho hàng', '▤', 'dashboard'],
+    'orders' => ['Đơn hàng sản phẩm', '▧'],
     'approvals' => ['Phê duyệt phiếu kho', '✓'],
     'reports' => ['Thống kê chi nhánh', '⌁'],
 ];
+if (!$system && !empty($adminPreview)) unset($managementPages['orders']);
 $prefix = $system ? 'system-' : 'branch-';
 $managementPage = null;
 foreach ($managementPages as $key => $item) {
     $route = $prefix . ($item[2] ?? $key);
-    $managementPages[$key]['url'] = $staffUrl($route, ['view' => isset($item[2]) ? $key : null]);
+    if (!$system && empty($adminPreview)) {
+        if ($key === 'inventory') $route = 'branch-kho';
+        if ($key === 'orders') $route = 'quan-ly-don-mua';
+    }
+    $dungTrangThat = !$system && empty($adminPreview) && in_array($key, ['inventory','orders'], true);
+    $managementPages[$key]['url'] = $staffUrl($route, ['view' => isset($item[2]) && !$dungTrangThat ? $key : null]);
     if ($trang === $route && (isset($item[2]) ? thamSo('view') === $key : $managementPage === null)) $managementPage = $key;
+    if ($dungTrangThat && $key === 'inventory' && $trang === 'branch-kho') $managementPage = 'inventory';
+    if (!$system && empty($adminPreview) && $key === 'orders'
+        && in_array($trang, ['quan-ly-don-mua','quan-ly-chi-tiet-don-mua'], true)) $managementPage = 'orders';
 }
 if ($trang !== $prefix . 'profile') {
     $managementPage ??= 'dashboard';

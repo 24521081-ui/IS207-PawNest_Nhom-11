@@ -87,12 +87,17 @@ window.renderManagement = function ({root, admin, db, esc, operations}) {
         const tasks = roomRows.filter(x=>['Đang Vệ Sinh','Bảo Trì'].includes(x.status));
         const alerts = stock.filter(x=>['Sắp hết','Hết hàng'].includes(x.status));
         if (page==='dashboard') {
+            const khoThat = !admin.preview;
             const link = (id,label)=>`<a href="${esc(document.querySelector('[data-management="'+id+'"]').href)}">${esc(label)} →</a>`;
-            body.innerHTML=cards([['Phiếu chờ duyệt',waiting.length],['Phòng cần xử lý',tasks.length],
-                ['SKU sắp hết',alerts.length],['Lịch hôm nay',data.shared.appointments.filter(x=>x.date===today && !['Đã Hủy','Từ Chối'].includes(x.status)).length]])+
-                panel('Phiếu kho chờ quyết định',table(['Mã phiếu','Loại','Ngày lập','Nội dung'],waiting.map(x=>[x.id,x.type,x.date,x.title]))+link('approvals','Phê duyệt phiếu kho'))+
+            body.innerHTML=cards([['Phiếu kho nháp/chờ duyệt',khoThat ? 'Đang tải…' : waiting.length],['Phòng cần xử lý',tasks.length],
+                ['SKU tồn thấp',khoThat ? 'Đang tải…' : alerts.length],['Lịch hôm nay',data.shared.appointments.filter(x=>x.date===today && !['Đã Hủy','Từ Chối'].includes(x.status)).length]])+
+                panel('Phiếu kho chờ quyết định',(khoThat ? '<div data-phieu-kho role="status">Đang tải…</div>' : table(['Mã phiếu','Loại','Ngày lập','Nội dung'],waiting.map(x=>[x.id,x.type,x.date,x.title])))+link('approvals','Phê duyệt phiếu kho'))+
                 panel('Phòng cần xử lý',table(['Mã phòng','Phòng','Trạng thái'],tasks.map(x=>[x.id,x.title,x.status]))+link('rooms','Phòng lưu trú'))+
-                panel('Cảnh báo tồn kho',table(['SKU','Tên hàng','Khả dụng','Trạng thái'],alerts.map(x=>[x.id,x.title,x.qty,x.status]))+link('inventory','Kho hàng'));
+                panel('Cảnh báo tồn kho',(khoThat ? '<div data-ton-thap role="status">Đang tải…</div>' : table(['SKU','Tên hàng','Khả dụng','Trạng thái'],alerts.map(x=>[x.id,x.title,x.qty,x.status])))+link('inventory','Kho hàng'));
+            if (khoThat) {
+                root.querySelector('small').textContent = 'Kho: dữ liệu hệ thống. Phòng và lịch: dữ liệu mẫu.';
+                taiTongHopKho();
+            }
             return;
         }
         if (page==='reports') return reports(data.shared);
@@ -219,6 +224,43 @@ window.renderManagement = function ({root, admin, db, esc, operations}) {
                 } catch {return fail('Không thể lưu quyết định.');}
                 done();
             };
+        }
+    }
+
+    async function taiTongHopKho() {
+        async function tatCa(phanHe, loc) {
+            const dong = [];
+            for (let trang = 1; trang <= 9999; trang++) {
+                const q = new URLSearchParams({phan_he:phanHe,action:'danh-sach',page:String(trang),...loc});
+                const x = (await P.api('api/kho.php?' + q)).data;
+                dong.push(...x.items);
+                if (!x.has_more) return dong;
+            }
+            throw Error('Dữ liệu kho vượt giới hạn tổng hợp. Mở danh sách để tra cứu.');
+        }
+        try {
+            const [nhap, kiem, hao, ton] = await Promise.all([
+                tatCa('nhap-kho',{trang_thai:'Nháp'}),tatCa('kiem-ke',{trang_thai:'Nháp'}),
+                tatCa('hao-hut',{trang_thai:'Chờ Duyệt'}),tatCa('ton-kho',{tinh_trang:'ton-thap'})
+            ]);
+            const phieu = [
+                ...nhap.map(x=>[x.Ma_PNH,'Nhập kho',x.Ngay_Tao,x.Trang_Thai]),
+                ...kiem.map(x=>[x.Ma_PKK,'Kiểm kê',x.Ngay_Tao,x.Trang_Thai]),
+                ...hao.map(x=>[x.Ma_HH,'Hao hụt',x.Ngay_Tao,x.Trang_Thai])
+            ];
+            const so = body.querySelectorAll('.mg-cards strong');
+            so[0].textContent = String(phieu.length);
+            so[2].textContent = String(ton.length);
+            body.querySelector('[data-phieu-kho]').innerHTML = table(['Mã phiếu','Loại','Ngày lập','Trạng thái'],phieu);
+            body.querySelector('[data-ton-thap]').innerHTML = table(['SKU','Tên hàng','Khả dụng','Trạng thái'],
+                ton.map(x=>[x.Ma_SKU,x.Ten_SP,x.SL_Kha_Dung,Number(x.SL_Kha_Dung) === 0 ? 'Hết hàng' : 'Tồn thấp']));
+        } catch (loi) {
+            const so = body.querySelectorAll('.mg-cards strong');
+            so[0].textContent = so[2].textContent = 'Chưa tải được';
+            for (const vung of body.querySelectorAll('[data-phieu-kho],[data-ton-thap]')) {
+                vung.textContent = loi.message || 'Không tải được dữ liệu kho. Vui lòng tải lại trang.';
+                vung.setAttribute('role','alert');
+            }
         }
     }
     function reports(shared){

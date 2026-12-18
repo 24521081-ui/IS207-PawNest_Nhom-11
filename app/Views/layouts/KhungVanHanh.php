@@ -140,8 +140,17 @@ if ($roleCode === 'VT04' && in_array($trang, ['warehouse-dashboard', 'warehouse-
     header('Location: ' . $staffUrl('warehouse-inventory'));
     exit;
 }
-$stocktakePage = $roleCode === 'VT04' && $trang === 'warehouse-stocktake';
+$khoTrucTiep = empty($adminPreview) && in_array($trang, ['warehouse-inventory','warehouse-products','warehouse-inbound','warehouse-outbound',
+    'warehouse-stocktake','warehouse-movements','warehouse-orders','branch-approvals','le-tan-pos',
+    'le-tan-ton-kho','care-ton-kho','branch-kho','system-kho','branch-pos','system-pos'], true);
+$stocktakePage = !$khoTrucTiep && $roleCode === 'VT04' && $trang === 'warehouse-stocktake';
 if (in_array($roleCode, ['VT05','VT06'], true)) require THU_MUC_VIEWS . '/Components/ManagementPages.php';
+$giaoTraTrucTiep = empty($adminPreview) && isset($cauHinh['phanHeGiaoTra']);
+$donQuanLyTrucTiep = $giaoTraTrucTiep || (empty($adminPreview) && in_array($trang, ['quan-ly-don-mua','quan-ly-chi-tiet-don-mua'], true));
+if ($khoTrucTiep || $donQuanLyTrucTiep) {
+    $tenTrang = $cauHinh['ten'];
+    $tieuDeTrang = $tenTrang . ' | PawNest';
+}
 ?>
 <!doctype html>
 <html lang="vi">
@@ -154,7 +163,7 @@ if (in_array($roleCode, ['VT05','VT06'], true)) require THU_MUC_VIEWS . '/Compon
     <link rel="stylesheet" href="tainguyen/VanHanhBase.css">
     <link rel="stylesheet" href="tainguyen/VanHanh.css">
     <link rel="stylesheet" href="tainguyen/AdminConsole.css">
-    <?php if (in_array($roleCode, ['VT02', 'VT03', 'VT04'], true)): ?><link rel="stylesheet" href="tainguyen/StaffOpsTheme.css"><?php endif; ?>
+    <?php if (in_array($roleCode, ['VT02', 'VT03', 'VT04'], true) || in_array($trang, ['quan-ly-don-mua','quan-ly-chi-tiet-don-mua'], true)): ?><link rel="stylesheet" href="tainguyen/StaffOpsTheme.css"><?php endif; ?>
     <?php if ($roleCode === 'VT03'): ?><link rel="stylesheet" href="tainguyen/ChamSoc.css"><?php endif; ?>
     <link rel="stylesheet" href="tainguyen/MenuTaiKhoan.css">
     <?php if (isset($managementPage)): ?><link rel="stylesheet" href="tainguyen/Management.css"><?php endif; ?>
@@ -180,6 +189,17 @@ if (in_array($roleCode, ['VT05','VT06'], true)) require THU_MUC_VIEWS . '/Compon
                     <?php if ($billingHistory): ?>
                     <nav class="bill-breadcrumb" aria-label="Đường dẫn">
                         <a href="<?= h($staffUrl('le-tan-tong-quan')) ?>">Thanh toán</a>
+                        <span aria-hidden="true">/</span>
+                        <span aria-current="page"><?= h($tenTrang) ?></span>
+                    </nav>
+                    <?php elseif ($giaoTraTrucTiep): ?>
+                    <nav class="bill-breadcrumb" aria-label="Đường dẫn">
+                        <a href="<?= h($staffUrl($cauHinh['tienToGiaoTra'] . '-' . $cauHinh['phanHeGiaoTra'], ['id'=>null])) ?>"><?= h($cauHinh['phanHeGiaoTra'] === 'giao-hang' ? 'Giao hàng' : 'Trả hàng') ?></a>
+                        <span aria-hidden="true">/</span><span aria-current="page"><?= h($tenTrang) ?></span>
+                    </nav>
+                    <?php elseif ($donQuanLyTrucTiep): ?>
+                    <nav class="bill-breadcrumb" aria-label="Đường dẫn">
+                        <a href="<?= h($staffUrl('quan-ly-don-mua', ['id'=>null])) ?>">Đơn hàng sản phẩm</a>
                         <span aria-hidden="true">/</span>
                         <span aria-current="page"><?= h($tenTrang) ?></span>
                     </nav>
@@ -239,14 +259,20 @@ if (in_array($roleCode, ['VT05','VT06'], true)) require THU_MUC_VIEWS . '/Compon
         ],
     ], JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?></script>
     <script src="js/Chung.js" defer></script>
-    <?php if (isset($managementPage)): ?>
+    <script src="js/XacThuc.js" defer></script>
+    <?php if (isset($managementPage) && !$khoTrucTiep && !$donQuanLyTrucTiep): ?>
     <script src="js/StaffDemo.js" defer></script>
     <script src="js/Management.js" defer></script>
     <?php endif; ?>
-    <?php if (in_array($roleCode, ['VT02','VT03','VT04'], true)): ?>
+    <?php if (!$giaoTraTrucTiep && in_array($roleCode, ['VT02','VT03','VT04'], true)): ?>
     <script src="js/StaffDemo.js" defer></script>
     <?php endif; ?>
-    <?php if ($roleCode === 'VT02'): ?><script src="js/ThuNgan.js" defer></script><script src="js/LeTan.js" defer></script><?php else: ?><script src="js/AdminConsole.js" defer></script><?php endif; ?>
+    <?php if ($giaoTraTrucTiep): ?>
+    <?php elseif ($khoTrucTiep): ?><script src="js/Kho.js" defer></script>
+    <?php elseif ($roleCode === 'VT02'): ?><script src="js/ThuNgan.js" defer></script><script src="js/LeTan.js" defer></script><?php elseif (!$donQuanLyTrucTiep): ?><script src="js/AdminConsole.js" defer></script><?php endif; ?>
+    <?php if (in_array($trang, ['le-tan-don-hang','le-tan-chi-tiet-don-hang','quan-ly-don-mua','quan-ly-chi-tiet-don-mua'], true)): ?>
+    <script src="js/DonHangVanHanh.js" defer></script>
+    <?php endif; ?>
     <?php if ($roomMap): ?>
     <script src="js/AdminConsole.js" defer></script>
     <script src="js/PhongLeTan.js" defer></script>

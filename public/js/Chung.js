@@ -1,4 +1,25 @@
 'use strict';
+// F53: nút dùng điều kiện từ BE; URL HTML kiểm tra lại cùng quyền và điều kiện khi mở.
+async function hienNutPhieuBanHang(vung, maDH, lop = 'btn outline') {
+    const khuPhieu = document.createElement('div');
+    khuPhieu.dataset.phieuBanHang = '';
+    vung.append(khuPhieu);
+    try {
+        const {data} = await P.api('api/don-hang.php?' + new URLSearchParams({action:'dieu-kien-phieu-ban-hang',id:maDH}));
+        if (data.dieu_kien.cho_phep) {
+            const nut = document.createElement('a');
+            nut.className = lop;
+            nut.textContent = 'Xem / In phiếu bán hàng';
+            nut.href = P.url('phieu-ban-hang', {id:maDH});
+            khuPhieu.append(nut);
+        } else {
+            khuPhieu.textContent = 'Phiếu bán hàng: ' + data.dieu_kien.ly_do;
+        }
+    } catch (loi) {
+        khuPhieu.textContent = loi.message;
+        if (loi.status === 401) P.profileError(loi);
+    }
+}
 // Dữ liệu mẫu được PHP xuất một lần. Chỉ lưu thông tin demo, tuyệt đối không lưu mật khẩu.
 const source = JSON.parse(document.getElementById('pawnest-data').textContent);
 const { products, groups, branches, addresses, services, rooms, paths } = source;
@@ -396,3 +417,29 @@ async function loadServerCart() {
 }
 if (source.role === 'VT01' && !['gio-hang', 'dat-hang', 'thanh-toan'].includes(P.page))
     void loadServerCart().catch(() => {});
+
+// Các màn kho và đơn quản lý dùng API thật, không nạp bộ điều khiển dữ liệu mẫu.
+if (document.querySelector('#kho-truc-tiep,#giao-tra') || (source.role === 'VT05'
+    && ['quan-ly-don-mua','quan-ly-chi-tiet-don-mua'].includes(source.page))) {
+    const nutMenu = document.querySelector('#staff-menu-toggle');
+    const menu = document.querySelector('#staff-sidebar');
+    const nenMenu = document.querySelector('#staff-sidebar-backdrop');
+    const dongMenu = () => {
+        menu?.classList.remove('is-open');
+        if (nenMenu) nenMenu.hidden = true;
+        nutMenu?.setAttribute('aria-expanded','false');
+    };
+    nutMenu?.addEventListener('click', () => {
+        if (matchMedia('(min-width:901px)').matches) {
+            const thuGon = document.querySelector('.staff-shell')?.classList.toggle('is-collapsed');
+            nutMenu.setAttribute('aria-expanded',String(!thuGon));
+        } else {
+            const mo = !menu?.classList.contains('is-open');
+            menu?.classList.toggle('is-open',mo);
+            if (nenMenu) nenMenu.hidden = !mo;
+            nutMenu.setAttribute('aria-expanded',String(mo));
+        }
+    });
+    nenMenu?.addEventListener('click',dongMenu);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') dongMenu(); });
+}

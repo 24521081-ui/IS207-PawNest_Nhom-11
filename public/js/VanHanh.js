@@ -42,7 +42,8 @@ if (vhConfig) {
         const select = filters.find(filter => filter.dataset.vhFilter === name);
         if (select) select.replaceChildren(new Option('Tất cả', ''), ...options.map(row => new Option(row.name, row.id)));
     }
-    let page = 0;
+    const serverPage = config.serverPage;
+    let page = serverPage ? serverPage.page - 1 : 0;
     let editing = null;
     let action = null;
     let toastTimer;
@@ -65,12 +66,13 @@ if (vhConfig) {
 
     function renderRows() {
         const query = search.value.trim().toLocaleLowerCase('vi');
-        const matches = rows.filter(row => canSee(row) &&
+        const matches = serverPage ? rows : rows.filter(row => canSee(row) &&
             filters.every(select => !select.value || select.value === row[select.dataset.vhFilter]) &&
             [row.id, ...fields.map(([name]) => valueText(name, row[name]))].join(' ').toLocaleLowerCase('vi').includes(query));
-        const pages = Math.max(1, Math.ceil(matches.length / pageSize));
-        page = Math.min(page, pages - 1);
-        get('vh-records').innerHTML = matches.slice(page * pageSize, (page + 1) * pageSize).map(row => `
+        const pages = Math.max(1, serverPage?.total_pages ?? Math.ceil(matches.length / pageSize));
+        if (!serverPage) page = Math.min(page, pages - 1);
+        const visible = serverPage ? matches : matches.slice(page * pageSize, (page + 1) * pageSize);
+        get('vh-records').innerHTML = visible.map(row => `
             <tr><th scope="row">${escape(row.id)}</th>${config.columns.map(name => `<td data-label="${escape(config.fields[name].label)}">${tableValue(name, row)}</td>`).join('')}
             <td class="vh-actions">${config.detailUrl
                 ? `<a class="btn outline sm" href="${escape(config.detailUrl)}&amp;khach=${encodeURIComponent(row.id)}#chi-tiet-khach">Chi tiết</a>`
@@ -79,7 +81,7 @@ if (vhConfig) {
             ${config.liveEditor ? `<button class="btn outline sm" type="button" data-live-record="${escape(row.id)}">Thao tác</button>` : ''}
             ${preview && config.toggle ? `<button class="btn outline sm vh-danger" type="button" data-action="toggle" data-id="${escape(row.id)}">${escape(config.toggle[row.status === 'active' ? 0 : 1])}</button>` : ''}
             </td></tr>`).join('') || `<tr><td colspan="${config.columns.length + 2}">Không có mục phù hợp.</td></tr>`;
-        get('vh-count').textContent = `${matches.length} mục · Trang ${page + 1}/${pages}`;
+        get('vh-count').textContent = `${serverPage?.total_items ?? matches.length} mục · Trang ${page + 1}/${pages}`;
         get('vh-prev').disabled = page === 0;
         get('vh-next').disabled = page + 1 >= pages;
     }
@@ -161,14 +163,52 @@ if (vhConfig) {
         event.stopPropagation();
         modalBox.close();
     });
-    get('vh-records').addEventListener('click', event => {
+    get('vh-records').addEventListener('click', async event => {
         const button = event.target.closest('[data-action]');
         const record = rows.find(row => row.id === button?.dataset.id);
-        if (record && canSee(record) && (preview || button.dataset.action === 'detail')) openModal(button.dataset.action, record);
+        if (!record || !canSee(record) || (!preview && button.dataset.action !== 'detail')) return;
+        openModal(button.dataset.action, record);
+        if (screen !== 'tai-khoan' || preview) return;
+        try {
+            const { data } = await P.api('api/xac-thuc.php?' + new URLSearchParams({ action: 'chi-tiet-tai-khoan', id: record.id }));
+            if (!modalBox.open || editing !== record) return;
+            const safeRow = { name: data.Ho_Ten, email: data.Email, phone: data.SDT, role: data.Ma_VT, status: data.Trang_Thai };
+            get('vh-fields').innerHTML = `<dl class="vh-detail">${fields.map(([name, field]) => `<dt>${escape(field.label)}</dt><dd>${tableValue(name, safeRow)}</dd>`).join('')}</dl>`;
+            const target = data.Ma_VT === 'VT01' && data.Ma_KH ? ['van-hanh-khach-hang', data.Ma_KH]
+                : ['VT02', 'VT03', 'VT04', 'VT05'].includes(data.Ma_VT) && data.Ma_NV ? ['van-hanh-nhan-vien', data.Ma_NV] : null;
+            if (target) {
+                const link = document.createElement('a');
+                link.className = 'btn outline sm';
+                link.href = P.url(target[0], { 'thao-tac': target[1] });
+                link.textContent = 'Quản lý tài khoản';
+                get('vh-fields').append(link);
+            }
+        } catch (error) {
+            if (error.status === 401) P.profileError(error);
+            if (modalBox.open && editing === record) get('vh-error').textContent = error.message;
+        }
     });
-    search.addEventListener('input', () => { page = 0; renderRows(); });
-    filters.forEach(input => input.addEventListener('change', () => { page = 0; renderRows(); }));
-    get('vh-prev')?.addEventListener('click', () => { page--; renderRows(); });
-    get('vh-next')?.addEventListener('click', () => { page++; renderRows(); });
+    function openPage(next) {
+        if (!serverPage) {
+            page = next;
+            renderRows();
+            return;
+        }
+        const url = new URL(location.href);
+        url.hash = '';
+        url.searchParams.delete('khach');
+        url.searchParams.delete('thao-tac');
+        url.searchParams.set('page', String(next + 1));
+        for (const [key, value] of [['q', search.value.trim()], ...filters.map(el => [el.dataset.vhFilter, el.value])]) {
+            if (value) url.searchParams.set(key, value);
+            else url.searchParams.delete(key);
+        }
+        location.assign(url);
+    }
+    get('vh-search-form').addEventListener('submit', event => { event.preventDefault(); openPage(0); });
+    if (!serverPage) search.addEventListener('input', () => openPage(0));
+    filters.forEach(input => input.addEventListener('change', () => openPage(0)));
+    get('vh-prev')?.addEventListener('click', () => openPage(page - 1));
+    get('vh-next')?.addEventListener('click', () => openPage(page + 1));
     renderRows();
 }

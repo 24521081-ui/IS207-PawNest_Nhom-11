@@ -5,12 +5,19 @@ $menusByRole = [
 ];
 $dash = $previewDashboards;
 $items = $menusByRole[$roleCode] ?? [];
+if (empty($adminPreview) && $roleCode === 'VT03') $items[] = ['Tồn kho chi nhánh','▤','care-ton-kho'];
 ?>
 <div class="staff-brand"><span class="staff-brand-mark" aria-hidden="true">P</span><span><strong>PawNest</strong><small>CARE & HOTEL</small></span></div>
 <div class="staff-role-card"><span class="staff-role-icon" aria-hidden="true">✦</span><span><strong><?= h($roleTitle) ?></strong><?php if (empty($adminPreview)): ?><small><?= h($branchName) ?></small><?php endif; ?></span></div>
 <nav class="staff-nav" aria-label="Menu <?= h($roleTitle) ?>">
+<?php if (empty($adminPreview) && in_array($roleCode,['VT05','VT06'],true)): ?>
+<?php if ($roleCode === 'VT06'): ?>
+<a class="staff-nav-link <?= $trang === 'system-kho' ? 'is-active' : '' ?>" href="<?= h($staffUrl('system-kho')) ?>" <?= $trang === 'system-kho' ? 'aria-current="page"' : '' ?>><span class="staff-nav-icon">▤</span><span>Kho và chứng từ</span></a>
+<?php endif; ?>
+<a class="staff-nav-link <?= in_array($trang,['branch-pos','system-pos'],true) ? 'is-active' : '' ?>" href="<?= h($staffUrl($roleCode === 'VT06' ? 'system-pos' : 'branch-pos')) ?>"><span class="staff-nav-icon">₫</span><span>Bán hàng tại quầy</span></a>
+<?php endif; ?>
 <?php if (isset($managementPages)): ?>
-<?php foreach ($managementPages as $key => $item): $active = $managementPage === $key; ?>
+<?php foreach ($managementPages as $key => $item): $active = $managementPage === $key && !in_array($trang,['system-kho','branch-pos','system-pos'],true); ?>
 <a class="staff-nav-link <?= $active ? 'is-active' : '' ?>" data-management="<?= h($key) ?>" title="<?= h($item[0]) ?>" href="<?= h($item['url']) ?>" <?= $active ? 'aria-current="page"' : '' ?>><span class="staff-nav-icon" aria-hidden="true"><?= h($item[1]) ?></span><span><?= h($item[0]) ?></span></a>
 <?php endforeach; ?>
 <?php else: ?>

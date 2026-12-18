@@ -16,6 +16,7 @@ if (!isset($cauHinh['role'])) {
                 <?php if (isset($muc['thuoc'])) continue; ?>
                 <a href="<?= h(url($route)) ?>"<?= $trang === $route || ($menuVanHanh[$trang]['thuoc'] ?? '') === $route ? ' aria-current="page"' : '' ?>><?= h($muc['ten']) ?></a>
             <?php endforeach; ?>
+            <?php if ($role === 'VT05'): ?><a href="<?= h(url('quan-ly-don-mua')) ?>">Đơn hàng sản phẩm</a><?php endif; ?>
             <a href="<?= h(url('trang-chu')) ?>">Xem cửa hàng</a>
         <?php else: ?>
             <?php foreach ($available as $item): ?>
@@ -32,11 +33,13 @@ if (!isset($cauHinh['role'])) {
 $menuLeTan = [
     ['label' => 'Lịch đặt dịch vụ', 'icon' => '▦', 'route' => 'le-tan-lich-dat', 'pages' => ['le-tan-lich-dat', 'le-tan-chi-tiet-lich-dat']],
     ['label' => 'Trạng thái phòng', 'icon' => '⌂', 'route' => 'le-tan-lich-dat', 'params' => ['tab'=>'rooms'], 'pages' => []],
-    ['label' => 'Thanh toán', 'icon' => '▤', 'route' => 'le-tan-tong-quan', 'pages' => ['le-tan-tong-quan', 'le-tan-don-hang', 'le-tan-chi-tiet-don-hang']],
+    ['label' => 'Đơn hàng sản phẩm', 'icon' => '▤', 'route' => 'le-tan-don-hang', 'pages' => ['le-tan-don-hang', 'le-tan-chi-tiet-don-hang']],
+    ['label' => 'Thanh toán', 'icon' => '▤', 'route' => 'le-tan-tong-quan', 'pages' => ['le-tan-tong-quan']],
     ['label' => 'Bán hàng tại quầy', 'icon' => '＋', 'route' => 'le-tan-pos', 'pages' => ['le-tan-pos']],
     ['label' => 'Khách hàng & thú cưng', 'icon' => '♧', 'route' => 'le-tan-khach-hang', 'pages' => ['le-tan-khach-hang', 'le-tan-chi-tiet-khach-hang']],
 ];
 ?>
+<?php if (empty($adminPreview)) $menuLeTan[] = ['label'=>'Tồn kho chi nhánh','icon'=>'▤','route'=>'le-tan-ton-kho','pages'=>['le-tan-ton-kho']]; ?>
 <div class="staff-brand">
     <span class="staff-brand-mark" aria-hidden="true">P</span>
     <span><strong>PawNest</strong><small>CARE & HOTEL</small></span>

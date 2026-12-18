@@ -361,6 +361,8 @@ $danhSachTrang = [
 'le-tan-chi-tiet-lich-dat' => ['role' => 'VT02', 'ten' => 'Chi tiết lịch đặt', 'file' => 'VanHanh/LichDat/ChiTiet.php', 'js' => ['LeTan']],
 'le-tan-don-hang' => ['role' => 'VT02', 'ten' => 'Đơn hàng sản phẩm', 'file' => 'VanHanh/DonHang/DanhSach.php', 'js' => ['LeTan']],
 'le-tan-chi-tiet-don-hang' => ['role' => 'VT02', 'ten' => 'Chi tiết đơn hàng', 'file' => 'VanHanh/DonHang/ChiTiet.php', 'js' => ['LeTan']],
+'quan-ly-don-mua' => ['role' => 'VT05', 'ten' => 'Đơn hàng sản phẩm', 'file' => 'VanHanh/DonHang/DanhSach.php', 'js' => []],
+'quan-ly-chi-tiet-don-mua' => ['role' => 'VT05', 'ten' => 'Chi tiết đơn hàng', 'file' => 'VanHanh/DonHang/ChiTiet.php', 'js' => []],
 'le-tan-khach-hang' => ['role' => 'VT02', 'ten' => 'Khách hàng và thú cưng', 'file' => 'VanHanh/KhachHang/DanhSach.php', 'js' => ['LeTan']],
 'le-tan-chi-tiet-khach-hang' => ['role' => 'VT02', 'ten' => 'Hồ sơ khách hàng', 'file' => 'VanHanh/KhachHang/ChiTiet.php', 'js' => ['LeTan']],
 'le-tan-pos' => ['role' => 'VT02', 'ten' => 'Bán hàng tại quầy', 'file' => 'VanHanh/POS/DanhSach.php', 'js' => ['LeTan']],
@@ -407,6 +409,26 @@ foreach ($adminRouteConfig as $route => $item) {
     $danhSachTrang[$route] = ['ten'=>$item['ten'], 'file'=>'VanHanh/Portal.php', 'js'=>['AdminConsole'], 'role'=>$item['role'], 'adminPage'=>$item['page'], 'moTa'=>$item['moTa']];
 }
 
+// Màn kho/POS dùng API thật; vai trò và chi nhánh vẫn qua guard của router.
+foreach (['le-tan-ton-kho'=>'VT02','care-ton-kho'=>'VT03','branch-kho'=>'VT05','system-kho'=>'VT06'] as $tuyenKho => $vaiTroKho) {
+    $danhSachTrang[$tuyenKho] = ['ten'=>'Tồn kho và chứng từ','file'=>'VanHanh/Portal.php','js'=>['Kho'],'role'=>$vaiTroKho,'adminPage'=>'inventory'];
+}
+foreach (['branch-pos'=>'VT05','system-pos'=>'VT06'] as $tuyenPOS => $vaiTroPOS) {
+    $danhSachTrang[$tuyenPOS] = ['ten'=>'Bán hàng tại quầy','file'=>'VanHanh/POS/DanhSach.php','js'=>['Kho'],'role'=>$vaiTroPOS];
+}
+
+foreach (['le-tan'=>'VT02','kho'=>'VT04','quan-ly'=>'VT05','tong-quan-ly'=>'VT06'] as $tienToGiaoTra => $vaiTroGiaoTra) {
+    foreach (['giao-hang'=>'Giao hàng','tra-hang'=>'Trả hàng'] as $phanHeGiaoTra => $nhanGiaoTra) {
+        if (($vaiTroGiaoTra === 'VT04' && $phanHeGiaoTra === 'giao-hang') || ($vaiTroGiaoTra === 'VT02' && $phanHeGiaoTra === 'tra-hang')) continue;
+        foreach ([false,true] as $chiTietGiaoTra) {
+            $tuyenGiaoTra = $tienToGiaoTra . '-' . ($chiTietGiaoTra ? 'chi-tiet-' : '') . $phanHeGiaoTra;
+            $danhSachTrang[$tuyenGiaoTra] = ['role'=>$vaiTroGiaoTra,'ten'=>($chiTietGiaoTra ? 'Chi tiết ' : '') . $nhanGiaoTra,
+                'file'=>'VanHanh/GiaoTra/VanHanh.php','js'=>[],'phanHeGiaoTra'=>$phanHeGiaoTra,
+                'chiTietGiaoTra'=>$chiTietGiaoTra,'tienToGiaoTra'=>$tienToGiaoTra];
+        }
+    }
+}
+
 
 $previewDashboards = [
     'VT02'=>'le-tan-tong-quan', 'VT03'=>'care-dashboard', 'VT04'=>'warehouse-dashboard',
@@ -450,7 +472,8 @@ $thamSoQuayLai = static function (string $trangDich) use ($danhSachTrang, $branc
     if (!str_starts_with($file, 'TaiKhoan/')) {
         return [];
     }
-    $id = thamSo('id');
+    $id = $trangDich === 'tai-khoan-chi-tiet-don-hang' && thamSo('ma_dh') !== ''
+        ? thamSo('ma_dh') : thamSo('id');
     return str_starts_with($trangDich, 'tai-khoan-chi-tiet-') && preg_match('/^[a-z0-9-]{1,64}$/iD', $id)
         ? ['next' => $trangDich, 'id' => $id]
         : ['next' => $trangDich];
@@ -459,6 +482,30 @@ $authReturn = '';
 $trangVanHanh = ['khu-nhan-vien', ...array_keys($dieuHuongVanHanh)];
 $menuVanHanh = [];
 require_once THU_MUC_GOC . '/app/Core/XacThuc.php';
+// F53 dùng cùng guard và DTO với API; HTML lỗi không chứa dữ liệu phiếu.
+if (in_array($trang, ['phieu-ban-hang','danh-sach-phieu-ban-hang'], true)) {
+    header('Cache-Control: no-store, private');
+    header('Referrer-Policy: same-origin');
+    $phieuBanHang = null;
+    $loiPhieuBanHang = null;
+    try {
+        require_once THU_MUC_GOC . '/app/Controllers/HoaDonController.php';
+        if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
+            header('Allow: GET');
+            throw new LoiXacThuc('Sai phương thức HTTP.', 405);
+        }
+        $phieuBanHang = xuLyPhieuBanHang($trang === 'phieu-ban-hang' ? 'chi-tiet-phieu-ban-hang' : $trang, $_GET);
+    } catch (LoiXacThuc $loi) {
+        http_response_code($loi->getCode());
+        $loiPhieuBanHang = $loi->getMessage();
+    } catch (Throwable $loi) {
+        http_response_code(500);
+        $loiPhieuBanHang = 'Chưa thể tải phiếu. Vui lòng thử lại.';
+        error_log('PawNest F53: ' . get_class($loi) . ' ' . $loi->getCode());
+    }
+    require THU_MUC_VIEWS . '/CuaHang/HoaDon/PhieuBanHang.php';
+    exit;
+}
 try {
     if (in_array($trang, $trangVanHanh, true)) {
         header('Cache-Control: no-store');
@@ -604,6 +651,18 @@ try {
     require THU_MUC_VIEWS . '/Errors/LoiServer.php';
     exit;
 }
+// Giữ các điểm vào cũ của VT05 và đưa về màn dùng dữ liệu thật.
+if ($user !== null && empty($adminPreview) && $user['Ma_VT'] === 'VT05') {
+    $tuyenDichQuanLy = null;
+    if ($trang === 'branch-dashboard' && thamSo('view') === 'inventory') $tuyenDichQuanLy = 'branch-kho';
+    if ($trang === 'branch-orders') {
+        $tuyenDichQuanLy = thamSo('id') === '' ? 'quan-ly-don-mua' : 'quan-ly-chi-tiet-don-mua';
+    }
+    if ($tuyenDichQuanLy !== null) {
+        header('Location: ' . url($tuyenDichQuanLy, $returnParams($tuyenDichQuanLy)));
+        exit;
+    }
+}
 $trangQuanLyThat = [
     'le-tan-khach-hang' => 'van-hanh-khach-hang',
     'le-tan-chi-tiet-khach-hang' => 'van-hanh-khach-hang',
@@ -644,14 +703,19 @@ if ($cauHinh && str_starts_with($cauHinh['file'], 'VanHanh/')) {
     $duLieuVanHanh = null;
     $maKhachHangChiTiet = $trang === 'van-hanh-khach-hang' ? thamSo('khach') : '';
     $chiTietKhachHang = null;
+    $loiDanhSach = null;
     if (isset($menuVanHanh[$trang])) {
         require_once THU_MUC_GOC . '/app/Models/DocVanHanh.php';
         try {
-            $duLieuVanHanh = docDanhSachVanHanh(database(), $menuVanHanh[$trang]['man'], $scopeBranch, $user['Ma_NV'] ?? null);
+            $duLieuVanHanh = docDanhSachVanHanh(database(), $menuVanHanh[$trang]['man'], $scopeBranch, $user['Ma_NV'] ?? null, $_GET);
             if ($maKhachHangChiTiet !== '') {
-                $chiTietKhachHang = docChiTietKhachHangVanHanh(database(), $maKhachHangChiTiet);
+                $chiTietKhachHang = docChiTietKhachHangVanHanh($maKhachHangChiTiet);
                 if ($chiTietKhachHang === null) http_response_code(404);
             }
+        } catch (LoiXacThuc $e) {
+            $loiDanhSach = $e->getMessage();
+            $duLieuVanHanh = null;
+            http_response_code($e->getCode());
         } catch (PDOException $e) {
             $duLieuVanHanh = null;
             http_response_code(500);

@@ -1,12 +1,12 @@
 <?php if ($duLieuVanHanh === null): ?>
-    <div class="panel"><h2>Chưa tải được danh sách</h2><p>Vui lòng tải lại trang để kiểm tra kết nối dữ liệu.</p><a class="btn outline" href="<?= h(url($trang)) ?>">Tải lại</a></div>
+    <div class="panel"><h2>Chưa tải được danh sách</h2><p><?= h($loiDanhSach ?? 'Vui lòng tải lại trang để kiểm tra kết nối dữ liệu.') ?></p><a class="btn outline" href="<?= h(url($trang)) ?>">Tải lại</a></div>
 <?php else: ?>
     <?php
     $screen = $menuVanHanh[$trang]['man'];
     $screenData = $duLieuVanHanh;
     $lookupRows = [];
     $skuRows = [];
-    if ($screen === 'khach-hang') $screenData['detailUrl'] = url($trang);
+    if ($screen === 'khach-hang') $screenData['detailUrl'] = url($trang, $screenData['serverQuery'] ?? []);
     $screenData['liveEditor'] = in_array($screen, ['nhan-vien', 'khach-hang', 'san-pham', 'danh-muc-san-pham', 'sku'], true);
     $screenData['branchId'] = $scopeBranch;
     $nhomMan = $menuVanHanh[$trang]['thuoc'] ?? $trang;
@@ -17,32 +17,42 @@
     }
     ?>
     <p class="notice">Phạm vi: <?= $scopeBranch === null ? 'Toàn hệ thống' : 'Chi nhánh ' . h($scopeBranch) ?>.</p>
+    <?php if ($screen === 'khach-hang'): ?>
+        <form class="vh-card" id="tra-cuu-sdt">
+            <label class="field">Số điện thoại khách hàng<input type="tel" name="phone" required pattern="0[0-9]{9}"></label>
+            <button class="btn outline sm">Tra cứu toàn hệ thống</button>
+            <p role="status"></p>
+        </form>
+    <?php endif; ?>
     <?php if ($maKhachHangChiTiet !== ''): ?>
         <section class="vh-card" id="chi-tiet-khach">
             <?php if ($chiTietKhachHang): ?>
-                <h2><?= h($chiTietKhachHang['name']) ?></h2>
-                <?php if (isset($chiTietKhachHang['directory'])): ?>
-                    <p><?= h(implode(' · ', array_filter($chiTietKhachHang['directory']))) ?></p>
-                <?php else: ?>
+                <h2><?= h($chiTietKhachHang['Ho_Ten']) ?></h2>
+                <p><?= h(implode(' · ', array_filter([$chiTietKhachHang['Ma_KH'], $chiTietKhachHang['SDT'], $chiTietKhachHang['Email'] ?? null]))) ?></p>
+                <?php if (!empty($chiTietKhachHang['Dia_Chi'])): ?><p><?= h($chiTietKhachHang['Dia_Chi']) ?></p><?php endif; ?>
+                <?php if (array_key_exists('Dia_Chi_Nhan_Hang', $chiTietKhachHang)): ?>
                 <h3>Địa chỉ</h3>
-                <?php if (!$chiTietKhachHang['addresses']): ?><p>Chưa có địa chỉ.</p><?php endif; ?>
+                <?php if (!$chiTietKhachHang['Dia_Chi_Nhan_Hang']): ?><p>Chưa có địa chỉ.</p><?php endif; ?>
                 <ul>
-                    <?php foreach ($chiTietKhachHang['addresses'] as $diaChi): ?>
+                    <?php foreach ($chiTietKhachHang['Dia_Chi_Nhan_Hang'] as $diaChi): ?>
                         <li><?= h($diaChi['Ten_Nguoi_Nhan']) ?> · <?= h(implode(', ', [$diaChi['Dia_Chi'], $diaChi['Phuong_Xa'], $diaChi['Tinh_Thanh']])) ?><?= $diaChi['Mac_Dinh'] ? ' · Mặc định' : '' ?></li>
                     <?php endforeach; ?>
                 </ul>
+                <?php endif; ?>
+                <?php if (isset($chiTietKhachHang['Thu_Cung'])): ?>
                 <h3>Thú cưng</h3>
-                <?php if (!$chiTietKhachHang['pets']): ?><p>Chưa có thú cưng đang hoạt động.</p><?php endif; ?>
+                <?php if (!$chiTietKhachHang['Thu_Cung']): ?><p>Chưa có thú cưng đang hoạt động.</p><?php endif; ?>
                 <ul>
-                    <?php foreach ($chiTietKhachHang['pets'] as $thuCung): ?>
+                    <?php foreach ($chiTietKhachHang['Thu_Cung'] as $thuCung): ?>
                         <li><?= h($thuCung['Ten_TC']) ?> · <?= h($thuCung['Loai']) ?><?= $thuCung['Giong'] ? ' · ' . h($thuCung['Giong']) : '' ?></li>
                     <?php endforeach; ?>
                 </ul>
                 <?php endif; ?>
+                <button type="button" class="btn outline sm" data-live-record="<?= h($chiTietKhachHang['Ma_KH']) ?>">Thao tác</button>
             <?php else: ?>
                 <h2>Không tìm thấy hồ sơ khách hàng</h2>
             <?php endif; ?>
-            <a class="btn outline sm" href="<?= h(url($trang)) ?>">Về danh sách</a>
+            <a class="btn outline sm" href="<?= h(url($trang, $screenData['serverQuery'] ?? [])) ?>">Về danh sách</a>
         </section>
     <?php endif; ?>
     <?php require __DIR__ . '/BangVaForm.php'; ?>

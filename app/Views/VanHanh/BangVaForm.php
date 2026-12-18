@@ -1,21 +1,25 @@
 <section class="vh-card">
-    <div class="vh-toolbar">
-        <label class="field">Tìm trong danh sách<input id="vh-search" type="search" autocomplete="off"></label>
+    <form class="vh-toolbar" id="vh-search-form">
+        <label class="field">Tìm trong danh sách<input id="vh-search" type="search" autocomplete="off" maxlength="254" value="<?= h($screenData['serverQuery']['q'] ?? '') ?>"></label>
         <?php foreach ($screenData['filters'] as $key): ?>
             <label class="field"><?= h($screenData['fields'][$key]['label']) ?>
                 <select data-vh-filter="<?= h($key) ?>">
                     <option value="">Tất cả</option>
                     <?php foreach ($screenData['fields'][$key]['options'] as $value => $label): ?>
                         <?php if ($laBanXemTruoc && $role === 'VT05' && $key === 'branch' && $value !== 'CN01') continue; ?>
-                        <option value="<?= h($value) ?>"><?= h($label) ?></option>
+                        <option value="<?= h($value) ?>"<?= ($screenData['serverQuery'][$key] ?? null) === $value ? ' selected' : '' ?>><?= h($label) ?></option>
                     <?php endforeach; ?>
                 </select>
             </label>
         <?php endforeach; ?>
+        <?php if (isset($screenData['serverPage'])): ?><button class="btn outline" type="submit">Tìm</button><?php endif; ?>
+        <?php if (!$laBanXemTruoc && $screen === 'tai-khoan'): ?>
+            <a class="btn" href="<?= h(url('van-hanh-nhan-vien', ['tao' => '1'])) ?>">Thêm tài khoản nhân viên</a>
+        <?php endif; ?>
         <?php if (($laBanXemTruoc && empty($screenData['noCreate'])) || !empty($screenData['liveEditor'])): ?>
             <button class="btn" type="button" id="<?= $laBanXemTruoc ? 'vh-add' : 'vh-live-add' ?>">Thêm mới</button>
         <?php endif; ?>
-    </div>
+    </form>
     <?php if (!empty($screenData['related'])): ?>
         <div class="button-row vh-related">
             <?php foreach ($screenData['related'] as $key => $text): ?>
