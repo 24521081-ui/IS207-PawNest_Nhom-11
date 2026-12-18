@@ -10,7 +10,7 @@ Base path `/api/xac-thuc.php?action=...`. Request dùng JSON object. Mọi trư�
 
 | Action và method | Request bắt buộc | Kết quả thành công | Lỗi đặc thù và liên kết UI |
 |---|---|---|---|
-| POST dang-ky | name, email, phone, password, password_confirmation | 201. data là Ma_TK, Ma_KH, Ma_VT (VT01). | 400 sai kiểu/format/confirm, 409 trùng email hoặc SĐT. Form JS gửi `password_confirmation` và kiểm khớp trước khi submit. |
+| POST dang-ky | name, email, phone, password, password_confirmation | 201 với Ma_TK, Ma_KH, Ma_VT khi tạo mới. 202 với data null khi cần xác minh. | 400 sai kiểu/format/confirm, 409 trùng email hoặc SĐT. Form JS gửi `password_confirmation` và kiểm khớp trước khi submit. |
 | POST dang-nhap | identifier + password, hoặc email + password để tương thích. identifier ưu tiên nếu có cả hai. | 200. data là hồ sơ. Cookie và CSRF đổi khi login. | 400 dữ liệu không hợp lệ, 401 sai thông tin, 403 tài khoản không đủ trạng thái. UI đăng nhập gửi `identifier` và nhận email hoặc SĐT. |
 | POST dang-xuat | Có thể bỏ body. Cần đã đăng nhập. | 200. data null và csrf_token null. | 401 nếu session không hợp lệ sau kiểm CSRF. UI gọi từ menu tài khoản. |
 | GET thong-tin-ca-nhan | Cookie phiên nếu có. | 200. Hồ sơ hiện tại. | 401 cho khách, envelope vẫn có csrf_token dùng bootstrap. Layout hiện nhúng trạng thái, chưa cần API mỗi lần mở trang. |
@@ -20,6 +20,19 @@ Base path `/api/xac-thuc.php?action=...`. Request dùng JSON object. Mọi trư�
 | POST doi-mat-khau | current_password, password, password_confirmation | 200. `data` và `csrf_token` là `null`. Đăng nhập lại bằng mật khẩu mới. | 400 mật khẩu hiện tại sai, dữ liệu sai hoặc trường ngoài hợp đồng, 401 phiên không hợp lệ, 403 sai CSRF. |
 
 Mọi POST kiểm tra `X-CSRF-Token` trước khi xử lý action. Sai hoặc thiếu CSRF trả 403. Action lạ trả 404. Sai phương thức trả 405 kèm `Allow`. Lỗi ngoài dự kiến trả 500. `dat-lai-mat-khau` xác thực bằng token email và CSRF của phiên khách hoặc người dùng.
+
+## Đọc tài khoản vận hành
+
+Hai GET dưới đây yêu cầu phiên nhân viên `VT06`. Gửi cookie cùng origin. Error envelope dùng chung với Auth. Phiên thiếu hoặc hết hiệu lực trả `401`, vai trò khác trả `403`.
+
+| Endpoint | Query | `data` |
+|---|---|---|
+| `GET /api/xac-thuc.php?action=danh-sach-tai-khoan` | `q` tìm theo mã, tên, email hoặc SĐT, tối đa 254 ký tự. `role` bằng `VT01`–`VT06`. `status` bằng `Hoạt Động` hoặc `Khóa`. `page` 1–10000 mặc định 1, `page_size` 1–100 mặc định 20. Các bộ lọc là tùy chọn. | `{items, pagination}`, với `pagination` gồm `page`, `page_size`, `total_items`, `total_pages`. |
+| `GET /api/xac-thuc.php?action=chi-tiet-tai-khoan&id=<Ma_TK>` | `id` là mã tài khoản 1–20 ký tự, không có khoảng trắng. | Hồ sơ một tài khoản. Mã không tồn tại trả `404`. |
+
+Cả hai trả `Ma_TK`, `Ho_Ten`, `Email`, `SDT`, `Ma_VT`, `Ten_VT`, `Trang_Thai`, `Ma_NV`, `Ma_CN`, `Ma_KH`. Các mã liên kết có thể là `null`. Query sai hoặc chứa tham số ngoài hợp đồng trả `400`. Trên FE dùng `P.api('api/xac-thuc.php?' + new URLSearchParams({action: 'danh-sach-tai-khoan', page: '1'}))`. Với Postman, đăng nhập `VT06` trên cùng origin rồi gửi GET bằng cookie jar.
+
+Tạo/cập nhật/khóa/mở nhân viên dùng `nhan-vien.php`. Khóa/mở khách online dùng `khach-hang.php?action=cap-nhat-trang-thai`. Khách online tự đăng ký và tự sửa thông tin đăng nhập. [API nhân viên và khách hàng](API.md#bổ-sung-quản-lý-khách-hàng-và-nhân-viên)
 
 ## Hợp đồng PHP của Core xác thực
 
@@ -179,3 +192,14 @@ Chạy qua HTTP với các PHP worker và cookie jar độc lập, MySQL 8.4.11 
 ## Thu hồi phiên khi khóa hoặc mở khóa khách
 
 Stamp VT01 gồm hash mật khẩu và `Tai_Khoan.Ngay_Cap_Nhat`. Đổi trạng thái đẩy phiên bản tiến lên kể cả khi khóa rồi mở trong cùng giây. Token reset của cả sáu vai trò ký kèm stamp. Phiên và link reset VT01 phát hành trước lần triển khai cần lấy lại. Chỉnh thông tin liên hệ VT01 giữ phiên bản. Thay đổi email làm link reset cũ hết hiệu lực. [Phân quyền](PhanQuyen.md#api-đọc-khách-hàng-trong-vận-hành)
+
+## Liên kết hồ sơ tại quầy
+
+Nếu có liên hệ trùng với hồ sơ offline, `dang-ky` trả 202 cùng lời nhắc kiểm tra email hoặc đến quầy. Chỉ gửi thư đến email đã lưu khi duy nhất một hồ sơ khớp cả email và SĐT. Mỗi cửa sổ 15 phút cho phép 5 yêu cầu gửi theo IP và 2 theo hồ sơ. SMTP lỗi trả 503. Mật khẩu nhập lúc đăng ký chỉ áp dụng cho tài khoản tạo mới, khách liên kết tự đặt mật khẩu sau xác minh.
+
+| POST tới `/api/xac-thuc.php` | JSON body | Kết quả |
+|---|---|---|
+| `?action=xac-minh-lien-ket` | `{"token":"<từ fragment lien-ket>"}` | 200, ghi quyền hoàn tất vào phiên của trình duyệt mở thư. Token HMAC 15 phút gắn với hồ sơ tại thời điểm gửi. |
+| `?action=hoan-tat-lien-ket` | `{"password":"…","password_confirmation":"…"}` | 200, tạo VT01 và liên kết Ma_KH cũ trong một transaction. Trình duyệt giữ cookie và CSRF từ bước xác minh. |
+
+Cả hai POST yêu cầu CSRF. Token sai, hết hạn, dùng lại hoặc hồ sơ đã đổi trả 400. Nếu phát sinh trùng liên hệ, hướng dẫn xác minh lại tại quầy. FE dùng trang đặt lại mật khẩu hiện hành, đọc rồi xóa fragment trước khi gửi `P.api`. Link reset và link liên kết dùng mục đích ký riêng.

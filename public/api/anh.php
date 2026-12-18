@@ -24,7 +24,7 @@ try {
     }
     kiemTraCsrf();
     $loai = $_GET['loai'] ?? null;
-    if (($_GET['action'] ?? null) !== 'tai-anh' || !in_array($loai, ['thu-cung', 'san-pham', 'sku'], true)) {
+    if (($_GET['action'] ?? null) !== 'tai-anh' || !in_array($loai, ['thu-cung', 'san-pham', 'sku', 'tra-hang'], true)) {
         throw new LoiXacThuc('Không tìm thấy API.', 404);
     }
     $duLieu = taiAnhHoSo($loai, $_GET['id'] ?? null, $_FILES['image'] ?? []);

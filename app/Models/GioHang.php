@@ -24,7 +24,7 @@ function khoaGioHang(PDO $pdo, string $maKH, bool $taoMoi): ?string
 function danhSachDongGioHang(PDO $pdo, string $maKH): array
 {
     $cauLenh = $pdo->prepare("SELECT ct.Ma_SKU, ct.Ma_CN, ct.So_Luong, ct.Lan_Cap_Nhat, ct.Han_Luu, ct.Ma_Phien,
-            s.Ma_SP, p.Ten_SP, s.Ten_Phan_Loai, s.Gia_Ban, COALESCE(s.Duong_Dan_Anh, p.Duong_Dan_Anh) AS Duong_Dan_Anh,
+            s.Ma_SP, p.Ten_SP, s.Ten_Phan_Loai, s.Gia_Ban, CAST(s.Gia_Ban * ct.So_Luong AS DECIMAL(40,2)) AS Thanh_Tien, COALESCE(s.Duong_Dan_Anh, p.Duong_Dan_Anh) AS Duong_Dan_Anh,
             c.Ten_CN, COALESCE(t.SL_Kha_Dung, CAST(0 AS DECIMAL(16,3))) AS SL_Kha_Dung,
             (s.Trang_Thai = 'Hoạt Động' AND p.Trang_Thai = 'Hoạt Động' AND p.Loai_SP IN ('Bán Hàng','Cả Hai')
              AND c.Trang_Thai = 'Hoạt Động' AND COALESCE(k.Trang_Thai = 'Hoạt Động', 0)) AS Dang_Ban

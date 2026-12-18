@@ -13,6 +13,7 @@ try {
         'them' => ['POST', 'Đã thêm sản phẩm vào giỏ.'],
         'cap-nhat' => ['POST', 'Đã cập nhật dòng giỏ hàng.'],
         'xoa' => ['POST', 'Đã xóa dòng giỏ hàng.'],
+        'tam-tinh' => ['POST', 'Đã tính tiền các dòng được chọn.'],
         'mua-ngay' => ['POST', 'Đã chọn chi nhánh cho Mua ngay.'],
     ];
     if (!is_string($hanhDong) || !isset($cacTuyen[$hanhDong])) {
@@ -32,7 +33,7 @@ try {
         }
         $noiDung = (array) $json;
     }
-    $duLieu = xuLyGioHang($hanhDong, $noiDung);
+    $duLieu = xuLyGioHang($hanhDong, $noiDung, $hanhDong === 'mua-ngay' ? dinhViGiaoHang() : null);
 } catch (LoiXacThuc | LoiTonKho $e) {
     $maHttp = $e->getCode();
     $thongBao = $e->getMessage();

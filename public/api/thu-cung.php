@@ -2,6 +2,8 @@
 declare(strict_types=1);
 require_once dirname(__DIR__, 2) . '/app/Controllers/ThuCungController.php';
 
+require_once dirname(__DIR__, 2) . '/app/Models/KhachHang.php';
+
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
 $duLieu = null;
@@ -11,6 +13,7 @@ try {
     $tokenCsrf = layCsrfToken();
     $hanhDong = $_GET['action'] ?? '';
     $cacTuyen = [
+        'theo-phan-cong' => ['GET', 'Đã tải dữ liệu trong phạm vi nghiệp vụ.'],
         'danh-sach' => ['GET', 'Đã tải danh sách thú cưng.'],
         'chi-tiet' => ['GET', 'Đã tải hồ sơ thú cưng.'],
         'them' => ['POST', 'Đã thêm hồ sơ thú cưng.'],
@@ -41,7 +44,16 @@ try {
         }
     }
 
-    $duLieu = xuLyYeuCauThuCung($hanhDong, $_GET['id'] ?? null, $noiDung);
+    if ($hanhDong === 'theo-phan-cong') {
+        $ma = $_GET['id'] ?? null;
+        if (!is_string($ma) || !preg_match('/\A[^\x00-\x20\x7f]{1,20}\z/u', $ma)) {
+            throw new LoiXacThuc('Mã không hợp lệ.', 400);
+        }
+        $ketQua = docThuCungTheoPhanCong($ma) ?? throw new LoiXacThuc('Không tìm thấy trong phạm vi được phép.', 404);
+        $duLieu = $ketQua;
+    } else {
+        $duLieu = xuLyYeuCauThuCung($hanhDong, $_GET['id'] ?? null, $noiDung);
+    }
     $maHttp = $hanhDong === 'them' ? 201 : 200;
 } catch (LoiXacThuc $e) {
     $maHttp = $e->getCode();

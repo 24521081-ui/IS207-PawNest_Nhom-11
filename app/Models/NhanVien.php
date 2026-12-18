@@ -137,3 +137,9 @@ function khoiPhucHoSoNhanVien(string $id, string $maCN): void
     // Giữ ngày vào làm, ngày nghỉ gần nhất và các chứng từ cũ.
     database()->prepare("UPDATE Nhan_Vien SET Ma_CN = ?, Trang_Thai = 'Đang Làm Việc' WHERE Ma_NV = ?")->execute([$maCN, $id]);
 }
+
+function capNhatNhanVienNghiViec(string $maNV, string $ngay): void
+{
+    $cauLenh = database()->prepare("UPDATE Nhan_Vien SET Trang_Thai = 'Nghỉ Việc', Ngay_Nghi_Viec = ? WHERE Ma_NV = ?");
+    $cauLenh->execute([$ngay, $maNV]);
+}

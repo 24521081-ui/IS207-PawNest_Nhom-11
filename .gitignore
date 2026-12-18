@@ -3,6 +3,10 @@
 /config/database.local.php
 /Config/mail.local.php
 /config/mail.local.php
+/Config/goong.local.php
+/config/goong.local.php
+/Config/payos.local.php
+/config/payos.local.php
 .env
 .env.*
 !.env.example

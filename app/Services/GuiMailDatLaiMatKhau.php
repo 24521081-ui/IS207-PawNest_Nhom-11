@@ -118,3 +118,17 @@ function guiEmailDatLaiMatKhau(PHPMailer $mailer, string $recipient, string $lin
         throw new LoiXacThuc('Dịch vụ gửi email tạm thời không khả dụng.', 503);
     }
 }
+
+function guiEmailLienKet(PHPMailer $mailer, string $email, string $lienKet): void
+{
+    try {
+        $mailer->addAddress($email);
+        $mailer->Subject = 'PawNest - Xác minh liên kết tài khoản';
+        $mailer->isHTML(false);
+        $mailer->Body = "Để liên kết hồ sơ PawNest và tự đặt mật khẩu, mở liên kết trong 15 phút:\n$lienKet\n"
+            . 'Nếu bạn không yêu cầu đăng ký, hãy bỏ qua thư này.';
+        if (!$mailer->send()) throw new MailException();
+    } catch (MailException) {
+        throw new LoiXacThuc('Dịch vụ gửi email tạm thời không khả dụng.', 503);
+    }
+}

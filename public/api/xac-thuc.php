@@ -12,7 +12,11 @@ try {
     $hanhDong = $_GET['action'] ?? '';
     $cacPhuongThuc = [
         'thong-tin-ca-nhan' => 'GET',
+        'danh-sach-tai-khoan' => 'GET',
+        'chi-tiet-tai-khoan' => 'GET',
         'dang-ky' => 'POST',
+        'xac-minh-lien-ket' => 'POST',
+        'hoan-tat-lien-ket' => 'POST',
         'dang-nhap' => 'POST',
         'dang-xuat' => 'POST',
         'quen-mat-khau' => 'POST',
@@ -27,10 +31,10 @@ try {
         header('Allow: ' . $cacPhuongThuc[$hanhDong]);
         throw new LoiXacThuc('Sai phương thức HTTP.', 405);
     }
-    if ($hanhDong !== 'thong-tin-ca-nhan') {
+    if ($cacPhuongThuc[$hanhDong] === 'POST') {
         kiemTraCsrf();
     }
-    if (in_array($hanhDong, ['dang-ky', 'dang-nhap', 'quen-mat-khau', 'dat-lai-mat-khau', 'cap-nhat-ho-so', 'doi-mat-khau'], true)) {
+    if (in_array($hanhDong, ['dang-ky', 'xac-minh-lien-ket', 'hoan-tat-lien-ket', 'dang-nhap', 'quen-mat-khau', 'dat-lai-mat-khau', 'cap-nhat-ho-so', 'doi-mat-khau'], true)) {
         $noiDung = json_decode(file_get_contents('php://input'));
         if (!$noiDung instanceof stdClass) {
             throw new LoiXacThuc('Body phải là một JSON object.', 400);
@@ -49,6 +53,11 @@ try {
             $duLieu = yeuCauDangNhap();
             $thongBao = 'Đã xác thực.';
             break;
+        case 'danh-sach-tai-khoan':
+        case 'chi-tiet-tai-khoan':
+            $duLieu = docTaiKhoanQuanTri($hanhDong, $_GET);
+            $thongBao = 'Đã tải dữ liệu tài khoản.';
+            break;
         case 'cap-nhat-ho-so':
             $duLieu = capNhatHoSoCaNhan((array) $noiDung);
             $thongBao = 'Đã cập nhật thông tin cá nhân.';
@@ -59,10 +68,25 @@ try {
             $tokenCsrf = null;
             $thongBao = 'Đã đổi mật khẩu. Vui lòng đăng nhập lại.';
             break;
+        case 'xac-minh-lien-ket':
+            unset($_SESSION['lien_ket_khach']);
+            $token = layTruongXacThuc((array) $noiDung, 'token');
+            docHoSoTuTokenLienKet($token, false);
+            $_SESSION['lien_ket_khach'] = $token;
+            $thongBao = 'Đã xác minh email. Hãy tự đặt mật khẩu.';
+            break;
+        case 'hoan-tat-lien-ket':
+            hoanTatLienKet((array) $noiDung);
+            $thongBao = 'Đã liên kết hồ sơ. Vui lòng đăng nhập.';
+            break;
         case 'dang-ky':
             $duLieu = dangKyTaiKhoan((array) $noiDung);
             $thongBao = 'Đăng ký thành công. Vui lòng đăng nhập.';
-            $maHttp = 201;
+            $maHttp = $duLieu ? 201 : 202;
+            if (!$duLieu) {
+                $duLieu = null;
+                $thongBao = 'Hãy kiểm tra email để tiếp tục nếu đủ điều kiện. Nếu chưa nhận được thư, vui lòng xác minh tại quầy.';
+            }
             break;
         case 'dang-nhap':
             $duLieu = dangNhapTaiKhoan((array) $noiDung);

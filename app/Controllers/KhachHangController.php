@@ -2,6 +2,8 @@
 declare(strict_types=1);
 require_once __DIR__ . '/XacThucController.php';
 require_once __DIR__ . '/../Models/KhachHang.php';
+require_once __DIR__ . '/../Models/DiaChiKhachHang.php';
+require_once __DIR__ . '/../Models/ThuCung.php';
 
 function docMaDanhBaKhachHang(mixed $value, string $field): string
 {
@@ -91,10 +93,21 @@ function xuLyYeuCauKhachHang(string $action, array $query, array $body = []): ar
     $duocPhep = match ($action) {
         'chi-tiet', 'cap-nhat', 'cap-nhat-trang-thai' => ['action', 'id'],
         'them' => ['action'],
-        default => ['action', 'q', 'branch_id', 'account', 'sort', 'page', 'page_size'],
+        'tra-cuu-sdt' => ['action', 'phone'],
+        default => ['action', 'q', 'branch_id', 'account', 'status', 'sort', 'page', 'page_size'],
     };
     if (array_diff(array_keys($query), $duocPhep)) {
         throw new LoiXacThuc('Yêu cầu chứa tham số ngoài hợp đồng tra cứu khách hàng.', 400);
+    }
+    if ($action === 'tra-cuu-sdt') {
+        $sdt = trim(layTruongXacThuc($query, 'phone'));
+        if (!soDienThoaiHopLe($sdt)) throw new LoiXacThuc('Nhập đủ 10 chữ số bắt đầu bằng 0.', 400);
+        if (!ghiNhanLuotDatLaiMatKhau('tra-cuu-sdt', $actor['Ma_TK'], __DIR__, 30)) {
+            throw new LoiXacThuc('Đã đạt giới hạn tra cứu. Vui lòng thử lại sau.', 429);
+        }
+        $khach = traCuuKhachTheoSoDienThoai($sdt);
+        if (count($khach) > 1) throw new LoiXacThuc('Có nhiều hồ sơ phù hợp. Chuyển quản lý xác minh.', 409);
+        return $khach;
     }
     if ($action !== 'danh-sach') {
         $id = $action === 'them' ? null : docMaDanhBaKhachHang($query['id'] ?? null, 'id');
@@ -105,13 +118,24 @@ function xuLyYeuCauKhachHang(string $action, array $query, array $body = []): ar
             if (array_keys($body) !== ['status'] || !in_array($body['status'], ['Hoạt Động', 'Khóa'], true)) {
                 throw new LoiXacThuc('Trạng thái tài khoản không hợp lệ.', 400);
             }
-            return doiTrangThaiTaiKhoanKhach($actor, $branch, $id, $body['status']);
+            $khach = doiTrangThaiTaiKhoanKhach($actor, $branch, $id, $body['status']);
+            if (!$toanHeThong) unset($khach['Dia_Chi']);
+            return $khach;
         }
         $banGhi = $action === 'chi-tiet'
             ? timHoSoKhachHang(database(), $id, $branch) ?? throw new LoiXacThuc('Không tìm thấy khách hàng trong phạm vi được phép.', 404)
             : luuHoSoKhachTaiQuay($actor, $branch, $id, kiemTraDuLieuKhachTaiQuay($body, $action === 'them'));
+        if (!$toanHeThong) unset($banGhi['Dia_Chi']);
         if ($supportOnly) {
-            return ['Ma_KH' => $banGhi['Ma_KH'], 'Ho_Ten' => $banGhi['Ho_Ten'], 'SDT' => $banGhi['SDT']];
+            $banGhi = ['Ma_KH' => $banGhi['Ma_KH'], 'Ho_Ten' => $banGhi['Ho_Ten'], 'SDT' => $banGhi['SDT']];
+        }
+        if ($action === 'chi-tiet' && $toanHeThong) {
+            $banGhi['Dia_Chi_Nhan_Hang'] = array_map(static fn (array $diaChi): array =>
+                array_intersect_key($diaChi, array_flip(['Ten_Nguoi_Nhan', 'Dia_Chi', 'Phuong_Xa', 'Tinh_Thanh', 'Mac_Dinh'])),
+                danhSachDiaChiKhachHang($banGhi['Ma_KH']));
+        }
+        if ($action === 'chi-tiet') {
+            $banGhi['Thu_Cung'] = docThuCungTrongPhamViKhach($id, $branch);
         }
         return $banGhi;
     }
@@ -133,6 +157,15 @@ function xuLyYeuCauKhachHang(string $action, array $query, array $body = []): ar
             throw new LoiXacThuc('Bộ lọc tài khoản không hợp lệ.', 400);
         }
     }
+    $trangThai = $query['status'] ?? null;
+    if ($trangThai !== null) {
+        if ($supportOnly) {
+            throw new LoiXacThuc('Vai trò này không được lọc theo trạng thái tài khoản.', 403);
+        }
+        if (!in_array($trangThai, ['Hoạt Động', 'Khóa'], true)) {
+            throw new LoiXacThuc('Trạng thái tài khoản không hợp lệ.', 400);
+        }
+    }
     $q = $query['q'] ?? '';
     if (!is_string($q) || !mb_check_encoding($q, 'UTF-8') || str_contains($q, "\0") || mb_strlen(trim($q), 'UTF-8') > 254) {
         throw new LoiXacThuc('Tham số q phải là chuỗi UTF-8 tối đa 254 ký tự.', 400);
@@ -141,7 +174,7 @@ function xuLyYeuCauKhachHang(string $action, array $query, array $body = []): ar
     if (!is_string($sapXep) || !isset(SAP_XEP_DANH_SACH_KHACH_HANG[$sapXep])) {
         throw new LoiXacThuc('Thứ tự sắp xếp không hợp lệ.', 400);
     }
-    return danhSachKhachHang($branch, $supportOnly, ['q' => trim($q), 'account' => $taiKhoan, 'sort' => $sapXep],
+    return danhSachKhachHang($branch, $supportOnly, ['q' => trim($q), 'account' => $taiKhoan, 'status' => $trangThai, 'sort' => $sapXep],
         docPhanTrangKhachHang($query['page'] ?? '1', 'page', 10000), docPhanTrangKhachHang($query['page_size'] ?? '20', 'page_size', 100));
 }
 

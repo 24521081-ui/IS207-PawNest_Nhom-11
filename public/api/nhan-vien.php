@@ -20,6 +20,7 @@ try {
         'cap-nhat-trang-thai' => ['POST', 'Đã cập nhật trạng thái tài khoản.'],
         'chuyen-chi-nhanh' => ['POST', 'Đã chuyển chi nhánh của nhân viên.'],
         'thay-quan-ly' => ['POST', 'Đã thay thế quản lý chi nhánh.'],
+        'nghi-viec' => ['POST', 'Đã ghi nhận nhân viên nghỉ việc.'],
         'quay-lai-lam-viec' => ['POST', 'Đã khôi phục hồ sơ và tài khoản nhân viên.'],
         'cap-nhat-luong' => ['POST', 'Đã cập nhật lương cơ bản.'],
     ];

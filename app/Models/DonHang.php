@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 const TRUONG_DON_HANG_KHACH = 'Ma_DH, Ma_CN, Ma_PTG, Ma_Voucher, Phuong_Thuc_TT, Trang_Thai, Ten_Nguoi_Nhan,
     SDT_Nguoi_Nhan, Dia_Chi_Giao_Hang, Tien_Hang, Phi_Giao, Giam_Tien_Hang, Giam_Phi_Giao, Tong_Tien,
-    Loi_Nhan, Han_Thanh_Toan, Ngay_Tao';
+    Loi_Nhan, Han_Thanh_Toan, Ngay_Tao, Ngay_Hoan_Thanh, Ma_NV_Ho_Tro';
 
 function docDonMuaHang(PDO $pdo, string $cot, string $ma, ?string $maKH, bool $khoa): ?array
 {
@@ -14,6 +14,14 @@ function docDonMuaHang(PDO $pdo, string $cot, string $ma, ?string $maKH, bool $k
     return $cauLenh->fetch() ?: null;
 }
 
+function docDonCheckout(PDO $pdo, string $maKH, string $tienToKhoa): ?array
+{
+    $lenh = $pdo->prepare('SELECT ' . TRUONG_DON_HANG_KHACH . ", Ma_KH, Request_Key FROM Don_Hang
+        WHERE Request_Key LIKE ? AND Ma_KH = ? AND Kenh_Ban = 'Trực Tuyến' FOR UPDATE");
+    $lenh->execute([$tienToKhoa . '%', $maKH]);
+    return $lenh->fetch() ?: null;
+}
+
 function docCacDongDonHang(PDO $pdo, string $maDH): array
 {
     $cauLenh = $pdo->prepare('SELECT Ma_SKU, So_Luong, Don_Gia_Khi_Dat, Ten_Hang_Khi_Dat
@@ -22,15 +30,77 @@ function docCacDongDonHang(PDO $pdo, string $maDH): array
     return $cauLenh->fetchAll();
 }
 
-function danhSachDonMuaHang(PDO $pdo, string $maKH, int $trang): array
+const TRANG_THAI_DON_HANG = ['Chờ Thanh Toán','Chờ Xử Lý','Đang Chuẩn Bị','Đang Giao','Hoàn Thành','Đã Hủy'];
+
+function danhSachDonMuaHang(PDO $pdo, ?string $maKH, int $trang, array $loc = [], ?string $maCN = null, ?string $maNV = null): array
 {
-    $cauLenh = $pdo->prepare('SELECT ' . TRUONG_DON_HANG_KHACH . " FROM Don_Hang
-        WHERE Ma_KH = ? AND Kenh_Ban = 'Trực Tuyến' ORDER BY Ngay_Tao DESC, Ma_DH DESC LIMIT 21 OFFSET ?");
-    $cauLenh->bindValue(1, $maKH);
-    $cauLenh->bindValue(2, ($trang - 1) * 20, PDO::PARAM_INT);
-    $cauLenh->execute();
-    $cacDon = $cauLenh->fetchAll();
+    $sql = 'SELECT ' . TRUONG_DON_HANG_KHACH . ",
+        (SELECT tt.Trang_Thai FROM Thanh_Toan tt WHERE tt.Ma_DH=Don_Hang.Ma_DH AND tt.Loai_GD='Thanh Toán'
+            ORDER BY tt.Ngay_Tao DESC,tt.Ma_TT DESC LIMIT 1) AS Trang_Thai_Thanh_Toan
+        FROM Don_Hang WHERE Kenh_Ban='Trực Tuyến'";
+    $thamSo = [];
+    foreach (['Ma_KH' => $maKH, 'Ma_CN' => $maCN] as $cot => $ma) {
+        if ($ma !== null) { $sql .= " AND $cot=?"; $thamSo[] = $ma; }
+    }
+    if ($maNV !== null) {
+        $sql .= ' AND (Ma_NV_Ho_Tro IS NULL OR Ma_NV_Ho_Tro=?)';
+        $thamSo[] = $maNV;
+    }
+    if (($loc['trang_thai'] ?? '') !== '') {
+        $sql .= ' AND Trang_Thai=?';
+        $thamSo[] = $loc['trang_thai'];
+    }
+    if (($loc['tu_khoa'] ?? '') !== '') {
+        $sql .= " AND Ma_DH LIKE ? ESCAPE '!'";
+        $thamSo[] = '%' . strtr($loc['tu_khoa'], ['!' => '!!','%' => '!%','_' => '!_']) . '%';
+    }
+    $lenh = $pdo->prepare($sql . ' ORDER BY Ngay_Tao DESC, Ma_DH DESC LIMIT 21 OFFSET ?');
+    foreach ($thamSo as $i => $giaTri) $lenh->bindValue($i + 1, $giaTri);
+    $lenh->bindValue(count($thamSo) + 1, ($trang - 1) * 20, PDO::PARAM_INT);
+    $lenh->execute();
+    $cacDon = $lenh->fetchAll();
     return ['items' => array_slice($cacDon, 0, 20), 'has_more' => count($cacDon) > 20, 'page' => $trang];
+}
+
+function docDonVanHanh(PDO $pdo, string $maDH, array $actor, bool $khoa): array
+{
+    $sql = 'SELECT ' . TRUONG_DON_HANG_KHACH . ", Ma_KH FROM Don_Hang
+        WHERE Ma_DH=? AND Ma_CN=? AND Kenh_Ban='Trực Tuyến'";
+    $thamSo = [$maDH,$actor['Ma_CN']];
+    if ($actor['Ma_VT'] === 'VT02') {
+        $sql .= ' AND (Ma_NV_Ho_Tro IS NULL OR Ma_NV_Ho_Tro=?)';
+        $thamSo[] = $actor['Ma_NV'];
+    }
+    $lenh = $pdo->prepare($sql . ($khoa ? ' FOR UPDATE' : ''));
+    $lenh->execute($thamSo);
+    return $lenh->fetch() ?: throw new LoiXacThuc('Không tìm thấy đơn trong phạm vi được phép.', 404);
+}
+
+function docMocDonHang(PDO $pdo, string $maDH): array
+{
+    $lenh = $pdo->prepare("SELECT Loai_Bien_Dong, MIN(Thoi_Diem_Phat_Sinh) AS Thoi_Diem
+        FROM Bien_Dong_TK WHERE Ma_Chung_Tu_Tham_Chieu=? AND Loai_Bien_Dong IN ('ORDER_HOLD','ORDER_RELEASE','ORDER_OUT')
+        GROUP BY Loai_Bien_Dong ORDER BY Thoi_Diem,Loai_Bien_Dong");
+    $lenh->execute([$maDH]);
+    return $lenh->fetchAll();
+}
+
+function donConGiuDuTon(PDO $pdo, array $don): bool
+{
+    $lenh = $pdo->prepare("SELECT COUNT(*) AS Tong, SUM(b.Ma_BD_TK IS NOT NULL
+        AND r.Ma_BD_TK IS NULL AND o.Ma_BD_TK IS NULL AND t.SL_Giu_Cho>=ct.So_Luong) AS Du
+        FROM CT_Don_Hang ct
+        JOIN Kho k ON k.Ma_CN=? AND k.Trang_Thai='Hoạt Động'
+        JOIN Chi_Nhanh c ON c.Ma_CN=k.Ma_CN AND c.Trang_Thai='Hoạt Động'
+        LEFT JOIN Ton_Kho t ON t.Ma_Kho=k.Ma_Kho AND t.Ma_SKU=ct.Ma_SKU
+        LEFT JOIN Bien_Dong_TK b ON b.Ma_Kho=k.Ma_Kho AND b.Ma_SKU=ct.Ma_SKU AND b.Ma_Chung_Tu_Tham_Chieu=ct.Ma_DH
+            AND b.Loai_Bien_Dong='ORDER_HOLD' AND b.SL_Bien_Dong_Giu_Cho=ct.So_Luong
+        LEFT JOIN Bien_Dong_TK r ON r.Ma_Kho=k.Ma_Kho AND r.Ma_SKU=ct.Ma_SKU AND r.Ma_Chung_Tu_Tham_Chieu=ct.Ma_DH AND r.Loai_Bien_Dong='ORDER_RELEASE'
+        LEFT JOIN Bien_Dong_TK o ON o.Ma_Kho=k.Ma_Kho AND o.Ma_SKU=ct.Ma_SKU AND o.Ma_Chung_Tu_Tham_Chieu=ct.Ma_DH AND o.Loai_Bien_Dong='ORDER_OUT'
+        WHERE ct.Ma_DH=?");
+    $lenh->execute([$don['Ma_CN'],$don['Ma_DH']]);
+    $dong = $lenh->fetch();
+    return (int) $dong['Tong'] > 0 && (int) $dong['Tong'] === (int) $dong['Du'];
 }
 
 function donHangDaXuatKho(PDO $pdo, string $maDH): bool
@@ -39,6 +109,38 @@ function donHangDaXuatKho(PDO $pdo, string $maDH): bool
         AND Ma_Chung_Tu_Tham_Chieu = ? LIMIT 1 FOR UPDATE");
     $cauLenh->execute([$maDH]);
     return $cauLenh->fetchColumn() !== false;
+}
+
+function donDaXuatDuHang(PDO $pdo, array $don): bool
+{
+    $pos = ($don['Kenh_Ban'] ?? 'Trực Tuyến') === 'POS';
+    $loai = $pos ? 'POS_OUT' : 'ORDER_OUT';
+    $giu = $pos ? '0' : '-c.So_Luong';
+    $lenh = $pdo->prepare("SELECT COUNT(*) AS Tong, SUM(b.Ma_BD_TK IS NOT NULL
+        AND b.SL_Bien_Dong_Thuc_Te=-c.So_Luong AND b.SL_Bien_Dong_Giu_Cho=$giu) AS Du
+        FROM CT_Don_Hang c JOIN Kho k ON k.Ma_CN=?
+        LEFT JOIN Bien_Dong_TK b ON b.Ma_Kho=k.Ma_Kho AND b.Ma_SKU=c.Ma_SKU
+            AND b.Ma_Chung_Tu_Tham_Chieu=c.Ma_DH AND b.Loai_Bien_Dong=?
+        WHERE c.Ma_DH=?");
+    $lenh->execute([$don['Ma_CN'],$loai,$don['Ma_DH']]);
+    $dong = $lenh->fetch();
+    return (int)$dong['Tong']>0 && (int)$dong['Tong']===(int)$dong['Du'];
+}
+
+function docBanGiaoDonHang(PDO $pdo, string $maDH): array
+{
+    $lenh = $pdo->prepare("SELECT b.Ma_SKU,b.Ma_Kho,b.Ma_NV_Ghi_Nhan,b.Thoi_Diem_Phat_Sinh,
+        b.SL_Bien_Dong_Thuc_Te FROM Bien_Dong_TK b JOIN Kho k ON k.Ma_Kho=b.Ma_Kho
+        JOIN Don_Hang d ON d.Ma_CN=k.Ma_CN AND d.Ma_DH=b.Ma_Chung_Tu_Tham_Chieu
+        WHERE d.Ma_DH=? AND b.Loai_Bien_Dong='ORDER_OUT' ORDER BY b.Ma_SKU");
+    $lenh->execute([$maDH]);
+    return $lenh->fetchAll();
+}
+
+function ghiHoanThanhGiaoHang(PDO $pdo, string $maDH): void
+{
+    $pdo->prepare("UPDATE Don_Hang SET Trang_Thai='Hoàn Thành',Ngay_Hoan_Thanh=NOW() WHERE Ma_DH=?")
+        ->execute([$maDH]);
 }
 
 function kiemTraThanhToanTruocKhiHuy(PDO $pdo, string $maDH): bool
@@ -53,14 +155,16 @@ function kiemTraThanhToanTruocKhiHuy(PDO $pdo, string $maDH): bool
     return true;
 }
 
-function ghiDonMuaHang(PDO $pdo, array $thamSo, array $cacDong): string
+function ghiDonMuaHang(PDO $pdo, array $thamSo, array $cacDong, string $phuongThuc = 'COD'): string
 {
     $maDH = 'DH' . bin2hex(random_bytes(9));
     $pdo->prepare("INSERT INTO Don_Hang (Ma_DH, Ma_KH, Ma_CN, Ma_PTG, Ma_Voucher, Kenh_Ban, Phuong_Thuc_TT,
         Trang_Thai, Ten_Nguoi_Nhan, SDT_Nguoi_Nhan, Dia_Chi_Giao_Hang, Tien_Hang, Phi_Giao, Giam_Tien_Hang,
-        Giam_Phi_Giao, Khoang_Cach_Giao, Loi_Nhan, Request_Key)
-        VALUES (?, ?, ?, ?, ?, 'Trực Tuyến', 'COD', 'Chờ Xử Lý', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")
-        ->execute([$maDH, ...$thamSo]);
+        Giam_Phi_Giao, Khoang_Cach_Giao, Loi_Nhan, Request_Key, Han_Thanh_Toan)
+        VALUES (?, ?, ?, ?, ?, 'Trực Tuyến', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,
+            CASE WHEN ? = 'Trực Tuyến' THEN NOW() + INTERVAL 15 MINUTE ELSE NULL END)")
+        ->execute([$maDH, ...array_slice($thamSo, 0, 4), $phuongThuc,
+            $phuongThuc === 'COD' ? 'Chờ Xử Lý' : 'Chờ Thanh Toán', ...array_slice($thamSo, 4), $phuongThuc]);
     $cauLenh = $pdo->prepare('INSERT INTO CT_Don_Hang (Ma_DH, Ma_SKU, Ten_Hang_Khi_Dat, So_Luong, Don_Gia_Khi_Dat)
         VALUES (?, ?, ?, ?, ?)');
     foreach ($cacDong as $maSKU => $dong) {
@@ -75,8 +179,16 @@ function apDungVoucherDonHang(PDO $pdo, ?string $maVoucher, string $maKH, string
         return [null, '0.00', '0.00'];
     }
     $cauLenh = $pdo->prepare("CALL sp_kiem_tra_voucher(?, ?, 'Sản Phẩm', 'Trực Tuyến', ?, ?, @pawnest_giam)");
-    $cauLenh->execute([$maVoucher, $maKH, $tienHang, $phiGiao]);
-    $cauLenh->closeCursor();
+    try {
+        $cauLenh->execute([$maVoucher, $maKH, $tienHang, $phiGiao]);
+    } catch (PDOException $e) {
+        if ($e->getCode() === '45000') {
+            throw new LoiXacThuc('Voucher hết hạn, hết lượt hoặc không đủ điều kiện cho đơn này.', 409);
+        }
+        throw $e;
+    } finally {
+        $cauLenh->closeCursor();
+    }
     $cauLenh = $pdo->prepare('SELECT Ma_Voucher, Loai, @pawnest_giam AS Giam FROM Voucher WHERE Ma_Voucher = ?');
     $cauLenh->execute([$maVoucher]);
     $voucher = $cauLenh->fetch();
@@ -87,28 +199,52 @@ function apDungVoucherDonHang(PDO $pdo, ?string $maVoucher, string $maKH, string
     return $voucher['Loai'] === 'Phí Giao' ? [$voucher['Ma_Voucher'], '0.00', $giam] : [$voucher['Ma_Voucher'], $giam, '0.00'];
 }
 
+const MA_PHUONG_THUC_NHAN_TAI_CUA_HANG = 'PTG03';
+const COT_PHUONG_THUC_GIAO = 'Ma_PTG, Ten_PTG, Phi_Co_Ban, Don_Gia_Km, Khoang_Cach_Toi_Da, Thoi_Gian_Du_Kien, Dang_Hoat_Dong';
+
+function danhSachPhuongThucGiao(PDO $pdo): array
+{
+    $danhSach = $pdo->query('SELECT ' . COT_PHUONG_THUC_GIAO . '
+        FROM Phuong_Thuc_Giao WHERE Dang_Hoat_Dong = 1 ORDER BY Ma_PTG')->fetchAll();
+    return array_map(static fn (array $dong): array => $dong + ['Nhan_Tai_Cua_Hang' => laNhanTaiCuaHang($dong)], $danhSach);
+}
+
+function laNhanTaiCuaHang(array $phuongThuc): bool
+{
+    return $phuongThuc['Ma_PTG'] === MA_PHUONG_THUC_NHAN_TAI_CUA_HANG;
+}
+
 function timPhuongThucGiao(PDO $pdo, string $ma, bool $khoa): ?array
 {
-    $cauLenh = $pdo->prepare('SELECT Ma_PTG, Phi_Co_Ban, Don_Gia_Km, Khoang_Cach_Toi_Da FROM Phuong_Thuc_Giao
+    $cauLenh = $pdo->prepare('SELECT ' . COT_PHUONG_THUC_GIAO . ' FROM Phuong_Thuc_Giao
         WHERE Ma_PTG = ? AND Dang_Hoat_Dong = 1' . ($khoa ? ' FOR UPDATE' : ''));
     $cauLenh->execute([$ma]);
     return $cauLenh->fetch() ?: null;
 }
 
-function docPhiGiao(PDO $pdo, array $phuongThuc, float $km): string
+function docPhiGiao(PDO $pdo, array $phuongThuc, ?float $km): string
 {
+    if (laNhanTaiCuaHang($phuongThuc)) {
+        if ($phuongThuc['Phi_Co_Ban'] !== '0.00' || $phuongThuc['Don_Gia_Km'] !== '0.00') {
+            throw new LoiXacThuc('Phương thức nhận tại cửa hàng chưa được cấu hình đúng.', 409);
+        }
+        return '0.00';
+    }
+    if ($km === null) {
+        throw new LoiXacThuc('Chưa xác định được khoảng cách. Hãy kiểm tra địa chỉ hoặc chọn nhận tại cửa hàng.', 409);
+    }
     if ($phuongThuc['Khoang_Cach_Toi_Da'] !== null && $km > (float) $phuongThuc['Khoang_Cach_Toi_Da']) {
         throw new LoiXacThuc('Địa chỉ vượt quá phạm vi giao hàng của phương thức đã chọn.', 409);
     }
     $cauLenh = $pdo->prepare('SELECT fn_tinh_phi_giao_hang(?, ?, ?)');
-    $cauLenh->execute([$phuongThuc['Phi_Co_Ban'], $km, $phuongThuc['Don_Gia_Km']]);
+    $cauLenh->execute([$phuongThuc['Phi_Co_Ban'], (int) ceil($km), $phuongThuc['Don_Gia_Km']]);
     return (string) $cauLenh->fetchColumn();
 }
 
-function goiXuLyTonDonHang(PDO $pdo, string $maDH, bool $huy = false): void
+function goiXuLyTonDonHang(PDO $pdo, string $maDH, bool $huy = false, ?string $maNV = null): void
 {
-    $cauLenh = $pdo->prepare($huy ? 'CALL sp_huy_don_hang(?, NULL)' : 'CALL sp_giu_cho_don_hang(?, NULL)');
-    $cauLenh->execute([$maDH]);
+    $cauLenh = $pdo->prepare($huy ? 'CALL sp_huy_don_hang(?, ?)' : 'CALL sp_giu_cho_don_hang(?, NULL)');
+    $cauLenh->execute($huy ? [$maDH,$maNV] : [$maDH]);
     $cauLenh->closeCursor();
 }
 

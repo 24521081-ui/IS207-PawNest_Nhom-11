@@ -31,6 +31,7 @@ function layKhoangCachCacChiNhanh(?DinhViDiaChi $dinhVi, ?string $diaChiNhan, ar
     }
     $cacKhoangCach = [];
     foreach ($cacChiNhanh as $chiNhanh) {
+        if ($chiNhanh === null) continue;
         $diaChiCN = implode(', ', [$chiNhanh['Dia_Chi'], $chiNhanh['Phuong_Xa'], $chiNhanh['Tinh_Thanh']]);
         $diemCN = $dinhVi->timToaDo($diaChiCN);
         if ($diemCN !== null) {

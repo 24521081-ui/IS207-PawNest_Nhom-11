@@ -125,7 +125,7 @@ function doiVaiTroNhanVien(array $target, string $role): void
         return;
     }
     if ($target['Ma_VT'] === 'VT05') {
-        throw new LoiXacThuc('Thay đổi vai trò của quản lý chi nhánh đang chờ chốt bàn giao.', 403);
+        throw new LoiXacThuc('Dùng thao tác thay quản lý chi nhánh để đổi vai trò của quản lý hiện tại.', 403);
     }
     $chiNhanh = $target['Ma_CN'];
     if ($chiNhanh === null || $target['Trang_Thai_Lam_Viec'] !== 'Đang Làm Việc' || timChiNhanhDangHoatDong($chiNhanh) === null) {
@@ -146,7 +146,7 @@ function doiTrangThaiTaiKhoanNhanVien(array $target, string $status): void
         throw new LoiXacThuc('Trạng thái tài khoản không hợp lệ.', 400);
     }
     if (!in_array($target['Ma_VT'], VAI_TRO_NHAN_VIEN_VAN_HANH, true)) {
-        throw new LoiXacThuc('Khóa hoặc mở khóa tài khoản quản lý đang chờ chốt quyền.', 403);
+        throw new LoiXacThuc('Dùng thao tác thay quản lý hoặc ghi nhận nghỉ việc để khóa tài khoản quản lý hiện tại.', 403);
     }
     if ($status === 'Hoạt Động' && ($target['Trang_Thai_Lam_Viec'] !== 'Đang Làm Việc' ||
         $target['Ma_CN'] === null || timChiNhanhDangHoatDong($target['Ma_CN']) === null)) {
@@ -184,7 +184,7 @@ function xuLyYeuCauNhanVien(string $action, array $query, array $body): array
     if ($action === 'chi-tiet') {
         return timNhanVienTrongPhamVi($id, $actor, false, true);
     }
-    if (($action === 'cap-nhat-trang-thai' || $action === 'doi-vai-tro') && $id === $actor['Ma_NV']) {
+    if (in_array($action, ['cap-nhat-trang-thai', 'doi-vai-tro', 'nghi-viec'], true) && $id === $actor['Ma_NV']) {
         throw new LoiXacThuc('Không được thay đổi vai trò hoặc trạng thái tài khoản của chính mình.', 403);
     }
     $contact = ['name', 'email', 'phone'];
@@ -196,6 +196,7 @@ function xuLyYeuCauNhanVien(string $action, array $query, array $body): array
         'cap-nhat-trang-thai' => ['status'],
         'chuyen-chi-nhanh' => ['branch_id'],
         'thay-quan-ly' => ['replacement_id', 'role', 'status', 'handover_confirmed'],
+        'nghi-viec' => ['departure_date', 'handover_confirmed', 'replacement_id', 'role'],
         'quay-lai-lam-viec' => ['branch_id', 'role', 'reset_password'],
         'cap-nhat-luong' => ['base_salary'],
     };
@@ -247,6 +248,9 @@ function xuLyYeuCauNhanVien(string $action, array $query, array $body): array
         } else {
             $target = timNhanVienTrongPhamVi($id, $currentActor, true);
             switch ($action) {
+                case 'nghi-viec':
+                    ghiNhanNhanVienNghiViec($target, $currentActor, $body);
+                    break;
                 case 'thay-quan-ly':
                     thayTheQuanLyChiNhanh($target, $currentActor, $body);
                     break;
@@ -375,4 +379,35 @@ function khoiPhucNhanVienQuayLai(array $nhanVien, array $body): void
     }
     khoiPhucHoSoNhanVien($nhanVien['Ma_NV'], $maCN);
     capNhatQuyenTaiKhoanNhanVien($nhanVien['Ma_TK'], $vaiTro, 'Hoạt Động');
+}
+
+function ghiNhanNhanVienNghiViec(array $nhanVien, array $actor, array $body): void
+{
+    $ngay = layTruongXacThuc($body, 'departure_date');
+    $homNay = (new DateTimeImmutable('today', new DateTimeZone('Asia/Ho_Chi_Minh')))->format('Y-m-d');
+    if (!preg_match('/\A([1-9][0-9]{3})-([0-9]{2})-([0-9]{2})\z/', $ngay, $phan)
+        || !checkdate((int) $phan[2], (int) $phan[3], (int) $phan[1])
+        || $ngay > $homNay || ($nhanVien['Ngay_Vao_Lam'] !== null && $ngay < $nhanVien['Ngay_Vao_Lam'])
+        || ($nhanVien['Ngay_Nghi_Viec'] !== null && $ngay < $nhanVien['Ngay_Nghi_Viec'])) {
+        throw new LoiXacThuc('Ngày nghỉ phải hợp lệ và nằm trong thời gian làm việc.', 400);
+    }
+    if (($body['handover_confirmed'] ?? null) !== true) {
+        throw new LoiXacThuc('Cần xác nhận nhân viên đã bàn giao công việc.', 400);
+    }
+    if ($nhanVien['Trang_Thai_Lam_Viec'] !== 'Đang Làm Việc') {
+        throw new LoiXacThuc('Nhân viên đã nghỉ việc.', 409);
+    }
+
+    if ($nhanVien['Ma_VT'] === 'VT05') {
+        thayTheQuanLyChiNhanh($nhanVien, $actor, $body + ['status' => 'Khóa']);
+    } else {
+        if (array_key_exists('replacement_id', $body) || array_key_exists('role', $body)) {
+            throw new LoiXacThuc('Chỉ gửi người thay thế và vai trò mới khi xử lý quản lý chi nhánh.', 400);
+        }
+        if (nhanVienCoViecDangXuLy($nhanVien['Ma_NV'])) {
+            throw new LoiXacThuc('Nhân viên còn công việc chưa hoàn tất.', 409);
+        }
+        capNhatQuyenTaiKhoanNhanVien($nhanVien['Ma_TK'], null, 'Khóa');
+    }
+    capNhatNhanVienNghiViec($nhanVien['Ma_NV'], $ngay);
 }

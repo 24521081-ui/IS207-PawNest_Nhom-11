@@ -14,6 +14,7 @@ try {
     }
     $hanhDong = $_GET['action'] ?? '';
     $cacTuyen = [
+        'tra-cuu-sdt' => ['GET', 'Đã tra cứu số điện thoại.'],
         'danh-sach' => ['GET', 'Đã tải danh sách khách hàng.'],
         'chi-tiet' => ['GET', 'Đã tải thông tin khách hàng.'],
         'them' => ['POST', 'Đã tạo hồ sơ khách hàng.'],

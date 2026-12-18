@@ -27,6 +27,9 @@ function luuAnhTaiLen(array $file): string
     if ($kichThuocFile === false || $kichThuocFile < 1 || $kichThuocFile > $gioiHan) {
         throw new LoiXacThuc('Ảnh không được vượt quá 5 MB.', 413);
     }
+    if (!extension_loaded('fileinfo')) {
+        throw new LoiXacThuc('Máy chủ chưa có bộ kiểm tra định dạng ảnh.', 503);
+    }
     $mime = (new finfo(FILEINFO_MIME_TYPE))->file($tmp);
     $kichThuocAnh = @getimagesize($tmp);
     if (!isset(MIME_ANH_PAWNEST[$mime]) || !$kichThuocAnh || $kichThuocAnh['mime'] !== $mime

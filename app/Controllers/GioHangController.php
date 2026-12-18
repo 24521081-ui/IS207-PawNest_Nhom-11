@@ -4,7 +4,7 @@ require_once __DIR__ . '/DiaChiKhachHangController.php';
 require_once __DIR__ . '/../Models/GioHang.php';
 require_once __DIR__ . '/../Models/TonKho.php';
 require_once __DIR__ . '/../Models/SanPham.php';
-require_once __DIR__ . '/../Services/KhoangCachGiaoHang.php';
+require_once __DIR__ . '/../Services/DinhViGoong.php';
 
 function danhTinhKhachMuaHang(): array
 {
@@ -34,7 +34,44 @@ function duLieuGioHang(PDO $pdo, string $maKH): array
         $dong['Co_The_Dat'] = $dong['Dang_Ban'] && duSoLuongTonKho($dong['SL_Kha_Dung'], $dong['So_Luong']);
     }
     unset($dong);
-    return ['items' => $cacDong, 'quantity' => array_sum(array_column($cacDong, 'So_Luong'))];
+    return ['items' => $cacDong, 'quantity' => array_sum(array_column($cacDong, 'So_Luong')),
+        'subtotal' => tongTienGioHang($pdo, array_column(array_filter($cacDong, static fn (array $dong): bool => $dong['Co_The_Dat']), 'Thanh_Tien'))];
+}
+
+function tongTienGioHang(PDO $pdo, array $cacGiaTri): string
+{
+    $lenh = $pdo->prepare("SELECT COALESCE(SUM(x.tien), 0.00)
+        FROM JSON_TABLE(?, '$[*]' COLUMNS(tien DECIMAL(40,2) PATH '$')) x");
+    $lenh->execute([json_encode(array_values($cacGiaTri), JSON_THROW_ON_ERROR)]);
+    return (string) $lenh->fetchColumn();
+}
+
+function tamTinhDongGio(PDO $pdo, string $maKH, array $body): array
+{
+    $chon = $body['lines'] ?? null;
+    if (array_keys($body) !== ['lines'] || !is_array($chon) || !array_is_list($chon) || count($chon) > 50) {
+        throw new LoiXacThuc('Danh sách chọn tối đa 50 dòng giỏ.', 400);
+    }
+    $chiMuc = [];
+    foreach (danhSachDongGioHang($pdo, $maKH) as $dong) {
+        $chiMuc[strtoupper($dong['Ma_CN'])][strtoupper($dong['Ma_SKU'])] = $dong;
+    }
+    $giaTri = [];
+    foreach ($chon as $dongChon) {
+        if (!$dongChon instanceof stdClass || !property_exists($dongChon, 'version')) {
+            throw new LoiXacThuc('Dòng giỏ không hợp lệ.', 400);
+        }
+        $cn = strtoupper(maTonKho($dongChon->branch_id ?? null));
+        $sku = strtoupper(maTonKho($dongChon->sku_id ?? null));
+        $phien = docPhienBanDongGio($dongChon->version);
+        $dong = $chiMuc[$cn][$sku] ?? null;
+        if (!$dong || $dong['Ma_Phien'] !== $phien || !$dong['Dang_Ban']
+            || !duSoLuongTonKho($dong['SL_Kha_Dung'], (int) $dong['So_Luong'])) {
+            throw new LoiXacThuc('Dòng giỏ đã thay đổi hoặc không còn đủ hàng.', 409);
+        }
+        $giaTri[json_encode([$cn, $sku], JSON_THROW_ON_ERROR)] = $dong['Thanh_Tien'];
+    }
+    return ['subtotal' => tongTienGioHang($pdo, $giaTri)];
 }
 
 function docPhienBanDongGio(mixed $phienBan): ?string
@@ -52,6 +89,9 @@ function xuLyGioHang(string $hanhDong, array $body, ?DinhViDiaChi $dinhVi = null
     $pdo = database();
     if ($hanhDong === 'danh-sach') {
         return duLieuGioHang($pdo, $maKH);
+    }
+    if ($hanhDong === 'tam-tinh') {
+        return tamTinhDongGio($pdo, $maKH, $body);
     }
     if ($hanhDong === 'mua-ngay') {
         return chonChiNhanhMuaNgay($pdo, $maKH, $body, $dinhVi);
@@ -119,7 +159,7 @@ function xuLyGioHang(string $hanhDong, array $body, ?DinhViDiaChi $dinhVi = null
 
 function chonChiNhanhMuaNgay(PDO $pdo, string $maKH, array $body, ?DinhViDiaChi $dinhVi): array
 {
-    if (array_diff(array_keys($body), ['sku_id', 'quantity', 'address_id'])) {
+    if (array_diff(array_keys($body), ['sku_id', 'quantity', 'address_id', 'branch_id'])) {
         throw new LoiXacThuc('Yêu cầu chứa trường ngoài hợp đồng.', 400);
     }
     [$maSKU] = kiemTraSKUBanTonKho([maTonKho($body['sku_id'] ?? null)], $pdo);
@@ -127,13 +167,14 @@ function chonChiNhanhMuaNgay(PDO $pdo, string $maKH, array $body, ?DinhViDiaChi 
     $diaChi = isset($body['address_id'])
         ? (timDiaChiCuaKhachHang($maKH, docMaDiaChi($body['address_id'])) ?? throw new LoiXacThuc('Không tìm thấy địa chỉ.', 404))
         : goiYDiaChiThanhToan($maKH);
+    $maCN = isset($body['branch_id']) ? khoBanHangTonKho(maTonKho($body['branch_id']), $pdo)['Ma_CN'] : null;
     $cacCN = array_values(array_filter(layTonKhoTheoSKU($maSKU, $pdo),
-        static fn (array $cn): bool => duSoLuongTonKho($cn['SL_Kha_Dung'], $soLuong)));
+        static fn (array $cn): bool => ($maCN === null || $maCN === $cn['Ma_CN']) && duSoLuongTonKho($cn['SL_Kha_Dung'], $soLuong)));
     if (!$cacCN) {
-        throw new LoiXacThuc('Không có chi nhánh nào đủ số lượng yêu cầu.', 409);
+        throw new LoiXacThuc($maCN === null ? 'Không có chi nhánh nào đủ số lượng yêu cầu.' : 'Chi nhánh đã chọn không đủ hàng.', 409);
     }
     $cacKhoangCach = [];
-    if ($dinhVi !== null && $diaChi !== null) {
+    if ($maCN === null && $dinhVi !== null && $diaChi !== null) {
         $cacKhoangCach = layKhoangCachCacChiNhanh($dinhVi, noiDungDiaChiGiaoHang($diaChi),
             array_map(static fn (array $cn): array => chiTietChiNhanh($cn['Ma_CN'], $pdo), $cacCN));
     }
@@ -147,7 +188,7 @@ function chonChiNhanhMuaNgay(PDO $pdo, string $maKH, array $body, ?DinhViDiaChi 
     $sku = timSkuSanPham($pdo, $maSKU) ?? throw new LoiXacThuc('Không tìm thấy SKU.', 404);
     return $cacCN[0] + ['Ma_SKU' => $maSKU, 'Ma_SP' => $sku['Ma_SP'], 'So_Luong' => $soLuong,
         'Gia_Ban' => (string) $sku['Gia_Ban'], 'Khoang_Cach' => $bietKhoangCach ? $cacKhoangCach[$cacCN[0]['Ma_CN']] : null,
-        'Tieu_Chi' => $bietKhoangCach ? 'khoang-cach' : 'ton-kho'];
+        'Tieu_Chi' => $maCN !== null ? 'da-chon' : ($bietKhoangCach ? 'khoang-cach' : 'ton-kho')];
 }
 
 function soSanhTonMuaNgay(string $a, string $b): int

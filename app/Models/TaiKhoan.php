@@ -152,12 +152,30 @@ function capNhatQuyenTaiKhoanNhanVien(string $id, ?string $role, ?string $status
     $cauLenh->execute([$role, $status, $id]);
 }
 
+function timUngVienLienKet(PDO $db, string $email, string $sdt, bool $khoa): array
+{
+    $lenh = $db->prepare('SELECT k.* FROM Khach_Hang k WHERE Ma_TK IS NULL AND (Email = ? OR SDT = ?)
+        ORDER BY Ma_KH LIMIT 2' . ($khoa ? ' FOR UPDATE' : ''));
+    $lenh->execute([$email, $sdt]);
+    return $lenh->fetchAll();
+}
+
 function taoTaiKhoanKhachHang(string $name, string $email, string $phone, string $hash): array
 {
     $db = database();
     $khachHang = 'KH' . bin2hex(random_bytes(9));
     $db->beginTransaction();
     try {
+        $trung = $db->prepare('SELECT Ma_TK FROM Tai_Khoan WHERE Email = ? OR SDT = ? LIMIT 1');
+        $trung->execute([$email, $phone]);
+        if ($trung->fetchColumn()) throw new LoiXacThuc('Email hoặc số điện thoại đã được sử dụng.', 409);
+        $ungVien = timUngVienLienKet($db, $email, $phone, true);
+        if ($ungVien) {
+            $hoSo = count($ungVien) === 1 && strcasecmp($ungVien[0]['Email'] ?? '', $email) === 0
+                && $ungVien[0]['SDT'] === $phone ? $ungVien[0] : null;
+            $db->commit();
+            return ['cho_xac_minh' => $hoSo];
+        }
         $account = themTaiKhoan('VT01', $name, $email, $phone, $hash);
         $cauLenh = $db->prepare('INSERT INTO Khach_Hang (Ma_KH, Ma_TK, Ho_Ten, Email, SDT)
             VALUES (?, ?, ?, ?, ?)');
@@ -182,4 +200,57 @@ function ganMatKhauTiepNhanLai(string $maTK, string $maBam): void
     // Caller đã khóa tài khoản và tăng phiên bản khi ghi nhận tiếp nhận lại.
     $cauLenh = database()->prepare('UPDATE Tai_Khoan SET Mat_Khau_Bam = ?, Ngay_Cap_Nhat = Ngay_Cap_Nhat WHERE Ma_TK = ?');
     $cauLenh->execute([$maBam, $maTK]);
+}
+
+const COT_TAI_KHOAN_QUAN_TRI = 't.Ma_TK, t.Ho_Ten, t.Email, t.SDT, t.Ma_VT, v.Ten_VT, t.Trang_Thai,
+    n.Ma_NV, n.Ma_CN, k.Ma_KH';
+const NGUON_TAI_KHOAN_QUAN_TRI = "FROM Tai_Khoan t JOIN Vai_Tro v ON v.Ma_VT = t.Ma_VT
+    LEFT JOIN Nhan_Vien n ON n.Ma_TK = t.Ma_TK AND t.Ma_VT <> 'VT01'
+    LEFT JOIN Khach_Hang k ON k.Ma_TK = t.Ma_TK AND t.Ma_VT = 'VT01'";
+
+function timTaiKhoanQuanTri(string $maTK): ?array
+{
+    $cauLenh = database()->prepare('SELECT ' . COT_TAI_KHOAN_QUAN_TRI . ' ' . NGUON_TAI_KHOAN_QUAN_TRI . ' WHERE t.Ma_TK = ?');
+    $cauLenh->execute([$maTK]);
+    return $cauLenh->fetch() ?: null;
+}
+
+function danhSachTaiKhoanQuanTri(string $tuKhoa, ?string $vaiTro, ?string $trangThai, int $trang, int $kichThuoc): array
+{
+    $dieuKien = [];
+    $thamSo = [];
+    if ($tuKhoa !== '') {
+        $needle = '%' . strtr($tuKhoa, ['!' => '!!', '%' => '!%', '_' => '!_']) . '%';
+        $dieuKien[] = "(t.Ma_TK LIKE ? ESCAPE '!' OR t.Ho_Ten LIKE ? ESCAPE '!'
+            OR t.Email LIKE ? ESCAPE '!' OR t.SDT LIKE ? ESCAPE '!')";
+        $thamSo = array_fill(0, 4, $needle);
+    }
+    foreach (['t.Ma_VT' => $vaiTro, 't.Trang_Thai' => $trangThai] as $cot => $giaTri) {
+        if ($giaTri !== null) {
+            $dieuKien[] = "$cot = ?";
+            $thamSo[] = $giaTri;
+        }
+    }
+    $loc = $dieuKien ? ' WHERE ' . implode(' AND ', $dieuKien) : '';
+    $cauLenh = database()->prepare('WITH directory AS (SELECT ' . COT_TAI_KHOAN_QUAN_TRI . ' ' . NGUON_TAI_KHOAN_QUAN_TRI . $loc . '),
+        page_rows AS (SELECT * FROM directory ORDER BY Ho_Ten, Ma_TK LIMIT ? OFFSET ?)
+        SELECT page_rows.*, totals.total_items FROM (SELECT COUNT(*) AS total_items FROM directory) totals
+        LEFT JOIN page_rows ON TRUE ORDER BY Ho_Ten, Ma_TK');
+    foreach ($thamSo as $chiSo => $giaTri) {
+        $cauLenh->bindValue($chiSo + 1, $giaTri);
+    }
+    $cauLenh->bindValue(count($thamSo) + 1, $kichThuoc, PDO::PARAM_INT);
+    $cauLenh->bindValue(count($thamSo) + 2, ($trang - 1) * $kichThuoc, PDO::PARAM_INT);
+    $cauLenh->execute();
+    $cacDong = $cauLenh->fetchAll();
+    $tong = (int) $cacDong[0]['total_items'];
+    $ketQua = [];
+    foreach ($cacDong as $dong) {
+        if ($dong['Ma_TK'] !== null) {
+            unset($dong['total_items']);
+            $ketQua[] = $dong;
+        }
+    }
+    return ['items' => $ketQua, 'pagination' => ['page' => $trang, 'page_size' => $kichThuoc,
+        'total_items' => $tong, 'total_pages' => intdiv($tong + $kichThuoc - 1, $kichThuoc)]];
 }

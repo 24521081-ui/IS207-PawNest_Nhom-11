@@ -1,12 +1,26 @@
 <?php
 declare(strict_types=1);
-require_once __DIR__ . '/DatDonHangController.php';
+require_once __DIR__ . '/ThanhToanDonHangController.php';
+require_once __DIR__ . '/GiaoHangController.php';
+require_once __DIR__ . '/TraHangController.php';
+require_once __DIR__ . '/HoaDonController.php';
 
 function xuLyDonHang(string $hanhDong, array $query, array $body): array
 {
-    if ($hanhDong === 'duyet-tra-hang') {
-        $actor = yeuCauVaiTroNhanVien(['VT05', 'VT06']);
-        return duyetYeuCauTraHang($actor, docMaDanhMucHoacSanPham($query['id'] ?? null, 'id'), $body);
+    if (in_array($hanhDong, ['danh-sach-phieu-ban-hang','chi-tiet-phieu-ban-hang','dieu-kien-phieu-ban-hang'], true)) {
+        return xuLyPhieuBanHang($hanhDong, $query);
+    }
+    if (in_array($hanhDong, ['giao-hang-danh-sach','giao-hang-chi-tiet','xac-nhan-giao-hang','giao-that-bai','giao-lai','chuyen-hang-hoan-ve'], true)) {
+        return xuLyGiaoHang($hanhDong, $query, $body);
+    }
+    if (in_array($hanhDong, ['yeu-cau-tra-hang','dieu-kien-tra-hang','danh-sach-tra-hang','chi-tiet-tra-hang',
+        'van-hanh-tra-cuu-tra-hang-khach-le','van-hanh-yeu-cau-tra-hang-khach-le',
+        'van-hanh-danh-sach-tra-hang','van-hanh-chi-tiet-tra-hang','rut-tra-hang','duyet-tra-hang','tu-choi-tra-hang',
+        'nhan-tra-hang','ghi-nhan-hoan-tien','xac-nhan-hoan-tien','hoan-tat-tra-hang'], true)) {
+        return xuLyTraHang($hanhDong, $query, $body);
+    }
+    if (in_array($hanhDong, ['van-hanh-danh-sach','van-hanh-chi-tiet','tiep-nhan','van-hanh-huy'], true)) {
+        return xuLyDonVanHanh($hanhDong, $query, $body);
     }
     $khach = danhTinhKhachMuaHang();
     $pdo = database();
@@ -15,87 +29,172 @@ function xuLyDonHang(string $hanhDong, array $query, array $body): array
         if (!is_string($trang) || !preg_match('/\A[1-9][0-9]{0,3}\z/', $trang)) {
             throw new LoiXacThuc('Trang không hợp lệ.', 400);
         }
-        return danhSachDonMuaHang($pdo, $khach['Ma_KH'], (int) $trang);
+        return danhSachDonMuaHang($pdo, $khach['Ma_KH'], (int) $trang, docBoLocDonHang($query));
+    }
+    if ($hanhDong === 'phuong-thuc-giao') {
+        return danhSachPhuongThucGiao($pdo);
+    }
+    if ($hanhDong === 'bao-gia') {
+        return baoGiaDatDon($pdo, $khach, $body, dinhViGiaoHang());
     }
     if ($hanhDong === 'dat-don') {
-        return datDonNhieuChiNhanh($pdo, $khach, $body, null);
+        $ketQua = datDonNhieuChiNhanh($pdo, $khach, $body);
+        $hanMoLienKet = microtime(true) + 8;
+        foreach ($ketQua['branches'] as &$cn) {
+            if (!$cn['success'] || $cn['order']['Phuong_Thuc_TT'] !== 'Trực Tuyến') continue;
+            if (microtime(true) >= $hanMoLienKet) {
+                $cn['payment_error'] = 'Đơn đã tạo. Mở thanh toán để lấy liên kết của đơn.';
+                continue;
+            }
+            try {
+                $cn['payment'] = xuLyThanhToanDemo($pdo, $cn['order']['Ma_DH'], $khach);
+            } catch (LoiXacThuc $e) {
+                $cn['payment_error'] = $e->getMessage();
+            }
+        }
+        unset($cn);
+        return $ketQua;
     }
     $maDH = docMaDanhMucHoacSanPham($query['id'] ?? null, 'id');
     if ($hanhDong === 'chi-tiet') {
         $don = docDonMuaHang($pdo, 'Ma_DH', $maDH, $khach['Ma_KH'], false)
             ?? throw new LoiXacThuc('Không tìm thấy đơn hàng.', 404);
-        return $don + ['items' => docCacDongDonHang($pdo, $maDH)];
+        return duLieuChiTietDonHang($pdo, $don);
     }
     $lyDo = $body['reason'] ?? null;
     if (array_keys($body) !== ['reason'] || !is_string($lyDo) || trim($lyDo) === '' || mb_strlen($lyDo, 'UTF-8') > 1000) {
         throw new LoiXacThuc('Cần lý do hợp lệ, tối đa 1000 ký tự.', 400);
     }
-    $pdo->beginTransaction();
-    try {
-        khoaKhachMuaHang($khach);
-        $don = docDonMuaHang($pdo, 'Ma_DH', $maDH, $khach['Ma_KH'], true)
-            ?? throw new LoiXacThuc('Không tìm thấy đơn hàng.', 404);
-        $maDH = $don['Ma_DH'];
-        if ($hanhDong === 'yeu-cau-tra-hang') {
-            if ($don['Trang_Thai'] !== 'Hoàn Thành') {
-                throw new LoiXacThuc('Chỉ nhận yêu cầu trả toàn bộ đơn đã hoàn thành.', 409);
-            }
-            $data = ['Ma_TH' => ghiYeuCauTraToanDon($pdo, $maDH, trim($lyDo)), 'Ma_DH' => $maDH, 'Trang_Thai' => 'Chờ Duyệt'];
-        } else {
-            if ($don['Trang_Thai'] !== 'Đã Hủy') {
-                if (!in_array($don['Trang_Thai'], ['Chờ Thanh Toán', 'Chờ Xử Lý', 'Đang Chuẩn Bị'], true)
-                    || donHangDaXuatKho($pdo, $maDH)) {
-                    throw new LoiXacThuc('Đơn đã xuất kho hoặc không thể hủy ở trạng thái hiện tại.', 409);
-                }
-                if ($don['Phuong_Thuc_TT'] !== 'COD' || !kiemTraThanhToanTruocKhiHuy($pdo, $maDH)) {
-                    throw new LoiXacThuc('Đơn cần xác minh thanh toán hoặc xử lý hoàn tiền trước khi giải phóng tồn.', 409);
-                }
-                goiXuLyTonDonHang($pdo, $maDH, true);
-                $pdo->prepare('UPDATE Don_Hang SET Ly_Do_Huy = ? WHERE Ma_DH = ?')->execute([trim($lyDo), $maDH]);
-            }
-            $data = ['Ma_DH' => $maDH, 'Trang_Thai' => 'Đã Hủy'];
-        }
-        $pdo->commit();
-        return $data;
-    } catch (Throwable $e) {
-        if ($pdo->inTransaction()) $pdo->rollBack();
-        if ($e instanceof PDOException && ($e->getCode() === '45000' || in_array((int) ($e->errorInfo[1] ?? 0), [1205, 1213], true))) {
-            throw new LoiXacThuc('Đơn hoặc tồn đang thay đổi, hoặc chưa đủ điều kiện thực hiện.', 409);
-        }
-        throw $e;
+    if ($hanhDong === 'huy-don') {
+        return huyDonTheoPhamVi($pdo, $maDH, docLyDoHuyDon($body), $khach);
     }
+    throw new LoiXacThuc('Không tìm thấy API.', 404);
 }
 
-function duyetYeuCauTraHang(array $actor, string $maTH, array $body): array
+function docBoLocDonHang(array $query): array
 {
-    if ($body !== []) throw new LoiXacThuc('Yêu cầu duyệt không nhận trường dữ liệu.', 400);
+    $tuKhoa = $query['q'] ?? '';
+    $trangThai = $query['status'] ?? '';
+    if (!is_string($tuKhoa) || mb_strlen($tuKhoa) > 100 || !is_string($trangThai)
+        || ($trangThai !== '' && !in_array($trangThai, TRANG_THAI_DON_HANG, true))) {
+        throw new LoiXacThuc('Từ khóa hoặc trạng thái lọc không hợp lệ.', 400);
+    }
+    return ['tu_khoa' => trim($tuKhoa), 'trang_thai' => $trangThai];
+}
+
+function duLieuChiTietDonHang(PDO $pdo, array $don): array
+{
+    $gd = docGiaoDichCuaDon($pdo, $don['Ma_DH']);
+    return $don + ['items' => docCacDongDonHang($pdo, $don['Ma_DH']),
+        'thanh_toan' => $gd, 'lich_su' => docMocDonHang($pdo, $don['Ma_DH']),
+        'tai_chinh' => dieuKienTaiChinhDon($pdo, $don),
+        'giao_hang' => ['ban_giao'=>docBanGiaoDonHang($pdo,$don['Ma_DH']), 'hoan_thanh'=>dieuKienHoanThanhGiao($pdo,$don)]];
+}
+
+function xuLyDonVanHanh(string $hanhDong, array $query, array $body): array
+{
+    $actor = yeuCauVaiTroNhanVien(['VT02','VT05']);
+    kiemTraPhamViDuLieu(null, $actor['Ma_CN']);
     $pdo = database();
-    $pdo->beginTransaction();
+    if ($hanhDong === 'van-hanh-danh-sach') {
+        $trang = $query['page'] ?? '1';
+        if (!is_string($trang) || !preg_match('/\A[1-9][0-9]{0,3}\z/', $trang)) {
+            throw new LoiXacThuc('Trang không hợp lệ.', 400);
+        }
+        return danhSachDonMuaHang($pdo, null, (int) $trang, docBoLocDonHang($query), $actor['Ma_CN'],
+            $actor['Ma_VT'] === 'VT02' ? $actor['Ma_NV'] : null);
+    }
+    $id = docMaDanhMucHoacSanPham($query['id'] ?? null, 'id');
+    if ($hanhDong === 'van-hanh-chi-tiet') {
+        $don = docDonVanHanh($pdo, $id, $actor, false);
+        return duLieuChiTietDonHang($pdo, $don);
+    }
+    if ($hanhDong === 'van-hanh-huy') {
+        return huyDonTheoPhamVi($pdo, $id, docLyDoHuyDon($body), $actor);
+    }
+    if ($body !== []) throw new LoiXacThuc('Thao tác tiếp nhận không nhận thêm dữ liệu.', 400);
+    batDauGiaoDichDonHang($pdo);
     try {
         $actor = timTaiKhoanTheoMa($actor['Ma_TK'], $_SESSION['credential_stamp'], true)
             ?? throw new LoiXacThuc('Vui lòng đăng nhập lại.', 401);
-        $cauLenh = $pdo->prepare('SELECT t.Ma_TH, t.Ma_DH, d.Ma_CN, t.Trang_Thai, d.Trang_Thai AS Trang_Thai_Don
-            FROM Tra_Hang t JOIN Don_Hang d ON d.Ma_DH = t.Ma_DH WHERE t.Ma_TH = ? FOR UPDATE OF d, t');
-        $cauLenh->execute([$maTH]);
-        $phieu = $cauLenh->fetch() ?: throw new LoiXacThuc('Không tìm thấy yêu cầu trả hàng.', 404);
-        kiemTraPhamViDuLieu(null, $phieu['Ma_CN']);
-        if ($phieu['Trang_Thai'] !== 'Chờ Duyệt' || $phieu['Trang_Thai_Don'] !== 'Hoàn Thành') {
-            throw new LoiXacThuc('Yêu cầu trả hàng không còn ở trạng thái chờ duyệt.', 409);
+        $don = docDonVanHanh($pdo, $id, $actor, true);
+        $taiChinh = dieuKienTaiChinhDon($pdo, $don, true);
+        if (!$taiChinh['du_dieu_kien']) throw new LoiXacThuc($taiChinh['thong_bao'], 409);
+        if ($don['Trang_Thai'] === 'Đang Chuẩn Bị' && $don['Ma_NV_Ho_Tro'] === $actor['Ma_NV']) {
+            $pdo->commit();
+            return ['Ma_DH' => $id, 'Trang_Thai' => 'Đang Chuẩn Bị', 'Ma_NV_Ho_Tro' => $actor['Ma_NV'], 'tai_chinh' => $taiChinh];
         }
-        // Phiếu cũ có thể được lập trước quy tắc trả toàn đơn. Kiểm cả độ phủ và số lượng.
-        $cauLenh = $pdo->prepare('SELECT COUNT(*) FROM CT_Don_Hang d LEFT JOIN CT_Tra_Hang t
-            ON t.Ma_DH = d.Ma_DH AND t.Ma_CT_DH = d.Ma_CT_DH AND t.Ma_TH = ?
-            WHERE d.Ma_DH = ? AND (t.Ma_TH IS NULL OR t.SL_Yeu_Cau <> d.So_Luong)');
-        $cauLenh->execute([$maTH, $phieu['Ma_DH']]);
-        if ((int) $cauLenh->fetchColumn() !== 0) {
-            throw new LoiXacThuc('Yêu cầu phải bao gồm toàn bộ sản phẩm của đơn.', 409);
+        if ($don['Trang_Thai'] !== 'Chờ Xử Lý' || !donConGiuDuTon($pdo, $don)) {
+            throw new LoiXacThuc('Đơn chưa đủ điều kiện tiếp nhận hoặc đã được xử lý.', 409);
         }
-        $pdo->prepare("UPDATE Tra_Hang SET Trang_Thai = 'Đã Duyệt', Ma_NV_Duyet = ?, Ngay_Duyet = NOW() WHERE Ma_TH = ?")
-            ->execute([$actor['Ma_NV'], $maTH]);
+        $pdo->prepare("UPDATE Don_Hang SET Trang_Thai='Đang Chuẩn Bị', Ma_NV_Ho_Tro=? WHERE Ma_DH=?")
+            ->execute([$actor['Ma_NV'], $id]);
         $pdo->commit();
-        return ['Ma_TH' => $phieu['Ma_TH'], 'Ma_DH' => $phieu['Ma_DH'], 'Trang_Thai' => 'Đã Duyệt'];
+        return ['Ma_DH' => $id, 'Trang_Thai' => 'Đang Chuẩn Bị', 'Ma_NV_Ho_Tro' => $actor['Ma_NV'], 'tai_chinh' => $taiChinh];
     } catch (Throwable $e) {
         if ($pdo->inTransaction()) $pdo->rollBack();
-        throw $e;
+        nemLoiGiaoDichDonHang($e);
+    }
+}
+
+function docLyDoHuyDon(array $body): string
+{
+    $lyDo = $body['reason'] ?? null;
+    if (array_keys($body) !== ['reason'] || !is_string($lyDo) || trim($lyDo) === '' || mb_strlen($lyDo) > 1000
+        || str_contains($lyDo, "\0")) {
+        throw new LoiXacThuc('Cần lý do hợp lệ, tối đa 1000 ký tự.', 400);
+    }
+    return trim($lyDo);
+}
+
+function huyDonTheoPhamVi(PDO $pdo, string $maDH, string $lyDo, array $actor): array
+{
+    $noiBo = $actor['Ma_VT'] !== 'VT01';
+    $docDon = static fn (bool $khoa): array => $noiBo
+        ? docDonVanHanh($pdo, $maDH, $actor, $khoa)
+        : (docDonMuaHang($pdo, 'Ma_DH', $maDH, $actor['Ma_KH'], $khoa)
+            ?? throw new LoiXacThuc('Không tìm thấy đơn hàng.', 404));
+    $don = $docDon(false);
+    if ($don['Trang_Thai'] === 'Đã Hủy') return ['Ma_DH' => $maDH,'Trang_Thai' => 'Đã Hủy'];
+    $maNV = $noiBo ? $actor['Ma_NV'] : null;
+    batDauGiaoDichDonHang($pdo);
+    try {
+        if ($noiBo) {
+            if (timTaiKhoanTheoMa($actor['Ma_TK'], $_SESSION['credential_stamp'], true) === null) {
+                throw new LoiXacThuc('Vui lòng đăng nhập lại.', 401);
+            }
+        } else {
+            khoaKhachMuaHang($actor);
+        }
+        $don = $docDon(true);
+        if ($don['Trang_Thai'] !== 'Đã Hủy') {
+            if (!in_array($don['Trang_Thai'], ['Chờ Thanh Toán','Chờ Xử Lý','Đang Chuẩn Bị'], true)
+                || donHangDaXuatKho($pdo, $maDH)) {
+                throw new LoiXacThuc('Đơn đã xuất kho hoặc không thể hủy.', 409);
+            }
+            foreach (docGiaoDichCuaDon($pdo, $maDH, true) as $gd) {
+                if ($gd['Loai_GD'] === 'Hoàn Tiền') continue;
+                if ($gd['Cong_Thanh_Toan'] === 'PAWNEST_DEMO' && !duLieuDemoChoPhep($don['Ma_KH'])) {
+                    throw new LoiXacThuc('Đơn mô phỏng phải được xử lý trong môi trường demo.',409);
+                }
+                if ($gd['Cong_Thanh_Toan'] === 'payOS' && !in_array($gd['Trang_Thai'], ['Thất Bại','Hết Hạn'], true)) throw new LoiXacThuc('Giao dịch payOS cũ cần đối soát riêng.',409);
+                if ($gd['Cong_Thanh_Toan'] === 'PAWNEST_DEMO' && $gd['Trang_Thai'] === 'Chờ Xác Nhận' && duLieuDemoChoPhep($don['Ma_KH'])) {
+                    $pdo->prepare("UPDATE Thanh_Toan SET Trang_Thai='Thất Bại' WHERE Ma_TT=?")->execute([$gd['Ma_TT']]);
+                    continue;
+                }
+                if ($gd['Trang_Thai'] === 'Thành Công') {
+                    ghiCanHoanTienDon($pdo, $gd + ['Ma_DH' => $maDH], $gd['So_Tien']);
+                } elseif (!in_array($gd['Trang_Thai'], ['Thất Bại','Hết Hạn','Cần Hoàn Tiền','Đã Hoàn Tiền'], true)) {
+                    throw new LoiXacThuc('Đơn có giao dịch cần xác minh trước khi hủy.', 409);
+                }
+            }
+            goiXuLyTonDonHang($pdo, $maDH, true, $maNV);
+            $pdo->prepare('UPDATE Don_Hang SET Ly_Do_Huy=? WHERE Ma_DH=?')->execute([$lyDo,$maDH]);
+        }
+        $pdo->commit();
+        return ['Ma_DH' => $maDH,'Trang_Thai' => 'Đã Hủy'];
+    } catch (Throwable $e) {
+        if ($pdo->inTransaction()) $pdo->rollBack();
+        nemLoiGiaoDichDonHang($e);
     }
 }

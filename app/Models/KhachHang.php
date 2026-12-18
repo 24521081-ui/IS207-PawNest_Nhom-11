@@ -1,6 +1,6 @@
 <?php
 declare(strict_types=1);
-require_once __DIR__ . '/../../Config/database.php';
+require_once __DIR__ . '/../Core/XacThuc.php';
 
 const COT_DOC_KHACH_HANG = 'k.Ma_KH, k.Ho_Ten, k.SDT, k.Email, t.Ma_TK, t.Trang_Thai AS Trang_Thai_Tai_Khoan';
 const NGUON_DOC_KHACH_HANG = "FROM Khach_Hang k LEFT JOIN Tai_Khoan t ON t.Ma_TK = k.Ma_TK AND t.Ma_VT = 'VT01'";
@@ -56,6 +56,10 @@ function danhSachKhachHang(?string $maCN, bool $supportOnly, array $filters, int
         $dieuKienLoc .= ' AND t.Ma_TK IS NOT NULL';
     } elseif ($filters['account'] === 'unlinked') {
         $dieuKienLoc .= ' AND k.Ma_TK IS NULL';
+    }
+    if (($filters['status'] ?? null) !== null) {
+        $dieuKienLoc .= ' AND t.Trang_Thai = ?';
+        $thamSoTruyVan[] = $filters['status'];
     }
     if ($filters['q'] !== '') {
         $needle = '%' . strtr($filters['q'], ['!' => '!!', '%' => '!%', '_' => '!_']) . '%';
@@ -118,4 +122,56 @@ function khachHangCoGiaoDichMo(PDO $pdo, string $maKH): bool
         }
     }
     return false;
+}
+
+function traCuuKhachTheoSoDienThoai(string $sdt): array
+{
+    $lenh = database()->prepare('SELECT k.Ma_KH, k.Ho_Ten, k.SDT ' . NGUON_DOC_KHACH_HANG
+        . ' WHERE k.SDT = ? AND ' . DIEU_KIEN_LIEN_KET_KHACH_HANG . ' LIMIT 2');
+    $lenh->execute([$sdt]);
+    return $lenh->fetchAll();
+}
+
+function docThuCungTrongPhamViKhach(string $maKH, ?string $maCN): array
+{
+    $sql = 'SELECT c.Ma_TC, c.Ten_TC, c.Loai, c.Giong FROM Thu_Cung c
+        JOIN Khach_Hang k ON k.Ma_KH = c.Ma_KH WHERE k.Ma_KH = ? AND c.Dang_Hoat_Dong = 1';
+    $lenh = database()->prepare($sql . ($maCN === null ? '' : ' AND ' . PHAM_VI_KHACH_HANG_THEO_CHI_NHANH)
+        . ' ORDER BY c.Ten_TC, c.Ma_TC');
+    $lenh->execute($maCN === null ? [$maKH] : [$maKH, $maCN, $maCN]);
+    return $lenh->fetchAll();
+}
+
+// Consumer chăm sóc truyền mã phân công, danh tính và chi nhánh lấy từ phiên.
+function docThuCungTheoPhanCong(string $maPC): ?array
+{
+    $actor = yeuCauVaiTroNhanVien(['VT03']);
+    $lenh = database()->prepare("SELECT c.Ma_TC, c.Ten_TC, c.Loai, c.Giong, c.Ghi_Chu_Suc_Khoe
+        FROM PC_DV p JOIN CT_Dat_DV v ON v.Ma_CT_DV = p.Ma_CT_DV
+        JOIN Dat_Lich d ON d.Ma_DL = v.Ma_DL JOIN Thu_Cung c ON c.Ma_TC = v.Ma_TC AND c.Ma_KH = d.Ma_KH
+        WHERE p.Ma_PC_DV = ? AND p.Ma_NV_Thuc_Hien = ? AND d.Ma_CN = ?
+        AND v.Trang_Thai NOT IN ('Hoàn Thành','Đã Hủy')
+        AND p.Trang_Thai IN ('Đã Phân Công','Đang Thực Hiện')
+        AND d.Trang_Thai IN ('Đã Xác Nhận','Đang Thực Hiện')");
+    $lenh->execute([$maPC, $actor['Ma_NV'], $actor['Ma_CN']]);
+    return $lenh->fetch() ?: null;
+}
+
+function docDiaChiDonDangXuLy(string $maDH): ?string
+{
+    $actor = yeuCauVaiTroNhanVien(['VT02', 'VT04', 'VT05', 'VT06']);
+    $sql = "SELECT Dia_Chi_Giao_Hang FROM Don_Hang WHERE Ma_DH = ? AND Kenh_Ban = 'Trực Tuyến'
+        AND Trang_Thai IN ('Chờ Xử Lý','Đang Chuẩn Bị','Đang Giao')";
+    $thamSo = [$maDH];
+    if ($actor['Ma_VT'] !== 'VT06') {
+        $sql .= ' AND Ma_CN = ?';
+        $thamSo[] = $actor['Ma_CN'];
+    }
+    if (in_array($actor['Ma_VT'], ['VT02', 'VT04'], true)) {
+        $sql .= ' AND Ma_NV_Ho_Tro = ?';
+        $thamSo[] = $actor['Ma_NV'];
+    }
+    $lenh = database()->prepare($sql);
+    $lenh->execute($thamSo);
+    return $lenh->fetchColumn() ?: null;
 }

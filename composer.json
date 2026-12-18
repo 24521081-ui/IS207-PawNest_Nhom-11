@@ -2,6 +2,7 @@
     "require": {
         "php": "^8.2",
         "ext-openssl": "*",
-        "phpmailer/phpmailer": "^7.0"
+        "phpmailer/phpmailer": "^7.0",
+        "bacon/bacon-qr-code": "^3.1"
     }
 }
