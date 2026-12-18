@@ -42,3 +42,20 @@ Hàng 5–8, 10–12 và 14–16 có API và kết nối chính, còn C5/C6 và 
 | Trả hàng | Yêu cầu chứa đủ mọi dòng và số lượng của đơn. Chặn yêu cầu trùng và duyệt sai CN. VT05 đúng CN duyệt thành công, tồn không đổi. |
 
 MySQL và PHP chạy ở cổng loopback riêng với dữ liệu fixture. Gmail thật, cổng thanh toán, nhận hàng trả, đặt hàng HTTP đầu-cuối, và ca booking của Minh chưa kiểm ở đợt này. Các portal kho/booking ngoài phạm vi vẫn dùng dữ liệu demo.
+
+
+## Cập nhật phạm vi deadline 13/12, ngày 16/12
+
+C1–C4 đã có thao tác nghỉ việc theo giao dịch nhân sự. Phạm vi VT06 là giới hạn triển khai đề xuất theo quyền thay quản lý và tiếp nhận lại hiện hành. VT05 nghỉ việc cần người thay cùng chi nhánh trong chính giao dịch. Phiên và token reset cũ bị thu hồi khi khóa. Nhật ký khóa/mở, lý do và người thao tác vẫn PENDING.
+
+C5 giữ BLOCKED vì `Khach_Hang` chưa có nguồn chi nhánh tạo hồ sơ đáng tin cậy cho khách chưa có giao dịch. C6 giữ PENDING cho đến khi có xác minh danh tính và quyền nhận hồ sơ offline. [Bàn giao deadline 13/12](luong-review/deadline-13-12-luong.md)
+
+## Quyết định thay thế ngày 17/12
+
+FIX-01 cấp VT05 quyền cho cấp dưới VT02–VT04 cùng CN nghỉ việc. FIX-02 cấp quyền đọc theo đơn, phân công và giao dịch. C5 đã chốt hồ sơ khách dùng chung toàn hệ thống và tra cứu bằng SĐT đầy đủ. C6 đã chốt xác minh email trước khi liên kết duy nhất một hồ sơ offline khớp cả email và SĐT. Các trường hợp mâu thuẫn chuyển về quầy. Nhật ký khóa/mở vẫn PENDING. [Phạm vi và bàn giao](luong-review/deadline-13-12-luong.md)
+
+## Hoàn thiện phạm vi ngày 14/12, cập nhật 17/12
+
+Theo phân công mới hàng 21–24, giỏ và Mua ngay giữ quy tắc 48 giờ, đa chi nhánh và chi nhánh khách đã chọn. Goong REST V2 cấp tọa độ cho Haversine. Phí giao lấy DB, tính theo ceil(km), giới hạn kiểm trước làm tròn. PTG03 nhận tại cửa hàng miễn phí và lưu snapshot địa chỉ CN. Báo giá trong Session cho khách xác nhận trước khi ghi COD. Mỗi chi nhánh có transaction riêng, giữ tồn qua SP và xóa đúng phiên giỏ. Request lặp trả đơn đã commit. [Hợp đồng và nghiệm thu hiện tại](luong-review/deadline-14-12-luong.md)
+
+Mốc này thay thế điểm chờ adapter định vị và chính sách phí giao trong A2–A3/B1–B4 phía trên. Thanh toán online và quy tắc đối soát B5–B6 giữ phạm vi triển khai tiếp theo.

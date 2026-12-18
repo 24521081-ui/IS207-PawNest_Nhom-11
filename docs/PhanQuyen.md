@@ -1,5 +1,21 @@
 # Phân quyền PawNest
 
+Quyền POS, nhận trả khách lẻ, VT04 theo chi nhánh và hoàn demo theo [hợp đồng hiện hành](API.md#hợp-đồng-hiện-hành-pos-nhận-trả-hoàn-demo-và-báo-cáo). Các ma trận có ngày bên dưới giữ phạm vi tại mốc đã ghi.
+
+## F53 — Quyền đọc/in phiếu bán hàng sản phẩm
+
+Ba GET `danh-sach-phieu-ban-hang`, `dieu-kien-phieu-ban-hang`, `chi-tiet-phieu-ban-hang` trên don-hang.php và HTML `phieu-ban-hang`/`danh-sach-phieu-ban-hang` dùng cùng guard:
+
+| Vai trò | Phạm vi |
+|---|---|
+| VT01 | Ma_KH Session, chính chủ; không nhận quyền từ request, sai chủ 404. |
+| VT02, VT05 | CN Session; sai CN bản ghi 404, lọc CN khác 403. |
+| VT06 | Toàn hệ thống, có thể lọc CN. |
+| VT03, VT04 | API và HTML 403. |
+| Chưa đăng nhập/hết phiên | API và HTML 401, không có dữ liệu phiếu. |
+
+F53 A6 cho VT02 đọc mọi phiếu cùng CN, không dùng phân công tiếp nhận làm điều kiện quyền đọc. Quyền tiếp nhận/hủy/giao cũ không đổi. Mọi người đọc vẫn cần đơn hoàn tất, mốc nhận hợp lệ, đủ chứng từ xuất và thu đã xác minh. Điều kiện false trả 200; nội dung phiếu chưa đủ điều kiện trả 409. POS tiền mặt và POS/COD demo đọc được khi đủ chứng từ theo API hiện hành. COD thật thiếu xác minh tiếp tục BLOCKED. Không mở quyền ghi đơn/tồn/voucher/hóa đơn/thu/hoàn hoặc giá vốn. [15 quyết định, quyền và kiểm thử](integration/luong-review/F53_luong.md).
+
 Tên action trong các ma trận là tên chính thức. Backend kiểm quyền theo phiên và bản ghi, với CSRF cho request ghi. [Hợp đồng PHP của Core xác thực](API_Auth.md#hợp-đồng-php-của-core-xác-thực) · [Quy tắc danh tính và phiên](../.agents/skills/pawnest-development/references/authentication.md)
 
 ## Route và guard đang chạy
@@ -67,6 +83,7 @@ Actor cần hồ sơ `Ma_NV` hợp lệ. `VT05` cần chi nhánh trong danh tín
 | `doi-vai-tro` | Từ chối | Từ chối | Đổi giữa `VT02`–`VT04`, hoặc nâng nhân viên vận hành lên `VT05` khi tài khoản hoạt động, CN chưa có `VT05` và không còn công việc cần bàn giao |
 | `cap-nhat-trang-thai` | Từ chối | Khóa/mở `VT02`–`VT04` cùng CN | Khóa/mở `VT02`–`VT04` trên hệ thống |
 | `chuyen-chi-nhanh` | Từ chối | Từ chối | Chuyển `VT02`–`VT04` đang hoạt động giữa hai CN hoạt động khi không còn công việc mở |
+| `nghi-viec` | Từ chối | VT02–VT04 cùng CN đã bàn giao, hết việc mở | Ghi nhận nghỉ việc cho `VT02`–`VT05` khi xác nhận bàn giao và không còn việc mở. `VT05` phải có quản lý thay thế đủ điều kiện cùng CN trong giao dịch. |
 
 Khóa và đổi vai trò chặn công việc mở có liên kết trực tiếp trong lịch/phân công, lưu trú, phiếu kho, phụ thu, đơn/trả hàng hoặc giao dịch. Backend giữ nguyên lịch sử. Khóa/mở cần tài khoản cấp dưới trong phạm vi. Tự đổi trạng thái/quyền bị từ chối. Mở khóa yêu cầu nhân viên còn làm việc và CN hoạt động. Khi nâng lên `VT05`, giao dịch khóa chi nhánh và kiểm quản lý đã liên kết để tránh cấp trùng.
 
@@ -74,22 +91,26 @@ Credential stamp của `VT01` gồm hash mật khẩu và phiên bản tài kho�
 
 **Minh.** `timHoSoNhanVien($employeeId, true)` đọc hồ sơ nhân viên và cho phép khóa bằng PDO hiện có trong giao dịch. Dùng `Ma_NV`, `Ma_TK`, `Ma_CN`, `Ma_VT`, `Trang_Thai_Lam_Viec` và `Trang_Thai_Tai_Khoan` để xác thực actor/nhân viên được giao. Kiểm vai trò, cùng CN, trạng thái đang làm việc và tài khoản hoạt động theo Use Case kho, đặt lịch hoặc chăm sóc trước khi ghi. Kết quả thiếu/ngoài scope phải chặn nghiệp vụ. Giữ DTO cho consumer theo đúng mục đích, gồm các trường tối thiểu.
 
-GET `chi-tiet` trả CCCD/lương đúng phạm vi quản lý. Ghi CCCD chỉ khi tạo. Chỉ VT06 có quyền chỉnh lương. `them` có thể cấp thông tin một lần hoặc gửi link thiết lập qua Auth. Tất cả sáu vai trò dùng `thong-tin-ca-nhan`, `cap-nhat-ho-so` và `doi-mat-khau` cho chính mình. Audit và luồng ghi nghỉ việc vẫn chờ. VT06 thay quản lý, hạ quyền hoặc khóa quản lý cũ cùng giao dịch, và tiếp nhận lại hồ sơ nhân viên cũ. [Quyết định 15/12](integration/decisions-15-12-luong.md)
+GET `chi-tiet` trả CCCD/lương đúng phạm vi quản lý. Ghi CCCD chỉ khi tạo. Chỉ VT06 có quyền chỉnh lương. `them` có thể cấp thông tin một lần hoặc gửi link thiết lập qua Auth. Tất cả sáu vai trò dùng `thong-tin-ca-nhan`, `cap-nhat-ho-so` và `doi-mat-khau` cho chính mình. Nhật ký khóa/mở vẫn PENDING. VT06 thay quản lý, ghi nhận nghỉ việc và tiếp nhận lại hồ sơ nhân viên cũ. Nghỉ việc khóa tài khoản liên kết, thu hồi phiên và link reset đã phát hành, đồng thời giữ nguyên lịch sử nghiệp vụ. [Quyết định 15/12](integration/decisions-15-12-luong.md)
+
+## Quản lý danh sách và chi tiết tài khoản
+
+Chỉ VT06 có hồ sơ nhân viên được truy cập màn Tài khoản và hai action GET `danh-sach-tai-khoan`, `chi-tiet-tai-khoan`. Màn này mở hồ sơ nhân viên hoặc khách hàng để thực hiện thao tác ghi theo guard của phân hệ tương ứng. `VT05` giữ quyền quản lý cấp dưới hoặc khách có giao dịch tại CN qua các màn riêng. [Hợp đồng đọc tài khoản](API_Auth.md#đọc-tài-khoản-vận-hành)
 
 ## API đọc khách hàng trong vận hành
 
-Use Case **Xem danh sách tài khoản khách hàng** ghi rõ quyền đọc cho Tổng quản lý, Quản lý chi nhánh và Nhân viên lễ tân. `Khach_Hang` có `Ma_TK` nullable và không có `Ma_CN`. Hàng 12 của Excel giao đọc/sửa hồ sơ cho Backend nhưng chưa chốt actor và field được sửa. [Use Case tài khoản](https://docs.google.com/document/d/1TeFTUmbgsxrG9TEeA0dgSkL8Rvi-w2nq-oHBNCCg5R0/edit?tab=t.wr4c64i4sg8m)
+Use Case **Xem danh sách tài khoản khách hàng** ghi rõ quyền đọc cho Tổng quản lý, Quản lý chi nhánh và Nhân viên lễ tân. `Khach_Hang` có `Ma_TK` nullable và không có `Ma_CN`. Hàng 12 của Excel giao đọc/sửa hồ sơ cho Backend. Phạm vi và trường được phép sửa theo bảng dưới. [Use Case tài khoản](https://docs.google.com/document/d/1TeFTUmbgsxrG9TEeA0dgSkL8Rvi-w2nq-oHBNCCg5R0/edit?tab=t.wr4c64i4sg8m)
 
 | Action trong `/api/khach-hang.php` | VT01, VT03, VT04 | VT02 | VT05 | VT06 |
 |---|---|---|---|---|
-| `danh-sach`, `chi-tiet` | `403` | Tra cứu khách có đơn/lịch tại CN của phiên. DTO mã, tên, SĐT. | Đọc khách có đơn/lịch tại CN của phiên. Có email hồ sơ và thông tin liên kết `VT01`. | Đọc toàn hệ thống, gồm khách chưa có tài khoản hoặc chưa có giao dịch. Có email hồ sơ và thông tin liên kết `VT01`. |
+| `danh-sach`, `chi-tiet` | `403` | Tra cứu khách có đơn/lịch tại CN của phiên. DTO mã, tên, SĐT. | Đọc khách có đơn/lịch tại CN của phiên. Có email hồ sơ và thông tin liên kết `VT01`. | Đọc toàn hệ thống, gồm khách chưa có tài khoản hoặc chưa có giao dịch. Có email hồ sơ và thông tin liên kết `VT01`. Chi tiết có địa chỉ nhận hàng và thú cưng đang hoạt động. |
 | `them` | `403` | Tạo hồ sơ tại quầy | Tạo hồ sơ tại quầy | Tạo hồ sơ tại quầy |
 | `cap-nhat` | `403` | Khách có đơn/lịch thuộc CN | Khách có đơn/lịch thuộc CN | Toàn hệ thống |
 | `cap-nhat-trang-thai` | Từ chối | Từ chối | Theo CN có giao dịch, kiểm giao dịch mở của khách ở mọi CN | Toàn hệ thống, kiểm giao dịch mở của khách ở mọi CN |
 
-Backend dùng `yeuCauVaiTro()` và yêu cầu hồ sơ nhân viên, cùng CN không `null` cho vai trò giới hạn. `Ma_CN` trong query chỉ được dùng để thu hẹp danh sách. Điều kiện `EXISTS` trên `Don_Hang` hoặc `Dat_Lich` cùng `Ma_KH`/`Ma_CN` kiểm phạm vi trong chính truy vấn danh sách và chi tiết. Từ chối đoán mã khách ngoài CN bằng `404` khi gọi detail. Lễ tân không lọc theo liên kết tài khoản hoặc tìm theo email. [API khách hàng](API.md#quản-lý-khách-hàng-vận-hành)
+Backend dùng `yeuCauVaiTro()` và yêu cầu hồ sơ nhân viên, cùng CN không `null` cho vai trò giới hạn. `Ma_CN` trong query chỉ được dùng để thu hẹp danh sách. Điều kiện `EXISTS` trên `Don_Hang` hoặc `Dat_Lich` cùng `Ma_KH`/`Ma_CN` kiểm phạm vi trong chính truy vấn danh sách và chi tiết. Từ chối đoán mã khách ngoài CN bằng `404` khi gọi detail. Lễ tân không lọc theo liên kết hoặc trạng thái tài khoản, không tìm theo email. Chi tiết VT02/05 có thú cưng thuộc phạm vi CN. Sổ địa chỉ chỉ hiện cho VT06 ở màn quản lý. [API khách hàng](API.md#quản-lý-khách-hàng-vận-hành)
 
-Khách online chỉ được ghi địa chỉ hồ sơ và ghi chú qua API vận hành. Khóa/mở khách đã có API. Phần audit vẫn PENDING. Phạm vi khách chưa phát sinh giao dịch, liên kết hồ sơ và quyền đọc dữ liệu liên quan trong màn quản trị chờ `BE-AUTH-SCOPE`. [Quyết định 15/12](integration/decisions-15-12-luong.md)
+Khách online chỉ được ghi địa chỉ hồ sơ và ghi chú qua API vận hành. Khóa/mở khách đã có API. Phần audit vẫn PENDING. C5 cho phép tra cứu chính xác SĐT toàn hệ thống theo hạn mức. C6 dùng xác minh email cho duy nhất một hồ sơ offline khớp cả hai thông tin liên hệ. [Quyết định 15/12](integration/decisions-15-12-luong.md)
 
 ## API quản trị danh mục, sản phẩm và SKU
 
@@ -106,3 +127,46 @@ Use Case **Xóa sản phẩm** yêu cầu Tổng quản lý kiểm tồn, tham c
 ## Giỏ, đơn hàng, trả hàng và ảnh hồ sơ
 
 VT01 chỉ truy cập giỏ, đơn, ảnh thú cưng và sổ địa chỉ của chính mình. VT05 cùng CN và VT06 có thể duyệt yêu cầu trả toàn đơn. Duyệt phiếu chưa ghi nhận nhập lại hay hoàn tiền. Ảnh Catalog hợp lệ đọc công khai theo trạng thái sản phẩm/SKU. [Hợp đồng API](API.md#đơn-mua-hàng-và-trả-hàng)
+
+## Phạm vi dữ liệu ngày 17/12
+
+VT01 quản lý địa chỉ và thú cưng chính chủ. VT02/VT05 xem thú cưng của khách có giao dịch tại CN. VT03 chỉ đọc thú cưng của phân công đang phục vụ. VT04 chỉ xem địa chỉ đơn được giao. VT02/04 cần đúng Ma_NV_Ho_Tro và chi nhánh của đơn, VT05 cần cùng CN. VT06 xem toàn hệ thống theo nghiệp vụ. Các quyền đọc trên không cấp quyền sửa sổ địa chỉ hoặc thú cưng của khách.
+
+VT02/05/06 được tạo hồ sơ tại quầy và tra cứu bằng SĐT chính xác. Khách chưa phát sinh giao dịch cần sửa hồ sơ được chuyển VT06. Nghỉ việc chặn tự thao tác ở mọi vai trò. [API theo nghiệp vụ](API.md#tra-cứu-khách-và-dữ-liệu-phục-vụ-nghiệp-vụ-ngày-1712)
+
+## Đơn mua hàng ngày 15/12
+
+> Phần dưới giữ mốc 15/12. Từ F48–F50 ngày 18/12, VT06 được xác nhận giao ở action mới và xét trả toàn hệ thống; quyền hủy đơn VT06 vẫn PENDING. [Hợp đồng giao/trả](integration/luong-review/F48_F50_luong.md).
+
+| F48–F50 | VT01 | VT02 | VT04 | VT05 | VT06 |
+|---|---|---|---|---|---|
+| Giao danh sách/chi tiết/xác nhận trả trước | Theo dõi đơn mình, không xác nhận | CN và phân công hiện hành | Từ chối | Cùng CN | Hệ thống |
+| Gửi/xem/rút Chờ Duyệt | Chính chủ | Từ chối | Từ chối thao tác khách | Không thao tác thay khách | Không thao tác thay khách |
+| Xem yêu cầu và ảnh minh chứng | Chính chủ | Từ chối | Lịch sử Ma_NV_Nhan chính mình/CN | Cùng CN | Hệ thống |
+| Duyệt/từ chối | Từ chối | Từ chối | Từ chối | Cùng CN | Hệ thống |
+| Nhận trả/RETURN_IN/hoàn tiền/hoàn tất | Từ chối | Từ chối | BLOCKED phân công/contract | BLOCKED contract | BLOCKED contract |
+
+VT03 không có action giao/trả mới. Không cấp quyền giá vốn từ các quyền đọc này. Session quyết định actor/CN; Ma_NV_Ho_Tro vẫn là phân công đơn cũ, Ma_NV_Nhan chỉ chứng minh người đã nhận trước đó, không dùng như cơ chế phân công mới. Không ghi Ma_NV_Ho_Tro làm người xác nhận giao hàng. Actor xác nhận giao chưa có cột/audit riêng, phần này PARTIAL.
+
+VT01 xem, đối soát payOS và hủy đơn của chính mình. VT02 và VT05 xem, tiếp nhận và hủy trong chi nhánh theo Use Case hủy đơn. VT02 chỉ thao tác đơn chưa gán hoặc do mình phụ trách. VT05 đọc đơn toàn chi nhánh. VT03, VT04 và VT06 chưa được cấp các action mới vận hành trong đợt này. Quyền hủy toàn hệ thống VT06 giữ PENDING.
+
+Tiếp nhận chỉ từ Chờ Xử Lý, duy trì giữ tồn đã ghi, gán Ma_NV_Ho_Tro và chuyển Đang Chuẩn Bị. Hủy chặn đơn đã xuất hoặc đã hoàn thành. Webhook chỉ đổi dữ liệu sau chữ ký payOS và đối soát mã link, mã tham chiếu giao dịch và số tiền. [HTTP Contract](API.md#thanh-toán-payos-và-xử-lý-đơn-ngày-1512)
+
+## Kho và POS deadline 16/12
+
+Quyền mới chỉ áp dụng `/api/kho.php`, không tự mở rộng quyền tiếp nhận/hủy ở API 15/12. Lương được giao trực tiếp API/Controller/Model/Service và FE liên quan; Database/SQL/giá vốn do Minh quản lý.
+
+| Nghiệp vụ | VT01/khách vãng lai | VT02 | VT03 | VT04 | VT05 | VT06 |
+|---|---|---|---|---|---|---|
+| Tồn/sổ kho nội bộ | Từ chối | CN mình | CN mình | CN mình | CN mình | Toàn hệ thống |
+| Đọc/lập/sửa phiếu nhập, kiểm kê, hao hụt chưa chốt | Từ chối | Từ chối | Từ chối | CN mình | CN mình | Chọn CN |
+| Duyệt ba loại phiếu; từ chối hao hụt | Từ chối | Từ chối | Từ chối | Từ chối | CN mình | Toàn hệ thống |
+| Hủy nhập/kiểm kê Nháp | Từ chối | Từ chối | Từ chối | CN mình | CN mình | Toàn hệ thống |
+| Xem/bàn giao đơn xuất | Từ chối | Không có quyền API xuất mới | Từ chối | Đúng CN và Ma_NV_Ho_Tro | CN mình | Toàn hệ thống |
+| POS báo giá | Từ chối | CN mình | Từ chối | Từ chối | CN mình | Chọn CN |
+| Giá vốn qua API mới | Từ chối | Từ chối | Từ chối | Từ chối | Chưa mở | Chưa mở |
+| Chốt bán POS / giảm thủ công | Từ chối | BLOCKED / không được giảm | Từ chối | Từ chối | BLOCKED / PENDING | BLOCKED / PENDING |
+
+CN nhân viên lấy Session, query/body giả CN khác bị chặn; bản ghi cũng được kiểm theo CN thật. VT04 không tự nhận mọi đơn trong CN khi chưa được phân công. Ma_NV_Ho_Tro đang dùng cho người tiếp nhận, cần hợp đồng phân công kho riêng trước khi nới quyền. Đơn giá nhập trên phiếu không phải giá vốn bình quân. Chưa có trạng thái gửi duyệt/từ chối kiểm kê hoặc hủy hao hụt nên không mở quyền giả cho các action đó. [Hợp đồng và 56 quyết định](integration/luong-review/deadline-16-12-luong.md).
+
+Sau Final Fix, VT05 dùng `branch-kho`, `quan-ly-don-mua` và `quan-ly-chi-tiet-don-mua&id=...`. `branch-dashboard&view=inventory`/`branch-orders` redirect sau guard; không cấp quyền từ query. Menu active/tiêu đề theo màn thật, tổng quan lấy phần kho từ API cùng CN Session. Preview giữ dữ liệu mẫu. LR-01 không mở role: đủ tiền xác minh và hoàn riêng phần dư được tiếp tục, còn hoàn do hủy/ý định hủy/thiếu tiền/legacy chưa phân loại vẫn chặn. VT06 không tự có quyền hủy đơn qua API VT02/VT05; quyền xem tồn không mở giá vốn. [Final Fix](integration/luong-review/luong-final-fix.md).

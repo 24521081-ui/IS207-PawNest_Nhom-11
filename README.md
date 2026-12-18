@@ -103,7 +103,7 @@ Bên cạnh phía khách hàng, hệ thống dự kiến có khu vực dành cho
    }
    ```
 
-4. Chạy `php -S localhost:8000 -t public` từ gốc dự án, mở [PawNest local](http://localhost:8000). Các URL API cũ mà giao diện còn gọi có file chuyển tiếp trong `public/api`. Để tạo tài khoản thử với trường xác nhận bắt buộc, dùng request đăng ký trong tài liệu API xác thực bên dưới, sau đó đăng nhập từ trang web. Thư mục `session.save_path` trong PHP cần có quyền ghi.
+4. Kiểm [runtime theo tính năng](#yêu-cầu-runtime-theo-tính-năng), chạy `php -S localhost:8000 -t public` từ gốc dự án, mở [PawNest local](http://localhost:8000). Dùng endpoint tiếng Việt trong [API](docs/API.md). Để tạo tài khoản thử với trường xác nhận bắt buộc, dùng request đăng ký trong tài liệu API xác thực bên dưới, sau đó đăng nhập từ trang web. Thư mục `session.save_path` trong PHP cần có quyền ghi.
 
 Trên database thử mới tạo, nhóm có thể nạp [dữ liệu mẫu v3](database/08_Sample_Data_v3.sql) một lần. Hợp đồng tám action Auth và cách kiểm tra tài khoản bằng Workbench có trong [bàn giao xác thực](docs/API_Auth.md).
 
@@ -111,7 +111,36 @@ Quên mật khẩu dùng HMAC-SHA256 và PHPMailer qua SMTP STARTTLS. Chạy `co
 
 Trên Windows có thể chạy `run.bat` tại gốc repository. Script dùng `C:\xampp\php\php.exe` nếu có, nếu không sẽ tìm `php.exe` trong PATH; MySQL vẫn phải được cài, chạy và cấu hình riêng theo bước 2–3. Script cấp thư mục session có quyền ghi trong `%TEMP%` và phục vụ `public` tại cổng 8000. Trên hệ điều hành khác dùng lệnh PHP ở bước 4.
 
-Backend dùng 14 endpoint và 103 action tiếng Việt. Xem [hợp đồng API](docs/API.md) và [bảng chuyển đổi sau merge](docs/integration/luong-review/backend-vietnamese-naming-post-merge.md) để cập nhật Postman hoặc client cũ. Chạy local bằng `run.bat` hoặc `php -S localhost:8000 -t public`. Nhánh tích hợp có `composer.json` và `composer.lock`. Luồng gửi email nạp `vendor/autoload.php` khi cần. Xem [kiểm thử sau merge](docs/integration/backend-post-merge-review.md) và kết quả từng nhóm trước merge trong `docs/testing/`.
+Backend hiện có **20 entry PHP** trong `public/api/` (13 Lương, 7 Minh), gồm `kho.php`, `thanh-toan.php` và `bao-cao.php`. Số 14 endpoint/103 action là mốc refactor lịch sử. [Kiểm kê entry](docs/integration/luong-review/luong-final-fix.md#kiểm-kê-entry-api) · [Hợp đồng API](docs/API.md) · [Đối chiếu tên sau merge](docs/integration/luong-review/backend-vietnamese-naming-post-merge.md). Kho dùng `phan_he` cùng action, không đếm mỗi phân hệ thành endpoint mới. POS hỗ trợ tiền mặt và QR demo; giảm thủ công tiếp tục PENDING. Hợp đồng nhận trả và hoàn demo theo API hiện hành.
+
+### Yêu cầu runtime theo tính năng
+
+| Phạm vi | Điều kiện |
+|---|---|
+| Cơ bản | PHP `^8.2` (8.x), MySQL 8.4/schema-routine V3 chính thức; PDO/pdo_mysql, session, mbstring; document root `public/`. |
+| Composer/vendor | Composer 2, `composer install` theo lockfile, `composer check-platform-reqs`. Root yêu cầu openssl; lockfile còn yêu cầu iconv, ctype, filter, hash, json. PHPMailer và BaconQrCode đã khóa; không chạy update khi cài máy mới. |
+| Upload | fileinfo, GD hỗ trợ JPEG/PNG/WebP; `file_uploads=On`, `upload_max_filesize>=5M`, `post_max_size` lớn hơn upload tối đa để đủ multipart, ví dụ `6M`/`8M`. Thiếu module trả 503 ở upload, không chặn toàn bộ Auth. |
+| Goong | cURL, CA hợp lệ và khóa REST local khi cần định vị/phí giao. Kiểm extension không phải nghiệm thu nhà cung cấp thật. |
+| Thanh toán demo | QR demo dùng BaconQrCode. Cấu hình DB thử biệt lập và danh sách khách demo theo [API](docs/API.md). Kênh payOS đã ngừng gọi mạng. |
+| SMTP/reset | PHPMailer, openssl/CA cho STARTTLS, relay và khóa HMAC local; session/quota ngoài public có quyền ghi. |
+
+Composer platform không kiểm GD/fileinfo tùy tính năng, giới hạn HTTP hay quyền thư mục. [Script kiểm môi trường](scripts/kiem-tra-moi-truong.php) chỉ đọc extension/quyền đường dẫn, không đọc credential hoặc kết nối DB:
+
+```powershell
+php -v
+php --ini
+php -m
+composer install
+composer check-platform-reqs
+php scripts/kiem-tra-moi-truong.php
+php -d extension=gd -d upload_max_filesize=6M -d post_max_size=8M scripts/kiem-tra-moi-truong.php --upload --goong --demo --mail
+```
+
+Chỉ dùng `-d extension=gd` nếu GD chưa được nạp và máy có module đó. Khi triển khai, bật module bằng php.ini của đúng SAPI. Linux dùng cùng lệnh kiểm, ví dụ `php -d upload_max_filesize=6M -d post_max_size=8M scripts/kiem-tra-moi-truong.php --upload`; cài/bật module của đúng bản PHP trước. Runtime Windows đã thử; Linux **NOT TESTED**.
+
+Tạo thư mục ngoài `public/`, chỉ tài khoản chạy PHP được ghi: ảnh `PAWNEST_UPLOAD_DIR` (mặc định `var/anh`), session `session.save_path`, quota `PAWNEST_RESET_RATE_DIR` (mặc định thư mục tạm riêng của app). Đặt biến quota/reset nếu muốn script kiểm đúng đường tùy biến. Kiểm dung lượng trống/quota và quyền của tài khoản web server; script chỉ đọc quyền CLI, không chứng nhận quyền Apache/FPM hoặc dung lượng cho mọi lần tải. Giới hạn body proxy/Apache/FPM cũng phải đủ multipart. Dùng root `public`, không phục vụ Config/vendor/var.
+
+Chỉ copy các file `Config/{database,mail,goong}.example.php` sang tên `.local.php` tương ứng nếu chưa có; không ghi đè bản hiện có. Tự điền credential trên máy. Kiểm tên bằng `git check-ignore Config/database.local.php Config/mail.local.php Config/goong.local.php Config/payos.local.php` và `git ls-files 'Config/*local*'` (track phải rỗng). Không in nội dung local hoặc biến bí mật. Gmail/Goong thật **NOT TESTED**, không tự gửi mail, giao dịch tiền thật hoặc mở webhook công khai để kiểm môi trường.
 
 <a id="phat-trien-nhom"></a>
 
