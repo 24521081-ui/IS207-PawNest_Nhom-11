@@ -101,14 +101,36 @@ function docDanhSachVanHanh(PDO $db, string $screen, ?string $branch, ?string $s
     return ['fields'=>$cacTruong, 'columns'=>array_keys($cacCot), 'filters'=>$boLoc, 'rows'=>$cacDong];
 }
 
+/** Thú đã có dịch vụ tại chi nhánh của nhân viên; không mở hồ sơ ngoài phạm vi lịch đặt. */
+function docThuCungDichVuTaiChiNhanh(PDO $db,string $customerId,string $branch):array
+{
+    $q=$db->prepare("SELECT t.Ma_TC,t.Ten_TC,t.Loai,t.Giong,t.Can_Nang_Kg,t.Ghi_Chu_Suc_Khoe FROM Thu_Cung t WHERE t.Ma_KH=? AND (
+        EXISTS(SELECT 1 FROM CT_Dat_DV s JOIN Dat_Lich d USING(Ma_DL) WHERE s.Ma_TC=t.Ma_TC AND d.Ma_KH=t.Ma_KH AND d.Ma_CN=?)
+        OR EXISTS(SELECT 1 FROM CT_TC_Dat_Phong x JOIN CT_Dat_Phong r USING(Ma_CT_DP) JOIN Dat_Lich d USING(Ma_DL) WHERE x.Ma_TC=t.Ma_TC AND d.Ma_KH=t.Ma_KH AND d.Ma_CN=?))
+        ORDER BY t.Ten_TC,t.Ma_TC");
+    $q->execute([$customerId,$branch,$branch]);
+    return $q->fetchAll(PDO::FETCH_ASSOC);
+}
+
 function docChiTietKhachHangVanHanh(string $customerId): ?array
 {
+    $actor = yeuCauVaiTroNhanVien(['VT02', 'VT05', 'VT06']);
+    $db = database();
     try {
-        return xuLyYeuCauKhachHang('chi-tiet', ['id' => $customerId]);
+        $khach = xuLyYeuCauKhachHang('chi-tiet', ['id' => $customerId]);
     } catch (LoiXacThuc $e) {
         if (in_array($e->getCode(), [400, 404], true)) return null;
         throw $e;
     }
+    if ($actor['Ma_VT'] !== 'VT06') {
+        $branch=$actor['Ma_CN'];
+        $q=$db->prepare("SELECT Ma_DL,Trang_Thai,Ngay_Tao FROM Dat_Lich WHERE Ma_KH=? AND Ma_CN=? ORDER BY Ngay_Tao DESC,Ma_DL DESC LIMIT 20");
+        $q->execute([$customerId,$branch]);
+        return $khach + ['directory'=>array_intersect_key($khach,array_flip(['Ma_KH','SDT','Email'])),
+            'pets'=>docThuCungDichVuTaiChiNhanh($db,$customerId,$branch),'bookings'=>$q->fetchAll(PDO::FETCH_ASSOC)];
+    }
+
+    return $khach;
 }
 
 function docDanhSachQuanLyLuong(string $man, array $query = []): array
@@ -185,6 +207,7 @@ function docDanhSachQuanLyLuong(string $man, array $query = []): array
     if (isset($fields['account'])) {
         $fields['account']['options'] = ['linked' => 'Đã liên kết', 'unlinked' => 'Tại quầy'];
     }
+    if($man==='khach-hang'&&in_array($danhTinh['Ma_VT'],['VT02','VT05'],true))$fields['pets']=['label'=>'Thú từng đến chi nhánh','type'=>'text','options'=>[]];
     foreach ($cacDong as $dong) {
         $row = ['id' => $dong[$ma]];
         if (isset($fields['account'])) $dong['Lien_Ket'] = isset($dong['Ma_TK']) ? 'linked' : 'unlinked';
@@ -193,6 +216,10 @@ function docDanhSachQuanLyLuong(string $man, array $query = []): array
             if (!$phanTrangMayChu && in_array($khoa, $boLoc, true) && $row[$khoa] !== null) {
                 $fields[$khoa]['options'][$row[$khoa]] = $row[$khoa];
             }
+        }
+        if ($man === 'khach-hang') {
+            $row['linked'] = isset($dong['Ma_TK']);
+            if(isset($fields['pets']))$row['pets']=implode(', ',array_map(static fn($p)=>$p['Ten_TC'].' ('.$p['Ma_TC'].')',docThuCungDichVuTaiChiNhanh(database(),$row['id'],$danhTinh['Ma_CN'])));
         }
         $rows[] = $row;
     }

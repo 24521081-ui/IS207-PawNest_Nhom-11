@@ -1,6 +1,34 @@
-<section class="panel" id="stay-section" hidden>
-    <h2><span class="booking-step">4</span>Chọn ngày và phòng lưu trú</h2>
-    <div class="two"><label class="field">Ngày nhận phòng<input type="date" id="booking-checkin"></label><label class="field">Ngày trả phòng<input type="date" id="booking-checkout"></label></div>
-    <p class="error" id="stay-error" hidden>Ngày trả phải sau ngày nhận, tối thiểu một đêm.</p>
-    <p class="hint" id="room-hint"></p><div class="choice-grid" id="booking-rooms"></div><div id="room-empty"></div>
+<div id="stay-recovery" role="status" hidden>
+    <p id="stay-receipt"></p>
+    <p id="stay-send-error" role="alert"></p>
+    <button type="button" class="btn" id="stay-retry">Kiểm tra kết quả gửi</button>
+</div>
+<section class="panel booking-stay-panel" id="stay-section" hidden>
+    <h2><span class="booking-step">4</span>Thời gian lưu trú</h2>
+    <span id="stay-title" hidden></span>
+    <div class="booking-dates">
+    <fieldset><legend>Nhận phòng</legend><div class="booking-date-time"><label class="field">Ngày<input type="date" id="stay-start-date"></label><label class="field">Giờ (24h)<input type="text" inputmode="numeric" autocomplete="off" id="stay-start-time" placeholder="HH:MM" pattern="([01][0-9]|2[0-3]):[0-5][0-9]" maxlength="5"></label></div></fieldset>
+    <fieldset><legend>Trả phòng</legend><div class="booking-date-time"><label class="field">Ngày<input type="date" id="stay-end-date"></label><label class="field">Giờ (24h)<input type="text" inputmode="numeric" autocomplete="off" id="stay-end-time" placeholder="HH:MM" pattern="([01][0-9]|2[0-3]):[0-5][0-9]" maxlength="5"></label></div></fieldset>
+    <datalist id="stay-clock">
+        <?php for ($minute=0; $minute<1440; $minute+=30): ?>
+            <option value="<?= sprintf('%02d:%02d', intdiv($minute,60), $minute%60) ?>"></option>
+        <?php endfor; ?>
+    </datalist>
+    <input type="hidden" id="stay-start"><input type="hidden" id="stay-end">
+    </div>
+    <button type="button" class="link" id="stay-load" hidden>Thử lại</button>
+    <p id="stay-status" role="status" aria-live="polite"></p>
+    <p id="stay-error" role="alert"></p>
+    <div id="stay-room-stage" hidden><h2><span class="booking-step">5</span>Chọn phòng</h2>
+    <div id="stay-allocation-progress"></div>
+    <div id="stay-types" class="booking-room-types"></div>
+    <div id="stay-room-editor" hidden></div>
+    <p id="stay-unassigned"></p>
+    <div class="booking-cart-heading" id="stay-cart-heading" hidden><h3>Phòng của các bé</h3></div><div id="stay-groups"></div>
+    <button type="button" class="btn" id="stay-preview" disabled hidden>Tính chi phí lưu trú</button>
+    <div id="stay-quote"></div>
+    </div>
+    <label id="stay-accept-row" hidden><input type="checkbox" id="stay-accept"> Tôi xác nhận phòng, thời gian và chi phí của phương án hiện tại.</label>
+    <button type="button" class="btn" id="stay-confirm" disabled hidden>Xác nhận và đặt cọc</button>
+    <p id="stay-send-notice" class="hint" hidden></p>
 </section>

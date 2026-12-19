@@ -20,6 +20,8 @@ try {
         'van-hanh-chi-tiet' => ['GET', 'Đã tải chi tiết đơn tại chi nhánh.'],
         'van-hanh-huy' => ['POST', 'Đã hủy đơn.'],
         'tiep-nhan' => ['POST', 'Đã tiếp nhận đơn.'],
+        'danh-sach-van-hanh' => ['GET', 'Đã tải đơn hàng vận hành.'],
+        'chi-tiet-van-hanh' => ['GET', 'Đã tải đơn hàng vận hành.'],
         'dat-don' => ['POST', 'Đã xử lý yêu cầu theo từng chi nhánh.'],
         'huy-don' => ['POST', 'Đã hủy đơn.'],
         'yeu-cau-tra-hang' => ['POST', 'Đã gửi yêu cầu trả hàng.'],

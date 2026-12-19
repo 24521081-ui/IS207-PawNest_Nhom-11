@@ -84,6 +84,8 @@ Session: VT01 chính chủ, VT02/VT05 cùng CN, VT06 hệ thống; VT03/VT04 t�
 
 LR-01 phần thừa đã xác minh được trình bày riêng. Hoàn trả đúng nguồn không sửa tổng bán gốc; `Đã Hoàn Tiền` có mốc xác nhận và `Cần Hoàn Tiền` tách riêng. POS/COD thiếu chứng cứ thanh toán hoặc thực xuất vẫn BLOCKED, chi tiết 409. 400 input, 401 hết phiên, 403 role/filter CN, 404 sai chủ/CN, 405 method (`Allow: GET`), 500 lỗi đã ẩn chi tiết. Không gọi lập hóa đơn, xuất/giữ tồn, dùng voucher hoặc thu/hoàn tiền khi xem/in. [Hợp đồng F53 hiện hành](#f53-f58f60).
 
+Đợt Service Lifecycle 18/12/2026 bổ sung [`api/dich-vu-dat-lich.php`](integration/service-lifecycle.md): lịch sử, scope các vai trò, tiếp nhận/phân công/chăm sóc, voucher, phụ thu, hóa đơn, thanh toán thử phần còn lại, bàn giao và vệ sinh phòng. Các action booking/cọc tại `api/dat-lich.php` được giữ lại.
+
 - **15/12/2026.** Mốc refactor có 14 endpoint và 103 action tiếng Việt. Đợt triển khai quyết định sau đó bổ sung hợp đồng ghi trong tài liệu này. Tên endpoint và action đã loại bỏ tiếp tục trả lỗi. Chạy local bằng `php -S localhost:8000 -t public`. [Danh mục endpoint và đối chiếu tên cũ](integration/luong-review/backend-vietnamese-naming-post-merge.md).
 - **Sau F58–F60.** Có **20 file entry PHP** trong `public/api/`, gồm 7 của Minh và 13 của Lương. Mốc Final Fix có 19 entry, nay bổ sung `bao-cao.php`. Các action kho dùng thêm `phan_he`. [Danh mục API](#điểm-đọc-hợp-đồng) · [Runtime](../README.md#yêu-cầu-runtime-theo-tính-năng).
 - 49 operation của Minh theo [API Contract 2.0](backend/ActionNaming-v2.md). Bảng xuất phát của 54 action Lương nằm ở [bàn giao trước hợp nhất](integration/luong-naming-refactor.md).

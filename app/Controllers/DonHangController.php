@@ -22,6 +22,19 @@ function xuLyDonHang(string $hanhDong, array $query, array $body): array
     if (in_array($hanhDong, ['van-hanh-danh-sach','van-hanh-chi-tiet','tiep-nhan','van-hanh-huy'], true)) {
         return xuLyDonVanHanh($hanhDong, $query, $body);
     }
+    if (in_array($hanhDong,['danh-sach-van-hanh','chi-tiet-van-hanh'],true)) {
+        $actor=yeuCauVaiTroNhanVien(['VT02','VT05','VT06']);
+        $branch=$actor['Ma_VT']==='VT06'?null:($actor['Ma_CN']??throw new LoiXacThuc('Thiếu chi nhánh.',403));
+        if($hanhDong==='chi-tiet-van-hanh'){
+            if(array_diff(array_keys($query),['action','id']))throw new LoiXacThuc('Bộ lọc không hợp lệ.',400);
+            return docDonHangVanHanh(database(),$branch,docMaDanhMucHoacSanPham($query['id']??null,'id'));
+        }
+        if(array_diff(array_keys($query),['action','page','q','trang_thai','nhom']))throw new LoiXacThuc('Bộ lọc không hợp lệ.',400);
+        $page=filter_var($query['page']??1,FILTER_VALIDATE_INT,['options'=>['min_range'=>1,'max_range'=>10000]]);
+        $q=$query['q']??'';$status=$query['trang_thai']??'';$group=$query['nhom']??'';
+        if(!$page||!is_string($q)||mb_strlen($q)>100||!in_array($status,['','Chờ Thanh Toán','Chờ Xử Lý','Đang Chuẩn Bị','Đang Giao','Hoàn Thành','Đã Hủy'],true)||!in_array($group,['','dang-xu-ly'],true))throw new LoiXacThuc('Bộ lọc không hợp lệ.',400);
+        return danhSachDonHangVanHanh(database(),$branch,$page,trim($q),$status,$group);
+    }
     $khach = danhTinhKhachMuaHang();
     $pdo = database();
     if ($hanhDong === 'danh-sach') {
@@ -79,7 +92,11 @@ function docBoLocDonHang(array $query): array
         || ($trangThai !== '' && !in_array($trangThai, TRANG_THAI_DON_HANG, true))) {
         throw new LoiXacThuc('Từ khóa hoặc trạng thái lọc không hợp lệ.', 400);
     }
-    return ['tu_khoa' => trim($tuKhoa), 'trang_thai' => $trangThai];
+    $nhom = $query['nhom'] ?? '';
+    if (!in_array($nhom, ['', 'dang-xu-ly'], true)) {
+        throw new LoiXacThuc('Nhóm đơn hàng không hợp lệ.', 400);
+    }
+    return ['tu_khoa' => trim($tuKhoa), 'trang_thai' => $trangThai, 'nhom' => $nhom];
 }
 
 function duLieuChiTietDonHang(PDO $pdo, array $don): array

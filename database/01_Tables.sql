@@ -24,6 +24,7 @@
 -- 19. CT_Dat_DV
 -- 20. Phu_Thu_Dat_Lich
 -- 21. PC_DV
+-- Phân công lưu trú: PC_Luu_Tru (4 cột được duyệt)
 -- 22. Nhat_Ky_Luu_Tru
 -- 23. Danh_Muc_San_Pham
 -- 24. San_Pham
@@ -351,7 +352,7 @@ CREATE TABLE CT_Dat_Phong (
     Nhan_Phong_Thuc_Te DATETIME,
     Tra_Phong_Thuc_Te DATETIME,
     Don_Gia_Khi_Dat DECIMAL(15,2) NOT NULL,
-    Ma_BG VARCHAR(20) NOT NULL,
+    Ma_BG VARCHAR(20) NULL,
     So_Gio_Goi_Khi_Dat INT UNSIGNED NOT NULL,
     So_Phut_Ngoai_Goi INT UNSIGNED NOT NULL DEFAULT 0,
     FOREIGN KEY (Ma_BG) REFERENCES Bang_Gia_Luu_Tru(Ma_BG),
@@ -369,6 +370,19 @@ CREATE TABLE CT_Dat_Phong (
     CHECK (Tra_Phong_Du_Kien > Nhan_Phong_Du_Kien AND Don_Gia_Khi_Dat >= 0),
     CHECK (So_Luong_Tinh_Gia > 0 AND Gia_Gio_Khi_Dat >= 0 AND So_Gio_Goi_Khi_Dat > 0),
     CHECK (Tra_Phong_Thuc_Te IS NULL OR (Nhan_Phong_Thuc_Te IS NOT NULL AND Tra_Phong_Thuc_Te >= Nhan_Phong_Thuc_Te))
+) ENGINE=InnoDB;
+
+-- F26: chi tiết gói giá đã chốt, một parent cho mỗi phòng.
+CREATE TABLE CT_Goi_Gia_Dat_Phong (
+    Ma_CT_DP VARCHAR(20) NOT NULL,
+    Ma_BG VARCHAR(20) NOT NULL,
+    So_Luong INT UNSIGNED NOT NULL,
+    Don_Gia_Khi_Dat DECIMAL(15,2) NOT NULL,
+    PRIMARY KEY (Ma_CT_DP,Ma_BG),
+    INDEX idx_ct_goi_gia_ma_bg (Ma_BG),
+    CONSTRAINT fk_ct_goi_gia_phong FOREIGN KEY (Ma_CT_DP) REFERENCES CT_Dat_Phong(Ma_CT_DP),
+    CONSTRAINT fk_ct_goi_gia_bang_gia FOREIGN KEY (Ma_BG) REFERENCES Bang_Gia_Luu_Tru(Ma_BG),
+    CHECK (So_Luong>0 AND Don_Gia_Khi_Dat>0)
 ) ENGINE=InnoDB;
 
 -- =========================================================
@@ -450,6 +464,21 @@ CREATE TABLE PC_DV (
     FOREIGN KEY (Ma_NV_Giao) REFERENCES Nhan_Vien(Ma_NV),
     FOREIGN KEY (Ma_NV_Thuc_Hien) REFERENCES Nhan_Vien(Ma_NV)
 ) ENGINE=InnoDB;
+
+-- =========================================================
+-- Phân công lưu trú đã duyệt; không backfill lịch sử.
+CREATE TABLE PC_Luu_Tru (
+    Ma_CT_DP VARCHAR(20) NOT NULL,
+    Ma_NV_Giao VARCHAR(20) NOT NULL,
+    Ma_NV_Thuc_Hien VARCHAR(20) NOT NULL,
+    Thoi_Diem_Giao DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (Ma_CT_DP),
+    INDEX idx_pc_luu_tru_nguoi_giao (Ma_NV_Giao),
+    INDEX idx_pc_luu_tru_nguoi_nhan (Ma_NV_Thuc_Hien),
+    CONSTRAINT fk_pc_luu_tru_phong FOREIGN KEY (Ma_CT_DP) REFERENCES CT_Dat_Phong(Ma_CT_DP),
+    CONSTRAINT fk_pc_luu_tru_nguoi_giao FOREIGN KEY (Ma_NV_Giao) REFERENCES Nhan_Vien(Ma_NV),
+    CONSTRAINT fk_pc_luu_tru_nguoi_nhan FOREIGN KEY (Ma_NV_Thuc_Hien) REFERENCES Nhan_Vien(Ma_NV)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- =========================================================
 -- 22. Nhat_Ky_Luu_Tru

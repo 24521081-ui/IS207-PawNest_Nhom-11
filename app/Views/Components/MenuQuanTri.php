@@ -1,6 +1,6 @@
 <?php
 $menusByRole = [
- 'VT03'=>[['Lịch được phân công','▦','care-assignments'],['Vệ sinh phòng','◌','care-rooms']],
+ 'VT03'=>[['Tổng quan','⌂','care-dashboard'],['Công việc của tôi','▦','care-assignments'],['Grooming','✦','care-services'],['Lưu trú','⌂','care-stays'],['Vệ sinh phòng','◌','care-rooms']],
 'VT04'=>[['Tồn kho chi nhánh','▤','warehouse-inventory'],['Phiếu nhập kho','＋','warehouse-inbound'],['Phiếu xuất kho','−','warehouse-outbound'],['Kiểm kê','☷','warehouse-stocktake'],['Biến động kho','↕','warehouse-movements'],['Xử lý đơn','▧','warehouse-orders']],
 ];
 $dash = $previewDashboards;

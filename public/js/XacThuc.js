@@ -218,11 +218,13 @@ function accountMenu() {
     const div = document.createElement('div');
     div.className = 'account-pop';
     const links = source.role === 'VT01'
-        ? `<a href="${P.url('tai-khoan')}">${icon('user')} Tài khoản của tôi</a><a href="${P.url('tai-khoan-lich-dat')}">Lịch đặt của tôi</a>`
+        ? `<a href="${P.url('tai-khoan')}">${icon('user')} Tài khoản của tôi</a><a href="${P.url('tai-khoan-lich-dat')}">Lịch đặt của tôi</a><a id="customer-notice-link" href="${P.url('tai-khoan')}#overview-notifications">Thông báo <span>…</span></a>`
         : ['VT02', 'VT03', 'VT04', 'VT05', 'VT06'].includes(source.role)
             ? `<a href="${P.url('khu-nhan-vien')}">${icon('user')} Khu nhân viên</a>` : '';
     div.innerHTML = links + '<button type="button" onclick="logout()">Đăng xuất</button>';
     $('#header').appendChild(div);
+    const noticeLink=div.querySelector('#customer-notice-link span');
+    if(noticeLink)P.api('api/dich-vu-dat-lich.php?action=tong-quan').then(({data})=>{noticeLink.textContent=data.Chua_Doc;}).catch(()=>{noticeLink.textContent='—';});
 }
 
 async function logout() {

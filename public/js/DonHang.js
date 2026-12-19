@@ -19,10 +19,10 @@ async function showCustomerOrders() {
             if (cancel || returnAll) addOrderAction(data.Ma_DH, cancel);
             return;
         }
-        const { data } = await P.api('api/don-hang.php?' + new URLSearchParams({ action: 'danh-sach', page: orderParams.get('page') || '1' }));
+        const { data } = await P.api('api/don-hang.php?' + new URLSearchParams({ action: 'danh-sach', page: orderParams.get('page') || '1', nhom:orderParams.get('nhom') || '' }));
         orderView.innerHTML = data.items.length ? data.items.map(item => `<article class="panel"><div class="row">
-            <h3><a href="${esc(P.url('tai-khoan-chi-tiet-don-hang', { id: item.Ma_DH }))}">${esc(item.Ma_DH)}</a></h3>
-            <b>${money(item.Tong_Tien)}</b></div><p>${esc(item.Ma_CN)} · ${esc(item.Trang_Thai)} · ${esc(item.Ngay_Tao)}</p></article>`).join('')
+            <h3><a href="${esc(P.url('tai-khoan-chi-tiet-don-hang', { id: item.Ma_DH }))}">${P.serviceCode(item.Ma_DH)}</a></h3>
+            <b>${money(item.Tong_Tien)}</b></div><p>${esc(item.Ma_CN)} · ${esc(item.Trang_Thai)} · ${P.serviceTime(item.Ngay_Tao)}</p></article>`).join('')
             : empty('Bạn chưa có đơn hàng');
         const controls = document.createElement('div');
         controls.className = 'button-row';
@@ -30,10 +30,11 @@ async function showCustomerOrders() {
             if (!visible) continue;
             const link = document.createElement('a');
             link.className = 'btn outline';
-            link.href = P.url('tai-khoan-don-hang', { page });
+            link.href = P.url('tai-khoan-don-hang', { page, ...(orderParams.has('nhom') ? {nhom:orderParams.get('nhom')} : {}) });
             link.textContent = label;
             controls.append(link);
         }
+        orderView.prepend(Object.assign(document.createElement('div'),{innerHTML:`<div class="button-row"><a class="btn outline sm" href="${P.url('tai-khoan-don-hang')}">Tất cả đơn</a><a class="btn outline sm" href="${P.url('tai-khoan-don-hang',{nhom:'dang-xu-ly'})}">Đang xử lý</a></div>`}));
         orderView.append(controls);
     } catch (error) {
         orderView.textContent = error.message;

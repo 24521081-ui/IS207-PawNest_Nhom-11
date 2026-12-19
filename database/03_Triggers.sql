@@ -70,6 +70,12 @@ DROP TRIGGER IF EXISTS trg_phong_bu;
 DROP TRIGGER IF EXISTS trg_ct_tra_hang_bi;
 DROP TRIGGER IF EXISTS trg_ct_tra_hang_bu;
 
+DROP TRIGGER IF EXISTS trg_ct_goi_gia_dp_bi;
+DROP TRIGGER IF EXISTS trg_ct_goi_gia_dp_ai;
+DROP TRIGGER IF EXISTS trg_ct_goi_gia_dp_bu;
+DROP TRIGGER IF EXISTS trg_ct_goi_gia_dp_bd;
+DROP TRIGGER IF EXISTS trg_bang_gia_goi_dp_bu;
+
 DELIMITER $$
 
 -- =========================================================
@@ -78,55 +84,66 @@ DELIMITER $$
 
 -- 01. trg_ct_dat_phong_bi
 -- Kiểm tra chi nhánh, gói giá, trạng thái phòng và thời điểm thực tế.
-CREATE TRIGGER trg_ct_dat_phong_bi
-BEFORE INSERT ON CT_Dat_Phong
-FOR EACH ROW
+CREATE TRIGGER trg_ct_dat_phong_bi BEFORE INSERT ON CT_Dat_Phong FOR EACH ROW
 BEGIN
-    IF NOT EXISTS (SELECT 1 FROM Phong p JOIN Dat_Lich d ON d.Ma_CN = p.Ma_CN WHERE p.Ma_Phong = NEW.Ma_Phong AND d.Ma_DL = NEW.Ma_DL) THEN
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Phòng không thuộc chi nhánh đặt lịch';
+    IF NOT EXISTS (SELECT 1 FROM Phong p JOIN Dat_Lich d ON d.Ma_CN=p.Ma_CN WHERE p.Ma_Phong=NEW.Ma_Phong AND d.Ma_DL=NEW.Ma_DL) THEN
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Phòng không thuộc chi nhánh đặt lịch';
     END IF;
-    IF NOT EXISTS (SELECT 1 FROM Phong p JOIN Bang_Gia_Luu_Tru g ON g.Ma_Loai_Phong = p.Ma_Loai_Phong WHERE p.Ma_Phong = NEW.Ma_Phong AND g.Ma_BG = NEW.Ma_BG) THEN
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Gói giá không phù hợp loại phòng';
+    IF NEW.Ma_BG IS NOT NULL THEN
+        IF NOT EXISTS (SELECT 1 FROM Phong p JOIN Bang_Gia_Luu_Tru g ON g.Ma_Loai_Phong=p.Ma_Loai_Phong WHERE p.Ma_Phong=NEW.Ma_Phong AND g.Ma_BG=NEW.Ma_BG) THEN
+            SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Gói giá không phù hợp loại phòng';
+        END IF;
+    ELSEIF NEW.So_Luong_Tinh_Gia<>1 OR NEW.Gia_Gio_Khi_Dat<>0 OR NEW.So_Phut_Ngoai_Goi<>0 THEN
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Combo dùng một lượt phòng và dòng gói giá, không dùng giờ lẻ cũ';
     END IF;
-    IF EXISTS (SELECT 1 FROM Phong WHERE Ma_Phong = NEW.Ma_Phong AND Trang_Thai IN ('Bảo Trì','Ngừng Hoạt Động')) THEN
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Phòng không nhận đặt lịch';
+    IF EXISTS (SELECT 1 FROM Phong WHERE Ma_Phong=NEW.Ma_Phong AND Trang_Thai IN ('Bảo Trì','Ngừng Hoạt Động')) THEN
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Phòng không nhận đặt lịch';
     END IF;
-    IF NEW.Trang_Thai = 'Đang Lưu Trú' AND NEW.Nhan_Phong_Thuc_Te IS NULL THEN
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Chưa ghi nhận nhận phòng';
+    IF NEW.Trang_Thai='Đang Lưu Trú' AND NEW.Nhan_Phong_Thuc_Te IS NULL THEN
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Chưa ghi nhận nhận phòng';
     END IF;
-    IF NEW.Trang_Thai = 'Hoàn Thành' AND NEW.Tra_Phong_Thuc_Te IS NULL THEN
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Chưa ghi nhận trả phòng';
+    IF NEW.Trang_Thai='Hoàn Thành' AND NEW.Tra_Phong_Thuc_Te IS NULL THEN
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Chưa ghi nhận trả phòng';
     END IF;
 END$$
 
 -- 02. trg_ct_dat_phong_bu
 -- Kiểm tra cập nhật lịch phòng và điều kiện nhận, trả phòng.
-CREATE TRIGGER trg_ct_dat_phong_bu
-BEFORE UPDATE ON CT_Dat_Phong
-FOR EACH ROW
+CREATE TRIGGER trg_ct_dat_phong_bu BEFORE UPDATE ON CT_Dat_Phong FOR EACH ROW
 BEGIN
-    IF NOT (NEW.Ma_Phong <=> OLD.Ma_Phong) OR NOT (NEW.Ma_DL <=> OLD.Ma_DL) THEN
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Không đổi phòng hoặc lịch trực tiếp; hãy đặt lại phòng';
+    IF NOT (NEW.Ma_Phong<=>OLD.Ma_Phong) OR NOT (NEW.Ma_DL<=>OLD.Ma_DL) THEN
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Không đổi phòng hoặc lịch trực tiếp; hãy đặt lại phòng';
     END IF;
-    IF NOT EXISTS (SELECT 1 FROM Phong p JOIN Dat_Lich d ON d.Ma_CN = p.Ma_CN WHERE p.Ma_Phong = NEW.Ma_Phong AND d.Ma_DL = NEW.Ma_DL) THEN
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Phòng không thuộc chi nhánh đặt lịch';
+    IF NOT EXISTS (SELECT 1 FROM Phong p JOIN Dat_Lich d ON d.Ma_CN=p.Ma_CN WHERE p.Ma_Phong=NEW.Ma_Phong AND d.Ma_DL=NEW.Ma_DL) THEN
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Phòng không thuộc chi nhánh đặt lịch';
     END IF;
-    IF NOT EXISTS (SELECT 1 FROM Phong p JOIN Bang_Gia_Luu_Tru g ON g.Ma_Loai_Phong = p.Ma_Loai_Phong WHERE p.Ma_Phong = NEW.Ma_Phong AND g.Ma_BG = NEW.Ma_BG) THEN
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Gói giá không phù hợp loại phòng';
+    IF NOT (NEW.Ma_BG<=>OLD.Ma_BG) AND (NEW.Ma_BG IS NULL OR OLD.Ma_BG IS NULL) THEN
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Không đổi giữa legacy và combo trên giao dịch đã tạo';
     END IF;
-    IF NEW.Trang_Thai IN ('Chờ Xác Nhận','Đã Giữ Chỗ') AND NEW.Trang_Thai <> OLD.Trang_Thai THEN
-    IF EXISTS (SELECT 1 FROM Phong WHERE Ma_Phong = NEW.Ma_Phong AND Trang_Thai IN ('Bảo Trì','Ngừng Hoạt Động')) THEN
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Phòng không nhận đặt lịch';
+    IF NEW.Ma_BG IS NOT NULL THEN
+        IF NOT EXISTS (SELECT 1 FROM Phong p JOIN Bang_Gia_Luu_Tru g ON g.Ma_Loai_Phong=p.Ma_Loai_Phong WHERE p.Ma_Phong=NEW.Ma_Phong AND g.Ma_BG=NEW.Ma_BG) THEN
+            SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Gói giá không phù hợp loại phòng';
+        END IF;
+    ELSE
+        IF NEW.So_Luong_Tinh_Gia<>1 OR NEW.Gia_Gio_Khi_Dat<>0 OR NEW.So_Phut_Ngoai_Goi<>0
+            OR NEW.Don_Gia_Khi_Dat<>(SELECT COALESCE(SUM(So_Luong*Don_Gia_Khi_Dat),0) FROM CT_Goi_Gia_Dat_Phong WHERE Ma_CT_DP=NEW.Ma_CT_DP)
+            OR NEW.So_Gio_Goi_Khi_Dat<>(SELECT COALESCE(SUM(c.So_Luong*g.So_Gio),0) FROM CT_Goi_Gia_Dat_Phong c JOIN Bang_Gia_Luu_Tru g ON g.Ma_BG=c.Ma_BG WHERE c.Ma_CT_DP=NEW.Ma_CT_DP) THEN
+            SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Tổng tiền và giờ combo phải khớp dòng gói giá';
+        END IF;
     END IF;
+    IF NEW.Trang_Thai IN ('Chờ Xác Nhận','Đã Giữ Chỗ') AND NEW.Trang_Thai<>OLD.Trang_Thai THEN
+        IF EXISTS (SELECT 1 FROM Phong WHERE Ma_Phong=NEW.Ma_Phong AND Trang_Thai IN ('Bảo Trì','Ngừng Hoạt Động')) THEN
+            SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Phòng không nhận đặt lịch';
+        END IF;
     END IF;
-    IF NEW.Trang_Thai = 'Đang Lưu Trú' AND OLD.Trang_Thai NOT IN ('Đã Giữ Chỗ','Đang Lưu Trú') THEN
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Lịch chưa được giữ chỗ';
+    IF NEW.Trang_Thai='Đang Lưu Trú' AND OLD.Trang_Thai NOT IN ('Đã Giữ Chỗ','Đang Lưu Trú') THEN
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Lịch chưa được giữ chỗ';
     END IF;
-    IF NEW.Trang_Thai = 'Đang Lưu Trú' AND NEW.Nhan_Phong_Thuc_Te IS NULL THEN
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Chưa ghi nhận nhận phòng';
+    IF NEW.Trang_Thai='Đang Lưu Trú' AND NEW.Nhan_Phong_Thuc_Te IS NULL THEN
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Chưa ghi nhận nhận phòng';
     END IF;
-    IF NEW.Trang_Thai = 'Hoàn Thành' AND NEW.Tra_Phong_Thuc_Te IS NULL THEN
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Chưa ghi nhận trả phòng';
+    IF NEW.Trang_Thai='Hoàn Thành' AND NEW.Tra_Phong_Thuc_Te IS NULL THEN
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Chưa ghi nhận trả phòng';
     END IF;
 END$$
 
@@ -397,6 +414,43 @@ BEGIN
     IF OLD.Trang_Thai = 'Thành Công' THEN
         SIGNAL SQLSTATE '45000'
         SET MESSAGE_TEXT = 'Giao dịch đã thành công';
+    END IF;
+END$$
+
+CREATE TRIGGER trg_ct_goi_gia_dp_bi BEFORE INSERT ON CT_Goi_Gia_Dat_Phong FOR EACH ROW
+BEGIN
+    IF NOT EXISTS (SELECT 1 FROM CT_Dat_Phong c JOIN Phong p ON p.Ma_Phong=c.Ma_Phong JOIN Bang_Gia_Luu_Tru g ON g.Ma_Loai_Phong=p.Ma_Loai_Phong JOIN Dat_Lich d ON d.Ma_DL=c.Ma_DL
+        WHERE c.Ma_CT_DP=NEW.Ma_CT_DP AND c.Ma_BG IS NULL AND c.Trang_Thai='Chờ Xác Nhận' AND g.Ma_BG=NEW.Ma_BG
+        AND g.Dang_Hoat_Dong=1 AND g.So_Gio IN (1,24,72,168) AND g.Don_Gia=NEW.Don_Gia_Khi_Dat
+        AND d.Trang_Thai='Chờ Duyệt' AND d.Han_Thanh_Toan IS NULL
+        AND NEW.So_Luong*NEW.Don_Gia_Khi_Dat <= d.Tong_Tien
+          - COALESCE((SELECT SUM(r.Thanh_Tien) FROM CT_Dat_Phong r WHERE r.Ma_DL=d.Ma_DL),0)
+          - COALESCE((SELECT SUM(v.Don_Gia_Khi_Dat) FROM CT_Dat_DV v WHERE v.Ma_DL=d.Ma_DL),0)) THEN
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Gói giá không phù hợp giao dịch phòng hoặc giá đã thay đổi';
+    END IF;
+END$$
+
+CREATE TRIGGER trg_ct_goi_gia_dp_ai AFTER INSERT ON CT_Goi_Gia_Dat_Phong FOR EACH ROW
+BEGIN
+    UPDATE CT_Dat_Phong SET Don_Gia_Khi_Dat=(SELECT SUM(So_Luong*Don_Gia_Khi_Dat) FROM CT_Goi_Gia_Dat_Phong WHERE Ma_CT_DP=NEW.Ma_CT_DP),
+        So_Gio_Goi_Khi_Dat=(SELECT SUM(c.So_Luong*g.So_Gio) FROM CT_Goi_Gia_Dat_Phong c JOIN Bang_Gia_Luu_Tru g ON g.Ma_BG=c.Ma_BG WHERE c.Ma_CT_DP=NEW.Ma_CT_DP)
+        WHERE Ma_CT_DP=NEW.Ma_CT_DP;
+END$$
+
+CREATE TRIGGER trg_ct_goi_gia_dp_bu BEFORE UPDATE ON CT_Goi_Gia_Dat_Phong FOR EACH ROW
+BEGIN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Không sửa trực tiếp dòng gói giá đã chốt';
+END$$
+
+CREATE TRIGGER trg_ct_goi_gia_dp_bd BEFORE DELETE ON CT_Goi_Gia_Dat_Phong FOR EACH ROW
+BEGIN
+    SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Không xóa dòng gói giá lịch sử';
+END$$
+
+CREATE TRIGGER trg_bang_gia_goi_dp_bu BEFORE UPDATE ON Bang_Gia_Luu_Tru FOR EACH ROW
+BEGIN
+    IF (NEW.So_Gio<>OLD.So_Gio OR NEW.Ma_Loai_Phong<>OLD.Ma_Loai_Phong) AND EXISTS(SELECT 1 FROM CT_Goi_Gia_Dat_Phong WHERE Ma_BG=OLD.Ma_BG) THEN
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Gói đã có giao dịch, không đổi số giờ hoặc loại phòng';
     END IF;
 END$$
 

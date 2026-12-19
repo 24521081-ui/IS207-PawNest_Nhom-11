@@ -1,8 +1,8 @@
-<aside class="summary">
-    <h2>Lịch đặt của bạn</h2>
+<section class="panel summary booking-summary-panel" aria-labelledby="booking-summary-title" hidden>
+    <h2 id="booking-summary-title"><span class="booking-step">8</span>Tóm tắt lịch đặt</h2>
     <div id="booking-summary"></div>
-    <div id="booking-error" class="error" role="alert"></div>
-    <p id="booking-status" class="hint" role="status"></p>
-    <button class="btn wide" id="booking-submit" type="button">Gửi yêu cầu đặt lịch <?= icon('arrow') ?></button>
-    <p class="hint" style="margin:15px 0 0">Lịch kết hợp dùng một mã. Đây là lịch demo, chưa giữ phòng hay thu tiền thật.</p>
-</aside>
+    <label class="field booking-note">Ghi chú<textarea id="booking-note" maxlength="500" placeholder="Lưu ý cho lễ tân và nhân viên chăm sóc (không bắt buộc)"></textarea></label>
+    <label id="booking-final-accept-row" class="booking-consent" hidden><input type="checkbox" id="booking-final-accept"><span>Tôi xác nhận thông tin, lịch và chi phí hiện tại.</span></label>
+    <button type="button" class="btn wide" id="booking-final-confirm" disabled>Xác nhận và đặt cọc <?= icon('arrow') ?></button>
+    <p id="booking-final-notice" class="hint" role="status">Bạn có thể thay đổi lựa chọn trước khi xác nhận.</p>
+</section>

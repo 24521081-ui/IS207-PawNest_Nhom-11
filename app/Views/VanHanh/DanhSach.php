@@ -30,6 +30,21 @@
                 <h2><?= h($chiTietKhachHang['Ho_Ten']) ?></h2>
                 <p><?= h(implode(' · ', array_filter([$chiTietKhachHang['Ma_KH'], $chiTietKhachHang['SDT'], $chiTietKhachHang['Email'] ?? null]))) ?></p>
                 <?php if (!empty($chiTietKhachHang['Dia_Chi'])): ?><p><?= h($chiTietKhachHang['Dia_Chi']) ?></p><?php endif; ?>
+                <?php if (isset($chiTietKhachHang['directory'])): ?>
+                    <h3>Thú cưng đã sử dụng dịch vụ tại chi nhánh</h3>
+                    <?php if (!$chiTietKhachHang['pets']): ?><p>Chưa có hồ sơ thú trong lịch của chi nhánh.</p><?php endif; ?>
+                    <ul>
+                        <?php foreach($chiTietKhachHang['pets'] as $pet): ?>
+                            <li><strong><?= h($pet['Ten_TC']) ?></strong> · <?= h($pet['Loai']) ?> · <?= h($pet['Giong']??'') ?> · <?= h($pet['Can_Nang_Kg']??'Chưa cập nhật') ?> kg<?php if($pet['Ghi_Chu_Suc_Khoe']): ?><p><?= h($pet['Ghi_Chu_Suc_Khoe']) ?></p><?php endif; ?></li>
+                        <?php endforeach; ?>
+                    </ul>
+                    <h3>Lịch dịch vụ gần đây tại chi nhánh</h3>
+                    <ul>
+                        <?php foreach($chiTietKhachHang['bookings'] as $booking): ?>
+                            <li><a href="<?= h(url($role==='VT02'?'le-tan-chi-tiet-lich-dat':'branch-bookings',['id'=>$booking['Ma_DL']])) ?>" title="<?= h($booking['Ma_DL']) ?>"><?= h(strlen($booking['Ma_DL'])>12?'DL…'.substr($booking['Ma_DL'],-6):$booking['Ma_DL']) ?></a> · <?= h($booking['Trang_Thai']) ?> · <?= h((new DateTimeImmutable($booking['Ngay_Tao']))->format('d/m/Y H:i')) ?></li>
+                        <?php endforeach; ?>
+                    </ul>
+                <?php endif; ?>
                 <?php if (array_key_exists('Dia_Chi_Nhan_Hang', $chiTietKhachHang)): ?>
                 <h3>Địa chỉ</h3>
                 <?php if (!$chiTietKhachHang['Dia_Chi_Nhan_Hang']): ?><p>Chưa có địa chỉ.</p><?php endif; ?>
@@ -39,7 +54,7 @@
                     <?php endforeach; ?>
                 </ul>
                 <?php endif; ?>
-                <?php if (isset($chiTietKhachHang['Thu_Cung'])): ?>
+                <?php if (!isset($chiTietKhachHang['directory']) && isset($chiTietKhachHang['Thu_Cung'])): ?>
                 <h3>Thú cưng</h3>
                 <?php if (!$chiTietKhachHang['Thu_Cung']): ?><p>Chưa có thú cưng đang hoạt động.</p><?php endif; ?>
                 <ul>

@@ -24,7 +24,7 @@ $buocMua = match ($trang) {
     <link rel="stylesheet" href="tainguyen/Chung.css">
     <link rel="stylesheet" href="tainguyen/ThanhPhan.css">
     <link rel="stylesheet" href="tainguyen/CuaHang.css">
-    <?php if ($laTaiKhoan): ?><link rel="stylesheet" href="tainguyen/TaiKhoan.css"><?php endif; ?>
+    <?php if ($laTaiKhoan): ?><link rel="stylesheet" href="tainguyen/TaiKhoan.css"><link rel="stylesheet" href="tainguyen/ServiceWorkspace.css"><?php endif; ?>
     <?php if ($khuKhachHang): ?><link rel="stylesheet" href="tainguyen/KhachHang.css"><?php endif; ?>
 </head>
 <body>
@@ -47,7 +47,9 @@ $buocMua = match ($trang) {
         <div class="container">
             <div class="breadcrumb"><a href="<?= h(url('trang-chu')) ?>">Trang chủ</a> / Tài khoản</div>
             <?php if (in_array($trang, ['tai-khoan-lich-dat', 'tai-khoan-chi-tiet-lich-dat', 'tai-khoan-quyen-gop', 'tai-khoan-chi-tiet-quyen-gop'], true)): ?>
-                <div class="notice" id="account-notice">Màn này đang sử dụng dữ liệu demo.</div>
+                <?php if (in_array($trang,['tai-khoan-lich-dat','tai-khoan-chi-tiet-lich-dat'],true)): ?>
+                <div class="notice" id="account-notice">Lịch đặt và tiến độ được cập nhật từ chi nhánh.</div>
+                <?php else: ?><div class="notice" id="account-notice">Màn này đang sử dụng dữ liệu demo.</div><?php endif; ?>
             <?php endif; ?>
             <div class="account-layout">
                 <?php require THU_MUC_VIEWS . '/Components/MenuTaiKhoan.php'; ?>

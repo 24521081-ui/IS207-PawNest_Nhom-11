@@ -1,1 +1,1 @@
-<div id="history-view"><div class="panel"><p>Đang đọc lịch sử demo trong trình duyệt…</p></div></div>
+<div id="history-view" aria-live="polite"><div class="panel"><p>Đang tải chi tiết lịch đặt…</p></div></div>
