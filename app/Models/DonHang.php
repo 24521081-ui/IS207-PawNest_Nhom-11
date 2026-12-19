@@ -196,10 +196,24 @@ function ghiDonMuaHang(PDO $pdo, array $thamSo, array $cacDong, string $phuongTh
             CASE WHEN ? = 'Trực Tuyến' THEN NOW() + INTERVAL 15 MINUTE ELSE NULL END)")
         ->execute([$maDH, ...array_slice($thamSo, 0, 4), $phuongThuc,
             $phuongThuc === 'COD' ? 'Chờ Xử Lý' : 'Chờ Thanh Toán', ...array_slice($thamSo, 4), $phuongThuc]);
-    $cauLenh = $pdo->prepare('INSERT INTO CT_Don_Hang (Ma_DH, Ma_SKU, Ten_Hang_Khi_Dat, So_Luong, Don_Gia_Khi_Dat)
-        VALUES (?, ?, ?, ?, ?)');
+    $cauLenh = $pdo->prepare('INSERT INTO CT_Don_Hang (Ma_DH, Ma_SKU, Ten_Hang_Khi_Dat, So_Luong, Don_Gia_Khi_Dat, Tien_Giam_Phan_Bo)
+        VALUES (?, ?, ?, ?, ?, ?)');
+    $tong = (int) str_replace('.', '', $thamSo[7]);
+    $giam = (int) str_replace('.', '', $thamSo[9]);
+    $luyKe = $daChia = 0;
+    $phanBo = $pdo->prepare('SELECT (CAST(? AS DECIMAL(30,0))*CAST(? AS DECIMAL(30,0))) DIV CAST(? AS DECIMAL(30,0))');
     foreach ($cacDong as $maSKU => $dong) {
-        $cauLenh->execute([$maDH, $maSKU, $dong['name'], $dong['quantity'], $dong['price']]);
+        $luyKe += (int) str_replace('.', '', $dong['price']) * $dong['quantity'];
+        $phan = 0;
+        if ($giam > 0) {
+            // Phân bổ lũy kế để tổng giảm trên dòng khớp đầu đơn đến từng xu.
+            $phanBo->execute([$luyKe, $giam, $tong]);
+            $phan = (int) $phanBo->fetchColumn();
+        }
+        $giamDong = $phan - $daChia;
+        $tienGiam = intdiv($giamDong, 100) . '.' . str_pad((string) ($giamDong % 100), 2, '0', STR_PAD_LEFT);
+        $cauLenh->execute([$maDH, $maSKU, $dong['name'], $dong['quantity'], $dong['price'], $tienGiam]);
+        $daChia = $phan;
     }
     return $maDH;
 }
