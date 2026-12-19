@@ -1,0 +1,20 @@
+#branch-service-catalog {font-size:14px;gap:16px}
+#branch-service-catalog h1 {font-size:24px;font-weight:600;margin:0}
+#branch-service-catalog .catalog-controls label:first-child {flex:2 1 220px}
+#branch-service-catalog .catalog-controls label:last-child {flex:0 1 220px}
+#branch-service-catalog .catalog-scroll {max-height:clamp(240px, 60dvh, 640px);overflow:auto}
+#branch-service-catalog table {min-width:760px;border-collapse:separate;border-spacing:0}
+#branch-service-catalog thead {position:sticky;top:0;z-index:1}
+#branch-service-catalog tbody th {background:transparent;color:inherit;white-space:normal}
+#branch-service-catalog .catalog-price {text-align:right;font-variant-numeric:tabular-nums}
+#branch-service-catalog .catalog-count {font-variant-numeric:tabular-nums}
+#branch-service-catalog :is([hidden],p:empty) {display:none}
+#branch-service-catalog .staff-button {min-height:36px}
+#branch-service-catalog .staff-button:disabled {opacity:.55;cursor:default}
+#branch-service-catalog :focus-visible {outline:2px solid var(--staff-navy);outline-offset:2px}
+#branch-service-catalog .catalog-detail-title {display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px}
+#branch-service-catalog h3 {font-size:16px;font-weight:600;margin:0}
+#branch-service-catalog .catalog-description {margin-top:4px;white-space:pre-wrap}
+#branch-service-catalog .catalog-settings {gap:8px;border-top:1px solid var(--staff-line);margin-top:16px;padding-top:16px}
+#branch-service-catalog .catalog-settings label {margin-block:8px}
+#branch-service-catalog .catalog-settings button:not(:disabled) {background:var(--staff-navy);color:white}

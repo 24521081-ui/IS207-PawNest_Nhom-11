@@ -1,0 +1,108 @@
+/* Tổng quan VT05–VT06 */
+#sales-overview {
+    --sea:#245c98;
+    --sand:#21857b;
+    --pale:#e5eef7;
+    container-type:inline-size;
+    font-size:14px;
+    font-variant-numeric:tabular-nums;
+    gap:16px;
+}
+#sales-overview :is(section,details,.pn-kpi) {
+    background:white;border:1px solid var(--staff-line);box-shadow:none;border-radius:12px;padding:16px;min-width:0
+}
+#sales-overview :is(h2,form,.pn-key,.pn-x,.pn-tasks) {display:flex;align-items:center;gap:8px}
+#sales-overview h2 {font-size:16px;font-weight:600;justify-content:space-between;margin:0 0 16px;flex-wrap:wrap}
+#sales-overview :is(small,p) {font-size:13px;font-weight:400;line-height:1.5;color:var(--staff-muted)}
+#sales-overview b {font-weight:600}
+#sales-overview form {flex-flow:row wrap;align-items:end;gap:12px}
+#sales-overview form b {margin-right:auto;align-self:center;font-size:18px;overflow-wrap:anywhere}
+#sales-overview label {flex:0 1 auto;gap:4px;font-size:13px;color:var(--staff-muted);font-weight:500}
+#sales-overview :is(input,select,button) {height:40px;min-height:40px;padding:0 12px;border-radius:8px;width:auto;font-size:14px}
+#sales-overview select {max-width:240px}
+#sales-overview form button {align-self:end;background:var(--staff-navy);color:#fff;border:none;padding-inline:20px}
+#sales-overview button:hover {background:#1c293b}
+#sales-overview a {display:block;margin:0;text-decoration:none;font-weight:500;color:var(--staff-navy)}
+#sales-overview :focus-visible {outline:2px solid var(--sea);outline-offset:2px}
+#sales-overview :is(a:hover,summary:hover) {color:var(--sea);text-decoration:underline}
+#sales-overview .pn-tasks {display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+#sales-overview .pn-tasks a {display:flex;gap:8px;align-items:center;font-size:13px}
+#sales-overview .pn-tasks b {font-size:20px;color:var(--sea)}
+#pn-output,#pn-revenue,.pn-kpis {display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+#pn-revenue {grid-template-columns:minmax(0,1.16fr) repeat(2,minmax(0,1fr))}
+.pn-kpis {grid-template-columns:repeat(4,minmax(0,1fr))}
+#sales-overview .pn-kpi {padding:0;display:grid}
+#sales-overview .pn-kpi :is(a,span) {padding:16px;color:var(--staff-muted);border-radius:12px;min-width:0}
+#sales-overview .pn-kpi a:hover {background:#f7fafc;text-decoration:none}
+#sales-overview strong {font-size:clamp(20px,2.5cqw,28px);line-height:1.4;font-weight:600;letter-spacing:0;margin-top:8px;overflow-wrap:anywhere;color:var(--staff-navy)}
+#sales-overview .pn-kpi:first-child strong {color:var(--sea);font-size:clamp(18px,2.25cqw,28px)}
+#pn-revenue h2 {font-size:15px;gap:4px}
+#pn-revenue small {font-size:12px}
+.pn-plot {display:flex;gap:12px;padding:16px 12px 32px 0;font-size:12px;line-height:1.4;color:var(--staff-muted)}
+.pn-y {display:flex;flex-direction:column;justify-content:space-between;text-align:right;margin:-8px 0}
+.pn-graph {position:relative;flex:1;height:152px;background:repeating-linear-gradient(to bottom,#e4e9ee 0 1px,transparent 1px 25%);border-bottom:1px solid var(--staff-line)}
+.pn-graph svg {position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#sales-overview .pn-x {position:absolute;inset:calc(100% + 12px) 0 auto;justify-content:space-between}
+.pn-x span:only-child {margin:auto}
+.pn-point {position:absolute;height:24px;transform:translate(-50%,-50%);cursor:crosshair}
+.pn-point:first-of-type,.pn-point:last-of-type {max-width:32px}
+.pn-point::before {content:"";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:6px;height:6px;background:white;border:1px solid var(--sea);border-radius:50%}
+.pn-point:is(.peak,:hover,:focus)::before {width:10px;height:10px;background:var(--sea);border:2px solid white}
+.pn-tip {position:fixed;z-index:1000;max-width:min(280px,calc(100vw - 16px));padding:8px 12px;background:var(--staff-navy);color:white;font-size:13px;border-radius:8px;pointer-events:none}
+.pn-ring {position:relative;width:132px;margin:0 auto 12px}
+.pn-ring svg {display:block;width:100%;height:auto;fill:none;stroke-width:14px}
+.pn-ring div {position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-size:20px;pointer-events:none}
+.pn-ring circle {stroke:var(--slice);cursor:pointer}
+.pn-ring circle.pn-active {stroke-width:17px}
+.pn-key span[data-slice] {display:flex;align-items:center;gap:8px;cursor:pointer}
+.pn-key span[data-slice]::before {content:"";background:var(--slice);width:12px;height:12px;border-radius:4px}
+.pn-key .pn-active {text-decoration:underline;text-underline-offset:4px}
+.pn-columns {display:flex;justify-content:space-evenly;margin:40px 0 32px;height:144px;background:repeating-linear-gradient(to bottom,#e4e9ee 0 1px,transparent 1px 25%);border-bottom:1px solid var(--staff-line)}
+.pn-columns div {display:flex;align-items:end;justify-content:center;position:relative;width:44%;font-size:13px}
+.pn-columns i {position:relative;width:min(60%,56px);background:var(--sea);border-radius:6px 6px 0 0;font-style:normal}
+.pn-columns b,.pn-columns span {position:absolute;bottom:calc(100% + 4px);left:50%;transform:translateX(-50%);white-space:nowrap}
+.pn-columns span {top:calc(100% + 8px);bottom:auto}
+.pn-columns div:is(:hover,:focus) i,.pn-list div:is(:hover,:focus) i i {background:var(--staff-navy)}
+.pn-key {min-height:28px;font-size:13px}
+.pn-key b {margin-left:auto}
+.pn-key i {width:12px;height:12px;border-radius:4px}
+.pn-strip {display:flex;height:12px;overflow:hidden;border-radius:4px;margin-bottom:12px}
+.pn-c0 {--slice:var(--sea)}
+.pn-c1 {--slice:var(--sand)}
+i:is(.pn-c0,.pn-c1) {background:var(--slice)}
+.pn-c2 {background:#dba65b}
+.pn-c3 {background:#b46c58}
+.pn-c4 {background:#687589}
+.pn-list {display:grid;gap:12px;max-height:204px;overflow:auto}
+.pn-list div {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;font-size:13px;overflow-wrap:anywhere}
+.pn-list i {display:block;border-radius:4px;background-color:var(--pale);height:6px;grid-row:2;grid-column:1/-1}
+.pn-list i i {background:var(--sea)}
+#sales-overview .pn-empty {padding:16px 0;text-align:center}
+#sales-overview summary {cursor:pointer;font-weight:600}
+#sales-overview details p {margin:12px 0}
+#sales-overview :is(th,td) {font-size:13px;padding:12px 8px}
+#sales-overview :is(th,td):not(:first-child) {text-align:right}
+#sales-overview th {background:#f2f5f8;white-space:normal;font-weight:500}
+#sales-overview tbody tr:hover {background:#f7fafc}
+@container (max-width:960px) {
+    #sales-overview .pn-tasks {grid-template-columns:repeat(3,1fr)}
+    #sales-overview form b {width:100%}
+    #pn-revenue {grid-template-columns:repeat(2,minmax(0,1fr))}
+    #sales-overview .pn-kpi :is(a,span) {padding:12px;font-size:13px}
+}
+@container (max-width:760px) {
+    .pn-kpis {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@container (max-width:600px) {
+    #sales-overview .pn-tasks {grid-template-columns:repeat(2,1fr)}
+    #pn-revenue {grid-template-columns:minmax(0,1fr)}
+    #sales-overview :is(label,button) {flex:1 1 136px;min-width:0}
+    #sales-overview select {max-width:100%}
+    #sales-overview :is(section,details) {padding:16px}
+    #sales-overview .pn-kpi:first-child strong {font-size:16px}
+    .pn-plot {font-size:11px;padding-right:0}
+    #sales-overview .pn-kpi :is(a,span) {display:flex;flex-direction:column;justify-content:space-between}
+}
+#sales-overview #pn-completion {background:none;color:var(--sea);font-size:13px;padding:0;margin-top:8px;text-decoration:underline}
+#pn-completion + div p {margin-bottom:12px}
+#service-workspace[hidden] {display:none}

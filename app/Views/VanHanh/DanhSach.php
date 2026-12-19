@@ -6,7 +6,10 @@
     $screenData = $duLieuVanHanh;
     $lookupRows = [];
     $skuRows = [];
-    if ($screen === 'khach-hang') $screenData['detailUrl'] = url($trang);
+    if ($screen === 'khach-hang') {
+        $screenData['detailUrl'] = url($trang);
+        $screenData['columns'] = array_values(array_diff($screenData['columns'], ['phone']));
+    }
     $screenData['liveEditor'] = in_array($screen, ['nhan-vien', 'khach-hang', 'san-pham', 'danh-muc-san-pham', 'sku'], true);
     $screenData['branchId'] = $scopeBranch;
     $nhomMan = $menuVanHanh[$trang]['thuoc'] ?? $trang;
@@ -23,6 +26,7 @@
                 <h2><?= h($chiTietKhachHang['name']) ?></h2>
                 <?php if (isset($chiTietKhachHang['directory'])): ?>
                     <p><?= h(implode(' · ', array_filter($chiTietKhachHang['directory']))) ?></p>
+                    <div data-customer-history="<?= h($maKhachHangChiTiet) ?>">
                     <h3>Thú cưng đã sử dụng dịch vụ tại chi nhánh</h3>
                     <?php if (!$chiTietKhachHang['pets']): ?><p>Chưa có hồ sơ thú trong lịch của chi nhánh.</p><?php endif; ?>
                     <ul>
@@ -36,7 +40,9 @@
                             <li><a href="<?= h(url($role==='VT02'?'le-tan-chi-tiet-lich-dat':'branch-bookings',['id'=>$booking['Ma_DL']])) ?>" title="<?= h($booking['Ma_DL']) ?>"><?= h(strlen($booking['Ma_DL'])>12?'DL…'.substr($booking['Ma_DL'],-6):$booking['Ma_DL']) ?></a> · <?= h($booking['Trang_Thai']) ?> · <?= h((new DateTimeImmutable($booking['Ngay_Tao']))->format('d/m/Y H:i')) ?></li>
                         <?php endforeach; ?>
                     </ul>
+                    </div>
                 <?php else: ?>
+                <div data-customer-history="<?= h($maKhachHangChiTiet) ?>">
                 <h3>Địa chỉ</h3>
                 <?php if (!$chiTietKhachHang['addresses']): ?><p>Chưa có địa chỉ.</p><?php endif; ?>
                 <ul>
@@ -51,6 +57,7 @@
                         <li><?= h($thuCung['Ten_TC']) ?> · <?= h($thuCung['Loai']) ?><?= $thuCung['Giong'] ? ' · ' . h($thuCung['Giong']) : '' ?></li>
                     <?php endforeach; ?>
                 </ul>
+                </div>
                 <?php endif; ?>
             <?php else: ?>
                 <h2>Không tìm thấy hồ sơ khách hàng</h2>

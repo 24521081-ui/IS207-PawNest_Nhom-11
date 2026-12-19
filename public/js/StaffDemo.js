@@ -160,7 +160,23 @@ function stocktakeStatus(doc) {
     if (status === 'đã duyệt') return 'Đã Duyệt';
     return status.startsWith('chờ') || doc.submittedAt ? 'Chờ duyệt' : 'Nháp';
 }
-const api = {stocktakeStatus,key,now,today,day,initial,read,complete,updateProgress,serialize,parse,displayText};
+function badge(key,count) {
+    document.querySelectorAll('[data-work="'+key+'"]').forEach(link=>{
+        link.querySelector('.work-count')?.remove();
+        if(!count)return;
+        const tag=document.createElement('b');
+        tag.className='work-count';
+        tag.textContent=count>99?'99+':count;
+        tag.setAttribute('aria-label',count+' việc cần xử lý');
+        link.append(tag);
+    });
+}
+function pendingApproval(doc){
+    if(!doc.lines?.length)return false;
+    if(['Kiểm kê','Phiếu kiểm kê'].includes(doc.type))return stocktakeStatus(doc)==='Chờ duyệt';
+    return ['Phiếu nhập','Hao hụt'].includes(doc.type) && ['Chờ xem xét demo','Chờ Duyệt'].includes(doc.status);
+}
+const api = {pendingApproval,badge,stocktakeStatus,key,now,today,day,initial,read,complete,updateProgress,serialize,parse,displayText};
 if (['VT05','VT06'].includes(source.admin.roleCode)) {
     api.catalog = code => reception.posProducts.filter(p=>p.branchCode===code);
 }

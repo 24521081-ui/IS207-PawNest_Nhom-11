@@ -32,11 +32,6 @@
             <tbody id="vh-records"></tbody>
         </table>
     </div>
-    <div class="vh-pagination">
-        <span id="vh-count" role="status"></span>
-        <button type="button" class="btn outline sm" id="vh-prev">Trang trước</button>
-        <button type="button" class="btn outline sm" id="vh-next">Trang sau</button>
-    </div>
 </section>
 <dialog id="vh-dialog" aria-labelledby="vh-dialog-title">
     <form id="vh-form">
