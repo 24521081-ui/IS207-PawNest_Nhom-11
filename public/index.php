@@ -451,7 +451,7 @@ $cauHinh = $danhSachTrang[$trang] ?? null;
 $returnParams = static function (string $route) use ($danhSachTrang): array {
     $file = $danhSachTrang[$route]['file'] ?? '';
     $keys = str_starts_with($file, 'VanHanh/')
-        ? ['id', 'tab', 'bill', 'careDetail', 'q', 'queue', 'status', 'date', 'kind', 'page']
+        ? ['id', 'tab', 'view', 'bill', 'careDetail', 'q', 'queue', 'status', 'date', 'kind', 'page']
         : [];
     $params = [];
     foreach ($keys as $key) {

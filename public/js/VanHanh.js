@@ -24,6 +24,8 @@ if (vhConfig) {
     const modalBox = get('vh-dialog');
     const form = get('vh-form');
     const search = get('vh-search');
+    const receptionCustomers = !preview && role === 'VT02' && screen === 'khach-hang';
+    if (receptionCustomers) search.closest('.vh-card').classList.add('reception-customers');
     const filters = [...document.querySelectorAll('[data-vh-filter]')];
     const branchOnly = preview && role === 'VT05' && !!config.fields.branch;
     const canSee = row => !branchOnly || row.branch === 'CN01';
@@ -47,13 +49,20 @@ if (vhConfig) {
     let editing = null;
     let action = null;
     let toastTimer;
-    const pageSize = 5;
 
     function valueText(name, value) {
         return config.fields[name]?.options?.[value] || value || (value === 0 ? '0' : '—');
     }
 
+    const sharedTable = typeof P !== 'undefined' && P.tableRank;
     function tableValue(name, row) {
+        if (sharedTable && ['created','start','date'].includes(name)) return P.tableTime(row[name]);
+        if (sharedTable && ['status','work','offering'].includes(name)) return P.tableBadge(valueText(name,row[name]) || '—');
+        if (receptionCustomers && name === 'pets') {
+            // DocVanHanh ghép "Tên (Mã), Tên (Mã)". Giữ nguyên row.pets cho tìm kiếm.
+            const names = (row.pets || '').split(/ \([^()]+\)(?:, |$)/).filter(Boolean);
+            return escape(names.join(', ') || '—');
+        }
         if (name === 'status') return `<span class="vh-badge" data-status="${escape(row.status)}">${escape(valueText(name, row[name]))}</span>`;
         if (name === 'price') return row[name] === null ? '—' : `${new Intl.NumberFormat('vi-VN').format(row[name])} ₫`;
         if (name === 'skuPrice') {
@@ -69,16 +78,20 @@ if (vhConfig) {
         const matches = serverPage ? rows : rows.filter(row => canSee(row) &&
             filters.every(select => !select.value || select.value === row[select.dataset.vhFilter]) &&
             [row.id, ...fields.map(([name]) => valueText(name, row[name]))].join(' ').toLocaleLowerCase('vi').includes(query));
+        if (!serverPage && sharedTable && config.columns.includes('status')) {
+            const priority = row => ({rank:P.tableRank(row.status),due:row.start || row.created});
+            matches.sort((a,b)=>P.compareTasks(priority(a),priority(b)));
+        }
         const pages = Math.max(1, serverPage?.total_pages ?? Math.ceil(matches.length / pageSize));
         if (!serverPage) page = Math.min(page, pages - 1);
         const visible = serverPage ? matches : matches.slice(page * pageSize, (page + 1) * pageSize);
         get('vh-records').innerHTML = visible.map(row => `
             <tr><th scope="row" title="${escape(row.id)}">${escape(['khach-hang','nhan-vien'].includes(screen)&&typeof P!=='undefined'?P.shortCode(row.id):row.id)}</th>${config.columns.map(name => `<td data-label="${escape(config.fields[name].label)}">${tableValue(name, row)}</td>`).join('')}
-            <td class="vh-actions">${config.detailUrl
-                ? `<a class="btn outline sm" href="${escape(config.detailUrl)}&amp;khach=${encodeURIComponent(row.id)}#chi-tiet-khach">Chi tiết</a>`
+            <td class="vh-actions">${config.liveEditor
+                ? `<button class="btn outline sm" type="button" data-live-record="${escape(row.id)}" aria-haspopup="dialog" aria-controls="vh-dialog">Chi tiết</button>`
                 : `<button class="btn outline sm" type="button" data-action="detail" data-id="${escape(row.id)}">Chi tiết</button>`}
             ${preview ? `<button class="btn outline sm" type="button" data-action="edit" data-id="${escape(row.id)}">Sửa</button>` : ''}
-            ${config.liveEditor ? `<button class="btn outline sm" type="button" data-live-record="${escape(row.id)}">Thao tác</button>` : ''}
+            ${config.liveEditor && !receptionCustomers ? `<button class="btn outline sm" type="button" data-live-record="${escape(row.id)}">Thao tác</button>` : ''}
             ${preview && config.toggle ? `<button class="btn outline sm vh-danger" type="button" data-action="toggle" data-id="${escape(row.id)}">${escape(config.toggle[row.status === 'active' ? 0 : 1])}</button>` : ''}
             </td></tr>`).join('') || `<tr><td colspan="${config.columns.length + 2}">Không có mục phù hợp.</td></tr>`;
         get('vh-count').textContent = `${serverPage?.total_items ?? matches.length} mục · Trang ${page + 1}/${pages}`;
@@ -116,9 +129,18 @@ if (vhConfig) {
         }
         get('vh-fields').innerHTML = toggle
             ? `<p>${escape(row.name)} · ${escape(row.id)}</p>`
-            : details
-                ? `<dl class="vh-detail">${fields.map(([name, field]) => `<dt>${escape(field.label)}</dt><dd>${tableValue(name, row)}</dd>`).join('')}</dl>${row.detail ? `<p>${escape(row.detail)}</p>` : ''}`
+            : details ? ChiTiet.fields(fields.map(([key,field]) => [field.label,valueText(key,row[key])]))
+                + (row.detail ? `<p>${escape(row.detail)}</p>` : '')
                 : `${row ? '' : '<label class="field">Mã<input name="id" required maxlength="20" pattern="[A-Za-z0-9\\-]+"></label>'}${fields.map(([name, field]) => fieldInput(name, field, row)).join('')}`;
+        if (details) {
+            ChiTiet.attach(modalBox, get('vh-dialog-title').textContent);
+            get('vh-dialog-title').hidden = true;
+            modalBox.addEventListener('close', () => {
+                modalBox.querySelector('.ct-head').remove();
+                modalBox.classList.remove('ct-panel');
+                get('vh-dialog-title').hidden = false;
+            }, {once:true});
+        }
         modalBox.showModal();
     }
 
@@ -156,12 +178,33 @@ if (vhConfig) {
         saveRows(editing ? rows.map(row => row === editing ? record : row) : [...rows, record], 'Đã lưu vào bản mẫu.');
     });
     get('vh-add')?.addEventListener('click', () => openModal('new'));
-    get('vh-cancel').addEventListener('click', () => modalBox.close());
+    function refreshRows(id) {
+        const table = get('vh-records').closest('.vh-table-scroll');
+        const {scrollTop,scrollLeft} = table;
+        renderRows();
+        table.scrollTo(scrollLeft,scrollTop);
+        const buttons = get('vh-records').querySelectorAll('[data-live-record]');
+        (Array.from(buttons).find(button => button.dataset.liveRecord === id) || search).focus({preventScroll:true});
+    }
+    modalBox.addEventListener('records-saved', ({detail}) => {
+        rows = detail.rows;
+        refreshRows(detail.id);
+    });
+    if (receptionCustomers) {
+        modalBox.addEventListener('customer-saved', ({detail}) => {
+            const row = rows.find(item => item.id === detail.Ma_KH);
+            if (!row) return;
+            row.name = detail.Ho_Ten;
+            row.phone = detail.SDT;
+            refreshRows(row.id);
+        });
+    }
+    get('vh-cancel').addEventListener('click', () => { if (!modalBox.matches('.ct-panel[aria-busy=true]')) modalBox.close(); });
     modalBox.addEventListener('keydown', event => {
         if (event.key !== 'Escape') return;
         event.preventDefault();
         event.stopPropagation();
-        modalBox.close();
+        if (!modalBox.matches('.ct-panel[aria-busy=true]')) modalBox.close();
     });
     get('vh-records').addEventListener('click', async event => {
         const button = event.target.closest('[data-action]');

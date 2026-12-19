@@ -27,6 +27,9 @@ if (!$inStaffLayout && $accountRole === 'VT02') $profileUrl .= '#staff-profile';
         <?php else: ?>
             <a href="<?= h($profileUrl) ?>"><?= icon('user') ?>Tài khoản cá nhân</a>
         <?php endif; ?>
+        <?php if ($inStaffLayout && empty($adminPreview)): ?>
+            <a href="<?= h(url('trang-chu')) ?>"><?= icon('home') ?>Website PawNest</a>
+        <?php endif; ?>
         <?php if (!empty($adminPreview)): ?>
             <a class="account-logout" href="<?= h(url('trang-chu')) ?>">
         <?php else: ?>

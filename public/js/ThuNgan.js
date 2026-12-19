@@ -57,15 +57,9 @@ function posIcon(key) {
 
 function setupCounter() {
     document.body.classList.add('counter-page');
-    document.querySelector('.staff-eyebrow').textContent = 'VT02 / Lễ tân';
-    document.querySelectorAll('.staff-nav-icon').forEach((el,i)=>{
-        const link = el.closest('a');
-        link.title = el.nextElementSibling.textContent.trim();
-        link.setAttribute('aria-label',link.title);
-        el.innerHTML = posIcon(['calendar','home','receipt','bag','user','history'][i]);
-    });
-    const account = document.querySelector('.staff-account');
-    account.insertAdjacentHTML('afterbegin',`<button class="counter-bell" aria-label="Thông báo">${posIcon('bell')}</button>`);
+    const account = document.querySelector('.staff-context');
+    if (account.querySelector('.service-alerts')) return;
+    account.insertAdjacentHTML('beforeend',`<button class="counter-bell" aria-label="Thông báo">${posIcon('bell')}</button>`);
     account.querySelector('.counter-bell').onclick = () => {
         const count = branchBills().filter(b=>!finalized(b) && b.remaining>0).length;
         modal(`<h2>Thông báo</h2><p>${count} hóa đơn còn phải thu tại ${esc(leTanBranchName)} (mô phỏng).</p>
@@ -166,13 +160,6 @@ function availableProducts() {
         .map(p => ({...p, stock:Math.max(0, Math.floor(p.stock - (used.get(p.sku) || 0)))}));
 }
 
-function billingTabs(active) {
-    const tabs = [['pending','Chờ thanh toán'],['all','Tất cả hóa đơn'],['pos','Bán tại quầy']];
-    return `<nav class="bill-tabs" aria-label="Thanh toán và hóa đơn">${tabs.map(([key,label]) =>
-        `<a href="${billUrl(key==='pos'?'le-tan-pos':billingRoute,{tab:key==='all'?'all':null})}" ${active===key?'aria-current="page"':''}>${label}</a>`).join('')}</nav>
-        <p class="staff-help-text">Dữ liệu mô phỏng tại ${esc(leTanBranchName)} · Không thu tiền hoặc xuất kho thật.</p>`;
-}
-
 function billInfo(b) {
     const x = bookingById(b.appointment || b.reference);
     const c = leTanCustomer(b.customerId || x?.customerId);
@@ -187,26 +174,25 @@ function transactionLines(b) {
 
 function renderBilling() {
     const params = new URLSearchParams(location.search);
-    const tab = ['all','history'].includes(params.get('tab')) ? params.get('tab') : 'pending';
-    const history = tab === 'history';
+    const history = params.get('tab') === 'history';
     const filter = params.get('q') || '';
     const bills = branchBills().filter(b => {
         const {x,name,phone,pet} = billInfo(b);
-        return (history ? b.transactions?.length || finalized(b) : tab==='all' || !finalized(b))
+        return (!history || b.transactions?.length || finalized(b))
             && [b.id,x?.id,phone,pet,name].join(' ').toLowerCase().includes(filter.trim().toLowerCase());
-    }).sort((a,b) => history ? b.date.localeCompare(a.date) :
-        Number(finalized(a))-Number(finalized(b)) || b.remaining-a.remaining);
+    }).sort((a,b) => history ? (b.date||'').localeCompare(a.date||'') :
+        Number(paymentWork(b))-Number(paymentWork(a)) || Number(finalized(a))-Number(finalized(b)) || (a.date||'').localeCompare(b.date||''));
     const rows = bills.map(b => {
-        const {x,name,phone,pet,payment} = billInfo(b);
+        const {x,name,pet,payment} = billInfo(b);
         const services = b.items.filter(l=>!l.sku).map(l=>l.name).join(', ');
-        return `<tr><td><strong>${esc(b.id)}</strong><small>${x ? `<a class="staff-table-link" href="${billUrl('le-tan-chi-tiet-lich-dat',{id:x.id})}">${esc(x.id)}</a>` : 'Không có lịch'}</small></td>
-            <td>${esc(name)}<small>${esc(phone)}</small></td><td>${esc(pet)}<small>${esc(services || 'Bán tại quầy')}</small></td>
-            <td>${leTanMoney(b.total)}<small>Cọc ${leTanMoney(b.deposit)}</small></td>
+        return `<tr><td>${P.tableCode(b.id)}<small>${x ? `<a class="staff-table-link" href="${billUrl('le-tan-chi-tiet-lich-dat',{id:x.id})}">${esc(x.id)}</a>` : 'Không có lịch'}</small></td>
+            <td>${esc(name)}</td><td>${esc(pet)}<small>${esc(services || 'Bán tại quầy')}</small></td>
+            <td>${leTanMoney(b.total)}${x ? `<small>Cọc ${leTanMoney(b.deposit)}</small>` : ''}</td>
             <td><strong>${leTanMoney(b.remaining)}</strong><small>${payment}</small></td>
             <td><button class="staff-button staff-button-light" data-detail="${esc(b.id)}">Chi tiết</button>
             ${!finalized(b) ? `<button class="staff-button staff-button-primary" data-pay="${esc(b.id)}">${b.remaining?'Thanh toán':'Chốt phiếu'}</button>` : ''}</td></tr>`;
     });
-    return `${history ? `<a class="staff-button staff-button-light" href="${billUrl('le-tan-don-hang')}">Đơn hàng sản phẩm →</a><p>Giao dịch mô phỏng theo hóa đơn · Xem từng lần thu trong chi tiết.</p>` : billingTabs(tab)}
+    return `${history ? `<a class="staff-button staff-button-light" href="${billUrl('le-tan-don-hang')}">Đơn hàng sản phẩm →</a>` : ''}
         <section class="staff-card bill-table"><form id="bill-filter"><input type="search" aria-label="Tìm hóa đơn" placeholder="Mã hóa đơn, mã lịch, điện thoại hoặc tên thú cưng" value="${esc(filter)}"><button class="staff-button staff-button-primary">Tìm kiếm</button></form>
         ${leTanTable(['Hóa đơn / Lịch','Khách hàng','Thú cưng / Dịch vụ','Tổng / Cọc','Còn thu / Thanh toán','Thao tác'],rows,'Không có hóa đơn phù hợp')}</section>`;
 }
@@ -231,7 +217,6 @@ function bindBilling(root) {
         bookingChoice = input.value;
         tendered = '';
         bookingId = '';
-        leTanPOSCustomer = '';
         window.history.replaceState(null,'',billUrl('le-tan-pos'));
         renderLeTan();
     });
@@ -239,7 +224,6 @@ function bindBilling(root) {
         bookingId = '';
         bookingChoice = 'yes';
         tendered = '';
-        leTanPOSCustomer = '';
         window.history.replaceState(null,'',billUrl('le-tan-pos'));
         renderLeTan();
     });
@@ -258,7 +242,6 @@ function selectBooking(id) {
     if (id && (!bookingCanLink(x) || (!finalized(serviceBill(x)) && serviceBill(x).remaining<=0))) return notify('Lịch không còn đủ điều kiện.');
     bookingId = id;
     bookingChoice = id ? 'yes' : 'no';
-    leTanPOSCustomer = x?.customerId || '';
     if (!id) bookingQuery = '';
 }
 
@@ -294,10 +277,9 @@ function cartTotals(q,b,due,products) {
         <h3>Điều chỉnh</h3>${fees.map(f=>cost(esc(f.type),f.amount)).join('')}${voucherField()}
         <div class="counter-total">
             ${cost('Tạm tính',(b?.subtotal||0)+q.subtotal)}
-            ${cost('Tổng phụ thu',fees.reduce((sum,f)=>sum+f.amount,0))}
+            ${b ? cost('Tổng phụ thu',fees.reduce((sum,f)=>sum+f.amount,0)) : ''}
             ${cost('Giảm giá',-((b?.discount||0)+q.discount)||0)}
-            ${cost('Tiền cọc đã nhận',b?.deposit)}
-            ${cost('Đã thanh toán khác',(b?.prepaid||0)+(b?.collected||0))}
+            ${b ? cost('Tiền cọc đã nhận',b.deposit) + cost('Đã thanh toán khác',(b.prepaid||0)+(b.collected||0)) : ''}
             <div class="counter-row"><strong>Còn phải trả</strong><b>${leTanMoney(due)}</b></div>
         </div>
         <h3>Phương thức thanh toán</h3>
@@ -305,11 +287,11 @@ function cartTotals(q,b,due,products) {
             <label><input type="radio" name="payment" value="cash" ${transfer?'':'checked'}>${posIcon('cash')}Tiền mặt</label>
             <label><input type="radio" name="payment" value="bank" ${transfer?'checked':''}>${posIcon('bank')}Chuyển khoản</label>
         </div>
-        ${transfer?'<p>Chưa có cấu hình và xác nhận từ ngân hàng. Chưa ghi nhận thanh toán.</p>':
+        ${transfer?`<p role="status">Cần chuyển ${leTanMoney(due)}. Chưa có xác nhận từ ngân hàng. Chưa ghi nhận thanh toán.</p>`:
             `<label class="counter-row">Tiền khách đưa<input type="number" inputmode="numeric" id="counter-cash" min="0" placeholder="0 ₫" value="${esc(tendered)}"></label>
-            <output class="counter-row" data-due="${due}"></output>`}
+            <output class="counter-row" aria-live="polite" data-due="${due}"></output>`}
         <div class="counter-actions"><button id="counter-save" ${ready?'':'disabled'}>Lưu tạm</button>
-        <button data-action="pos-checkout" ${ready&&!transfer?'':'disabled'}>Thanh toán</button></div>
+        <button data-action="pos-checkout" ${ready&&!transfer&&canTender(due)?'':'disabled'}>Thanh toán</button></div>
         <small>Mô phỏng tại ${esc(leTanBranchName)} · Không thu tiền thật</small>`;
 }
 
@@ -324,7 +306,6 @@ function restoreCounter(requestedId='') {
             return;
         }
         selectBooking(saved.bookingId);
-        leTanPOSCustomer = saved.customer;
         leTanVoucher = saved.voucher;
         const products = availableProducts();
         leTanCart = saved.cart.map(line=>{
@@ -333,6 +314,11 @@ function restoreCounter(requestedId='') {
         });
         if (!leTanPOSQuote().valid) notify('Kiểm tra lại tồn kho và giá trong giỏ đã lưu.');
     } catch { notify('Không đọc được giỏ tạm.'); }
+}
+
+function canTender(due) {
+    // Dịch vụ vẫn cho nhập tiền hoặc thu từng phần ở bước xác nhận.
+    return bookingChoice === 'yes' || (Number.isSafeInteger(Number(tendered)) && Number(tendered) >= due && due > 0);
 }
 
 function bindCounter(root) {
@@ -347,7 +333,7 @@ function bindCounter(root) {
     get('#counter-save').onclick = ()=>{
         try {
             sessionStorage.setItem(counterKey(),JSON.stringify({bookingId,
-                closed:!!bookingId && finalized(serviceBill(selectedBooking())),customer:leTanPOSCustomer,voucher:leTanVoucher,
+                closed:!!bookingId && finalized(serviceBill(selectedBooking())),voucher:leTanVoucher,
                 cart:leTanCart.map(({name,sku,price,qty})=>({name,sku,price,qty}))}));
             notify('Đã lưu giỏ tạm trong tab này.');
         } catch { notify('Không lưu được giỏ tạm.'); }
@@ -362,7 +348,9 @@ function bindCounter(root) {
         cash.oninput = ()=>{
             tendered=cash.value;
             const output=get('output');
-            const change=Number(tendered)-Number(output.dataset.due);
+            const due=Number(output.dataset.due);
+            const change=Number(tendered)-due;
+            get('[data-action="pos-checkout"]').disabled = get('#counter-save').disabled || !canTender(due);
             output.innerHTML=`<span>${tendered && change<0?'Còn thiếu':'Tiền thừa'}</span><strong>${leTanMoney(tendered?Math.abs(change):0)}</strong>`;
         };
         cash.oninput();
@@ -376,7 +364,7 @@ function checkoutCart() {
     const merge = x && serviceInvoiceReady(x);
     const b = merge ? structuredClone(serviceBill(x)) : {
         id:'POS-'+Date.now(), branchCode:leTanBranch, branchName:leTanBranchName,
-        customerId:q.customer?.id, customerName:q.customer?.name || 'Khách tại quầy',
+        customerId:q.customer?.id, customerName:q.customer?.name || 'Khách vãng lai',
         status:'Nháp', items:[], transactions:[], subtotal:0, discount:0, total:0, remaining:0, collected:0
     };
     b.items.push(...leTanCart.map(({name,sku,qty,price})=>({name,sku,qty,price})));
@@ -387,6 +375,12 @@ function checkoutCart() {
     b.total += q.total;
     b.remaining += q.total;
     if (transfer || (merge && serviceBill(x).remaining<=0)) return;
+    if (bookingChoice === 'no') {
+        if (!canTender(b.remaining)) return;
+        // Lưu đồng bộ và xóa giỏ trước khi xử lý lần bấm tiếp theo.
+        saveCollection(b,b.remaining,Number(tendered),true);
+        return;
+    }
     openBill(b,true,true);
 }
 
@@ -397,14 +391,15 @@ function openBill(b, focusPayment=false, fromCart=false) {
     const due = b.remaining;
     const payable = !locked && (!b.appointment || serviceInvoiceReady(x));
     const lines = b.items.map(l=>leTanCostLine((l.sku ? l.sku+' · ' : '')+l.name+' × '+l.qty,l.price*l.qty)).join('');
-    modal(`<div class="bill-detail"><span class="staff-section-kicker">${fromCart ? 'XÁC NHẬN THANH TOÁN MÔ PHỎNG' : 'MÔ PHỎNG'} · ${esc(b.id)}</span>
+    const displayBill = focusPayment || fromCart ? modal : html => ChiTiet.show(html, 'Chi tiết hóa đơn');
+    displayBill(`<div class="bill-detail"><p>Mã hóa đơn: ${esc(b.id)} · Mô phỏng</p>
         ${linked ? `<p>Lịch ${esc(linked.id)} · Phiếu mới độc lập, không lưu liên kết lịch.</p>` : ''}
-        <h2>${esc(name)}</h2><p>${esc(phone)} ${x ? ' · '+esc(pet) : ''}</p>
+        ${ChiTiet.fields([['Khách hàng',name],['Điện thoại',phone],...(x?[['Thú cưng',pet]]:[])])}
         ${x ? `<p>Lịch ${esc(x.id)} · ${esc(x.status)} · ${esc(x.date)} ${esc(x.time)} · ${esc(bookingInvoiceStatus(x))}</p>` : ''}
         <p>Hóa đơn · ${locked?'Đã Phát Hành':'Nháp'}<br>Thanh toán · ${payment}</p>
         ${lines}${(b.fees || []).map(f=>leTanCostLine('Phụ thu · '+f.type,f.amount)).join('')}
         ${leTanCostLine('Giảm giá',-b.discount)}${leTanCostLine('Tổng cộng',b.total)}
-        ${leTanCostLine('Đã cọc',b.deposit)}${leTanCostLine('Đã trả trước',b.prepaid)}
+        ${x ? leTanCostLine('Đã cọc',b.deposit) + leTanCostLine('Đã trả trước',b.prepaid) : ''}
         ${transactionLines(b)}${leTanCostLine('Còn phải thu',due,true)}
         ${x && !fromCart ? counterLink(x) : ''}
         ${locked ? '<button class="staff-button staff-button-primary" id="print-bill">Xem / in phiếu</button>' :
@@ -414,7 +409,8 @@ function openBill(b, focusPayment=false, fromCart=false) {
             <label>Thu lần này<input type="number" inputmode="numeric" min="1" max="${due}" value="${due}" name="amount" required></label>
             <label id="cash-field">Tiền khách đưa<input type="number" inputmode="numeric" name="received" min="0" required></label>
             <output aria-live="polite"></output>` : ''}
-            <p role="alert"></p><button class="staff-button staff-button-primary">${due?'Ghi nhận tiền mặt':'Chốt hóa đơn'} (mô phỏng)</button>
+            <p role="alert"></p><button class="staff-button staff-button-primary">${due?'Ghi nhận tiền mặt':'Chốt hóa đơn'}</button>
+            ${!focusPayment && !fromCart?'<button type="button" class="staff-button staff-button-light" onclick="closeModal()">Hủy</button>':''}
         </form>`}</div>`);
     const print = document.querySelector('#print-bill');
     if (print) print.onclick = () => leTanShowReceipt(b);
@@ -463,7 +459,8 @@ function openBill(b, focusPayment=false, fromCart=false) {
 
 function saveCollection(b,amount,received,fromCart) {
     const date = leTanTimestamp();
-    const next = {...b,date,received,payment:amount?'Tiền Mặt':'Đã trả trước',
+    const cashier = document.querySelector('.account-identity strong')?.textContent.trim() || source.admin.employeeId || source.accountId;
+    const next = {...b,date,cashier,received,payment:amount?'Tiền Mặt':'Đã trả trước',
         remaining:b.remaining-amount,collected:b.collected+amount,transactions:[...b.transactions]};
     if (amount) next.transactions.push({date,amount,received,method:next.payment,status:'Thành Công'});
     if (!next.remaining) next.status='Đã Phát Hành';

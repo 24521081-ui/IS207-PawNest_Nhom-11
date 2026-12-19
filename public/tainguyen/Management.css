@@ -40,3 +40,15 @@
 .mg-bar {grid-template-columns:1fr auto;gap:4px}
 .mg meter {grid-row:2;grid-column:1/-1}
 }
+
+.mg .mg-tabs {display:flex;gap:4px;overflow-x:auto;align-items:center;padding:4px;background:white;border-radius:14px}
+.mg .mg-tabs :is(a,button) {
+    display:flex;align-items:center;gap:7px;white-space:nowrap;flex:none;margin:0;
+    border:0;border-radius:10px;padding:10px 14px;font-size:14px;min-height:40px;text-decoration:none
+}
+.mg .mg-tabs :is(a:hover,[aria-current],[aria-pressed=true]) {background:#e5eef7}
+
+#sales-overview {margin-bottom:18px}
+.mg-charts {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(430px,100%),1fr));gap:16px}
+.mg-charts section {max-height:360px;overflow:auto}
+.mg-charts .mg-bar {overflow-wrap:anywhere}

@@ -1,5 +1,46 @@
 'use strict';
 
+async function ganThaoTacDon(actions, feedback, don, refresh) {
+    const id = don.Ma_DH;
+    if (don.Trang_Thai === 'Chờ Xử Lý') {
+        const nut = document.createElement('button');
+        nut.className = 'staff-button staff-button-primary';
+        nut.textContent = 'Tiếp nhận đơn';
+        actions.append(nut);
+        nut.addEventListener('click', async () => {
+            nut.disabled = true;
+            try {
+                await P.api('api/don-hang.php?' + new URLSearchParams({action:'tiep-nhan',id}), {method:'POST',body:{}});
+                await refresh();
+            } catch (error) {
+                feedback.textContent = error.message;
+                nut.disabled = false;
+            }
+        });
+    }
+    if (['Chờ Thanh Toán','Chờ Xử Lý','Đang Chuẩn Bị'].includes(don.Trang_Thai)
+        && !don.lich_su.some(moc => moc.Loai_Bien_Dong === 'ORDER_OUT')) {
+        const formHuy = document.createElement('form');
+        formHuy.innerHTML = '<label class="field">Lý do hủy<textarea name="reason" required maxlength="1000"></textarea></label>'
+            + '<button type="submit" class="staff-button staff-button-danger-outline">Hủy đơn</button>';
+        actions.append(formHuy);
+        formHuy.addEventListener('submit', async event => {
+            event.preventDefault();
+            const nut = formHuy.querySelector('button');
+            nut.disabled = true;
+            try {
+                await P.api('api/don-hang.php?' + new URLSearchParams({action:'van-hanh-huy',id}),
+                    {method:'POST',body:Object.fromEntries(new FormData(formHuy))});
+                await refresh();
+            } catch (error) {
+                feedback.textContent = error.message;
+                nut.disabled = false;
+            }
+        });
+    }
+    await hienNutPhieuBanHang(actions, don.Ma_DH, 'staff-button staff-button-primary');
+}
+
 async function hienDonVanHanh() {
     const vung = document.querySelector('#staff-orders');
     if (!vung) return;
@@ -20,43 +61,7 @@ async function hienDonVanHanh() {
                 + '</p><p>' + esc(don.Phuong_Thuc_TT + ' · ' + (don.thanh_toan.find(gd => gd.Trang_Thai === 'Cần Hoàn Tiền')?.Trang_Thai ?? don.thanh_toan.at(-1)?.Trang_Thai ?? 'Chưa ghi nhận'))
                 + '</p><p>' + esc(don.tai_chinh?.thong_bao || '') + '</p><strong>' + money(don.Tong_Tien) + '</strong><div class="staff-action-stack"></div>'
                 + '<p role="status"></p></section>';
-            if (don.Trang_Thai === 'Chờ Xử Lý') {
-                const nut = document.createElement('button');
-                nut.className = 'staff-button staff-button-primary';
-                nut.textContent = 'Tiếp nhận đơn';
-                vung.querySelector('.staff-action-stack').append(nut);
-                nut.addEventListener('click', async () => {
-                    nut.disabled = true;
-                    try {
-                        await P.api('api/don-hang.php?' + new URLSearchParams({action:'tiep-nhan',id}), {method:'POST',body:{}});
-                        await hienDonVanHanh();
-                    } catch (error) {
-                        vung.querySelector('[role=status]').textContent = error.message;
-                        nut.disabled = false;
-                    }
-                });
-            }
-            if (['Chờ Thanh Toán','Chờ Xử Lý','Đang Chuẩn Bị'].includes(don.Trang_Thai)
-                && !don.lich_su.some(moc => moc.Loai_Bien_Dong === 'ORDER_OUT')) {
-                const formHuy = document.createElement('form');
-                formHuy.innerHTML = '<label class="field">Lý do hủy<textarea name="reason" required maxlength="1000"></textarea></label>'
-                    + '<button type="submit" class="staff-button staff-button-danger-outline">Hủy đơn</button>';
-                vung.querySelector('.staff-action-stack').append(formHuy);
-                formHuy.addEventListener('submit', async event => {
-                    event.preventDefault();
-                    const nut = formHuy.querySelector('button');
-                    nut.disabled = true;
-                    try {
-                        await P.api('api/don-hang.php?' + new URLSearchParams({action:'van-hanh-huy',id}),
-                            {method:'POST',body:Object.fromEntries(new FormData(formHuy))});
-                        await hienDonVanHanh();
-                    } catch (error) {
-                        vung.querySelector('[role=status]').textContent = error.message;
-                        nut.disabled = false;
-                    }
-                });
-            }
-            await hienNutPhieuBanHang(vung.querySelector('.staff-action-stack'), don.Ma_DH, 'staff-button staff-button-primary');
+            await ganThaoTacDon(vung.querySelector('.staff-action-stack'), vung.querySelector('[role=status]'), don, hienDonVanHanh);
             return;
         }
         const loc = {q: query.get('q') || '', status: query.get('status') || '', nhom: query.get('nhom') || ''};
@@ -104,9 +109,8 @@ void hienDonVanHanh();
     const root=document.getElementById('staff-order-view');
     if(!root)return;
     const params=new URLSearchParams(location.search);
-    const route=source.role==='VT02'?'le-tan-don-hang':source.role==='VT05'?'branch-orders':'system-orders';
-    const detailRoute=source.role==='VT02'?'le-tan-chi-tiet-don-hang':route;
-    let page=1,q='',status='',group=params.get('nhom')||'',revision=0;
+    const customerDirectory = source.managementUrls?.customers;
+    let q='',status='',group=params.get('nhom')||'',revision=0;
     const states=['','Chờ Thanh Toán','Chờ Xử Lý','Đang Chuẩn Bị','Đang Giao','Hoàn Thành','Đã Hủy'];
     const badge=value=>`<span class="service-badge" data-status="${esc(value)}">${esc(value)}</span>`;
     const amount=value=>esc(money(Number(value)));
@@ -114,19 +118,54 @@ void hienDonVanHanh();
         const current=++revision;
         root.innerHTML='<p role="status">Đang tải đơn hàng…</p>';
         try {
-            if(params.has('id')){
-                const {data:d}=await P.api('api/don-hang.php?'+new URLSearchParams({action:'chi-tiet-van-hanh',id:params.get('id')}));
-                if(current!==revision)return;
-                root.innerHTML=`<section class="panel"><a href="${esc(P.url(route))}">← Danh sách đơn</a><h2>Đơn hàng ${P.serviceCode(d.Ma_DH)} ${badge(d.Trang_Thai)}</h2><p>${esc(d.Ma_CN)} · ${P.serviceTime(d.Ngay_Tao)} · ${esc(d.Phuong_Thuc_TT)}</p><p>${esc(d.Ten_Nguoi_Nhan)} · ${esc(d.SDT_Nguoi_Nhan||'')}</p><p>${esc(d.Dia_Chi_Giao_Hang||'')}</p><div class="service-table-wrap"><table class="service-table"><thead><tr><th>Sản phẩm/SKU</th><th>Số lượng</th><th>Đơn giá</th></tr></thead><tbody>${d.items.map(x=>`<tr><td>${esc(x.Ten_Hang_Khi_Dat)}<small>${esc(x.Ma_SKU)}</small></td><td>${esc(x.So_Luong)}</td><td>${amount(x.Don_Gia_Khi_Dat)}</td></tr>`).join('')}</tbody></table></div><div class="service-money"><div><small>Tiền hàng</small><b>${amount(d.Tien_Hang)}</b></div><div><small>Phí giao</small><b>${amount(d.Phi_Giao)}</b></div><div><small>Giảm giá</small><b>${amount(Number(d.Giam_Tien_Hang)+Number(d.Giam_Phi_Giao))}</b></div><div><small>Tổng tiền</small><b>${amount(d.Tong_Tien)}</b></div></div></section>`;
-                return;
-            }
-            const {data}=await P.api('api/don-hang.php?'+new URLSearchParams({action:'danh-sach-van-hanh',page,q,trang_thai:status,nhom:group}));
+            const query={action:'danh-sach-van-hanh',q,trang_thai:status,nhom:group};
+            const fetchPage=async page=>(await P.api('api/don-hang.php?'+new URLSearchParams({...query,page}))).data;
+            const data=await fetchPage(1);
             if(current!==revision)return;
-            root.innerHTML=`<form class="panel service-filter"><input name="q" aria-label="Tìm mã đơn, tên hoặc số điện thoại" placeholder="Tìm mã đơn, tên hoặc số điện thoại" value="${esc(q)}"><label>Trạng thái<select name="status">${states.map(s=>`<option value="${esc(s)}" ${s===status?'selected':''}>${esc(s||'Tất cả')}</option>`).join('')}</select></label><button class="btn">Tìm</button><a href="${esc(P.url(route))}">Tất cả</a><a href="${esc(P.url(route,{nhom:'dang-xu-ly'}))}">Đang xử lý</a></form><p>${data.pagination.total} đơn trực tuyến</p><div class="service-table-wrap"><table class="service-table"><thead><tr><th>Mã đơn</th>${source.role==='VT06'?'<th>Chi nhánh</th>':''}<th>Người nhận</th><th>Ngày tạo</th><th>Trạng thái</th><th>Tổng tiền</th><th>Thao tác</th></tr></thead><tbody>${data.items.map(d=>`<tr><td class="service-code">${P.serviceCode(d.Ma_DH)}</td>${source.role==='VT06'?`<td>${esc(d.Ma_CN)}</td>`:''}<td>${esc(d.Ten_Nguoi_Nhan)}<small>${esc(d.SDT_Nguoi_Nhan||'')}</small></td><td>${P.serviceTime(d.Ngay_Tao)}</td><td>${badge(d.Trang_Thai)}</td><td>${amount(d.Tong_Tien)}</td><td><a href="${esc(P.url(detailRoute,{id:d.Ma_DH}))}">Chi tiết</a></td></tr>`).join('')}</tbody></table>${data.items.length?'':'<p>Chưa có đơn phù hợp.</p>'}</div><nav><button class="btn secondary" data-order-page="${page-1}" ${page<=1?'disabled':''}>Trang trước</button> <span>Trang ${page} / ${Math.max(1,data.pagination.total_pages)}</span> <button class="btn secondary" data-order-page="${page+1}" ${page>=data.pagination.total_pages?'disabled':''}>Trang sau</button></nav>`;
+            const row=({row:d,rank})=>`<tr><td class="service-code">${P.tableCode(d.Ma_DH)}</td>${source.role==='VT06'?`<td>${esc(d.Ma_CN)}</td>`:''}<td>${esc(d.Ten_Nguoi_Nhan)}</td><td>${P.tableTime(d.Ngay_Tao)}</td><td>${P.tableBadge(d.Trang_Thai,rank)}</td><td>${amount(d.Tong_Tien)}</td><td><button class="btn secondary" data-order-id="${esc(d.Ma_DH)}">Chi tiết</button></td></tr>`;
+            root.innerHTML=`<form class="panel service-filter"><input name="q" aria-label="Tìm mã đơn, tên hoặc số điện thoại" placeholder="Tìm mã đơn, tên hoặc số điện thoại" value="${esc(q)}"><label>Trạng thái<select name="status">${states.map(s=>`<option value="${esc(s)}" ${s===status?'selected':''}>${esc(s||'Tất cả')}</option>`).join('')}</select></label><label>Nhóm đơn<select name="nhom"><option value="" ${group?"":"selected"}>Tất cả</option><option value="dang-xu-ly" ${group==="dang-xu-ly"?"selected":""}>Đang xử lý</option></select></label><button class="btn">Tìm</button>${customerDirectory?`<a href="${esc(customerDirectory)}">Tra cứu khách hàng</a>`:''}</form><div class="service-table-wrap"><table class="service-table"><thead><tr><th>Mã đơn</th>${source.role==='VT06'?'<th>Chi nhánh</th>':''}<th>Người nhận</th><th>Ngày tạo</th><th>Trạng thái</th><th>Tổng tiền</th><th>Thao tác</th></tr></thead><tbody></tbody></table>${data.items.length?'':'<p>Chưa có đơn phù hợp.</p>'}</div>`;
+            await P.scrollTable(root.querySelector('.service-table-wrap'),data,{
+                key:'Ma_DH',fetchPage,active:()=>current===revision,
+                prepare:(items,now)=>items.map(d=>P.orderTask(d,now)),
+                render:items=>items.map(row).join('')
+            });
         }catch(error){if(current===revision)root.innerHTML=`<p role="alert">${esc(error.message)}</p><button class="btn" data-order-retry>Thử lại</button>`;}
     }
-    root.addEventListener('submit',e=>{e.preventDefault();const form=new FormData(e.target);q=String(form.get('q')||'').trim();status=String(form.get('status')||'');page=1;void load();});
-    root.addEventListener('click',e=>{const button=e.target.closest('[data-order-page],[data-order-retry]');if(!button)return;if(button.dataset.orderPage)page=Number(button.dataset.orderPage);void load();});
+    function orderDetail(id) {
+        const dialog=ChiTiet.open(root,'Chi tiết đơn hàng','');
+        const content=dialog.querySelector('.ct-content');
+        const canManage = ['VT02','VT05'].includes(source.role);
+        let changed = false;
+        dialog.addEventListener('close', () => { if(changed) void load(); }, {once:true});
+        async function refresh(){
+            content.textContent='Đang tải đơn hàng…';
+            try {
+                const {data:d}=await P.api('api/don-hang.php?'+new URLSearchParams({action:canManage ? 'van-hanh-chi-tiet' : 'chi-tiet-van-hanh',id}));
+                content.innerHTML=ChiTiet.fields([
+                    ['Mã đơn',d.Ma_DH],['Trạng thái',d.Trang_Thai],['Chi nhánh',d.Ma_CN],
+                    ['Ngày tạo',P.serviceTime(d.Ngay_Tao)],['Thanh toán',d.Phuong_Thuc_TT],
+                    ['Người nhận',d.Ten_Nguoi_Nhan],['Điện thoại',d.SDT_Nguoi_Nhan],['Địa chỉ giao hàng',d.Dia_Chi_Giao_Hang]
+                ])+`<h3>Sản phẩm</h3><div class="service-table-wrap"><table class="service-table"><thead><tr><th>Sản phẩm/SKU</th><th>Số lượng</th><th>Đơn giá</th></tr></thead><tbody>${d.items.map(x=>`<tr><td>${esc(x.Ten_Hang_Khi_Dat)}<small>${esc(x.Ma_SKU)}</small></td><td>${esc(x.So_Luong)}</td><td>${amount(x.Don_Gia_Khi_Dat)}</td></tr>`).join('')}</tbody></table></div><div class="service-money"><div><small>Tiền hàng</small><b>${amount(d.Tien_Hang)}</b></div><div><small>Phí giao</small><b>${amount(d.Phi_Giao)}</b></div><div><small>Giảm giá</small><b>${amount(Number(d.Giam_Tien_Hang)+Number(d.Giam_Phi_Giao))}</b></div><div><small>Tổng tiền</small><b>${amount(d.Tong_Tien)}</b></div></div>`;
+                if(canManage){
+                    content.insertAdjacentHTML('beforeend','<div class="staff-action-stack"></div><p role="status"></p>');
+                    await ganThaoTacDon(content.querySelector('.staff-action-stack'), content.querySelector('[role=status]'), d, async () => {
+                        changed = true;
+                        if(dialog.open) await refresh();
+                    });
+                }
+            } catch(error) {
+                content.innerHTML=`<p role="alert">${esc(error.message)}</p><button class="btn">Thử lại</button>`;
+                content.querySelector('button').onclick=refresh;
+            }
+        }
+        void refresh();
+    }
+    root.addEventListener('click',e=>{
+        const id=e.target.closest('[data-order-id]')?.dataset.orderId;
+        if(id)orderDetail(id);
+    });
+    root.addEventListener('submit',e=>{e.preventDefault();const form=new FormData(e.target);q=String(form.get('q')||'').trim();status=String(form.get('status')||'');group=String(form.get('nhom')||'');void load();});
+    root.addEventListener('click',e=>{if(e.target.closest('[data-order-retry]'))void load();});
     P.pageRender=load;
-    void load();
+    void load().then(()=>{if(params.get('id'))orderDetail(params.get('id'));});
 })();
