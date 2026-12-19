@@ -171,6 +171,14 @@ async function initBooking() {
         if (account.Ma_VT !== 'VT01' || !account.Ma_KH) throw new Error('Đặt lịch dành cho khách hàng có hồ sơ hợp lệ.');
         if (String(account.Ma_TK) !== String(source.accountId)) throw new Error('Tài khoản đã thay đổi. Vui lòng tải lại trang.');
         bookingAccount = account;
+        if (resumeId && /^[a-z0-9-]{1,20}$/i.test(resumeId)) {
+            // Biên nhận chỉ cần phiên hiện tại và kết quả xác minh từ BE.
+            activeHold = {Dat_Lich:{Ma_DL:resumeId},Trang_Thai_Giu:'DANG_KIEM_TRA'};
+            $('#booking-auth').textContent = '';
+            renderBookingHold();
+            await pollBookingHold();
+            if (activeHold) return;
+        }
         const branches=await P.api('api/chi-nhanh.php?action=danh-sach-hoat-dong');bookingActiveBranches=branches.data;
         const { data } = await P.api('api/thu-cung.php?action=danh-sach');
         state.pets = data.map(petFromApi);
@@ -199,7 +207,7 @@ async function initBooking() {
         $('#booking-auth').textContent = '';
         P.draft();
         renderBooking();
-        const receiptId = resumeId || (!pending ? requestedId : null);
+        const receiptId = !pending ? requestedId : null;
         if (receiptId && /^[a-z0-9-]{1,20}$/i.test(receiptId)) {
             activeHold = {Dat_Lich:{Ma_DL:receiptId},Trang_Thai_Giu:'DANG_KIEM_TRA'};
             renderBookingHold();
@@ -775,6 +783,7 @@ function renderBookingHold(){
     const paid = holdState === 'DA_DAT_COC';
     const pendingApproval = h.Trang_Thai === 'Chờ Duyệt';
     const awaitingDeposit = pendingApproval && holdState === 'DANG_GIU';
+    const checking = holdState === 'DANG_KIEM_TRA';
     const ended = ['HET_HAN', 'DA_HUY'].includes(holdState);
     const closed = ['Đã Hủy', 'Từ Chối'].includes(h.Trang_Thai);
     const hasServiceStatus = h.Trang_Thai && !pendingApproval && !(closed && ended);
@@ -785,13 +794,13 @@ function renderBookingHold(){
     const status = hasServiceStatus ? P.bookingStage(h) : (labels[holdState] ?? h.Trang_Thai);
     $('#booking-payment').classList.toggle('is-success', paid && !closed);
     $('#booking-payment').classList.toggle('booking-recovery', ended);
-    $('#booking-payment-title').textContent = hasServiceStatus || ended ? status
+    $('#booking-payment-title').textContent = hasServiceStatus || ended || checking ? status
         : paid ? 'Đã nhận đặt cọc' : 'Giữ chỗ và đặt cọc';
     $('#booking-payment-note').textContent = ended
-        ? 'Lựa chọn đã được giữ lại. Hãy kiểm tra lại phòng và lịch trước khi đặt lại.'
+        ? 'Hãy kiểm tra lại phòng và khung giờ khi đặt lịch mới.'
         : paid && pendingApproval ? 'Lịch đặt đang chờ chi nhánh xác nhận.'
         : hasServiceStatus ? 'Xem chi tiết lịch để theo dõi dịch vụ và số tiền còn lại.' : '';
-    $('#booking-refresh-hold').hidden = !h.Trang_Thai;
+    $('#booking-refresh-hold').hidden = false;
     $('#booking-refresh-hold').disabled = holdBusy;
     P.mount('#booking-payment-detail',`<p><b class="booking-code">${P.serviceCode(h.Ma_DL)}</b> <button type="button" class="link" data-copy-hold="${esc(h.Ma_DL)}" aria-label="Sao chép mã lịch" title="Sao chép mã lịch">⧉</button> · ${esc(h.Ten_CN??bookingContext?.Chi_Nhanh.Ten_CN??'')}</p><p>${esc(status)}</p>${h.Tong_Tien?`<div class="booking-summary-row"><span>Tổng cộng</span><b>${esc(formatBookingMoney(h.Tong_Tien))}</b></div><div class="booking-summary-row"><span>Đặt cọc</span><b>${esc(formatBookingMoney(h.Tien_Coc_Yeu_Cau))}</b></div><div class="booking-summary-row"><span>Đã cọc</span><b>${esc(formatBookingMoney(activeHold.Da_Thanh_Toan??'0.00'))}</b></div><div class="booking-summary-row"><span>Còn lại</span><b>${closed || ended ? 'Không thu thêm' : hasServiceStatus ? 'Xem chi tiết lịch' : esc(formatBookingMoney(activeHold.Con_Lai))}</b></div>`:''}${activeHold.Phong?.map(p=>`<p><b>${esc(p.Ten_Loai_Phong??'Phòng của bé')}</b> · ${p.Thu_Cung.map(t=>esc(t.Ten_TC)).join(', ')}<br>${esc(formatBookingTime(p.Nhan_Phong_Du_Kien))} → ${esc(formatBookingTime(p.Tra_Phong_Du_Kien))} · ${P.serviceDuration(p.Nhan_Phong_Du_Kien,p.Tra_Phong_Du_Kien)} · ${esc(formatBookingMoney(p.Don_Gia_Khi_Dat))}</p>`).join('')??''}${activeHold.Chi_Tiet?.map(p=>`<p><b>${esc(p.Ten_TC)}</b> · ${esc(p.Ten_DV??'Chăm sóc')}<br>${esc(formatBookingTime(p.Bat_Dau_Du_Kien))} → ${esc(formatBookingTime(p.Ket_Thuc_Du_Kien))}</p>`).join('')??''}${activeHold.Thanh_Toan?.some(t=>t.Trang_Thai==='Thanh Toán Muộn')?'<p role="alert">Thanh toán thử đến muộn; lượt giữ cũ không được khôi phục.</p>':''}${activeHold.Thanh_Toan?.[0]?.Trang_Thai==='Thất Bại'?'<p role="alert">Thanh toán chưa thành công. Bạn có thể thử lại trong thời gian giữ chỗ.</p>':''}`);
     $('#booking-demo-pay').hidden = !activeHold.Thu_Nghiem || !awaitingDeposit;
@@ -810,7 +819,10 @@ function renderBookingHold(){
     if(activeHold.Trang_Thai_Giu!=='DANG_GIU'||activeHold.Dat_Lich.Trang_Thai!=='Chờ Duyệt'){el.textContent='';return;}
     const remaining=Math.max(0,Number(activeHold.Dat_Lich.Giay_Con_Lai??0)-Math.floor((performance.now()-holdReceivedAt)/1000));
     el.textContent=remaining>0?`Còn ${Math.floor(remaining/60)}:${String(remaining%60).padStart(2,'0')} để đặt cọc${remaining<=30?' — thời gian sắp hết':remaining<=60?' — còn dưới một phút':''}.`:'Đang kiểm tra hiệu lực giữ chỗ với máy chủ…';
-    el.setAttribute('data-urgency',remaining<=30?'30':remaining<=60?'60':'normal');if(remaining===0)$('#booking-pay-demo').disabled=true;
+    el.setAttribute('data-urgency',remaining<=30?'30':remaining<=60?'60':'normal');
+    if (remaining === 0) {
+        for (const id of ['#booking-pay-demo', '#booking-apply-voucher', '#booking-hold-cancel']) $(id).disabled = true;
+    }
 }
 async function pollBookingHold(){
     if(!activeHold||holdBusy)return;holdBusy=true;
@@ -844,13 +856,19 @@ $('#booking-apply-voucher').addEventListener('click',async()=>{
     catch(error){if(error.status===401)location.assign(bookingLoginURL());else $('#booking-payment-error').textContent=error.message;}
     finally{holdBusy=false;renderBookingHold();}
 });
-$('#booking-hold-cancel').addEventListener('click',()=>{void changeBookingHold('huy-giu-cho');});
+$('#booking-hold-cancel').addEventListener('click', () => {
+    if (holdBusy || activeHold?.Trang_Thai_Giu !== 'DANG_GIU') return;
+    if (confirm('Bạn muốn hủy lượt giữ chỗ chưa đặt cọc này?')) void changeBookingHold('huy-giu-cho');
+});
 $('#booking-rebook').addEventListener('click',()=>{if(!booking.ma_thu_cung.length){location.assign(P.url('dat-lich'));return;}activeHold=null;rebookRequested=true;history.replaceState(null,'',P.url('dat-lich'));try{sessionStorage.removeItem('pawnest-booking-hold');}catch{}groomingQuote=null;stayQuote=null;groomingAccepted=false;stayAccepted=false;renderBookingHold();renderBookingSummary();if(booking.hinh_thuc==='spa')void previewGrooming();else void requestStay(true);});
 $('#booking-new').addEventListener('click',()=>location.assign(P.url('dat-lich')));
 
 setInterval(updateBookingClock,1000);
 setInterval(()=>{
-    if(!document.hidden&&activeHold?.Dat_Lich.Trang_Thai==='Chờ Duyệt'&&['DANG_GIU','DA_DAT_COC'].includes(activeHold.Trang_Thai_Giu))void pollBookingHold();
+    if (document.hidden || !activeHold) return;
+    const {Trang_Thai_Giu, Dat_Lich} = activeHold;
+    if (Trang_Thai_Giu === 'DANG_KIEM_TRA' ||
+        (Dat_Lich.Trang_Thai === 'Chờ Duyệt' && ['DANG_GIU', 'DA_DAT_COC'].includes(Trang_Thai_Giu))) void pollBookingHold();
 },15000);
 $('#booking-refresh-hold').addEventListener('click',()=>{void pollBookingHold();});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&activeHold)void pollBookingHold();});

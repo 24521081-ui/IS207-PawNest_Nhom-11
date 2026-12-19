@@ -37,11 +37,16 @@
             Chi_Phi: data.Chi_Phi
         });
         const resolvedFees = data.Phu_Thu.filter(fee=>fee.Trang_Thai!=='Chờ Xác Nhận');
+        const refunds = data.Thanh_Toan.filter(transaction => transaction.Loai_GD === 'Hoàn Tiền');
+        const refundInfo = refunds.length ? section('Hoàn tiền', refunds.map(transaction =>
+            pair(transaction.Trang_Thai, cost(transaction.So_Tien)) +
+            (transaction.Thoi_Diem_TT ? pair('Thời điểm ghi nhận', time(transaction.Thoi_Diem_TT)) : '')
+        ).join('')) : '';
         const grooming = data.Chi_Tiet.map(s => `<article><h3>${esc(s.Ten_TC)} · ${esc(s.Ten_DV)}</h3><p>${time(s.Bat_Dau_Du_Kien)} → ${time(s.Ket_Thuc_Du_Kien)}</p><p>${esc(s.Trang_Thai)} · ${cost(s.Don_Gia_Khi_Dat)}</p>${data.Phan_Cong.filter(p => p.Ma_CT_DV === s.Ma_CT_DV).map(p => `<p>Tiến độ: ${esc(p.Trang_Thai)} · Bắt đầu: ${time(p.Bat_Dau_Thuc_Te)} · Kết thúc: ${time(p.Ket_Thuc_Thuc_Te)}</p>`).join('')}</article>`).join('');
         const rooms = data.Phong.map(r => `<article><h3>${esc(r.Ten_Phong || r.Ma_Phong)} · ${esc(r.Ten_Loai_Phong)}</h3><p>${r.Thu_Cung.map(p => esc(p.Ten_TC)).join(', ')} · ${esc(r.Trang_Thai)}</p><p>${time(r.Nhan_Phong_Du_Kien)} → ${time(r.Tra_Phong_Du_Kien)} · ${P.serviceDuration(r.Nhan_Phong_Du_Kien,r.Tra_Phong_Du_Kien)}</p><p>Nhận thực tế: ${time(r.Nhan_Phong_Thuc_Te)} · Trả thực tế: ${time(r.Tra_Phong_Thuc_Te)}</p><ul>${r.Goi_Gia.map(g => `<li>${g.So_Luong} × ${g.So_Gio} giờ · ${cost(g.Don_Gia_Khi_Dat)}/gói</li>`).join('')}</ul>${pair('Tiền phòng đã chốt', cost(r.Thanh_Tien))}</article>`).join('');
         const journals = data.Nhat_Ky.map(j => `<article class="care-log"><b>${esc(j.Ten_TC)} · ${esc(j.Loai_Hoat_Dong)}</b> · <time>${time(j.Thoi_Diem)}</time><p style="white-space:pre-wrap">${esc(j.Noi_Dung)}</p>${/^api\/anh\.php\?ten=[a-f0-9]{48}\.(jpg|png|webp)$/.test(j.Duong_Dan_Anh || '') ? `<img width="240" alt="Nhật ký chăm sóc" src="${esc(j.Duong_Dan_Anh)}">` : ''}</article>`).join('');
         const invoice = data.Hoa_Don;
-        root.innerHTML = `<a href="index.php?trang=tai-khoan-lich-dat">← Lịch đặt</a><h2>${esc(data.Phong.length&&data.Chi_Tiet.length?'Lưu trú & Grooming':data.Phong.length?'Lưu trú':'Grooming')}</h2><p>${code(h.Ma_DL)}</p>${section('Thông tin lịch', `<p>${esc(h.Ten_CN)} · <strong>${esc(bookingStatus)}</strong></p>${h.Ghi_Chu?pair('Ghi chú',esc(h.Ghi_Chu)):''}${h.Trang_Thai==='Chờ Duyệt'?resume(h.Ma_DL,data.Trang_Thai_Giu):''}${h.Ma_Voucher ? pair('Voucher', esc(h.Ma_Voucher)) : ''}${section('Thông tin thú cưng', [...new Map([...data.Chi_Tiet,...data.Phong.flatMap(r=>r.Thu_Cung)].map(p=>[p.Ma_TC,p])).values()].map(p=>`<p>${esc(p.Ten_TC)} · ${esc(p.Loai)} · ${p.Can_Nang_Kg==null?'Chưa cập nhật cân nặng':esc(p.Can_Nang_Kg)+' kg'}</p>`).join(''))}${fee(data.Chi_Phi, P.bookingPaymentClosed(h.Trang_Thai, data.Trang_Thai_Giu))}${data.Trang_Thai_Giu === 'DANG_GIU' ? `<p>Đang chờ đặt cọc, còn ${Math.max(0, Number(data.Giay_Con_Lai))} giây.</p>` : ''}<button type="button" class="btn secondary" data-history-refresh>Làm mới tiến độ</button>`)}${section('Grooming', grooming)}${section('Phòng lưu trú', rooms)}${section('Nhật ký chăm sóc', journals)}${section('Phản hồi phụ thu', resolvedFees.map(x => `<p>${esc(x.Noi_Dung)} · ${cost(x.So_Tien)} · ${esc(x.Trang_Thai)}${x.Ngay_Phan_Hoi ? ' · ' + time(x.Ngay_Phan_Hoi) : ''}</p>`).join(''))}${section('Hóa đơn', invoice ? `<h3>${P.serviceCode(invoice.Ma_HD)} · ${esc(invoice.Trang_Thai)}</h3>${invoice.Chi_Tiet.map(x => `<p>${esc(x.Ten_Khoan_Thu)} · ${esc(x.So_Luong)} × ${cost(x.Don_Gia)} = ${cost(x.Thanh_Tien)}</p>`).join('')}${pair('Giảm giá', cost(invoice.Giam_Gia))}${pair('Tổng phải thanh toán', cost(invoice.Tong_Tien))}` : '')}${section('Lịch sử thanh toán', data.Thanh_Toan.map(t => `<article><h3>${esc(t.Loai_GD)} · ${cost(t.So_Tien)}</h3><p>${esc(t.Trang_Thai)} · ${time(t.Thoi_Diem_TT || t.Ngay_Tao)}</p><p>${P.serviceCode(t.Ma_TT)}${t.Cong_Thanh_Toan === 'PAWNEST_DEMO' ? ' · Thanh toán thử nghiệm, không phải giao dịch ngân hàng' : ''}</p></article>`).join(''))}`;
+        root.innerHTML = `<a href="index.php?trang=tai-khoan-lich-dat">← Lịch đặt</a><h2>${esc(data.Phong.length&&data.Chi_Tiet.length?'Lưu trú & Grooming':data.Phong.length?'Lưu trú':'Grooming')}</h2><p>${code(h.Ma_DL)}</p>${section('Thông tin lịch', `<p>${esc(h.Ten_CN)} · <strong>${esc(bookingStatus)}</strong></p>${h.Ghi_Chu?pair('Ghi chú',esc(h.Ghi_Chu)):''}${h.Trang_Thai==='Chờ Duyệt'?resume(h.Ma_DL,data.Trang_Thai_Giu):''}${h.Ma_Voucher ? pair('Voucher', esc(h.Ma_Voucher)) : ''}${section('Thông tin thú cưng', [...new Map([...data.Chi_Tiet,...data.Phong.flatMap(r=>r.Thu_Cung)].map(p=>[p.Ma_TC,p])).values()].map(p=>`<p>${esc(p.Ten_TC)} · ${esc(p.Loai)} · ${p.Can_Nang_Kg==null?'Chưa cập nhật cân nặng':esc(p.Can_Nang_Kg)+' kg'}</p>`).join(''))}${fee(data.Chi_Phi, P.bookingPaymentClosed(h.Trang_Thai, data.Trang_Thai_Giu))}${data.Trang_Thai_Giu === 'DANG_GIU' ? `<p>Đang chờ đặt cọc, còn ${Math.max(0, Number(data.Giay_Con_Lai))} giây.</p>` : ''}<button type="button" class="btn secondary" data-history-refresh>Làm mới tiến độ</button>`)}${section('Grooming', grooming)}${section('Phòng lưu trú', rooms)}${section('Nhật ký chăm sóc', journals)}${section('Phản hồi phụ thu', resolvedFees.map(x => `<p>${esc(x.Noi_Dung)} · ${cost(x.So_Tien)} · ${esc(x.Trang_Thai)}${x.Ngay_Phan_Hoi ? ' · ' + time(x.Ngay_Phan_Hoi) : ''}</p>`).join(''))}${refundInfo}${section('Hóa đơn', invoice ? `<h3>${P.serviceCode(invoice.Ma_HD)} · ${esc(invoice.Trang_Thai)}</h3>${invoice.Chi_Tiet.map(x => `<p>${esc(x.Ten_Khoan_Thu)} · ${esc(x.So_Luong)} × ${cost(x.Don_Gia)} = ${cost(x.Thanh_Tien)}</p>`).join('')}${pair('Giảm giá', cost(invoice.Giam_Gia))}${pair('Tổng phải thanh toán', cost(invoice.Tong_Tien))}` : '')}${section('Lịch sử thanh toán', data.Thanh_Toan.map(t => `<article><h3>${esc(t.Loai_GD)} · ${cost(t.So_Tien)}</h3><p>${esc(t.Trang_Thai)} · ${time(t.Thoi_Diem_TT || t.Ngay_Tao)}</p><p>${P.serviceCode(t.Ma_TT)}${t.Cong_Thanh_Toan === 'PAWNEST_DEMO' ? ' · Thanh toán thử nghiệm, không phải giao dịch ngân hàng' : ''}</p></article>`).join(''))}`;
     }
     async function load(quiet = false) {
         if(writing)return;
@@ -70,13 +75,30 @@
     root.addEventListener('click', e => { const button = e.target.closest('[data-history-page],[data-history-refresh]'); if (!button) return; if (button.dataset.historyPage) page = Number(button.dataset.historyPage); load(); });
     root.addEventListener('click',async e=>{
         const cancel=e.target.closest('[data-cancel-hold]');
-        if(cancel&&!writing&&confirm('Bạn muốn hủy lượt giữ chỗ này?')){
-            writing=true;cancel.disabled=true;
-            try{
-                await P.api('api/dat-lich.php?action=huy-giu-cho',{method:'POST',body:{ma_dl:cancel.dataset.cancelHold}});
-                writing=false;await load();notify('Đã hủy giữ chỗ.');
-            }catch(error){notify(error.message);}
-            finally{writing=false;if(cancel.isConnected)cancel.disabled=false;}
+        if (cancel) {
+            if (writing || !confirm('Bạn muốn hủy lượt giữ chỗ chưa đặt cọc này?')) return;
+            writing = true;
+            cancel.disabled = true;
+            try {
+                const {data} = await P.api('api/dat-lich.php?action=huy-giu-cho', {
+                    method: 'POST', body: {ma_dl: cancel.dataset.cancelHold}
+                });
+                writing = false;
+                await load();
+                if (data.Trang_Thai_Giu === 'DA_HUY') notify('Đã hủy giữ chỗ.');
+                if (data.Trang_Thai_Giu === 'HET_HAN') notify('Lượt giữ chỗ đã hết hạn.');
+            } catch (error) {
+                notify(error.message);
+                if (error.status === 401) P.profileError(error);
+                if (error.status === 409) {
+                    writing = false;
+                    await load(true);
+                }
+            } finally {
+                writing = false;
+                if (cancel.isConnected) cancel.disabled = false;
+            }
+            return;
         }
         const tab=e.target.closest('[data-history-tab]');
         if(tab){filters.nhom=tab.dataset.historyTab;filters.trang_thai='';page=1;history.replaceState(null,'',P.url(P.page,filters.nhom?{nhom:filters.nhom}:{}));void load();}
