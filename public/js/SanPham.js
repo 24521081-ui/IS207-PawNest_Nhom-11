@@ -130,7 +130,7 @@ function setupCatalogPurchase(form, id, variants, branchNames, choice, onAdded) 
             qty.disabled = !maxStock;
         }
         add.disabled = sending || !valid;
-        if (buy) buy.disabled = sending || !Number.isSafeInteger(item.qty) || item.qty < 1 || item.qty > maxStock;
+        if (buy) buy.disabled = sending || !Number.isSafeInteger(item.qty) || item.qty < 1 || item.qty > (item.branch ? limit : maxStock);
         if (!sending) message(limit && !valid ? 'Nhập số lượng từ 1 đến ' + number.format(limit) + ' theo tồn chi nhánh.' : '');
     }
     function showSku(preferredBranch) {
@@ -204,7 +204,7 @@ function setupCatalogPurchase(form, id, variants, branchNames, choice, onAdded) 
         try {
             const item = line();
             const { data } = await P.api('api/gio-hang.php?action=mua-ngay', {
-                method: 'POST', body: { sku_id: item.sku, quantity: item.qty }
+                method: 'POST', body: { sku_id: item.sku, quantity: item.qty, ...(item.branch ? {branch_id:item.branch} : {}) }
             });
             sessionStorage.setItem('pawnest-buy-now', JSON.stringify([{
                 id: data.Ma_SP, sku: data.Ma_SKU, branch: data.Ma_CN, qty: data.So_Luong,
