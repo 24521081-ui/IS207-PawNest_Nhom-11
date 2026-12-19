@@ -16,7 +16,7 @@ function recordDetail(type, item) {
             body += `<div class="row small"><span>${esc(item.service)}<br>${esc(item.spaDate)} · ${esc(item.slot)}</span><b>${money(item.spaFee)}</b></div>`;
     }
     else
-        body = `<p>${item.anonymous ? 'Người bạn ẩn danh' : esc(item.name)} · ${esc(item.date)}</p>`;
+        body = `<p>${item.anonymous ? 'Người bạn ẩn danh' : esc(item.name)} · ${esc(item.date)}</p><p>${esc(item.status || 'Đã ghi nhận demo')}</p>${['pending', 'failed'].includes(item.demoPayment) ? `<a class="link" href="${P.url('quyen-gop', { id: item.id })}">Tiếp tục xác minh demo</a>` : ''}`;
     return `<div class="panel"><div class="row"><b>Mã ${type === 'order' ? 'đơn hàng' : type === 'booking' ? 'đặt lịch' : 'quyên góp'}</b><b>${esc(item.id)}</b></div>${body}<div class="row total"><span>${type === 'donation' ? 'Số tiền minh họa' : 'Tổng cộng'}</span><span>${money(item.total ?? item.amount ?? 0)}</span></div></div>`;
 }
 P.history = function (type) {
@@ -34,5 +34,8 @@ if ($('#result-view')) {
     const type = P.page.includes('lich') ? 'booking' : P.page.includes('quyen-gop') ? 'donation' : 'order';
     const key = { order: 'orders', booking: 'bookings', donation: 'donations' }[type];
     const item = state[key].find(x => x.id === new URLSearchParams(location.search).get('id'));
-    P.mount('#result-view', item ? `<div class="result"><div class="success-icon">${icon('check')}</div><div class="eyebrow" style="justify-content:center">CẢM ƠN BẠN ĐÃ CHỌN PAWNEST</div><h2>${type === 'order' ? 'Đã tạo đơn hàng demo!' : type === 'booking' ? 'Đã gửi yêu cầu đặt lịch demo' : 'Đã ghi nhận quyên góp demo'}</h2><p>Thông tin đã được lưu vào lịch sử demo trong trình duyệt của bạn.</p>${recordDetail(type, item)}<div class="notice">Đây là kết quả minh họa. Không thu tiền, không giữ chỗ và không gửi email thật.</div><div class="button-row" style="justify-content:center"><a class="btn" href="${P.url({ order: 'tai-khoan-don-hang', booking: 'tai-khoan-lich-dat', donation: 'tai-khoan-quyen-gop' }[type])}">Xem lịch sử ${icon('arrow')}</a><a class="btn outline" href="${P.url('trang-chu')}">Về trang chủ</a></div></div>` : empty('Không tìm thấy thông tin', 'Mã này không có trong dữ liệu demo của trình duyệt hiện tại.'));
+    const pendingDonation = type === 'donation' && item?.demoPayment && item.demoPayment !== 'confirmed';
+    if (pendingDonation) {
+        P.mount('#result-view', `<p class="notice">${esc(item.status)}</p><a class="btn" href="${P.url('quyen-gop', { id: item.id })}">Tiếp tục xác minh demo</a>`);
+    } else P.mount('#result-view', item ? `<div class="result"><div class="success-icon">${icon('check')}</div><div class="eyebrow" style="justify-content:center">CẢM ƠN BẠN ĐÃ CHỌN PAWNEST</div><h2>${type === 'order' ? 'Đã tạo đơn hàng demo!' : type === 'booking' ? 'Đã gửi yêu cầu đặt lịch demo' : 'Đã ghi nhận quyên góp demo'}</h2><p>Thông tin đã được lưu vào lịch sử demo trong trình duyệt của bạn.</p>${recordDetail(type, item)}<div class="notice">Đây là kết quả minh họa. Không thu tiền, không giữ chỗ và không gửi email thật.</div><div class="button-row" style="justify-content:center"><a class="btn" href="${P.url({ order: 'tai-khoan-don-hang', booking: 'tai-khoan-lich-dat', donation: 'tai-khoan-quyen-gop' }[type])}">Xem lịch sử ${icon('arrow')}</a><a class="btn outline" href="${P.url('trang-chu')}">Về trang chủ</a></div></div>` : empty('Không tìm thấy thông tin', 'Mã này không có trong dữ liệu demo của trình duyệt hiện tại.'));
 }

@@ -1,20 +1,25 @@
 <form class="panel" id="donation-form">
-<h2>Thông tin quyên góp</h2>
-<div class="amounts">
-<button type="button" class="" onclick="donateAmount=50000;$('#donation-amount').value=50000;document.querySelectorAll('.amounts button').forEach(b=>b.classList.remove('active'));this.classList.add('active')">50.000 ₫</button>
-<button type="button" class="active" onclick="donateAmount=100000;$('#donation-amount').value=100000;document.querySelectorAll('.amounts button').forEach(b=>b.classList.remove('active'));this.classList.add('active')">100.000 ₫</button>
-<button type="button" class="" onclick="donateAmount=200000;$('#donation-amount').value=200000;document.querySelectorAll('.amounts button').forEach(b=>b.classList.remove('active'));this.classList.add('active')">200.000 ₫</button>
-</div>
-<label class="field">Số tiền khác (VNĐ)<input id="donation-amount" name="amount" type="number" min="10000" max="100000000" step="1000" required value="100000">
-</label>
-<label class="field">Họ và tên<input name="name" required value="Minh Nguyễn">
-</label>
-<label class="field">Email (không bắt buộc)<input name="email" type="email" placeholder="ban@example.com">
-</label>
-<label class="row small" style="justify-content:flex-start">
-<input name="anonymous" type="checkbox">Hiển thị ẩn danh</label>
-<button class="btn wide" type="submit">Xác nhận quyên góp demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<path d="M20 5c-3-3-7-1-8 1-1-2-5-4-8-1-4 4 1 9 8 15 7-6 12-11 8-15Z"/>
-</svg>
-</button>
+    <h2>Thông tin quyên góp mẫu</h2>
+    <fieldset class="amounts">
+        <legend>Chọn số tiền</legend>
+        <?php foreach ([50000, 100000, 200000] as $amount): ?>
+            <button type="button" data-donation-amount="<?= $amount ?>" aria-pressed="<?= $amount === 100000 ? 'true' : 'false' ?>"<?= $amount === 100000 ? ' class="active"' : '' ?>><?= number_format($amount, 0, ',', '.') ?> ₫</button>
+        <?php endforeach; ?>
+    </fieldset>
+    <label class="field">Số tiền (VNĐ)<input name="amount" type="number" min="10000" max="100000000" step="1000" required value="100000"></label>
+    <label class="field">Họ và tên<input name="name" required maxlength="100" autocomplete="name"></label>
+    <label class="row small" style="justify-content:flex-start"><input name="anonymous" type="checkbox"> Hiển thị ẩn danh</label>
+    <p class="error" id="donation-error" role="alert"></p>
+    <button class="btn wide" type="submit">Tiếp tục quyên góp demo</button>
 </form>
+<section class="panel" id="donation-payment" aria-labelledby="donation-payment-title" hidden>
+    <h2 id="donation-payment-title" tabindex="-1">Xác minh quyên góp demo</h2>
+    <p id="donation-payment-summary"></p>
+    <p class="hint">Chọn kết quả mô phỏng để kiểm tra giao diện.</p>
+    <p id="donation-payment-status" role="status"></p>
+    <div class="button-row">
+        <button type="button" class="btn" id="donation-verify">Mô phỏng xác minh thành công</button>
+        <button type="button" class="btn outline" id="donation-fail">Mô phỏng thất bại</button>
+        <button type="button" class="link" id="donation-back">Quay lại thông tin quyên góp</button>
+    </div>
+</section>
