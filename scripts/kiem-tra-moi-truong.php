@@ -41,12 +41,19 @@ function thuMucGhiNgoaiPublic(string $duongDan): bool
 baoMoiTruong('PHP >=8.2, <9.0', PHP_VERSION_ID >= 80200 && PHP_VERSION_ID < 90000);
 foreach (['PDO','pdo_mysql','session','mbstring','openssl','iconv','ctype','filter','hash','json'] as $ten) baoMoiTruong('ext-' . $ten, extension_loaded($ten));
 foreach (['gd','fileinfo'] as $ten) baoMoiTruong('ext-' . $ten . ' (upload)', extension_loaded($ten), $upload);
+foreach (['jpeg','png','webp'] as $dinhDang) {
+    baoMoiTruong('GD decode/encode ' . $dinhDang,
+        function_exists('imagecreatefrom' . $dinhDang) && function_exists('image' . $dinhDang), $upload);
+}
 baoMoiTruong('ext-curl (Goong)', extension_loaded('curl'), $goong);
 baoMoiTruong('Demo QR vendor', is_readable(dirname(__DIR__) . '/vendor/autoload.php'), $demo);
 baoMoiTruong('vendor/autoload.php (Composer install)', is_file(dirname(__DIR__) . '/vendor/autoload.php'));
 baoMoiTruong('session.save_handler=files', ini_get('session.save_handler') === 'files');
 $session = preg_replace('/^\d+;(?:[0-7]+;)?/', '', (string) ini_get('session.save_path'));
 baoMoiTruong('session.save_path writable, outside public', thuMucGhiNgoaiPublic($session ?: sys_get_temp_dir()));
+baoMoiTruong('file_uploads=On', (bool) ini_get('file_uploads'), $upload);
+baoMoiTruong('upload_tmp_dir writable', is_dir(ini_get('upload_tmp_dir') ?: sys_get_temp_dir())
+    && is_writable(ini_get('upload_tmp_dir') ?: sys_get_temp_dir()), $upload);
 baoMoiTruong('upload_max_filesize >=5M', soByteIni((string) ini_get('upload_max_filesize')) >= 5 * 1024 * 1024, $upload);
 baoMoiTruong('post_max_size > upload_max_filesize', soByteIni((string) ini_get('post_max_size')) > soByteIni((string) ini_get('upload_max_filesize')), $upload);
 baoMoiTruong('upload directory writable, outside public', thuMucGhiNgoaiPublic(getenv('PAWNEST_UPLOAD_DIR') ?: dirname(__DIR__) . '/var/anh'), $upload);

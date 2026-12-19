@@ -1,23 +1,29 @@
 <?php
 declare(strict_types=1);
 require_once __DIR__ . '/../../Config/database.php';
+require_once __DIR__ . '/GiuChoDatLich.php';
 
 const COT_THU_CUNG_KHACH_HANG = 'Ma_TC, Ten_TC, Loai, Giong, Gioi_Tinh, Ngay_Sinh, Can_Nang_Kg,
     Ghi_Chu_Suc_Khoe, Duong_Dan_Anh, Dang_Hoat_Dong';
 const COT_THU_CUNG_DUOC_SUA = ['Ten_TC', 'Loai', 'Giong', 'Gioi_Tinh', 'Ngay_Sinh', 'Can_Nang_Kg', 'Ghi_Chu_Suc_Khoe'];
-const DIEU_KIEN_THU_CUNG_CO_LICH_MO = "EXISTS (
+function dieuKienThuCungCoLichMo(): string
+{
+    $lichConHieuLuc = dieuKienGiuChoDatLich('d');
+    return "EXISTS (
     SELECT 1 FROM CT_Dat_DV c JOIN Dat_Lich d ON d.Ma_DL = c.Ma_DL
     LEFT JOIN PC_DV p ON p.Ma_CT_DV = c.Ma_CT_DV
     WHERE c.Ma_TC = pet.Ma_TC AND (p.Trang_Thai IN ('Đã Phân Công','Đang Thực Hiện')
         OR c.Trang_Thai = 'Đang Thực Hiện'
         OR (c.Trang_Thai IN ('Chờ Xác Nhận','Đã Giữ Chỗ')
-            AND d.Trang_Thai IN ('Chờ Duyệt','Đã Xác Nhận','Đang Thực Hiện'))))
+            AND $lichConHieuLuc)))
     OR EXISTS (
         SELECT 1 FROM CT_TC_Dat_Phong t JOIN CT_Dat_Phong c ON c.Ma_CT_DP = t.Ma_CT_DP
         JOIN Dat_Lich d ON d.Ma_DL = c.Ma_DL
         WHERE t.Ma_TC = pet.Ma_TC AND (c.Trang_Thai = 'Đang Lưu Trú'
+            OR (c.Nhan_Phong_Thuc_Te IS NOT NULL AND c.Tra_Phong_Thuc_Te IS NULL)
             OR (c.Trang_Thai IN ('Chờ Xác Nhận','Đã Giữ Chỗ')
-                AND d.Trang_Thai IN ('Chờ Duyệt','Đã Xác Nhận','Đang Thực Hiện'))))";
+                AND $lichConHieuLuc)))";
+}
 
 function chuanHoaDuLieuThuCung(array $row): array
 {
@@ -30,7 +36,7 @@ function danhSachThuCungCuaKhachHang(string $maKH, bool $active = true): array
 {
     $cauLenh = database()->prepare('SELECT ' . COT_THU_CUNG_KHACH_HANG . ' FROM Thu_Cung pet
         WHERE Ma_KH = ? AND Dang_Hoat_Dong = ?'
-        . ($active ? '' : ' AND NOT (' . DIEU_KIEN_THU_CUNG_CO_LICH_MO . ')') . ' ORDER BY Ngay_Tao DESC, Ma_TC DESC');
+        . ($active ? '' : ' AND NOT (' . dieuKienThuCungCoLichMo() . ')') . ' ORDER BY Ngay_Tao DESC, Ma_TC DESC');
     $cauLenh->execute([$maKH, (int) $active]);
     return array_map('chuanHoaDuLieuThuCung', $cauLenh->fetchAll());
 }
@@ -69,7 +75,7 @@ function layTrangThaiLichDatCuaThuCung(string $maTC): array
     $cauLenh = database()->prepare('SELECT
         EXISTS (SELECT 1 FROM CT_Dat_DV c WHERE c.Ma_TC = pet.Ma_TC)
             OR EXISTS (SELECT 1 FROM CT_TC_Dat_Phong t WHERE t.Ma_TC = pet.Ma_TC) AS has_history,
-        (' . DIEU_KIEN_THU_CUNG_CO_LICH_MO . ') AS has_open_work FROM Thu_Cung pet WHERE pet.Ma_TC = ?');
+        (' . dieuKienThuCungCoLichMo() . ') AS has_open_work FROM Thu_Cung pet WHERE pet.Ma_TC = ?');
     $cauLenh->execute([$maTC]);
     return $cauLenh->fetch();
 }

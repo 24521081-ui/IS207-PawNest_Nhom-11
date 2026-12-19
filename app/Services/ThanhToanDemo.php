@@ -4,14 +4,17 @@ declare(strict_types=1);
 function moiTruongDemo(): bool
 {
     $port = getenv('PAWNEST_DEMO_DB_PORT');
-    return getenv('PAWNEST_DEMO') === '1' && getenv('PAWNEST_DB_HOST') === '127.0.0.1'
+    // Cùng cờ kích hoạt với adapter dịch vụ; luôn yêu cầu DB thử biệt lập.
+    return getenv('APP_ENV') === 'development' && getenv('PAWNEST_DEMO_PAYMENT') === '1'
+        && strlen((string) getenv('PAWNEST_DEMO_PAYMENT_SECRET')) >= 32
+        && getenv('PAWNEST_DEMO') === '1' && getenv('PAWNEST_DB_HOST') === '127.0.0.1'
         && is_string($port) && ctype_digit($port) && (int) $port > 1024 && (int) $port <= 65535
-        && $port !== '3306' && getenv('PAWNEST_DB_PORT') === $port;
+        && (int) $port !== 3306 && getenv('PAWNEST_DB_PORT') === $port;
 }
 
 function duLieuDemoChoPhep(?string $maKH): bool
 {
-    return moiTruongDemo() && $maKH !== null
+    return moiTruongDemo() && $maKH !== null && $maKH !== ''
         && in_array($maKH, explode(',', (string) getenv('PAWNEST_DEMO_CUSTOMERS')), true);
 }
 

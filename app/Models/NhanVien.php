@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 require_once __DIR__ . '/../../Config/database.php';
+require_once __DIR__ . '/GiuChoDatLich.php';
 
 const COT_DANH_SACH_NHAN_VIEN = 'n.Ma_NV, n.Ma_TK, n.Ma_CN, c.Ten_CN, t.Ho_Ten, t.Email, t.SDT,
     t.Ma_VT, v.Ten_VT, t.Trang_Thai AS Trang_Thai_Tai_Khoan, n.Trang_Thai AS Trang_Thai_Lam_Viec';
@@ -106,9 +107,15 @@ function chiNhanhCoQuanLy(string $branch, ?string $ngoaiTruMaNV = null): bool
 
 function nhanVienCoViecDangXuLy(string $id): bool
 {
+    $lichConHieuLuc = dieuKienGiuChoDatLich('d');
     $cauLenh = database()->prepare("WITH employee AS (SELECT Ma_NV FROM Nhan_Vien WHERE Ma_NV = ?)
         SELECT EXISTS (SELECT 1 FROM employee e JOIN PC_DV p ON e.Ma_NV IN (p.Ma_NV_Giao, p.Ma_NV_Thuc_Hien)
                        WHERE p.Trang_Thai IN ('Đã Phân Công','Đang Thực Hiện'))
+            OR EXISTS (SELECT 1 FROM employee e JOIN PC_Luu_Tru p ON p.Ma_NV_Thuc_Hien = e.Ma_NV
+                       JOIN CT_Dat_Phong c ON c.Ma_CT_DP = p.Ma_CT_DP JOIN Dat_Lich d ON d.Ma_DL = c.Ma_DL
+                       WHERE c.Trang_Thai = 'Đang Lưu Trú'
+                           OR (c.Nhan_Phong_Thuc_Te IS NOT NULL AND c.Tra_Phong_Thuc_Te IS NULL)
+                           OR (c.Trang_Thai IN ('Chờ Xác Nhận','Đã Giữ Chỗ') AND $lichConHieuLuc))
             OR EXISTS (SELECT 1 FROM employee e JOIN Dat_Lich d ON d.Ma_NV_Duyet = e.Ma_NV
                        WHERE d.Trang_Thai IN ('Chờ Duyệt','Đã Xác Nhận','Đang Thực Hiện'))
             OR EXISTS (SELECT 1 FROM employee e JOIN Nhat_Ky_Luu_Tru n ON n.Ma_NV = e.Ma_NV
