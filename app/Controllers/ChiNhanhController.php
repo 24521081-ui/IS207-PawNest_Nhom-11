@@ -2,6 +2,7 @@
 declare(strict_types=1);
 require_once __DIR__ . '/../Core/XacThuc.php';
 require_once __DIR__ . '/../Models/ChiNhanh.php';
+require_once __DIR__ . '/../Services/DiaChiHanhChinh.php';
 
 function layDanhSachChiNhanh(array $query = []): array
 {
@@ -68,6 +69,10 @@ function duLieuChiNhanh(array $body, bool $create, string $role = 'VT06'): array
             throw new LoiXacThuc('Số điện thoại phải gồm 10 chữ số và bắt đầu bằng 0.', 400);
         }
         $duLieuDauVao[$key] = $value;
+    }
+    if ($create) {
+        $duLieuDauVao = array_replace($duLieuDauVao, kiemTraDiaChiHanhChinh(
+            $duLieuDauVao['Tinh_Thanh'], $duLieuDauVao['Phuong_Xa'], $duLieuDauVao['Dia_Chi']));
     }
     return $duLieuDauVao;
 }
@@ -188,6 +193,9 @@ function suaChiNhanh(array $body): array
         $hienTai = chiNhanhKemKho($id, $pdo, true);
         kiemTraPhamViDuLieu(null, $hienTai['Ma_CN']);
         if (array_intersect(array_keys($duLieuDauVao), ['Dia_Chi', 'Phuong_Xa', 'Tinh_Thanh'])) {
+            $diaChi = array_replace($hienTai, $duLieuDauVao);
+            $duLieuDauVao = array_replace($duLieuDauVao, kiemTraDiaChiHanhChinh(
+                $diaChi['Tinh_Thanh'], $diaChi['Phuong_Xa'], $diaChi['Dia_Chi']));
             kiemTraTrungDiaChiChiNhanh(array_replace($hienTai, $duLieuDauVao), $id, $pdo);
         }
         capNhatBanGhiChiNhanh($id, $duLieuDauVao, $pdo);

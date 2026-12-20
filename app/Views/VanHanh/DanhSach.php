@@ -6,11 +6,23 @@
     $screenData = $duLieuVanHanh;
     $lookupRows = [];
     $skuRows = [];
-    if ($screen === 'khach-hang') {
-        $screenData['detailUrl'] = url($trang, $screenData['serverQuery'] ?? []);
-        $screenData['columns'] = array_values(array_diff($screenData['columns'], ['phone']));
-    }
-    $screenData['liveEditor'] = in_array($screen, ['nhan-vien', 'khach-hang', 'san-pham', 'danh-muc-san-pham', 'sku'], true);
+    
+if ($screen === 'khach-hang') {
+    $screenData['detailUrl'] = url($trang, $screenData['serverQuery'] ?? []);
+    $screenData['columns'] = array_values(
+        array_diff($screenData['columns'], ['phone'])
+    );
+}
+
+$screenData['liveEditor'] = in_array(
+    $screen,
+    ['nhan-vien', 'khach-hang', 'san-pham', 'danh-muc-san-pham', 'sku', 'chi-nhanh'],
+    true
+);
+
+if ($screen === 'chi-nhanh' && $role !== 'VT06') {
+    $screenData['noCreate'] = true;
+}
     $screenData['branchId'] = $scopeBranch;
     $nhomMan = $menuVanHanh[$trang]['thuoc'] ?? $trang;
     foreach ($menuVanHanh as $route => $muc) {

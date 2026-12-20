@@ -120,7 +120,7 @@ Backend hiện có **20 entry PHP** trong `public/api/` (13 Lương, 7 Minh), g�
 | Cơ bản | PHP `^8.2` (8.x), MySQL 8.4/schema-routine V3 chính thức; PDO/pdo_mysql, session, mbstring; document root `public/`. |
 | Composer/vendor | Composer 2, `composer install` theo lockfile, `composer check-platform-reqs`. Root yêu cầu openssl; lockfile còn yêu cầu iconv, ctype, filter, hash, json. PHPMailer và BaconQrCode đã khóa; không chạy update khi cài máy mới. |
 | Upload | fileinfo, GD hỗ trợ JPEG/PNG/WebP; `file_uploads=On`, `upload_max_filesize>=5M`, `post_max_size` lớn hơn upload tối đa để đủ multipart, ví dụ `6M`/`8M`. Thiếu module trả 503 ở upload, không chặn toàn bộ Auth. |
-| Goong | cURL, CA hợp lệ và khóa REST local khi cần định vị/phí giao. Kiểm extension không phải nghiệm thu nhà cung cấp thật. |
+| Geoapify | Cần cURL, chứng chỉ CA hợp lệ và biến môi trường `PAWNEST_GEOAPIFY_API_KEY` trong tiến trình PHP để định vị giao hàng. Khởi động lại tiến trình sau khi đặt biến. Không cần khóa để quản lý địa chỉ hoặc nhận tại cửa hàng. |
 | Thanh toán demo | QR demo dùng BaconQrCode. Cấu hình DB thử biệt lập và danh sách khách demo theo [API](docs/API.md). Kênh payOS đã ngừng gọi mạng. |
 | SMTP/reset | PHPMailer, openssl/CA cho STARTTLS, relay và khóa HMAC local; session/quota ngoài public có quyền ghi. |
 
@@ -133,14 +133,14 @@ php -m
 composer install
 composer check-platform-reqs
 php scripts/kiem-tra-moi-truong.php
-php -d extension=gd -d upload_max_filesize=6M -d post_max_size=8M scripts/kiem-tra-moi-truong.php --upload --goong --demo --mail
+php -d extension=gd -d upload_max_filesize=6M -d post_max_size=8M scripts/kiem-tra-moi-truong.php --upload --geoapify --demo --mail
 ```
 
 Chỉ dùng `-d extension=gd` nếu GD chưa được nạp và máy có module đó. Khi triển khai, bật module bằng php.ini của đúng SAPI. Linux dùng cùng lệnh kiểm, ví dụ `php -d upload_max_filesize=6M -d post_max_size=8M scripts/kiem-tra-moi-truong.php --upload`; cài/bật module của đúng bản PHP trước. Runtime Windows đã thử; Linux **NOT TESTED**.
 
 Tạo thư mục ngoài `public/`, chỉ tài khoản chạy PHP được ghi: ảnh `PAWNEST_UPLOAD_DIR` (mặc định `var/anh`), session `session.save_path`, quota `PAWNEST_RESET_RATE_DIR` (mặc định thư mục tạm riêng của app). Đặt biến quota/reset nếu muốn script kiểm đúng đường tùy biến. Kiểm dung lượng trống/quota và quyền của tài khoản web server; script chỉ đọc quyền CLI, không chứng nhận quyền Apache/FPM hoặc dung lượng cho mọi lần tải. Giới hạn body proxy/Apache/FPM cũng phải đủ multipart. Dùng root `public`, không phục vụ Config/vendor/var.
 
-Chỉ copy các file `Config/{database,mail,goong}.example.php` sang tên `.local.php` tương ứng nếu chưa có; không ghi đè bản hiện có. Tự điền credential trên máy. Kiểm tên bằng `git check-ignore Config/database.local.php Config/mail.local.php Config/goong.local.php Config/payos.local.php` và `git ls-files 'Config/*local*'` (track phải rỗng). Không in nội dung local hoặc biến bí mật. Gmail/Goong thật **NOT TESTED**, không tự gửi mail, giao dịch tiền thật hoặc mở webhook công khai để kiểm môi trường.
+Chỉ sao chép `Config/{database,mail}.example.php` sang tên `.local.php` tương ứng nếu chưa có. Kiểm tra bằng `git check-ignore Config/database.local.php Config/mail.local.php Config/payos.local.php` và `git ls-files 'Config/*local*'` (kết quả lệnh sau phải rỗng). Không in nội dung local hoặc biến bí mật. Lệnh kiểm tra môi trường chỉ kiểm tra cURL và sự hiện diện của khóa Geoapify khi dùng `--geoapify`. Lệnh không gọi nhà cung cấp, gửi mail, giao dịch tiền thật hoặc mở webhook công khai.
 
 <a id="phat-trien-nhom"></a>
 

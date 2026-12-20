@@ -2,6 +2,7 @@
 declare(strict_types=1);
 require_once __DIR__ . '/../Core/XacThuc.php';
 require_once __DIR__ . '/../Models/DiaChiKhachHang.php';
+require_once __DIR__ . '/../Services/DiaChiHanhChinh.php';
 
 function docMaDiaChi(mixed $id): string
 {
@@ -36,7 +37,9 @@ function kiemTraDuLieuDiaChi(array $body): array
         }
         $cacTruong['address_type'] = $body['address_type'];
     }
-    return $cacTruong;
+    $diaChiChuan = kiemTraDiaChiHanhChinh($cacTruong['province'], $cacTruong['ward'], $cacTruong['address']);
+    return array_replace($cacTruong, ['province' => $diaChiChuan['Tinh_Thanh'],
+        'ward' => $diaChiChuan['Phuong_Xa'], 'address' => $diaChiChuan['Dia_Chi']]);
 }
 
 function xuLyYeuCauDiaChi(string $action, mixed $queryId, array $body): ?array

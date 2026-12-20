@@ -1,12 +1,12 @@
 <?php
 declare(strict_types=1);
 
-// Chỉ đọc cấu hình PHP và quyền thư mục; không đọc credential, kết nối DB hoặc tạo tệp.
+// Chỉ kiểm tra môi trường, không in bí mật, kết nối DB hoặc tạo tệp.
 if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
 $tuyChon = array_slice($argv, 1);
 $upload = in_array('--upload', $tuyChon, true);
 $mail = in_array('--mail', $tuyChon, true);
-$goong = in_array('--goong', $tuyChon, true);
+$geoapify = in_array('--geoapify', $tuyChon, true);
 $demo = in_array('--demo', $tuyChon, true);
 $thieu = false;
 function baoMoiTruong(string $muc, bool $dat, bool $batBuoc = true): void
@@ -45,7 +45,8 @@ foreach (['jpeg','png','webp'] as $dinhDang) {
     baoMoiTruong('GD decode/encode ' . $dinhDang,
         function_exists('imagecreatefrom' . $dinhDang) && function_exists('image' . $dinhDang), $upload);
 }
-baoMoiTruong('ext-curl (Goong)', extension_loaded('curl'), $goong);
+baoMoiTruong('ext-curl (Geoapify)', extension_loaded('curl'), $geoapify);
+baoMoiTruong('PAWNEST_GEOAPIFY_API_KEY', trim((string) getenv('PAWNEST_GEOAPIFY_API_KEY')) !== '', $geoapify);
 baoMoiTruong('Demo QR vendor', is_readable(dirname(__DIR__) . '/vendor/autoload.php'), $demo);
 baoMoiTruong('vendor/autoload.php (Composer install)', is_file(dirname(__DIR__) . '/vendor/autoload.php'));
 baoMoiTruong('session.save_handler=files', ini_get('session.save_handler') === 'files');
@@ -58,5 +59,5 @@ baoMoiTruong('upload_max_filesize >=5M', soByteIni((string) ini_get('upload_max_
 baoMoiTruong('post_max_size > upload_max_filesize', soByteIni((string) ini_get('post_max_size')) > soByteIni((string) ini_get('upload_max_filesize')), $upload);
 baoMoiTruong('upload directory writable, outside public', thuMucGhiNgoaiPublic(getenv('PAWNEST_UPLOAD_DIR') ?: dirname(__DIR__) . '/var/anh'), $upload);
 baoMoiTruong('reset quota directory writable, outside public', thuMucGhiNgoaiPublic(getenv('PAWNEST_RESET_RATE_DIR') ?: sys_get_temp_dir()), $mail);
-// SMTP/Goong thật và giá trị credential không thuộc kiểm tra này.
+// Không gọi SMTP hoặc Geoapify thật.
 exit($thieu ? 1 : 0);

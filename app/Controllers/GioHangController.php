@@ -4,7 +4,7 @@ require_once __DIR__ . '/DiaChiKhachHangController.php';
 require_once __DIR__ . '/../Models/GioHang.php';
 require_once __DIR__ . '/../Models/TonKho.php';
 require_once __DIR__ . '/../Models/SanPham.php';
-require_once __DIR__ . '/../Services/DinhViGoong.php';
+require_once __DIR__ . '/../Services/DinhViGeoapify.php';
 
 function danhTinhKhachMuaHang(): array
 {

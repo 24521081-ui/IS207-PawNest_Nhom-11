@@ -46,12 +46,12 @@ async function writeAddress(action, id, body, feedback = addressStatus) {
     }
 }
 
-function addressForm(item) {
+async function addressForm(item) {
     modal(`<h2>${item ? 'Sửa địa chỉ' : 'Thêm địa chỉ'}</h2>
         <form id="address-form">
             <label class="field">Người nhận<input name="recipient_name" value="${esc(item?.Ten_Nguoi_Nhan)}" maxlength="100" required></label>
             <label class="field">Số điện thoại<input name="phone" type="tel" value="${esc(item?.SDT)}" pattern="0[0-9]{9}" required></label>
-            <label class="field">Địa chỉ<textarea name="address" maxlength="255" required>${esc(item?.Dia_Chi)}</textarea></label>
+            <label class="field">Địa chỉ cụ thể<input name="address" value="${esc(item?.Dia_Chi)}" placeholder="Số nhà, tên đường" maxlength="255" required></label>
             <div class="two">
                 <label class="field">Tỉnh / thành phố<input name="province" value="${esc(item?.Tinh_Thanh)}" maxlength="100" required></label>
                 <label class="field">Phường / xã<input name="ward" value="${esc(item?.Phuong_Xa)}" maxlength="100" required></label>
@@ -59,12 +59,27 @@ function addressForm(item) {
             <p class="error" role="status" id="address-error"></p>
             <button class="btn" type="submit">Lưu địa chỉ</button>
         </form>`);
-    $('#address-form').addEventListener('submit', event => {
+    const form = $('#address-form');
+    const nutLuu = form.querySelector('[type="submit"]');
+    const thongBao = form.querySelector('#address-error');
+    let boChon;
+    nutLuu.disabled = true;
+    thongBao.textContent = 'Đang tải danh mục địa chỉ…';
+    form.addEventListener('submit', event => {
         event.preventDefault();
+        if (!boChon || !boChon.kiemTra()) { form.reportValidity(); return; }
         if (!event.currentTarget.reportValidity()) return;
         const body = Object.fromEntries(new FormData(event.currentTarget));
-        void writeAddress(item ? 'cap-nhat' : 'them', item?.Ma_DC, body, $('#address-error'));
+        void writeAddress(item ? 'cap-nhat' : 'them', item?.Ma_DC, body, thongBao);
     });
+    try {
+        const { ganChonDiaChi } = await import('./DiaChiHanhChinh.js');
+        boChon = await ganChonDiaChi(form);
+        thongBao.textContent = '';
+        nutLuu.disabled = false;
+    } catch (loi) {
+        thongBao.textContent = loi.message;
+    }
 }
 
 $('#address-add').addEventListener('click', () => addressForm());

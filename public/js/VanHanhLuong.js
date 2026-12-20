@@ -9,12 +9,20 @@ const managementSave = $('#vh-save');
 const managementFields = $('#vh-fields');
 const managementStatus = $('#vh-error');
 const managementActorIsGlobal = managementRole === 'VT06';
-const managementEndpoint = ['nhan-vien', 'khach-hang'].includes(managementScreen) ? managementScreen : 'quan-tri-san-pham';
+const managementEndpoint = ['nhan-vien', 'khach-hang', 'chi-nhanh'].includes(managementScreen) ? managementScreen : 'quan-tri-san-pham';
 let managementSubmit = null;
+let boChonDiaChiChiNhanh = null;
+let lanMoDiaChiChiNhanh = 0;
 
 function managementApi(action, id, body) {
+    if (managementScreen === 'chi-nhanh' && !managementActorIsGlobal && action === 'chi-tiet' && body === undefined) {
+        return P.api('api/chi-nhanh.php?action=chi-nhanh-cua-toi');
+    }
     const params = new URLSearchParams({ action });
-    if (id) params.set('id', id);
+    if (managementScreen === 'chi-nhanh') {
+        if (id && body === undefined) params.set('ma_cn', id);
+        if (id && body !== undefined) body = { ...body, Ma_CN: id };
+    } else if (id) params.set('id', id);
     return P.api('api/' + managementEndpoint + '.php?' + params, body === undefined ? {} : { method: 'POST', body });
 }
 
@@ -77,6 +85,15 @@ const categoryFields = [
 ];
 
 async function managementSpec(record) {
+    if (managementScreen === 'chi-nhanh') {
+        const lienHe = [['SDT', 'Số điện thoại', 'SDT', 'tel', true], ['Email', 'Email', 'Email', 'email', true]];
+        const diaChi = [['Ten_CN', 'Tên chi nhánh', 'Ten_CN', 'text', true],
+            ['Dia_Chi', 'Địa chỉ cụ thể (số nhà, tên đường)', 'Dia_Chi', 'text', true],
+            ['Tinh_Thanh', 'Tỉnh / thành phố', 'Tinh_Thanh', 'text', true],
+            ['Phuong_Xa', 'Phường / xã', 'Phuong_Xa', 'text', true]];
+        return [[record ? 'cap-nhat' : 'them', record ? 'Sửa chi nhánh' : 'Thêm chi nhánh',
+            [...(managementActorIsGlobal ? diaChi : []), ...lienHe]]];
+    }
     if (managementScreen === 'nhan-vien') {
         if (!record) return [['them', 'Tạo nhân viên', [...commonContact,
             ['role', 'Vai trò', 'Ma_VT', employeeRoles, true],
@@ -178,8 +195,10 @@ function preparePanel(id) {
 
 async function openManagementRecord(id) {
     const version = ++recordVersion;
+    boChonDiaChiChiNhanh = null;
     managementSubmit = null;
     managementSave.hidden = true;
+    managementSave.disabled = false;
     managementStatus.textContent = 'Đang tải…';
     $('#vh-dialog-title').textContent = id ? 'Thao tác ' + id : 'Thêm mới';
     managementFields.replaceChildren();
@@ -258,6 +277,19 @@ async function openManagementRecord(id) {
         select.addEventListener('change', updateFields);
         updateFields();
         managementSave.hidden = false;
+        managementSave.textContent = 'Xác nhận';
+        if (managementScreen === 'chi-nhanh' && managementActorIsGlobal) {
+            managementSave.disabled = true;
+            managementStatus.textContent = 'Đang tải danh mục địa chỉ…';
+            const { ganChonDiaChi } = await import('./DiaChiHanhChinh.js');
+            if (!managementDialog.open || version !== recordVersion) return;
+            const boChon = await ganChonDiaChi(managementForm, 'Tinh_Thanh', 'Phuong_Xa', 'Dia_Chi');
+            if (!managementDialog.open || version !== recordVersion) return;
+            boChonDiaChiChiNhanh = boChon;
+            managementStatus.textContent = '';
+            managementSave.disabled = false;
+            select.disabled = true;
+        }
     } catch (error) {
         if (!managementDialog.open || version !== recordVersion) return;
         managementStatus.textContent = error.message;
@@ -265,13 +297,15 @@ async function openManagementRecord(id) {
     }
 }
 
-$('#vh-live-add').addEventListener('click', () => openManagementRecord(null));
+$('#vh-live-add')?.addEventListener('click', () => openManagementRecord(null));
 $('#vh-records').addEventListener('click', event => {
     const button = event.target.closest('[data-live-record]');
     if (button) void openManagementRecord(button.dataset.liveRecord);
 });
 managementForm.addEventListener('submit', async event => {
     event.preventDefault();
+    if (managementScreen === 'chi-nhanh' && managementActorIsGlobal
+        && (!boChonDiaChiChiNhanh || !boChonDiaChiChiNhanh.kiemTra())) { managementForm.reportValidity(); return; }
     if (!managementSubmit || managementSave.hidden || managementSave.disabled || !managementForm.reportValidity()) return;
     const { id, action, fields, record } = managementSubmit;
     const formData = new FormData(managementForm);

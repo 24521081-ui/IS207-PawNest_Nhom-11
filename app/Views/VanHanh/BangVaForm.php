@@ -16,7 +16,7 @@
         <?php if (!$laBanXemTruoc && $screen === 'tai-khoan'): ?>
             <a class="btn" href="<?= h(url('van-hanh-nhan-vien', ['tao' => '1'])) ?>">Thêm tài khoản nhân viên</a>
         <?php endif; ?>
-        <?php if (($laBanXemTruoc && empty($screenData['noCreate'])) || !empty($screenData['liveEditor'])): ?>
+        <?php if (empty($screenData['noCreate']) && ($laBanXemTruoc || !empty($screenData['liveEditor']))): ?>
             <button class="btn" type="button" id="<?= $laBanXemTruoc ? 'vh-add' : 'vh-live-add' ?>">Thêm mới</button>
         <?php endif; ?>
     </form>

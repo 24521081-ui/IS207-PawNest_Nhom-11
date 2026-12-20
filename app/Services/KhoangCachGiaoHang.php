@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__ . '/DiaChiHanhChinh.php';
 
 interface DinhViDiaChi
 {
@@ -26,13 +27,16 @@ function khoangCachHaversine(array $diemDau, array $diemCuoi): float
 
 function layKhoangCachCacChiNhanh(?DinhViDiaChi $dinhVi, ?string $diaChiNhan, array $cacChiNhanh): array
 {
+    if ($diaChiNhan !== null) {
+        $diaChiNhan = gonThanhPhanDiaChi(preg_replace('/\s*,\s*/u', ', ', $diaChiNhan) ?? $diaChiNhan);
+    }
     if ($dinhVi === null || $diaChiNhan === null || ($diemNhan = $dinhVi->timToaDo($diaChiNhan)) === null) {
         return [];
     }
     $cacKhoangCach = [];
     foreach ($cacChiNhanh as $chiNhanh) {
         if ($chiNhanh === null) continue;
-        $diaChiCN = implode(', ', [$chiNhanh['Dia_Chi'], $chiNhanh['Phuong_Xa'], $chiNhanh['Tinh_Thanh']]);
+        $diaChiCN = diaChiDayDuDinhVi($chiNhanh);
         $diemCN = $dinhVi->timToaDo($diaChiCN);
         if ($diemCN !== null) {
             $cacKhoangCach[$chiNhanh['Ma_CN']] = khoangCachHaversine($diemNhan, $diemCN);

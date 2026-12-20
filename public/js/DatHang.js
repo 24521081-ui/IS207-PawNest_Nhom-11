@@ -9,6 +9,8 @@
     const quoteButton = $('#checkout-quote');
     const submitButton = checkoutForm.querySelector('[type="submit"]');
     const pendingKey = 'pawnest-pending-order-' + source.accountId;
+    const nguonDinhVi = '<p class="hint">Định vị · Powered by <a class="link" href="https://www.geoapify.com/" target="_blank" rel="noopener noreferrer">Geoapify</a> · <a class="link" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a></p>';
+    const muaTheoKhoangCach = Array.isArray(buyNow) && buyNow[0]?.criterion === 'khoang-cach';
     const orderApi = (action, body) => P.api('api/don-hang.php?action=' + action, body ? {method:'POST', body} : {});
     let checkoutLines = [], addresses = [], shippingMethods = [], quote = null, pendingOrder = null;
     let busy = false, finished = false;
@@ -56,7 +58,7 @@
         P.mount('#checkout-items', checkoutLines.map(line => `<div class="row small">
             <span>${esc(line.name)} × ${line.quantity}<br><small>${esc(line.sku_id)} · ${esc(line.branchName)}</small></span>
             <b>${money(Number(line.price) * line.quantity)}</b>
-        </div>`).join(''));
+        </div>`).join('') + (muaTheoKhoangCach ? nguonDinhVi : ''));
         const branches = new Map(checkoutLines.map(line => [line.branch_id, line.branchName]));
         P.mount('#checkout-vouchers', [...branches].map(([id, name]) => `<label class="field">
             Mã giảm giá · ${esc(name)}<input type="text" autocomplete="off" maxlength="30"
@@ -155,6 +157,8 @@
     }
 
     function showCheckoutQuote(data) {
+        const coKhoangCach = data.branches.some(branch =>
+            branch.success && !branch.demo && Number.isFinite(branch.Khoang_Cach));
         P.mount('#checkout-quotes', data.branches.map(branch => `<section>
             <h3>${esc(branch.Ten_CN)}</h3>
             ${branch.success ? `
@@ -163,7 +167,7 @@
                 <p>Phí giao ${money(branch.Phi_Giao)} · Giảm giá ${money(Number(branch.Giam_Tien_Hang || 0) + Number(branch.Giam_Phi_Giao || 0))}</p>
                 <p><strong>Tổng ${money(branch.Tong_Tien)}</strong></p>
             ` : `<p class="error">${esc(branch.message)}</p>`}
-        </section>`).join(''));
+        </section>`).join('') + (coKhoangCach && !muaTheoKhoangCach ? nguonDinhVi : ''));
         const accepted = data.branches.some(branch => branch.success);
         $('#checkout-subtotal').textContent = accepted ? money(data.subtotal) : 'Chưa xác định';
         $('#checkout-shipping').textContent = accepted ? money(data.shipping) : 'Chưa xác định';
