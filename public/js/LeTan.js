@@ -18,7 +18,6 @@ function loadLeTanData() {
 let leTanState = loadLeTanData();
 let leTanCart = [];
 
-const leTanPages = {};
 function leTanTimestamp() { return new Date().toLocaleString('sv-SE', {timeZone:'Asia/Ho_Chi_Minh'}).slice(0,16); }
 
 function saveLeTanData() {
@@ -44,7 +43,7 @@ function saveLeTanData() {
             posReceipts: leTanState.posReceipts,
         });
         localStorage.setItem(leTanStorageKey, snapshot);
-        leTanSavedSnapshot = snapshot; window.leTanStorageWarning=null;
+        leTanSavedSnapshot = snapshot; updateReceptionWork(); window.leTanStorageWarning=null;
         return true;
     } catch {
         if (!document.querySelector('.staff-billing-form')) leTanState = loadLeTanData();
@@ -105,22 +104,18 @@ function leTanLink(route, params = {}) {
     }
     return P.staffUrl(route, {tab:null,bill:null,...params});
 }
-function leTanPageHeading(kicker, titleText, description, action = '') {
-    return `<div class="staff-page-heading"><div><span class="staff-section-kicker">${esc(kicker)}</span><h2>${esc(titleText)}</h2><p>${esc(description)}</p></div>${action}</div>`;
+function leTanPageActions(action) {
+    return `<div class="staff-page-heading">${action}</div>`;
 }
 function leTanStat(label, value, note, iconText, tone = '') {
     return `<article class="staff-stat-card ${tone ? 'is-' + tone : ''}"><div class="staff-stat-top"><span>${esc(label)}</span><span class="staff-stat-icon">${iconText}</span></div><strong>${value}</strong><small>${esc(note)}</small></article>`;
 }
 function leTanEmpty(titleText, detail) {
-    return `<div class="staff-empty"><span class="staff-empty-icon">⌕</span><strong>${esc(titleText)}</strong><p>${esc(detail)}</p></div>`;
+    return `<div class="staff-empty"><span class="staff-empty-icon">⌕</span><strong>${esc(titleText)}</strong>${detail ? `<p>${esc(detail)}</p>` : ''}</div>`;
 }
 function leTanTable(headers, rows, emptyText = 'Không có dữ liệu phù hợp.') {
-    if (!rows.length) return leTanEmpty(emptyText, 'Thử thay đổi từ khóa hoặc điều kiện lọc.');
-    const key = headers.join('|');
-    const pages = Math.ceil(rows.length / 5);
-    const page = Math.max(1, Math.min(pages, leTanPages[key] || 1));
-    const controls = pages > 1 ? `<nav class="staff-pagination" aria-label="Phân trang"><button class="staff-button staff-button-light" data-page-key="${esc(key)}" data-page="${page-1}" ${page===1?'disabled':''}>Trước</button><span>Trang ${page}/${pages} · ${rows.length} bản ghi</span><button class="staff-button staff-button-light" data-page-key="${esc(key)}" data-page="${page+1}" ${page===pages?'disabled':''}>Sau</button></nav>` : '';
-    return `<div class="staff-table-wrap"><table class="staff-table"><thead><tr>${headers.map(item => `<th>${item}</th>`).join('')}</tr></thead><tbody>${rows.slice((page-1)*5,page*5).join('')}</tbody></table></div>${controls}`;
+    if (!rows.length) return leTanEmpty(emptyText);
+    return `<div class="staff-table-wrap"><table class="staff-table"><thead><tr>${headers.map(item => `<th>${item}</th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
 }
 
 function renderLeTanDashboard() {
@@ -132,8 +127,8 @@ function renderLeTanDashboard() {
     const dueReceive=appointments.filter(item=>item.date===StaffDemo.today()&&item.status==='Đã Xác Nhận'&&item.receptionStatus==='Chưa tiếp nhận');
     const dueHandover=appointments.filter(item=>StaffDemo.complete(item));
     const recent=[...appointments].sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time)).slice(0,5);
-    const rows=recent.map(item=>{const pet=leTanPet(item.petId),customer=leTanCustomer(item.customerId);return '<tr><td><strong>'+esc(item.id)+'</strong><small>'+esc(item.kind)+'</small></td><td><strong>'+esc(pet?.name||'Thú cưng')+'</strong><small>'+esc(customer?.name||'')+'</small></td><td>'+leTanDate(item.date)+'<small>'+esc(item.time)+'</small></td><td>'+leTanBadge(item.status)+'</td><td><a class="staff-table-link" href="'+leTanLink('le-tan-chi-tiet-lich-dat',{id:item.id})+'">Chi tiết →</a></td></tr>'});
-    const hero='<section class="admin-hero staff-dashboard-hero"><div class="admin-hero-copy"><span class="admin-hero-tag">'+esc(leTanBranchName)+'</span><span class="admin-kicker">NHÂN VIÊN LỄ TÂN</span><h2>Chào mừng đến ca trực</h2><p>Theo dõi lịch hẹn, tiếp nhận thú cưng và việc cần bàn giao trong ngày.</p><a class="staff-button staff-button-primary" href="'+leTanLink('le-tan-lich-dat')+'">Mở lịch đặt <span aria-hidden="true">→</span></a></div><img src="tainguyen/images/services/spa-thu-gian-toan-dien.png" alt="Nhân viên PawNest chăm sóc thú cưng"></section>';
+    const rows=recent.map(item=>{const pet=leTanPet(item.petId),customer=leTanCustomer(item.customerId);return '<tr><td><strong>'+esc(item.id)+'</strong><small>'+esc(item.kind)+'</small></td><td>'+esc(customer?.name||'—')+'</td><td>'+esc(pet?.name||'—')+'</td><td>'+P.tableTime(item.date+' '+item.time)+'</td><td>'+leTanBadge(item.status)+'</td><td><a class="staff-table-link" href="'+leTanLink('le-tan-chi-tiet-lich-dat',{id:item.id})+'">Chi tiết →</a></td></tr>'});
+    const actions = leTanPageActions('<a class="staff-button staff-button-primary" href="'+leTanLink('le-tan-lich-dat')+'">Mở lịch đặt <span aria-hidden="true">→</span></a>');
     const todo=[];
     if(pendingBookings)todo.push('<a href="'+leTanLink('le-tan-lich-dat',{status:'Chờ Duyệt'})+'"><strong>'+pendingBookings+' lịch chờ duyệt</strong><span>Kiểm tra tiền cọc và lịch trống</span></a>');
     if(dueReceive.length)todo.push('<a href="'+leTanLink('le-tan-lich-dat',{queue:'receive'})+'"><strong>'+dueReceive.length+' thú cưng cần tiếp nhận</strong><span>Ghi tình trạng ban đầu và ghi chú</span></a>');
@@ -141,7 +136,7 @@ function renderLeTanDashboard() {
     if(pendingWarehouseOrders)todo.push('<a href="'+leTanLink('le-tan-don-hang')+'"><strong>'+pendingWarehouseOrders+' đơn chờ xử lý kho</strong><span>Nhân viên kho chuẩn bị và bàn giao hàng</span></a>');
     for(const x of appointments.filter(y=>y.receptionStatus==='Đã tiếp nhận')) todo.push('<a href="'+leTanLink('le-tan-chi-tiet-lich-dat',{id:x.id})+'"><strong>'+esc(x.id+' · '+(x.room||x.kind))+'</strong><span>'+esc(x.roomStatus||x.serviceStatus)+'</span></a>');
     const tasks=todo.length?todo.join(''):'<div class="staff-dashboard-empty">Hiện không có việc cần xử lý.</div>';
-    return hero+'<div class="staff-stat-grid">'+leTanStat('Lịch hẹn hôm nay',todayAppointments.length,'Chi nhánh '+leTanBranch,'▦')+leTanStat('Lịch chờ duyệt',pendingBookings,'Kiểm tra cọc và lịch trống','◷','warning')+leTanStat('Cần tiếp nhận',dueReceive.length,'Đã xác nhận, chưa tiếp nhận','♧','info')+leTanStat('Cần bàn giao',dueHandover.length,'Dịch vụ hoàn thành','✓','success')+'</div><div class="staff-dashboard-grid"><section class="staff-card staff-card-large"><div class="staff-card-heading"><div><span class="staff-section-kicker">CẦN THEO DÕI</span><h3>Lịch đặt gần đây</h3></div><a class="staff-text-link" href="'+leTanLink('le-tan-lich-dat')+'">Tất cả lịch →</a></div>'+leTanTable(['Mã lịch','Khách / thú cưng','Thời gian','Trạng thái',''],rows,'Chưa có lịch đặt')+'</section><section class="staff-card"><div class="staff-card-heading"><div><span class="staff-section-kicker">VIỆC CẦN XỬ LÝ</span><h3>Hàng đợi lễ tân</h3></div></div><div class="staff-quick-links staff-work-queue">'+tasks+'</div><div class="staff-quick-links"><a href="'+leTanLink('le-tan-khach-hang')+'"><span class="staff-quick-icon">♧</span><span><strong>Tra cứu khách & thú cưng</strong><small>Lịch sử thuộc chi nhánh</small></span><b aria-hidden="true">→</b></a><a href="'+leTanLink('le-tan-pos')+'"><span class="staff-quick-icon">＋</span><span><strong>Bán hàng tại quầy</strong><small>Lập phiếu bán hàng</small></span><b aria-hidden="true">→</b></a></div><div class="staff-branch-summary"><span>CHI NHÁNH ĐANG LÀM VIỆC</span><strong>'+esc(leTanBranchName)+'</strong><small>Mã chi nhánh: '+esc(leTanBranch||'—')+'</small></div></section></div>';
+    return actions+'<div class="staff-stat-grid">'+leTanStat('Lịch hẹn hôm nay',todayAppointments.length,'Chi nhánh '+leTanBranch,'▦')+leTanStat('Lịch chờ duyệt',pendingBookings,'Kiểm tra cọc và lịch trống','◷','warning')+leTanStat('Cần tiếp nhận',dueReceive.length,'Đã xác nhận, chưa tiếp nhận','♧','info')+leTanStat('Cần bàn giao',dueHandover.length,'Dịch vụ hoàn thành','✓','success')+'</div><div class="staff-dashboard-grid"><section class="staff-card staff-card-large"><div class="staff-card-heading"><div><h3>Lịch đặt gần đây</h3></div><a class="staff-text-link" href="'+leTanLink('le-tan-lich-dat')+'">Tất cả lịch →</a></div>'+leTanTable(['Mã lịch','Khách hàng','Thú cưng','Thời gian','Trạng thái',''],rows,'Chưa có lịch đặt')+'</section><section class="staff-card"><div class="staff-card-heading"><div><h3>Hàng đợi lễ tân</h3></div></div><div class="staff-quick-links staff-work-queue">'+tasks+'</div><div class="staff-quick-links"><a href="'+leTanLink('le-tan-khach-hang')+'"><span class="staff-quick-icon">♧</span><span><strong>Tra cứu khách & thú cưng</strong></span><b aria-hidden="true">→</b></a><a href="'+leTanLink('le-tan-pos')+'"><span class="staff-quick-icon">＋</span><span><strong>Bán hàng tại quầy</strong></span><b aria-hidden="true">→</b></a></div><div class="staff-branch-summary"><span>CHI NHÁNH ĐANG LÀM VIỆC</span><strong>'+esc(leTanBranchName)+'</strong><small>Mã chi nhánh: '+esc(leTanBranch||'—')+'</small></div></section></div>';
 }function renderLeTanAppointments() {
     const params=new URLSearchParams(location.search);
     const queue=['receive','handover','fees'].includes(params.get('queue'))?params.get('queue'):'all';
@@ -153,14 +148,13 @@ function renderLeTanDashboard() {
         const text=[item.id,pet?.name,customer?.name,customer?.phone,item.service].join(' ').toLocaleLowerCase('vi');
         const queueMatch=queue==='receive'?item.date===StaffDemo.today()&&item.status==='Đã Xác Nhận'&&item.receptionStatus==='Chưa tiếp nhận':queue==='handover'?StaffDemo.complete(item):true;
         return queueMatch&&(!params.get("date")||params.get("date")===item.date)&&(!search||text.includes(search))&&(status==='all'||item.status===status)&&(kind==='all'||item.kind===kind);
-    }).sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time));
+    }).sort((a,b)=>P.tableRank(a.status)-P.tableRank(b.status) || (a.date+a.time).localeCompare(b.date+b.time));
     const rows=appointments.map(item=>{
         const pet=leTanPet(item.petId),customer=leTanCustomer(item.customerId);
-        return `<tr><td><strong>${esc(item.id)}</strong><small>${esc(item.kind)}</small></td><td><strong>${esc(customer?.name||'Khách hàng')}</strong><small>${esc(customer?.phone||'')}</small></td><td><strong>${esc(pet?.name||'Thú cưng')}</strong><small>${esc(pet?.species||'')} · ${esc(pet?.breed||'')}</small></td><td>${leTanDate(item.date)}<small>${esc(item.time)}</small></td><td>${leTanBadge(item.status)}</td><td>${leTanBadge(item.receptionStatus)}</td><td><a class="staff-table-link" href="${leTanLink('le-tan-chi-tiet-lich-dat',{id:item.id})}">Xem chi tiết →</a></td></tr>`;
+        return `<tr><td>${P.tableCode(item.id)}<small>${esc(item.kind)}</small></td><td><strong>${esc(customer?.name||'Khách hàng')}</strong></td><td><strong>${esc(pet?.name||'Thú cưng')}</strong><small>${esc(pet?.species||'')} · ${esc(pet?.breed||'')}</small></td><td>${P.tableTime(item.date+' '+item.time)}</td><td>${P.tableBadge(leTanLabel(item.status))}</td><td>${P.tableBadge(leTanLabel(item.receptionStatus))}</td><td><a class="staff-table-link" href="${leTanLink('le-tan-chi-tiet-lich-dat',{id:item.id})}">Xem chi tiết →</a></td></tr>`;
     });
-    const fees=appointments.flatMap(x=>(x.fees||[]).map(f=>`<tr><td><a class="staff-table-link" href="${leTanLink('le-tan-chi-tiet-lich-dat',{id:x.id})}">${esc(x.id)}</a></td><td>${esc(f.type)}<small>${esc(f.note)}</small></td><td>${esc(f.reason)}</td><td>${esc(leTanLabel(f.author))}</td><td>${leTanMoney(f.amount)}</td><td>${leTanBadge(f.status)}</td></tr>`));
-    const heading=queue==='receive'?['TIẾP NHẬN THÚ CƯNG','Lịch cần tiếp nhận','Chỉ gồm lịch đã xác nhận, chưa tiếp nhận.']:queue==='handover'?['BÀN GIAO THÚ CƯNG','Lịch cần bàn giao','Chỉ bàn giao khi nhân viên chăm sóc đã hoàn tất dịch vụ.']:['QUẢN LÝ DỊCH VỤ','Lịch đặt dịch vụ','Tra cứu lịch grooming và lưu trú thuộc chi nhánh của bạn.'];
-    return `${leTanPageHeading(heading[0],heading[1],heading[2],queue==='fees'?'':`<a class="staff-button staff-button-light" href="${leTanLink('le-tan-lich-dat',{queue:'fees'})}">Danh sách phụ thu</a>`)}
+    const fees=appointments.flatMap(x=>(x.fees||[]).map(f=>`<tr><td><a class="staff-table-link" href="${leTanLink('le-tan-chi-tiet-lich-dat',{id:x.id})}">${esc(x.id)}</a></td><td>${esc(f.type)}<small>${esc(f.note)}</small></td><td>${esc(f.reason)}</td><td>${esc(leTanLabel(f.author))}</td><td>${leTanMoney(f.amount)}</td><td>${P.tableBadge(leTanLabel(f.status))}</td></tr>`));
+    return `${queue === 'fees' ? '' : leTanPageActions(`<a class="staff-button staff-button-light" href="${leTanLink('le-tan-lich-dat',{queue:'fees'})}">Danh sách phụ thu</a>`)}
         <section class="staff-card staff-filter-card"><form class="staff-filter-form" id="appointment-filter-form">
             <input type="hidden" name="queue" value="${queue}">
             <input name="date" type="date" aria-label="Ngày hẹn" value="${esc(params.get('date')||'')}">
@@ -170,7 +164,7 @@ function renderLeTanDashboard() {
             <button class="staff-button staff-button-primary" type="submit">Lọc dữ liệu</button>
             ${queue!=='all'?`<a class="staff-button staff-button-light" href="${leTanLink('le-tan-lich-dat')}">Tất cả lịch</a>`:''}
         </form></section>
-        ${queue==='fees'?`<section class="staff-card"><h3>Phụ thu theo lịch đã lọc</h3>${leTanTable(['Lịch','Nội dung','Lý do','Người lập','Số tiền','Phản hồi'],fees)}</section>`:`<section class="staff-card"><div class="staff-card-heading"><div><h3>Danh sách lịch</h3><p>${appointments.length} lịch · Chi nhánh ${esc(leTanBranch)}</p></div><span class="staff-muted-label">${queue==='receive'?'Hàng đợi tiếp nhận':queue==='handover'?'Hàng đợi bàn giao':'Lịch chi nhánh'}</span></div>
+        ${queue==='fees'?`<section class="staff-card"><h3>Phụ thu theo lịch đã lọc</h3>${leTanTable(['Lịch','Nội dung','Lý do','Người lập','Số tiền','Phản hồi'],fees)}</section>`:`<section class="staff-card"><div class="staff-card-heading"><div><h3>Danh sách lịch</h3><p>Chi nhánh ${esc(leTanBranch)}</p></div><span class="staff-muted-label">${queue==='receive'?'Hàng đợi tiếp nhận':queue==='handover'?'Hàng đợi bàn giao':'Lịch chi nhánh'}</span></div>
             ${leTanTable(['Mã lịch','Khách hàng','Thú cưng','Thời gian','Trạng thái lịch','Tiếp nhận / bàn giao',''],rows,queue==='receive'?'Không có lịch đủ điều kiện tiếp nhận':'Không tìm thấy lịch phù hợp')}
         </section>`}`;
 }
@@ -204,9 +198,8 @@ function leTanFeesCard(item) {
     const q = leTanServiceQuote(item);
     if (!q.editable && !q.fees.length) return '';
     return `<section class="staff-card"><div class="staff-card-heading"><div>
-        <span class="staff-section-kicker">PHỤ THU · ${esc(item.id)}</span><h3>Khoản phát sinh</h3></div>
+        <h3>Khoản phát sinh</h3></div>
         ${q.editable ? '<button class="staff-button staff-button-light" data-action="new-fee">Thêm phụ thu</button>' : ''}</div>
-        <p class="staff-help-text">Chỉ tính các khoản phụ thu khách hàng đã đồng ý.</p>
         ${q.fees.map((fee, i) => `<div class="staff-fee">
             <div><strong>${esc(fee.type)} · ${leTanMoney(fee.amount)}</strong>
             <p>${esc(fee.note)} · ${esc(fee.reason)}</p><small>${esc(fee.detail)} · ${esc(leTanLabel(fee.author))} · ${esc(fee.date)}</small></div>
@@ -217,7 +210,7 @@ function leTanFeesCard(item) {
 function leTanServiceCard(item) {
     const q = leTanServiceQuote(item);
     const bill = item.invoice;
-    return `<section class="staff-card"><span class="staff-section-kicker">THANH TOÁN</span><h3>Chi phí lịch đặt</h3>
+    return `<section class="staff-card"><h3>Chi phí lịch đặt</h3>
         ${leTanCostLine('Dịch vụ', item.amount)}
         ${leTanCostLine('Sản phẩm sau ưu đãi', (bill || item.billingDraft)?.goodsTotal)}
         ${item.billingDraft ? leTanCostLine('Đã thu từng lần', item.billingDraft.collected) : ''}
@@ -280,10 +273,9 @@ function approvalError(x) {
     }
     return '';
 }
-function renderLeTanAppointmentDetail() {
-    const id = new URLSearchParams(location.search).get('id');
+function renderLeTanAppointmentDetail(id = new URLSearchParams(location.search).get('id')) {
     const item = leTanAppointments().find(record => record.id === id);
-    if (!item) return `${leTanPageHeading('CHI TIẾT LỊCH', 'Không tìm thấy lịch đặt', 'Lịch không tồn tại hoặc không thuộc chi nhánh của bạn.')} ${leTanEmpty('Không có dữ liệu', 'Vui lòng quay lại danh sách lịch đặt.')}`;
+    if (!item) return leTanEmpty('Không tìm thấy lịch đặt', 'Lịch không tồn tại hoặc không thuộc chi nhánh của bạn.');
     const customer = leTanCustomer(item.customerId);
     const pet = leTanPet(item.petId);
     const canApprove = item.status === 'Chờ Duyệt' && !approvalError(item);
@@ -296,18 +288,18 @@ function renderLeTanAppointmentDetail() {
         ${item.receptionStatus === 'Đã tiếp nhận' && !StaffDemo.complete(item) ? '<p class="staff-help-text">Chờ nhân viên chăm sóc cập nhật dịch vụ hoàn thành trước khi lễ tân bàn giao thú cưng.</p>' : ''}
         ${!canApprove && !canReceive && !canHandover && item.status !== 'Chờ Duyệt' ? '<p class="staff-help-text">Không có thao tác lễ tân khả dụng ở trạng thái hiện tại.</p>' : ''}
     </div>`;
-    return `${leTanPageHeading('CHI TIẾT LỊCH ĐẶT', item.id, 'Kiểm tra thông tin khách hàng, thú cưng và điều kiện tiếp nhận.', `<a class="staff-button staff-button-light" href="${leTanLink('le-tan-lich-dat')}">← Quay lại</a>`)}
+    return `${leTanPageActions(`<a class="staff-button staff-button-light" href="${leTanLink('le-tan-lich-dat')}">← Quay lại</a>`)}
         <div class="staff-detail-grid"><div class="staff-detail-main">
-            <section class="staff-card"><div class="staff-card-heading"><div><span class="staff-section-kicker">THÔNG TIN LỊCH</span><h3>${esc(item.service)}</h3></div>${leTanBadge(item.status)}</div>
+            <section class="staff-card"><div class="staff-card-heading"><div><h3>${esc(item.service)}</h3></div>${leTanBadge(item.status)}</div>
                 <div class="staff-detail-facts"><div><small>Mã lịch</small><strong>${esc(item.id)}</strong></div><div><small>Loại dịch vụ</small><strong>${esc(item.kind)}</strong></div><div><small>Ngày sử dụng</small><strong>${leTanDate(item.date)}</strong></div><div><small>Giờ dự kiến</small><strong>${esc(item.time)}</strong></div><div><small>Chi nhánh</small><strong>${esc(leTanBranchName)}</strong></div><div><small>Phòng</small><strong>${esc(item.room || 'Không áp dụng')}</strong></div></div>
             </section>
-            <section class="staff-card"><div class="staff-card-heading"><div><span class="staff-section-kicker">KHÁCH HÀNG</span><h3>Thông tin người đặt</h3></div><a class="staff-text-link" href="${leTanLink('le-tan-chi-tiet-khach-hang',{id:customer?.id || ''})}">Hồ sơ khách →</a></div>
+            <section class="staff-card"><div class="staff-card-heading"><div><h3>Thông tin người đặt</h3></div><a class="staff-text-link" href="${leTanLink('le-tan-chi-tiet-khach-hang',{id:customer?.id || ''})}">Hồ sơ khách →</a></div>
                 <div class="staff-person-row"><span class="staff-person-avatar">${esc((customer?.name || 'K').slice(0,1))}</span><div><strong>${esc(customer?.name || 'Khách hàng')}</strong><small>${esc(customer?.id || '')} · ${esc(customer?.phone || '')}</small></div></div>
             </section>
-            <section class="staff-card"><div class="staff-card-heading"><div><span class="staff-section-kicker">THÚ CƯNG</span><h3>${esc(pet?.name || 'Thú cưng')}</h3></div><span class="staff-pet-tag">${esc(pet?.species || '')}</span></div>
+            <section class="staff-card"><div class="staff-card-heading"><div><h3>${esc(pet?.name || 'Thú cưng')}</h3></div><span class="staff-pet-tag">${esc(pet?.species || '')}</span></div>
                 <div class="staff-detail-facts"><div><small>Giống</small><strong>${esc(pet?.breed || '—')}</strong></div><div><small>Cân nặng</small><strong>${pet?.weight ? esc(pet.weight) + ' kg' : '—'}</strong></div><div><small>Ghi chú sức khỏe</small><strong>${esc(StaffDemo.displayText(pet?.note || '') || 'Chưa có ghi chú')}</strong></div></div>
             </section>
-            <section class="staff-card"><div class="staff-card-heading"><div><span class="staff-section-kicker">TIẾN ĐỘ</span><h3>Tiếp nhận và phục vụ</h3></div></div>
+            <section class="staff-card"><div class="staff-card-heading"><div><h3>Tiếp nhận và phục vụ</h3></div></div>
                 <div class="staff-progress-list"><div><span>Trạng thái dịch vụ</span>${leTanBadge(item.serviceStatus)}</div><div><span>Tiếp nhận / bàn giao</span>${leTanBadge(item.receptionStatus)}</div>${item.room?`<div><span>Nhận phòng thực tế</span><strong>${leTanDateTime(item.checkIn)}</strong></div><div><span>Trả phòng thực tế</span><strong>${leTanDateTime(item.checkOut)}</strong></div>`:''}</div>
             </section>
             <section class="staff-card"><h3>Chi tiết và nhật ký</h3>
@@ -319,8 +311,8 @@ function renderLeTanAppointmentDetail() {
                 ${(d.logs||[]).map(l=>`<p>${esc(l.createdAt)} · ${esc(leTanLabel(l.employee))} · ${esc(l.step||l.activity)} · ${esc(l.note)}</p>`).join('')}`).join('')}</section>
             ${leTanFeesCard(item)}
         </div><aside class="staff-detail-side">${leTanServiceCard(item)}
-            <section class="staff-card"><span class="staff-section-kicker">THAO TÁC LỄ TÂN</span><h3>Xử lý lịch đặt</h3>${actions}</section>
-            <section class="staff-card staff-note-card"><strong>Ghi chú của khách</strong><p>${esc(StaffDemo.displayText(item.note || '') || 'Không có ghi chú.')}</p></section>
+            <section class="staff-card"><h3>Xử lý lịch đặt</h3>${actions}</section>
+            ${item.note?.trim() ? `<section class="staff-card staff-note-card"><strong>Ghi chú của khách</strong><p>${esc(StaffDemo.displayText(item.note))}</p></section>` : ''}
             ${[['Từ chối',item.rejectReason,item.rejectedAt],['Tiếp nhận',[item.intakeCondition,item.receptionNote].filter(Boolean).join(' · '),item.checkedInAt],['Bàn giao',item.handoverNote,item.handedOverAt]].filter(([,note,time])=>note||time).map(([title,note,time])=>`<section class="staff-card staff-note-card"><strong>${title} · ${esc(time)}</strong><p>${esc(note||'—')}</p></section>`).join('')}
         </aside></div>`;
 }
@@ -332,30 +324,28 @@ function renderLeTanOrders() {
     const orders = leTanOrders().filter(item => {
         const text = [item.id, item.customerName, item.phone, item.items.map(x=>x.name).join(' ')].join(' ').toLowerCase();
         return (!search || text.includes(search)) && (status === 'all' || item.status === status);
-    }).sort((a,b)=>b.date.localeCompare(a.date));
-    const rows = orders.map(item => `<tr><td><strong>${esc(item.id)}</strong><small>${esc(item.channel)}</small></td><td><strong>${esc(item.customerName)}</strong><small>${esc(item.phone)}</small></td><td>${esc(item.items.length)} sản phẩm<small>${esc(item.items.map(x=>x.name).join(', '))}</small></td><td>${leTanDateTime(item.date)}</td><td>${leTanBadge(item.status)}</td><td><strong>${leTanMoney(item.total)}</strong></td><td><a class="staff-table-link" href="${leTanLink('le-tan-chi-tiet-don-hang',{id:item.id})}">Chi tiết →</a></td></tr>`);
-    return `${leTanPageHeading('QUẢN LÝ BÁN HÀNG', 'Đơn hàng sản phẩm', 'Tra cứu và xử lý đơn hàng thuộc chi nhánh đang làm việc.')}
-        <section class="staff-card staff-filter-card"><form class="staff-filter-form" id="order-filter-form"><label class="staff-search-field"><span>⌕</span><input type="search" name="q" value="${esc(params.get('q')||'')}" placeholder="Mã đơn, tên khách hàng, số điện thoại..."></label>
+    }).sort((a,b)=>P.tableRank(a.status)-P.tableRank(b.status)||a.date.localeCompare(b.date));
+    const rows = orders.map(item => `<tr><td>${P.tableCode(item.id)}<small>${esc(item.channel)}</small></td><td><strong>${esc(item.customerName)}</strong></td><td>${esc(item.items.length)} sản phẩm<small>${esc(item.items.map(x=>x.name).join(', '))}</small></td><td>${P.tableTime(item.date)}</td><td>${P.tableBadge(leTanLabel(item.status))}</td><td><strong>${leTanMoney(item.total)}</strong></td><td><a class="staff-table-link" href="${leTanLink('le-tan-chi-tiet-don-hang',{id:item.id})}">Chi tiết →</a></td></tr>`);
+    return `<section class="staff-card staff-filter-card"><form class="staff-filter-form" id="order-filter-form"><label class="staff-search-field"><span>⌕</span><input type="search" name="q" value="${esc(params.get('q')||'')}" placeholder="Mã đơn, tên khách hàng, số điện thoại..."></label>
             <select name="status" aria-label="Lọc trạng thái"><option value="all">Tất cả trạng thái</option>${['Chờ Thanh Toán','Chờ Xử Lý','Đang Xử Lý','Đang Chuẩn Bị','Đã Đóng Gói','Đang Giao','Hoàn Thành','Đã Hủy','Phiếu POS demo'].map(item=>`<option value="${esc(item)}" ${status===item?'selected':''}>${esc(leTanLabel(item))}</option>`).join('')}</select><button class="staff-button staff-button-primary" type="submit">Lọc dữ liệu</button></form></section>
-        <section class="staff-card"><div class="staff-card-heading"><div><h3>Danh sách đơn hàng</h3><p>${orders.length} đơn trong phạm vi chi nhánh</p></div><span class="staff-muted-label">${esc(leTanBranch)}</span></div>${leTanTable(['Mã đơn','Khách hàng','Sản phẩm','Ngày tạo','Trạng thái','Tổng tiền',''],rows,'Không tìm thấy đơn hàng')}</section>`;
+        <section class="staff-card"><div class="staff-card-heading"><div><h3>Danh sách đơn hàng</h3></div><span class="staff-muted-label">${esc(leTanBranch)}</span></div>${leTanTable(['Mã đơn','Khách hàng','Sản phẩm','Ngày tạo','Trạng thái','Tổng tiền',''],rows,'Không tìm thấy đơn hàng')}</section>`;
 }
 
-function renderLeTanOrderDetail() {
-    const id = new URLSearchParams(location.search).get('id');
+function renderLeTanOrderDetail(id = new URLSearchParams(location.search).get('id')) {
     const item = leTanOrders().find(record => record.id === id);
-    if (!item) return `${leTanPageHeading('CHI TIẾT ĐƠN HÀNG', 'Không tìm thấy đơn hàng', 'Đơn hàng không tồn tại hoặc không thuộc chi nhánh của bạn.')} ${leTanEmpty('Không có dữ liệu', 'Vui lòng quay lại danh sách đơn hàng.')}`;
+    if (!item) return leTanEmpty('Không tìm thấy đơn hàng', 'Đơn hàng không tồn tại hoặc không thuộc chi nhánh của bạn.');
     const actionHtml = item.status==='Chờ Xử Lý' && item.channel==='Trực Tuyến'
         ? `<button class="staff-button staff-button-primary" data-action="approve-order" data-id="${esc(id)}">Duyệt đơn</button><button class="staff-button staff-button-danger-outline" data-action="cancel-order" data-id="${esc(item.id)}">Hủy đơn</button>`
         : leTanState.posReceipts.some(x=>x.branchCode===leTanBranch&&x.id===id)
             ? `<button class="staff-button staff-button-primary" data-action="receipt" data-id="${esc(id)}">Xem lại phiếu POS</button>`
             : '<p>Đơn ở trạng thái chỉ xem.</p>';
-    return `${leTanPageHeading('CHI TIẾT ĐƠN HÀNG', item.id, 'Kiểm tra thông tin người nhận, sản phẩm và trạng thái xử lý.', `<a class="staff-button staff-button-light" href="${leTanLink('le-tan-don-hang')}">← Quay lại</a>`)}
-        <div class="staff-detail-grid"><div class="staff-detail-main"><section class="staff-card"><div class="staff-card-heading"><div><span class="staff-section-kicker">THÔNG TIN ĐƠN</span><h3>${esc(item.channel === 'POS' ? 'Đơn bán tại quầy' : 'Đơn mua trực tuyến')}</h3></div>${leTanBadge(item.status)}</div>
+    return `${leTanPageActions(`<a class="staff-button staff-button-light" href="${leTanLink('le-tan-don-hang')}">← Quay lại</a>`)}
+        <div class="staff-detail-grid"><div class="staff-detail-main"><section class="staff-card"><div class="staff-card-heading"><div><h3>${esc(item.channel === 'POS' ? 'Đơn bán tại quầy' : 'Đơn mua trực tuyến')}</h3></div>${leTanBadge(item.status)}</div>
             <div class="staff-detail-facts"><div><small>Mã đơn</small><strong>${esc(item.id)}</strong></div><div><small>Ngày tạo</small><strong>${leTanDateTime(item.date)}</strong></div><div><small>Kênh bán</small><strong>${esc(item.channel)}</strong></div><div><small>Chi nhánh</small><strong>${esc(leTanBranchName)}</strong></div></div></section>
-            <section class="staff-card"><div class="staff-card-heading"><div><span class="staff-section-kicker">SẢN PHẨM</span><h3>Chi tiết sản phẩm</h3></div></div><div class="staff-order-items">${item.items.map(product=>`<div class="staff-order-item"><div><strong>${esc(product.name)}</strong><small>${esc(product.sku)} · SL ${esc(product.qty)}</small></div><strong>${leTanMoney(product.price*product.qty)}</strong></div>`).join('')}</div></section>
-            <section class="staff-card"><div class="staff-card-heading"><div><span class="staff-section-kicker">NGƯỜI NHẬN</span><h3>${esc(item.customerName)}</h3></div></div><div class="staff-detail-facts"><div><small>Số điện thoại</small><strong>${esc(item.phone)}</strong></div><div><small>Mã khách hàng</small><strong>${esc(item.customerId || 'Khách tại quầy')}</strong></div></div></section>
-        </div><aside class="staff-detail-side"><section class="staff-card"><span class="staff-section-kicker">TÓM TẮT THANH TOÁN</span><h3>Giá trị đơn hàng</h3><div class="staff-price-line"><span>Tiền hàng</span><strong>${leTanMoney(item.subtotal)}</strong></div><div class="staff-price-line"><span>Phí giao hàng</span><strong>${leTanMoney(item.shipping)}</strong></div><div class="staff-price-line"><span>Giảm giá</span><strong>− ${leTanMoney(item.discount || 0)}</strong></div><div class="staff-price-total"><span>Tổng cộng</span><strong>${leTanMoney(item.total)}</strong></div><div class="staff-payment-note">Thanh toán: <strong>${esc(item.payment)}</strong><br>Trạng thái: ${esc(leTanLabel(item.paymentStatus))}</div></section>
-            <section class="staff-card"><span class="staff-section-kicker">THAO TÁC</span><h3>Xử lý đơn</h3><div class="staff-action-stack">${actionHtml}</div><p class="staff-help-text">Lễ tân duyệt hoặc hủy đơn chờ xử lý. Nhân viên kho chuẩn bị và bàn giao hàng.</p></section>
+            <section class="staff-card"><div class="staff-card-heading"><div><h3>Chi tiết sản phẩm</h3></div></div><div class="staff-order-items">${item.items.map(product=>`<div class="staff-order-item"><div><strong>${esc(product.name)}</strong><small>${esc(product.sku)} · SL ${esc(product.qty)}</small></div><strong>${leTanMoney(product.price*product.qty)}</strong></div>`).join('')}</div></section>
+            <section class="staff-card"><div class="staff-card-heading"><div><h3>${esc(item.customerName)}</h3></div></div><div class="staff-detail-facts"><div><small>Số điện thoại</small><strong>${esc(item.phone)}</strong></div><div><small>Mã khách hàng</small><strong>${esc(item.customerId || 'Khách tại quầy')}</strong></div></div></section>
+        </div><aside class="staff-detail-side"><section class="staff-card"><h3>Giá trị đơn hàng</h3><div class="staff-price-line"><span>Tiền hàng</span><strong>${leTanMoney(item.subtotal)}</strong></div><div class="staff-price-line"><span>Phí giao hàng</span><strong>${leTanMoney(item.shipping)}</strong></div><div class="staff-price-line"><span>Giảm giá</span><strong>− ${leTanMoney(item.discount || 0)}</strong></div><div class="staff-price-total"><span>Tổng cộng</span><strong>${leTanMoney(item.total)}</strong></div><div class="staff-payment-note">Thanh toán: <strong>${esc(item.payment)}</strong><br>Trạng thái: ${esc(leTanLabel(item.paymentStatus))}</div></section>
+            <section class="staff-card"><h3>Xử lý đơn</h3><div class="staff-action-stack">${actionHtml}</div></section>
             <section class="staff-card"><strong>${esc(StaffDemo.displayText(item.address || '') ||'Tại quầy')}</strong>${(item.history||[]).map(h=>`<p>${esc(StaffDemo.displayText(h))}</p>`).join('')}</section>
             ${item.cancelReason?`<section class="staff-card staff-note-card"><strong>Lý do hủy</strong><p>${esc(item.cancelReason)}</p></section>`:''}
         </aside></div>`;
@@ -369,25 +359,24 @@ function renderLeTanCustomers() {
         const text = [customer.id, customer.name, customer.phone, ...leTanPetsForCustomer(customer.id).flatMap(p=>[p.id,p.name,p.species,p.breed])].join(' ').toLowerCase();
         return hasBranchTransaction && (!search || text.includes(search));
     });
-    const rows = customers.map(customer => `<tr><td><strong>${esc(customer.id)}</strong></td><td><strong>${esc(customer.name)}</strong></td><td>${esc(customer.phone)}</td><td>${leTanPetsForCustomer(customer.id).length} thú cưng</td><td>${leTanAppointments().filter(item=>item.customerId===customer.id).length} lịch đặt</td><td><a class="staff-table-link" href="${leTanLink('le-tan-chi-tiet-khach-hang',{id:customer.id})}">Xem hồ sơ →</a></td></tr>`);
-    return `${leTanPageHeading('HỖ TRỢ KHÁCH HÀNG', 'Khách hàng & thú cưng', 'Tra cứu thông tin cần thiết để hỗ trợ giao dịch tại chi nhánh.')}
-        <section class="staff-card staff-filter-card"><form class="staff-filter-form" id="customer-filter-form"><label class="staff-search-field"><span>⌕</span><input type="search" name="q" value="${esc(params.get('q')||'')}" placeholder="Tìm theo tên, mã khách hàng hoặc số điện thoại..."></label><button class="staff-button staff-button-primary" type="submit">Tìm kiếm</button></form></section>
-        <section class="staff-card"><div class="staff-card-heading"><div><h3>Danh sách khách hàng</h3><p>Khách đã giao dịch tại chi nhánh này.</p></div></div>${leTanTable(['Mã khách','Họ tên','Số điện thoại','Thú cưng','Lịch đặt',''],rows,'Không tìm thấy khách hàng')}</section>`;
+    const rows = customers.map(customer => `<tr><td>${P.tableCode(customer.id)}</td><td><strong>${esc(customer.name)}</strong></td><td>${leTanPetsForCustomer(customer.id).length} thú cưng</td><td>${leTanAppointments().filter(item=>item.customerId===customer.id).length} lịch đặt</td><td><a class="staff-table-link" href="${leTanLink('le-tan-chi-tiet-khach-hang',{id:customer.id})}">Xem hồ sơ →</a></td></tr>`);
+    return `<section class="staff-card staff-filter-card"><form class="staff-filter-form" id="customer-filter-form"><label class="staff-search-field"><span>⌕</span><input type="search" name="q" value="${esc(params.get('q')||'')}" placeholder="Tìm theo tên, mã khách hàng hoặc số điện thoại..."></label><button class="staff-button staff-button-primary" type="submit">Tìm kiếm</button></form></section>
+        <section class="staff-card"><div class="staff-card-heading"><div><h3>Danh sách khách hàng</h3><p>Khách đã giao dịch tại chi nhánh này.</p></div></div>${leTanTable(['Mã khách','Họ tên','Thú cưng','Lịch đặt',''],rows,'Không tìm thấy khách hàng')}</section>`;
 }
 
 function renderLeTanCustomerDetail() {
     const id = new URLSearchParams(location.search).get('id');
     const customer = leTanState.customers.find(item=>item.id===id);
     const allowed = customer && (leTanAppointments().some(item=>item.customerId===id) || leTanOrders().some(item=>item.customerId===id));
-    if (!allowed) return `${leTanPageHeading('HỒ SƠ KHÁCH HÀNG', 'Không tìm thấy khách hàng', 'Khách hàng không thuộc phạm vi tra cứu của chi nhánh.')} ${leTanEmpty('Không có dữ liệu', 'Vui lòng quay lại danh sách khách hàng.')}`;
+    if (!allowed) return leTanEmpty('Không tìm thấy khách hàng', 'Khách hàng không thuộc phạm vi tra cứu của chi nhánh.');
     const pets = leTanPetsForCustomer(customer.id);
     const appointments = leTanAppointments().filter(item=>item.customerId===id);
     const orders = leTanOrders().filter(item=>item.customerId===id);
-    return `${leTanPageHeading('HỒ SƠ KHÁCH HÀNG', customer.name, 'Thông tin phục vụ tiếp nhận và tra cứu giao dịch.', `<a class="staff-button staff-button-light" href="${leTanLink('le-tan-khach-hang')}">← Quay lại</a>`)}
-        <div class="staff-detail-grid"><div class="staff-detail-main"><section class="staff-card"><div class="staff-person-row"><span class="staff-person-avatar is-large">${esc(customer.name.slice(0,1))}</span><div><span class="staff-section-kicker">KHÁCH HÀNG ${esc(customer.id)}</span><h3>${esc(customer.name)}</h3><small>${esc(customer.phone)} · ${esc(customer.email)}</small></div></div><div class="staff-detail-facts"><div><small>Số điện thoại</small><strong>${esc(customer.phone)}</strong></div><div><small>Email</small><strong>${esc(customer.email)}</strong></div><div><small>Địa chỉ</small><strong>${esc(StaffDemo.displayText(customer.address))}</strong></div></div></section>
-            <section class="staff-card"><div class="staff-card-heading"><div><span class="staff-section-kicker">HỒ SƠ THÚ CƯNG</span><h3>${pets.length} thú cưng</h3></div></div><div class="staff-pet-grid">${pets.map(pet=>`<article class="staff-pet-card"><span class="staff-pet-avatar">${pet.species==='Mèo'?'🐱':'🐶'}</span><div><strong>${esc(pet.name)}</strong><small>${esc(pet.species)} · ${esc(pet.breed)}</small><small>${esc(pet.weight)} kg</small><p>${esc(StaffDemo.displayText(pet.note || '') || 'Chưa có ghi chú sức khỏe.')}</p></div></article>`).join('')}</div></section>
-            <section class="staff-card"><div class="staff-card-heading"><div><span class="staff-section-kicker">LỊCH SỬ LỊCH ĐẶT</span><h3>Các lần sử dụng dịch vụ</h3></div></div>${leTanTable(['Mã lịch','Thú cưng','Dịch vụ','Ngày','Trạng thái'],appointments.map(item=>`<tr><td>${esc(item.id)}</td><td>${esc(leTanPet(item.petId)?.name || '')}</td><td>${esc(item.service)}</td><td>${leTanDate(item.date)}</td><td>${leTanBadge(item.status)}</td></tr>`),'Chưa có lịch đặt tại chi nhánh')}</section>
-        </div><aside class="staff-detail-side"><section class="staff-card"><span class="staff-section-kicker">LỊCH SỬ MUA HÀNG</span><h3>${orders.length} đơn hàng</h3>${orders.length?orders.map(item=>`<div class="staff-history-row"><div><strong>${esc(item.id)}</strong><small>${leTanDateTime(item.date)}</small></div><div>${leTanBadge(item.status)}<strong>${leTanMoney(item.total)}</strong></div></div>`).join(''):leTanEmpty('Chưa có đơn hàng','Khách chưa có đơn tại chi nhánh này.')}</section><section class="staff-card staff-note-card"><strong>Lưu ý quyền truy cập</strong><p>Thông tin được hiển thị ở mức cần thiết để hỗ trợ khách hàng. Không chỉnh sửa hồ sơ hoặc xem dữ liệu ngoài chi nhánh.</p></section></aside></div>`;
+    return `${leTanPageActions(`<a class="staff-button staff-button-light" href="${leTanLink('le-tan-khach-hang')}">← Quay lại</a>`)}
+        <div class="staff-detail-grid"><div class="staff-detail-main"><section class="staff-card"><div class="staff-person-row"><span class="staff-person-avatar is-large">${esc(customer.name.slice(0,1))}</span><div><h3>${esc(customer.name)}</h3><small>Mã khách hàng: ${esc(customer.id)}</small><small>${esc(customer.phone)} · ${esc(customer.email)}</small></div></div><div class="staff-detail-facts"><div><small>Số điện thoại</small><strong>${esc(customer.phone)}</strong></div><div><small>Email</small><strong>${esc(customer.email)}</strong></div><div><small>Địa chỉ</small><strong>${esc(StaffDemo.displayText(customer.address))}</strong></div></div></section>
+            <section class="staff-card"><div class="staff-card-heading"><div><h3>${pets.length} thú cưng</h3></div></div><div class="staff-pet-grid">${pets.map(pet=>`<article class="staff-pet-card"><span class="staff-pet-avatar">${pet.species==='Mèo'?'🐱':'🐶'}</span><div><strong>${esc(pet.name)}</strong><small>${esc(pet.species)} · ${esc(pet.breed)}</small><small>${esc(pet.weight)} kg</small><p>${esc(StaffDemo.displayText(pet.note || '') || 'Chưa có ghi chú sức khỏe.')}</p></div></article>`).join('')}</div></section>
+            <section class="staff-card"><div class="staff-card-heading"><div><h3>Các lần sử dụng dịch vụ</h3></div></div>${leTanTable(['Mã lịch','Thú cưng','Dịch vụ','Ngày','Trạng thái'],appointments.map(item=>`<tr><td>${esc(item.id)}</td><td>${esc(leTanPet(item.petId)?.name || '')}</td><td>${esc(item.service)}</td><td>${leTanDate(item.date)}</td><td>${P.tableBadge(leTanLabel(item.status))}</td></tr>`),'Chưa có lịch đặt tại chi nhánh')}</section>
+        </div><aside class="staff-detail-side"><section class="staff-card"><h3>${orders.length} đơn hàng</h3>${orders.length?orders.map(item=>`<div class="staff-history-row"><div><strong>${esc(item.id)}</strong><small>${leTanDateTime(item.date)}</small></div><div>${leTanBadge(item.status)}<strong>${leTanMoney(item.total)}</strong></div></div>`).join(''):leTanEmpty('Chưa có đơn hàng','Khách chưa có đơn tại chi nhánh này.')}</section></aside></div>`;
 }
 
 function renderLeTanPOS() {
@@ -397,14 +386,15 @@ function renderLeTanPOS() {
     const products = availableProducts();
     const bill = x && serviceInvoiceReady(x) ? serviceBill(x) : null;
     const due = q.total + (bill?.remaining || 0);
-    return `<div class="counter">
+    return `${leTanPageActions('<button type="button" class="staff-button staff-button-light" data-pos-receipts>Lịch sử phiếu POS</button>')}
+    <div class="counter">
         <div class="counter-main">
             <section class="counter-box">
                 <div class="counter-switch" id="booking-workflow" role="radiogroup" aria-label="Loại giao dịch">
-                    ${[['no','Chỉ mua hàng','bag'],['yes','Có sử dụng dịch vụ','calendar']].map(([key,title,icon]) =>
+                    ${[['no','Khách vãng lai','bag'],['yes','Gắn với lịch dịch vụ','calendar']].map(([key,title,icon]) =>
                         `<label><input type="radio" name="booking-choice" value="${key}" ${bookingChoice===key?'checked':''}>${posIcon(icon)}${title}</label>`).join('')}
                 </div>
-                ${service ? x ? bookingDetails(x) : bookingSelector() : leTanPOSFields()}
+                ${service ? x ? bookingDetails(x) : bookingSelector() : ''}
             </section>
             <section class="counter-box">
                 <h2>${posIcon('box')} Chọn sản phẩm <small>${products.length} SKU</small></h2>
@@ -425,7 +415,25 @@ function renderLeTanPOS() {
     </div>`;
 }
 
+function receptionWork(x) {
+    if(StaffDemo.complete(x)){
+        const quote=leTanServiceQuote(x);
+        return quote.valid && !quote.pending && !x.billingDraft && (x.invoice?.remaining ?? quote.due)===0;
+    }
+    return ((x.status==='Chờ Duyệt' ||
+        (x.date===StaffDemo.today() && x.status==='Đã Xác Nhận' && x.receptionStatus==='Chưa tiếp nhận')) && !approvalError(x));
+}
+function paymentWork(b) {
+    return b.branchCode===leTanBranch && !finalized(b) && b.remaining>0 &&
+        (!b.appointment || bookingCanLink(bookingById(b.appointment)));
+}
+function updateReceptionWork(){
+    if (!source.admin.preview) return;
+    StaffDemo.badge('le-tan-lich-dat',leTanAppointments().filter(receptionWork).length);
+    StaffDemo.badge('le-tan-tong-quan',branchBills().filter(paymentWork).length);
+}
 function renderLeTan() {
+    updateReceptionWork();
     const root = document.querySelector('#staff-app');
     if (!root) return;
     const view = root.dataset.view;
@@ -452,15 +460,11 @@ function renderLeTan() {
     try { root.innerHTML = P.html(renderer()); } catch { root.innerHTML = leTanEmpty('Không thể tải dữ liệu', 'Vui lòng tải lại trang. Nếu lỗi vẫn tiếp diễn, hãy liên hệ quản lý chi nhánh.'); return; }
     root.querySelectorAll('.staff-table').forEach(table=>{const labels=[...table.querySelectorAll('thead th')].map(th=>th.textContent.trim());table.querySelectorAll('tbody tr').forEach(row=>row.querySelectorAll('td').forEach((cell,i)=>cell.dataset.label=labels[i]||''));});
     bindBilling(root);
-    for (const id of ['pos-customer','pos-voucher']) {
-        root.querySelector('#' + id)?.addEventListener('change', event => {
-            if (id === 'pos-customer') leTanPOSCustomer = event.target.value;
-            else leTanVoucher = event.target.value;
-            renderLeTan();
-            document.getElementById(id)?.focus();
-        });
-    }
-    root.querySelectorAll('[data-page-key]').forEach(button=>button.addEventListener('click',()=>{leTanPages[button.dataset.pageKey]=Number(button.dataset.page);renderLeTan();}));
+    root.querySelector('#pos-voucher')?.addEventListener('change', event => {
+        leTanVoucher = event.target.value;
+        renderLeTan();
+        document.getElementById('pos-voucher')?.focus();
+    });
     root.querySelectorAll('form:not(#bill-filter)').forEach(form=>form.addEventListener('submit',event=>{
         event.preventDefault();
         const data = new FormData(form);
@@ -470,6 +474,7 @@ function renderLeTan() {
         location.assign(leTanLink(route,Object.fromEntries(params.entries())));
     }));
     if (view === 'pos') {
+        root.querySelector('[data-pos-receipts]').onclick = showPosReceipts;
         bindCounter(root);
         if (scroll) root.querySelector('#counter-panel').scrollTop = scroll;
         if (active?.dataset.sku) {
@@ -517,7 +522,7 @@ function leTanReceivePet(id) {
     const item=leTanAppointments().find(record=>record.id===id);
     if(!item||item.date!==StaffDemo.today()||approvalError(item)||item.status!=='Đã Xác Nhận'||item.receptionStatus!=='Chưa tiếp nhận'){notify('Không thể tiếp nhận lịch ở trạng thái hiện tại.');return;}
     const pet=leTanPet(item.petId);
-    modal(`<h2>Tiếp nhận thú cưng</h2><p>${esc(pet?.name||'Thú cưng')} · lịch ${esc(item.id)} · ${esc(leTanBranchName)}</p><p class="staff-help-text">Ghi lại tình trạng của thú cưng khi tiếp nhận tại quầy.</p><label class="staff-form-label" for="staff-intake-condition">Tình trạng ban đầu <span>*</span></label><select id="staff-intake-condition" class="staff-modal-select" required><option value="">Chọn tình trạng</option><option>Ổn định theo quan sát</option><option>Cần theo dõi thêm</option><option>Cần báo nhân viên chăm sóc</option></select><label class="staff-form-label" for="staff-intake-note">Ghi chú tiếp nhận</label><textarea id="staff-intake-note" class="staff-modal-textarea" rows="3" maxlength="500" placeholder="Thông tin khách bàn giao, vật dụng kèm theo..."></textarea><div class="staff-modal-actions"><button class="staff-button staff-button-light" type="button" onclick="closeModal()">Quay lại</button><button id="staff-confirm-intake" class="staff-button staff-button-primary" type="button">Xác nhận tiếp nhận</button></div>`);
+    modal(`<h2>Tiếp nhận thú cưng</h2><p>${esc(pet?.name||'Thú cưng')} · lịch ${esc(item.id)} · ${esc(leTanBranchName)}</p><label class="staff-form-label" for="staff-intake-condition">Tình trạng ban đầu <span>*</span></label><select id="staff-intake-condition" class="staff-modal-select" required><option value="">Chọn tình trạng</option><option>Ổn định theo quan sát</option><option>Cần theo dõi thêm</option><option>Cần báo nhân viên chăm sóc</option></select><label class="staff-form-label" for="staff-intake-note">Ghi chú tiếp nhận</label><textarea id="staff-intake-note" class="staff-modal-textarea" rows="3" maxlength="500" placeholder="Thông tin khách bàn giao, vật dụng kèm theo..."></textarea><div class="staff-modal-actions"><button class="staff-button staff-button-light" type="button" onclick="closeModal()">Quay lại</button><button id="staff-confirm-intake" class="staff-button staff-button-primary" type="button">Xác nhận tiếp nhận</button></div>`);
     document.querySelector('#staff-confirm-intake')?.addEventListener('click',()=>{
         const condition=document.querySelector('#staff-intake-condition')?.value||'',note=document.querySelector('#staff-intake-note')?.value.trim()||'';
         if(!condition){document.querySelector('#staff-intake-condition')?.focus();notify('Hãy chọn tình trạng ban đầu.');return;}
@@ -570,20 +575,18 @@ function leTanChangePOS(sku,delta) {
     renderLeTan();
 }
 function leTanRemovePOS(sku) { leTanCart=leTanCart.filter(item=>item.sku!==sku); renderLeTan(); }
-let leTanPOSCustomer = '';
 let leTanVoucher = '';
-const leTanPOSCustomers = () => leTanState.customers.filter(customer =>
-    leTanAppointments().some(x => x.customerId === customer.id) || leTanOrders().some(x => x.customerId === customer.id));
 
 function leTanPOSQuote() {
-    const customer = leTanPOSCustomers().find(c => c.id === leTanPOSCustomer);
+    const booking = selectedBooking();
+    const customer = booking ? leTanCustomer(booking.customerId) : null;
     const subtotal = leTanCart.reduce((sum, line) => sum + line.qty * line.price, 0);
     const discount = leTanVoucher === 'DEMO10' ? Math.floor(subtotal / 10) : 0;
     const total = subtotal - discount;
-    if (!leTanCart.length && selectedBooking() && serviceInvoiceReady(selectedBooking())) {
-        return {customer, subtotal, discount, total, valid: customer?.id === selectedBooking().customerId};
+    if (!leTanCart.length && booking && serviceInvoiceReady(booking)) {
+        return {customer, subtotal, discount, total, valid: customer?.id === booking.customerId};
     }
-    const valid = leTanCart.length > 0 && (!leTanPOSCustomer || customer)
+    const valid = leTanCart.length > 0 && (bookingChoice === 'no' || !!customer)
         && ['', 'DEMO10'].includes(leTanVoucher)
         && Number.isSafeInteger(total) && total > 0
         && leTanCart.every(line => availableProducts().some(p => p.branchCode === leTanBranch
@@ -592,54 +595,97 @@ function leTanPOSQuote() {
     return {customer, subtotal, discount, total, valid};
 }
 
-function leTanPOSFields() {
-    return `<label class="counter-row">Khách hàng
-        <select id="pos-customer" ${selectedBooking() ? "disabled" : ""}><option value="">Khách tại quầy</option>
-        ${leTanPOSCustomers().map(c => `<option value="${esc(c.id)}" ${leTanPOSCustomer === c.id ? 'selected' : ''}>${esc(c.name)} · ${esc(c.id)}</option>`).join('')}</select></label>`;
-}
 function voucherField() {
     return `<label class="counter-row">Giảm giá
         <select id="pos-voucher"><option value="">Không áp dụng</option>
         <option value="DEMO10" ${leTanVoucher === 'DEMO10' ? 'selected' : ''}>Giảm 10% tiền hàng (demo)</option></select></label>`;
 }
 
+function showPosReceipts() {
+    const receipts = branchBills().filter(bill => finalized(bill) && bill.remaining === 0
+        && bill.items.some(item => item.sku));
+    receipts.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+    const rows = receipts.map((bill, index) => `<tr><td>${P.tableCode(bill.id)}</td>
+        <td>${esc(bill.customerName || billInfo(bill).name)}</td><td>${leTanMoney(bill.total)}</td>
+        <td><button type="button" class="staff-button staff-button-light" data-pos-receipt="${index}">Xem / in phiếu</button></td></tr>`);
+    const dialog = ChiTiet.open(document.body, 'Lịch sử phiếu POS mô phỏng',
+        leTanTable(['Mã phiếu', 'Khách hàng', 'Tổng tiền', 'Thao tác'], rows, 'Chưa có phiếu POS đã thanh toán.'));
+    dialog.querySelectorAll('[data-pos-receipt]').forEach(button => {
+        button.onclick = () => leTanShowReceipt(receipts[Number(button.dataset.posReceipt)]);
+    });
+}
+
 function leTanShowReceipt(receipt) {
-    if (receipt.branchCode !== leTanBranch) return;
-    const service = Boolean(receipt.appointment);
-    const paid = (receipt.deposit || 0) + (receipt.prepaid||0) + (receipt.collected || 0);
-    modal(`<div class="staff-receipt"><div class="staff-receipt-mark">P</div>
-        <span class="staff-section-kicker">PAWNEST · ${esc(receipt.branchName)}</span>
-        <h2>${service ? 'Hóa đơn dịch vụ' : 'Phiếu bán hàng'}</h2>
-        <p><strong>${esc(receipt.id)}</strong> · ${esc(receipt.date)}</p>
-        <p>${esc(receipt.customerName || 'Khách tại quầy')}${service ? ' · Lịch ' + esc(receipt.appointment) : receipt.reference ? ' · Lịch ' + esc(receipt.reference) : ''}</p>
-        ${transactionLines(receipt)}<div class="staff-receipt-items">${receipt.items.map(line =>
-            `<div><span>${esc(line.name)}${line.sku ? ' · ' + esc(line.sku) : ''} × ${esc(line.qty)} · ${leTanMoney(line.price)}</span><strong>${leTanMoney(line.qty * line.price)}</strong></div>`).join('')}
-        ${(receipt.fees || []).map(f => leTanCostLine('Phụ thu · ' + f.type + ' · ' + f.note, f.amount)).join('')}</div>
-        ${leTanCostLine(receipt.voucher === 'DEMO10' ? 'Giảm giá 10%' : 'Giảm giá ' + (receipt.voucher || ''), -(receipt.discount || 0))}
-        ${leTanCostLine('Tổng cộng', receipt.total, true)}
-        ${service ? leTanCostLine('Đã cọc', receipt.deposit) + leTanCostLine('Trả trước',receipt.prepaid||0) + leTanCostLine('Thu còn lại', receipt.collected) : ''}
-        ${receipt.received != null && receipt.payment === 'Tiền Mặt' ? leTanCostLine('Khách đưa', receipt.received) + leTanCostLine('Tiền thừa', receipt.received - (receipt.transactions?.at(-1)?.amount ?? receipt.collected)) : ''}
-        ${leTanCostLine('Đã trả', paid)}${leTanCostLine('Còn lại', receipt.remaining ?? receipt.total - paid)}
-        <p>${esc(receipt.payment)} · ${esc(leTanLabel(receipt.status))}</p><p>Phiếu mô phỏng, không có giá trị thanh toán hoặc xuất kho.</p>
-        <button class="staff-button staff-button-primary staff-wide-button" onclick="window.print()">In phiếu</button>
-        <button class="staff-button staff-button-light" onclick="closeModal()">Hoàn tất</button></div>`);
+    if (receipt.branchCode !== leTanBranch || !finalized(receipt) || receipt.remaining > 0) return;
+    const transactions = receipt.transactions || [];
+    const last = transactions.at(-1);
+    const customerId = receipt.customerId || bookingById(receipt.appointment || receipt.reference)?.customerId;
+    closeModal();
+    HoaDonVanHanh.open({
+        id: receipt.id,
+        branch: receipt.branchName || receipt.branchCode,
+        date: receipt.date,
+        cashier: receipt.cashier,
+        customer: customerId ? leTanCustomer(customerId)?.name || receipt.customerName : '',
+        booking: receipt.appointment || receipt.reference,
+        items: receipt.items.map(line => ({...line, total: line.qty * line.price})),
+        fees: receipt.fees || [],
+        discount: receipt.discount,
+        total: receipt.total,
+        deposit: receipt.deposit,
+        prepaid: receipt.prepaid,
+        paid: (receipt.deposit || 0) + (receipt.prepaid || 0) + (receipt.collected || 0),
+        methods: transactions.length ? transactions.map(t => t.method) : [receipt.payment],
+        cash: receipt.received != null && receipt.payment === 'Tiền Mặt'
+            ? {received: receipt.received, change: receipt.received - (last?.amount ?? receipt.collected)}
+            : null,
+        sample: true
+    });
 }
 
 
+updateReceptionWork();
 window.addEventListener('storage',e=>{
-    if(e.key===leTanStorageKey && !document.querySelector('.modal-box')){
+    if(e.key===leTanStorageKey && document.querySelector('.modal-box')){
+        const current=leTanState, snapshot=leTanSavedSnapshot;
+        leTanState=loadLeTanData();
+        updateReceptionWork();
+        leTanState=current;leTanSavedSnapshot=snapshot;
+        const observer=new MutationObserver(()=>{
+            if(document.querySelector('.modal-box'))return;
+            observer.disconnect();
+            leTanState=loadLeTanData();renderLeTan();
+        });
+        observer.observe(document.querySelector('#modal'),{childList:true});
+        return;
+    }
+    if(e.key===leTanStorageKey){
         leTanState=loadLeTanData();
         renderLeTan();
     }
 });
 document.addEventListener('click', event=>{
+    const link=event.target.closest('a.staff-table-link');
+    if(link && /chi tiết/i.test(link.textContent)) {
+        const params=new URL(link.href).searchParams;
+        const id=params.get('id');
+        if(id) {
+            event.preventDefault();
+            const order=link.href.includes('chi-tiet-don-hang');
+            const box=ChiTiet.show(order?renderLeTanOrderDetail(id):renderLeTanAppointmentDetail(id),
+                order?'Chi tiết đơn hàng':'Chi tiết lịch đặt');
+            box.dataset.record=id;
+            box.querySelector('.staff-page-heading')?.remove();
+            return;
+        }
+    }
     const button = event.target.closest('[data-action]');
     if (button) {
         const action = button.dataset.action;
         const id = button.dataset.id;
         const sku = button.dataset.sku;
         if (['new-fee','service-pay','service-invoice'].includes(action)) {
-            const currentId = new URLSearchParams(location.search).get('id');
+            const currentId = button.closest('[data-record]')?.dataset.record || new URLSearchParams(location.search).get('id');
             const item = leTanAppointments().find(row => row.id === currentId);
             if (!item || source.role !== 'VT02') return;
             if (action === 'new-fee') leTanFeeDialog(item);
@@ -684,19 +730,6 @@ async function leTanLogout() {
     }
 }
 document.querySelector('#staff-logout')?.addEventListener('click', leTanLogout);
-
-const menuToggle = document.querySelector('#staff-menu-toggle');
-const sidebar = document.querySelector('#staff-sidebar');
-const sidebarBackdrop = document.querySelector('#staff-sidebar-backdrop');
-function toggleStaffMenu(open) {
-    sidebar?.classList.toggle('is-open',open);
-    if (sidebarBackdrop) sidebarBackdrop.hidden=!open;
-    menuToggle?.setAttribute('aria-expanded',String(open));
-}
-menuToggle?.addEventListener('click',()=>{if(matchMedia('(min-width:901px)').matches){const collapsed=document.querySelector('.staff-shell')?.classList.toggle('is-collapsed');menuToggle.setAttribute('aria-expanded',String(!collapsed));return}toggleStaffMenu(!sidebar?.classList.contains('is-open'))});
-sidebarBackdrop?.addEventListener('click',()=>toggleStaffMenu(false));
-sidebar?.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>toggleStaffMenu(false)));
-document.addEventListener('keydown',event=>{if(event.key==='Escape')toggleStaffMenu(false);});
 
 function leTanConfirmAction(title, action) {
     modal(`<h2>${esc(title)}</h2><p>Thao tác mô phỏng này không tạo yêu cầu xuất kho thật.</p><div class="staff-modal-actions"><button class="staff-button staff-button-light" onclick="closeModal()">Quay lại</button><button id="staff-confirm-action" class="staff-button staff-button-primary">Xác nhận</button></div>`);

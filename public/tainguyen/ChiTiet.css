@@ -1,0 +1,88 @@
+body :is(#vh-dialog,dialog,.modal-box).ct-panel {
+    position: fixed;
+    inset: 0 0 0 auto;
+    margin: 0;
+    width: min(500px, 100vw);
+    max-width: 100vw;
+    height: 100dvh;
+    max-height: 100dvh;
+    padding: 0;
+    border: 0;
+    border-radius: 16px 0 0 16px;
+    background: white;
+    color: var(--ops-dark,#16283d);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    box-shadow: -8px 0 32px #16283d20;
+}
+.ct-panel #vh-form, .ct-panel .customer-history { padding: 20px 24px; }
+.ct-panel .field:has([name=name], [name=address], [name=notes]) { grid-column: 1 / -1; }
+.ct-panel #vh-fields p { margin: 0; color: var(--ops-muted,#586778); font-size: 13px; }
+.ct-panel #vh-error:empty { display: none; }
+.ct-panel .button-row { display: flex; justify-content: flex-end; gap: 8px; }
+.ct-panel .button-row .btn { min-width: 84px; min-height: 38px; }
+.ct-panel .customer-history { border-top: 1px solid var(--ops-line,#dbe3ea); font-size: 14px; overflow-wrap: anywhere; }
+.customer-history h3 { font-size: 15px; margin: 0 0 10px; }
+.customer-history ul { list-style: none; display: grid; gap: 8px; padding: 0; margin: 0 0 20px; }
+.customer-history li { padding: 10px 12px; background: #f4f7fa; border-radius: 8px; }
+.customer-history li p { margin: 4px 0 0; color: var(--ops-muted,#586778); }
+.customer-history a { text-decoration: underline; font-weight: 600; }
+@media (max-width: 520px) {
+    .ct-panel #vh-fields { grid-template-columns: minmax(0,1fr); }
+    .ct-panel #vh-form, .ct-panel .customer-history { padding: 16px; }
+}
+
+body:has(.ct-panel[open]) { overflow: hidden; }
+body :is(#vh-dialog,dialog,.modal-box).ct-panel {
+    box-sizing: border-box;
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    animation: ct-in .22s ease-out;
+}
+@keyframes ct-in { from { transform: translateX(100%); } to { transform: translateX(0); } }
+@media (prefers-reduced-motion: reduce) {
+    body :is(#vh-dialog,dialog,.modal-box).ct-panel { animation: none; }
+}
+.ct-panel::backdrop { background: #16283d55; }
+body .ct-panel .ct-head {
+    position: sticky; top: 0; z-index: 5;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; padding: 16px 24px; border-bottom: 1px solid #e2e8f0; background: white;
+}
+body .ct-panel .ct-head h2 { margin: 0; font-weight: 700; line-height: 1.3; font-size: 20px; }
+body .ct-panel button.ct-close {
+    flex: none; width: 36px; min-width: 36px; height: 36px; min-height: 36px;
+    padding: 0; margin: 0; border-radius: 50%; border: 1px solid #dbe3ea;
+    color: #16283d; background: white; font-size: 22px; line-height: 1; cursor: pointer;
+}
+body .ct-panel button.ct-close:hover { background: #eef3fa; }
+body .ct-panel :is(.ct-content,.ct-fields,#vh-fields,.ct-inputs) { min-width: 0; }
+.ct-content, body .ct-panel.modal-box > :not(.ct-head) { padding: 20px 24px; }
+body .ct-panel.modal-box > :is(h2,h3,p) { padding-block: 6px; margin: 0; }
+body .ct-panel :is(.ct-fields,#vh-fields,.ct-inputs) {
+    display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px;
+}
+.ct-panel :is(.ct-inputs > .ct-fields,.ct-inputs > p,.ct-wide,#vh-fields > div,#vh-fields > p,.field:has(select),.field:has(input[type=file])) { grid-column: 1/-1; }
+body .ct-panel :is(.ct-fields,#vh-fields,.ct-inputs) label {
+    display: grid; gap: 5px; min-width: 0; margin: 0; font-size: 13px; font-weight: 600;
+}
+body .ct-panel :is(input:not([type=checkbox],[type=radio]),select,textarea) {
+    box-sizing: border-box; min-width: 0; width: 100%; min-height: 40px; margin: 0;
+    padding: 8px 10px; border-radius: 8px; border: 1px solid #ced8e3; font: inherit; font-size: 14px; font-weight: 400;
+}
+body .ct-panel input[readonly] { background: #f4f7fa; color: #34465c; border-color: #e3e9f0; }
+body .ct-panel :is(.btn,.primary,.ct-cancel,.admin-button,.staff-button) {
+    min-height: 38px; border-radius: 8px; padding: 8px 14px; font: inherit; font-weight: 600; white-space: normal;
+}
+.ct-panel :is(.service-table-wrap,.mg-scroll,.admin-table-wrap,.ct-scroll) { max-width: 100%; overflow: auto; }
+body .ct-panel :is(.service-money,.staff-detail-grid,.service-filter) { display: grid; grid-template-columns: 1fr; min-width: 0; }
+.ct-panel :is(.panel,.staff-card,.ct-content > .ct-fields) { margin-bottom: 16px; }
+.ct-panel .panel { min-width: 0; max-width: 100%; overflow-x: auto; }
+.ct-panel .service-row { flex-wrap: wrap; }
+@media(max-width: 640px) {
+    body :is(#vh-dialog,dialog,.modal-box).ct-panel { width: 100vw; border-radius: 0; }
+    body .ct-panel :is(.ct-fields,#vh-fields,.ct-inputs) { grid-template-columns: minmax(0,1fr); }
+    body .ct-panel :is(.ct-head,.ct-content) { padding: 16px; }
+}

@@ -1,7 +1,14 @@
 'use strict';
+function revealManagementTab(){
+    const selected=document.querySelector('.mg-tabs [aria-current]');
+    if(selected){
+        const nav=selected.parentElement;
+        nav.scrollLeft=selected.offsetLeft-nav.offsetLeft-8;
+    }
+}
+window.addEventListener('resize',revealManagementTab);
 window.renderManagement = function ({root, admin, db, esc, operations}) {
-    const nav = document.querySelector('[data-management].is-active');
-    const page = nav.dataset.management;
+    const page = source.managementPage;
     const branch = admin.branchCode;
     const today = StaffDemo.today();
     const date = s => s?.slice(0,10).split('/').reverse().join('-');
@@ -15,9 +22,18 @@ window.renderManagement = function ({root, admin, db, esc, operations}) {
     const empty = '<p>Chưa có dữ liệu phù hợp.</p>';
     function table(headers,rows,button) {
         if (!rows.length) return empty;
+        const cell=(name,v)=>{
+            if(name==='Trạng thái')return P.tableBadge(v||'—');
+            if(/^Ngày/.test(name))return P.tableTime(v);
+            if(/^Mã|^SKU$/.test(name))return P.tableCode(v);
+            return esc(v || (v===0?0:'—'));
+        };
+        const status=headers.indexOf('Trạng thái'), date=headers.findIndex(h=>/^Ngày/.test(h));
+        const ordered=rows.map((row,i)=>({row,i,rank:P.tableRank(row[status]),due:P.tableStamp(row[date])}));
+        if(status>=0)ordered.sort(P.compareTasks);
         return `<div class="mg-scroll"><table><thead><tr>${headers.map(h=>`<th>${esc(h)}</th>`).join('')}
-            ${button?'<th>Chi tiết</th>':''}</tr></thead><tbody>${rows.map((row,i)=>
-            `<tr>${row.map(v=>`<td>${esc(v || (v===0?0:'—'))}</td>`).join('')}
+            ${button?'<th>Chi tiết</th>':''}</tr></thead><tbody>${ordered.map(({row,i})=>
+            `<tr>${row.map((v,j)=>`<td>${cell(headers[j],v)}</td>`).join('')}
             ${button?`<td><button type="button" data-row="${i}">${button}</button></td>`:''}</tr>`).join('')}</tbody></table></div>`;
     }
     function chart(title, rows, format=String) {
@@ -29,11 +45,38 @@ window.renderManagement = function ({root, admin, db, esc, operations}) {
     root.innerHTML = '<small>Dữ liệu mẫu</small><div id="mg-body"></div><dialog aria-labelledby="mg-title"></dialog>';
     const body = root.querySelector('#mg-body'), dialog = root.querySelector('dialog');
     function show(title, content) {
-        dialog.innerHTML = `<button type="button" class="mg-close" aria-label="Đóng">×</button><h2 id="mg-title">${esc(title)}</h2>${content}<p role="alert"></p>`;
-        dialog.querySelector('button').onclick=()=>dialog.close();
-        dialog.showModal();
+        dialog.innerHTML = `<div class="ct-content">${content}<p role="alert"></p></div>`;
+        ChiTiet.attach(dialog,title);
+        dialog.querySelector('h2').id='mg-title';
+        if (!dialog.open) dialog.showModal();
     }
     function fail(message) { dialog.querySelector('[role=alert]').textContent=message; }
+    function branchReports(code) {
+        const links = ['inventory', 'donations'].map(key => {
+            const href = new URL(source.managementUrls[key], document.baseURI);
+            href.searchParams.set('scope', code);
+            const label = key === 'inventory' ? 'Thống kê tồn kho' : 'Thống kê quyên góp';
+            return `<a href="${esc(href.href)}">${label}</a>`;
+        });
+        return `<nav class="mg-tabs" aria-label="Thống kê chi nhánh">${links.join('')}</nav>`;
+    }
+    if (admin.roleCode==='VT06' && page==='branches' && !admin.preview) {
+        root.querySelector('small').remove();
+        body.textContent='Đang tải chi nhánh…';
+        return P.api('api/chi-nhanh.php?action=danh-sach').then(({data})=>{
+            body.innerHTML=panel('Danh sách chi nhánh',table(
+                ['Chi nhánh','Địa chỉ','Điện thoại','Trạng thái'],
+                data.map(b=>[b.Ten_CN,[b.Dia_Chi,b.Phuong_Xa,b.Tinh_Thanh].filter(Boolean).join(', '),b.SDT,b.Trang_Thai]),'Xem'));
+            body.querySelectorAll('[data-row]').forEach(button=>button.onclick=()=>{
+                const b=data[button.dataset.row];
+                const url=P.url('system-dashboard',{scope:b.Ma_CN});
+                show(b.Ten_CN,ChiTiet.fields([
+                    ['Mã chi nhánh',b.Ma_CN],['Địa chỉ',b.Dia_Chi],['Điện thoại',b.SDT],
+                    ['Email',b.Email],['Trạng thái',b.Trang_Thai]
+                ])+`<p><a href="${esc(url)}">Xem kết quả kinh doanh →</a></p>`+branchReports(b.Ma_CN));
+            });
+        }).catch(error=>{body.textContent=error.message;});
+    }
     try {
         if (admin.roleCode==='VT05') branchOffice();
         else reports();
@@ -73,22 +116,32 @@ window.renderManagement = function ({root, admin, db, esc, operations}) {
         const employees = [...staff.values()].map(x=>({...x,role:accounts.get(x.id)?.role||x.role}));
         const users = [...accounts.values()].map(x=>({...x,title:staff.get(x.id)?.title,status:x.status||'Chưa xác định'}));
         const stock = inventory(branch);
-        const docs = own(data.docs).filter(x=>['Phiếu nhập','Kiểm kê','Phiếu kiểm kê','Hao hụt'].includes(x.type)
+        const docs = own(data.docs).filter(x=>['Phiếu nhập','Phiếu xuất','Kiểm kê','Phiếu kiểm kê','Hao hụt'].includes(x.type)
             && x.status!=='Bản nháp demo').map(x=>{
                 if (['Kiểm kê','Phiếu kiểm kê'].includes(x.type)) {
                     const status=StaffDemo.stocktakeStatus(x);
-                    return {...x,status,pending:status==='Chờ duyệt'};
+                    return {...x,status,pending:StaffDemo.pendingApproval(x)};
                 }
-                return {...x,pending:['Chờ xem xét demo','Chờ Duyệt'].includes(x.status),
+                return {...x,pending:StaffDemo.pendingApproval(x),
                     status:x.status==='Chờ xem xét demo'?'Chờ xem xét':x.status};
             });
+        docs.sort((a,b)=>Number(b.pending)-Number(a.pending));
         const waiting = docs.filter(x=>x.pending);
+        const tabGroup=Object.values(source.managementTabs).find(([,tabs])=>page in tabs);
+        root.querySelector('.mg-tabs')?.remove();
+        if(tabGroup){
+            const links=Object.entries(tabGroup[1]).map(([id,label])=>
+                `<a href="${esc(source.managementUrls[id])}" data-work="${id}" ${page===id?'aria-current="page"':''}>${esc(label)}</a>`);
+            body.insertAdjacentHTML('beforebegin','<nav class="mg-tabs" aria-label="Chức năng">'+links.join('')+'</nav>');
+        }
+        StaffDemo.badge('approvals',waiting.length);
+        revealManagementTab();
         const roomRows = [...rooms.values()];
         const tasks = roomRows.filter(x=>['Đang Vệ Sinh','Bảo Trì'].includes(x.status));
         const alerts = stock.filter(x=>['Sắp hết','Hết hàng'].includes(x.status));
         if (page==='dashboard') {
             const khoThat = !admin.preview;
-            const link = (id,label)=>`<a href="${esc(document.querySelector('[data-management="'+id+'"]').href)}">${esc(label)} →</a>`;
+            const link = (id,label)=>`<a href="${esc(source.managementUrls[id])}">${esc(label)} →</a>`;
             body.innerHTML=cards([['Phiếu kho nháp/chờ duyệt',khoThat ? 'Đang tải…' : waiting.length],['Phòng cần xử lý',tasks.length],
                 ['SKU tồn thấp',khoThat ? 'Đang tải…' : alerts.length],['Lịch hôm nay',data.shared.appointments.filter(x=>x.date===today && !['Đã Hủy','Từ Chối'].includes(x.status)).length]])+
                 panel('Phiếu kho chờ quyết định',(khoThat ? '<div data-phieu-kho role="status">Đang tải…</div>' : table(['Mã phiếu','Loại','Ngày lập','Nội dung'],waiting.map(x=>[x.id,x.type,x.date,x.title])))+link('approvals','Phê duyệt phiếu kho'))+
@@ -119,16 +172,18 @@ window.renderManagement = function ({root, admin, db, esc, operations}) {
             employees:[employees,['id','title','role','joined','status']],
             accounts:[users,['id','title','email','role','status']],
             rooms:[roomRows,['id','title','type','pet','status'],['capacity']],
-            services:[own(db.services),['id','title','category','duration','price','status'],['Ma_DM_DV','Loai_TC_Tiep_Nhan']],
+            services:[own(db.services),['id','title','category','price','status'],['duration','Ma_DM_DV','Loai_TC_Tiep_Nhan']],
             products:[data.shared.posProducts.map(p=>({id:p.sku.replace('SKU','SKU-'),title:p.name,category:p.category,price:p.price})),
                 ['id','title','category','price'],['Loai_SP','Don_Vi_Tinh','Ten_Phan_Loai','status']],
             materials:[(db.dinh_muc_vat_tu_dv||[]).filter(x=>own(db.services).some(s=>s.id===x.Ma_DV)),
                 ['Ma_DV','Ma_SKU','Loai_TC','Can_Nang_Tu','Can_Nang_Den','Luong_Tieu_Hao'],['Don_Vi_Tinh']],
             donations:[own(db.donations),['id','title','organization','date','total','status'],['Ngay_Ket_Thuc','So_Tien_Muc_Tieu','Tien_Do']],
             inventory:[stock,['id','title','qty','status'],['category','physical','reserved','minimum']],
-            approvals:[docs,['id','type','title','date','status'],['createdBy','note','Ma_NV_Duyet','Ngay_Chot']]
+            movements:[docs.filter(x=>!x.type.toLowerCase().includes('kiểm kê')),['id','type','title','date','status'],['createdBy','note','Ma_NV_Duyet']],
+            counts:[docs.filter(x=>x.type.toLowerCase().includes('kiểm kê')),['id','date','createdBy','status'],['note','Ma_NV_Duyet','Ngay_Chot']],
+            approvals:[waiting,['id','type','title','date','status'],['createdBy','note','Ma_NV_Duyet','Ngay_Chot']]
         }[page];
-        const filters=['role','type','category','status','Loai_TC'].filter(k=>rows.some(x=>x[k]));
+        const filters=['role','type','category','status','Loai_TC'].filter(k=>unique(rows.map(x=>x[k])).length>1);
         const available=employees.filter(x=>!accounts.has(x.id)&&x.status==='Đang Làm Việc');
         const add={employees:'Thêm nhân viên',accounts:'Thêm tài khoản',rooms:'Thêm phòng'}[page];
         body.innerHTML=`<section><div class="mg-tools"><label>Tìm kiếm<input type="search" placeholder="Nhập từ khóa"></label>
@@ -152,15 +207,15 @@ window.renderManagement = function ({root, admin, db, esc, operations}) {
             body.oninput=null;
         }
         function detail(x) {
-            show(x.title||x.Ma_DV,`<dl>${[...columns,...extra].map(k=>`<dt>${labels[k]}</dt><dd>${esc(value(x,k))}</dd>`).join('')}</dl>`);
+            show(x.title||x.Ma_DV,ChiTiet.fields([...columns,...extra].map(k=>[labels[k],value(x,k)])));
             if (fields && !(page==='rooms' && (x.booking||x.status==='Đang sử dụng'))) {
-                dialog.insertAdjacentHTML('beforeend','<button class="primary">Chỉnh sửa</button>');
+                dialog.querySelector('.ct-content').insertAdjacentHTML('beforeend','<button class="primary">Chỉnh sửa</button>');
                 dialog.querySelector('.primary').onclick=()=>edit(x);
             }
-            if (page==='approvals') approval(x);
+            if (['approvals','counts','movements'].includes(page)) approval(x);
             if (page==='services') {
                 const norms=(db.dinh_muc_vat_tu_dv||[]).filter(r=>r.Ma_DV===x.id);
-                dialog.insertAdjacentHTML('beforeend',panel('Định mức vật tư',table(['SKU','Loài','Từ (kg)','Đến (kg)','Lượng tiêu hao','Đơn vị'],
+                dialog.querySelector('.ct-content').insertAdjacentHTML('beforeend',panel('Định mức vật tư',table(['SKU','Loài','Từ (kg)','Đến (kg)','Lượng tiêu hao','Đơn vị'],
                     norms.map(r=>[r.Ma_SKU,r.Loai_TC,r.Can_Nang_Tu,r.Can_Nang_Den,r.Luong_Tieu_Hao,r.Don_Vi_Tinh]))));
             }
         }
@@ -172,6 +227,11 @@ window.renderManagement = function ({root, admin, db, esc, operations}) {
                 `<label>${labels[k]}${Array.isArray(t)?`<select name="${k}" required><option value="">Chọn</option>${options(t,x?.[k])}</select>`:
                 `<input name="${k}" type="${t}" maxlength="120" required value="${esc(x?.[k]||'')}">`}</label>`).join('')}
                 <button class="primary">Lưu thay đổi</button></form>`);
+            const cancel=document.createElement('button');
+            cancel.type='button';
+            cancel.textContent='Hủy';
+            cancel.onclick=()=>dialog.close();
+            dialog.querySelector('form').append(cancel);
             dialog.querySelector('form').onsubmit=e=>{
                 e.preventDefault();
                 const row=Object.fromEntries(new FormData(e.target));
@@ -202,14 +262,19 @@ window.renderManagement = function ({root, admin, db, esc, operations}) {
             const check=x.type.includes('kiểm kê')||x.type==='Kiểm kê';
             const loss=x.type==='Hao hụt';
             const lines=x.lines||[];
-            dialog.insertAdjacentHTML('beforeend',table(['SKU','Tên hàng',...(check?['Sổ sách','Kiểm đếm','Chênh lệch']:loss?['Số lượng']:['Số lượng','Đơn giá','Thành tiền'])],
+            dialog.querySelector('.ct-content').insertAdjacentHTML('beforeend',table(['SKU','Tên hàng',...(check?['Sổ sách','Kiểm đếm','Chênh lệch']:loss?['Số lượng']:['Số lượng','Đơn giá','Thành tiền'])],
                 lines.map(l=>[l.sku,l.product,...(check?[l.expected,l.actual,l.variance]:loss?[l.quantity]:[l.quantity,money(l.unitPrice),money(l.total)])])));
-            if(!x.pending||!lines.length) return;
+            if(page!=='approvals'||!x.pending||!lines.length) return;
             const reject=loss?'Từ Chối':'Đã Hủy';
-            dialog.insertAdjacentHTML('beforeend',`<form><label>Quyết định<select name="choice" required>
+            dialog.querySelector('.ct-content').insertAdjacentHTML('beforeend',`<form><label>Quyết định<select name="choice" required>
                 <option value="">Chọn quyết định</option><option value="Đã Duyệt">Phê duyệt</option>
                 <option value="${reject}">${loss?'Từ chối':'Hủy phiếu'}</option></select></label>
                 <button class="primary">Xác nhận</button></form>`);
+            const cancel=document.createElement('button');
+            cancel.type='button';
+            cancel.textContent='Hủy';
+            cancel.onclick=()=>dialog.close();
+            dialog.querySelector('form').append(cancel);
             dialog.querySelector('form').onsubmit=e=>{
                 e.preventDefault();
                 try {
@@ -267,7 +332,10 @@ window.renderManagement = function ({root, admin, db, esc, operations}) {
         const system=!shared;
         const branches=db.branchRows;
         const branchFilter=system?`<label>Phạm vi<select name="scope"><option value="">Toàn hệ thống</option>${branches.map(b=>`<option value="${esc(b.id)}">${esc(b.title)}</option>`).join('')}</select></label>`:'';
-        body.innerHTML=`<section class="mg-tools">${branchFilter}
+        const tabs=['Doanh thu','Bán hàng','Dịch vụ','Lưu trú'];
+        const navigation=system?'':'<nav class="mg-tabs" aria-label="Báo cáo">'+tabs.map((t,i)=>
+            `<button type="button" aria-pressed="${i===0}">${t}</button>`).join('')+'</nav>';
+        body.innerHTML=navigation+`<section class="mg-tools">${branchFilter}
             <label>Kỳ báo cáo<select name="period">${options(['Ngày','Tuần','Tháng','Năm','Tùy chọn'],'Tháng')}</select></label>
             <label><span>Ngày tham chiếu</span><input type="date" name="start" value="${today}"></label>
             <label hidden>Đến ngày<input type="date" name="end" value="${today}"></label>
@@ -275,9 +343,21 @@ window.renderManagement = function ({root, admin, db, esc, operations}) {
             </section><div class="mg-output"></div>`;
         const field=k=>body.querySelector('[name="'+k+'"]');
         const out=body.querySelector('.mg-output');
+        if (system && ['inventory','donations'].includes(page)) {
+            const scope = new URLSearchParams(location.search).get('scope');
+            if (branches.some(branch => branch.id === scope)) field('scope').value = scope;
+        }
+        let report=0;
+        const buttons=body.querySelectorAll('.mg-tabs button');
+        buttons.forEach((b,i)=>b.onclick=()=>{
+            report=i;
+            buttons.forEach(el=>el.setAttribute('aria-pressed',String(el===b)));
+            refresh();
+        });
         body.onchange=refresh;
         refresh();
         function refresh(){
+            if(!system)field('channel').parentElement.hidden=report!==1;
             const period=field('period').value;
             const custom=period==='Tùy chọn';
             field('end').parentElement.hidden=!custom;
@@ -303,10 +383,18 @@ window.renderManagement = function ({root, admin, db, esc, operations}) {
             if(!system){
                 const channel=field('channel').value;
                 const orders=shared.orders.filter(x=>inRange(x.date)&&(!channel||x.channel===channel));
-                out.innerHTML+=cards([['Doanh số mọi kênh',money(sum(sales,'revenue'))],['Đơn theo bộ lọc',orders.length],
-                    ['Lịch đặt',shared.appointments.filter(x=>inRange(x.date)).length]])+
-                    chart('Doanh số mọi kênh',sales.map(x=>[x.id,x.revenue]),money)+
-                    panel('Đơn hàng',table(['Mã đơn','Ngày','Kênh','Trạng thái','Tổng đơn'],orders.map(x=>[x.id,x.date,x.channel,x.status,money(x.total)])));
+                const bookings=shared.appointments.filter(x=>inRange(x.date));
+                if(report===0){
+                    out.innerHTML+=cards([['Doanh số mọi kênh',money(sum(sales,'revenue'))],['Lịch đặt',bookings.length]])+
+                        chart('Doanh số theo ngày',sales.map(x=>[x.id,x.revenue]),money);
+                }else if(report===1){
+                    out.innerHTML+=panel('Đơn hàng',table(['Mã đơn','Ngày','Kênh','Trạng thái','Tổng đơn'],
+                        orders.map(x=>[x.id,x.date,x.channel,x.status,money(x.total)])));
+                }else{
+                    const rows=bookings.flatMap(x=>x.details.filter(d=>!!d.room===(report===3))
+                        .map(d=>[x.id,x.date,d.name,d.status]));
+                    out.innerHTML+=panel(tabs[report],table(['Mã lịch','Ngày','Tên','Trạng thái'],rows));
+                }
                 return;
             }
             const selected=branches.filter(b=>!scope||b.id===scope);
@@ -360,8 +448,8 @@ window.renderManagement = function ({root, admin, db, esc, operations}) {
                     results.map(([b,rs])=>directory?[b.title,b.address,b.SDT,b.status]:[b.title,money(sum(rs,'revenue')),sum(rs,'orders'),sum(rs,'bookings')]),'Xem'));
             out.querySelectorAll('[data-row]').forEach(button=>button.onclick=()=>{
                 const [b,rs]=results[button.dataset.row];
-                show(b.title,`<p>${esc([b.address,b.Phuong_Xa,b.Tinh_Thanh,b.SDT,b.status].filter(Boolean).join(' · '))}</p>`+
-                    metrics(rs)+chart('Doanh số theo ngày',byDate(rs).map(([day,group])=>[day,sum(group,'revenue')]),money)+daily(rs));
+                show(b.title,ChiTiet.fields([['Địa chỉ',[b.address,b.Phuong_Xa,b.Tinh_Thanh].filter(Boolean).join(', ')],['Điện thoại',b.SDT],['Trạng thái',b.status]])+
+                    metrics(rs)+chart('Doanh số theo ngày',byDate(rs).map(([day,group])=>[day,sum(group,'revenue')]),money)+daily(rs)+(directory?branchReports(b.id):''));
             });
         }
     }

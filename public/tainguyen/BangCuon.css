@@ -1,0 +1,152 @@
+/* Bảng vận hành dùng cùng nội dung và điều khiển ở cả hai chế độ. */
+@media screen {
+    .staff-body #staff-main :is(.service-filter, .admin-filters, .mg-tools, .stocktake .fields),
+    .staff-body #staff-main :is(.service-filter, .admin-filters, .mg-tools, .stocktake .fields) > * {
+        box-sizing: border-box;
+        min-width: 0;
+        max-width: 100%;
+        overflow-wrap: anywhere;
+    }
+
+    .staff-body #staff-main :is(.service-filter, .admin-filters, .mg-tools, .stocktake .fields) :is(input, select, .vn-date) {
+        box-sizing: border-box;
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    .staff-body .bang-cuon {
+        box-sizing: border-box;
+        min-width: 0;
+        max-width: 100%;
+        overflow-x: hidden;
+        overflow-y: auto;
+        scroll-padding-block-start: 4rem;
+    }
+
+    .staff-body :is(#staff-main, #modal, .bang-cuon) > table.bang-noi-bo {
+        width: 100%;
+        min-width: 0;
+        margin-block: 0;
+        table-layout: fixed;
+        white-space: normal;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .staff-body :is(#staff-main, #modal, .bang-cuon) > .bang-noi-bo > :is(thead, tbody) > tr > :is(th, td) {
+        box-sizing: border-box;
+        width: var(--bang-col-width, auto);
+        min-width: 0;
+        padding: 8px clamp(5px, 0.65vw, 10px);
+        font-size: 13px;
+        line-height: 1.4;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .staff-body .bang-noi-bo > thead {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        background: var(--ops-bg, #f5f7fa);
+    }
+
+    .staff-body :is(#staff-main, #modal, .bang-cuon) > .bang-noi-bo
+        :is(.list-time, .list-code, .service-code, .service-amount, .badge, [class*="-badge"], [scope="row"][title], button, a, input, select, textarea) {
+        box-sizing: border-box;
+        min-width: 0;
+        max-width: 100%;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .staff-body .bang-noi-bo :is(.list-code, .service-code, [scope="row"][title]) {
+        overflow: visible;
+        text-overflow: clip;
+    }
+
+    .staff-body .bang-noi-bo :is(img, svg) { max-width: 100%; }
+    .staff-body .bang-noi-bo img { object-fit: contain; }
+    .staff-body .bang-noi-bo :is(.admin-row-actions, .vh-actions, [data-bang-action] > .service-row) {
+        min-width: 0;
+        flex-wrap: wrap;
+        gap: 4px;
+    }
+
+    .staff-body .bang-noi-bo [data-bang-action] :is(button, a) {
+        margin-block: 2px;
+        text-align: center;
+    }
+
+    .staff-body .bang-noi-bo[data-bang-the],
+    .staff-body .bang-noi-bo[data-bang-the] > :is(thead, tbody) {
+        display: block;
+    }
+
+    .staff-body .bang-noi-bo[data-bang-the] > thead > tr {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+
+    .staff-body .bang-noi-bo[data-bang-the] > thead[data-bang-title]::before {
+        content: attr(data-bang-title) / "";
+        display: block;
+        padding: 8px 12px;
+        border-bottom: 1px solid var(--ops-line, #d6dce1);
+        color: var(--ops-text, #27364b);
+        font-size: 13px;
+        font-weight: 700;
+        overflow-wrap: anywhere;
+    }
+
+    .staff-body .bang-noi-bo[data-bang-the] > tbody {
+        padding: 8px;
+        background: var(--ops-bg-soft, #f5f7fa);
+    }
+
+    .staff-body .bang-noi-bo[data-bang-the] > tbody > tr:not([hidden]) {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, max(8rem, 42%)), 1fr));
+        gap: 4px 12px;
+        padding: 8px 10px;
+        border: 1px solid var(--ops-line, #d6dce1);
+        border-radius: 8px;
+        background: #fff;
+    }
+
+    .staff-body .bang-noi-bo[data-bang-the] > tbody > tr + tr { margin-top: 8px; }
+
+    .staff-body :is(#staff-main, #modal, .bang-cuon) > .bang-noi-bo[data-bang-the] > tbody > tr > :is(th, td) {
+        display: block;
+        width: auto;
+        height: auto;
+        min-width: 0;
+        padding: 4px 0;
+        border: 0;
+        text-align: start;
+    }
+
+    .staff-body .bang-noi-bo[data-bang-the] > tbody > tr > :is([data-bang-action], [colspan]:not([colspan="1"])) {
+        grid-column: 1 / -1;
+    }
+
+    .staff-body .bang-noi-bo[data-bang-the] > tbody > tr > [data-bang-action] {
+        border-top: 1px solid var(--ops-line, #d6dce1);
+        padding-top: 8px;
+    }
+
+    .staff-body .bang-noi-bo[data-bang-the] > tbody > tr > [data-bang-label]:not([data-bang-label=""])::before {
+        content: attr(data-bang-label) / "";
+        display: block;
+        margin-bottom: 3px;
+        color: var(--ops-muted, #526176);
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .staff-body .bang-noi-bo[data-bang-the] :is(.admin-row-actions, .vh-actions, [data-bang-action] > .service-row) {
+        justify-content: flex-start;
+    }
+}

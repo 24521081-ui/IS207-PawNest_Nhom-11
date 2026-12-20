@@ -14,6 +14,7 @@
     </div>
     <div id="booking-expired-note" class="booking-recovery-note" hidden>Lượt giữ chỗ đã kết thúc. Các lựa chọn vẫn được giữ để bạn kiểm tra và đặt lại; tài nguyên chưa được giữ.</div>
     <div class="booking-payment-actions">
+        <button type="button" class="link" id="booking-refresh-hold" hidden>Cập nhật trạng thái</button>
         <button type="button" class="link" id="booking-hold-cancel">Hủy giữ chỗ</button>
         <button type="button" class="btn" id="booking-rebook" hidden>Kiểm tra và đặt lại</button>
         <a class="link" id="booking-view-booking" href="#booking-payment" hidden>Xem lịch đặt của tôi</a>

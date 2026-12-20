@@ -3,6 +3,17 @@
     const count = document.getElementById('service-alert-count');
     const list = document.getElementById('service-alert-list');
     if (!count || !list) return;
+    function badge(key,count) {
+        document.querySelectorAll('[data-work="'+key+'"]').forEach(link=>{
+            link.querySelector('.work-count')?.remove();
+            if(!count)return;
+            const tag=document.createElement('b');
+            tag.className='work-count';
+            tag.textContent=count>99?'99+':count;
+            tag.setAttribute('aria-label',count+' việc cần xử lý');
+            link.append(tag);
+        });
+    }
     let revision = 0;
     async function refresh() {
         const current = ++revision;
@@ -10,6 +21,24 @@
             const {data} = await P.api('api/dich-vu-dat-lich.php?action=tong-quan');
             if (current !== revision) return;
             const route = ({VT02:'le-tan-chi-tiet-lich-dat',VT03:'care-assignments',VT05:'branch-bookings',VT06:'system-reports'})[source.role];
+            if (source.role === 'VT02') {
+                const jobs = ['cho-duyet','den-hom-nay','cho-phan-cong','tra-hom-nay'];
+                badge('le-tan-lich-dat', jobs.reduce((total,key)=>total+Number(data.Nhom[key]||0),0));
+                badge('rooms',data.Phong_Cho_Ve_Sinh);
+                badge('le-tan-pos',data.Don_Dang_Xu_Ly);
+                badge('le-tan-thanh-toan', data.Nhom['cho-thanh-toan']);
+            } else if (['VT05','VT06'].includes(source.role)) {
+                badge('orders',data.Don_Dang_Xu_Ly);
+                badge('rooms',data.Phong_Cho_Ve_Sinh);
+                badge('bookings',data.Nhom['cho-duyet']);
+            } else if (source.role === 'VT03') {
+                badge('care-assignments', data.Cong_Viec['chua-bat-dau'] + data.Cong_Viec['dang-lam']);
+                P.api('api/dich-vu-dat-lich.php?action=phong').then(({data: rooms}) => {
+                    if (current === revision) badge('care-rooms', rooms.filter(r => r.Trang_Thai === 'Đang Vệ Sinh').length);
+                }).catch(() => {
+                    if (current === revision) badge('care-rooms', 0);
+                });
+            }
             count.textContent = data.Chua_Doc;
             count.title='Cập nhật gần đây chưa đọc trong phiên';
             list.innerHTML = '<strong>Cập nhật gần đây</strong><small>Chưa đọc trong phiên</small>' + data.Thong_Bao.map(n =>
@@ -28,14 +57,6 @@
         try{await P.api('api/dich-vu-dat-lich.php?action=danh-dau-da-doc',{method:'POST',body:{ma_thong_bao:link.dataset.notice}});}catch(error){notify(error.message);}
         location.assign(link.href);
     });
-    if(document.getElementById('vh-data')||document.getElementById('staff-order-view')){
-        const menu=document.getElementById('staff-menu-toggle'), sidebar=document.getElementById('staff-sidebar'), backdrop=document.getElementById('staff-sidebar-backdrop');
-        menu?.addEventListener('click',()=>{
-            if(matchMedia('(min-width:901px)').matches){document.querySelector('.staff-shell')?.classList.toggle('is-collapsed');return;}
-            const open=sidebar?.classList.toggle('is-open');if(backdrop)backdrop.hidden=!open;menu.setAttribute('aria-expanded',String(!!open));
-        });
-        backdrop?.addEventListener('click',()=>{sidebar?.classList.remove('is-open');backdrop.hidden=true;menu?.setAttribute('aria-expanded','false');});
-    }
     if (document.getElementById('service-workspace') || document.getElementById('vh-data') || document.getElementById('staff-order-view')) {
         document.getElementById('staff-logout')?.addEventListener('click', async event => {
             const button=event.currentTarget;

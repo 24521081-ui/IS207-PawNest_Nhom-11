@@ -6,7 +6,10 @@
     $screenData = $duLieuVanHanh;
     $lookupRows = [];
     $skuRows = [];
-    if ($screen === 'khach-hang') $screenData['detailUrl'] = url($trang, $screenData['serverQuery'] ?? []);
+    if ($screen === 'khach-hang') {
+        $screenData['detailUrl'] = url($trang, $screenData['serverQuery'] ?? []);
+        $screenData['columns'] = array_values(array_diff($screenData['columns'], ['phone']));
+    }
     $screenData['liveEditor'] = in_array($screen, ['nhan-vien', 'khach-hang', 'san-pham', 'danh-muc-san-pham', 'sku'], true);
     $screenData['branchId'] = $scopeBranch;
     $nhomMan = $menuVanHanh[$trang]['thuoc'] ?? $trang;
@@ -31,6 +34,8 @@
                 <p><?= h(implode(' · ', array_filter([$chiTietKhachHang['Ma_KH'], $chiTietKhachHang['SDT'], $chiTietKhachHang['Email'] ?? null]))) ?></p>
                 <?php if (!empty($chiTietKhachHang['Dia_Chi'])): ?><p><?= h($chiTietKhachHang['Dia_Chi']) ?></p><?php endif; ?>
                 <?php if (isset($chiTietKhachHang['directory'])): ?>
+                    <p><?= h(implode(' · ', array_filter($chiTietKhachHang['directory']))) ?></p>
+                    <div data-customer-history="<?= h($maKhachHangChiTiet) ?>">
                     <h3>Thú cưng đã sử dụng dịch vụ tại chi nhánh</h3>
                     <?php if (!$chiTietKhachHang['pets']): ?><p>Chưa có hồ sơ thú trong lịch của chi nhánh.</p><?php endif; ?>
                     <ul>
@@ -44,7 +49,9 @@
                             <li><a href="<?= h(url($role==='VT02'?'le-tan-chi-tiet-lich-dat':'branch-bookings',['id'=>$booking['Ma_DL']])) ?>" title="<?= h($booking['Ma_DL']) ?>"><?= h(strlen($booking['Ma_DL'])>12?'DL…'.substr($booking['Ma_DL'],-6):$booking['Ma_DL']) ?></a> · <?= h($booking['Trang_Thai']) ?> · <?= h((new DateTimeImmutable($booking['Ngay_Tao']))->format('d/m/Y H:i')) ?></li>
                         <?php endforeach; ?>
                     </ul>
-                <?php endif; ?>
+                    </div>
+                <?php else: ?>
+                <div data-customer-history="<?= h($maKhachHangChiTiet) ?>">
                 <?php if (array_key_exists('Dia_Chi_Nhan_Hang', $chiTietKhachHang)): ?>
                 <h3>Địa chỉ</h3>
                 <?php if (!$chiTietKhachHang['Dia_Chi_Nhan_Hang']): ?><p>Chưa có địa chỉ.</p><?php endif; ?>
@@ -54,7 +61,7 @@
                     <?php endforeach; ?>
                 </ul>
                 <?php endif; ?>
-                <?php if (!isset($chiTietKhachHang['directory']) && isset($chiTietKhachHang['Thu_Cung'])): ?>
+                <?php if (isset($chiTietKhachHang['Thu_Cung'])): ?>
                 <h3>Thú cưng</h3>
                 <?php if (!$chiTietKhachHang['Thu_Cung']): ?><p>Chưa có thú cưng đang hoạt động.</p><?php endif; ?>
                 <ul>
@@ -62,6 +69,8 @@
                         <li><?= h($thuCung['Ten_TC']) ?> · <?= h($thuCung['Loai']) ?><?= $thuCung['Giong'] ? ' · ' . h($thuCung['Giong']) : '' ?></li>
                     <?php endforeach; ?>
                 </ul>
+                <?php endif; ?>
+                </div>
                 <?php endif; ?>
                 <button type="button" class="btn outline sm" data-live-record="<?= h($chiTietKhachHang['Ma_KH']) ?>">Thao tác</button>
             <?php else: ?>

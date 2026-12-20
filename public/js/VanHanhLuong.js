@@ -127,20 +127,113 @@ async function managementSpec(record) {
         ['tai-anh', 'Cập nhật ảnh', [['image', 'Ảnh JPEG, PNG hoặc WebP (tối đa 5 MB)', null, 'file', true]]]];
 }
 
+const receptionDirectory = managementScreen === 'khach-hang' && managementRole === 'VT02' && !managementData.preview;
+let recordVersion = 0;
+managementDialog.addEventListener('close', () => {
+    if (!managementDialog.open) recordVersion++;
+});
+
+// Trang chi tiết hiện có giới hạn thú cưng và lịch theo chi nhánh của lễ tân.
+async function loadCustomerHistory(id, container) {
+    const url = new URL(managementData.config.detailUrl, location.href);
+    url.searchParams.set('khach', id);
+    container.textContent = 'Đang tải thú cưng và lịch dịch vụ…';
+    try {
+        const response = await fetch(url, {cache:'no-store'});
+        if (!response.ok) throw new Error();
+        const template = document.createElement('template');
+        template.innerHTML = await response.text();
+        const history = template.content.querySelector('[data-customer-history]');
+        if (history?.dataset.customerHistory !== id) throw new Error();
+        container.replaceChildren(...history.childNodes);
+    } catch {
+        const retry = document.createElement('button');
+        retry.type = 'button';
+        retry.className = 'btn outline sm';
+        retry.textContent = 'Thử lại';
+        retry.onclick = () => loadCustomerHistory(id, container);
+        container.replaceChildren('Chưa tải được thú cưng và lịch dịch vụ. ', retry);
+    }
+}
+
+function preparePanel(id) {
+    managementDialog.classList.remove('ct-panel');
+    managementDialog.querySelector('.customer-history')?.remove();
+    managementDialog.querySelector('.ct-head')?.remove();
+    $('#vh-cancel').textContent = id ? 'Hủy' : 'Đóng';
+    $('#vh-dialog-title').hidden = !!id;
+    if (!id) return;
+    const names = {'khach-hang':'khách hàng','nhan-vien':'nhân viên','san-pham':'sản phẩm',
+        'danh-muc-san-pham':'danh mục sản phẩm',sku:'SKU'};
+    const title = 'Thông tin ' + names[managementScreen];
+    $('#vh-dialog-title').textContent = title;
+    ChiTiet.attach(managementDialog, title, () => $('#vh-cancel').click());
+    if (!managementData.config.detailUrl) return;
+    const history = document.createElement('section');
+    history.className = 'customer-history';
+    history.setAttribute('aria-live', 'polite');
+    managementDialog.append(history);
+    void loadCustomerHistory(id, history);
+}
+
 async function openManagementRecord(id) {
+    const version = ++recordVersion;
     managementSubmit = null;
     managementSave.hidden = true;
     managementStatus.textContent = 'Đang tải…';
     $('#vh-dialog-title').textContent = id ? 'Thao tác ' + id : 'Thêm mới';
     managementFields.replaceChildren();
+    preparePanel(id);
     if (!managementDialog.open) managementDialog.showModal();
+    if (receptionDirectory) managementDialog.scrollTop = 0;
     try {
         const detailsAction = managementScreen === 'sku' ? 'chi-tiet-sku'
             : managementScreen === 'danh-muc-san-pham' ? 'chi-tiet-danh-muc' : 'chi-tiet';
         const { data } = id ? await managementApi(detailsAction, id) : { data: null };
         const record = data ?? (managementData.config.branchId ? { Ma_CN: managementData.config.branchId } : null);
         const specs = await managementSpec(data);
-        if (!managementDialog.open) return;
+        if (!managementDialog.open || version !== recordVersion) return;
+        const row = managementData.config.rows.find(item => item.id === id);
+        function fill(container, fields) {
+            container.replaceChildren(...fields.map(field => managementField(field, record)));
+            if (!id) return;
+            const keys = new Set(fields.map(([key]) => key));
+            if (keys.has('description')) keys.add('note');
+            if (keys.has('type')) keys.add('kind');
+            const summary = [['Mã', id]];
+            for (const [key, field] of Object.entries(managementData.config.fields)) {
+                if (keys.has(key) || row?.[key] == null || key === 'pets') continue;
+                const dto = commonContact.find(([name]) => name === key)?.[2];
+                summary.push([field.label, record[dto] ?? field.options?.[row[key]] ?? row[key]]);
+            }
+            if (record.Ma_TK && managementScreen === 'khach-hang') {
+                for (const [key, label, dto] of commonContact) {
+                    if (record[dto] != null && row?.[key] == null) summary.push([label,record[dto]]);
+                }
+            }
+            if (managementScreen === 'nhan-vien' && record.CCCD) {
+                summary.push(['CCCD', record.CCCD]);
+                if (!keys.has('base_salary') && record.Luong_Co_Ban != null) summary.push(['Lương cơ bản',money(record.Luong_Co_Ban)]);
+            }
+            container.insertAdjacentHTML('afterbegin', ChiTiet.fields(summary));
+            if (row?.detail) {
+                const info = document.createElement('p');
+                info.textContent = row.detail;
+                container.append(info);
+            }
+        }
+        if (receptionDirectory && id) {
+            const [action, , fields] = specs[0];
+            fill(managementFields, fields);
+            const hint = document.createElement('p');
+            hint.textContent = 'Với hồ sơ online, lễ tân chỉ được sửa địa chỉ và ghi chú.';
+            if (record.Ma_TK) managementFields.append(hint);
+            managementSubmit = { id, action, fields, record };
+            managementStatus.textContent = '';
+            managementSave.hidden = false;
+            managementSave.textContent = 'Lưu';
+            return;
+        }
         const select = document.createElement('select');
         select.append(...specs.map(([action, label]) => new Option(label, action)));
         const label = document.createElement('label');
@@ -151,16 +244,13 @@ async function openManagementRecord(id) {
         managementFields.replaceChildren(label, inputs);
         function updateFields() {
             const [action, title, fields] = specs.find(([key]) => key === select.value);
-            inputs.replaceChildren(...fields.map(field => managementField(field, record)));
+            inputs.className = 'ct-inputs';
+            fill(inputs, fields);
+            managementSave.textContent = id && action.startsWith('cap-nhat') ? 'Lưu' : 'Xác nhận';
             if (!fields.length) {
                 const confirm = document.createElement('p');
                 confirm.textContent = title + ' ' + id + '?';
                 inputs.append(confirm);
-            }
-            if (managementScreen === 'nhan-vien' && data?.CCCD) {
-                const info = document.createElement('p');
-                info.textContent = 'CCCD: ' + data.CCCD + ' · Lương cơ bản: ' + money(data.Luong_Co_Ban ?? 0);
-                inputs.prepend(info);
             }
             managementSubmit = { id, action, fields, record };
             managementStatus.textContent = '';
@@ -168,8 +258,8 @@ async function openManagementRecord(id) {
         select.addEventListener('change', updateFields);
         updateFields();
         managementSave.hidden = false;
-        managementSave.textContent = 'Xác nhận';
     } catch (error) {
+        if (!managementDialog.open || version !== recordVersion) return;
         managementStatus.textContent = error.message;
         if (error.status === 401) P.profileError(error);
     }
@@ -185,7 +275,13 @@ managementForm.addEventListener('submit', async event => {
     if (!managementSubmit || managementSave.hidden || managementSave.disabled || !managementForm.reportValidity()) return;
     const { id, action, fields, record } = managementSubmit;
     const formData = new FormData(managementForm);
+    const panel = !!id;
     managementSave.disabled = true;
+    if (panel) {
+        managementDialog.setAttribute('aria-busy', 'true');
+        $('#vh-cancel').disabled = true;
+        managementFields.inert = true;
+    }
     managementStatus.textContent = 'Đang lưu…';
     try {
         let result;
@@ -194,11 +290,12 @@ managementForm.addEventListener('submit', async event => {
             result = await P.api('api/anh.php?' + query, { method: 'POST', body: formData });
         } else {
             const body = {};
-            const partial = (managementScreen === 'khach-hang' && action === 'cap-nhat') || action === 'cap-nhat-ho-so';
+            const partial = (managementScreen === 'khach-hang' && action === 'cap-nhat') ||
+                ['cap-nhat-ho-so', 'cap-nhat-san-pham', 'cap-nhat-danh-muc', 'cap-nhat-sku'].includes(action);
             for (const [key, , dto, type, required] of fields) {
                 const raw = formData.get(key);
                 const value = type === 'checkbox' ? raw !== null : String(raw ?? '').trim();
-                if (partial && value === String(record?.[dto] ?? '')) continue;
+                if (partial && value === String(record?.[dto] ?? '').trim()) continue;
                 if (!required && value === '' && !id) continue;
                 body[key] = required || value !== '' ? value : null;
             }
@@ -207,6 +304,30 @@ managementForm.addEventListener('submit', async event => {
                 return;
             }
             result = await managementApi(action, id, body);
+        }
+        if (panel && !result.data?.initial_password && result.data?.delivery_status !== 'not_sent') {
+            if (receptionDirectory && action === 'cap-nhat') {
+                managementDialog.close();
+                managementDialog.dispatchEvent(new CustomEvent('customer-saved', {detail: result.data}));
+                notify('Đã lưu thông tin khách hàng.');
+                return;
+            }
+            managementSave.hidden = true;
+            managementStatus.textContent = 'Đã lưu. Đang cập nhật danh sách…';
+            try {
+                const response = await fetch(location.href, {cache:'no-store'});
+                if (!response.ok) throw new Error();
+                const page = new DOMParser().parseFromString(await response.text(), 'text/html');
+                const refreshed = JSON.parse(page.querySelector('#vh-data').textContent);
+                if (refreshed.screen !== managementScreen || !Array.isArray(refreshed.config.rows)) throw new Error();
+                managementData.config.rows = refreshed.config.rows;
+                managementDialog.close();
+                managementDialog.dispatchEvent(new CustomEvent('records-saved', {detail:{id, rows:refreshed.config.rows}}));
+                notify(result.message || 'Đã lưu thay đổi.');
+            } catch {
+                managementStatus.textContent = 'Đã lưu thay đổi. Vui lòng tải lại trang để cập nhật danh sách.';
+            }
+            return;
         }
         if (result.data?.initial_password) {
             managementFields.textContent = 'Mật khẩu cấp một lần: ' + result.data.initial_password;
@@ -225,6 +346,11 @@ managementForm.addEventListener('submit', async event => {
         managementStatus.textContent = error.message;
         if (error.status === 401) P.profileError(error);
     } finally {
+        if (panel) {
+            managementDialog.removeAttribute('aria-busy');
+            $('#vh-cancel').disabled = false;
+            managementFields.inert = false;
+        }
         managementSave.disabled = false;
     }
 });
