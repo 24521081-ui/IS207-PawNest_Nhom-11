@@ -43,14 +43,31 @@ const employeeProfile = [
 const optionalCustomerFields = [
     ['address', 'Địa chỉ', 'Dia_Chi'], ['notes', 'Ghi chú', 'Ghi_Chu'],
 ];
+async function taiDanhSachChiNhanhHoatDong() {
+    const { data } = await P.api('api/chi-nhanh.php?action=danh-sach-hoat-dong');
+    const danhSach = Array.isArray(data) ? data : [];
+    return Object.fromEntries(danhSach.filter(cn => cn?.Ma_CN && cn?.Ten_CN).map(cn => [cn.Ma_CN, cn.Ten_CN]));
+}
+
 function managementField([key, text, dto, type = 'text', required = false], record) {
     const label = document.createElement('label');
     label.className = 'field';
     label.textContent = text;
+    if (type && typeof type === 'object' && 'readonlyText' in type) {
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.value = type.readonlyText;
+        input.readOnly = true;
+        input.disabled = true;
+        label.append(input);
+        return label;
+    }
     const input = document.createElement(typeof type === 'object' ? 'select' : 'input');
     if (typeof type === 'object') {
+        const entries = Object.entries(type);
         if (!required) input.append(new Option('Chọn', ''));
-        for (const [value, name] of Object.entries(type)) input.append(new Option(name, value));
+        else if (!entries.length) input.append(new Option('Chưa có chi nhánh hoạt động', ''));
+        for (const [value, name] of entries) input.append(new Option(name, value));
     } else {
         input.type = type;
         if (type === 'file') input.accept = 'image/jpeg,image/png,image/webp';
@@ -95,18 +112,32 @@ async function managementSpec(record) {
             [...(managementActorIsGlobal ? diaChi : []), ...lienHe]]];
     }
     if (managementScreen === 'nhan-vien') {
-        if (!record) return [['them', 'Tạo nhân viên', [...commonContact,
-            ['role', 'Vai trò', 'Ma_VT', employeeRoles, true],
-            ['branch_id', 'Mã chi nhánh', 'Ma_CN', 'text', managementActorIsGlobal],
-            ['delivery', 'Cách bàn giao mật khẩu', null, { show: 'Hiện một lần', email: 'Gửi qua email' }, true],
-            ...employeeProfile, ['national_id', 'CCCD', 'CCCD']]]];
+        const dsChiNhanh = (!record || managementActorIsGlobal) ? await taiDanhSachChiNhanhHoatDong() : {};
+        if (!record) {
+            const duLieuTrang = JSON.parse(document.getElementById('pawnest-data')?.textContent || '{}');
+            const maChiNhanhPhien = managementData.config.branchId || duLieuTrang?.admin?.branchCode || '';
+            const tenChiNhanhPhien = dsChiNhanh[maChiNhanhPhien] || duLieuTrang?.admin?.branchName || maChiNhanhPhien;
+            const truongChiNhanh = managementActorIsGlobal
+                ? ['branch_id', 'Chi nhánh', 'Ma_CN', dsChiNhanh, true]
+                : ['branch_id', 'Chi nhánh', 'Ma_CN', { readonlyText: tenChiNhanhPhien, submitValue: maChiNhanhPhien }, true];
+            const phuongThucBanGiao = {
+                show: 'Hiện một lần',
+                email: 'Gửi link thiết lập qua Email',
+                both: 'Cả hai: Hiện một lần & Gửi email',
+            };
+            return [['them', 'Tạo nhân viên', [...commonContact,
+                ['role', 'Vai trò', 'Ma_VT', employeeRoles, true],
+                truongChiNhanh,
+                ['delivery', 'Cách bàn giao mật khẩu', null, phuongThucBanGiao, true],
+                ...employeeProfile, ['national_id', 'CCCD', 'CCCD']]]];
+        }
         const actions = [['cap-nhat-tai-khoan', 'Sửa liên hệ', commonContact], ['cap-nhat-ho-so', 'Sửa hồ sơ', employeeProfile]];
         if (record.Ma_VT !== 'VT05') actions.push(['cap-nhat-trang-thai', 'Khóa / mở tài khoản',
             [['status', 'Trạng thái mới', 'Trang_Thai_Tai_Khoan', accountStatuses, true]]]);
         if (managementActorIsGlobal) {
             actions.push(['cap-nhat-luong', 'Sửa lương cơ bản', [['base_salary', 'Lương cơ bản', 'Luong_Co_Ban', 'text', true]]]);
             if (record.Trang_Thai_Lam_Viec === 'Nghỉ Việc') actions.push(['quay-lai-lam-viec', 'Tiếp nhận lại',
-                [['branch_id', 'Mã chi nhánh', 'Ma_CN', 'text', true], ['role', 'Vai trò', 'Ma_VT', allStaffRoles, true],
+                [['branch_id', 'Chi nhánh', 'Ma_CN', dsChiNhanh, true], ['role', 'Vai trò', 'Ma_VT', allStaffRoles, true],
                     ['reset_password', 'Cấp mật khẩu mới một lần', null, 'checkbox']]]);
             if (record.Ma_VT === 'VT05') {
                 actions.push(['thay-quan-ly', 'Thay quản lý chi nhánh', [
@@ -116,8 +147,10 @@ async function managementSpec(record) {
                     ['handover_confirmed', 'Đã hoàn tất bàn giao', null, 'checkbox', true]
                 ]]);
             } else {
+                const dsChiNhanhChuyen = Object.fromEntries(Object.entries(dsChiNhanh).filter(([ma]) => ma !== record.Ma_CN));
                 actions.push(['doi-vai-tro', 'Đổi vai trò', [['role', 'Vai trò mới', 'Ma_VT', allStaffRoles, true]]],
-                    ['chuyen-chi-nhanh', 'Chuyển chi nhánh', [['branch_id', 'Mã chi nhánh mới', 'Ma_CN', 'text', true]]]);
+                    ['chuyen-chi-nhanh', 'Chuyển chi nhánh', [['branch_id', 'Chi nhánh mới', null,
+                        Object.keys(dsChiNhanhChuyen).length ? dsChiNhanhChuyen : dsChiNhanh, true]]]);
             }
         }
         return actions;
@@ -327,6 +360,10 @@ managementForm.addEventListener('submit', async event => {
             const partial = (managementScreen === 'khach-hang' && action === 'cap-nhat') ||
                 ['cap-nhat-ho-so', 'cap-nhat-san-pham', 'cap-nhat-danh-muc', 'cap-nhat-sku'].includes(action);
             for (const [key, , dto, type, required] of fields) {
+                if (type && typeof type === 'object' && 'submitValue' in type) {
+                    body[key] = type.submitValue;
+                    continue;
+                }
                 const raw = formData.get(key);
                 const value = type === 'checkbox' ? raw !== null : String(raw ?? '').trim();
                 if (partial && value === String(record?.[dto] ?? '').trim()) continue;
@@ -364,12 +401,30 @@ managementForm.addEventListener('submit', async event => {
             return;
         }
         if (result.data?.initial_password) {
-            managementFields.textContent = 'Mật khẩu cấp một lần: ' + result.data.initial_password;
+            const dongMatKhau = document.createElement('p');
+            dongMatKhau.textContent = 'Mật khẩu cấp một lần: ' + result.data.initial_password;
+            const cacDong = [dongMatKhau];
+            if (result.data.delivery_status === 'shown_and_sent') {
+                const dongMail = document.createElement('p');
+                dongMail.textContent = 'Đã gửi kèm liên kết thiết lập mật khẩu qua email cho nhân viên.';
+                cacDong.push(dongMail);
+            } else if (result.data.delivery_status === 'not_sent') {
+                const dongCanhBao = document.createElement('p');
+                dongCanhBao.textContent = 'Cảnh báo gửi email: '
+                    + (result.data.delivery_error || 'Chưa gửi được thư thiết lập mật khẩu.')
+                    + ' Có thể dùng chức năng Quên mật khẩu để gửi lại khi SMTP sẵn sàng.';
+                cacDong.push(dongCanhBao);
+            }
+            managementFields.replaceChildren(...cacDong);
             managementStatus.textContent = result.message;
             managementSave.hidden = true;
             managementDialog.addEventListener('close', () => location.reload(), { once: true });
         } else if (result.data?.delivery_status === 'not_sent') {
-            managementFields.textContent = 'Tài khoản đã được tạo. Chưa gửi được thư thiết lập mật khẩu.';
+            const dongLoi = document.createElement('p');
+            dongLoi.textContent = 'Tài khoản đã được tạo. '
+                + (result.data.delivery_error || 'Chưa gửi được thư thiết lập mật khẩu.')
+                + ' Có thể dùng chức năng Quên mật khẩu để gửi lại khi SMTP sẵn sàng.';
+            managementFields.replaceChildren(dongLoi);
             managementStatus.textContent = result.message;
             managementSave.hidden = true;
             managementDialog.addEventListener('close', () => location.reload(), { once: true });

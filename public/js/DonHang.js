@@ -17,6 +17,11 @@ async function showCustomerOrders() {
             const cancel = data.Phuong_Thuc_TT === 'COD' && ['Chờ Thanh Toán', 'Chờ Xử Lý', 'Đang Chuẩn Bị'].includes(data.Trang_Thai);
             const returnAll = data.Trang_Thai === 'Hoàn Thành';
             if (cancel || returnAll) addOrderAction(data.Ma_DH, cancel);
+            if (data.Phuong_Thuc_TT === 'Trực Tuyến' && data.Trang_Thai === 'Chờ Thanh Toán') {
+                const panel = document.createElement('div');
+                orderView.append(panel);
+                await P.showOrderDemoPayment(panel, data.Ma_DH);
+            }
             return;
         }
         const { data } = await P.api('api/don-hang.php?' + new URLSearchParams({ action: 'danh-sach', page: orderParams.get('page') || '1', nhom:orderParams.get('nhom') || '' }));

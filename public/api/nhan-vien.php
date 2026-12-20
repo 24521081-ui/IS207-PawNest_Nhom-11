@@ -43,6 +43,16 @@ try {
     }
     $duLieu = xuLyYeuCauNhanVien($hanhDong, $_GET, $noiDung);
     $maHttp = $hanhDong === 'them' ? 201 : 200;
+    if ($hanhDong === 'them' && is_array($duLieu)) {
+        if (($duLieu['delivery_status'] ?? '') === 'not_sent') {
+            $chiTietLoiMail = $duLieu['delivery_error'] ?? 'Chưa gửi được thư thiết lập mật khẩu.';
+            $thongBao = isset($duLieu['initial_password'])
+                ? 'Đã tạo tài khoản và cấp mật khẩu một lần, nhưng chưa gửi được email: ' . $chiTietLoiMail . ' Có thể dùng Quên mật khẩu để gửi lại khi SMTP sẵn sàng.'
+                : 'Đã tạo tài khoản và hồ sơ nhân viên, nhưng chưa gửi được email: ' . $chiTietLoiMail . ' Có thể dùng Quên mật khẩu để gửi lại khi SMTP sẵn sàng.';
+        } elseif (($duLieu['delivery_status'] ?? '') === 'shown_and_sent') {
+            $thongBao = 'Đã tạo tài khoản, cấp mật khẩu một lần và gửi email thiết lập mật khẩu.';
+        }
+    }
 } catch (LoiXacThuc $e) {
     $maHttp = $e->getCode();
     $thongBao = $e->getMessage();

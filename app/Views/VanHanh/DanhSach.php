@@ -31,7 +31,7 @@ if ($screen === 'chi-nhanh' && $role !== 'VT06') {
         }
     }
     ?>
-    <p class="notice">Phạm vi: <?= $scopeBranch === null ? 'Toàn hệ thống' : 'Chi nhánh ' . h($scopeBranch) ?>.</p>
+    <p class="notice">Phạm vi: <?= $scopeBranch === null ? 'Toàn hệ thống' : h($screen === 'nhan-vien' && !empty($branchName) ? $branchName : 'Chi nhánh ' . $scopeBranch) ?>.</p>
     <?php if ($screen === 'khach-hang'): ?>
         <form class="vh-card" id="tra-cuu-sdt">
             <label class="field">Số điện thoại khách hàng<input type="tel" name="phone" required pattern="0[0-9]{9}"></label>

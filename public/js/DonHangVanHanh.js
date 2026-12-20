@@ -2,6 +2,43 @@
 
 async function ganThaoTacDon(actions, feedback, don, refresh) {
     const id = don.Ma_DH;
+    const pendingDemo = don.demo === true && don.thanh_toan.some(gd =>
+        gd.Loai_GD === 'Thanh Toán' && gd.Cong_Thanh_Toan === 'PAWNEST_DEMO' && gd.Trang_Thai === 'Chờ Xác Nhận');
+    const canConfirmDemo = don.Phuong_Thuc_TT === 'Trực Tuyến' && don.Trang_Thai === 'Chờ Thanh Toán' ||
+        don.Phuong_Thuc_TT === 'COD' && (don.Trang_Thai === 'Đang Giao' || don.Ma_PTG === 'PTG03' && don.Trang_Thai === 'Đang Chuẩn Bị');
+    if (pendingDemo && canConfirmDemo && ['VT02','VT05','VT06'].includes(source.role)) {
+        const notice = document.createElement('p');
+        notice.textContent = 'Chỉ xác nhận giao dịch mô phỏng. Không chuyển tiền thật.';
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'staff-button staff-button-primary';
+        button.textContent = 'Xác nhận thanh toán demo';
+        actions.append(notice, button);
+        button.addEventListener('click', () => {
+            if (button.disabled) return;
+            modal(`<h2>Xác nhận thanh toán demo</h2><p>Đơn ${esc(id)} · ${money(don.Tong_Tien)}</p>
+                <p>Chỉ mô phỏng. Không chuyển tiền thật.</p><p id="demo-order-error" role="alert"></p>
+                <button type="button" class="btn" id="demo-order-confirm">Xác nhận demo</button>`);
+            $('#demo-order-confirm').addEventListener('click', async event => {
+                const confirmButton = event.currentTarget;
+                if (confirmButton.disabled) return;
+                confirmButton.disabled = button.disabled = true;
+                try {
+                    const {data} = await P.api('api/thanh-toan.php?' + new URLSearchParams({action:'xac-nhan-demo',id}), {method:'POST',body:{}});
+                    closeModal();
+                    notify(data.Trang_Thai === 'Thành Công' ? 'Đã xác nhận thanh toán demo.' : data.Trang_Thai_Don + ' · ' + data.Trang_Thai);
+                    await refresh();
+                } catch (error) {
+                    const message = error.message || 'Chưa rõ kết quả. Tải lại đơn trước khi thử xác nhận lại.';
+                    feedback.textContent = message;
+                    const errorPanel = $('#demo-order-error');
+                    if (errorPanel) errorPanel.textContent = message;
+                    if (error.status === 401) P.profileError(error);
+                    confirmButton.disabled = button.disabled = false;
+                }
+            });
+        });
+    }
     if (don.Trang_Thai === 'Chờ Xử Lý') {
         const nut = document.createElement('button');
         nut.className = 'staff-button staff-button-primary';

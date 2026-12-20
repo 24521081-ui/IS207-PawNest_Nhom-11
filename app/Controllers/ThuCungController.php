@@ -64,8 +64,8 @@ function kiemTraDuLieuThuCung(array $body, bool $creating): array
     }
     if (isset($cacTruong['Can_Nang_Kg'])) {
         $weight = $cacTruong['Can_Nang_Kg'];
-        if (!preg_match('/\A[0-9]{1,4}(?:\.[0-9]{1,2})?\z/', $weight) || trim($weight, '0.') === '') {
-            throw new LoiXacThuc('Cân nặng phải lớn hơn 0, tối đa 9999.99 kg và có tối đa hai chữ số thập phân.', 400);
+        if (!preg_match('/\A[0-9]{1,3}(?:\.[0-9]{1,2})?\z/', $weight) || trim($weight, '0.') === '') {
+            throw new LoiXacThuc('Cân nặng phải lớn hơn 0, tối đa 999.99 kg và có tối đa hai chữ số thập phân.', 400);
         }
     }
     return $cacTruong;

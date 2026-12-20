@@ -216,8 +216,8 @@ function xuLyYeuCauNhanVien(string $action, array $query, array $body): array
         $chiNhanh = docMaQuanLyNhanVien($branchValue, 'branch_id');
         $hoSo = kiemTraDuLieuNhanVien($body);
         $delivery = layTruongXacThuc($body, 'delivery');
-        if (!in_array($delivery, ['show', 'email'], true)) {
-            throw new LoiXacThuc('Phương thức cấp thông tin đăng nhập phải là show hoặc email.', 400);
+        if (!in_array($delivery, ['show', 'email', 'both'], true)) {
+            throw new LoiXacThuc('Phương thức cấp thông tin đăng nhập phải là show, email hoặc both.', 400);
         }
         $initialPassword = bin2hex(random_bytes(16));
         $maBam = password_hash($initialPassword, PASSWORD_DEFAULT);
@@ -321,21 +321,45 @@ function xuLyYeuCauNhanVien(string $action, array $query, array $body): array
         throw $e;
     }
     if ($action === 'quay-lai-lam-viec' && isset($initialPassword)) {
+        if (!headers_sent()) {
+            header('Cache-Control: no-store');
+        }
         $ketQua['initial_password'] = $initialPassword;
     }
     if ($action === 'them') {
         $ketQua['delivery'] = $delivery;
-        if ($delivery === 'show') {
-            $ketQua['delivery_status'] = 'shown';
+        $hienMatKhau = in_array($delivery, ['show', 'both'], true);
+        $guiEmail = in_array($delivery, ['email', 'both'], true);
+        if ($hienMatKhau) {
+            if (!headers_sent()) {
+                header('Cache-Control: no-store');
+            }
             $ketQua['initial_password'] = $initialPassword;
+        }
+        if (!$guiEmail) {
+            $ketQua['delivery_status'] = 'shown';
         } else {
+            $loiGuiMail = null;
             try {
                 $sent = yeuCauDatLaiMatKhau(['email' => $diaChiEmail], $ketQua['Ma_TK']);
+                if (!$sent) {
+                    $loiGuiMail = 'Chưa gửi được email thiết lập mật khẩu do giới hạn tần suất gửi.';
+                }
+            } catch (LoiXacThuc $e) {
+                error_log('PawNest staff setup mail: ' . get_class($e) . ' ' . $e->getCode());
+                $sent = false;
+                $loiGuiMail = $e->getMessage();
             } catch (Throwable $e) {
                 error_log('PawNest staff setup mail: ' . get_class($e) . ' ' . $e->getCode());
                 $sent = false;
+                $loiGuiMail = 'Dịch vụ gửi email tạm thời không khả dụng.';
             }
-            $ketQua['delivery_status'] = $sent ? 'sent' : 'not_sent';
+            if ($sent) {
+                $ketQua['delivery_status'] = $hienMatKhau ? 'shown_and_sent' : 'sent';
+            } else {
+                $ketQua['delivery_status'] = 'not_sent';
+                $ketQua['delivery_error'] = $loiGuiMail ?? 'Dịch vụ gửi email chưa được cấu hình.';
+            }
         }
     }
     return $ketQua;

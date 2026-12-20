@@ -8,6 +8,8 @@
     const addressPanel = $('#checkout-address-panel');
     const quoteButton = $('#checkout-quote');
     const submitButton = checkoutForm.querySelector('[type="submit"]');
+    const onlinePayment = checkoutForm.querySelector('[name="payment"][value="Trực Tuyến"]');
+    const paymentHint = $('#checkout-payment-hint');
     const pendingKey = 'pawnest-pending-order-' + source.accountId;
     const nguonDinhVi = '<p class="hint">Định vị · Powered by <a class="link" href="https://www.geoapify.com/" target="_blank" rel="noopener noreferrer">Geoapify</a> · <a class="link" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors</a></p>';
     const muaTheoKhoangCach = Array.isArray(buyNow) && buyNow[0]?.criterion === 'khoang-cach';
@@ -81,6 +83,18 @@
         busy = true;
         checkoutControls();
         try {
+            // Lỗi cấu hình chỉ khóa QR demo; COD vẫn tiếp tục hoạt động.
+            try {
+                const {data} = await P.api('api/thanh-toan.php?action=cau-hinh');
+                onlinePayment.disabled = data.demo !== true;
+                paymentHint.textContent = data.demo === true ?
+                    'QR chỉ mô phỏng. Không chuyển tiền thật. Nhân viên xác nhận thanh toán demo.' :
+                    'QR demo chưa khả dụng cho tài khoản hoặc môi trường này. Bạn có thể chọn COD.';
+            } catch (error) {
+                onlinePayment.disabled = true;
+                paymentHint.textContent = 'Chưa kiểm tra được cấu hình QR demo. Bạn có thể chọn COD.';
+                if (error.status === 401) throw error;
+            }
             const saved = JSON.parse(sessionStorage.getItem(pendingKey) || 'null');
             if (saved?.body?.quote_id && Array.isArray(saved.body.lines)) {
                 pendingOrder = saved;
@@ -144,7 +158,7 @@
             .map(field => [field.dataset.checkoutVoucher, field.value.trim()]));
         const fromBuyNow = Array.isArray(buyNow) && buyNow[0]?.price != null;
         return {
-            source: fromBuyNow ? 'mua-ngay' : 'gio-hang', payment: 'COD',
+            source: fromBuyNow ? 'mua-ngay' : 'gio-hang', payment: checkoutForm.elements.payment.value,
             shipping_id: shippingField.value,
             request_key: Array.from(crypto.getRandomValues(new Uint8Array(16)), byte => byte.toString(16).padStart(2, '0')).join(''),
             ...(!pickup(selectedShipping()) ? {address_id:addressField.value} : {}),
@@ -211,7 +225,7 @@
         }
     }
 
-    function showCheckoutResult(branches, excluded) {
+    async function showCheckoutResult(branches, excluded) {
         const results = branches.concat(excluded);
         P.mount('#checkout-quotes', results.map(branch => `<section>
             <h3>${esc(branch.Ten_CN ?? branch.Ma_CN)}</h3>
@@ -219,6 +233,12 @@
                 <a href="${esc(P.url('tai-khoan-chi-tiet-don-hang', {id:branch.order.Ma_DH}))}">Xem đơn hàng</a>` :
                 `<p class="error">${esc(branch.message)}</p>`}
         </section>`).join(''));
+        await Promise.all(branches.filter(branch => branch.success &&
+            branch.order.Phuong_Thuc_TT === 'Trực Tuyến').map(async branch => {
+            const panel = document.createElement('div');
+            $('#checkout-quotes').append(panel);
+            await P.showOrderDemoPayment(panel, branch.order.Ma_DH);
+        }));
     }
 
     function finishCheckout(branches, attempt) {
@@ -272,8 +292,8 @@
             sessionStorage.removeItem(pendingKey);
             pendingOrder = null;
             quote = null;
-            showCheckoutResult(branches, attempt.excluded ?? []);
             finished = successes.length > 0 || !checkoutLines.length;
+            await showCheckoutResult(branches, attempt.excluded ?? []);
             checkoutStatus.textContent = successes.length ?
                 successes.length === branches.length && !attempt.excluded?.length ?
                     `Đã tạo ${successes.length} đơn.` : `Đã tạo ${successes.length} đơn. Kiểm tra các chi nhánh chưa đặt được.` :

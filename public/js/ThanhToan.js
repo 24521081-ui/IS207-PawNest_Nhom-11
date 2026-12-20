@@ -1,4 +1,47 @@
 'use strict';
+
+P.showOrderDemoPayment = async function (panel, id) {
+    panel.className = 'panel';
+    panel.innerHTML = `<h3>Thanh toán QR demo · ${esc(id)}</h3>
+        <p class="notice">Chỉ mô phỏng thanh toán. Không chuyển tiền thật. Nhân viên xác nhận giao dịch demo.</p>
+        <div data-demo-payment role="status"></div>
+        <button type="button" class="btn outline">Kiểm tra thanh toán / tải lại QR</button>`;
+    const details = panel.querySelector('[data-demo-payment]');
+    const button = panel.querySelector('button');
+    let expiryTimer;
+    async function refresh(action) {
+        if (button.disabled) return;
+        clearTimeout(expiryTimer);
+        button.disabled = true;
+        details.textContent = 'Đang lấy trạng thái thanh toán demo…';
+        try {
+            const {data} = await P.api('api/thanh-toan.php?' + new URLSearchParams({action, id}), {method:'POST', body:{}});
+            if (data.demo !== true || data.Ma_DH !== id) throw new Error('Phản hồi thanh toán demo không hợp lệ.');
+            const deadline = Number(data.Han_Thanh_Toan) * 1000;
+            const pending = data.Trang_Thai_Don === 'Chờ Thanh Toán' && data.Trang_Thai === 'Chờ Xác Nhận';
+            const canShowQr = pending && deadline > Date.now() &&
+                typeof data.qr === 'string' && /^data:image\/(?:svg\+xml|png);base64,[A-Za-z0-9+/=]+$/.test(data.qr);
+            details.innerHTML = `<p>Mã đơn: <strong>${esc(data.Ma_DH)}</strong></p>
+                <p>Số tiền mô phỏng: <strong>${money(data.So_Tien)}</strong></p>
+                <p>${esc(data.Trang_Thai_Don)} · ${esc(data.Trang_Thai)}</p>
+                ${deadline > 0 ? `<p>Thời hạn thanh toán: ${esc(new Date(deadline).toLocaleString('vi-VN', {timeZone:'Asia/Ho_Chi_Minh'}))} (giờ Việt Nam)</p>` : ''}
+                ${canShowQr ? `<img src="${esc(data.qr)}" alt="QR thanh toán demo đơn ${esc(id)} — không chuyển tiền thật" width="240" height="240" style="max-width:100%;height:auto">` : ''}
+                ${pending && !canShowQr ? '<p>QR chưa khả dụng hoặc đã quá hạn. Kiểm tra lại trạng thái thanh toán.</p>' : ''}`;
+            if (canShowQr) expiryTimer = setTimeout(() => {
+                details.querySelector('img')?.remove();
+                if (panel.isConnected) details.insertAdjacentHTML('beforeend', '<p>Đã đến hạn thanh toán. Kiểm tra lại để cập nhật trạng thái đơn.</p>');
+            }, deadline - Date.now());
+        } catch (error) {
+            details.textContent = error.message || 'Chưa tải được QR demo. Hãy thử lại; đơn hàng đã được tạo.';
+            if (error.status === 401) P.profileError(error);
+        } finally {
+            button.disabled = false;
+        }
+    }
+    button.addEventListener('click', () => void refresh('kiem-tra'));
+    await refresh('mo-lien-ket');
+};
+
 function recordDetail(type, item) {
     let body = '';
     if (type === 'order') {

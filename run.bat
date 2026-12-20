@@ -17,6 +17,13 @@ if not exist "public\index.php" (
     pause
     exit /b 1
 )
+if not defined APP_ENV set "APP_ENV=development"
+if not defined PAWNEST_DEMO_PAYMENT set "PAWNEST_DEMO_PAYMENT=1"
+if not defined PAWNEST_DEMO_PAYMENT_SECRET set "PAWNEST_DEMO_PAYMENT_SECRET=pawnest-local-demo-payment-secret-2026-nhom11"
+if not defined PAWNEST_DEMO set "PAWNEST_DEMO=1"
+if not defined PAWNEST_DB_HOST set "PAWNEST_DB_HOST=127.0.0.1"
+if not defined PAWNEST_DB_PORT set "PAWNEST_DB_PORT=3306"
+if not defined PAWNEST_DEMO_DB_PORT set "PAWNEST_DEMO_DB_PORT=%PAWNEST_DB_PORT%"
 rem Use the local Lifecycle demo launcher only on a configured demo workspace.
 if exist "test\BookingFinal-runtime.tmp" if exist "test\Service-start-local.ps1" goto demo
 set "SESSION_DIR=%TEMP%\PawNest-local-sessions"

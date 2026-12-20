@@ -14,7 +14,8 @@
             </div>
             <div class="panel"><h2>Phương thức thanh toán</h2>
                 <label class="row"><span>Thanh toán khi nhận hàng (COD)</span><input type="radio" name="payment" value="COD" checked></label>
-                <label class="row"><span>Thanh toán trước đang chờ kết nối đối soát</span><input type="radio" name="payment" value="Trực Tuyến" disabled></label>
+                <label class="row"><span>Thanh toán trước bằng QR demo</span><input type="radio" name="payment" value="Trực Tuyến" disabled aria-describedby="checkout-payment-hint"></label>
+                <p class="hint" id="checkout-payment-hint" role="status">Đang kiểm tra điều kiện QR demo…</p>
             </div>
             <div id="checkout-vouchers"></div>
         </fieldset>

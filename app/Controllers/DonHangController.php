@@ -104,6 +104,8 @@ function duLieuChiTietDonHang(PDO $pdo, array $don): array
     $gd = docGiaoDichCuaDon($pdo, $don['Ma_DH']);
     return $don + ['items' => docCacDongDonHang($pdo, $don['Ma_DH']),
         'thanh_toan' => $gd, 'lich_su' => docMocDonHang($pdo, $don['Ma_DH']),
+        'demo' => duLieuDemoChoPhep($don['Ma_KH'] ?? null) && count(array_filter($gd,
+            static fn(array $thu): bool => $thu['Loai_GD'] === 'Thanh Toán' && $thu['Cong_Thanh_Toan'] === 'PAWNEST_DEMO')) === 1,
         'tai_chinh' => dieuKienTaiChinhDon($pdo, $don),
         'giao_hang' => ['ban_giao'=>docBanGiaoDonHang($pdo,$don['Ma_DH']), 'hoan_thanh'=>dieuKienHoanThanhGiao($pdo,$don)]];
 }

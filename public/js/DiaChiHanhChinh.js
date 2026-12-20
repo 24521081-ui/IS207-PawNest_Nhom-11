@@ -12,9 +12,17 @@ async function taiDanhMuc() {
     if (!danhMucDangTai) {
         danhMucDangTai = fetch(new URL('../dulieu/dia-chi-hanh-chinh.json', import.meta.url))
             .then(phanHoi => {
-                if (!phanHoi.ok) throw new Error('Không tải được danh mục địa chỉ. Vui lòng mở lại form để thử lại.');
+                if (!phanHoi.ok) {
+                    throw new Error('Không tải được danh mục địa chỉ.');
+                }
                 return phanHoi.json();
-            }).then(duLieu => duLieu.tinh_thanh).catch(loi => {
+            })
+            .then(duLieu => {
+                return duLieu.tinh_thanh.sort(
+                    (a, b) => a.ten.localeCompare(b.ten, 'vi')
+                );
+            })
+            .catch(loi => {
                 danhMucDangTai = null;
                 throw loi;
             });
@@ -52,10 +60,20 @@ export async function ganChonDiaChi(form, tenTinh = 'province', tenXa = 'ward', 
     oTinh.required = true;
     oTinh.maxLength = 100;
     oTinh.readOnly = false;
-    const oXa = document.createElement('select');
+    const oXa = document.createElement('input');
+    oXa.type = 'text';
     oXa.name = tenXa;
     oXa.required = true;
+    oXa.autocomplete = 'off';
+    oXa.maxLength = 100;
+    oXa.placeholder = 'Chọn tỉnh/thành phố trước';
+
+    const goiYXa = document.createElement('datalist');
+    goiYXa.id = maBoChon + '-phuong-xa';
+
+    oXa.setAttribute('list', goiYXa.id);
     oXaCu.replaceWith(oXa);
+    oXa.after(goiYXa);
     const ghiChu = document.createElement('p');
     ghiChu.className = 'hint';
     ghiChu.id = maBoChon + '-ghi-chu';
@@ -73,14 +91,29 @@ export async function ganChonDiaChi(form, tenTinh = 'province', tenXa = 'ward', 
 
     function doiTinh() {
         const tinh = timTinh();
-        if (tinh?.ma !== tinhHienTai?.ma || !oXa.options.length) {
-            oXa.replaceChildren(new Option(tinh ? 'Chọn phường/xã' : 'Chọn tỉnh/thành phố trước', ''));
-            if (tinh) oXa.append(...tinh.phuong_xa.map(xa => new Option(xa.ten, xa.ten)));
+        if (tinh?.ma !== tinhHienTai?.ma) {
+            goiYXa.replaceChildren();
+            if (tinh) {
+                const danhSachXa = [...tinh.phuong_xa].sort(
+                    (a, b) => a.ten.localeCompare(
+                        b.ten, 'vi', { numeric: true }
+                    )
+                );
+                goiYXa.append(
+                    ...danhSachXa.map(xa => new Option(xa.ten, xa.ten))
+                );
+            }
             oXa.value = '';
+            oXa.setCustomValidity('');
         }
         tinhHienTai = tinh;
         oXa.disabled = !tinh;
-        oTinh.setCustomValidity(tinh ? '' : 'Vui lòng chọn tỉnh/thành phố trong danh mục hiện hành.');
+        oXa.placeholder = tinh
+            ? 'Gõ để tìm phường/xã'
+            : 'Chọn tỉnh/thành phố trước';
+        oTinh.setCustomValidity(
+            tinh ? '' : 'Vui lòng chọn tỉnh/thành phố trong danh mục hiện hành.'
+        );
         return tinh;
     }
 
@@ -95,11 +128,29 @@ export async function ganChonDiaChi(form, tenTinh = 'province', tenXa = 'ward', 
 
     function kiemTra() {
         const tinh = doiTinh();
-        const hopLe = !!tinh && tinh.phuong_xa.some(xa => xa.ten === oXa.value);
-        oXa.setCustomValidity(hopLe ? '' : 'Vui lòng chọn phường/xã thuộc tỉnh/thành phố đã chọn.');
-        if (hopLe) oTinh.value = tinh.ten;
+
+        const cacXa = tinh
+            ? tinh.phuong_xa.filter(
+                xa => khoaTen(xa.ten) === khoaTen(oXa.value)
+            )
+            : [];
+
+        const hopLe = cacXa.length === 1;
+
+        oXa.setCustomValidity(
+            hopLe ? '' : 'Vui lòng chọn phường/xã thuộc tỉnh/thành phố đã chọn.'
+        );
+
+        if (hopLe) {
+            oTinh.value = tinh.ten;
+            oXa.value = cacXa[0].ten;
+        }
+
         return kiemTraDiaChiCuThe() && hopLe;
     }
+
+    oXa.addEventListener('input', () => oXa.setCustomValidity(''));
     oXa.addEventListener('change', () => oXa.setCustomValidity(''));
+
     return { kiemTra };
 }

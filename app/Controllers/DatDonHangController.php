@@ -118,15 +118,28 @@ function baoGiaDatDon(PDO $pdo, array $khach, array $body, ?DinhViDiaChi $dinhVi
     foreach ($cacNhom as $maCN => $nhom) {
         $cacChiNhanh[$maCN] = chiTietChiNhanh(reset($nhom)['branch'], $pdo);
     }
-    $khoangCach = laNhanTaiCuaHang($phuongThuc) || moiTruongDemo() ? [] : layKhoangCachCacChiNhanh(
-        $dinhVi, noiDungDiaChiGiaoHang($diaChi), array_filter($cacChiNhanh, static fn (?array $cn): bool => ($cn['Trang_Thai'] ?? '') === 'Hoạt Động')
-    );
-    if (moiTruongDemo() && !laNhanTaiCuaHang($phuongThuc)) {
-        $fixture = json_decode((string)getenv('PAWNEST_DEMO_DISTANCES'),true);
-        foreach ($cacChiNhanh as $cn) {
-            if (!$cn) continue;
-            $km = $fixture[$khach['Ma_KH'] . ':' . $maDC . ':' . $cn['Ma_CN'] . ':' . hash('sha256',noiDungDiaChiGiaoHang($diaChi))] ?? null;
-            if ((is_int($km) || is_float($km)) && is_finite((float)$km) && $km >= 0) $khoangCach[$cn['Ma_CN']] = (float)$km;
+    $khoangCach = [];
+    if (!laNhanTaiCuaHang($phuongThuc)) {
+        $chiNhanhHoatDong = array_filter($cacChiNhanh, static fn (?array $cn): bool => ($cn['Trang_Thai'] ?? '') === 'Hoạt Động');
+        $duLieuKhoangCachDemo = trim((string) getenv('PAWNEST_DEMO_DISTANCES'));
+        if (moiTruongDemo() && $duLieuKhoangCachDemo !== '') {
+            $fixture = json_decode($duLieuKhoangCachDemo, true);
+            if (is_array($fixture)) {
+                foreach ($cacChiNhanh as $cn) {
+                    if (!$cn) continue;
+                    $km = $fixture[$khach['Ma_KH'] . ':' . $maDC . ':' . $cn['Ma_CN'] . ':' . hash('sha256', noiDungDiaChiGiaoHang($diaChi))] ?? null;
+                    if ((is_int($km) || is_float($km)) && is_finite((float) $km) && $km >= 0) $khoangCach[$cn['Ma_CN']] = (float) $km;
+                }
+            }
+        } else {
+            $boDinhVi = $dinhVi;
+            if ($boDinhVi === null && function_exists('curl_init')) {
+                $khoaGeoapify = trim((string) getenv('PAWNEST_GEOAPIFY_API_KEY'));
+                if ($khoaGeoapify !== '') {
+                    $boDinhVi = new DinhViGeoapify($khoaGeoapify);
+                }
+            }
+            $khoangCach = layKhoangCachCacChiNhanh($boDinhVi, noiDungDiaChiGiaoHang($diaChi), $chiNhanhHoatDong);
         }
     }
     $dongGio = $body['source'] === 'gio-hang' ? danhSachDongGioHang($pdo, $khach['Ma_KH']) : [];
