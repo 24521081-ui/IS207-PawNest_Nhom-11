@@ -3,7 +3,7 @@
 $khuKhachHang = !in_array($trang, ['trang-chu', 'dang-nhap', 'dang-ky', 'quen-mat-khau'], true);
 $coTieuDeRieng = in_array($trang, [
     'dich-vu', 'chi-tiet-dich-vu', 'luu-tru', 'chi-tiet-luu-tru',
-    'chi-nhanh', 'chi-tiet-chi-nhanh', 'chi-tiet-san-pham', 'quyen-gop',
+    'chi-nhanh', 'chi-tiet-chi-nhanh', 'san-pham', 'chi-tiet-san-pham', 'quyen-gop',
 ], true);
 $buocMua = match ($trang) {
     'gio-hang' => 'Giỏ hàng',
@@ -19,8 +19,7 @@ $buocMua = match ($trang) {
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= h($tieuDeTrang) ?></title>
     <link rel="icon" href="tainguyen/images/logo/dog.svg" type="image/svg+xml">
-    <link rel="icon" href="tainguyen/images/logo/dog.svg" type="image/svg+xml">
-    <meta name="description" content="PawNest – sản phẩm, spa và nơi lưu trú dành cho người bạn nhỏ. Prototype tương tác.">
+    <meta name="description" content="PawNest – sản phẩm, spa và nơi lưu trú dành cho chó mèo.">
     <link rel="stylesheet" href="tainguyen/Chung.css">
     <link rel="stylesheet" href="tainguyen/ThanhPhan.css">
     <link rel="stylesheet" href="tainguyen/CuaHang.css">
@@ -64,7 +63,7 @@ $buocMua = match ($trang) {
     <?php if ($laTrangMuaHang): ?>
         <script id="cart-catalog-data" type="application/json"><?= json_encode(['variants'=>$bienTheGioHang, 'branches'=>$danhMucChiNhanh], JSON_HEX_TAG | JSON_UNESCAPED_UNICODE) ?></script>
     <?php endif; ?>
-    <script id="pawnest-data" type="application/json"><?= json_encode(['products'=>$products,'catalogProducts'=>$danhMucSanPham === null ? null : array_map(static fn($p) => ['id'=>$p['id'], 'name'=>$p['name'], 'price'=>$p['price'], 'image'=>$p['image'], 'illustrative'=>$p['illustrative']], $danhMucSanPham),'groups'=>$groups,'branches'=>$branches,'addresses'=>$addresses,'services'=>$services,'rooms'=>$rooms,'initial'=>$duLieuBanDau,'paths'=>$paths,'page'=>$trang,'accountId'=>$user['Ma_TK'] ?? null,'role'=>$user['Ma_VT'] ?? null,'csrfToken'=>layCsrfToken(),'authReturn'=>$authReturn], JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?></script>
+    <script id="pawnest-data" type="application/json"><?= json_encode(['products'=>$products,'catalogProducts'=>$danhMucSanPham === null ? null : array_map(static fn($p) => ['id'=>$p['id'], 'name'=>$p['name'], 'price'=>$p['price'], 'image'=>$p['image'], 'variantImage'=>$p['variantImage'], 'fallbackImage'=>$p['fallbackImage']], $danhMucSanPham),'groups'=>$groups,'branches'=>$branches,'addresses'=>$addresses,'services'=>$services,'rooms'=>$rooms,'initial'=>$duLieuBanDau,'paths'=>$paths,'page'=>$trang,'accountId'=>$user['Ma_TK'] ?? null,'role'=>$user['Ma_VT'] ?? null,'csrfToken'=>layCsrfToken(),'authReturn'=>$authReturn], JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?></script>
     <script src="js/Chung.js" defer></script>
     <script src="js/XacThuc.js" defer></script>
     <?php foreach ($cauHinh['js'] as $module): ?><script src="js/<?= h($module) ?>.js" defer></script><?php endforeach; ?>

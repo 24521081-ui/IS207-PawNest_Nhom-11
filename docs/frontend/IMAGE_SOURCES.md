@@ -18,6 +18,13 @@
 
 Khăn lau, bóng và đồ chơi dây thừng dùng lại ảnh GA1, GA5 và GA3 bên dưới.
 
+### Đợt khôi phục UI VT01
+
+- `products/cat-kibble-31024553.jpg` minh họa thức ăn hạt mèo. Bản thu nhỏ 960 px. [Ömer Taha Çetin, Pexels](https://www.pexels.com/photo/adorable-tabby-cat-eating-kibble-outdoors-31024553/) · [Giấy phép](https://www.pexels.com/license/).
+- `products/cat-wet-commons.jpg` minh họa pa-tê/thức ăn ướt, thu nhỏ từ ảnh gốc. [Elleff Groom, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Cat_food2.jpg) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
+- `products/khay-cat-minh-hoa.jpg` minh họa bối cảnh dùng khay cát, chất liệu cát không được xác nhận trong ảnh. [ModProducts LLC, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Modkat_Cat_Litter_Box_White_by_Modko.jpg) · [CC BY-SA 1.0](https://creativecommons.org/licenses/by-sa/1.0/).
+- Các ảnh phụ kiện cũ `leash.jpg`, `collar.jpg`, `bowl.jpg`, `bed.jpg`, `cat-toy.jpg` được giữ từ snapshot 493898e cho bản duyệt local. Cần Định/Mỹ xác nhận quyền hoặc thay ảnh trước khi xuất bản. Các ảnh cũ `food-cat.jpg`, `pate.jpg`, `litter.jpg` vẫn lưu tại repo, phần storefront lấy ảnh minh họa theo mapping mới. [Manifest tham chiếu 30 sản phẩm](VT01_PRODUCT_ASSET_REFERENCES.csv).
+
 ## Homepage
 
 Các đường dẫn ảnh hiển thị tính từ `public/tainguyen/images/`. Năm ảnh DV/GA được lưu dưới dạng WebP đã cắt khung. JPEG tải từ Pexels nằm trong `docs/frontend/anh-goc/`, tên theo mã ảnh trên trang nguồn. Đợt này ghi nhận ngày 13/12/2026 theo giờ Việt Nam. H1 dùng lại file đã duyệt từ đợt trước.

@@ -6,7 +6,7 @@ function docSanPhamCongKhai(PDO $db): array
 {
     return $db->query("
         SELECT p.Ma_SP id, p.Ten_SP name, d.Ten_DM_SP category, p.Mo_Ta description,
-            p.Duong_Dan_Anh image, MIN(s.Gia_Ban) price
+            p.Duong_Dan_Anh image, MIN(NULLIF(TRIM(s.Duong_Dan_Anh), '')) variantImage, MIN(s.Gia_Ban) price
         FROM San_Pham p
         JOIN Danh_Muc_San_Pham d ON d.Ma_DM_SP = p.Ma_DM_SP
         JOIN Phien_Ban_SP s ON s.Ma_SP = p.Ma_SP AND s.Trang_Thai = 'Hoạt Động'
@@ -56,7 +56,7 @@ function docDichVuChamSocCongKhai(PDO $db, ?string $branch): array
 {
     $truyVan = $db->prepare("
         SELECT d.Ma_DV id, d.Ten_DV name, d.Gia_DV price, d.Thoi_Luong_Phut minutes,
-            d.Loai_TC_Tiep_Nhan species, d.Mo_Ta description
+            d.Loai_TC_Tiep_Nhan species, d.Mo_Ta description, dm.Ten_DM_DV group_name
         FROM Dich_Vu d JOIN Danh_Muc_Dich_Vu dm ON dm.Ma_DM_DV = d.Ma_DM_DV
         WHERE d.Trang_Thai = 'Hoạt Động' AND dm.Trang_Thai = 'Hoạt Động' AND EXISTS (
             SELECT 1 FROM Dich_Vu_Chi_Nhanh dc JOIN Chi_Nhanh c ON c.Ma_CN = dc.Ma_CN

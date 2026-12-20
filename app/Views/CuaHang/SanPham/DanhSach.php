@@ -30,12 +30,20 @@ $catalogParams = $speciesParams + array_filter(['nhom'=>$category,'loai-sp'=>$ty
 ?>
 <div class="container">
     <div class="breadcrumb"><a href="<?= h(url('trang-chu')) ?>">Trang chủ</a> / <?= h($loaiDanhMuc === '' ? 'Cửa hàng' : $tenDanhMuc) ?></div>
+    <section class="catalog-banner" aria-labelledby="catalog-title">
+        <div>
+            <h1 id="catalog-title"><?= h($loaiDanhMuc === '' ? 'Đồ dùng cho chó mèo' : 'Đồ dùng ' . mb_strtolower($tenDanhMuc, 'UTF-8')) ?></h1>
+            <p><?= $loaiDanhMuc === 'meo' ? 'Thức ăn, cát vệ sinh và đồ chơi cho mèo.' : ($loaiDanhMuc === 'cho' ? 'Thức ăn, đồ chơi và phụ kiện cho chó.' : 'Tìm thức ăn, phụ kiện và đồ dùng hằng ngày cho thú cưng.') ?></p>
+            <nav aria-label="Danh mục thú cưng">
+                <a href="<?= h(url('san-pham', ['thu-cung'=>'cho'])) ?>"<?= $loaiDanhMuc === 'cho' ? ' aria-current="page"' : '' ?>>Cho chó</a>
+                <a href="<?= h(url('san-pham', ['thu-cung'=>'meo'])) ?>"<?= $loaiDanhMuc === 'meo' ? ' aria-current="page"' : '' ?>>Cho mèo</a>
+            </nav>
+        </div>
+        <img src="tainguyen/images/trang-chu/<?= $loaiDanhMuc === 'meo' ? 'meo-con-tren-tru-leo-7330190.webp' : 'pawnest-ga3.webp' ?>" alt="" fetchpriority="high">
+    </section>
     <?php if ($danhMucSanPham === null): ?>
         <p class="notice" role="status">Chưa tải được danh mục sản phẩm. <a class="link" href="<?= h(url('san-pham', $catalogParams)) ?>">Thử tải lại</a></p>
     <?php else: ?>
-    <?php if ($loaiDanhMuc !== ''): ?>
-        <p class="hint">Phân loại theo loài dùng dữ liệu mẫu.</p>
-    <?php endif; ?>
     <div class="catalog">
         <aside class="filters">
             <form id="product-filters" method="get" action="index.php">

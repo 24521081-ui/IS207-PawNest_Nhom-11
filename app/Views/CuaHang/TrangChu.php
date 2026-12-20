@@ -35,10 +35,11 @@
     </section>
 
     <section class="container home-shop" aria-labelledby="home-shop-title">
-        <h2 id="home-shop-title">Đồ dùng cho chó mèo</h2>
+        <h2 id="home-shop-title">Sản phẩm nổi bật</h2>
         <div class="button-row">
             <a class="btn outline" href="<?= h(url('san-pham', ['thu-cung' => 'cho'])) ?>">Cho chó</a>
             <a class="btn outline" href="<?= h(url('san-pham', ['thu-cung' => 'meo'])) ?>">Cho mèo</a>
+            <a class="link" href="<?= h(url('san-pham')) ?>">Xem tất cả sản phẩm <?= icon('arrow') ?></a>
         </div>
         <?php if (!empty($danhMucSanPham)): ?>
             <div class="product-grid"><?php foreach (array_slice($danhMucSanPham, 0, 4) as $sanPham) theSanPham($sanPham); ?></div>
@@ -55,24 +56,43 @@
             <h2 id="khoanh-khac" data-home-reveal>Những khoảnh khắc nhỏ, niềm vui lớn</h2>
             <div class="home-photo-grid">
                 <figure data-home-reveal>
-                    <img src="tainguyen/images/trang-chu/pawnest-ga1.webp" width="800" height="1000" loading="lazy" alt="Hai bàn tay dùng khăn lau bộ lông ẩm của chú chó nhỏ">
+                    <img src="tainguyen/images/trang-chu/pawnest-ga1.webp" width="800" height="1000" decoding="async" alt="Hai bàn tay dùng khăn lau bộ lông ẩm của chú chó nhỏ">
                     <figcaption>Lau khô sau khi tắm</figcaption>
                 </figure>
                 <figure data-home-reveal>
-                    <img src="tainguyen/images/trang-chu/pawnest-ga2.webp" width="840" height="560" loading="lazy" alt="Một chú mèo mướp được chải lông bằng bàn chải vàng">
+                    <img src="tainguyen/images/trang-chu/pawnest-ga2.webp" width="840" height="560" decoding="async" alt="Một chú mèo mướp được chải lông bằng bàn chải vàng">
                     <figcaption>Chải lông cho mèo</figcaption>
                 </figure>
                 <figure data-home-reveal>
-                    <img src="tainguyen/images/trang-chu/pawnest-ga3.webp" width="840" height="560" loading="lazy" alt="Chú chó lạp xưởng đang ngậm và kéo món đồ chơi dây thừng">
+                    <img src="tainguyen/images/trang-chu/pawnest-ga3.webp" width="840" height="560" decoding="async" alt="Chú chó lạp xưởng đang ngậm và kéo món đồ chơi dây thừng">
                     <figcaption>Giờ chơi ở nhà</figcaption>
                 </figure>
             </div>
         </div>
     </section>
 
+    <section class="container home-preparation" aria-labelledby="home-preparation-title">
+        <h2 id="home-preparation-title">Chuẩn bị cho buổi hẹn</h2>
+        <div>
+            <p><strong>Chọn dịch vụ và địa điểm</strong> Xem bảng giá, loại phòng và chi nhánh có dịch vụ bạn cần.</p>
+            <p><strong>Kiểm tra chỗ trước khi đặt</strong> Chọn thú cưng và thời gian để PawNest kiểm tra khung giờ hoặc phòng phù hợp.</p>
+            <p><strong>Theo dõi trong tài khoản</strong> Xem thông tin lịch, tình trạng đặt cọc và tiến độ chăm sóc.</p>
+        </div>
+    </section>
+
     <div class="container home-local-links">
-        <section><h2>Chi nhánh</h2><a class="link" href="<?= h(url('chi-nhanh')) ?>">Xem các chi nhánh</a></section>
-        <section><h2>Quyên góp</h2><a class="link" href="<?= h(url('quyen-gop')) ?>">Xem chương trình hỗ trợ chó mèo</a></section>
+        <section class="home-local-card">
+            <a href="<?= h(url('chi-nhanh')) ?>">
+                <img src="tainguyen/images/trang-chu/meo-con-tren-tru-leo-7330190.webp" alt="" width="1200" height="800" loading="lazy">
+                <div><h2>Chi nhánh PawNest</h2><p>Tìm địa chỉ và thông tin liên hệ của cơ sở gần bạn.</p><span class="link">Xem các chi nhánh <?= icon('arrow') ?></span></div>
+            </a>
+        </section>
+        <section class="home-local-card">
+            <a href="<?= h(url('quyen-gop')) ?>">
+                <img src="<?= h(anh('rescue.jpg')) ?>" alt="" loading="lazy">
+                <div><h2>Quyên góp</h2><p>Tìm hiểu chương trình hỗ trợ chó mèo cần được chăm sóc.</p><span class="link">Xem chương trình <?= icon('arrow') ?></span></div>
+            </a>
+        </section>
     </div>
 
     <section class="container home-reading" aria-labelledby="goc-cham-soc">

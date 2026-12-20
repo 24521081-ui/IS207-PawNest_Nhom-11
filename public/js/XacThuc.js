@@ -293,7 +293,12 @@ function searchResults(query) {
     const catalogFilters = ['cho', 'meo'].includes(species) ? { q: term, 'thu-cung': species } : { q: term };
     catalogLink.hidden = list.length === 0;
     catalogLink.href = P.url('san-pham', catalogFilters);
-    P.mount('#search-results', list.map(p => `<a class="search-result" href="${P.url('chi-tiet-san-pham', { id: p.id })}">${p.image ? `<img src="${esc(p.image)}" alt="">` : ''}<div><b>${esc(p.name)}</b>Từ ${money(p.price)}</div></a>`).join(''));
+    P.mount('#search-results', list.map(product => {
+        const exact = product.variantImage ?? product.image;
+        const image = exact ?? product.fallbackImage;
+        const label = image && !exact ? '<small>Ảnh minh họa</small>' : '';
+        return `<a class="search-result" href="${P.url('chi-tiet-san-pham', { id: product.id })}">${image ? `<img src="${esc(image)}" alt="">` : ''}<div><b>${esc(product.name)}</b>Từ ${money(product.price)}${label}</div></a>`;
+    }).join(''));
 }
 const authPage = $('#auth-page');
 if (source.authReturn) {

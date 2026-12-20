@@ -24,12 +24,14 @@ let bookingBusy = false, bookingReady = false, bookingStep = 1;
 let bookingFlow = 0;
 let bookingBootstrapBusy = false;
 const bookingModeQuery = bookingQuery.get('dich-vu');
+let branchFromService = freshMode ? bookingQuery.get('cn') : null;
+let groomingFromService = bookingModeQuery === 'spa' ? bookingQuery.get('goi') : null;
 if (bookingModes.includes(bookingModeQuery)) booking.hinh_thuc = bookingModeQuery;
 
 function bookingLoginURL() {
     const params = {next:'dat-lich'};
     const query = new URLSearchParams(location.search);
-    for (const key of ['dich-vu','ban-nhap','yeu-cau','tiep-tuc']) {
+    for (const key of ['dich-vu','ban-nhap','yeu-cau','tiep-tuc','cn','goi']) {
         if (query.has(key)) params[key] = query.get(key);
     }
     return P.url('dang-nhap', params);
@@ -97,9 +99,15 @@ async function loadBookingBranches() {
         if (revision !== bookingRevision) return;
         bookingBranches = data.Chi_Nhanh;
         if (!bookingBranches.some(cn => cn.Ma_CN === booking.ma_cn)) booking.ma_cn = null;
+        if (branchFromService && !booking.ma_cn && bookingBranches.some(cn => cn.Ma_CN === branchFromService)) {
+            booking.ma_cn = branchFromService;
+        }
+        const unavailableBranch = branchFromService && !booking.ma_cn;
+        branchFromService = null;
         bookingReady = true;
         $('#booking-status').textContent = [bookingBranches.length ? '' : 'Chưa có chi nhánh cung cấp dịch vụ phù hợp cho tất cả thú cưng đã chọn.',
-            ...data.Can_Bo_Sung.map(item => item.Ly_Do)].join(' ');
+            unavailableBranch && bookingBranches.length ? 'Chi nhánh trong liên kết chưa phù hợp. Vui lòng chọn chi nhánh khác.' : '',
+            ...data.Can_Bo_Sung.map(item => item.Ly_Do)].filter(Boolean).join(' ');
         P.draft();
     } catch (error) {
         if (revision !== bookingRevision) return;
@@ -330,7 +338,19 @@ async function loadGroomingCatalog(context) {
         if(revision!==groomingRevision)return;
         groomingCatalog=data;
         groomingSelections=Object.assign(Object.create(null),Object.fromEntries(context.Thu_Cung.map(p=>[p.Ma_TC,(groomingSelections[p.Ma_TC]||[]).filter(id=>data.some(d=>d.Ma_DV===id&&compatibleGrooming(d,p)))])));
-        document.querySelector('#grooming-catalog-status').textContent=data.length?'':'Chưa có dịch vụ phù hợp.';
+        let catalogMessage = data.length ? '' : 'Chưa có dịch vụ phù hợp.';
+        if (groomingFromService) {
+            const service = data.find(item => item.Ma_DV === groomingFromService);
+            const eligiblePets = service ? context.Thu_Cung.filter(pet => compatibleGrooming(service, pet)) : [];
+            for (const pet of eligiblePets) {
+                groomingSelections[pet.Ma_TC] = [...new Set([...groomingSelections[pet.Ma_TC], service.Ma_DV])];
+            }
+            catalogMessage = eligiblePets.length
+                ? 'Đã chọn ' + service.Ten_DV + ' cho các bé phù hợp. Bạn có thể chỉnh trước khi lấy báo giá.'
+                : 'Dịch vụ trong liên kết chưa phù hợp với lựa chọn này. Vui lòng chọn dịch vụ khác.';
+            groomingFromService = null;
+        }
+        document.querySelector('#grooming-catalog-status').textContent = catalogMessage;
     } catch(error) {
         if(revision!==groomingRevision)return;
         groomingCatalog=[];

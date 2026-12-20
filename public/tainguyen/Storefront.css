@@ -1,4 +1,5 @@
 /* Public storefront and VT01. Staff layouts use their own stylesheets. */
+@import url('StorefrontEditorial.css');
 .storefront {
     --store-primary: #003459;
     --store-ink: #27364b;
@@ -34,7 +35,7 @@
 .storefront .btn:not(.sm), .storefront .iconbtn { min-height: 44px; }
 .storefront .field :is(input:not([type=checkbox],[type=radio],[type=file]), select, textarea) { border-radius: 8px; }
 .storefront .panel { border-color: var(--store-border); border-radius: var(--store-radius); }
-.storefront #footer .footer { background: var(--store-soft); }
+.storefront #footer .footer { background: #f5f8fa url('images/logo/chan-trang-cho-meo.svg') repeat center top; }
 .storefront .footer h4 { text-transform: none; }
 .storefront .store-mobile-booking { display: none; }
 .storefront #header .header-inner { min-width: 0; }
@@ -224,7 +225,7 @@
 }
 
 .storefront .customer-page { --customer-paper: var(--store-surface); --customer-ink: var(--store-ink); --customer-sky: var(--store-tint); --customer-cream: var(--store-surface); background: var(--store-surface); }
-.storefront .customer-page #footer .footer { background: var(--store-soft); }
+
 .storefront .booking-prototype #booking-pets .booking-pet-card { display: grid; grid-template-columns: minmax(0,1fr) 44px; align-items: center; }
 .storefront .booking-prototype #booking-pets .booking-pet-card label { grid-column: 1; }
 .storefront .booking-prototype #booking-pets .booking-pet-card [data-edit-booking-pet] { grid-column: 2; grid-row: 1; justify-self: end; }

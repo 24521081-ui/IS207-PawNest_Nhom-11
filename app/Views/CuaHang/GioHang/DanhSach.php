@@ -17,7 +17,7 @@
     <div class="cart-item">
         <input type="checkbox" data-select>
         <a data-product-link><img alt=""></a>
-        <div class="info"><h3><a data-product-link data-product-name></a></h3><p class="hint" style="margin:0 0 8px" data-variant></p><p class="hint" role="status" data-cart-stock></p><span class="price" data-price></span></div>
+        <div class="info"><h3><a data-product-link data-product-name></a></h3><p class="hint" style="margin:0 0 8px" data-variant></p><small class="hint" data-cart-image-credit hidden>Ảnh minh họa</small><p class="hint" role="status" data-cart-stock></p><span class="price" data-price></span></div>
         <div class="qty"><button type="button" aria-label="Giảm số lượng" data-qty="-1">−</button><span data-quantity></span><button type="button" aria-label="Tăng số lượng" data-qty="1">+</button></div>
         <button class="iconbtn" type="button" aria-label="Xóa sản phẩm" data-remove><?= icon('trash') ?></button>
     </div>

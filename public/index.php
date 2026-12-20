@@ -269,8 +269,12 @@ function anhDanhMuc(?string $path): ?string {
     return is_file(__DIR__ . '/' . $path) ? $path : null;
 }
 function ganAnhDanhMuc(array $product): array {
+    static $illustrations = null;
+    $illustrations ??= require THU_MUC_VIEWS . '/CuaHang/SanPham/AnhMinhHoa.php';
+    $illustration = $illustrations[$product['id']] ?? null;
+    $product['fallbackImage'] = $illustration && $illustration[0] === $product['name'] ? anhDanhMuc($illustration[1]) : null;
     $product['image'] = anhDanhMuc($product['image']);
-    $product['illustrative'] = false;
+    $product['variantImage'] = anhDanhMuc($product['variantImage'] ?? null);
     return $product;
 }
 function icon(string $name): string {
@@ -282,18 +286,20 @@ function theSanPham(array $p, array $variants = []): void { ?>
     <?php
     $laDanhMuc = isset($p['category']);
     $variantImages = array_values(array_unique(array_filter(array_map(static fn(array $variant) => anhDanhMuc($variant['image'] ?? null), $variants))));
-    $image = $laDanhMuc ? ($p['image'] ?? $variantImages[0] ?? null) : anh($p['img']);
+    $image = $laDanhMuc ? ($variantImages[0] ?? $p['variantImage'] ?? $p['image'] ?? $p['fallbackImage']) : anh($p['img']);
+    $illustrative = $laDanhMuc && $image !== null && $image === $p['fallbackImage'];
     $secondary = array_values(array_diff($variantImages, [$image]))[0] ?? null;
     ?>
     <div class="product-image">
         <a class="product-image-link" href="<?= h(url('chi-tiet-san-pham', ['id'=>$p['id']])) ?>" aria-label="<?= h($p['name']) ?>">
             <?php if ($image !== null): ?>
-                <img class="product-primary" src="<?= h($image) ?>" alt="<?= h($p['name']) ?>" loading="lazy">
+                <img class="product-primary" src="<?= h($image) ?>" alt="<?= h(($illustrative ? 'Ảnh minh họa · ' : '') . $p['name']) ?>" loading="lazy">
                 <?php if ($secondary !== null): ?><img class="product-secondary" src="<?= h($secondary) ?>" alt="" loading="lazy"><?php endif; ?>
             <?php else: ?>
                 <span class="product-image-empty"><?= icon('paw') ?><span>Chưa có ảnh</span></span>
             <?php endif; ?>
         </a>
+        <?php if ($illustrative): ?><span class="product-photo-credit">Ảnh minh họa</span><?php endif; ?>
         <a class="quick"<?= $laDanhMuc ? ' data-quick-product="' . h($p['id']) . '"' : '' ?> aria-label="<?= h(($laDanhMuc ? 'Thêm nhanh ' : 'Chọn phân loại và chi nhánh cho ') . $p['name']) ?>" href="<?= h(url('chi-tiet-san-pham', ['id'=>$p['id']])) ?>"><?= icon('plus') ?></a>
     </div>
     <div class="brand"><?= h($p['category'] ?? $p['brand']) ?></div>
@@ -449,6 +455,10 @@ $thamSoQuayLai = static function (string $trangDich) use ($danhSachTrang, $branc
         $loai = thamSo('dich-vu');
         $params = ['next' => 'dat-lich'];
         if (in_array($loai, ['spa', 'luu-tru', 'ket-hop'], true)) $params['dich-vu'] = $loai;
+        foreach (['cn', 'goi'] as $key) {
+            $value = thamSo($key);
+            if (preg_match('/^[a-z0-9-]{1,20}$/iD', $value)) $params[$key] = $value;
+        }
         $resume = thamSo('tiep-tuc');
         if (preg_match('/^[a-z0-9-]{1,20}$/iD', $resume)) $params['tiep-tuc'] = $resume;
         $request = thamSo('yeu-cau');
@@ -759,6 +769,13 @@ if ($laDanhMucDichVu || $laChiTietThat || $laTrangMuaHang) {
             $bienTheSanPham = docSkuTheoChiNhanh(database(), $idSanPham)[$idSanPham] ?? [];
         } else {
             $bienTheGioHang = docSkuTheoChiNhanh(database());
+            foreach ($bienTheGioHang as &$cacBienTheGio) {
+                foreach ($cacBienTheGio as &$bienTheGio) {
+                    $bienTheGio['image'] = anhDanhMuc($bienTheGio['image']);
+                }
+                unset($bienTheGio);
+            }
+            unset($cacBienTheGio);
         }
     } catch (PDOException | LoiTonKho $e) {
         http_response_code(503);

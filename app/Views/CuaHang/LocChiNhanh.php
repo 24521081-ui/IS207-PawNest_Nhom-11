@@ -8,7 +8,16 @@
             <?php endforeach; ?>
         </select>
     </label>
-    <div><button class="btn outline sm" type="submit">Lọc theo chi nhánh</button></div>
+    <?php if ($catalogRoute === 'dich-vu'): ?>
+        <label class="field">Loài
+            <select name="loai-thu">
+                <option value="">Tất cả</option>
+                <option value="cho"<?= $loaiDichVu === 'Chó' ? ' selected' : '' ?>>Chó</option>
+                <option value="meo"<?= $loaiDichVu === 'Mèo' ? ' selected' : '' ?>>Mèo</option>
+            </select>
+        </label>
+    <?php endif; ?>
+    <div><button class="btn outline sm" type="submit">Lọc <?= $catalogRoute === 'dich-vu' ? 'dịch vụ' : 'theo chi nhánh' ?></button></div>
 </form>
 <?php if ($danhMucDichVu === null): ?>
     <?php if (http_response_code() === 404): ?>

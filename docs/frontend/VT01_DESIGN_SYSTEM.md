@@ -1,3 +1,9 @@
+## Bổ sung cho đợt khôi phục UI
+
+- Ảnh catalog vuông 1:1, nền trắng và giữ nguyên tỷ lệ nội dung. Nhãn Ảnh minh họa dùng khi thiếu ảnh đúng sản phẩm hoặc phân loại. Xem ảnh thu nhỏ và hover chỉ thay ảnh đang xem. Đổi phân loại cập nhật ảnh, giá và tồn từ nguồn hiện hành.
+- Chọn phân loại, chọn chi nhánh rồi số lượng. Dùng select cho chi nhánh mua hàng với tồn từng nơi, thông báo đang tải, lỗi hoặc hết hàng ngay cạnh trường. Khu tìm chi nhánh dùng select và bản đồ minh họa riêng.
+- Banner dịch vụ có ảnh và CTA rõ. Khối bảng giá, quy trình và phần hỏi đáp nhìn được độc lập trên màn 320 px. Giữ họa tiết chân trang nguyên bản và dùng màu navy cho tương tác chính.
+
 # PawNest · Design System VT01
 
 Nền triển khai: merge/test@2c1a862. Layout nạp Storefront.css chỉ ở KhungCuaHang.php. Dùng lớp storefront trên body. Admin có layout và stylesheet riêng. Khung UI giữ Be Vietnam Pro, Arial rồi sans-serif, thân bài 15px với line-height 1.55.
