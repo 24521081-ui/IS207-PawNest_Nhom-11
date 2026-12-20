@@ -12,26 +12,25 @@
 <p style="margin-top:16px">Chăm sóc, lưu trú và đồ dùng cho chó mèo.</p>
 </div>
 <div>
-<h4>KHÁM PHÁ PAWNEST</h4>
+<h4>Khám phá PawNest</h4>
 <a href="index.php?trang=san-pham&amp;thu-cung=cho">Sản phẩm cho chó</a>
 <a href="index.php?trang=san-pham&amp;thu-cung=meo">Sản phẩm cho mèo</a>
 <a href="index.php?trang=dich-vu">Tắm và chăm sóc lông</a>
 <a href="index.php?trang=luu-tru">Lưu trú thú cưng</a>
 </div>
 <div>
-<h4>TÀI KHOẢN</h4>
+<h4>Tài khoản</h4>
 <a href="index.php?trang=tai-khoan-don-hang">Đơn hàng của bạn</a>
 <a href="index.php?trang=tai-khoan-lich-dat">Lịch đặt của bạn</a>
 </div>
 <div>
-<h4>LIÊN HỆ</h4>
+<h4>Liên hệ</h4>
 <a href="index.php?trang=chi-nhanh">Xem các chi nhánh</a>
 <a href="index.php?trang=quyen-gop">Quyên góp</a>
 </div>
 </div>
 <div class="footer-bottom">
-<span>© 2026 PawNest. Bản demo giao diện · Không giao dịch thật.</span>
-<button onclick="resetDemo()" class="link">Đặt lại dữ liệu mẫu</button>
+<span>© 2026 PawNest</span>
 </div>
 </div>
 </div>

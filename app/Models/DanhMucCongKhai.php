@@ -25,7 +25,7 @@ function docChiNhanhCongKhai(PDO $db): array
 function docSkuTheoChiNhanh(PDO $db, ?string $productId = null): array
 {
     $truyVan = $db->prepare("
-        SELECT s.Ma_SP product, s.Ma_SKU id, s.Ten_Phan_Loai name, s.Gia_Ban price
+        SELECT s.Ma_SP product, s.Ma_SKU id, s.Ten_Phan_Loai name, s.Gia_Ban price, s.Duong_Dan_Anh image
         FROM Phien_Ban_SP s
         JOIN San_Pham p ON p.Ma_SP = s.Ma_SP
         WHERE s.Trang_Thai = 'Hoạt Động'
@@ -47,7 +47,7 @@ function docSkuTheoChiNhanh(PDO $db, ?string $productId = null): array
     $cacBienThe = [];
     foreach ($cacDong as $dong) {
         $cacBienThe[$dong['product']][] = ['id'=>$dong['id'], 'name'=>$dong['name'], 'price'=>$dong['price'],
-            'stock'=>$tonTheoSku[$dong['id']] ?? []];
+            'stock'=>$tonTheoSku[$dong['id']] ?? [], 'image'=>$dong['image']];
     }
     return $cacBienThe;
 }
@@ -83,7 +83,7 @@ function docLuuTruCongKhai(PDO $db, ?string $branch): array
     $cacPhong = [];
     foreach ($truyVan->fetchAll() as $dong) {
         $cacPhong[$dong['id']] ??= [
-            'name'=>$dong['name'], 'description'=>$dong['description'], 'species'=>$dong['species'],
+            'id'=>$dong['id'], 'name'=>$dong['name'], 'description'=>$dong['description'], 'species'=>$dong['species'],
             'capacity'=>$dong['capacity'], 'weight'=>$dong['weight'], 'packages'=>[],
         ];
         if ($dong['hours'] !== null) {

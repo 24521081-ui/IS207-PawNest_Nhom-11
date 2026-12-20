@@ -7,31 +7,47 @@
                 <h1 id="loi-chao">Ngôi nhà nhỏ, yêu thương lớn.</h1>
                 <p>Dịch vụ grooming, lưu trú và đồ dùng cho chó mèo.</p>
                 <a class="btn" href="<?= h(url('dat-lich')) ?>">Đặt lịch dịch vụ</a>
+                <?php if (getenv('PAWNEST_HOLIDAY_UI') === '1'): ?><small class="home-seasonal">Chúc bạn và các bé một mùa Giáng sinh ấm áp</small><?php endif; ?>
             </div>
         </div>
-    </section>
-
-    <section class="container home-about" aria-labelledby="gioi-thieu" data-home-reveal>
-        <h2 id="gioi-thieu">Chăm sóc chó mèo cùng PawNest</h2>
-        <p>Đặt lịch tắm tỉa cho bé, tìm chỗ gửi khi bạn đi xa hoặc chọn thêm đồ dùng cho bữa ăn, giờ chơi và giấc ngủ hằng ngày.</p>
     </section>
 
     <section class="container home-services" aria-labelledby="dich-vu">
         <h2 id="dich-vu">Dịch vụ dành cho thú cưng</h2>
         <div class="home-service-pair">
             <article data-home-reveal>
+                <a class="home-service-link" href="<?= h(url('dich-vu')) ?>">
                 <img src="tainguyen/images/trang-chu/pawnest-dv1.webp" width="1080" height="720" loading="lazy" alt="Người thợ cắt tỉa lông quanh mặt một chú chó Yorkshire">
-                <h3>Grooming</h3>
+                <h3>Spa &amp; Grooming</h3>
                 <p>Từ tắm, vệ sinh và sấy đến chải, cắt tỉa lông, hãy chọn cách chăm sóc phù hợp cho chó mèo nhà bạn.</p>
-                <a class="link" href="<?= h(url('dich-vu')) ?>">Xem dịch vụ grooming</a>
+                <span class="link">Xem Grooming</span>
+                </a>
             </article>
             <article data-home-reveal>
+                <a class="home-service-link" href="<?= h(url('luu-tru')) ?>">
                 <img src="tainguyen/images/trang-chu/meo-con-tren-tru-leo-7330190.webp" width="1200" height="800" loading="lazy" alt="Hai chú mèo con nghỉ trên hai bệ của trụ leo">
-                <h3>Lưu trú</h3>
+                <h3>Pet Hotel – Lưu trú</h3>
                 <p>Tìm hiểu các loại phòng nghỉ cho thú cưng và chọn ngày đến, ngày về cho kỳ lưu trú.</p>
-                <a class="link" href="<?= h(url('luu-tru')) ?>">Xem dịch vụ lưu trú</a>
+                <span class="link">Xem Lưu trú</span>
+                </a>
             </article>
         </div>
+    </section>
+
+    <section class="container home-shop" aria-labelledby="home-shop-title">
+        <h2 id="home-shop-title">Đồ dùng cho chó mèo</h2>
+        <div class="button-row">
+            <a class="btn outline" href="<?= h(url('san-pham', ['thu-cung' => 'cho'])) ?>">Cho chó</a>
+            <a class="btn outline" href="<?= h(url('san-pham', ['thu-cung' => 'meo'])) ?>">Cho mèo</a>
+        </div>
+        <?php if (!empty($danhMucSanPham)): ?>
+            <div class="product-grid"><?php foreach (array_slice($danhMucSanPham, 0, 4) as $sanPham) theSanPham($sanPham); ?></div>
+        <?php endif; ?>
+    </section>
+
+    <section class="container home-about" aria-labelledby="gioi-thieu" data-home-reveal>
+        <h2 id="gioi-thieu">Chăm sóc chó mèo cùng PawNest</h2>
+        <p>Đặt lịch tắm tỉa cho bé, tìm chỗ gửi khi bạn đi xa hoặc chọn thêm đồ dùng cho bữa ăn, giờ chơi và giấc ngủ hằng ngày.</p>
     </section>
 
     <section class="home-gallery" aria-labelledby="khoanh-khac">
@@ -54,48 +70,9 @@
         </div>
     </section>
 
-    <?php
-    $danhGiaDemo = [
-        ['Mít', 'mit', 'Cắt tỉa lông', 'Mình chỉ nhờ tỉa bớt lông che mắt thôi. Lúc đón Mít thấy mặt gọn hẳn, cái đuôi xù vẫn còn nguyên.'],
-        ['Lu', 'lu', 'Tắm và sấy', 'Lu về nhà thơm nhẹ, mình thích vậy. Chỗ lông sau tai mọi khi hay rối, lần này vuốt qua thấy mềm hơn.'],
-        ['Tít', 'tit', 'Lưu trú', 'Đêm đầu gửi Tít mình hơi lo. Tối nhắn hỏi thì biết nó đã ăn được nửa chén, vậy là mình yên tâm hơn.'],
-        ['Mi', 'mi', 'Cắt móng', 'Ở nhà cứ thấy kềm là Mi chui xuống gầm giường. Lần này cắt xong cả bốn chân, mình cũng hơi bất ngờ.'],
-        ['Bơ', 'bo', 'Chải lông', 'Mấy hôm nay Bơ rụng lông nhiều lắm. Chải xong về ôm nó một lúc mà áo đen của mình đỡ dính lông hẳn.'],
-        ['Mun', 'mun', 'Lưu trú', 'Mun gặp chỗ lạ là kiếm góc trốn liền. Lúc đón nghe nói tới tối nó mới chịu ra ăn, đúng tính ở nhà luôn.'],
-    ];
-    ?>
-    <section class="home-testimonials" aria-labelledby="phan-hoi-khach-hang">
-        <div class="container" data-home-reveal>
-            <h2 id="phan-hoi-khach-hang">Mẫu đánh giá dịch vụ PawNest</h2>
-            <div class="home-testimonial-list">
-                <?php foreach ($danhGiaDemo as [$tenBe, $anhBe, $dichVu, $nhanXet]): ?>
-                    <figure class="home-testimonial">
-                        <blockquote>“<?= h($nhanXet) ?>”</blockquote>
-                        <figcaption>
-                            <img src="tainguyen/images/trang-chu/danh-gia-<?= h($anhBe) ?>.jpg" width="52" height="52" loading="lazy" alt="">
-                            <span><strong><?= h($tenBe) ?></strong><small><?= h($dichVu) ?></small></span>
-                        </figcaption>
-                    </figure>
-                <?php endforeach; ?>
-            </div>
-        </div>
-    </section>
-
-    <div class="home-directory">
-        <div class="container home-directory-inner">
-            <section aria-labelledby="cua-hang" data-home-reveal>
-                <h2 id="cua-hang">Những món đồ dành cho bé</h2>
-                <div class="button-row">
-                    <a class="btn outline" href="<?= h(url('san-pham', ['thu-cung' => 'cho'])) ?>">Cho chó</a>
-                    <a class="btn outline" href="<?= h(url('san-pham', ['thu-cung' => 'meo'])) ?>">Cho mèo</a>
-                </div>
-            </section>
-            <section aria-labelledby="chi-nhanh" data-home-reveal>
-                <h2 id="chi-nhanh">Ghé thăm PawNest</h2>
-                <p>Tìm hiểu các chi nhánh và chọn địa điểm phù hợp với bạn.</p>
-                <a class="link" href="<?= h(url('chi-nhanh')) ?>">Xem các chi nhánh</a>
-            </section>
-        </div>
+    <div class="container home-local-links">
+        <section><h2>Chi nhánh</h2><a class="link" href="<?= h(url('chi-nhanh')) ?>">Xem các chi nhánh</a></section>
+        <section><h2>Quyên góp</h2><a class="link" href="<?= h(url('quyen-gop')) ?>">Xem chương trình hỗ trợ chó mèo</a></section>
     </div>
 
     <section class="container home-reading" aria-labelledby="goc-cham-soc">

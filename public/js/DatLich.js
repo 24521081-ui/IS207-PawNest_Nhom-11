@@ -11,7 +11,8 @@ let stayAccepted=false,stayPending=null,stayResult=null,staySubmitting=false;
 let bookingSelectionTimer=null,bookingQuoteTimer=null,stayAvailabilityTimer=null;
 let savedRoomGroups=[],roomEditor=null,groomingSlots=[],groomingSlotRevision=0;
 let bookingActiveBranches=[],combinedSlots=[],combinedSlotRevision=0,combinedStart='';
-let stayDatesChanged=false,bookingDayRevision=0,bookingDayCache=new Map(),bookingDayLastCheck=0;
+let stayDatesChanged = false;
+const bookingDayCache = new Map();
 let activeHold=null,holdBusy=false,holdReceivedAt=0,rebookRequested=false;
 const bookingQuery = new URLSearchParams(location.search);
 const freshMode = bookingQuery.has('dich-vu');
@@ -76,7 +77,7 @@ function renderBooking() {
     $('#booking-branches').setAttribute('aria-busy',String(bookingBusy));
     $('#booking-branch-placeholder').hidden=bookingReady||!!bookingBranches.length;
     $('#booking-branch-placeholder').textContent=bookingBusy?'Đang tìm chi nhánh phù hợp…':'Chọn thú cưng và hình thức đặt lịch.';
-    P.mount('#booking-pets',state.pets.length?state.pets.map(p=>`<article class="choice booking-pet-card ${booking.ma_thu_cung.includes(p.id)?'active':''} ${validBookingWeight(p)?'':'is-unavailable'}"><label><img src="${esc(P.img(p.img))}" alt="${esc(p.name)}"><span><b>${esc(p.name)}</b><small>${esc(p.species)}${validBookingWeight(p)?` · ${esc(Number(p.weight))} kg`:'<span class="booking-weight-error">Chưa cập nhật cân nặng</span>'}</small></span><input type="checkbox" data-booking-pet="${esc(p.id)}" ${booking.ma_thu_cung.includes(p.id)?'checked':''} ${validBookingWeight(p)?'':'disabled'}></label><button type="button" class="link" data-edit-booking-pet="${esc(p.id)}">Chỉnh sửa</button></article>`).join(''):'<p>Chưa có thú cưng.</p>');
+    P.mount('#booking-pets',state.pets.length?state.pets.map(p=>`<article class="choice booking-pet-card ${booking.ma_thu_cung.includes(p.id)?'active':''} ${validBookingWeight(p)?'':'is-unavailable'}"><label><img src="${esc(P.img(p.img))}" alt="${esc(p.name)}"><span><b>${esc(p.name)}</b><small>${esc(p.species)}${validBookingWeight(p)?` · ${esc(Number(p.weight))} kg`:'<span class="booking-weight-error">Chưa cập nhật cân nặng</span>'}</small></span><input type="checkbox" data-booking-pet="${esc(p.id)}" ${booking.ma_thu_cung.includes(p.id)?'checked':''} ${validBookingWeight(p)?'':'disabled'}></label><button type="button" class="link" data-edit-booking-pet="${esc(p.id)}" aria-label="Chỉnh sửa thú cưng" title="Chỉnh sửa thú cưng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m4 20 4-.8L20 7l-3-3L5 16zM14 7l3 3"/></svg></button></article>`).join(''):'<p>Chưa có thú cưng.</p>');
     document.querySelectorAll('#booking-types input').forEach(input=>input.checked=input.value===booking.hinh_thuc);
     P.mount('#booking-branches',bookingBranches.map(cn=>`<button type="button" class="choice ${booking.ma_cn===cn.Ma_CN?'active':''}" data-booking-branch="${esc(cn.Ma_CN)}" aria-pressed="${booking.ma_cn===cn.Ma_CN}"><b>${esc(cn.Ten_CN.replace(/\bDemo\b/gi,'').trim())}</b><span>${esc([/demo/i.test(cn.Dia_Chi??'')?null:cn.Dia_Chi,cn.Phuong_Xa,cn.Tinh_Thanh].filter(Boolean).join(', '))}</span></button>`).join(''));
     $('#booking-context').hidden=true;
@@ -489,8 +490,11 @@ function renderStay(){
     const editor=$('#stay-room-editor');$('#stay-room-stage').append(editor);
     P.mount('#stay-allocation-progress',`<div class="booking-progress-heading"><b>${used.size}/${stayContext.Thu_Cung.length} bé đã có phòng</b><span>${Math.round(100*used.size/stayContext.Thu_Cung.length)}%</span></div><progress value="${used.size}" max="${stayContext.Thu_Cung.length}"></progress><div class="booking-pet-allocations">${stayContext.Thu_Cung.map(p=>{const g=stayGroups.find(g=>g.Ma_TC.includes(p.Ma_TC));return `<div class="${g?'is-allocated':''}"><b>${esc(p.Ten_TC)}</b><small>${g?esc(stayTypes.find(t=>t.Ma_Loai_Phong===g.Ma_Loai_Phong)?.Ten_Loai_Phong??'Phòng đã chọn'):'Chưa có phòng'}</small></div>`;}).join('')}</div>`);
     P.mount('#stay-types',stayTypes.map(t=>{
-        const fits=missing.some(p=>t.Thu_Cung_Phu_Hop.includes(p.Ma_TC)),free=Math.max(0,t.So_Phong_Kha_Dung-stayGroups.filter(g=>g.Ma_Loai_Phong===t.Ma_Loai_Phong).length),open=roomEditor?.type===t.Ma_Loai_Phong;
-        return `<article class="room-type-card ${open?'is-selected':''}" ${roomEditor&&!open?'hidden':''}><div class="booking-room-card-main"><img src="tainguyen/images/rooms/room.jpg" alt="Không gian phòng lưu trú"><div><h3>${esc(t.Ten_Loai_Phong)}</h3><p>Tối đa ${esc(t.Suc_Chua_Toi_Da)} bé${t.Can_Nang_Toi_Da_Kg!==null?` · Mỗi bé ≤ ${esc(t.Can_Nang_Toi_Da_Kg)} kg`:''}</p><small class="${free&&fits?'booking-available':'booking-unavailable'}">${free?`${free} phòng trống`:'Hết phòng'}${!fits?' · Không phù hợp với bé chưa có phòng':''}</small></div><div class="booking-room-card-price"><strong>${t.Gia_Du_Kien.Ket_Qua==='PRICED'?esc(formatBookingMoney(t.Gia_Du_Kien.Thanh_Tien)):'Chưa có giá'}</strong><small>1 phòng · toàn bộ kỳ lưu trú</small><button type="button" class="btn" data-stay-add="${esc(t.Ma_Loai_Phong)}" ${stayBusy||!free||!fits||t.Gia_Du_Kien.Ket_Qua!=='PRICED'?'disabled':''}>Chọn phòng</button></div></div><div data-room-editor-mount="${esc(t.Ma_Loai_Phong)}"></div></article>`;
+        const fits = missing.some(p => t.Thu_Cung_Phu_Hop.includes(p.Ma_TC));
+        const free = Math.max(0, t.So_Phong_Kha_Dung - stayGroups.filter(g => g.Ma_Loai_Phong === t.Ma_Loai_Phong).length);
+        const availability = free > 0 ? 'Còn ' + free + ' phòng' : t.So_Phong_Chua_Xac_Minh > 0 ? 'Chưa xác minh được phòng trống' : 'Hết phòng';
+        const open = roomEditor?.type === t.Ma_Loai_Phong;
+        return `<article class="room-type-card ${open?'is-selected':''}" ${roomEditor&&!open?'hidden':''}><div class="booking-room-card-main"><span class="booking-room-symbol" aria-hidden="true">${icon("home")}</span><div><h3>${esc(t.Ten_Loai_Phong)}</h3><p>Tối đa ${esc(t.Suc_Chua_Toi_Da)} bé${t.Can_Nang_Toi_Da_Kg!==null?` · Mỗi bé ≤ ${esc(t.Can_Nang_Toi_Da_Kg)} kg`:''}</p><small class="${free&&fits?'booking-available':'booking-unavailable'}">${availability}${!fits?' · Không phù hợp với bé chưa có phòng':''}</small></div><div class="booking-room-card-price"><strong>${t.Gia_Du_Kien.Ket_Qua==='PRICED'?esc(formatBookingMoney(t.Gia_Du_Kien.Thanh_Tien)):'Chưa có giá'}</strong><small>1 phòng · toàn bộ kỳ lưu trú</small><button type="button" class="btn" data-stay-add="${esc(t.Ma_Loai_Phong)}" ${stayBusy||!free||!fits||t.Gia_Du_Kien.Ket_Qua!=='PRICED'?'disabled':''}>Chọn phòng</button></div></div><div data-room-editor-mount="${esc(t.Ma_Loai_Phong)}"></div></article>`;
     }).join(''));
     if(roomEditor)document.querySelector('[data-room-editor-mount="'+roomEditor.type+'"]')?.append(editor);
     const groupsByType=new Map();stayGroups.forEach((g,index)=>{const list=groupsByType.get(g.Ma_Loai_Phong)??[];list.push({g,index});groupsByType.set(g.Ma_Loai_Phong,list);});
@@ -700,6 +704,7 @@ async function loadGroomingSlots(){
         const body={ma_thu_cung:groomingContext.Thu_Cung.map(p=>p.Ma_TC),ma_cn:groomingBranch,hinh_thuc:'spa',ngay:day,lua_chon:groomingContext.Thu_Cung.map(p=>({ma_tc:p.Ma_TC,ma_dv:[...groomingSelections[p.Ma_TC]]}))};
         const {data}=await P.api('api/dat-lich.php?action=khung-gio-grooming',{method:'POST',body});if(revision!==groomingSlotRevision)return;
         groomingSlots=data.Khung_Gio;
+        saveCalendarCheck(false, day, data);
         $('#grooming-slots').hidden=!manualGrooming();
         const feasible=groomingSlots.filter(s=>s.Ket_Qua==='FEASIBLE');
         $('#grooming-slots-status').textContent=feasible.length?'':data.Chua_Ket_Luan?'Chưa kiểm tra được đầy đủ lịch. Vui lòng thử lại.':'Chưa có khung giờ phù hợp trong ngày này.';
@@ -727,6 +732,7 @@ async function loadCombinedSlots(){
     try{
         const {data}=await P.api('api/dat-lich.php?action=khung-gio-ket-hop',{method:'POST',body:combinedBody()});if(revision!==combinedSlotRevision)return;
         combinedSlots=data.Khung_Gio;
+        saveCalendarCheck(true, $('#combined-day').value, data);
         if(combinedStart&&!combinedSlots.some(slot=>slot.Ket_Qua==='FEASIBLE'&&(slot.Gio_Mong_Muon??slot.Gio_Giao).slice(0,16)===combinedStart)){
             combinedStart='';saveBookingChoices();
         }
@@ -751,10 +757,13 @@ function renderBookingSummary(){
     const cents=s=>BigInt(String(s??'0.00').replace('.','')),remaining=total&&q?.Dat_Coc?.So_Tien?cents(total)-cents(q.Dat_Coc.So_Tien):null;
     const delivery=lodging?.Nhan_Phong??q?.Gio_Giao_De_Xuat,pickup=lodging?.Tra_Phong??q?.Gio_Nhan_Du_Kien;
     P.mount('#booking-summary',context?row('Thú cưng',context.Thu_Cung.map(p=>p.Ten_TC).join(', '))+row('Chi nhánh',context.Chi_Nhanh.Ten_CN)+row('Hình thức',{spa:'Grooming','luu-tru':'Lưu trú','ket-hop':'Kết hợp'}[booking.hinh_thuc])+row('Giao thú cưng',formatBookingTime(delivery))+row('Đón thú cưng',formatBookingTime(pickup))+(lodging?row('Lưu trú',`${lodging.Phan_Bo.length} phòng · ${P.serviceDuration(delivery,pickup)} · ${formatBookingMoney(lodging.Bao_Gia.Tong_Tien)}`):'')+(grooming?row('Grooming',`${[...new Set((q.Lich_De_Xuat??[]).map(p=>formatBookingTime(p.Bat_Dau).slice(0,10)))].join(', ')} · ${formatBookingMoney(grooming.Tong_Tien)}`):'')+row('Tổng chi phí',formatBookingMoney(total),'booking-summary-total')+(q?.Dat_Coc?.So_Tien?row('Đặt cọc',formatBookingMoney(q.Dat_Coc.So_Tien))+row('Còn lại',formatBookingMoney(String(remaining/100n)+'.'+String(remaining%100n).padStart(2,'0'))):''):'');
+    document.querySelectorAll('[data-review-mode]').forEach(link => {
+        link.hidden = link.dataset.reviewMode === 'grooming' ? booking.hinh_thuc === 'luu-tru' : booking.hinh_thuc === 'spa';
+    });
     const accepted=booking.hinh_thuc==='spa'?groomingAccepted:stayAccepted;
     $('#booking-final-accept-row').hidden=!q?.Cho_Phep_Ghi||!!activeHold;$('#booking-final-accept').checked=accepted;
     $('#booking-final-confirm').disabled=!q?.Cho_Phep_Ghi||!q?.Ma_DL||!accepted||groomingBusy||stayBusy||!!groomingPending||!!stayPending||!!activeHold;
-    $('#booking-final-confirm').hidden=!!activeHold;$('#booking-final-notice').textContent='Giữ chỗ trong 5 phút sau khi xác nhận.';
+    $('#booking-final-confirm').hidden=!!activeHold;$('#booking-final-notice').textContent=q?.Dat_Coc?.Thoi_Han_Giu_Giay ? ('Thời gian giữ chỗ: ' + Math.ceil(q.Dat_Coc.Thoi_Han_Giu_Giay / 60) + ' phút sau khi xác nhận.') : 'Máy chủ sẽ kiểm tra lại khả dụng khi bạn xác nhận.';
 }
 $('#booking-summary').addEventListener('click',event=>{const id=event.target.closest('[data-booking-focus]')?.dataset.bookingFocus;if(id)document.getElementById(id)?.scrollIntoView({behavior:'smooth',block:'start'});});
 $('#booking-final-accept').addEventListener('change',event=>{if(booking.hinh_thuc==='spa')groomingAccepted=event.target.checked;else stayAccepted=event.target.checked;renderBookingSummary();});
@@ -909,23 +918,85 @@ for(const side of ['start','end']){
 document.addEventListener('pawnest:booking-context',()=>{syncStayDateFields();for(const id of ['#grooming-day','#combined-day'])$(id).dispatchEvent(new Event('input'));$('#grooming-day').min=bookingToday();});
 function bookingDayBody(combined){return combined?combinedBody():{ma_thu_cung:groomingContext.Thu_Cung.map(p=>p.Ma_TC),ma_cn:groomingBranch,hinh_thuc:'spa',lua_chon:groomingContext.Thu_Cung.map(p=>({ma_tc:p.Ma_TC,ma_dv:[...(groomingSelections[p.Ma_TC]??[])]}))};}
 function bookingDaySignature(combined){if(!groomingContext||combined&&!stayContext)return '';try{const body=bookingDayBody(combined);delete body.ngay_grooming;return JSON.stringify(body);}catch{return '';}}
-async function renderBookingDays(combined,anchor=null){
-    if(Date.now()-bookingDayLastCheck>15000){bookingDayCache.clear();bookingDayLastCheck=Date.now();}
-    const manual=combined?manualCombined():manualGrooming(),selector=combined?'#combined-days':'#grooming-days',field=combined?'#combined-day':'#grooming-day',container=$(selector);container.hidden=!manual;if(!manual||!groomingContext)return;
-    const today=bookingToday(),min=combined?$('#stay-start').value.slice(0,10):today,max=combined?$('#stay-end').value.slice(0,10):new Date(new Date(today+'T12:00:00+07:00').getTime()+30*86400000).toISOString().slice(0,10);
-    if(!min||!max)return;$(field).min=min;$(field).max=max;const center=anchor??$(field).value??min;let start=new Date((center||min)+'T12:00:00+07:00');if(!anchor)start=new Date(start.getTime()-3*86400000);if(start>new Date(max+'T12:00:00+07:00'))start=new Date(new Date(max+'T12:00:00+07:00').getTime()-6*86400000);if(start<new Date(min+'T12:00:00+07:00'))start=new Date(min+'T12:00:00+07:00');
-    const days=[];for(let i=0;i<7;i++){const date=new Date(start.getTime()+i*86400000).toISOString().slice(0,10);if(date<=max)days.push(date);}
-    const revision=++bookingDayRevision,signature=bookingDaySignature(combined);if(!signature)return;
-    const paint=()=>{P.mount(selector,(days[0]>min?`<button type="button" data-day-page="${new Date(start.getTime()-7*86400000).toISOString().slice(0,10)}" data-day-combined="${combined}">‹</button>`:'')+days.map(day=>{const state=bookingDayCache.get(signature+'|'+day);return `<button type="button" data-booking-day="${day}" data-day-combined="${combined}" aria-pressed="${$(field).value===day}" class="${state?.available?'available':''}" ${state?.available?'':'disabled'}>${esc(day.slice(8,10)+'/'+day.slice(5,7))}<small>${state?state.label:'Đang kiểm tra'}</small></button>`;}).join('')+(days.at(-1)<max?`<button type="button" data-day-page="${new Date(start.getTime()+7*86400000).toISOString().slice(0,10)}" data-day-combined="${combined}">›</button>`:''));};paint();
-    for(const day of days){if(revision!==bookingDayRevision||signature!==bookingDaySignature(combined))return;if(bookingDayCache.has(signature+'|'+day))continue;
-        try{const body=bookingDayBody(combined);body[combined?'ngay_grooming':'ngay']=day;const {data}=await P.api('api/dat-lich.php?action='+(combined?'khung-gio-ket-hop':'khung-gio-grooming'),{method:'POST',body});if(revision!==bookingDayRevision||signature!==bookingDaySignature(combined))return;
-            const available=data.Khung_Gio.some(s=>s.Ket_Qua==='FEASIBLE'),unknown=data.Khung_Gio.some(s=>['CAPACITY_UNKNOWN','SEARCH_LIMIT'].includes(s.Ket_Qua));const minutes=groomingContext.Thu_Cung.filter(p=>(groomingSelections[p.Ma_TC]??[]).length).map(p=>groomingCatalog.filter(d=>(groomingSelections[p.Ma_TC]??[]).includes(d.Ma_DV)).reduce((n,d)=>n+d.Thoi_Luong_Phut,0));
-            const left=combined?Math.max(new Date(day+'T08:00:00+07:00'),new Date($('#stay-start').value+':00+07:00')):new Date(day+'T08:00:00+07:00'),right=combined?Math.min(new Date(day+'T20:00:00+07:00'),new Date($('#stay-end').value+':00+07:00')):new Date(day+'T20:00:00+07:00');
-            bookingDayCache.set(signature+'|'+day,{available,label:available?'Có lịch':unknown?'Chưa xác minh':Math.max(...minutes)>(right-left)/60000?'Không đủ thời gian':'Chưa có lịch'});
-        }catch{if(revision!==bookingDayRevision)return;bookingDayCache.set(signature+'|'+day,{available:false,label:'Chưa kiểm tra được'});}paint();
+
+const bookingMonths = new Map();
+
+function saveCalendarCheck(combined, day, data) {
+    const signature = bookingDaySignature(combined);
+    if (!signature || !day) return;
+    const slots = data.Khung_Gio ?? [];
+    const available = slots.some(slot => slot.Ket_Qua === 'FEASIBLE');
+    const unknown = data.Chua_Ket_Luan || slots.some(slot => ['CAPACITY_UNKNOWN','SEARCH_LIMIT'].includes(slot.Ket_Qua));
+    for (const [key, entry] of bookingDayCache) {
+        if (entry.expires <= Date.now()) bookingDayCache.delete(key);
     }
+    bookingDayCache.set(signature + '|' + day, {
+        state: available ? 'available' : unknown ? 'unknown' : 'full',
+        label: available ? 'Còn chỗ' : unknown ? 'Chưa xác minh' : 'Hết chỗ',
+        expires: Date.now() + 30000
+    });
+    renderBookingDays(combined);
 }
-for(const combined of [true,false]){
-    document.querySelectorAll('[name='+(combined?'combined-scheduling':'grooming-scheduling')+']').forEach(r=>r.addEventListener('change',()=>{void renderBookingDays(combined);}));
-    $(combined?'#combined-days':'#grooming-days').addEventListener('click',event=>{const page=event.target.closest('[data-day-page]');if(page){void renderBookingDays(combined,page.dataset.dayPage);return;}const button=event.target.closest('[data-booking-day]');if(!button||button.disabled)return;const field=$(combined?'#combined-day':'#grooming-day');field.value=button.dataset.bookingDay;field.dispatchEvent(new Event('change'));void renderBookingDays(combined);});
+
+function renderBookingDays(combined, anchor = '') {
+    const selector = combined ? '#combined-days' : '#grooming-days';
+    const container = $(selector);
+    const field = $(combined ? '#combined-day' : '#grooming-day');
+    const manual = combined ? manualCombined() : manualGrooming();
+    container.hidden = !manual;
+    if (!manual || !groomingContext || (combined && !stayContext)) return;
+
+    const today = bookingToday();
+    const min = combined ? $('#stay-start').value.slice(0, 10) : today;
+    const max = combined ? $('#stay-end').value.slice(0, 10)
+        : new Date(Date.parse(today) + 30 * 86400000).toISOString().slice(0, 10);
+    if (!min || !max || min > max) {
+        container.replaceChildren();
+        return;
+    }
+    field.min = min;
+    field.max = max;
+    let month = (anchor || bookingMonths.get(combined) || field.value || min).slice(0, 7);
+    if (month < min.slice(0, 7) || month > max.slice(0, 7)) month = min.slice(0, 7);
+    bookingMonths.set(combined, month);
+    const first = new Date(month + '-01T00:00:00Z');
+    const previous = new Date(Date.UTC(first.getUTCFullYear(), first.getUTCMonth() - 1, 1)).toISOString().slice(0, 10);
+    const next = new Date(Date.UTC(first.getUTCFullYear(), first.getUTCMonth() + 1, 1)).toISOString().slice(0, 10);
+    const heading = new Intl.DateTimeFormat('vi', { month:'long', year:'numeric', timeZone:'UTC' }).format(first);
+    const total = (Date.parse(next) - first.getTime()) / 86400000;
+    const signature = bookingDaySignature(combined);
+    const focus = container.contains(document.activeElement) ? document.activeElement.dataset.bookingDay : null;
+    const dates = [];
+    for (let offset = 0; offset < total; offset++) {
+        const day = new Date(first.getTime() + offset * 86400000).toISOString().slice(0, 10);
+        const found = bookingDayCache.get(signature + '|' + day);
+        const state = found?.expires > Date.now() ? found : {state:'unknown',label:'Chưa kiểm tra'};
+        const inactive = day < min || day > max;
+        const label = inactive ? 'Ngoài phạm vi' : state.label;
+        dates.push('<button type="button" data-booking-day="'+day+'" data-availability="'+state.state+'" aria-pressed="'+(field.value===day)+'" aria-label="'+esc(day+' · '+label)+'" '+(inactive || state.state==='full' ? 'disabled' : '')+'>'+Number(day.slice(8))+'<small>'+esc(label)+'</small></button>');
+    }
+    const arrow = (iso,label,disabled) => '<button type="button" data-day-page="'+iso+'" aria-label="'+label+'" '+(disabled?'disabled':'')+'>'+(iso===previous?'‹':'›')+'</button>';
+    const headings = ['T2','T3','T4','T5','T6','T7','CN'].map(day=>'<span>'+day+'</span>').join('');
+    P.mount(selector,'<div class="booking-calendar"><div class="booking-calendar-heading">'+arrow(previous,'Tháng trước',previous.slice(0,7)<min.slice(0,7))+'<strong aria-live="polite">'+esc(heading)+'</strong>'+arrow(next,'Tháng sau',next.slice(0,7)>max.slice(0,7))+'</div><div class="booking-calendar-grid">'+headings+'<span aria-hidden="true"></span>'.repeat((first.getUTCDay()+6)%7)+dates.join('')+'</div><p class="hint">Chọn ngày để kiểm tra. Trạng thái: Còn chỗ, Hết chỗ hoặc Chưa kiểm tra.</p></div>');
+    if (focus) container.querySelector('[data-booking-day="'+focus+'"]:not(:disabled)')?.focus({preventScroll:true});
+}
+
+for (const combined of [true, false]) {
+    const container = $(combined ? '#combined-days' : '#grooming-days');
+    document.querySelectorAll('[name='+(combined?'combined-scheduling':'grooming-scheduling')+']')
+        .forEach(r=>r.addEventListener('change',()=>renderBookingDays(combined)));
+    container.addEventListener('click', event => {
+        const page = event.target.closest('[data-day-page]');
+        if (page) {
+            renderBookingDays(combined, page.dataset.dayPage);
+            container.querySelector('[data-booking-day]:not(:disabled)')?.focus({preventScroll:true});
+            return;
+        }
+        const button = event.target.closest('[data-booking-day]:not(:disabled)');
+        if (!button) return;
+        const field = $(combined ? '#combined-day' : '#grooming-day');
+        field.value = button.dataset.bookingDay;
+        field.dispatchEvent(new Event('change'));
+        renderBookingDays(combined);
+    });
 }

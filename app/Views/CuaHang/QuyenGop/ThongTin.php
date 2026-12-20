@@ -3,7 +3,6 @@
 <a href="index.php?trang=trang-chu">Trang chủ</a> &nbsp; / &nbsp; Quyên góp</div>
 <div class="service-hero">
 <div>
-<div class="eyebrow">QUYÊN GÓP</div>
 <h1>Chương trình hỗ trợ chó mèo</h1>
 <p>Cùng PawNest trao bữa ăn, chăm sóc sức khỏe và mái ấm tạm thời cho chó mèo cần giúp đỡ.</p>
 <progress id="donation-progress" value="32000000" max="50000000" aria-label="Tiến độ chiến dịch mẫu"></progress>

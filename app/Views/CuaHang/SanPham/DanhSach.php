@@ -56,7 +56,7 @@ $catalogParams = $speciesParams + array_filter(['nhom'=>$category,'loai-sp'=>$ty
         </aside>
         <div>
             <div class="toolbar"><span><?= $totalProducts ?> sản phẩm</span><select class="sort" id="product-sort" aria-label="Sắp xếp"><?php foreach (['featured'=>'Nổi bật','asc'=>'Giá tăng dần','desc'=>'Giá giảm dần','name'=>'Tên A–Z'] as $value=>$name): ?><option value="<?= $value ?>" <?= $sort === $value ? 'selected' : '' ?>><?= h($name) ?></option><?php endforeach; ?></select></div>
-            <?php if ($list): ?><div class="product-grid"><?php foreach ($list as $p) theSanPham($p); ?></div>
+            <?php if ($list): ?><div class="product-grid"><?php foreach ($list as $p) theSanPham($p, $bienTheGioHang[$p['id']] ?? []); ?></div>
             <?php else: ?><div class="empty"><img class="empty-cartoon" src="<?= h(anh('art/cat.svg')) ?>" alt=""><h3><?= h($loaiDanhMuc === '' ? 'Chưa tìm thấy món đồ phù hợp' : 'Chưa tìm thấy sản phẩm ' . mb_strtolower($tenDanhMuc, 'UTF-8')) ?></h3><p>Thử đổi hoặc xóa bộ lọc để khám phá thêm nhé.</p></div><?php endif; ?>
             <?php if ($pageCount > 1): ?>
                 <div class="button-row catalog-pages" aria-label="Trang sản phẩm">

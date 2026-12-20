@@ -1,7 +1,7 @@
 <?php $datLai = $trang === 'dat-lai-mat-khau'; ?>
-<div class="container section">
+<div class="container auth-recovery-page">
     <form class="panel" id="recovery-form" data-action="<?= h($trang) ?>">
-        <h2><?= $datLai ? 'Đặt lại mật khẩu' : 'Quên mật khẩu' ?></h2>
+        <h1><?= $datLai ? 'Đặt lại mật khẩu' : 'Quên mật khẩu' ?></h1>
         <?php if ($datLai): ?>
             <label class="field">Mật khẩu mới<input name="password" type="password" required minlength="6" autocomplete="new-password"></label>
             <label class="field">Nhập lại mật khẩu<input name="password_confirmation" type="password" required autocomplete="new-password"></label>

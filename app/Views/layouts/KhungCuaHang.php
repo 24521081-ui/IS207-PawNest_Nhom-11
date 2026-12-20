@@ -26,8 +26,9 @@ $buocMua = match ($trang) {
     <link rel="stylesheet" href="tainguyen/CuaHang.css">
     <?php if ($laTaiKhoan): ?><link rel="stylesheet" href="tainguyen/TaiKhoan.css"><link rel="stylesheet" href="tainguyen/ServiceWorkspace.css"><?php endif; ?>
     <?php if ($khuKhachHang): ?><link rel="stylesheet" href="tainguyen/KhachHang.css"><?php endif; ?>
+    <link rel="stylesheet" href="tainguyen/Storefront.css">
 </head>
-<body>
+<body class="storefront">
     <a class="skip-link" href="#noi-dung-chinh">Đến nội dung chính</a>
     <?php require THU_MUC_VIEWS . '/Components/DauTrang.php'; ?>
     <main id="noi-dung-chinh" class="<?= $khuKhachHang ? 'customer-page' : '' ?>">

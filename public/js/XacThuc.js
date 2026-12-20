@@ -84,9 +84,6 @@ function auth(mode = 'login', { standalone = false, email = '', status = '', foc
     } else {
         modal(markup, true);
         const overlay = container.querySelector('.auth-backdrop');
-        // Safari can accept the CSS syntax without rendering SVG backdrop filters.
-        if (navigator.userAgentData?.brands.some(({ brand }) => brand === 'Chromium'))
-            overlay.classList.add('auth-refraction');
         const viewport = window.visualViewport;
         if (viewport) {
             const fitViewport = () => {
@@ -158,6 +155,11 @@ function auth(mode = 'login', { standalone = false, email = '', status = '', foc
     }
     if (focusTab) tabs.find(tab => tab.dataset.authMode === mode).focus();
 
+    if (!standalone) container.querySelector('[data-auth-recovery]')?.addEventListener('click', event => {
+        event.preventDefault();
+        openRecoveryModal(accountField.value);
+    });
+
     form.addEventListener('submit', async event => {
         event.preventDefault();
         if (sending) return;
@@ -227,11 +229,30 @@ function accountMenu() {
     if(noticeLink)P.api('api/dich-vu-dat-lich.php?action=tong-quan').then(({data})=>{noticeLink.textContent=data.Chua_Doc;}).catch(()=>{noticeLink.textContent='—';});
 }
 
-async function logout() {
+function logout() {
+    if (source.role !== 'VT01') return performLogout();
+    if ($('#logout-confirm')) return;
+    const menu = $('.account-pop');
+    modal('<h2>Bạn có chắc chắn muốn đăng xuất?</h2><p data-logout-message role="alert"></p><div class="button-row"><button class="btn outline" type="button" data-logout-cancel>Hủy</button><button class="btn" type="button" id="logout-confirm">Đăng xuất</button></div>');
+    $('[data-logout-cancel]').addEventListener('click', closeModal);
+    $('#logout-confirm').addEventListener('click', async event => {
+        const button = event.currentTarget;
+        if (button.disabled) return;
+        button.disabled = true;
+        const feedback = $('[data-logout-message]');
+        feedback.textContent = '';
+        try { await performLogout(true); }
+        catch (error) { feedback.textContent = error.message; button.disabled = false; }
+    });
+    if (!menu) $('[data-logout-cancel]').focus();
+}
+
+async function performLogout(throwErrors = false) {
     try {
         await P.api('api/xac-thuc.php?action=dang-xuat', { method: 'POST' });
         location.assign(P.url('trang-chu'));
     } catch (error) {
+        if (throwErrors) throw error;
         notify(error.message);
     }
 }
@@ -282,8 +303,16 @@ if (source.authReturn) {
     auth(authPage.dataset.authMode, { standalone: true });
 }
 
-const recoveryForm = $('#recovery-form');
-if (recoveryForm) {
+function openRecoveryModal(identifier) {
+    modal('<h2>Quên mật khẩu</h2><form id="recovery-form" data-action="quen-mat-khau"><label class="field">Email<input name="email" type="email" required maxlength="254" autocomplete="email"></label><p role="status"></p><div class="auth-recovery-actions"><button class="btn" type="submit">Gửi liên kết đặt lại</button><button class="link" type="button" data-recovery-back>Quay lại đăng nhập</button></div></form>', true);
+    const form = $('#recovery-form');
+    form.elements.email.value = identifier.includes('@') ? identifier : '';
+    $('[data-recovery-back]').addEventListener('click', () => auth('login', {email:form.elements.email.value}));
+    bindRecoveryForm(form);
+    form.elements.email.focus();
+}
+
+function bindRecoveryForm(recoveryForm) {
     const reset = recoveryForm.dataset.action === 'dat-lai-mat-khau';
     const token = reset ? new URLSearchParams(location.hash.slice(1)).get('token') : null;
     if (reset && location.hash) history.replaceState(null, '', location.pathname + location.search);
@@ -320,3 +349,6 @@ if (recoveryForm) {
         button.disabled = false;
     });
 }
+
+const recoveryForm = $('#recovery-form');
+if (recoveryForm) bindRecoveryForm(recoveryForm);

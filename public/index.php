@@ -269,49 +269,31 @@ function anhDanhMuc(?string $path): ?string {
     return is_file(__DIR__ . '/' . $path) ? $path : null;
 }
 function ganAnhDanhMuc(array $product): array {
-    $anhMinhHoa = [
-        'Royal Canin Mini Adult' => 'hat-cho-minh-hoa-12928244.jpg',
-        'Royal Canin Indoor' => 'food-cat.jpg',
-        'Hạt chó SmartHeart' => 'hat-cho-6568950.jpg',
-        'Hạt mèo Me-O' => 'hat-meo-27130348.jpg',
-        'Snack gà' => 'snack-8434633.jpg',
-        'Snack cá hồi' => 'snack-meo-16258935.jpg',
-        'Pate mèo' => 'pate.jpg',
-        'Bánh thưởng chó' => 'banh-thuong-13382042.jpg',
-        'Cát đậu nành' => 'litter.jpg',
-        'Cát bentonite' => 'cat-ve-sinh-commons.jpg',
-        'Sữa tắm dịu nhẹ' => 'tam-cho-4432261.jpg',
-        'Khăn lau thú cưng' => 'tainguyen/images/trang-chu/pawnest-ga1.webp',
-        'Dây dắt' => 'leash.jpg',
-        'Vòng cổ' => 'collar.jpg',
-        'Bát ăn' => 'bowl.jpg',
-        'Đệm ngủ' => 'bed.jpg',
-        'Bóng cao su' => 'tainguyen/images/trang-chu/cho-choi-bong-ngoai-troi-22806007.jpg',
-        'Cần câu mèo' => 'cat-toy.jpg',
-        'Đồ chơi dây thừng' => 'tainguyen/images/trang-chu/pawnest-ga3.webp',
-        'Gấu bông' => 'gau-bong-1373908.jpg',
-    ];
-    $image = anhDanhMuc($product['image']);
-    $product['illustrative'] = $image === null;
-    $product['image'] = $image ?? anhDanhMuc($anhMinhHoa[$product['name']] ?? null);
+    $product['image'] = anhDanhMuc($product['image']);
+    $product['illustrative'] = false;
     return $product;
 }
 function icon(string $name): string {
     global $paths;
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' . h($paths[$name] ?? $paths['paw']) . '"></path></svg>';
 }
-function theSanPham(array $p): void { ?>
+function theSanPham(array $p, array $variants = []): void { ?>
 <article class="product">
-    <?php $laDanhMuc = isset($p['category']); $image = $laDanhMuc ? $p['image'] : anh($p['img']); ?>
+    <?php
+    $laDanhMuc = isset($p['category']);
+    $variantImages = array_values(array_unique(array_filter(array_map(static fn(array $variant) => anhDanhMuc($variant['image'] ?? null), $variants))));
+    $image = $laDanhMuc ? ($p['image'] ?? $variantImages[0] ?? null) : anh($p['img']);
+    $secondary = array_values(array_diff($variantImages, [$image]))[0] ?? null;
+    ?>
     <div class="product-image">
         <a class="product-image-link" href="<?= h(url('chi-tiet-san-pham', ['id'=>$p['id']])) ?>" aria-label="<?= h($p['name']) ?>">
             <?php if ($image !== null): ?>
-                <img src="<?= h($image) ?>" alt="<?= h($p['name']) ?>" loading="lazy">
+                <img class="product-primary" src="<?= h($image) ?>" alt="<?= h($p['name']) ?>" loading="lazy">
+                <?php if ($secondary !== null): ?><img class="product-secondary" src="<?= h($secondary) ?>" alt="" loading="lazy"><?php endif; ?>
             <?php else: ?>
                 <span class="product-image-empty"><?= icon('paw') ?><span>Chưa có ảnh</span></span>
             <?php endif; ?>
         </a>
-        <?php if (!$laDanhMuc && $p['id'] < 5): ?><span class="tag">ĐƯỢC YÊU THÍCH</span><?php endif; ?>
         <a class="quick"<?= $laDanhMuc ? ' data-quick-product="' . h($p['id']) . '"' : '' ?> aria-label="<?= h(($laDanhMuc ? 'Thêm nhanh ' : 'Chọn phân loại và chi nhánh cho ') . $p['name']) ?>" href="<?= h(url('chi-tiet-san-pham', ['id'=>$p['id']])) ?>"><?= icon('plus') ?></a>
     </div>
     <div class="brand"><?= h($p['category'] ?? $p['brand']) ?></div>
@@ -745,7 +727,7 @@ $danhMucDichVu = null;
 $bienTheSanPham = null;
 $bienTheGioHang = null;
 $chiNhanhDanhMuc = thamSo('cn');
-$laDanhMucDichVu = in_array($trang, ['dich-vu', 'luu-tru'], true);
+$laDanhMucDichVu = in_array($trang, ['dich-vu', 'luu-tru', 'chi-tiet-dich-vu', 'chi-tiet-luu-tru'], true);
 $idSanPham = thamSo('id');
 $laChiTietThat = $trang === 'chi-tiet-san-pham';
 try {
@@ -763,9 +745,15 @@ if ($laDanhMucDichVu || $laChiTietThat || $laTrangMuaHang) {
                 http_response_code(404);
             } else {
                 $branch = $chiNhanhDanhMuc !== '' ? $chiNhanhDanhMuc : null;
-                $danhMucDichVu = $trang === 'dich-vu'
+                $danhMucDichVu = in_array($trang, ['dich-vu', 'chi-tiet-dich-vu'], true)
                     ? docDichVuChamSocCongKhai(database(), $branch)
                     : docLuuTruCongKhai(database(), $branch);
+                $maMucDichVu = thamSo('id');
+                if (str_starts_with($trang, 'chi-tiet-') && $maMucDichVu !== '') {
+                    $danhMucDichVu = array_values(array_filter($danhMucDichVu,
+                        static fn(array $muc): bool => $muc['id'] === $maMucDichVu));
+                    if (!$danhMucDichVu) http_response_code(404);
+                }
             }
         } elseif ($laChiTietThat) {
             $bienTheSanPham = docSkuTheoChiNhanh(database(), $idSanPham)[$idSanPham] ?? [];

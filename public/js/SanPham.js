@@ -136,6 +136,7 @@ function setupCatalogPurchase(form, id, variants, branchNames, choice, onAdded) 
     function showSku(preferredBranch) {
         const sku = activeSku();
         price.textContent = sku ? money(sku.price) : '';
+        if (form === $('[data-catalog-purchase]') && $('#catalog-stock-data') && sku?.image) showCatalogImage(sku.image);
         branchList.replaceChildren();
         if (!sku || !Object.keys(branchNames).length) {
             branchList.textContent = sku ? 'Chưa có chi nhánh đang hoạt động.' : 'Chọn phân loại để xem tồn.';
@@ -219,6 +220,18 @@ function setupCatalogPurchase(form, id, variants, branchNames, choice, onAdded) 
         }
     });
 }
+
+function showCatalogImage(path) {
+    const main = $('#product-gallery-main');
+    if (!main || !path) return;
+    main.setAttribute('src', path);
+    document.querySelectorAll('[data-gallery-src]').forEach(button => {
+        button.setAttribute('aria-pressed', String(button.dataset.gallerySrc === path));
+    });
+}
+document.querySelectorAll('[data-gallery-src]').forEach(button => {
+    button.addEventListener('click', () => showCatalogImage(button.dataset.gallerySrc));
+});
 
 const catalogStock = $('#catalog-stock-data');
 if (catalogStock) {

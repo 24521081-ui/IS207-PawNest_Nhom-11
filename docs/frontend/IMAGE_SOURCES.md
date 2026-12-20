@@ -46,3 +46,7 @@ Pexels cho phép dùng ảnh trên website thương mại và cắt ảnh, theo 
 DV2 được cắt từ ảnh 4:3 thành WebP 1200 × 800 px. Ảnh chụp mèo sinh hoạt trong nhà và chưa xác định địa điểm chụp. Các ảnh Pexels từng dùng trước đó được lưu để đối chiếu. [Ảnh trước của mraqieb](https://www.pexels.com/photo/white-and-black-cats-on-cat-tree-7330191/) · [Ảnh của Arina Krasnikova](https://www.pexels.com/photo/assorted-pet-cats-in-a-room-with-gray-carpet-7725995/) · [Ảnh của Rob Bach](https://www.pexels.com/photo/dog-sleeping-in-a-kennel-16267964/)
 
 Bản DV2 cũ `trang-chu/phong-luu-tru-meo-stock.webp` được lưu để đối chiếu. Bản này là ảnh của Kjellnz, đã cắt sang 600 × 400 px và chuyển sang WebP theo CC BY-SA 4.0. [Ảnh gốc](https://commons.wikimedia.org/wiki/File:Inside_semi-communal_boarding_cattery.png) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+
+### QR quyên góp minh họa
+
+- `images/logo/quyen-gop-demo-qr.png` được tạo một lần bằng [goQR API](https://goqr.me/api/doc/create-qr-code/) từ chuỗi công khai `PawNest Demo - Khong chuyen tien`. QR chỉ chứa văn bản, không có tài khoản nhận, liên kết hoặc dữ liệu giao dịch. Trang phục vụ ảnh local.

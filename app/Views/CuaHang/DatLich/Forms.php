@@ -1,6 +1,6 @@
-<link rel="stylesheet" href="tainguyen/DatLich.css?v=booking-v5-20261217">
+<link rel="stylesheet" href="tainguyen/DatLich.css?v=booking-ui-vt01-20261220">
 <div class="booking-prototype">
-    <section class="booking-hero" aria-labelledby="booking-page-title"><div class="container"><h1 id="booking-page-title">Đặt lịch dịch vụ</h1><img src="tainguyen/images/logo/dog.svg" alt="" class="booking-hero-mascot"></div></section>
+    <section class="booking-hero" aria-labelledby="booking-page-title"><div class="container"><h1 id="booking-page-title">Đặt lịch dịch vụ</h1></div></section>
     <div class="container booking-container">
         <div class="breadcrumb"><a href="<?= h(url('trang-chu')) ?>">Trang chủ</a> / Đặt lịch</div>
         <div class="layout booking-layout">

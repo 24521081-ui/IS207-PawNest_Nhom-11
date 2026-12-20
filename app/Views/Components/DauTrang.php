@@ -130,6 +130,13 @@
 <div class="navitem">
 <a href="index.php?trang=chi-nhanh">Chi nhánh</a>
 </div>
+<div class="navitem store-mobile-booking">
+<?php if (!in_array($user['Ma_VT'] ?? null, ['VT02', 'VT03', 'VT04', 'VT05', 'VT06'], true)): ?>
+<a href="index.php?trang=dat-lich">Đặt lịch dịch vụ</a>
+<?php else: ?>
+<a href="index.php?trang=khu-nhan-vien">Khu nhân viên</a>
+<?php endif; ?>
+</div>
 </nav>
 <div class="actions">
 <button class="iconbtn" aria-label="Tìm sản phẩm" onclick="searchModal()">
@@ -152,9 +159,9 @@
 <span class="badge">0</span>
 </a>
 <?php if (in_array($user['Ma_VT'] ?? null, ['VT02', 'VT03', 'VT04', 'VT05', 'VT06'], true)): ?>
-<a href="index.php?trang=khu-nhan-vien" class="btn">Khu nhân viên</a>
+<a href="index.php?trang=khu-nhan-vien" class="btn store-header-booking">Khu nhân viên</a>
 <?php else: ?>
-<a href="index.php?trang=dat-lich" class="btn">Đặt lịch dịch vụ</a>
+<a href="index.php?trang=dat-lich" class="btn store-header-booking">Đặt lịch dịch vụ</a>
 <?php endif; ?>
 </div>
 </div>
