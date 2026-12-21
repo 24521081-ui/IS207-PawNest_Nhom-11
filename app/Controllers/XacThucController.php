@@ -276,7 +276,7 @@ function ghiNhanLuotDatLaiMatKhau(string $scope, string $id, string $key, int $l
     }
 }
 
-function yeuCauDatLaiMatKhau(array $body, ?string $expectedAccountId = null): bool
+function yeuCauDatLaiMatKhau(array $body, ?string $expectedAccountId = null, string $nguCanh = 'quen-mat-khau'): bool
 {
     $diaChiEmail = trim(layTruongXacThuc($body, 'email'));
     if (!emailHopLe($diaChiEmail)) {
@@ -312,7 +312,7 @@ function yeuCauDatLaiMatKhau(array $body, ?string $expectedAccountId = null): bo
         ], JSON_THROW_ON_ERROR);
         $payload = rtrim(strtr(base64_encode($duLieuToken), '+/', '-_'), '=');
         $tokenXacThuc = $payload . '.' . kyTokenDatLaiMatKhau($payload, $account, $key);
-        guiEmailDatLaiMatKhau($mailer, $account['Email'], $url . '#token=' . $tokenXacThuc);
+        guiEmailDatLaiMatKhau($mailer, $account['Email'], $url . '#token=' . $tokenXacThuc, $nguCanh);
         return true;
     } finally {
         $mailer->smtpClose();

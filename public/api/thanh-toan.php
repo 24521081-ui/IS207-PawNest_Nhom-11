@@ -11,7 +11,7 @@ $maHttp = 200;
 try {
     $phuongThuc = match ($hanhDong) {
         'cau-hinh' => 'GET',
-        'mo-lien-ket', 'kiem-tra', 'xac-nhan-demo', 'xac-nhan-hoan-demo', 'webhook-payos' => 'POST',
+        'mo-lien-ket', 'kiem-tra', 'khach-xac-nhan-demo', 'xac-nhan-demo', 'xac-nhan-hoan-demo', 'webhook-payos' => 'POST',
         default => throw new LoiXacThuc('Không tìm thấy API.', 404),
     };
     if ($_SERVER['REQUEST_METHOD'] !== $phuongThuc) {
@@ -30,15 +30,26 @@ try {
         $body = json_decode(file_get_contents('php://input'));
         if (!$body instanceof stdClass || get_object_vars($body) !== []) throw new LoiXacThuc('Body phải là object rỗng.',400);
         $duLieu = xuLyThanhToanDemo(database(),docMaDanhMucHoacSanPham($_GET['id'] ?? null,'id'),$actor,true);
+    } elseif ($hanhDong === 'khach-xac-nhan-demo') {
+        kiemTraCsrf();
+        $khach = danhTinhKhachMuaHang();
+        if (!choPhepThanhToanDemo()) {
+            throw new LoiXacThuc('Chế độ thanh toán demo chưa được bật.', 403);
+        }
+        $body = json_decode(file_get_contents('php://input'));
+        if (!$body instanceof stdClass || get_object_vars($body) !== []) throw new LoiXacThuc('Body phải là object rỗng.',400);
+        $duLieu = xuLyThanhToanDemo(database(),docMaDanhMucHoacSanPham($_GET['id'] ?? null,'id'),$khach,true,true);
     } else {
         $khach = danhTinhKhachMuaHang();
-        if ($hanhDong === 'cau-hinh') $duLieu = ['payos'=>false,'demo'=>duLieuDemoChoPhep($khach['Ma_KH'])];
+        if ($hanhDong === 'cau-hinh') $duLieu = ['payos'=>false,'demo'=>duLieuDemoChoPhep($khach['Ma_KH']),'tu_xac_nhan'=>choPhepThanhToanDemo()];
         else {
             kiemTraCsrf();
             $duLieu = xuLyThanhToanDemo(database(),docMaDanhMucHoacSanPham($_GET['id'] ?? null,'id'),$khach);
         }
     }
-    $thongBao = 'Đã xử lý yêu cầu thanh toán.';
+    $thongBao = $hanhDong === 'khach-xac-nhan-demo'
+        ? 'Đã xác nhận thanh toán demo thành công.'
+        : 'Đã xử lý yêu cầu thanh toán.';
 } catch (LoiXacThuc $e) {
     $maHttp = $e->getCode();
     $thongBao = $e->getMessage();

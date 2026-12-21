@@ -2,15 +2,18 @@
 declare(strict_types=1);
 require_once __DIR__ . '/DatDonHangController.php';
 
-function xuLyThanhToanDemo(PDO $pdo, string $maDH, ?array $actor, bool $xacNhan = false): array
+function xuLyThanhToanDemo(PDO $pdo, string $maDH, ?array $actor, bool $xacNhan = false, bool $khachTuXacNhan = false): array
 {
+    if ($khachTuXacNhan && !choPhepThanhToanDemo()) {
+        throw new LoiXacThuc('Chế độ thanh toán demo chưa được bật.', 403);
+    }
     $don = docDonMuaHang($pdo, 'Ma_DH', $maDH, null, false)
         ?? throw new LoiXacThuc('Không tìm thấy đơn.', 404);
     if (!duLieuDemoChoPhep($don['Ma_KH'])) throw new LoiXacThuc('Chỉ hỗ trợ giao dịch demo đã cấu hình. Giao dịch cũ cần đối soát riêng.',409);
     if ($actor !== null) {
         if ($actor['Ma_VT'] === 'VT01') {
-            if ($actor['Ma_KH'] !== $don['Ma_KH'] || $xacNhan) throw new LoiXacThuc('Không có quyền xác nhận.',403);
-        } elseif (!in_array($actor['Ma_VT'], ['VT02','VT05','VT06'],true) || empty($actor['Ma_NV'])) {
+            if ($actor['Ma_KH'] !== $don['Ma_KH'] || ($xacNhan && !$khachTuXacNhan)) throw new LoiXacThuc('Không có quyền xác nhận.',403);
+        } elseif ($khachTuXacNhan || !in_array($actor['Ma_VT'], ['VT02','VT05','VT06'],true) || empty($actor['Ma_NV'])) {
             throw new LoiXacThuc('Không có quyền thanh toán demo.',403);
         }
     } elseif ($xacNhan || PHP_SAPI !== 'cli') throw new LoiXacThuc('Không có quyền.',403);
@@ -23,9 +26,12 @@ function xuLyThanhToanDemo(PDO $pdo, string $maDH, ?array $actor, bool $xacNhan 
         $pdo->prepare('SELECT Ma_KH FROM Khach_Hang WHERE Ma_KH=? FOR UPDATE')->execute([$don['Ma_KH']]);
         $don = docDonMuaHang($pdo, 'Ma_DH', $maDH, null, true) ?? throw new LoiXacThuc('Không tìm thấy đơn.',404);
         if ($actor !== null && $actor['Ma_VT'] === 'VT01') {
-            if ($actor['Ma_KH'] !== $don['Ma_KH'] || $xacNhan) throw new LoiXacThuc('Không có quyền.',403);
+            if ($actor['Ma_KH'] !== $don['Ma_KH'] || ($xacNhan && (!$khachTuXacNhan || !choPhepThanhToanDemo()))) throw new LoiXacThuc('Không có quyền.',403);
+            if ($khachTuXacNhan && $don['Phuong_Thuc_TT'] !== 'Trực Tuyến') {
+                throw new LoiXacThuc('Chỉ hỗ trợ khách xác nhận thanh toán QR trực tuyến demo.', 409);
+            }
         } elseif ($actor !== null) {
-            if (!in_array($actor['Ma_VT'], ['VT02','VT05','VT06'],true) || empty($actor['Ma_NV'])) throw new LoiXacThuc('Không có quyền.',403);
+            if ($khachTuXacNhan || !in_array($actor['Ma_VT'], ['VT02','VT05','VT06'],true) || empty($actor['Ma_NV'])) throw new LoiXacThuc('Không có quyền.',403);
             if ($actor['Ma_VT'] !== 'VT06') docDonVanHanh($pdo, $maDH, $actor, true);
         }
         $thu = docYeuCauDemo($pdo,$maDH,true) ?? throw new LoiXacThuc('Không có yêu cầu demo. Giao dịch payOS cũ cần đối soát riêng.',409);
@@ -37,6 +43,7 @@ function xuLyThanhToanDemo(PDO $pdo, string $maDH, ?array $actor, bool $xacNhan 
         $lenh = $pdo->prepare('SELECT UNIX_TIMESTAMP(Han_Thanh_Toan) AS Han, Han_Thanh_Toan<=NOW() AS Het_Han FROM Don_Hang WHERE Ma_DH=?');
         $lenh->execute([$maDH]); $han = $lenh->fetch();
         if ($don['Phuong_Thuc_TT'] === 'Trực Tuyến' && $han['Han'] === null) throw new LoiXacThuc('Thiếu hạn giữ hàng.',409);
+        $daHetHanKhiXacNhan = false;
         if ($don['Phuong_Thuc_TT'] === 'COD') {
             if ($xacNhan && $thu['Trang_Thai'] !== 'Thành Công') {
                 $duDieuKien = ($don['Trang_Thai'] === 'Đang Giao' && donDaXuatDuHang($pdo,$don))
@@ -44,7 +51,7 @@ function xuLyThanhToanDemo(PDO $pdo, string $maDH, ?array $actor, bool $xacNhan 
                 if (!$duDieuKien || $thu['Trang_Thai'] !== 'Chờ Xác Nhận') throw new LoiXacThuc('COD demo chưa đủ điều kiện xác nhận thu.',409);
                 $meta['da_nhan']=soTienThanhToanVND($thu['So_Tien']); $meta['lien_ket']=$maDH;
                 $pdo->prepare("UPDATE Thanh_Toan SET Trang_Thai='Thành Công',Thoi_Diem_TT=NOW(),Ma_NV_Duyet=?,Ghi_Chu=? WHERE Ma_TT=?")
-                    ->execute([$actor['Ma_NV'],json_encode($meta,JSON_THROW_ON_ERROR),$thu['Ma_TT']]);
+                    ->execute([$actor['Ma_NV'] ?? null,json_encode($meta,JSON_THROW_ON_ERROR),$thu['Ma_TT']]);
                 $thu['Trang_Thai']='Thành Công';
             }
         } elseif ($don['Trang_Thai'] === 'Chờ Thanh Toán' && $thu['Trang_Thai'] === 'Chờ Xác Nhận') {
@@ -54,23 +61,35 @@ function xuLyThanhToanDemo(PDO $pdo, string $maDH, ?array $actor, bool $xacNhan 
                 $pdo->prepare("UPDATE Thanh_Toan SET Trang_Thai='Hết Hạn' WHERE Ma_TT=?")->execute([$thu['Ma_TT']]);
                 $pdo->prepare("UPDATE Don_Hang SET Ly_Do_Huy='Hết hạn thanh toán demo' WHERE Ma_DH=?")->execute([$maDH]);
                 $thu['Trang_Thai']='Hết Hạn'; $don['Trang_Thai']='Đã Hủy';
+                $daHetHanKhiXacNhan = $khachTuXacNhan;
             } elseif ($xacNhan) {
                 if (!donConGiuDuTon($pdo,$don)) throw new LoiXacThuc('Đơn không còn đủ giữ tồn.',409);
                 $meta['da_nhan']=soTienThanhToanVND($thu['So_Tien']); $meta['lien_ket']=$maDH;
                 $pdo->prepare("UPDATE Thanh_Toan SET Trang_Thai='Thành Công',Thoi_Diem_TT=NOW(),Ma_NV_Duyet=?,Ghi_Chu=? WHERE Ma_TT=?")
-                    ->execute([$actor['Ma_NV'],json_encode($meta,JSON_THROW_ON_ERROR),$thu['Ma_TT']]);
+                    ->execute([$actor['Ma_NV'] ?? null,json_encode($meta,JSON_THROW_ON_ERROR),$thu['Ma_TT']]);
                 $pdo->prepare("UPDATE Don_Hang SET Trang_Thai='Chờ Xử Lý' WHERE Ma_DH=?")->execute([$maDH]);
                 foreach ($meta['dong'] as [$sku,$phien]) xoaDongGioHang($pdo,$meta['gio'],$sku,$don['Ma_CN'],$phien);
                 $thu['Trang_Thai']='Thành Công'; $don['Trang_Thai']='Chờ Xử Lý';
             }
+        } elseif ($khachTuXacNhan) {
+            $thongBaoTrangThai = $thu['Trang_Thai'] === 'Thành Công'
+                ? 'Đơn hàng này đã được thanh toán trước đó.'
+                : ($don['Trang_Thai'] === 'Đã Hủy' || $thu['Trang_Thai'] === 'Hết Hạn'
+                    ? 'Đơn hàng đã hủy hoặc đã hết hạn thanh toán.'
+                    : 'Đơn hàng không còn ở trạng thái chờ thanh toán.');
+            throw new LoiXacThuc($thongBaoTrangThai, 409);
         } elseif ($xacNhan && $thu['Trang_Thai'] !== 'Thành Công') throw new LoiXacThuc('Yêu cầu đã kết thúc.',409);
         $lenh = $pdo->prepare("SELECT COUNT(*) FROM Thanh_Toan WHERE Ma_DH=? AND Loai_GD='Hoàn Tiền' AND Trang_Thai='Cần Hoàn Tiền'");
         $lenh->execute([$maDH]);
         $canHoan = (int) $lenh->fetchColumn() > 0;
         $pdo->commit();
+        if ($daHetHanKhiXacNhan) {
+            throw new LoiXacThuc('Đơn hàng đã quá thời hạn thanh toán 15 phút và đã được hủy tự động.', 409);
+        }
         return ['Ma_DH'=>$maDH,'Trang_Thai_Don'=>$don['Trang_Thai'],'Trang_Thai'=>$thu['Trang_Thai'],'So_Tien'=>$thu['So_Tien'],
             'Da_Nhan'=>$meta['da_nhan'] ?? 0,'Can_Hoan_Tien'=>$canHoan,'Han_Thanh_Toan'=>(int)$han['Han'],
-            'demo'=>true,'qr'=>$don['Phuong_Thuc_TT']==='Trực Tuyến' && $thu['Trang_Thai']==='Chờ Xác Nhận' ? taoQrDemo($maDH) : null,'url'=>null];
+            'demo'=>true,'cho_phep_tu_xac_nhan'=>choPhepThanhToanDemo(),
+            'qr'=>$don['Phuong_Thuc_TT']==='Trực Tuyến' && $thu['Trang_Thai']==='Chờ Xác Nhận' ? taoQrDemo($maDH) : null,'url'=>null];
     } catch (Throwable $loi) {
         if ($pdo->inTransaction()) $pdo->rollBack();
         nemLoiGiaoDichDonHang($loi);

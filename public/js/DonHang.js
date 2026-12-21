@@ -9,7 +9,7 @@ async function showCustomerOrders() {
         if (P.page === 'tai-khoan-chi-tiet-don-hang') {
             const { data } = await P.api('api/don-hang.php?action=chi-tiet&id=' + encodeURIComponent(id ?? ''));
             orderView.innerHTML = `<div class="panel"><h2>${esc(data.Ma_DH)}</h2>
-                <p>${esc(data.Trang_Thai)} · ${esc(data.Ma_CN)} · ${esc(data.Phuong_Thuc_TT)}</p>
+                <p data-order-header-status>${esc(data.Trang_Thai)} · ${esc(data.Ma_CN)} · ${esc(data.Phuong_Thuc_TT)}</p>
                 <p>${esc(data.Ten_Nguoi_Nhan)} · ${esc(data.Dia_Chi_Giao_Hang)}</p>
                 ${data.items.map(item => `<div class="row small"><span>${esc(item.Ten_Hang_Khi_Dat)} × ${item.So_Luong}</span><b>${money(item.Don_Gia_Khi_Dat * item.So_Luong)}</b></div>`).join('')}
                 <div class="row total"><span>Tổng cộng</span><b>${money(data.Tong_Tien)}</b></div>
@@ -20,7 +20,12 @@ async function showCustomerOrders() {
             if (data.Phuong_Thuc_TT === 'Trực Tuyến' && data.Trang_Thai === 'Chờ Thanh Toán') {
                 const panel = document.createElement('div');
                 orderView.append(panel);
-                await P.showOrderDemoPayment(panel, data.Ma_DH);
+                await P.showOrderDemoPayment(panel, data.Ma_DH, capNhat => {
+                    const dongTrangThai = orderView.querySelector('[data-order-header-status]');
+                    if (dongTrangThai && capNhat?.Trang_Thai_Don) {
+                        dongTrangThai.textContent = `${capNhat.Trang_Thai_Don} · ${data.Ma_CN} · ${data.Phuong_Thuc_TT}`;
+                    }
+                });
             }
             return;
         }

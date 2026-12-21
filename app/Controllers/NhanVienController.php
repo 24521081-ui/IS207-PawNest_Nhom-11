@@ -341,7 +341,7 @@ function xuLyYeuCauNhanVien(string $action, array $query, array $body): array
         } else {
             $loiGuiMail = null;
             try {
-                $sent = yeuCauDatLaiMatKhau(['email' => $diaChiEmail], $ketQua['Ma_TK']);
+                $sent = yeuCauDatLaiMatKhau(['email' => $diaChiEmail], $ketQua['Ma_TK'], 'tao-nhan-vien');
                 if (!$sent) {
                     $loiGuiMail = 'Chưa gửi được email thiết lập mật khẩu do giới hạn tần suất gửi.';
                 }

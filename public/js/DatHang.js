@@ -229,7 +229,7 @@
         const results = branches.concat(excluded);
         P.mount('#checkout-quotes', results.map(branch => `<section>
             <h3>${esc(branch.Ten_CN ?? branch.Ma_CN)}</h3>
-            ${branch.success ? `<p>Đã tạo đơn ${esc(branch.order.Ma_DH)} · ${esc(branch.order.Trang_Thai)}</p>
+            ${branch.success ? `<p data-checkout-order-status="${esc(branch.order.Ma_DH)}">Đã tạo đơn ${esc(branch.order.Ma_DH)} · ${esc(branch.order.Trang_Thai)}</p>
                 <a href="${esc(P.url('tai-khoan-chi-tiet-don-hang', {id:branch.order.Ma_DH}))}">Xem đơn hàng</a>` :
                 `<p class="error">${esc(branch.message)}</p>`}
         </section>`).join(''));
@@ -237,7 +237,13 @@
             branch.order.Phuong_Thuc_TT === 'Trực Tuyến').map(async branch => {
             const panel = document.createElement('div');
             $('#checkout-quotes').append(panel);
-            await P.showOrderDemoPayment(panel, branch.order.Ma_DH);
+            await P.showOrderDemoPayment(panel, branch.order.Ma_DH, capNhat => {
+                const dongTrangThai = [...document.querySelectorAll('[data-checkout-order-status]')]
+                    .find(el => el.dataset.checkoutOrderStatus === branch.order.Ma_DH);
+                if (dongTrangThai && capNhat?.Trang_Thai_Don) {
+                    dongTrangThai.textContent = `Đã tạo đơn ${branch.order.Ma_DH} · ${capNhat.Trang_Thai_Don}`;
+                }
+            });
         }));
     }
 

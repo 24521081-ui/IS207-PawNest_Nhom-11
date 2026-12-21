@@ -28,6 +28,18 @@ function moiTruongDemo(): bool
             || in_array($hostYeuCau, $tapLocal, true));
 }
 
+function choPhepThanhToanDemo(): bool
+{
+    if (!moiTruongDemo()) {
+        return false;
+    }
+    $coThanhToan = getenv('PAWNEST_DEMO_PAYMENT');
+    if ($coThanhToan !== false) {
+        return trim($coThanhToan) === '1';
+    }
+    return getenv('PAWNEST_DEMO') === false;
+}
+
 function duLieuDemoChoPhep(?string $maKH): bool
 {
     return moiTruongDemo() && $maKH !== null && $maKH !== '';

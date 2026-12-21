@@ -1,44 +1,130 @@
 'use strict';
 
-P.showOrderDemoPayment = async function (panel, id) {
+P.showOrderDemoPayment = async function (panel, id, onStatusChange = null) {
     panel.className = 'panel';
     panel.innerHTML = `<h3>Thanh toán QR demo · ${esc(id)}</h3>
-        <p class="notice">Chỉ mô phỏng thanh toán. Không chuyển tiền thật. Nhân viên xác nhận giao dịch demo.</p>
+        <p class="notice" data-demo-notice>Chỉ mô phỏng thanh toán. Không chuyển tiền thật.</p>
         <div data-demo-payment role="status"></div>
-        <button type="button" class="btn outline">Kiểm tra thanh toán / tải lại QR</button>`;
+        <p class="error" data-demo-error role="alert" hidden></p>
+        <div class="button-row" data-demo-actions>
+            <button type="button" class="btn" data-confirm-demo hidden>Xác nhận thanh toán</button>
+            <button type="button" class="btn outline" data-refresh-demo>Kiểm tra thanh toán / tải lại QR</button>
+        </div>`;
+    const notice = panel.querySelector('[data-demo-notice]');
     const details = panel.querySelector('[data-demo-payment]');
-    const button = panel.querySelector('button');
+    const errorBox = panel.querySelector('[data-demo-error]');
+    const actionsRow = panel.querySelector('[data-demo-actions]');
+    const confirmButton = panel.querySelector('[data-confirm-demo]');
+    const refreshButton = panel.querySelector('[data-refresh-demo]');
     let expiryTimer;
-    async function refresh(action) {
-        if (button.disabled) return;
+    let busy = false;
+
+    function setError(msg = '') {
+        errorBox.textContent = msg;
+        errorBox.hidden = msg === '';
+    }
+
+    function renderState(data) {
         clearTimeout(expiryTimer);
-        button.disabled = true;
-        details.textContent = 'Đang lấy trạng thái thanh toán demo…';
+        const deadline = Number(data.Han_Thanh_Toan) * 1000;
+        const pending = data.Trang_Thai_Don === 'Chờ Thanh Toán' && data.Trang_Thai === 'Chờ Xác Nhận';
+        const paid = data.Trang_Thai === 'Thành Công';
+        const notExpired = deadline > Date.now();
+        const canShowQr = pending && notExpired &&
+            typeof data.qr === 'string' && /^data:image\/(?:svg\+xml|png);base64,[A-Za-z0-9+/=]+$/.test(data.qr);
+        const canSelfConfirm = data.demo === true && data.cho_phep_tu_xac_nhan === true && pending && notExpired;
+
+        notice.textContent = paid
+            ? 'Đã xác nhận thanh toán mô phỏng thành công. Đơn hàng đang chờ chi nhánh xử lý.'
+            : canSelfConfirm
+                ? 'Chỉ mô phỏng thanh toán. Không chuyển tiền thật. Nhấn "Xác nhận thanh toán" để mô phỏng giao dịch thành công ngay trên localhost.'
+                : 'Chỉ mô phỏng thanh toán. Không chuyển tiền thật. Nhân viên xác nhận giao dịch demo.';
+
+        details.innerHTML = `<p>Mã đơn: <strong>${esc(data.Ma_DH)}</strong></p>
+            <p>Số tiền mô phỏng: <strong>${money(data.So_Tien)}</strong></p>
+            <p>Trạng thái: <strong>${esc(data.Trang_Thai_Don)}</strong> · ${esc(data.Trang_Thai)}</p>
+            ${!paid && deadline > 0 ? `<p>Thời hạn thanh toán: ${esc(new Date(deadline).toLocaleString('vi-VN', {timeZone:'Asia/Ho_Chi_Minh'}))} (giờ Việt Nam)</p>` : ''}
+            ${canShowQr ? `<img data-demo-qr src="${esc(data.qr)}" alt="QR thanh toán demo đơn ${esc(id)} — không chuyển tiền thật" width="240" height="240" style="max-width:100%;height:auto">` : ''}
+            ${pending && !canShowQr ? '<p>QR chưa khả dụng hoặc đã quá hạn. Kiểm tra lại trạng thái thanh toán.</p>' : ''}`;
+
+        confirmButton.hidden = !canSelfConfirm;
+        refreshButton.hidden = paid;
+        actionsRow.hidden = paid;
+
+        if (typeof onStatusChange === 'function') {
+            onStatusChange(data);
+        }
+
+        if (canShowQr) {
+            expiryTimer = setTimeout(() => {
+                details.querySelector('[data-demo-qr]')?.remove();
+                confirmButton.hidden = true;
+                if (panel.isConnected) {
+                    details.insertAdjacentHTML('beforeend', '<p>Đã đến hạn thanh toán. Kiểm tra lại để cập nhật trạng thái đơn.</p>');
+                }
+            }, Math.min(2147483647, Math.max(0, deadline - Date.now())));
+        }
+    }
+
+    async function refresh(action, keepError = false) {
+        if (busy) return;
+        busy = true;
+        clearTimeout(expiryTimer);
+        confirmButton.disabled = true;
+        refreshButton.disabled = true;
+        if (!keepError) setError('');
+        if (!details.children.length) details.textContent = 'Đang lấy trạng thái thanh toán demo…';
         try {
             const {data} = await P.api('api/thanh-toan.php?' + new URLSearchParams({action, id}), {method:'POST', body:{}});
             if (data.demo !== true || data.Ma_DH !== id) throw new Error('Phản hồi thanh toán demo không hợp lệ.');
-            const deadline = Number(data.Han_Thanh_Toan) * 1000;
-            const pending = data.Trang_Thai_Don === 'Chờ Thanh Toán' && data.Trang_Thai === 'Chờ Xác Nhận';
-            const canShowQr = pending && deadline > Date.now() &&
-                typeof data.qr === 'string' && /^data:image\/(?:svg\+xml|png);base64,[A-Za-z0-9+/=]+$/.test(data.qr);
-            details.innerHTML = `<p>Mã đơn: <strong>${esc(data.Ma_DH)}</strong></p>
-                <p>Số tiền mô phỏng: <strong>${money(data.So_Tien)}</strong></p>
-                <p>${esc(data.Trang_Thai_Don)} · ${esc(data.Trang_Thai)}</p>
-                ${deadline > 0 ? `<p>Thời hạn thanh toán: ${esc(new Date(deadline).toLocaleString('vi-VN', {timeZone:'Asia/Ho_Chi_Minh'}))} (giờ Việt Nam)</p>` : ''}
-                ${canShowQr ? `<img src="${esc(data.qr)}" alt="QR thanh toán demo đơn ${esc(id)} — không chuyển tiền thật" width="240" height="240" style="max-width:100%;height:auto">` : ''}
-                ${pending && !canShowQr ? '<p>QR chưa khả dụng hoặc đã quá hạn. Kiểm tra lại trạng thái thanh toán.</p>' : ''}`;
-            if (canShowQr) expiryTimer = setTimeout(() => {
-                details.querySelector('img')?.remove();
-                if (panel.isConnected) details.insertAdjacentHTML('beforeend', '<p>Đã đến hạn thanh toán. Kiểm tra lại để cập nhật trạng thái đơn.</p>');
-            }, deadline - Date.now());
+            renderState(data);
         } catch (error) {
-            details.textContent = error.message || 'Chưa tải được QR demo. Hãy thử lại; đơn hàng đã được tạo.';
+            if (!keepError) {
+                setError(error.message || 'Chưa tải được QR demo. Hãy thử lại; đơn hàng đã được tạo.');
+            }
             if (error.status === 401) P.profileError(error);
         } finally {
-            button.disabled = false;
+            busy = false;
+            confirmButton.disabled = false;
+            refreshButton.disabled = false;
         }
     }
-    button.addEventListener('click', () => void refresh('kiem-tra'));
+
+    async function confirmPayment() {
+        if (busy || confirmButton.hidden) return;
+        busy = true;
+        clearTimeout(expiryTimer);
+        confirmButton.disabled = true;
+        refreshButton.disabled = true;
+        setError('');
+        try {
+            const {data, message} = await P.api('api/thanh-toan.php?' + new URLSearchParams({action:'khach-xac-nhan-demo', id}), {method:'POST', body:{}});
+            if (data?.demo !== true || data.Ma_DH !== id) throw new Error('Phản hồi xác nhận thanh toán không hợp lệ.');
+            renderState(data);
+            if (typeof loadServerCart === 'function') {
+                void loadServerCart().catch(() => {});
+            }
+            if (typeof notify === 'function') {
+                notify(message || 'Đã xác nhận thanh toán thành công.');
+            }
+        } catch (error) {
+            setError(error.message || 'Chưa xác nhận được thanh toán demo.');
+            if (error.status === 401) {
+                P.profileError(error);
+            } else if (error.status === 409) {
+                busy = false;
+                await refresh('kiem-tra', true);
+                return;
+            }
+        } finally {
+            busy = false;
+            confirmButton.disabled = false;
+            refreshButton.disabled = false;
+        }
+    }
+
+    confirmButton.addEventListener('click', () => void confirmPayment());
+    refreshButton.addEventListener('click', () => void refresh('kiem-tra'));
     await refresh('mo-lien-ket');
 };
 
