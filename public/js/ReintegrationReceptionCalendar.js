@@ -16,7 +16,9 @@ window.ReceptionCalendar = (() => {
         warning:'m12 3 10 18H2L12 3Z M12 8v6m0 3v1',search:'m21 21-5-5M10 17a7 7 0 1 0 0-14 7 7 0 0 0 0 14',
         filter:'M4 6h16M7 12h10m-7 6h4'
     };
-    const icon = name => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[name] || ''}"/></svg>`;
+    const icon = name => window.DesktopApp
+        ? DesktopApp.icon(({in:'receive',out:'handover',warning:'alert'})[name] || name).firstElementChild.outerHTML
+        : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[name] || ''}"/></svg>`;
     const stampValid = value => typeof value === 'string' && /(?:Z|[+-]\d\d:\d\d)$/.test(value) && Number.isFinite(Date.parse(value));
 
     function mount(root, {snapshot = null, now = () => new Date(), bucketMinutes = 60, loadState = 'unconnected', onAction = null, onSelectBooking = null} = {}) {
@@ -39,6 +41,12 @@ window.ReceptionCalendar = (() => {
         let view = ['day','week','list'].includes(query.get('view')) ? query.get('view') : 'week';
         let search = query.get('q') || '', kind = ['Grooming','Lưu trú','Kết hợp'].includes(query.get('kind')) ? query.get('kind') : 'all';
         let eventType = ['receive','handover'].includes(query.get('queue')) ? query.get('queue') : 'all';
+        const serviceGroup = ['grooming','stay','combined'].includes(query.get('group')) ? query.get('group') : '';
+        let servingOnly = query.get('serving') === '1';
+        let pendingOnly = query.get('pending') === '1';
+        let upcomingOnly = query.get('upcoming') === '1';
+        let slotFilter = /^([01]\d|2[0-3]):00$/.test(query.get('slot') ?? '') ? minutes(query.get('slot')) : null;
+        const launchDay = query.has('date') && (pendingOnly || upcomingOnly);
         let attention = false, filtersOpen = false, selectedGroup = null, selectedBooking = null, editing = false;
         let draftDate = null, draftSlot = null, disposition = 'return', agreed = false;
         let canvasWidth = 0, scrollBeforePanel = 0, returnKey = null, tooltipTimer, searchTimer;
@@ -46,7 +54,7 @@ window.ReceptionCalendar = (() => {
         const bucket = [30,60,120].includes(bucketMinutes) ? bucketMinutes : 60;
         const allBookings = () => data?.bookings || [];
         const bookingById = id => allBookings().find(b=>b.id===id);
-        const range = () => view === 'day' ? [date,date] : [weekStart(date),addDays(weekStart(date),6)];
+        const range = () => view === 'day' || (view === 'list' && launchDay) ? [date,date] : [weekStart(date),addDays(weekStart(date),6)];
         const cancelled = b => b.status === 'cancelled';
         const received = b => b.received === true || !!b.receivedAt;
         const handed = b => b.handedOver === true || !!b.handedOverAt;
@@ -73,11 +81,19 @@ window.ReceptionCalendar = (() => {
         function events() {
             const [from,to] = range(), q=search.trim().toLocaleLowerCase('vi');
             return allBookings().filter(b=>(kind === 'all' || b.kind===kind) && (!attention || warning(b)) &&
+                (!servingOnly || (b.active && !cancelled(b) && !handed(b) && (!serviceGroup || b.servingGroups?.includes(serviceGroup)))) &&
                 (!q || [b.id,b.customer?.name,b.customer?.phone,...(b.pets || []).map(p=>p.name)].join(' ').toLocaleLowerCase('vi').includes(q)))
-                .flatMap(b=>['receive','handover'].filter(type=>eventType==='all'||type===eventType).map(type=>({
+                .flatMap(b=>(servingOnly?['handover']:['receive','handover']).filter(type=>eventType==='all'||type===eventType).map(type=>({
                     booking:b,type,at:type==='receive'?b.receiveAt:b.handoverAt,
                     pending:!cancelled(b) && !(type==='receive'?received(b):handed(b))
-                }))).filter(e=>day(e.at)>=from && day(e.at)<=to)
+                }))).filter(e=>{
+                    if (!servingOnly && (day(e.at)<from || day(e.at)>to)) return false;
+                    if (slotFilter !== null && Math.floor(minutes(time(e.at))/60)*60 !== slotFilter) return false;
+                    if (pendingOnly) return e.type === 'receive' ? e.booking.canCheckIn : e.booking.readyForHandover;
+                    if (upcomingOnly) return e.pending && Date.parse(e.at) >= +now()
+                        && (e.booking.canCheckIn || (e.type === 'handover' && e.booking.received));
+                    return true;
+                })
                 .sort((a,b)=>Date.parse(a.at)-Date.parse(b.at)||a.booking.id.localeCompare(b.booking.id)||a.type.localeCompare(b.type));
         }
         function groups() {
@@ -111,7 +127,7 @@ window.ReceptionCalendar = (() => {
                 <button type="button" data-nav="previous" aria-label="Trước">‹</button><button type="button" data-nav="next" aria-label="Sau">›</button>
                 <label class="calendar-date"><span aria-hidden="true">${view==='day'?label(date):`${label(from).slice(0,5)}–${label(to)}`}</span><input type="date" value="${date}" aria-label="Ngày đang xem"></label>
                 <label class="calendar-search">${icon('search')}<input type="search" value="${escape(search)}" placeholder="Tìm kiếm" aria-label="Tìm lịch hẹn"></label>
-                <button type="button" data-filters aria-expanded="${filtersOpen}" aria-controls="calendar-filters">${icon('filter')}Bộ lọc</button>
+                <button type="button" data-filters aria-expanded="${filtersOpen}" aria-controls="calendar-filters">${icon('filter')}Bộ lọc${pendingOnly || upcomingOnly || servingOnly ? ' · Đang lọc' : ''}</button>
                 <select aria-label="Chế độ xem"><option value="week" ${view==='week'?'selected':''}>Tuần</option><option value="day" ${view==='day'?'selected':''}>Ngày</option><option value="list" ${view==='list'?'selected':''}>Danh sách</option></select>
             </div>
             <div class="calendar-filters" id="calendar-filters" ${filtersOpen?'':'hidden'}>
@@ -182,7 +198,7 @@ window.ReceptionCalendar = (() => {
                 content=['receive','handover'].filter(type=>group.events.some(e=>e.type===type)).map(type=>`<section class="calendar-group-section"><h3 class="calendar-${type}">${icon(type==='receive'?'in':'out')}${type==='receive'?'Tiếp nhận':'Bàn giao'}<small>${count(group.events,type)}</small></h3>
                     ${group.events.filter(e=>e.type===type).map(e=>`<button type="button" data-booking="${escape(e.booking.id)}" data-event-type="${type}" class="calendar-booking-row ${e.booking.unread===true?'is-unread':''}"><span>${escape(e.booking.customer?.name)}</span><small>${time(e.at)} · ${escape(e.booking.kind)} · ${e.booking.pets?.length || 0} thú cưng</small><small>${escape(status(e.booking,type))}</small>${e.booking.unread===true?'<i class="calendar-unread" aria-label="Chưa xem"></i>':''}${warning(e.booking)?`<small class="calendar-warning">${escape(warning(e.booking))}</small>`:''}</button>`).join('')}</section>`).join('');
             }
-            return `<aside class="calendar-panel" aria-labelledby="calendar-panel-title"><header><h2 id="calendar-panel-title" tabindex="-1">${title}</h2><button type="button" data-close aria-label="Đóng chi tiết">×</button></header><div class="calendar-panel-content">${content}</div><footer>${footer}</footer></aside>`;
+            return `<aside class="calendar-panel" aria-labelledby="calendar-panel-title"><header><h2 id="calendar-panel-title" tabindex="-1">${title}</h2><button type="button" data-close aria-label="Đóng chi tiết">${window.DesktopApp ? icon('close') : '×'}</button></header><div class="calendar-panel-content">${content}</div><footer>${footer}</footer></aside>`;
         }
         function editor(booking) {
             // Alternative times and quotes are supplied data, never inferred from visible calendar events.
@@ -247,7 +263,7 @@ window.ReceptionCalendar = (() => {
                 resetPanel(); render({focus:`[data-nav="${button.dataset.nav}"]`}); return;
             }
             if(button.hasAttribute('data-filters')) {filtersOpen=!filtersOpen;render({focus:'[data-filters]'});return;}
-            if(button.hasAttribute('data-clear-filters')) {kind='all';eventType='all';attention=false;resetPanel();render({focus:'[data-clear-filters]'});return;}
+            if(button.hasAttribute('data-clear-filters')) {kind='all';eventType='all';attention=pendingOnly=upcomingOnly=servingOnly=false;slotFilter=null;resetPanel();render({focus:'[data-clear-filters]'});return;}
             if(button.dataset.group) {
                 if(selectedGroup===button.dataset.group) return close();
                 if(!selectedGroup&&!selectedBooking) scrollBeforePanel=saveScroll().left;
@@ -286,7 +302,7 @@ window.ReceptionCalendar = (() => {
         root.addEventListener('focusin',event=>{if(event.target.matches('[data-group]'))tooltipFor(event.target);},{signal});
         root.addEventListener('focusout',hideTooltip,{signal});
         root.addEventListener('scroll',event=>{hideTooltip();if(event.target.matches('.calendar-panel-content'))panelScroll=event.target.scrollTop;},{signal,capture:true});
-        document.addEventListener('keydown',event=>{if(event.key==='Escape'&&(selectedGroup||selectedBooking))close();},{signal});
+        document.addEventListener('keydown',event=>{if(event.key==='Escape'&&(selectedGroup||selectedBooking)&&!document.querySelector('.desktop-app dialog[open]'))close();},{signal});
         let resizeTimer;
         const observer=new ResizeObserver(()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{measure();render();},100);});
         observer.observe(root);

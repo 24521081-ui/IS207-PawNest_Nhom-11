@@ -27,7 +27,8 @@ window.ReceptionRoomMonitor = (() => {
     function mount(root,{snapshot=null,now=()=>new Date(),loadState='unconnected',onSelectRoom=null}={}) {
         mounts.get(root)?.destroy();
         const controller=new AbortController(),signal=controller.signal;
-        let data=null,failed=false,selected=null,view=null,filter='',popover=false,canvasWidth=0;
+        const requestedState=new URLSearchParams(location.search).get('roomState');
+        let data=null,failed=false,selected=null,view=null,filter=(requestedState==='unknown'||Object.hasOwn(labels,requestedState))?requestedState:'',popover=false,canvasWidth=0;
         let loading=loadState==='loading';
         function accept(value) {
             if(value===null){data=null;failed=false;return;}
@@ -158,7 +159,7 @@ window.ReceptionRoomMonitor = (() => {
             else if(b.hasAttribute('data-back')){const previous=view;view=null;render({focus:`[data-view="${previous}"]`});root.querySelector('.rm-panel-content').scrollTop=0;}
         },{signal});
         document.addEventListener('click',event=>{if(popover&&!event.target.closest('.rm-toolbar')){popover=false;render();}},{signal});
-        document.addEventListener('keydown',event=>{if(event.key==='Escape'){if(popover){popover=false;render({focus:'[data-popover]'});}else if(selected)close();}},{signal});
+        document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!document.querySelector('.desktop-app dialog[open]')){if(popover){popover=false;render({focus:'[data-popover]'});}else if(selected)close();}},{signal});
         root.addEventListener('error',event=>{if(event.target.tagName==='IMG'){const img=event.target;img.replaceWith(document.createTextNode(img.alt.startsWith('Ảnh loại')?'Chưa có ảnh loại phòng':''));}},{signal,capture:true});
         let resizeTimer;
         const observer=new ResizeObserver(()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(()=>{if(canvasWidth!==root.clientWidth){canvasWidth=root.clientWidth;render();}},80);});

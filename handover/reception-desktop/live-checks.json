@@ -1,0 +1,290 @@
+{
+  "mode": "live",
+  "viewports": [
+    {
+      "width": 1280,
+      "height": 720,
+      "sidebar": 216,
+      "header": 64,
+      "brand": 64,
+      "accountBottom": 720,
+      "legendBottom": 612,
+      "overflow": 0,
+      "scroll": 0,
+      "nav": [
+        "Tổng quan",
+        "Lịch hẹn",
+        "Phân công",
+        "Phòng lưu trú",
+        "Đơn hàng",
+        "Thanh toán",
+        "Khách hàng"
+      ]
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "sidebar": 216,
+      "header": 64,
+      "brand": 64,
+      "accountBottom": 768,
+      "legendBottom": 647.625,
+      "overflow": 0,
+      "scroll": 0,
+      "nav": [
+        "Tổng quan",
+        "Lịch hẹn",
+        "Phân công",
+        "Phòng lưu trú",
+        "Đơn hàng",
+        "Thanh toán",
+        "Khách hàng"
+      ]
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "sidebar": 216,
+      "header": 64,
+      "brand": 64,
+      "accountBottom": 900,
+      "legendBottom": 678,
+      "overflow": 0,
+      "scroll": 0,
+      "nav": [
+        "Tổng quan",
+        "Lịch hẹn",
+        "Phân công",
+        "Phòng lưu trú",
+        "Đơn hàng",
+        "Thanh toán",
+        "Khách hàng"
+      ]
+    },
+    {
+      "width": 1536,
+      "height": 864,
+      "sidebar": 216,
+      "header": 64,
+      "brand": 64,
+      "accountBottom": 864,
+      "legendBottom": 675.71875,
+      "overflow": 0,
+      "scroll": 0,
+      "nav": [
+        "Tổng quan",
+        "Lịch hẹn",
+        "Phân công",
+        "Phòng lưu trú",
+        "Đơn hàng",
+        "Thanh toán",
+        "Khách hàng"
+      ]
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "sidebar": 216,
+      "header": 64,
+      "brand": 64,
+      "accountBottom": 1080,
+      "legendBottom": 701,
+      "overflow": 0,
+      "scroll": 0,
+      "nav": [
+        "Tổng quan",
+        "Lịch hẹn",
+        "Phân công",
+        "Phòng lưu trú",
+        "Đơn hàng",
+        "Thanh toán",
+        "Khách hàng"
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "label": "Tổng quan",
+      "query": "?trang=le-tan-tong-quan",
+      "title": "Tổng quan"
+    },
+    {
+      "label": "Lịch hẹn",
+      "query": "?trang=le-tan-lich-dat",
+      "title": "Lịch hẹn"
+    },
+    {
+      "label": "Phân công",
+      "query": "?trang=le-tan-lich-dat&tab=assignments",
+      "title": "Phân công"
+    },
+    {
+      "label": "Phòng lưu trú",
+      "query": "?trang=le-tan-lich-dat&tab=rooms",
+      "title": "Phòng lưu trú"
+    },
+    {
+      "label": "Đơn hàng",
+      "query": "?trang=le-tan-don-hang",
+      "title": "Đơn hàng"
+    },
+    {
+      "label": "Thanh toán",
+      "query": "?trang=le-tan-tong-quan&tab=payment",
+      "title": "Thanh toán"
+    },
+    {
+      "label": "Khách hàng",
+      "query": "?trang=le-tan-khach-hang",
+      "title": "Khách hàng"
+    },
+    {
+      "label": "Chờ tiếp nhận\n                        1 thú c",
+      "query": "?trang=le-tan-lich-dat&queue=receive&date=2026-12-22&view=list&pending=1",
+      "title": "Lịch hẹn"
+    },
+    {
+      "label": "Chờ bàn giao\n                        1 thú cư",
+      "query": "?trang=le-tan-lich-dat&queue=handover&date=2026-12-22&view=list&pending=1",
+      "title": "Lịch hẹn"
+    },
+    {
+      "label": "990.000 đ",
+      "query": "?trang=le-tan-thanh-toan&tu_ngay=2026-12-22&den_ngay=2026-12-22",
+      "title": "Thanh toán"
+    },
+    {
+      "label": "5 thú cưng",
+      "query": "?trang=le-tan-lich-dat&view=list&serving=1",
+      "title": "Lịch hẹn"
+    },
+    {
+      "label": "Grooming1",
+      "query": "?trang=le-tan-lich-dat&view=list&serving=1&group=grooming",
+      "title": "Lịch hẹn"
+    },
+    {
+      "label": "Lưu trú2",
+      "query": "?trang=le-tan-lich-dat&view=list&serving=1&group=stay",
+      "title": "Lịch hẹn"
+    },
+    {
+      "label": "Kết hợp2",
+      "query": "?trang=le-tan-lich-dat&view=list&serving=1&group=combined",
+      "title": "Lịch hẹn"
+    },
+    {
+      "label": "Sẵn sàng14",
+      "query": "?trang=le-tan-lich-dat&tab=rooms&roomState=ready",
+      "title": "Phòng lưu trú"
+    },
+    {
+      "label": "Đang sử dụng4",
+      "query": "?trang=le-tan-lich-dat&tab=rooms&roomState=occupied",
+      "title": "Phòng lưu trú"
+    },
+    {
+      "label": "Cần vệ sinh0",
+      "query": "?trang=le-tan-lich-dat&tab=rooms&roomState=cleaning",
+      "title": "Phòng lưu trú"
+    },
+    {
+      "label": "2",
+      "query": "?trang=le-tan-lich-dat&date=2026-12-23&slot=09%3A00&view=list&upcoming=1&queue=receive",
+      "title": "Lịch hẹn"
+    },
+    {
+      "label": "1",
+      "query": "?trang=le-tan-lich-dat&date=2026-12-23&slot=10%3A00&view=list&upcoming=1&queue=receive",
+      "title": "Lịch hẹn"
+    },
+    {
+      "label": "1",
+      "query": "?trang=le-tan-lich-dat&date=2026-12-23&slot=11%3A00&view=list&upcoming=1&queue=receive",
+      "title": "Lịch hẹn"
+    },
+    {
+      "label": "1",
+      "query": "?trang=le-tan-lich-dat&date=2026-12-23&slot=11%3A00&view=list&upcoming=1&queue=handover",
+      "title": "Lịch hẹn"
+    },
+    {
+      "label": "1",
+      "query": "?trang=le-tan-lich-dat&date=2026-12-23&slot=13%3A00&view=list&upcoming=1&queue=receive",
+      "title": "Lịch hẹn"
+    },
+    {
+      "label": "Đã tiếp nhận dịch vụKhánh LinhKết hợp · Leo21",
+      "query": "?trang=le-tan-chi-tiet-lich-dat&id=DLdes20261222000008",
+      "title": "Chi tiết lịch đặt"
+    }
+  ],
+  "checks": [
+    "Đăng nhập VT02 qua API thật",
+    "API phòng từ chối yêu cầu ngoài chi nhánh",
+    "Sidebar 216px ↔ 64px",
+    "Đánh dấu từng mục và tất cả qua session backend",
+    "Popover, Escape, Drawer và trả focus",
+    "Dialog giữ focus và Quay lại đóng trên trang hiện tại",
+    "Cột biểu đồ mở đúng khung giờ; Drawer lịch hẹn giữ chiều rộng",
+    "Drawer Lịch hẹn quay về đúng nhóm và đóng bằng X",
+    "Phản hồi rỗng hiển thị số 0",
+    "Phản hồi 503 hiển thị lỗi và Thử lại",
+    "Đăng xuất hủy session"
+  ],
+  "values": {
+    "receive": "1",
+    "handover": "1",
+    "cash": "990.000",
+    "serving": "5",
+    "grooming": "1",
+    "stay": "2",
+    "combined": "2",
+    "rooms": "18",
+    "ready": "14",
+    "occupied": "4",
+    "cleaning": "0",
+    "other": "0"
+  },
+  "activityRows": 8,
+  "slots": 4,
+  "exceptions": [],
+  "httpErrors": [
+    [
+      401,
+      "/api/xac-thuc.php?action=thong-tin-ca-nhan"
+    ],
+    [
+      403,
+      "/api/phong.php?action=danh-sach&ma_cn=CN01"
+    ],
+    [
+      503,
+      "/api/dich-vu-dat-lich.php?action=tong-quan"
+    ],
+    [
+      503,
+      "/api/dich-vu-dat-lich.php?action=danh-sach&page=1&page_size=100&ngay=dich-vu&tu_ngay=2026-12-22&den_ngay=2026-12-29"
+    ],
+    [
+      503,
+      "/api/dich-vu-dat-lich.php?action=danh-sach&page=1&page_size=100&nhom=dang-lam"
+    ],
+    [
+      503,
+      "/api/dich-vu-dat-lich.php?action=phong"
+    ],
+    [
+      503,
+      "/api/dich-vu-dat-lich.php?action=danh-sach&ngay=giao-dich&tu_ngay=2026-12-22&den_ngay=2026-12-22&page=1&page_size=8"
+    ],
+    [
+      503,
+      "/api/dich-vu-dat-lich.php?action=danh-sach&page=1&page_size=20"
+    ],
+    [
+      401,
+      "/api/xac-thuc.php?action=thong-tin-ca-nhan"
+    ]
+  ]
+}

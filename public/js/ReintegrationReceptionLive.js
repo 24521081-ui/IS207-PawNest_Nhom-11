@@ -24,6 +24,9 @@ window.ReceptionLive = (() => {
             bookings.push({id:row.Ma_DL,branch:row.Ma_CN,kind:kind(row),status:cancelled(row)?'cancelled':row.Trang_Thai,statusLabel:row.Trang_Thai,
                 customer:{name:row.Khach_Hang?.Ho_Ten,phone:row.Khach_Hang?.SDT},receiveAt,handoverAt,
                 received:received(row),handedOver:row.Trang_Thai==='Hoàn Thành',deposit:row.Da_Coc,
+                readyForHandover:window.DesktopApp?.readyForHandover(row),
+                active:bool(row.Dang_Grooming)||bool(row.Dang_Luu_Tru),
+                servingGroups:detail&&window.DesktopApp?DesktopApp.servingPets([detail]).map(p=>p.group):[],
                 canConfirm:row.Trang_Thai==='Chờ Duyệt'&&row.Trang_Thai_Giu==='DA_DAT_COC',canCheckIn:row.Trang_Thai==='Đã Xác Nhận',
                 serviceUrl:P.url('le-tan-chi-tiet-lich-dat',{id:row.Ma_DL}),
                 pets:(row.Thu_Cung || []).map(p=>{
@@ -105,11 +108,12 @@ window.ReceptionLive = (() => {
     }
     async function start(){
         if(typeof source==='undefined'||source.role!=='VT02'||!source.reception?.serviceApi)return;
-        const calendar=document.getElementById('reception-calendar'),rooms=document.getElementById('reception-rooms'),assignment=document.getElementById('reception-assignment'),overview=document.querySelector('.reception-dashboard');
-        if(!calendar&&!rooms&&!assignment&&!overview)return;
+        const calendar=document.getElementById('reception-calendar'),rooms=document.getElementById('reception-rooms'),assignment=document.getElementById('reception-assignment');
+        if(!calendar&&!rooms&&!assignment)return;
         const branch=source.reception.branchCode,endpoint=source.reception.serviceApi;
-        let rows=[],catalog=[],physical=[],summary={},dailyCash=null,details=new Map(),pending=new Map(),failures=new Set(),epoch=0,inFlight=null,selectedRoom=null,selectedBooking=null;
-        const host=calendar || rooms || assignment || overview,status=document.createElement('div');
+        const serving=calendar&&new URLSearchParams(location.search).get('serving')==='1';
+        let rows=[],catalog=[],physical=[],summary={},details=new Map(),pending=new Map(),failures=new Set(),epoch=0,inFlight=null,selectedRoom=null,selectedBooking=null;
+        const host=calendar || rooms || assignment,status=document.createElement('div');
         status.className='reception-live-status';status.setAttribute('role','status');host.before(status);
         const read=async(action,query={})=>(await P.api(endpoint+'?'+new URLSearchParams({action,...query}))).data;
         const scope=list=>{if(list.some(r=>r.Ma_CN!==branch))throw Error('Dữ liệu nằm ngoài chi nhánh đăng nhập.');return list;};
@@ -138,29 +142,18 @@ window.ReceptionLive = (() => {
         const roomView=rooms?ReceptionRoomMonitor.mount(rooms,{loadState:'loading',onSelectRoom:selectRoom}):null;
         const assignmentView=assignment?ReceptionAssignment.mount(assignment):null;
         function render(){
-            const notifications=document.querySelector('.reception-notifications>div');
-            if(notifications){
-                notifications.replaceChildren();
-                for(const note of summary.Thong_Bao || []){
-                    const item=document.createElement(note.Ma_DL?'a':'p');item.textContent=note.Noi_Dung;
-                    if(note.Ma_DL)item.href=P.url('le-tan-chi-tiet-lich-dat',{id:note.Ma_DL});
-                    notifications.append(item);
-                }
-                if(!notifications.childElementCount)notifications.textContent='Chưa có thông báo.';
-            }
             const calendarData=calendarModel(branch,rows,details);
             calendarView?.update(calendarData);
             const roomData=roomModel(branch,catalog,physical,rows,details,failures);
             roomView?.update(roomData);
             assignmentView?.update(assignmentModel(branch,summary,details));
-            if(overview)renderOverview(overview,calendarData,roomData,summary,dailyCash);
             status.hidden=calendarData.unscheduled===0&&!failures.size;
             status.textContent=calendarData.unscheduled?`${calendarData.unscheduled} lịch chưa đủ thời gian để hiển thị trên Calendar.`:failures.size?'Một số chi tiết chưa tải được. Vui lòng thử lại.':'';
         }
         async function list(){
             const all=[];let page=1,pages=1;
             do{
-                const result=await read('danh-sach',{page:String(page),page_size:'100',ngay:'dich-vu'});
+                const result=await read('danh-sach',{page:String(page),page_size:'100',ngay:'dich-vu',...(serving?{nhom:'dang-lam'}:{})});
                 if(!Array.isArray(result.items)||!Number.isInteger(result.pagination?.total_pages)||result.pagination.total_pages>100000)throw Error('Phản hồi phân trang lịch hẹn không hợp lệ.');
                 all.push(...scope(result.items));pages=result.pagination.total_pages;page++;
             }while(page<=pages);
@@ -173,12 +166,12 @@ window.ReceptionLive = (() => {
                 try{
                     // Calendar depends on bookings, not the room catalogue or dashboard endpoints.
                     const values=calendar
-                        ? [await list(),[],[],{},null]
-                        : await Promise.all([list(),P.api('api/phong.php?action=danh-sach').then(r=>r.data),read('phong'),read('tong-quan'),overview?read('danh-sach',{page:'1',page_size:'1',ngay:'giao-dich',tu_ngay:day(new Date()),den_ngay:day(new Date())}):Promise.resolve(null)]);
+                        ? [await list(),[],[],{}]
+                        : await Promise.all([list(),P.api('api/phong.php?action=danh-sach').then(r=>r.data),read('phong'),assignment?DesktopApp.readSummary(version>1):{}]);
                     if(version!==epoch)return;
-                    [rows,catalog,physical,summary,dailyCash]=values;scope(catalog);scope(physical);
+                    [rows,catalog,physical,summary]=values;scope(catalog);scope(physical);
                     const needed=new Set();
-                    if(assignment)rows.forEach(r=>needed.add(r.Ma_DL));
+                    if(assignment||serving)rows.forEach(r=>needed.add(r.Ma_DL));
                     for(const r of physical)for(const v of r.Lich || [])if(v.Trang_Thai==='Đang Lưu Trú'||v.Nhan_Phong_Thuc_Te&&!v.Tra_Phong_Thuc_Te||r.Ma_Phong===selectedRoom)needed.add(v.Ma_DL);
                     if(selectedBooking)needed.add(selectedBooking);
                     // Bounded concurrency; details are shared across every room of the same booking.
@@ -188,11 +181,6 @@ window.ReceptionLive = (() => {
                 }catch(error){
                     calendarView?.update(null,{state:'error',error:error.message});roomView?.update(null,{state:'error'});
                     assignmentView?.update(null);
-                    if(overview){
-                        overview.querySelectorAll('strong').forEach(node=>{node.textContent='—';});
-                        overview.querySelectorAll('.reception-activity ul,.reception-schedule-data').forEach(node=>node.remove());
-                        const roomStatus=overview.querySelector('.reception-rooms>.reception-empty');if(roomStatus)roomStatus.textContent='Không tải được dữ liệu phòng.';
-                    }
                     status.hidden=false;status.replaceChildren(document.createTextNode(error.message+' '));
                     const retry=document.createElement('button');retry.type='button';retry.textContent='Thử lại';retry.onclick=()=>refresh();status.append(retry);
                     if(error.status===401){const link=document.createElement('a');link.textContent='Đăng nhập';link.href=P.url('dang-nhap',{next:source.page});status.append(link);}
@@ -207,32 +195,6 @@ window.ReceptionLive = (() => {
         let timer=polling();
         window.addEventListener('pagehide',()=>clearInterval(timer));
         window.addEventListener('pageshow',event=>{if(event.persisted){refresh();timer=polling();}});
-    }
-    function renderOverview(root,calendar,rooms,summary,dailyCash){
-        const today=day(new Date()),pending=type=>calendar.bookings.filter(b=>b.status!=='cancelled'&&day(type==='receive'?b.receiveAt:b.handoverAt)===today&&!(type==='receive'?b.received:b.handedOver));
-        const count=list=>new Set(list.flatMap(b=>b.pets.map(p=>p.id))).size;
-        root.querySelector(':scope>[role=status]')?.remove();
-        const values=[count(pending('receive')),count(pending('handover'))];
-        root.querySelectorAll('.reception-task strong').forEach((el,i)=>{el.textContent=values[i];});
-        if(dailyCash?.Tong_Giao_Dich){
-            const cents=value=>{const match=/^(\d+)(?:\.(\d{1,2}))?$/.exec(String(value));if(!match)throw Error('Số tiền backend không hợp lệ.');return BigInt(match[1])*100n+BigInt((match[2] || '').padEnd(2,'0'));};
-            const totals=dailyCash.Tong_Giao_Dich,total=cents(totals.Coc)+cents(totals.Con_Lai)-cents(totals.Hoan);
-            root.querySelector('.reception-revenue h2').textContent='Thực thu dịch vụ hôm nay';
-            root.querySelector('.reception-revenue strong').textContent=new Intl.NumberFormat('vi-VN',{maximumFractionDigits:2}).format(Number(total)/100);
-        }
-        const serving=calendar.bookings.filter(b=>b.received&&!b.handedOver&&b.status!=='cancelled');
-        root.querySelector('.reception-serving-total strong').textContent=count(serving);
-        const servingMessage=root.querySelector('.reception-serving>.reception-empty');if(servingMessage)servingMessage.textContent=`${serving.length} lịch đang thực hiện`;
-        const roomSection=root.querySelector('.reception-rooms>.reception-empty');if(roomSection)roomSection.textContent=`${rooms.rooms.filter(r=>r.state==='ready').length} sẵn sàng · ${rooms.rooms.filter(r=>r.state==='occupied').length} đang lưu trú · ${rooms.rooms.filter(r=>r.state==='cleaning').length} cần vệ sinh`;
-        const activity=root.querySelector('.reception-activity');activity.querySelector('.reception-empty')?.remove();activity.querySelector('ul')?.remove();
-        const ul=document.createElement('ul');
-        for(const note of (summary.Thong_Bao || []).slice(0,5)){const li=document.createElement('li');li.textContent=note.Noi_Dung;const small=document.createElement('small');small.textContent=instant(note.Thoi_Diem)?new Date(instant(note.Thoi_Diem)).toLocaleString('vi-VN',{timeZone:zone}):'';li.append(small);ul.append(li);}activity.append(ul);
-        const schedule=root.querySelector('.reception-schedule');schedule.querySelector('.reception-empty')?.remove();schedule.querySelector('.reception-schedule-data')?.remove();
-        const list=document.createElement('div');list.className='reception-schedule-data';
-        for(const b of calendar.bookings.filter(b=>!b.received&&b.status!=='cancelled'&&Date.parse(b.receiveAt)>=Date.now()).sort((a,b)=>Date.parse(a.receiveAt)-Date.parse(b.receiveAt)).slice(0,5)){
-            const link=document.createElement('a');link.href=P.url('le-tan-lich-dat',{date:day(b.receiveAt),q:b.id});link.textContent=[b.customer.name,new Date(b.receiveAt).toLocaleString('vi-VN',{timeZone:zone}),b.kind].filter(Boolean).join(' · ');list.append(link);
-        }
-        if(!list.childElementCount)list.textContent='Chưa có lịch hẹn sắp tới.';schedule.append(list);
     }
     document.addEventListener('DOMContentLoaded',()=>setTimeout(start,0),{once:true});
     return {instant,calendarModel,roomModel,assignmentModel};

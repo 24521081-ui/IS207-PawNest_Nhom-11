@@ -1,19 +1,80 @@
-<?php /** Preserve the approved components without displaying demo values as live data. */ ?>
-<section class="reception-dashboard" aria-label="Tổng quan chi nhánh">
-    <p class="reception-empty" role="status">Chưa kết nối nguồn dữ liệu vận hành.</p>
-    <div class="reception-priority">
-        <section class="reception-work"><h2>Công việc trong ngày</h2>
-            <div class="reception-tasks">
-                <a class="reception-task" href="<?= h($staffUrl('le-tan-lich-dat', ['queue'=>'receive'])) ?>"><span>Chờ tiếp nhận</span><strong>—</strong><small>thú cưng</small></a>
-                <a class="reception-task" href="<?= h($staffUrl('le-tan-lich-dat', ['queue'=>'handover'])) ?>"><span>Chờ bàn giao</span><strong>—</strong><small>thú cưng</small></a>
+<?php
+$today = (new DateTimeImmutable('now', new DateTimeZone('Asia/Ho_Chi_Minh')))->format('Y-m-d');
+$roomsUrl = static fn(array $params = []): string => $staffUrl('le-tan-lich-dat', ['tab'=>'rooms'] + $params);
+$servingUrl = static fn(array $params = []): string => $staffUrl('le-tan-lich-dat', ['view'=>'list','serving'=>'1'] + $params);
+?>
+<div class="desktop-overview" aria-label="Tổng quan chi nhánh" aria-busy="<?= empty($adminPreview) ? 'true' : 'false' ?>">
+    <div class="overview-top">
+        <section>
+            <h2 class="overview-section-rule">Công việc trong ngày</h2>
+            <div class="overview-tasks">
+                <?php foreach (['receive'=>'Chờ tiếp nhận','handover'=>'Chờ bàn giao'] as $queue => $label): ?>
+                    <a class="overview-task" href="<?= h($staffUrl('le-tan-lich-dat', ['queue'=>$queue,'date'=>$today,'view'=>'list','pending'=>'1'])) ?>">
+                        <span class="overview-task-label" data-queue="<?= h($queue) ?>"><?= desktopIcon($queue) ?><?= h($label) ?></span>
+                        <span><strong data-overview-value="<?= h($queue) ?>">—</strong> <small>thú cưng</small></span>
+                    </a>
+                <?php endforeach; ?>
             </div>
         </section>
-        <section class="reception-revenue"><h2>Doanh thu hôm nay</h2><div><strong>—</strong> <span>₫</span></div></section>
+        <section>
+            <h2 class="overview-section-rule">Doanh thu hôm nay</h2>
+            <a class="overview-revenue" href="<?= h($staffUrl('le-tan-thanh-toan', ['tu_ngay'=>$today,'den_ngay'=>$today])) ?>"
+                title="Thực thu dịch vụ gồm cọc và thanh toán thành công, trừ hoàn tiền">
+                <strong data-overview-value="cash">—</strong><span aria-label="đồng"> đ</span>
+            </a>
+        </section>
     </div>
-    <div class="reception-operations">
-        <section class="reception-serving"><h2>Đang phục vụ</h2><div class="reception-serving-total"><strong>—</strong><span>thú cưng</span></div><p class="reception-empty">Chưa có nguồn phân bố dịch vụ.</p></section>
-        <section class="reception-rooms"><h2>Phòng lưu trú</h2><p class="reception-empty">Chưa kết nối dữ liệu phòng.</p><a href="<?= h($staffUrl('le-tan-lich-dat', ['tab'=>'rooms'])) ?>">Xem phòng lưu trú</a></section>
-        <section class="reception-activity"><h2>Hoạt động gần đây</h2><p class="reception-empty">Chưa kết nối nguồn lịch sử.</p></section>
-        <section class="reception-schedule"><div class="reception-section-heading"><h2>Lịch hẹn sắp tới</h2><a href="<?= h($staffUrl('le-tan-lich-dat')) ?>">Xem lịch hẹn</a></div><p class="reception-empty">Chưa kết nối dữ liệu Calendar.</p></section>
+    <div class="overview-lower">
+        <div class="overview-operations">
+            <div class="overview-split">
+                <section class="overview-serving">
+                    <h2>Đang phục vụ</h2>
+                    <a class="overview-serving-total" href="<?= h($servingUrl()) ?>"><strong data-overview-value="serving">—</strong> <small>thú cưng</small></a>
+                    <div class="overview-distribution" aria-hidden="true">
+                        <?php foreach (['grooming','stay','combined'] as $key): ?><span data-overview-segment="<?= h($key) ?>"></span><?php endforeach; ?>
+                    </div>
+                    <div class="overview-breakdown">
+                        <?php foreach (['grooming'=>'Grooming','stay'=>'Lưu trú','combined'=>'Kết hợp'] as $key => $label): ?>
+                            <a href="<?= h($servingUrl(['group'=>$key])) ?>"><span><i data-series="<?= h($key) ?>"></i><?= h($label) ?></span><strong data-overview-value="<?= h($key) ?>">—</strong></a>
+                        <?php endforeach; ?>
+                    </div>
+                </section>
+                <section class="overview-rooms">
+                    <h2>Phòng lưu trú</h2>
+                    <div class="overview-room-contents">
+                        <a class="overview-donut" href="<?= h($roomsUrl()) ?>" aria-label="Xem tất cả phòng lưu trú">
+                            <svg viewBox="0 0 128 128" aria-hidden="true">
+                                <circle cx="64" cy="64" r="54" fill="none" stroke-width="16"/>
+                                <?php foreach (['ready','occupied','cleaning','other'] as $key): ?>
+                                    <circle cx="64" cy="64" r="54" fill="none" stroke-width="16" pathLength="100"
+                                        transform="rotate(-90 64 64)" data-room-segment="<?= h($key) ?>" stroke-dasharray="0 100"/>
+                                <?php endforeach; ?>
+                            </svg>
+                            <span><strong data-overview-value="rooms">—</strong><small>phòng</small></span>
+                        </a>
+                        <div class="overview-room-legend">
+                            <?php foreach (['ready'=>'Sẵn sàng','occupied'=>'Đang sử dụng','cleaning'=>'Cần vệ sinh','other'=>'Trạng thái khác'] as $key => $label): ?>
+                                <a href="<?= h($roomsUrl(['roomState'=>$key === 'other' ? 'unknown' : $key])) ?>" <?= $key === 'other' ? 'hidden' : '' ?>>
+                                    <i data-series="<?= h($key) ?>"></i><span><?= h($label) ?></span><strong data-overview-value="<?= h($key) ?>">—</strong>
+                                </a>
+                            <?php endforeach; ?>
+                        </div>
+                    </div>
+                </section>
+            </div>
+            <section class="overview-schedule">
+                <header><h2>Lịch trình sắp tới</h2><a href="<?= h($staffUrl('le-tan-lich-dat')) ?>">Xem lịch hẹn</a></header>
+                <div class="overview-chart" data-overview-chart aria-label="Số thú cưng tiếp nhận và bàn giao theo giờ"></div>
+                <div class="overview-chart-legend"><span><i data-series="receive"></i>Tiếp nhận</span><span><i data-series="handover"></i>Bàn giao</span></div>
+            </section>
+        </div>
+        <section class="overview-activity">
+            <h2 class="overview-section-rule">Hoạt động gần đây</h2>
+            <ul data-overview-activity></ul>
+        </section>
     </div>
-</section>
+    <div class="overview-status">
+        <p data-overview-status role="status"><?= empty($adminPreview) ? 'Đang tải dữ liệu…' : 'Đăng nhập bằng tài khoản lễ tân để xem dữ liệu vận hành.' ?></p>
+        <button type="button" class="desktop-button" data-overview-retry hidden>Thử lại</button>
+    </div>
+</div>

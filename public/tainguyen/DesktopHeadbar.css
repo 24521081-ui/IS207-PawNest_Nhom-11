@@ -1,0 +1,29 @@
+.staff-body .desktop-app .desktop-headbar {
+    display: flex; flex-wrap: nowrap; align-items: center; justify-content: flex-start; gap: 12px;
+    box-sizing: border-box; width: 100%; min-width: 0; padding: 0 var(--desktop-padding);
+    height: var(--desktop-headbar); min-height: var(--desktop-headbar); flex: 0 0 var(--desktop-headbar);
+    background: var(--desktop-surface); border-bottom: 1px solid var(--desktop-border);
+    color: var(--desktop-text); font-family: var(--desktop-font);
+}
+.desktop-headbar h1 { margin: 0 auto 0 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 600 20px/28px var(--desktop-font); }
+.desktop-headbar-divider { height: 24px; width: 1px; flex: none; background: var(--desktop-border); }
+.desktop-headbar time { display: flex; gap: 8px; white-space: nowrap; font-size: 11px; font-variant-numeric: tabular-nums; color: var(--desktop-text-secondary); }
+.desktop-notification { position: relative; flex: none; }
+.desktop-unread { position: absolute; width: 8px; height: 8px; top: 5px; right: 5px; border-radius: 50%; background: var(--desktop-primary); border: 1px solid white; }
+.desktop-notification-panel { top: calc(100% + 8px); right: 0; width: min(360px, calc(100vw - 32px)); max-height: min(510px, calc(100dvh - 80px)); display: flex; flex-direction: column; }
+.desktop-notification-panel header { display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; }
+.desktop-notification-panel h2 { font: 600 15px/22px var(--desktop-font); margin: 0; }
+.desktop-notification-filters { display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--desktop-border); padding: 0 12px; }
+.desktop-notification-filters button { background: none; border: 0; color: var(--desktop-text-secondary); min-height: 36px; cursor: pointer; }
+.desktop-notification-filters button[aria-pressed="true"] { box-shadow: inset 0 -2px var(--desktop-primary); color: var(--desktop-primary); }
+.desktop-notification-filters .desktop-icon-button { margin-left: auto; }
+.desktop-notification-filters button:disabled { opacity: .4; cursor: default; }
+.desktop-notification-panel [role="status"] { margin: 0; padding: 8px 12px; }
+.desktop-notification-panel [role="status"]:empty { display: none; }
+.desktop-notification-panel ul { margin: 0; padding: 0; list-style: none; overflow: auto; }
+.desktop-notification-panel li > a { display: grid; grid-template-columns: 18px minmax(0,1fr) auto; align-items: start; gap: 8px; padding: 10px 12px; border-bottom: 1px solid var(--desktop-border-subtle); color: inherit; text-decoration: none; }
+.desktop-notification-panel li[data-unread] { background: var(--desktop-hover); }
+.desktop-notification-panel li > a:hover { background: var(--desktop-active); }
+.desktop-notification-panel li small { color: var(--desktop-text-secondary); display: block; font-size: 11px; }
+.desktop-notification-panel li .desktop-unread { position: static; display: inline-block; margin-left: 4px; }
+@media (max-width: 460px) { .desktop-headbar time { display: none; } }

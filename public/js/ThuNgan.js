@@ -63,7 +63,7 @@ function setupCounter() {
     account.querySelector('.counter-bell').onclick = () => {
         const count = branchBills().filter(b=>!finalized(b) && b.remaining>0).length;
         modal(`<h2>Thông báo</h2><p>${count} hóa đơn còn phải thu tại ${esc(leTanBranchName)} (mô phỏng).</p>
-            <a href="${billUrl(billingRoute)}">Xem hóa đơn</a>`);
+            <a href="${billUrl(billingRoute,{tab:'payment'})}">Xem hóa đơn</a>`);
     };
 }
 

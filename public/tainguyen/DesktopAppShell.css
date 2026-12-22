@@ -1,0 +1,80 @@
+@font-face {
+    font-family: 'PawNest Inter';
+    src: url('fonts/inter/Inter-variable.ttf') format('truetype');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+.staff-body .desktop-app {
+    --desktop-bg: #fff;
+    --desktop-surface: #fff;
+    --desktop-primary: #003459;
+    --desktop-primary-hover: #174b70;
+    --desktop-text: #20262b;
+    --desktop-text-secondary: #62696f;
+    --desktop-text-muted: #70777d;
+    --desktop-border: #dce1e5;
+    --desktop-border-subtle: #e5e7eb;
+    --desktop-active: #e5eef7;
+    --desktop-hover: #edf3f8;
+    --desktop-neutral: #f0f3f5;
+    --desktop-disabled: #a8bccc;
+    --desktop-chart-primary: #365b7d;
+    --desktop-chart-secondary: #7895af;
+    --desktop-chart-light: #a8bcce;
+    --desktop-chart-neutral: #e0e8ef;
+    --desktop-receive: #52836a;
+    --desktop-handover: #b57575;
+    --desktop-warning: #927741;
+    --desktop-danger: #a05b60;
+    --desktop-sidebar: 216px;
+    --desktop-sidebar-compact: 64px;
+    --desktop-headbar: 64px;
+    --desktop-padding: 24px;
+    --desktop-sidebar-current: var(--desktop-sidebar);
+    --desktop-font: 'PawNest Inter', Arial, sans-serif;
+    --desktop-drawer-width: min(340px, 100vw);
+    --desktop-motion: 200ms;
+    --desktop-popover-layer: 40;
+    --desktop-drawer-layer: 30;
+    --desktop-drawer-shadow: -8px 0 24px rgb(0 24 45 / 8%);
+    display: flex;
+    width: 100%;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+    background: var(--desktop-bg);
+    color: var(--desktop-text);
+    font: 400 13px/20px var(--desktop-font);
+}
+
+.desktop-app.is-collapsed { --desktop-sidebar-current: var(--desktop-sidebar-compact); }
+.desktop-app > .staff-main-column { flex: 1 1 auto; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+.staff-body .desktop-app #staff-main { min-height: 0; min-width: 0; flex: 1 1 auto; overflow: auto; padding: var(--desktop-padding); background: var(--desktop-bg); }
+.staff-body .desktop-app #staff-main > .staff-content-inner { min-width: 0; min-height: 0; width: 100%; max-width: none; margin: 0; }
+.desktop-app button { font-family: inherit; }
+.desktop-app :focus-visible { outline: 2px solid var(--desktop-primary-hover); outline-offset: 2px; }
+.desktop-app [hidden] { display: none; }
+.desktop-icon { width: 18px; height: 18px; flex: none; }
+.desktop-workspace-links { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 12px; color: var(--desktop-primary); }
+
+/* Existing operational drawers share the same overlay geometry. */
+.desktop-app #reception-rooms .rm-viewport.rm-with-panel { width: 100%; }
+.desktop-app #reception-rooms .rm-panel,
+.desktop-app .calendar-panel {
+    position: fixed;
+    inset: var(--desktop-headbar) 0 0 auto;
+    width: var(--desktop-drawer-width);
+    z-index: var(--desktop-drawer-layer);
+    background: var(--desktop-surface);
+    box-shadow: var(--desktop-drawer-shadow);
+    animation: desktop-drawer-in var(--desktop-motion) ease-out;
+}
+@keyframes desktop-drawer-in { from { transform: translateX(100%); } }
+@media (max-width: 900px) {
+    .staff-body .desktop-app { --desktop-padding: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .staff-body .desktop-app { --desktop-motion: 0ms; }
+}

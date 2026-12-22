@@ -17,8 +17,9 @@
         location.replace(P.url('le-tan-lich-dat',{nhom:params.get('nhom')==='da-phan-cong'?'da-phan-cong':'cho-phan-cong',...(selected?{id:selected}:{})}));
         return;
     }
-    const paymentPage=P.page==='le-tan-thanh-toan';
-    const filters = {q:'',trang_thai:'',nhom:params.get('nhom')??'',viec:params.get('viec')||'',loai:(P.page==='care-services'||params.get('view')==='services')?'spa':(P.page==='care-stays'||params.get('view')==='stays')?'luu-tru':'',tu_ngay:'',den_ngay:'',ngay:paymentPage?'giao-dich':care?'':'dich-vu'};
+    const paymentPage=P.page==='le-tan-thanh-toan'||(P.page==='le-tan-tong-quan'&&params.get('tab')==='history');
+    const paymentDate = key => paymentPage && /^\d{4}-\d{2}-\d{2}$/.test(params.get(key) ?? '') ? params.get(key) : '';
+    const filters = {q:'',trang_thai:'',nhom:params.get('nhom')??'',viec:params.get('viec')||'',loai:(P.page==='care-services'||params.get('view')==='services')?'spa':(P.page==='care-stays'||params.get('view')==='stays')?'luu-tru':'',tu_ngay:paymentDate('tu_ngay'),den_ngay:paymentDate('den_ngay'),ngay:paymentPage?'giao-dich':care?'':'dich-vu'};
     const defaults={...filters,loai:'',nhom:'',viec:''};
     const mode=r=>({spa:'Grooming','luu-tru':'Lưu trú','ket-hop':'Lưu trú & Grooming'})[r.Hinh_Thuc]||'Dịch vụ';
     const badge=s=>`<span class="service-badge" data-status="${esc(s)}">${esc(s)}</span>`;
@@ -28,7 +29,7 @@
     const date = v => P.serviceTime(v);
     const amount = v => `<span class="service-amount">${esc(money(Number(v||0)))}</span>`;
     const panel = (title, content) => `<section class="panel"><h2>${esc(title)}</h2>${content || '<p>Chưa có dữ liệu.</p>'}</section>`;
-    const dashboard=['le-tan-tong-quan','care-dashboard','branch-dashboard','system-dashboard'].includes(P.page);
+    const dashboard=!paymentPage&&['le-tan-tong-quan','care-dashboard','branch-dashboard','system-dashboard'].includes(P.page);
     const loadWeek = care && dashboard ? createCareWeek(root, request) : null;
     const today=P.date();
     const tableRows=rows=>rows.map(row=>`<tr>${row.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');

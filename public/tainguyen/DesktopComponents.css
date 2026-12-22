@@ -1,0 +1,38 @@
+.desktop-app .desktop-icon-button {
+    position: relative; display: inline-grid; place-items: center; width: 34px; height: 34px;
+    flex: 0 0 34px; padding: 0; border: 0; border-radius: 4px; background: transparent;
+    color: var(--desktop-text-secondary); cursor: pointer;
+}
+.desktop-app .desktop-icon-button:hover { background: var(--desktop-hover); color: var(--desktop-primary); }
+.desktop-popover {
+    position: absolute; z-index: var(--desktop-popover-layer); background: var(--desktop-surface);
+    color: var(--desktop-text); border: 1px solid var(--desktop-border); border-radius: 4px;
+    box-shadow: 0 5px 18px rgb(0 24 45 / 10%);
+}
+.desktop-app :is(.desktop-drawer,.desktop-confirmation) { color: var(--desktop-text); background: var(--desktop-surface); font: 400 13px/20px var(--desktop-font); }
+.desktop-app .desktop-drawer {
+    position: fixed; inset: var(--desktop-headbar) 0 0 auto; margin: 0; height: auto; max-height: none;
+    width: var(--desktop-drawer-width); max-width: 100%; border: 0; border-left: 1px solid var(--desktop-border);
+    padding: 0; box-shadow: var(--desktop-drawer-shadow);
+}
+.desktop-drawer[open] { display: flex; flex-direction: column; animation: desktop-drawer-in var(--desktop-motion) ease-out; }
+.desktop-drawer[open][data-closing] { animation: desktop-drawer-in var(--desktop-motion) ease-out reverse; }
+.desktop-drawer::backdrop { background: transparent; }
+.desktop-drawer header { display: flex; align-items: center; justify-content: space-between; padding: 8px 16px; border-bottom: 1px solid var(--desktop-border); }
+.desktop-drawer h2 { margin: 0; font: 600 14px/20px var(--desktop-font); }
+.desktop-drawer-body { min-height: 0; flex: 1; overflow: auto; padding: 20px; }
+.desktop-drawer-body h3 { font: 500 20px/28px var(--desktop-font); margin: 12px 0 16px; }
+.desktop-drawer-body dl { display: grid; grid-template-columns: auto minmax(0,1fr); gap: 12px; margin: 0; }
+.desktop-drawer-body dt { color: var(--desktop-text-secondary); }
+.desktop-drawer-body dd { margin: 0; overflow-wrap: anywhere; }
+.desktop-app .desktop-confirmation { width: min(380px, calc(100vw - 32px)); padding: 24px; border: 1px solid var(--desktop-border); border-radius: 4px; box-shadow: 0 8px 24px rgb(0 24 45 / 12%); }
+.desktop-confirmation::backdrop { background: rgb(0 24 45 / 22%); }
+.desktop-confirmation h2 { margin: 0 0 8px; font: 600 16px/22px var(--desktop-font); }
+.desktop-confirmation p { margin: 0 0 16px; }
+.desktop-confirmation [role="alert"] { color: var(--desktop-danger); }
+.desktop-confirmation-actions { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.desktop-button { border: 0; border-radius: 4px; min-height: 38px; padding: 8px 12px; background: var(--desktop-neutral); color: var(--desktop-text); font: 500 13px/20px var(--desktop-font); cursor: pointer; }
+.desktop-button:hover { background: var(--desktop-border); }
+.desktop-primary-button { color: white; background: var(--desktop-primary); }
+.desktop-primary-button:hover { background: var(--desktop-primary-hover); }
+.desktop-primary-button:disabled { background: var(--desktop-disabled); cursor: default; }

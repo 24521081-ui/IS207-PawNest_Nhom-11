@@ -1,0 +1,63 @@
+.staff-body .desktop-app.staff-shell #staff-sidebar {
+    position: relative;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    flex: 0 0 var(--desktop-sidebar-current);
+    width: var(--desktop-sidebar-current);
+    min-width: 0;
+    height: 100%;
+    padding: 0;
+    overflow: visible;
+    transform: none;
+    background: var(--desktop-surface);
+    color: var(--desktop-text);
+    border-right: 1px solid var(--desktop-border);
+    transition: width var(--desktop-motion) ease, flex-basis var(--desktop-motion) ease;
+    font-family: var(--desktop-font);
+}
+.desktop-brand {
+    display: flex; align-items: center; gap: 8px; padding: 0 16px;
+    height: var(--desktop-headbar); flex: 0 0 var(--desktop-headbar);
+    border-bottom: 1px solid var(--desktop-border); color: var(--desktop-primary);
+}
+.desktop-brand img { flex: none; object-fit: contain; }
+.desktop-sidebar-copy { min-width: 0; white-space: nowrap; }
+.desktop-brand strong { display: block; font-size: 22px; font-weight: 700; line-height: 26px; }
+.desktop-brand small,
+.desktop-account-trigger small { display: block; font-size: 11px; line-height: 16px; color: var(--desktop-text-secondary); overflow: hidden; text-overflow: ellipsis; }
+.desktop-nav { flex: 1; min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: 4px; padding: 12px 10px; }
+.desktop-nav a {
+    display: flex; flex: 0 0 40px; align-items: center; gap: 12px; padding: 0 12px;
+    color: var(--desktop-text); border-radius: 4px; font: 500 13px/20px var(--desktop-font);
+    white-space: nowrap; text-decoration: none;
+}
+.desktop-nav a .desktop-icon { color: var(--desktop-text-secondary); }
+.desktop-nav a:hover { background: var(--desktop-hover); }
+.desktop-nav a[aria-current="page"] { background: var(--desktop-active); box-shadow: inset 3px 0 var(--desktop-primary); }
+.desktop-nav a[aria-current="page"], .desktop-nav a[aria-current="page"] .desktop-icon { color: var(--desktop-primary); }
+.desktop-identity { position: relative; border-top: 1px solid var(--desktop-border); padding: 12px; }
+.desktop-account-trigger {
+    display: flex; align-items: center; gap: 8px; width: 100%; background: none; border: 0;
+    text-align: left; padding: 0; color: var(--desktop-text); cursor: pointer; border-radius: 4px;
+}
+.desktop-account-trigger:hover { background: var(--desktop-hover); }
+.desktop-account-trigger strong { display: block; font-size: 12px; line-height: 18px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; }
+.desktop-account-trigger .desktop-sidebar-copy:last-child { margin-left: auto; display: flex; }
+.desktop-avatar {
+    display: grid; place-items: center; flex: 0 0 34px; width: 34px; height: 34px;
+    border-radius: 50%; color: white; background: var(--desktop-primary); font: 500 12px/16px var(--desktop-font);
+}
+.desktop-app.is-collapsed .desktop-sidebar-copy { display: none; }
+.desktop-app.is-collapsed :is(.desktop-brand,.desktop-nav a,.desktop-account-trigger) { justify-content: center; padding-inline: 0; }
+.desktop-account { bottom: calc(100% + 4px); left: 8px; width: 208px; padding: 4px; }
+.desktop-account button {
+    display: flex; width: 100%; align-items: center; gap: 8px; min-height: 38px; border: 0; background: none;
+    padding: 0 8px; color: var(--desktop-text); text-align: left; cursor: pointer;
+}
+.desktop-account button:hover { background: var(--desktop-hover); }
+.desktop-account .desktop-icon { width: 16px; height: 16px; }
+@media (max-width: 760px) {
+    .staff-body .desktop-app.staff-shell #staff-sidebar { position: fixed; inset: 0 auto 0 0; z-index: 120; transform: translateX(-100%); visibility: hidden; }
+    .staff-body .desktop-app.staff-shell #staff-sidebar.is-open { transform: none; visibility: visible; }
+}
