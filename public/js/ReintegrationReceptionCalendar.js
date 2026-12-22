@@ -176,7 +176,7 @@ window.ReceptionCalendar = (() => {
                     footer=`${late&&booking.kind==='Grooming'?'<button type="button" data-edit>Kiểm tra giờ Grooming</button>':''}<p class="calendar-blocked">Chưa kết nối thao tác tiếp nhận và hủy lịch.</p>`;
                 }
                 if(onAction){
-                    footer=`${booking.canConfirm?`<button type="button" data-live-action="xac-nhan-lich" ${busyAction?'disabled':''}>Xác nhận lịch</button>`:''}${booking.canCheckIn?`<button type="button" data-live-action="check-in" ${busyAction?'disabled':''}>Tiếp nhận</button>`:''}${booking.serviceUrl?`<a class="calendar-live-link" href="${escape(booking.serviceUrl)}">Xử lý lịch đặt</a>`:''}`;
+                    footer=`${!cancelled(booking)&&!received(booking)&&booking.kind==='Grooming'?'<button type="button" data-edit>Kiểm tra giờ Grooming</button>':''}${booking.canConfirm?`<button type="button" data-live-action="xac-nhan-lich" ${busyAction||sourceState!=='ready'?'disabled':''}>Xác nhận lịch</button>`:''}${booking.canCheckIn?`<button type="button" data-live-action="check-in" ${busyAction||sourceState!=='ready'?'disabled':''}>Tiếp nhận</button>`:''}${booking.serviceUrl?`<a class="calendar-live-link" href="${escape(booking.serviceUrl)}">Xử lý lịch đặt</a>`:''}`;
                 }
             } else if(group) {
                 content=['receive','handover'].filter(type=>group.events.some(e=>e.type===type)).map(type=>`<section class="calendar-group-section"><h3 class="calendar-${type}">${icon(type==='receive'?'in':'out')}${type==='receive'?'Tiếp nhận':'Bàn giao'}<small>${count(group.events,type)}</small></h3>
@@ -191,8 +191,8 @@ window.ReceptionCalendar = (() => {
             if(!draftDate) draftDate=dates[0] || day(now());
             if(!draftSlot) draftSlot=usable.find(o=>day(o.startAt)===draftDate)?.id || null;
             const selected=usable.find(o=>o.id===draftSlot);
-            const start=weekStart(draftDate), dateControls=dates.length?`<div class="calendar-option-navigation"><button type="button" data-option-week="-1" aria-label="Tuần phương án trước">‹</button><label><span>${label(start)}–${label(addDays(start,6))}</span><input type="date" aria-label="Ngày thay thế" value="${draftDate}"></label><button type="button" data-option-week="1" aria-label="Tuần phương án sau">›</button></div>
-                <div class="calendar-option-days">${Array.from({length:7},(_,i)=>addDays(start,i)).map((d,i)=>`<button type="button" data-option-date="${d}" ${dates.includes(d)?'':'disabled'} aria-pressed="${draftDate===d}"><small>${['CN','T2','T3','T4','T5','T6','T7'][i]}</small>${Number(d.slice(-2))}</button>`).join('')}</div>`:'';
+            const start=weekStart(draftDate), dateControls=`<div class="calendar-option-navigation"><button type="button" data-option-week="-1" aria-label="Tuần phương án trước">‹</button><label><span>${label(start)}–${label(addDays(start,6))}</span><input type="date" aria-label="Ngày thay thế" value="${draftDate}"></label><button type="button" data-option-week="1" aria-label="Tuần phương án sau">›</button></div>
+                <div class="calendar-option-days">${Array.from({length:7},(_,i)=>addDays(start,i)).map((d,i)=>`<button type="button" data-option-date="${d}" ${dates.includes(d)?'':'disabled'} aria-pressed="${draftDate===d}"><small>${['CN','T2','T3','T4','T5','T6','T7'][i]}</small>${Number(d.slice(-2))}</button>`).join('')}</div>`;
             const slots=usable.filter(o=>day(o.startAt)===draftDate);
             const canStay=selected?.canHold===true&&day(selected.startAt)===day(now());
             if(!canStay) disposition='return';
@@ -236,7 +236,7 @@ window.ReceptionCalendar = (() => {
             if(dateField) {try{dateField.querySelector('input').showPicker?.();}catch{dateField.querySelector('input').focus();} return;}
             const button=event.target.closest('button'); if(!button||button.disabled) return;
             if(button.hasAttribute('data-source-retry')){root.dispatchEvent(new CustomEvent('reception-retry',{bubbles:true}));return;}
-            if(button.dataset.liveAction&&onAction&&!busyAction){
+            if(button.dataset.liveAction&&onAction&&!busyAction&&sourceState==='ready'){
                 busyAction=true;const id=selectedBooking;render();
                 Promise.resolve().then(()=>onAction(button.dataset.liveAction,id)).catch(error=>notify(error.message)).finally(()=>{busyAction=false;render();});return;
             }
@@ -292,7 +292,7 @@ window.ReceptionCalendar = (() => {
         observer.observe(root);
         measure(); render();
         const timer=setInterval(()=>{if(!editing&&!root.contains(document.activeElement))render();},60000);
-        const api={update(snapshot,{state='ready',error=''}={}){accept(snapshot);sourceState=state;sourceError=error;if(selectedBooking&&!bookingById(selectedBooking))resetPanel();render();},destroy(){clearInterval(timer);clearTimeout(resizeTimer);clearTimeout(searchTimer);hideTooltip();observer.disconnect();controller.abort();root.replaceChildren();mounted.delete(root);}};
+        const api={update(snapshot,{state='ready',error=''}={}){if(snapshot || state==='ready')accept(snapshot);sourceState=state;sourceError=error;if(selectedBooking&&!bookingById(selectedBooking))resetPanel();render();},destroy(){clearInterval(timer);clearTimeout(resizeTimer);clearTimeout(searchTimer);hideTooltip();observer.disconnect();controller.abort();root.replaceChildren();mounted.delete(root);}};
         mounted.set(root,api);return api;
     }
     document.addEventListener('DOMContentLoaded',()=>{const root=document.getElementById('reception-calendar');if(root)mount(root);},{once:true});

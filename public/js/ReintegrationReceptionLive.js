@@ -171,7 +171,10 @@ window.ReceptionLive = (() => {
             const version=++epoch;pending=new Map();details=new Map();failures=new Set();
             inFlight=(async()=>{
                 try{
-                    const values=await Promise.all([list(),P.api('api/phong.php?action=danh-sach').then(r=>r.data),read('phong'),read('tong-quan'),overview?read('danh-sach',{page:'1',page_size:'1',ngay:'giao-dich',tu_ngay:day(new Date()),den_ngay:day(new Date())}):Promise.resolve(null)]);
+                    // Calendar depends on bookings, not the room catalogue or dashboard endpoints.
+                    const values=calendar
+                        ? [await list(),[],[],{},null]
+                        : await Promise.all([list(),P.api('api/phong.php?action=danh-sach').then(r=>r.data),read('phong'),read('tong-quan'),overview?read('danh-sach',{page:'1',page_size:'1',ngay:'giao-dich',tu_ngay:day(new Date()),den_ngay:day(new Date())}):Promise.resolve(null)]);
                     if(version!==epoch)return;
                     [rows,catalog,physical,summary,dailyCash]=values;scope(catalog);scope(physical);
                     const needed=new Set();

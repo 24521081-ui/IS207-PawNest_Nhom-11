@@ -5,5 +5,20 @@
 .reception-calendar .staff-content-inner{flex-direction:column}
 .reception-live-status{flex-shrink:0}
 .reception-live-status[hidden]{display:none}
+.calendar-source{display:inline-flex;align-items:center;gap:4px;font-size:11px;line-height:20px;color:#525252}
+.calendar-source a{color:#003459;text-decoration:underline}
+.reception-calendar .staff-main-column>.staff-footer{display:none}
 .staff-content-inner>section#service-workspace{min-width:0;max-width:100%;overflow-x:auto}
+/* Compose the recovered source shell without changing VT02 or legacy screens. */
+.recovered-role-shell .staff-sidebar{height:100dvh;position:sticky;top:0;padding:0;overflow:hidden}
+.recovered-role-shell .staff-nav{flex:1;min-height:0;overflow-y:auto}
+.recovered-role-shell .reception-profile{display:flex;align-items:center;text-decoration:none}
+.recovered-role-shell .reception-profile strong,.recovered-role-shell .reception-profile small{display:block;letter-spacing:0}
+.recovered-role-shell .staff-heading{flex:1;text-align:left}
+.recovered-role-shell .reception-header-tools{display:flex;align-items:center;margin-left:auto}
+.recovered-role-shell .reception-notifications summary{list-style:none;cursor:pointer}
+.recovered-role-shell .reception-notifications summary svg{width:18px;height:18px}
+.recovered-role-shell .staff-brand small{letter-spacing:0;text-transform:none}
+.recovered-role-shell .staff-main-column>.staff-footer,.executive-page .staff-main-column>.staff-footer{display:none}
+@media(max-width:900px){.recovered-role-shell .staff-sidebar{position:fixed}.recovered-role-shell .calendar-source{max-width:150px}.recovered-role-shell .reception-header-tools{gap:8px}}
 @media(max-width:900px){.staff-content-inner{overflow-x:auto}.staff-heading h1{font-size:18px}.staff-topbar{gap:8px}.reception-header-tools{margin-left:auto}.reintegration-workflow{font-size:10px}}

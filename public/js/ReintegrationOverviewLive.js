@@ -15,12 +15,22 @@ async function warehouse(){const host=document.getElementById('warehouse-workspa
  window.warehouseReceiptLive={branch:source.admin.branchCode,warehouse:stock[0]?.Ma_Kho,suppliers:[...new Set(details.map(r=>r.Nha_Cung_Cap).filter(Boolean))].map(name=>({id:name,name,active:true})),assignments:{},receipts:details.map(r=>({id:r.Ma_PNH,supplier:r.Nha_Cung_Cap,created:r.Ngay_Tao,creator:r.Ma_NV_Lap,status:r.Trang_Thai,branch:r.Ma_CN,warehouse:r.Ma_Kho,note:r.Ghi_Chu,lines:r.items.map(l=>({sku:l.Ma_SKU,quantity:l.So_Luong,unit:null}))}))};
  window.warehouseCountLive=countDetails.map(r=>({id:r.Ma_PKK,created:r.Ngay_Tao?.slice(0,10).split('-').reverse().join('/'),time:r.Ngay_Tao?.slice(11,16),creator:r.Ma_NV_Lap,status:r.Trang_Thai,lines:r.items.map(l=>({sku:l.Ma_SKU,name:l.Ten_SP,variant:l.Ten_Phan_Loai,unit:null,system:l.SL_He_Thong,count:l.Ly_Do==null?null:l.SL_Thuc_Te,reason:l.Ly_Do}))}));
  window.warehouseOverviewLive.documents=[{title:'Phiếu nhập kho',route:'warehouse-inbound',state:'Nháp',count:details.filter(r=>r.Trang_Thai==='Nháp').length,rows:details.filter(r=>r.Trang_Thai==='Nháp').map(r=>[r.Ma_PNH,r.Nha_Cung_Cap||'Chưa có nhà cung cấp',r.items.length+' mặt hàng'])},{title:'Phiếu kiểm kê',route:'warehouse-stocktake',state:'Nháp',count:counts.filter(r=>r.Trang_Thai==='Nháp').length,rows:counts.filter(r=>r.Trang_Thai==='Nháp').map(r=>[r.Ma_PKK,r.Ghi_Chu||'',r.Ngay_Tao])}];
- for(const name of ['WarehouseReceiptDraft','WarehouseCountDraft','WarehouseOverview','WarehouseInventory','WarehouseReceipts','WarehouseCount'])await new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='js/Reintegration'+name+'.js';script.onload=resolve;script.onerror=reject;document.body.append(script);});
+ await mountWarehouse();
  host.querySelectorAll('*').forEach(node=>{if(node.childNodes.length===1&&node.firstChild.nodeType===Node.TEXT_NODE&&node.textContent.includes('Ngày mẫu'))node.textContent=node.textContent.replace('Ngày mẫu','Cập nhật');});
  // Real mutations remain in the existing backend forms until their refined editors are connected.
- host.addEventListener('click',event=>{const button=event.target.closest('#wo-create,#wi-create,#wr-new,#wc-new');if(!button)return;event.preventDefault();event.stopImmediatePropagation();location.assign('index.php?'+new URLSearchParams({trang:button.id==='wc-new'?'warehouse-stocktake':'warehouse-inbound',backend:'1'}));},true);
  const disclosure=document.createElement('p');disclosure.textContent='Dữ liệu kho từ API thật. Đơn vị tính, nhà cung cấp theo SKU chưa được API cung cấp; dùng nút nghiệp vụ để lập, sửa và xử lý chứng từ trên backend.';disclosure.style.cssText='font-size:12px;color:#526176';controls.append(disclosure);
- }catch(error){host.innerHTML='';const p=document.createElement('p');p.setAttribute('role','alert');p.textContent='Không tải được dữ liệu kho: '+error.message;host.append(p);}
+ }catch(error){
+   const p=document.createElement('p');p.setAttribute('role','alert');p.textContent='Không tải được dữ liệu kho: '+error.message;
+   const retry=document.createElement('button');retry.type='button';retry.textContent='Thử lại';retry.onclick=()=>location.reload();p.append(' ',retry);controls.append(p);
+   // Mount the same tables, filters and draft editors with no business data.
+   // A failed read must never remove the approved workspace or become a zero-stock snapshot.
+   await mountWarehouse();
+ }
+}
+let warehouseMounted=false;
+async function mountWarehouse(){
+ if(warehouseMounted)return;warehouseMounted=true;
+ for(const name of ['WarehouseReceiptDraft','WarehouseCountDraft','WarehouseOverview','WarehouseInventory','WarehouseReceipts','WarehouseCount'])await new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='js/Reintegration'+name+'.js';script.onload=resolve;script.onerror=()=>reject(Error('Không tải được thành phần giao diện kho.'));document.body.append(script);});
 }
 async function branch(){const root=document.getElementById('vt05-overview');if(!root)return;
  root.prepend(backendLink('branch-dashboard','Báo cáo và nghiệp vụ hiện có'));
@@ -48,5 +58,5 @@ async function branch(){const root=document.getElementById('vt05-overview');if(!
  }catch(error){if(version!==revision)return;root.dataset.state='ERROR';root.querySelector('.vt05-status').textContent='Không tải được dữ liệu: '+error.message;}}
  root.querySelector('#vt05-period').addEventListener('change',refresh);await refresh();
 }
-warehouse();branch();
+if(source.admin?.preview)mountWarehouse();else{warehouse();branch();}
 })();

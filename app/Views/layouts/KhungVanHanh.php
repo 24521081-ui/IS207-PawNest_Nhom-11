@@ -1,4 +1,8 @@
 <?php
+if (($user['Ma_VT'] ?? '') === 'VT03' && isset($cauHinh['role']) && thamSo('backend') !== '1') {
+    require __DIR__ . '/KhungChamSoc.php';
+    return;
+}
 if (!isset($cauHinh['role'])) {
 /**
  * Mục đích: Ghép menu, thanh đầu và vùng nội dung công việc nội bộ.
@@ -101,6 +105,7 @@ $workspace=thamSo('workspace');
 $executiveOverview = $roleCode === 'VT06' && $trang === 'system-dashboard' && $workspace !== 'workforce';
 $workforcePage = $roleCode === 'VT06' && ($trang === 'system-employees' || ($trang === 'system-dashboard' && $workspace === 'workforce'));
 $executiveShell = $executiveOverview || $workforcePage;
+$restorationFixture = !empty($adminPreview) && in_array($roleCode, ['VT02','VT03','VT04','VT05','VT06'], true) && (thamSo('restoreSource') === 'fixture' || thamSo('sampleData') === '1');
 if ($workforcePage) {
     $workforceData = ['version'=>'1.3','preview'=>(bool)($adminPreview ?? false),'api'=>empty($adminPreview)?'existing-team-staff-contract':null,'roles'=>[['id'=>'VT05','name'=>'Quản lý chi nhánh','short'=>'Quản lý','color'=>'#334D73'],['id'=>'VT02','name'=>'Lễ tân','short'=>'Lễ tân','color'=>'#6589B5'],['id'=>'VT03','name'=>'Chăm sóc','short'=>'Chăm sóc','color'=>'#80B7BE'],['id'=>'VT04','name'=>'Nhân viên kho','short'=>'Kho','color'=>'#A9AECF']], 'overview'=>['status'=>'unconnected','branches'=>[],'totals'=>null], 'message'=>'Chưa kết nối nguồn nhân sự hệ thống.'];
 }
@@ -129,7 +134,8 @@ $paymentWorkspace = $roleCode === 'VT02' && (($billingPage && thamSo('tab') !== 
 $receptionServices = $roleCode === 'VT02' && $trang === 'le-tan-lich-dat' && thamSo('tab') === 'services';
 $receptionAssignment = $roleCode === 'VT02' && $trang === 'le-tan-lich-dat' && thamSo('tab') === 'assignments';
 $receptionCalendar = $roleCode === 'VT02' && $trang === 'le-tan-lich-dat' && !$roomMap && !$receptionServices && !$receptionAssignment && thamSo('queue') !== 'fees';
-$receptionLive = $roleCode === 'VT02' && empty($adminPreview)
+$calendarFixture = $receptionCalendar && thamSo('calendarSource') === 'fixture';
+$receptionLive = $roleCode === 'VT02' && empty($adminPreview) && !$calendarFixture
     && in_array($trang, ['le-tan-tong-quan','le-tan-lich-dat','le-tan-chi-tiet-lich-dat','le-tan-phan-cong','le-tan-thanh-toan'], true)
     && is_file(dirname(__DIR__, 3) . '/public/api/dich-vu-dat-lich.php');
 $receptionServiceLive = $receptionLive && !$paymentWorkspace && !$receptionOverview && !$receptionCalendar && !$receptionAssignment && !$roomMap
@@ -175,7 +181,15 @@ $staffUrl = static function (string $route, array $params = []) use ($adminPrevi
     if ($roleCode === 'VT02') unset($query['tab'], $query['bill'], $query['q'], $query['id'], $query['queue'], $query['status'], $query['date'], $query['kind']);
     unset($query['trang'], $query['role'], $query['previewRole']);
     $query = array_replace($query, $params);
-    if ($adminPreview) $query['previewRole'] = $roleCode;
+    if ($adminPreview) {
+        $query['previewRole'] = $roleCode;
+        if (thamSo('restoreSource') === 'fixture') $query['restoreSource']='fixture';
+        if (thamSo('sampleData') === '1') {
+            $query['sampleData']='1';
+            if ($roleCode === 'VT03') $query['backend']='1';
+            if ($roleCode === 'VT02' && $route === 'le-tan-lich-dat' && empty($params['tab']) && empty($params['queue'])) $query['calendarSource']='fixture';
+        }
+    }
     return url($route, $query);
 };
 $warehouseMovements = $roleCode === 'VT04' && $trang === 'warehouse-movements';
@@ -266,7 +280,15 @@ $roleTitles = ['VT02'=>'Nhân viên lễ tân','VT03'=>'Nhân viên chăm sóc',
 $roleTitle = $roleTitles[$roleCode] ?? 'Khu vực vận hành';
 $staffUrl = static function (string $route, array $params = []) use ($adminPreview, $roleCode): string {
     $query = $params;
-    if ($adminPreview) $query['previewRole'] = $roleCode;
+    if ($adminPreview) {
+        $query['previewRole'] = $roleCode;
+        if (thamSo('restoreSource') === 'fixture') $query['restoreSource']='fixture';
+        if (thamSo('sampleData') === '1') {
+            $query['sampleData']='1';
+            if ($roleCode === 'VT03') $query['backend']='1';
+            if ($roleCode === 'VT02' && $route === 'le-tan-lich-dat' && empty($params['tab']) && empty($params['queue'])) $query['calendarSource']='fixture';
+        }
+    }
     return url($route, $query);
 };
 
@@ -305,6 +327,7 @@ if ($khoTrucTiep || $donQuanLyTrucTiep) {
     <meta name="description" content="Khu vực vận hành PawNest.">
     <title><?= h($tieuDeTrang) ?></title>
     <link rel="icon" href="tainguyen/images/logo/dog.svg" type="image/svg+xml">
+    <?php if ($restorationFixture): ?><script src="fixtures/role-samples.js" defer></script><?php endif; ?>
     <link rel="stylesheet" href="tainguyen/ReintegrationVanHanhBase.css">
     <link rel="stylesheet" href="tainguyen/ReintegrationVanHanh.css">
     <link rel="stylesheet" href="tainguyen/ReintegrationAdminConsole.css">
@@ -315,7 +338,7 @@ if ($khoTrucTiep || $donQuanLyTrucTiep) {
     <?php if ($roleCode === 'VT02'): ?><link rel="stylesheet" href="tainguyen/ReintegrationThuNgan.css"><?php endif; ?>
     <?php if ($roomMap): ?><link rel="stylesheet" href="tainguyen/ReintegrationPhongLeTan.css"><?php endif; ?>
     <?php if ($roleCode === 'VT02'): ?><link rel="stylesheet" href="tainguyen/ReintegrationReceptionDashboard.css"><?php endif; ?>
-    <?php if ($receptionOverview || $receptionAssignment || $receptionCalendar || $roomMap || $paymentWorkspace): ?><link rel="stylesheet" href="tainguyen/ReintegrationReceptionOverview.css"><?php endif; ?>
+    <?php if ($roleCode === 'VT02' || $receptionOverview || $receptionAssignment || $receptionCalendar || $roomMap || $paymentWorkspace): ?><link rel="stylesheet" href="tainguyen/ReintegrationReceptionOverview.css"><?php endif; ?>
     <?php if ($paymentWorkspace): ?><link rel="stylesheet" href="tainguyen/ReintegrationReceptionPayment.css"><?php endif; ?>
     <?php if ($receptionCalendar): ?><link rel="stylesheet" href="tainguyen/ReintegrationReceptionCalendar.css"><script src="js/ReintegrationReceptionCalendar.js" defer></script><?php endif; ?>
     <?php if ($receptionAssignment): ?><link rel="stylesheet" href="tainguyen/ReintegrationReceptionAssignment.css"><script src="js/ReintegrationReceptionAssignment.js" defer></script><?php endif; ?>
@@ -340,12 +363,14 @@ if ($khoTrucTiep || $donQuanLyTrucTiep) {
     <script src="js/ReintegrationStaffTable.js" defer></script>
     <?php if ($executiveShell): ?><link rel="stylesheet" href="tainguyen/ReintegrationExecutiveDashboard.css"><?php endif; ?>
     <?php if ($workforcePage): ?><link rel="stylesheet" href="tainguyen/ReintegrationWorkforceDashboard.css"><?php endif; ?>
+<?php if ($roleCode === 'VT05' && $refinedContent): ?><link rel="stylesheet" href="tainguyen/ReintegrationRecoveredShell.css"><?php endif; ?>
 <link rel="stylesheet" href="tainguyen/ReintegrationIntegration.css">
 <script src="js/ReintegrationData.js" defer></script>
 <link rel="stylesheet" href="tainguyen/ServiceWorkspace.css"><link rel="stylesheet" href="tainguyen/ChiTiet.css"><link rel="stylesheet" href="tainguyen/BangCuon.css">
 <?php if ($branchRooms): ?><script src="js/ReintegrationReceptionLive.js" defer></script><?php endif; ?>
 </head>
-<body class="staff-body role-<?= h(strtolower($roleCode)) ?><?= in_array($roleCode, ['VT02', 'VT03', 'VT04'], true) ? ' staff-ops-theme' : '' ?><?= ($warehouseWorkspace || $warehouseMovements || $receptionOverview || $receptionAssignment || $receptionCalendar || $roomMap || $paymentWorkspace) ? ' reception-overview' : '' ?><?= $paymentWorkspace ? ' reception-payment' : '' ?><?= $receptionAssignment ? ' reception-assignment' : '' ?><?= $receptionCalendar ? ' reception-calendar' : '' ?><?= !empty($adminPreview) ? ' is-preview' : '' ?>">
+<body class="staff-body role-<?= h(strtolower($roleCode)) ?><?= in_array($roleCode, ['VT02', 'VT03', 'VT04'], true) ? ' staff-ops-theme' : '' ?><?= ($roleCode === 'VT02' || $warehouseWorkspace || $warehouseMovements || $receptionOverview || $receptionAssignment || $receptionCalendar || $roomMap || $paymentWorkspace) ? ' reception-overview' : '' ?><?= $paymentWorkspace ? ' reception-payment' : '' ?><?= $receptionAssignment ? ' reception-assignment' : '' ?><?= $receptionCalendar ? ' reception-calendar' : '' ?><?= !empty($adminPreview) ? ' is-preview' : '' ?>">
+    <?php if ($roleCode === 'VT05' && $refinedContent): ?><script>document.body.classList.add('recovered-role-shell');</script><?php endif; ?>
     <?php if ($branchOverview || $branchEmployees || $branchBookings || $branchRooms || $branchServices): ?><script>document.body.classList.add('vt05-overview-page');</script><?php if ($branchBookings): ?><script>document.body.classList.add('vt05-bookings-page');</script><?php endif; ?><?php if ($branchServices): ?><script>document.body.classList.add('vt05-services-page');</script><?php endif; ?><?php endif; ?>
     <a class="skip-link" href="#staff-main">Đến nội dung chính</a>
     <?php if ($executiveShell): ?><script>document.body.classList.add('executive-page');</script><?php endif; ?>
@@ -355,7 +380,7 @@ if ($khoTrucTiep || $donQuanLyTrucTiep) {
     <?php if ($branchInfo): ?><script>document.body.classList.add('vt05-overview-page','vt05-info-page');</script><?php endif; ?>
     <div class="staff-shell">
         <aside class="staff-sidebar" id="staff-sidebar" aria-label="Điều hướng vận hành">
-            <?php require THU_MUC_VIEWS . '/Components/ReintegrationMenu.php'; ?>
+            <?php require THU_MUC_VIEWS . '/Components/' . ($roleCode === 'VT02' ? 'ReintegrationReceptionMenu.php' : ($warehouseWorkspace || $warehouseMovements ? 'ReintegrationWarehouseMenu.php' : ($executiveShell ? 'ReintegrationExecutiveMenu.php' : ($roleCode === 'VT05' && $refinedContent ? 'ReintegrationBranchMenu.php' : 'ReintegrationMenu.php')))); ?>
         </aside>
         <div class="staff-main-column">
             <header class="staff-topbar">
@@ -369,7 +394,7 @@ if ($khoTrucTiep || $donQuanLyTrucTiep) {
                     </nav>
                     <?php endif; ?>
                     <h1><?= h($tenTrang) ?></h1>
-                    <?php if ($refinedContent && empty($adminPreview)): ?><a class="reintegration-workflow" href="<?= h($staffUrl($workforcePage?'van-hanh-nhan-vien':($branchEmployees?'branch-employees':($branchInfo?'branch-dashboard':$trang)),['backend'=>'1'])) ?>">Thao tác nghiệp vụ</a><?php endif; ?>
+                    <?php if ($refinedContent && empty($adminPreview) && !$receptionCalendar): ?><a class="reintegration-workflow" href="<?= h($staffUrl($workforcePage?'van-hanh-nhan-vien':($branchEmployees?'branch-employees':($branchInfo?'branch-dashboard':$trang)),['backend'=>'1'])) ?>">Thao tác nghiệp vụ</a><?php endif; ?>
                 </div>
                 <?php if ($billingPage && !$billingHistory): ?>
                 <a class="staff-button staff-button-light bill-history-link" href="<?= h($staffUrl('le-tan-tong-quan', ['tab'=>'history'])) ?>">
@@ -379,8 +404,12 @@ if ($khoTrucTiep || $donQuanLyTrucTiep) {
                     Lịch sử giao dịch
                 </a>
                 <?php endif; ?>
-                <?php if ($roleCode === 'VT02' || $warehouseWorkspace || $warehouseMovements): ?>
+                <?php if ($roleCode === 'VT02' || $warehouseWorkspace || $warehouseMovements || $executiveShell || ($roleCode === 'VT05' && $refinedContent)): ?>
                 <div class="reception-header-tools">
+                    <?php if ($receptionCalendar): ?>
+                    <span class="calendar-source" role="status"><?php if ($calendarFixture): ?>Dữ liệu mẫu · <a href="<?= h($staffUrl('le-tan-lich-dat')) ?>">Lịch thực tế</a><?php else: ?><a href="<?= h($staffUrl('le-tan-lich-dat', ['calendarSource'=>'fixture'])) ?>">Xem lịch mẫu</a><?php endif; ?></span>
+                    <?php endif; ?>
+                    <?php if ($restorationFixture): ?><span class="calendar-source" role="status">Dữ liệu mẫu · Không phải dữ liệu vận hành</span><?php endif; ?>
                     <time id="reception-clock" aria-label="Ngày giờ Việt Nam"></time>
                     <details class="reception-notifications">
                         <summary aria-label="Thông báo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></summary>
@@ -439,7 +468,7 @@ if ($khoTrucTiep || $donQuanLyTrucTiep) {
                     <?php endif; ?>
                 </div>
             </main>
-            <footer class="staff-footer"><span>© PawNest · Hệ thống quản lý vận hành</span></footer>
+            <?php if (!$receptionCalendar): ?><footer class="staff-footer"><span>© PawNest · Hệ thống quản lý vận hành</span></footer><?php endif; ?>
         </div>
     </div>
     <div class="staff-sidebar-backdrop" id="staff-sidebar-backdrop" hidden></div>
@@ -469,6 +498,8 @@ if ($khoTrucTiep || $donQuanLyTrucTiep) {
         ],
     ], JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?></script>
     <script src="js/Chung.js" defer></script>
+    <?php if ($restorationFixture): ?><script src="fixtures/restored-original.js" defer></script><script src="js/ReintegrationOriginalPreview.js" defer></script><script src="js/ReintegrationRoleSampleData.js" defer></script><?php endif; ?>
+    <?php if (!empty($adminPreview) && $roleCode === 'VT02' && !$receptionCalendar): ?><script src="js/StaffDemo.js" defer></script><?php endif; ?>
 <?php if (!$refinedContent): ?>
     <script src="js/XacThuc.js" defer></script>
     <?php if ($roleCode === 'VT02'): ?><script src="<?= h($staffAsset('js/HoaDonVanHanh.js')) ?>" defer></script><?php endif; ?>
@@ -499,13 +530,13 @@ if ($khoTrucTiep || $donQuanLyTrucTiep) {
     <?php if ($giaoTraTrucTiep): ?>
     <?php elseif ($khoTrucTiep): ?><script src="<?= h($staffAsset('js/Kho.js')) ?>" defer></script>
     <?php elseif (!$donQuanLyTrucTiep): ?>
-    <?php if ($roleCode === 'VT02'): ?><script src="<?= h($staffAsset('js/ThuNgan.js')) ?>" defer></script><script src="<?= h($staffAsset('js/LeTan.js')) ?>" defer></script><?php else: ?><script src="<?= h($staffAsset('js/AdminConsole.js')) ?>" defer></script><?php endif; ?>
+    <?php if ($roleCode === 'VT02'): ?><script src="<?= h($staffAsset('js/ThuNgan.js')) ?>" defer></script><script src="<?= h($staffAsset('js/LeTan.js')) ?>" defer></script><?php else: ?><script src="<?= h($staffAsset('js/ReintegrationAdminConsole.js')) ?>" defer></script><?php endif; ?>
     <?php endif; ?>
     <?php if (in_array($trang, ['quan-ly-don-mua','quan-ly-chi-tiet-don-mua'], true)): ?>
     <script src="<?= h($staffAsset('js/DonHangVanHanh.js')) ?>" defer></script>
     <?php endif; ?>
     <?php if ($roomMap): ?>
-    <script src="<?= h($staffAsset('js/AdminConsole.js')) ?>" defer></script>
+    <script src="<?= h($staffAsset('js/ReintegrationAdminConsole.js')) ?>" defer></script>
     <script src="js/PhongLeTan.js" defer></script>
     <?php endif; ?>
     <?php endif; ?>
@@ -523,7 +554,7 @@ if ($khoTrucTiep || $donQuanLyTrucTiep) {
     <?php elseif ($executiveOverview): ?>
     <script src="js/ReintegrationReceptionShell.js" defer></script><script src="js/ReintegrationExecutiveCharts.js" defer></script><script src="js/ReintegrationExecutiveDashboard.js" defer></script>
     <?php elseif ($branchOverview): ?>
-    <script src="js/ReintegrationReceptionShell.js" defer></script><script src="js/ReintegrationBranchOverview.js" defer></script>
+    <script src="js/ReintegrationBranchAnalytics.js" defer></script><script src="js/ReintegrationReceptionShell.js" defer></script><script src="js/ReintegrationBranchOverview.js" defer></script>
     <?php elseif ($branchInfo): ?>
     <script src="js/ReintegrationReceptionShell.js" defer></script><script src="js/ReintegrationBranchInfo.js" defer></script>
     <?php elseif ($branchReports): ?>
@@ -543,8 +574,8 @@ if ($khoTrucTiep || $donQuanLyTrucTiep) {
     <?php elseif ($receptionLive): ?>
     <script src="js/ReintegrationReceptionDashboard.js" defer></script><script src="js/ReintegrationReceptionShell.js" defer></script><script src="js/ReintegrationReceptionLive.js" defer></script>
     <?php if ($receptionServiceLive): ?><script src="js/VongDoiDichVu.js" defer></script><?php endif; ?>
-    <?php elseif ($roleCode === 'VT02'): ?><script src="js/ReintegrationReceptionRoomData.js" defer></script><script src="js/ReintegrationReceptionDashboard.js" defer></script><script src="js/ThuNgan.js" defer></script><script src="js/LeTan.js" defer></script><?php elseif (!$warehouseWorkspace && !$warehouseMovements): ?><script src="js/AdminConsole.js" defer></script><?php endif; ?>
-    <?php if ($receptionOverview && !$receptionLive): ?><script src="js/AdminConsole.js" defer></script><?php endif; ?>
+    <?php elseif ($roleCode === 'VT02' && !$receptionCalendar): ?><script src="js/ReintegrationReceptionRoomData.js" defer></script><script src="js/ReintegrationReceptionDashboard.js" defer></script><script src="js/ThuNgan.js" defer></script><script src="js/LeTan.js" defer></script><?php elseif (!$warehouseWorkspace && !$warehouseMovements): ?><script src="js/ReintegrationAdminConsole.js" defer></script><?php endif; ?>
+    <?php if ($receptionOverview && !$receptionLive): ?><script src="js/ReintegrationAdminConsole.js" defer></script><?php endif; ?>
     <?php if ($roomMap): ?>
     <script src="js/ReintegrationPhongLeTan.js" defer></script>
     <?php endif; ?>
@@ -552,8 +583,9 @@ if ($khoTrucTiep || $donQuanLyTrucTiep) {
 <?php if ($warehouseWorkspace): ?><?php endif; ?>
 
 
-<?php if (empty($adminPreview) && ($warehouseWorkspace || $branchOverview)): ?><script src="js/ReintegrationOverviewLive.js" defer></script><?php endif; ?>
+<?php if ($warehouseWorkspace || (empty($adminPreview) && $branchOverview)): ?><script src="js/ReintegrationOverviewLive.js" defer></script><?php endif; ?>
 <?php endif; ?>
+<?php if ($receptionCalendar): ?><script src="js/ReintegrationReceptionShell.js" defer></script><?php endif; ?>
 <script src="js/ReintegrationShell.js" defer></script>
 </body>
 </html>

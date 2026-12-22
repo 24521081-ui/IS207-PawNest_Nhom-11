@@ -14,7 +14,7 @@
  let custom=null;
  // Presentation state only. No production endpoint/DTO is approved in this checkout.
  // Replace this boundary only after approval of a branch-scoped read contract.
- const rows=null;
+ const rows=source.admin?.preview && new URL(location.href).searchParams.get('sampleData')==='1' ? (window.PawNestRoleSamples?.movements || []) : null;
  const fmt=v=>v===null||v===undefined?'Chưa có dữ liệu':new Intl.NumberFormat('vi-VN',{maximumFractionDigits:3}).format(Number(v));
  const neutral=r=>['ORDER_HOLD','ORDER_RELEASE'].includes(r.type);
  const delta=r=>neutral(r)?r.reservedDelta:r.physicalDelta;
