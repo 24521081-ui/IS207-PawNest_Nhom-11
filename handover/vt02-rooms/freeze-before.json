@@ -1,0 +1,66 @@
+﻿[
+    {
+        "Path":  "C:\\Users\\anhhi\\Documents\\GitHub\\PawNest-Integration\\Config\\database.example.php",
+        "Hash":  "9330720C6222F581A112A7F450ABD50488514A15E48EA78631B95861C516212F"
+    },
+    {
+        "Path":  "C:\\Users\\anhhi\\Documents\\GitHub\\PawNest-Integration\\Config\\database.php",
+        "Hash":  "F6ADCA5214290A9532530CCCE2A31E2349B03241114BCD79A2DE464F0EF9141A"
+    },
+    {
+        "Path":  "C:\\Users\\anhhi\\Documents\\GitHub\\PawNest-Integration\\database\\00_Drop_Objects.sql",
+        "Hash":  "7E1E60B8B06B63FF19ABBE0B8C45CD1B8A5C4AEF4DD79147BDFA536E3994C08C"
+    },
+    {
+        "Path":  "C:\\Users\\anhhi\\Documents\\GitHub\\PawNest-Integration\\database\\01_Tables.sql",
+        "Hash":  "B2E532EC507C4141504A79077230B4E4B626B91D4BCBA92DF048D9137CFABE2F"
+    },
+    {
+        "Path":  "C:\\Users\\anhhi\\Documents\\GitHub\\PawNest-Integration\\database\\02_Functions.sql",
+        "Hash":  "BAEF78D41FBB2E5A26BC3AB58C3852BBC0D943B8C9624A8054CD6C9785ADB3B5"
+    },
+    {
+        "Path":  "C:\\Users\\anhhi\\Documents\\GitHub\\PawNest-Integration\\database\\03_Triggers.sql",
+        "Hash":  "A1E9B8684AAFB28E6D1B1AC110491B16276F6C314BA5640B9F494B3382C82CB9"
+    },
+    {
+        "Path":  "C:\\Users\\anhhi\\Documents\\GitHub\\PawNest-Integration\\database\\04_Procedures.sql",
+        "Hash":  "64296708CF672992BAA239BCBE12805C32CCC2F60255228B2C7E3D81945D6EE4"
+    },
+    {
+        "Path":  "C:\\Users\\anhhi\\Documents\\GitHub\\PawNest-Integration\\database\\05_Views.sql",
+        "Hash":  "224E88DACE5B94E287E28F6A7719BDA4697A9FA1BCCD4BCC869E876EF0AD92C7"
+    },
+    {
+        "Path":  "C:\\Users\\anhhi\\Documents\\GitHub\\PawNest-Integration\\database\\06_Events.sql",
+        "Hash":  "01CE65B289E7827A6F62850ED13E237A51F816347A34E333FA759FB5C647FD85"
+    },
+    {
+        "Path":  "C:\\Users\\anhhi\\Documents\\GitHub\\PawNest-Integration\\database\\08_Sample_Data_v3.sql",
+        "Hash":  "7A23C9A2163B4B5A2BCA2680AED4CD3875B1DE426086FB2EE9E7870B3256FB5F"
+    },
+    {
+        "Path":  "C:\\Users\\anhhi\\Documents\\GitHub\\PawNest-Integration\\database\\09_Test_Cases.sql",
+        "Hash":  "80A4DFEC47429F1E3CC3FC53E674DAE9CD70FA01634A90DBC639EE266740C72F"
+    },
+    {
+        "Path":  "C:\\Users\\anhhi\\Documents\\GitHub\\PawNest-Integration\\database\\README.txt",
+        "Hash":  "106DD9C90F2F5B93A62A3A4350300C6162E6879DB7299AA443E84FC69CE89EE4"
+    },
+    {
+        "Path":  "C:\\Users\\anhhi\\Documents\\GitHub\\PawNest-Integration\\app\\Core\\Auth.php",
+        "Hash":  "B360C82460E22808BB53DEE11332F20CBA1138B4E971175C82DF46866AC974A1"
+    },
+    {
+        "Path":  "C:\\Users\\anhhi\\Documents\\GitHub\\PawNest-Integration\\app\\Controllers\\AuthController.php",
+        "Hash":  "CB890287714ABC286A131CB416A87BB0B79A5475FE0F31452DA578960870E67C"
+    },
+    {
+        "Path":  "C:\\Users\\anhhi\\Documents\\GitHub\\PawNest-Integration\\app\\Models\\TaiKhoan.php",
+        "Hash":  "BBD5B6BAD414191AFCA6C48354DB93A6885BF686D1E911377AF81126EE03FB17"
+    },
+    {
+        "Path":  "C:\\Users\\anhhi\\Documents\\GitHub\\PawNest-Integration\\public\\api\\auth.php",
+        "Hash":  "F567F6F51C8C3626ABBF608161CE8F880E5AC23835CBAF4223664103915D1F53"
+    }
+]

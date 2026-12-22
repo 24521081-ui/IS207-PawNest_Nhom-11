@@ -6,8 +6,8 @@ $menusByRole = [
 $dash = $previewDashboards;
 $items = $menusByRole[$roleCode] ?? [];
 ?>
-<div class="staff-brand"><span class="staff-brand-mark" aria-hidden="true">P</span><span><strong>PawNest</strong><small>CARE & HOTEL</small></span></div>
-<div class="staff-role-card"><span class="staff-role-icon" aria-hidden="true">✦</span><span><strong><?= h($roleTitle) ?></strong><?php if (empty($adminPreview)): ?><small><?= h($branchName) ?></small><?php endif; ?></span></div>
+<div class="staff-brand"><span class="staff-brand-mark" aria-hidden="true">P</span><span><strong>PawNest</strong></span></div>
+<div class="staff-role-card"><span class="staff-role-icon" aria-hidden="true">✦</span><span><strong><?= h($roleTitle) ?></strong><small><?= h($branchName) ?></small></span></div>
 <nav class="staff-nav" aria-label="Menu <?= h($roleTitle) ?>">
 <?php if (isset($managementPages)): ?>
 <?php foreach ($managementPages as $key => $item): $active = $managementPage === $key; ?>

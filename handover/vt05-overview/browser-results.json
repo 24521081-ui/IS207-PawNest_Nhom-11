@@ -1,0 +1,124 @@
+{
+  "environment": "Local development preview only; no live dataset",
+  "loadMs": 199,
+  "requestCount": 13,
+  "errors": [],
+  "results": [
+    {
+      "name": "VT05 root mounts",
+      "status": "PASS"
+    },
+    {
+      "name": "Four KPI correct order",
+      "status": "PASS"
+    },
+    {
+      "name": "Default month",
+      "status": "PASS"
+    },
+    {
+      "name": "No business zero fallback",
+      "status": "PASS"
+    },
+    {
+      "name": "No StaffDemo Management AdminConsole execution",
+      "status": "PASS"
+    },
+    {
+      "name": "Session branch code instead of hardcoded name",
+      "status": "PASS"
+    },
+    {
+      "name": "Sidebar collapses",
+      "status": "PASS"
+    },
+    {
+      "name": "Period today",
+      "status": "PASS"
+    },
+    {
+      "name": "Period last7",
+      "status": "PASS"
+    },
+    {
+      "name": "Period previousMonth",
+      "status": "PASS"
+    },
+    {
+      "name": "Tooltip on focus",
+      "status": "PASS"
+    },
+    {
+      "name": "Tooltip dismisses Escape",
+      "status": "PASS"
+    },
+    {
+      "name": "Unavailable donut legend disabled",
+      "status": "PASS"
+    },
+    {
+      "name": "Panel receipts",
+      "status": "PASS"
+    },
+    {
+      "name": "Panel counts",
+      "status": "PASS"
+    },
+    {
+      "name": "Panel late",
+      "status": "PASS"
+    },
+    {
+      "name": "Panel stock",
+      "status": "PASS"
+    },
+    {
+      "name": "Panel overlays without moving dashboard",
+      "status": "PASS"
+    },
+    {
+      "name": "Same group closes panel",
+      "status": "PASS"
+    },
+    {
+      "name": "Panel Escape close restores focus",
+      "status": "PASS"
+    },
+    {
+      "name": "Panel X closes",
+      "status": "PASS"
+    },
+    {
+      "name": "No horizontal overflow 1366",
+      "status": "PASS"
+    },
+    {
+      "name": "No horizontal overflow 1920",
+      "status": "PASS"
+    },
+    {
+      "name": "No horizontal overflow 390",
+      "status": "PASS"
+    },
+    {
+      "name": "No horizontal overflow 960",
+      "status": "PASS"
+    },
+    {
+      "name": "Reduced motion disables panel animation",
+      "status": "PASS"
+    },
+    {
+      "name": "Unauthenticated route redirects",
+      "status": "PASS"
+    },
+    {
+      "name": "No analytics requests",
+      "status": "PASS"
+    },
+    {
+      "name": "No JS errors",
+      "status": "PASS"
+    }
+  ]
+}

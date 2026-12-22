@@ -1,0 +1,91 @@
+﻿{
+  "width": 1440,
+  "passed": 21,
+  "total": 21,
+  "results": [
+    {
+      "name": "Dashboard mounted without fallback error",
+      "status": "PASS"
+    },
+    {
+      "name": "Exactly two work queues and five primary menu entries",
+      "status": "PASS"
+    },
+    {
+      "name": "No duplicate main page title",
+      "status": "PASS"
+    },
+    {
+      "name": "No horizontal overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "White main and sidebar",
+      "status": "PASS"
+    },
+    {
+      "name": "Vietnam clock is populated",
+      "status": "PASS"
+    },
+    {
+      "name": "Multiple pets counted once per unique pet",
+      "status": "PASS"
+    },
+    {
+      "name": "Reception excludes insufficient deposit and unavailable resources",
+      "status": "PASS"
+    },
+    {
+      "name": "Reception excludes future, cancelled and already received bookings",
+      "status": "PASS"
+    },
+    {
+      "name": "Handover requires complete care, no pending fee, settled balance and no draft",
+      "status": "PASS"
+    },
+    {
+      "name": "Combined booking with unfinished grooming cannot be handed over",
+      "status": "PASS"
+    },
+    {
+      "name": "Revenue excludes failed, previous-day, duplicate invoices and other branches",
+      "status": "PASS"
+    },
+    {
+      "name": "Recent activity does not manufacture timestamps",
+      "status": "PASS"
+    },
+    {
+      "name": "Existing locale and ISO activity dates parsed",
+      "status": "PASS"
+    },
+    {
+      "name": "Upcoming chart separates arrivals and departures by future intervals",
+      "status": "PASS"
+    },
+    {
+      "name": "Room projection reconciles active stays, cleaning and maintenance",
+      "status": "PASS"
+    },
+    {
+      "name": "Profile opens from sidebar",
+      "status": "PASS"
+    },
+    {
+      "name": "Notifications open and Escape closes",
+      "status": "PASS"
+    },
+    {
+      "name": "Sidebar toggle preserves layout and navigation",
+      "status": "PASS"
+    },
+    {
+      "name": "Empty dashboard renders explicit states",
+      "status": "PASS"
+    },
+    {
+      "name": "Storage read fallback still renders the dashboard",
+      "status": "PASS"
+    }
+  ]
+}

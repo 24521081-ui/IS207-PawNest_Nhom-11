@@ -1,0 +1,25 @@
+# Screenshot evidence
+
+Ảnh chụp local preview runtime, không dùng ảnh mẫu. Không có ảnh success chart/donut/workload vì thiếu nguồn. Các ảnh trùng bố cục chỉ là mốc đối chiếu, không phải tình huống dữ liệu khác nhau. 960×600 là effective CSS viewport tương ứng 1440/1.5, chưa phải browser zoom thật.
+
+- [01-default-blocked](screenshots/01-default-blocked.png)
+- [02-sidebar-collapsed](screenshots/02-sidebar-collapsed.png)
+- [03-period-focus](screenshots/03-period-focus.png)
+- [04-today-blocked](screenshots/04-today-blocked.png)
+- [05-last7-blocked](screenshots/05-last7-blocked.png)
+- [06-previous-month-blocked](screenshots/06-previous-month-blocked.png)
+- [07-profit-blocked-tooltip](screenshots/07-profit-blocked-tooltip.png)
+- [08-line-unavailable](screenshots/08-line-unavailable.png)
+- [09-donut-unavailable](screenshots/09-donut-unavailable.png)
+- [10-legend-disabled](screenshots/10-legend-disabled.png)
+- [11-panel-receipts-blocked](screenshots/11-panel-receipts-blocked.png)
+- [12-panel-counts-blocked](screenshots/12-panel-counts-blocked.png)
+- [13-panel-late-blocked](screenshots/13-panel-late-blocked.png)
+- [14-panel-stock-blocked](screenshots/14-panel-stock-blocked.png)
+- [15-workload-unavailable](screenshots/15-workload-unavailable.png)
+- [16-whole-dashboard-blocked](screenshots/16-whole-dashboard-blocked.png)
+- [17-laptop-1366](screenshots/17-laptop-1366.png)
+- [18-desktop-1920](screenshots/18-desktop-1920.png)
+- [19-mobile-390](screenshots/19-mobile-390.png)
+- [20-effective-150-percent-1440](screenshots/20-effective-150-percent-1440.png)
+- [21-reduced-motion-panel](screenshots/21-reduced-motion-panel.png)

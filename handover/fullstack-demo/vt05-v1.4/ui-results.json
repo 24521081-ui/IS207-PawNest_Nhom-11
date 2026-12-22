@@ -1,0 +1,155 @@
+{
+  "results": [
+    {
+      "name": "Four KPI order",
+      "status": "PASS",
+      "scope": "Presentation harness; no live DB certification"
+    },
+    {
+      "name": "Default month",
+      "status": "PASS",
+      "scope": "Presentation harness; no live DB certification"
+    },
+    {
+      "name": "Content fits laptop",
+      "status": "PASS",
+      "scope": "Presentation harness; no live DB certification"
+    },
+    {
+      "name": "Sidebar collapses",
+      "status": "PASS",
+      "scope": "Presentation harness; no live DB certification"
+    },
+    {
+      "name": "Blocked tooltip focus",
+      "status": "PASS",
+      "scope": "Presentation harness; no live DB certification"
+    },
+    {
+      "name": "Tooltip Escape",
+      "status": "PASS",
+      "scope": "Presentation harness; no live DB certification"
+    },
+    {
+      "name": "Panel receipts",
+      "status": "PASS",
+      "scope": "Presentation harness; no live DB certification"
+    },
+    {
+      "name": "Panel counts",
+      "status": "PASS",
+      "scope": "Presentation harness; no live DB certification"
+    },
+    {
+      "name": "Panel late",
+      "status": "PASS",
+      "scope": "Presentation harness; no live DB certification"
+    },
+    {
+      "name": "Panel stock",
+      "status": "PASS",
+      "scope": "Presentation harness; no live DB certification"
+    },
+    {
+      "name": "Panel overlay",
+      "status": "PASS",
+      "scope": "Presentation harness; no live DB certification"
+    },
+    {
+      "name": "Line chart paths",
+      "status": "PASS",
+      "scope": "Presentation harness; no live DB certification"
+    },
+    {
+      "name": "Donut default total",
+      "status": "PASS",
+      "scope": "Presentation harness; no live DB certification"
+    },
+    {
+      "name": "Chart focus tooltip",
+      "status": "PASS",
+      "scope": "Presentation harness; no live DB certification"
+    },
+    {
+      "name": "Crosshair visible",
+      "status": "PASS",
+      "scope": "Presentation harness; no live DB certification"
+    },
+    {
+      "name": "Future distinct from zero",
+      "status": "PASS",
+      "scope": "Presentation harness; no live DB certification"
+    },
+    {
+      "name": "Donut hover",
+      "status": "PASS",
+      "scope": "Presentation harness; no live DB certification"
+    },
+    {
+      "name": "Donut selection",
+      "status": "PASS",
+      "scope": "Presentation harness; no live DB certification"
+    },
+    {
+      "name": "Donut click clears",
+      "status": "PASS",
+      "scope": "Presentation harness; no live DB certification"
+    },
+    {
+      "name": "Legend keyboard",
+      "status": "PASS",
+      "scope": "Presentation harness; no live DB certification"
+    },
+    {
+      "name": "Donut Escape",
+      "status": "PASS",
+      "scope": "Presentation harness; no live DB certification"
+    },
+    {
+      "name": "Period resets donut",
+      "status": "PASS",
+      "scope": "Presentation harness; no live DB certification"
+    },
+    {
+      "name": "Negative donut rejected",
+      "status": "PASS",
+      "scope": "Presentation harness; no live DB certification"
+    },
+    {
+      "name": "No horizontal overflow 1440",
+      "status": "PASS",
+      "scope": "Presentation harness; no live DB certification"
+    },
+    {
+      "name": "No horizontal overflow 1920",
+      "status": "PASS",
+      "scope": "Presentation harness; no live DB certification"
+    },
+    {
+      "name": "No horizontal overflow 390",
+      "status": "PASS",
+      "scope": "Presentation harness; no live DB certification"
+    },
+    {
+      "name": "No horizontal overflow 960",
+      "status": "PASS",
+      "scope": "Presentation harness; no live DB certification"
+    },
+    {
+      "name": "Reduced motion",
+      "status": "PASS",
+      "scope": "Presentation harness; no live DB certification"
+    },
+    {
+      "name": "No JS errors",
+      "status": "PASS",
+      "scope": "Presentation harness; no live DB certification"
+    },
+    {
+      "name": "Zero donut neutral empty",
+      "status": "PASS",
+      "scope": "Presentation harness; no live DB certification"
+    }
+  ],
+  "errors": []
+}

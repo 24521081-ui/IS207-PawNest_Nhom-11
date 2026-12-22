@@ -1,0 +1,53 @@
+[
+  {
+    "check": "PHP lint app/Services/KyBaoCaoChiNhanh.php",
+    "status": "PASS",
+    "output": "No syntax errors detected in C:\\Users\\anhhi\\Documents\\GitHub\\PawNest-Integration\\app\\Services\\KyBaoCaoChiNhanh.php\n"
+  },
+  {
+    "check": "PHP lint app/Services/TongQuanChiNhanh.php",
+    "status": "PASS",
+    "output": "No syntax errors detected in C:\\Users\\anhhi\\Documents\\GitHub\\PawNest-Integration\\app\\Services\\TongQuanChiNhanh.php\n"
+  },
+  {
+    "check": "PHP lint app/Views/VanHanh/TongQuanChiNhanh.php",
+    "status": "PASS",
+    "output": "No syntax errors detected in C:\\Users\\anhhi\\Documents\\GitHub\\PawNest-Integration\\app\\Views\\VanHanh\\TongQuanChiNhanh.php\n"
+  },
+  {
+    "check": "PHP lint handover/fullstack-demo/runtime/app/Views/layouts/KhungNoiBoMoi.php",
+    "status": "PASS",
+    "output": "No syntax errors detected in C:\\Users\\anhhi\\Documents\\GitHub\\PawNest-Integration\\handover\\fullstack-demo\\runtime\\app\\Views\\layouts\\KhungNoiBoMoi.php\n"
+  },
+  {
+    "check": "PHP lint handover/fullstack-demo/runtime/app/Views/layouts/FrameLeTanMoi.php",
+    "status": "PASS",
+    "output": "No syntax errors detected in C:\\Users\\anhhi\\Documents\\GitHub\\PawNest-Integration\\handover\\fullstack-demo\\runtime\\app\\Views\\layouts\\FrameLeTanMoi.php\n"
+  },
+  {
+    "check": "JS syntax public/js/BranchOverview.js",
+    "status": "PASS",
+    "output": ""
+  },
+  {
+    "check": "JS syntax public/js/BranchAnalytics.js",
+    "status": "PASS",
+    "output": ""
+  },
+  {
+    "check": "JS syntax handover/fullstack-demo/runtime/public/js/ReceptionUnified.js",
+    "status": "PASS",
+    "output": ""
+  },
+  {
+    "check": "Original backend/customer archive hashes",
+    "status": "PASS",
+    "evidence": {
+      "protectedBackendFiles": 110,
+      "backendDifferences": [],
+      "customerFiles": 55,
+      "customerDifferences": []
+    },
+    "limitation": "Additional projection/helper services not present in original archive; not a DB content checksum."
+  }
+]

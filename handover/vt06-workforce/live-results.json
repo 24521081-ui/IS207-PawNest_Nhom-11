@@ -1,0 +1,5 @@
+﻿{
+    "status": "BLOCKED",
+    "reason": "Live database connection\/schema unavailable",
+    "errorClass": "PDOException"
+}

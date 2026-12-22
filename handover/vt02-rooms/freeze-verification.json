@@ -1,0 +1,10 @@
+﻿{
+    "status":  "PASS",
+    "checkedFiles":  16,
+    "differences":  [
+
+                    ],
+    "databaseConnection":  "NOT_OPENED",
+    "sqlExecution":  "NONE",
+    "businessWrites":  "NONE"
+}

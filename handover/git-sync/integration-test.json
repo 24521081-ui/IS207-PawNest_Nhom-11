@@ -1,0 +1,11 @@
+{
+  "remote": "origin/main",
+  "commit": "1428cba7a023f1fc60aa56957338f54520fe7674",
+  "testRoot": "C:\\Users\\anhhi\\AppData\\Local\\Temp\\PawNest-main-ui-test-yd1eca_x",
+  "localHead": "acc30858afeb4c64d0457dd70137ee43ee288e88",
+  "backup": "C:\\Users\\anhhi\\AppData\\Local\\Temp\\PawNest-before-git-integration-i23lyv11",
+  "copiedFrontendFiles": 493,
+  "protectedBackendFiles": 63,
+  "backendHashDifferences": [],
+  "approach": "Export latest origin/main, overlay local frontend including refined VT02 workspace; preserve main backend/Auth/API/SQL unchanged; keep main employee-profile check in restored UI router. Original checkout unchanged."
+}

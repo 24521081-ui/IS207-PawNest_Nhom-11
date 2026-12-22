@@ -1,0 +1,10 @@
+--- app/Views/Components/ManagementPages.php (before task)
++++ app/Views/Components/ManagementPages.php (after task)
+@@ -14,6 +14,7 @@
+ ] : [
+     'dashboard' => ['Tổng quan', '⌂'],
+     'employees' => ['Nhân viên', '♙'],
++    'bookings' => ['Lịch hẹn', '▦'],
+     'accounts' => ['Tài khoản nhân viên', '◎'],
+     'services' => ['Dịch vụ', '✦', 'dashboard'],
+     'materials' => ['Định mức vật tư', '≡', 'dashboard'],

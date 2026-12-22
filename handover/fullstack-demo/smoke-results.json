@@ -1,0 +1,294 @@
+[
+  {
+    "email": "kh01@pawnest.test",
+    "route": "trang-chu",
+    "url": "http://127.0.0.1:60940/index.php?trang=trang-chu",
+    "errors": [],
+    "api": [
+      {
+        "url": "xac-thuc.php?action=dang-nhap",
+        "status": 200
+      },
+      {
+        "url": "gio-hang.php?action=danh-sach",
+        "status": 200
+      },
+      {
+        "url": "dich-vu-dat-lich.php?action=tong-quan",
+        "status": 200
+      },
+      {
+        "url": "gio-hang.php?action=danh-sach",
+        "status": 200
+      }
+    ],
+    "text": "Đến nội dung chính\nPawNest\nCho chó\nCho mèo\nDịch vụ\nQuyên góp\nChi nhánh\n1\nĐặt lịch dịch vụ\nNgôi nhà nhỏ, yêu thương lớn.\n\nDịch vụ grooming, lưu trú và đồ dùng cho chó mèo.\n\nĐặt lịch dịch vụ\nChăm sóc chó mèo cùng PawNest\n\nĐặt lịch tắm tỉa cho bé, tìm chỗ gửi khi bạn đi xa hoặc chọn thêm đồ dùng cho bữa ăn, giờ chơi và giấc ngủ hằng ngày.\n\nDịch vụ dành cho thú cưng\nGrooming\n\nTừ tắm, vệ sinh và sấy đến chải, cắt tỉa lông, hãy chọn cách chăm sóc phù hợp cho chó mèo nhà bạn.\n\nXem dịch vụ grooming\nLưu trú\n\nTìm hiểu các loại phòng nghỉ cho thú cưng và chọn ngày đến, ngày về cho kỳ lưu trú.\n\nXem dịch vụ lưu trú\nNhững khoảnh khắc nhỏ, niềm vui lớn\nLau khô sau khi tắm\nChải lông cho mèo\nGiờ chơi ở nhà\nMẫu đánh giá dịch vụ PawNest\n“Mình chỉ nhờ tỉa bớt lông che mắt thôi. Lúc đón Mít thấy mặt gọn hẳn, cái đuôi xù vẫn còn nguyên.”\nMít\nCắt tỉa lông\n“Lu về nhà thơm nhẹ, mình thích vậy. Chỗ lông sau tai mọi khi hay rối, lần này vuốt qua thấy mềm hơn.”\nLu\nTắm và sấy\n“Đêm đầu gửi Tít mình hơi lo. Tối nhắn hỏi thì biết nó đã ăn được nửa chén, vậy là mình yên tâm hơn.”\nTít\nLưu trú\n“Ở nhà cứ thấy kềm là Mi chui xuống gầm giường. Lần này cắt xong cả bốn chân, mình cũng hơi bất ngờ.”\nMi\nCắt móng\n“Mấy hôm nay Bơ rụng lông nhiều lắm. Chải xong về ôm nó một lúc mà áo đen của mình đỡ dính lông hẳn.”\nBơ\nChải lông\n“Mun gặp chỗ lạ là kiếm góc trốn liền. Lúc đón nghe nói tới tối nó mới chịu ra ăn, đúng tính ở nhà luôn.”\nMun\nLưu trú\nNhững món đồ dành cho bé\nCho chó\nCho mèo\nGhé thăm PawNest\n\nTìm hiểu các chi nhánh và chọn địa điểm phù hợp với bạn.\n\nXem các chi nhánh\nMột chút kiến thức, thêm nhiều yêu thương\nTrước buổi Grooming, nên chuẩn bị những gì?\nMột ảnh tham khảo và vài ghi chú giúp bạn trao đổi dễ hơn lúc bàn giao.\nCần mang theo gì khi gửi thú cưng lưu trú?\nHỏi cơ sở những món đã có sẵn trước khi soạn túi cho thú cưng.\nCách lựa chọn đồ chơi phù hợp cho mèo\nQuan sát xem mèo thích rượt đuổi, ôm hay vờn đồ vật trên sàn.\nPawNest\n\nChăm sóc, lưu trú và đồ dùng cho chó mèo.\n\nKHÁM PHÁ PAWNEST\nSản phẩm cho chó\nSản phẩm cho mèo\nTắm và chăm sóc lông\nLưu trú thú cưng\nTÀI KHOẢN\nĐơn hàng của bạn\nLịch đặt của bạn\nLIÊN HỆ\nXem các chi nhánh\nQuyên góp\n© 2026 PawNest. Bản demo giao diện · Không giao dịch thật",
+    "status": "PASS"
+  },
+  {
+    "email": "lt01@pawnest.test",
+    "route": "le-tan-lich-dat",
+    "url": "http://127.0.0.1:60940/index.php?trang=le-tan-lich-dat",
+    "errors": [],
+    "api": [
+      {
+        "url": "xac-thuc.php?action=dang-nhap",
+        "status": 200
+      },
+      {
+        "url": "dich-vu-dat-lich.php?action=tong-quan",
+        "status": 200
+      },
+      {
+        "url": "dich-vu-dat-lich.php?action=tong-quan",
+        "status": 200
+      },
+      {
+        "url": "dich-vu-dat-lich.php?action=danh-sach&ngay=dich-vu&tu_ngay=2026-12-21&den_ngay=2026-12-21&page=1&page_size=100",
+        "status": 200
+      },
+      {
+        "url": "dich-vu-dat-lich.php?action=danh-sach&page=1&page_size=100&ngay=dich-vu",
+        "status": 200
+      },
+      {
+        "url": "phong.php?action=danh-sach",
+        "status": 200
+      },
+      {
+        "url": "dich-vu-dat-lich.php?action=phong",
+        "status": 200
+      },
+      {
+        "url": "dich-vu-dat-lich.php?action=tong-quan",
+        "status": 200
+      },
+      {
+        "url": "dich-vu-dat-lich.php?action=chi-tiet&id=DL02",
+        "status": 200
+      },
+      {
+        "url": "dich-vu-dat-lich.php?action=chi-tiet&id=DLdeca00000000000005",
+        "status": 200
+      }
+    ],
+    "text": "Đến nội dung chính\nPawNest\nThảo Điền\nTổng quan\nLịch hẹn\nDịch vụ\nPhòng lưu trú\nKhách hàng\nLĐ\nLễ tân Thảo Điền\nLễ tân\nĐăng xuất\n←\nVề website\nLịch hẹn\n16:07 · 21/12/2026\nHôm nay\n‹\n›\n20/12–26/12/2026\nBộ lọc\nTuần\nNgày\nDanh sách\nCN\n20\nT2\n21\nT3\n22\nT4\n23\nT5\n24\nT6\n25\nT7\n26\n06:00\n07:00\n08:00\n09:00\n10:00\n11:00\n12:00\n13:00\n14:00\n15:00\n16:00\n17:00\n18:00\n2 lịch hẹn\n0/2\n1 lịch hẹn\n1/1\n1 lịch hẹn\n1/1\n3 lịch hẹn\n2/2\n2/2\n1 lịch hẹn\n1/1\n1 lịch hẹn\n1/1\n1 lịch hẹn\n1/1\n1 lịch hẹn\n1/1\n1 lịch hẹn\n1/1\n1 lịch hẹn\n1/1\nTiếp nhận\nBàn giao\nChưa xem\nCần kiểm tra",
+    "status": "PASS"
+  },
+  {
+    "email": "cs01@pawnest.test",
+    "route": "care-dashboard",
+    "url": "http://127.0.0.1:60940/index.php?trang=care-dashboard",
+    "errors": [],
+    "api": [
+      {
+        "url": "xac-thuc.php?action=dang-nhap",
+        "status": 200
+      },
+      {
+        "url": "dich-vu-dat-lich.php?action=tong-quan",
+        "status": 200
+      },
+      {
+        "url": "dich-vu-dat-lich.php?action=danh-sach&ngay=dich-vu&tu_ngay=2026-12-21&den_ngay=2026-12-27&page=1&page_size=100",
+        "status": 200
+      },
+      {
+        "url": "dich-vu-dat-lich.php?action=phong",
+        "status": 200
+      },
+      {
+        "url": "dich-vu-dat-lich.php?action=tong-quan",
+        "status": 200
+      },
+      {
+        "url": "dich-vu-dat-lich.php?action=danh-sach&ngay=dich-vu&tu_ngay=2026-12-21&den_ngay=2026-12-27&page=1&page_size=100",
+        "status": 200
+      },
+      {
+        "url": "dich-vu-dat-lich.php?action=phong",
+        "status": 200
+      }
+    ],
+    "text": "Đến nội dung chính\nPawNest\n‹\nThứ Hai, 21/12/2026\n16:07:18\nPawNest Thảo Điền\nThông báo\n6\nTổng quan\nCông việc của tôi\n2\nVệ sinh phòng\nTồn kho chi nhánh\nC\nChăm sóc Thảo Điền\nNhân viên chăm sóc\nTuần trước\n21/12 – 27/12/2026\nVề tuần này\nTuần sau\nGiờ\nThứ 2 21/12\nThứ 3 22/12\nThứ 4 23/12\nThứ 5 24/12\nThứ 6 25/12\nThứ 7 26/12\nChủ nhật 27/12\n00:00\n01:00\n02:00\n03:00\n04:00\n05:00\n06:00\n07:00\n08:00\n09:00\n10:00\n11:00\n12:00\n13:00\n14:00\n15:00\n16:00\n17:00\n18:00\n19:00\n20:00\n21:00\n22:00\n23:00\nBơ · Cắt tỉa lông\n09:00–10:30\nĐã Giữ Chỗ",
+    "status": "PASS"
+  },
+  {
+    "email": "k01@pawnest.test",
+    "route": "warehouse-dashboard",
+    "url": "http://127.0.0.1:60940/index.php?trang=warehouse-dashboard",
+    "errors": [],
+    "api": [
+      {
+        "url": "xac-thuc.php?action=dang-nhap",
+        "status": 200
+      },
+      {
+        "url": "kho.php?phan_he=ton-kho&action=danh-sach&page=1",
+        "status": 200
+      },
+      {
+        "url": "kho.php?phan_he=nhap-kho&action=danh-sach&page=1",
+        "status": 200
+      },
+      {
+        "url": "kho.php?phan_he=kiem-ke&action=danh-sach&page=1",
+        "status": 200
+      },
+      {
+        "url": "kho.php?phan_he=bien-dong&action=danh-sach",
+        "status": 200
+      },
+      {
+        "url": "kho.php?phan_he=ton-kho&action=danh-sach&page=2",
+        "status": 200
+      },
+      {
+        "url": "kho.php?phan_he=ton-kho&action=danh-sach&page=3",
+        "status": 200
+      },
+      {
+        "url": "kho.php?phan_he=nhap-kho&action=chi-tiet&id=PNdemomxx1mfqr",
+        "status": 200
+      },
+      {
+        "url": "kho.php?phan_he=nhap-kho&action=chi-tiet&id=PN05",
+        "status": 200
+      },
+      {
+        "url": "kho.php?phan_he=nhap-kho&action=chi-tiet&id=PN01",
+        "status": 200
+      },
+      {
+        "url": "kho.php?phan_he=ton-kho&action=danh-sach&page=1",
+        "status": 200
+      },
+      {
+        "url": "kho.php?phan_he=nhap-kho&action=danh-sach&page=1",
+        "status": 200
+      },
+      {
+        "url": "kho.php?phan_he=kiem-ke&action=danh-sach&page=1",
+        "status": 200
+      },
+      {
+        "url": "kho.php?phan_he=bien-dong&action=danh-sach",
+        "status": 200
+      },
+      {
+        "url": "kho.php?phan_he=ton-kho&action=danh-sach&page=2",
+        "status": 200
+      },
+      {
+        "url": "kho.php?phan_he=ton-kho&action=danh-sach&page=3",
+        "status": 200
+      },
+      {
+        "url": "kho.php?phan_he=nhap-kho&action=chi-tiet&id=PNdemomxx1mfqr",
+        "status": 200
+      },
+      {
+        "url": "kho.php?phan_he=nhap-kho&action=chi-tiet&id=PN05",
+        "status": 200
+      },
+      {
+        "url": "kho.php?phan_he=nhap-kho&action=chi-tiet&id=PN01",
+        "status": 200
+      }
+    ],
+    "text": "Đến nội dung chính\nPawNest\nThảo Điền\nTổng quan\nTồn kho\nPhiếu nhập kho\nKiểm kê\nBiến động kho\nK\nKho Thảo Điền\nNhân viên kho\nTổng quan\n16:07 21/12/26\nLập, sửa và xử lý chứng từNghiệp vụ kho\n\nDữ liệu kho từ API thật. Đơn vị tính, nhà cung cấp theo SKU chưa được API cung cấp; dùng nút nghiệp vụ để lập, sửa và xử lý chứng từ trên backend.\n\nTình hình kho\nXem tồn kho ›\n44\nMặt hàng quản lý\nAn toàn\n0\nCần theo dõi\n0\nCần bổ sung\n0\n\n44 SKU có dữ liệu không hợp lệ.\n\nHàng cần bổ sung\n＋ Lập phiếu nhập\n\tSản phẩm\tKhả dụng\tTối thiểu\t\nChi tiết\nXem đầy đủ trong Tồn kho ›\nChứng từ theo dõi\nPhiếu nhập kho\nNháp\n0\n›\nPhiếu kiểm kê\nNháp\n0\n›\nHoạt động đáng chú ý\n›\nCập nhật, 21/12/2026\n2026-12-21 16:00:23\nORDER_OUT\nSKU011 · DH10db4158af9665ecd2\n2026-12-21 16:00:23\nORDER_HOLD\nSKU011 · DH10db4158af9665ecd2\n2026-12-21 15:58:57\nRECEIPT\nSKU011 · PNdemomxx1mfqr\n2026-12-21 08:33:49\nPOS_OUT\nSKU012 · DH07\n2026-12-21 08:33:49\nORDER_RELEASE\nSKU041 · DH06\n2026-12-21 08:33:49\nORDER_HOLD\nSKU041 · DH06",
+    "status": "PASS"
+  },
+  {
+    "email": "ql01@pawnest.test",
+    "route": "branch-dashboard",
+    "url": "http://127.0.0.1:60940/index.php?trang=branch-dashboard",
+    "errors": [],
+    "api": [
+      {
+        "url": "xac-thuc.php?action=dang-nhap",
+        "status": 200
+      },
+      {
+        "url": "bao-cao.php?action=tong-quan-chi-nhanh&tu_ngay=2026-12-01&den_ngay=2026-12-21",
+        "status": 200
+      },
+      {
+        "url": "kho.php?phan_he=ton-kho&action=danh-sach&tinh_trang=ton-thap&page=1",
+        "status": 200
+      },
+      {
+        "url": "dich-vu-dat-lich.php?action=phong",
+        "status": 200
+      },
+      {
+        "url": "bao-cao.php?action=tong-quan-chi-nhanh&tu_ngay=2026-12-01&den_ngay=2026-12-21",
+        "status": 200
+      },
+      {
+        "url": "kho.php?phan_he=ton-kho&action=danh-sach&tinh_trang=ton-thap&page=1",
+        "status": 200
+      },
+      {
+        "url": "dich-vu-dat-lich.php?action=phong",
+        "status": 200
+      }
+    ],
+    "text": "Đến nội dung chính\nP\nPawNest\n✦\nQuản lý chi nhánh\nChi nhánh CN01\n⌂\nTổng quan\n♙\nNhân viên\n◎\nTài khoản nhân viên\n✦\nDịch vụ\n≡\nĐịnh mức vật tư\n▦\nPhòng lưu trú\n◈\nSản phẩm\n♡\nQuyên góp\n▤\nKho hàng\n✓\nPhê duyệt phiếu kho\n⌁\nThống kê chi nhánh\n← Website PawNest\nTổng quan\nQ\nQuản lý Thảo Điền\nQuản lý chi nhánh\nBáo cáo và nghiệp vụ hiện có\nKết quả kinh doanh\nKỳ báo cáo\nHôm nay\n7 ngày gần nhất\nTháng này\nTháng trước\n\n01/12/2026 – 21/12/2026 · Báo cáo ngày theo contract hiện có; chưa đối chiếu MTD cùng giờ.\n\nDoanh thu\n—\nChưa có dữ liệu\nLợi nhuận gộp\n—\nChưa có dữ liệu\nĐơn hàng\n3\nĐơn hoàn thành trong kỳ\nLượt thú cưng phục vụ\n—\nChưa có dữ liệu\nDoanh thu lũy kế\nKỳ hiện tại\nKỳ đối chiếu\n\nChưa có dữ liệu doanh thu lũy kế.\n\nCần xử lý\nPhiếu nhập kho\nChờ duyệt\n—\n›\nPhiếu kiểm kê\nChờ duyệt\n—\n›\nLịch hẹn quá giờ\nChưa tiếp nhận\n—\n›\nSản phẩm dưới định mức\nCần bổ sung\n0\n›\nCơ cấu doanh thu\n—\nDoanh thu\nSản phẩm\nChưa có dữ liệu\n—\nGrooming\nChưa có dữ liệu\n—\nLưu trú\nChưa có dữ liệu\n—\nTình hình vận hành\nHôm nay\nGrooming hôm nay\n\n— lượt thú cưng\n\nĐã hoàn thành\n—\nĐang chăm sóc\n—\nChưa thực hiện\n—\nPhòng lưu trú\n\n11,1% 2/18 phòng\n\nĐang sử dụng\n2\nSẵn sàng\n15\nChờ vệ sinh\n1\nKhối lượng nhân viên\nGiờ phân công / ca\n\nChưa có dữ liệu phân công và ca làm việc.\n\nĐã kết nối báo cáo đơn hàng và tồn kho. Doanh thu thuần toàn nguồn, giá vốn dịch vụ, ca nhân viên và phân bổ doanh thu còn thiếu contract; dấu — giữ đúng phần chưa xác định.",
+    "status": "PASS"
+  },
+  {
+    "email": "admin@pawnest.test",
+    "route": "system-dashboard",
+    "url": "http://127.0.0.1:60940/index.php?trang=system-dashboard",
+    "errors": [],
+    "api": [
+      {
+        "url": "xac-thuc.php?action=dang-nhap",
+        "status": 200
+      },
+      {
+        "url": "dich-vu-dat-lich.php?action=tong-quan",
+        "status": 200
+      },
+      {
+        "url": "chi-nhanh.php?action=danh-sach",
+        "status": 200
+      },
+      {
+        "url": "dich-vu-dat-lich.php?action=phong",
+        "status": 200
+      },
+      {
+        "url": "dich-vu-dat-lich.php?action=danh-sach&ngay=tao&tu_ngay=2026-12-01&den_ngay=2026-12-21&page_size=100&page=1",
+        "status": 200
+      },
+      {
+        "url": "don-hang.php?action=danh-sach-van-hanh&page=1",
+        "status": 200
+      },
+      {
+        "url": "dich-vu-dat-lich.php?action=tong-quan",
+        "status": 200
+      },
+      {
+        "url": "chi-nhanh.php?action=danh-sach",
+        "status": 200
+      },
+      {
+        "url": "dich-vu-dat-lich.php?action=phong",
+        "status": 200
+      },
+      {
+        "url": "dich-vu-dat-lich.php?action=danh-sach&ngay=tao&tu_ngay=2026-12-01&den_ngay=2026-12-21&page_size=100&page=1",
+        "status": 200
+      },
+      {
+        "url": "don-hang.php?action=danh-sach-van-hanh&page=1",
+        "status": 200
+      }
+    ],
+    "text": "Đến nội dung chính\nPawNest\n‹\nThứ Hai, 21/12/2026\n16:07:25\nToàn hệ thống\nThông báo\n9\nTổng quan\nChi nhánh\nKho và chứng từ\nBán hàng tại quầy\nT\nTổng quản lý Demo\nTổng quản lý\nKết quả kinh doanh\nTừ ngày\nĐến ngày\nChi nhánh\nToàn hệ thống\nPawNest Thảo Điền\nPawNest Phú Nhuận\nPawNest Quận 7\nPawNest Bình Thạnh\nÁp dụng\nDoanh thu hệ thống\n6.933.750 ₫\nLịch đặt\n28\nĐơn trực tuyến\n7\nCông suất hiện tại\n6,9%\nXu hướng doanh thu\nNgày · triệu ₫\n1,75\n1,31\n0,87\n0,44\n0\n01/12\n08/12\n14/12\n21/12\nXếp hạng chi nhánh\n1. PawNest Thảo Điền\n3.073.750 ₫\n2. PawNest Phú Nhuận\n2.395.000 ₫\n3. PawNest Bình Thạnh\n825.000 ₫\n4. PawNest Quận 7\n640.000 ₫\nCơ cấu doanh thu\n95,7%\nDịch vụ\nDịch vụ\n6.638.750 ₫\nTrực tuyến\n295.000 ₫\nLượt đặt dịch vụ\n20\nGrooming\n24\nLưu trú\nTrạng thái lịch đặt\nĐã Xác Nhận\n8\nChờ Duyệt\n2\nHoàn Thành\n8\nĐang Thực Hiện\n8\nĐã Hủy\n2\nPhòng lưu trú\nHiện tại · 72 phòng\nĐang lưu trú\n5\nSẵn sàng\n55\nCó lịch sắp tới\n10\nChờ vệ sinh\n1\nBảo trì hoặc ngừng\n1\nTheo ngày tạo · Chưa gồm POS\nHiệu quả chi nhánh\nChi nhánh\tDoanh thu\tLịch đặt\tĐơn hoàn thành / tổng\tTỷ trọng doanh thu\tGiá trị TB / đơn hoàn thành\tPhòng đang dùng / tổng hiện tại\nPawNest Thảo Điền\t3.073.750 ₫\t12\t2 / 7\t44,3%\t147.500 ₫\t2 / 18\nPawNest Phú Nhuận\t2.395.000 ₫\t7\t0 / 0\t34,5%\t—\t1 / 18\nPawNest Bình Thạnh\t825.000 ₫\t4\t0 / 0\t11,9%\t—\t1 / 18\nPawNest Quận 7\t640.000 ₫\t5\t0 / 0\t9,2%\t—\t1 / 18\nĐối soát dịch vụ",
+    "status": "PASS"
+  }
+]

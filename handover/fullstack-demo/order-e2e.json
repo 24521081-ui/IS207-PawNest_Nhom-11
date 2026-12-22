@@ -1,0 +1,601 @@
+{
+  "status": "PASS",
+  "id": "DH10db4158af9665ecd2",
+  "own": {
+    "Ma_DH": "DH10db4158af9665ecd2",
+    "Ma_CN": "CN01",
+    "Ma_PTG": "PTG03",
+    "Ma_Voucher": null,
+    "Phuong_Thuc_TT": "Trực Tuyến",
+    "Trang_Thai": "Hoàn Thành",
+    "Ten_Nguoi_Nhan": "Minh Anh",
+    "SDT_Nguoi_Nhan": "0900000001",
+    "Dia_Chi_Giao_Hang": "101 Đường Demo, An Khánh, TP. Hồ Chí Minh",
+    "Tien_Hang": "105000.00",
+    "Phi_Giao": "0.00",
+    "Giam_Tien_Hang": "0.00",
+    "Giam_Phi_Giao": "0.00",
+    "Tong_Tien": "105000.00",
+    "Loi_Nhan": "Fullstack integration isolated demo",
+    "Han_Thanh_Toan": "2026-12-21 16:15:23",
+    "Ngay_Tao": "2026-12-21 16:00:23",
+    "Ngay_Hoan_Thanh": "2026-12-21 16:00:23",
+    "Ma_NV_Ho_Tro": "NV002",
+    "Ma_KH": "KH01",
+    "items": [
+      {
+        "Ma_SKU": "SKU011",
+        "So_Luong": 1,
+        "Don_Gia_Khi_Dat": "105000.00",
+        "Ten_Hang_Khi_Dat": "Royal Canin Mini Adult · 800g"
+      }
+    ],
+    "thanh_toan": [
+      {
+        "Ma_TT": "TT70ae0178aaee0c5d78",
+        "Loai_GD": "Thanh Toán",
+        "Phuong_Thuc_TT": "Trực Tuyến",
+        "So_Tien": "105000.00",
+        "Trang_Thai": "Thành Công",
+        "Thoi_Diem_TT": "2026-12-21 16:00:23",
+        "Cong_Thanh_Toan": "PAWNEST_DEMO"
+      }
+    ],
+    "lich_su": [
+      {
+        "Loai_Bien_Dong": "ORDER_HOLD",
+        "Thoi_Diem": "2026-12-21 16:00:23"
+      },
+      {
+        "Loai_Bien_Dong": "ORDER_OUT",
+        "Thoi_Diem": "2026-12-21 16:00:23"
+      }
+    ],
+    "demo": true,
+    "tai_chinh": {
+      "du_dieu_kien": true,
+      "thong_bao": "Đã thanh toán đủ.",
+      "tien_thua": "0.00",
+      "trang_thai_hoan": null
+    },
+    "giao_hang": {
+      "ban_giao": [
+        {
+          "Ma_SKU": "SKU011",
+          "Ma_Kho": "K01",
+          "Ma_NV_Ghi_Nhan": "NV004",
+          "Thoi_Diem_Phat_Sinh": "2026-12-21 16:00:23",
+          "SL_Bien_Dong_Thuc_Te": "-1.000"
+        }
+      ],
+      "hoan_thanh": {
+        "cho_phep": false,
+        "trang_thai": "KHONG_HOP_LE",
+        "ly_do": "Đơn chưa ở trạng thái Đang Giao."
+      }
+    }
+  },
+  "oversight": {
+    "Ma_DH": "DH10db4158af9665ecd2",
+    "Ma_CN": "CN01",
+    "Ma_PTG": "PTG03",
+    "Ma_Voucher": null,
+    "Phuong_Thuc_TT": "Trực Tuyến",
+    "Trang_Thai": "Hoàn Thành",
+    "Ten_Nguoi_Nhan": "Minh Anh",
+    "SDT_Nguoi_Nhan": "0900000001",
+    "Dia_Chi_Giao_Hang": "101 Đường Demo, An Khánh, TP. Hồ Chí Minh",
+    "Tien_Hang": "105000.00",
+    "Phi_Giao": "0.00",
+    "Giam_Tien_Hang": "0.00",
+    "Giam_Phi_Giao": "0.00",
+    "Tong_Tien": "105000.00",
+    "Loi_Nhan": "Fullstack integration isolated demo",
+    "Han_Thanh_Toan": "2026-12-21 16:15:23",
+    "Ngay_Tao": "2026-12-21 16:00:23",
+    "Ngay_Hoan_Thanh": "2026-12-21 16:00:23",
+    "Ma_NV_Ho_Tro": "NV002",
+    "Ma_KH": "KH01",
+    "items": [
+      {
+        "Ma_SKU": "SKU011",
+        "So_Luong": 1,
+        "Don_Gia_Khi_Dat": "105000.00",
+        "Ten_Hang_Khi_Dat": "Royal Canin Mini Adult · 800g"
+      }
+    ],
+    "thanh_toan": [
+      {
+        "Ma_TT": "TT70ae0178aaee0c5d78",
+        "Loai_GD": "Thanh Toán",
+        "Phuong_Thuc_TT": "Trực Tuyến",
+        "So_Tien": "105000.00",
+        "Trang_Thai": "Thành Công",
+        "Thoi_Diem_TT": "2026-12-21 16:00:23",
+        "Cong_Thanh_Toan": "PAWNEST_DEMO"
+      }
+    ],
+    "lich_su": [
+      {
+        "Loai_Bien_Dong": "ORDER_HOLD",
+        "Thoi_Diem": "2026-12-21 16:00:23"
+      },
+      {
+        "Loai_Bien_Dong": "ORDER_OUT",
+        "Thoi_Diem": "2026-12-21 16:00:23"
+      }
+    ],
+    "demo": true,
+    "tai_chinh": {
+      "du_dieu_kien": true,
+      "thong_bao": "Đã thanh toán đủ.",
+      "tien_thua": "0.00",
+      "trang_thai_hoan": null
+    },
+    "giao_hang": {
+      "ban_giao": [
+        {
+          "Ma_SKU": "SKU011",
+          "Ma_Kho": "K01",
+          "Ma_NV_Ghi_Nhan": "NV004",
+          "Thoi_Diem_Phat_Sinh": "2026-12-21 16:00:23",
+          "SL_Bien_Dong_Thuc_Te": "-1.000"
+        }
+      ],
+      "hoan_thanh": {
+        "cho_phep": false,
+        "trang_thai": "KHONG_HOP_LE",
+        "ly_do": "Đơn chưa ở trạng thái Đang Giao."
+      }
+    }
+  },
+  "evidence": [
+    {
+      "email": "kh01@pawnest.test",
+      "endpoint": "xac-thuc.php?action=dang-nhap",
+      "http": 200,
+      "success": true,
+      "message": "Đăng nhập thành công.",
+      "data": {
+        "Ma_TK": "TK_KH01",
+        "Email": "kh01@pawnest.test",
+        "Ho_Ten": "Minh Anh",
+        "SDT": "0900000001",
+        "Ma_VT": "VT01",
+        "Ten_VT": "Khách hàng",
+        "Ma_KH": "KH01",
+        "Ma_NV": null,
+        "Ma_CN": null
+      },
+      "csrf_token": "[redacted]"
+    },
+    {
+      "email": "lt01@pawnest.test",
+      "endpoint": "xac-thuc.php?action=dang-nhap",
+      "http": 200,
+      "success": true,
+      "message": "Đăng nhập thành công.",
+      "data": {
+        "Ma_TK": "TK_LT01",
+        "Email": "lt01@pawnest.test",
+        "Ho_Ten": "Lễ tân Thảo Điền",
+        "SDT": null,
+        "Ma_VT": "VT02",
+        "Ten_VT": "Nhân viên lễ tân",
+        "Ma_KH": null,
+        "Ma_NV": "NV002",
+        "Ma_CN": "CN01"
+      },
+      "csrf_token": "[redacted]"
+    },
+    {
+      "email": "k01@pawnest.test",
+      "endpoint": "xac-thuc.php?action=dang-nhap",
+      "http": 200,
+      "success": true,
+      "message": "Đăng nhập thành công.",
+      "data": {
+        "Ma_TK": "TK_K01",
+        "Email": "k01@pawnest.test",
+        "Ho_Ten": "Kho Thảo Điền",
+        "SDT": null,
+        "Ma_VT": "VT04",
+        "Ten_VT": "Nhân viên kho",
+        "Ma_KH": null,
+        "Ma_NV": "NV004",
+        "Ma_CN": "CN01"
+      },
+      "csrf_token": "[redacted]"
+    },
+    {
+      "email": "ql01@pawnest.test",
+      "endpoint": "xac-thuc.php?action=dang-nhap",
+      "http": 200,
+      "success": true,
+      "message": "Đăng nhập thành công.",
+      "data": {
+        "Ma_TK": "TK_QL01",
+        "Email": "ql01@pawnest.test",
+        "Ho_Ten": "Quản lý Thảo Điền",
+        "SDT": null,
+        "Ma_VT": "VT05",
+        "Ten_VT": "Quản lý chi nhánh",
+        "Ma_KH": null,
+        "Ma_NV": "NV005",
+        "Ma_CN": "CN01"
+      },
+      "csrf_token": "[redacted]"
+    },
+    {
+      "email": "kh01@pawnest.test",
+      "endpoint": "don-hang.php?action=bao-gia",
+      "http": 200,
+      "success": true,
+      "message": "Đã tính báo giá theo từng chi nhánh.",
+      "data": {
+        "quote_id": "ec84b119c39a485e27031e692e55a1a1",
+        "branches": [
+          {
+            "Ma_CN": "CN01",
+            "Ten_CN": "PawNest Thảo Điền",
+            "success": true,
+            "items": [
+              {
+                "sku": "SKU011",
+                "branch": "CN01",
+                "quantity": 1,
+                "price": "105000.00",
+                "version": null,
+                "voucher": null,
+                "name": "Royal Canin Mini Adult · 800g"
+              }
+            ],
+            "Dia_Chi_Giao_Hang": "101 Đường Demo, An Khánh, TP. Hồ Chí Minh",
+            "SDT_Chi_Nhanh": null,
+            "Khoang_Cach": null,
+            "demo": true,
+            "Tien_Hang": "105000.00",
+            "Phi_Giao": "0.00",
+            "Giam_Tien_Hang": "0.00",
+            "Giam_Phi_Giao": "0.00",
+            "Tong_Tien": "105000.00"
+          }
+        ],
+        "total": "105000.00",
+        "subtotal": "105000.00",
+        "shipping": "0.00"
+      },
+      "csrf_token": "[redacted]"
+    },
+    {
+      "email": "kh01@pawnest.test",
+      "endpoint": "don-hang.php?action=dat-don",
+      "http": 200,
+      "success": true,
+      "message": "Đã xử lý yêu cầu theo từng chi nhánh.",
+      "data": {
+        "branches": [
+          {
+            "Ma_CN": "CN01",
+            "success": true,
+            "replayed": false,
+            "order": {
+              "Ma_DH": "DH10db4158af9665ecd2",
+              "Ma_CN": "CN01",
+              "Ma_PTG": "PTG03",
+              "Ma_Voucher": null,
+              "Phuong_Thuc_TT": "Trực Tuyến",
+              "Trang_Thai": "Chờ Thanh Toán",
+              "Ten_Nguoi_Nhan": "Minh Anh",
+              "SDT_Nguoi_Nhan": "0900000001",
+              "Dia_Chi_Giao_Hang": "101 Đường Demo, An Khánh, TP. Hồ Chí Minh",
+              "Tien_Hang": "105000.00",
+              "Phi_Giao": "0.00",
+              "Giam_Tien_Hang": "0.00",
+              "Giam_Phi_Giao": "0.00",
+              "Tong_Tien": "105000.00",
+              "Loi_Nhan": "Fullstack integration isolated demo",
+              "Han_Thanh_Toan": "2026-12-21 16:15:23",
+              "Ngay_Tao": "2026-12-21 16:00:23",
+              "Ngay_Hoan_Thanh": null,
+              "Ma_NV_Ho_Tro": null,
+              "Ma_KH": "KH01"
+            },
+            "payment": {
+              "Ma_DH": "DH10db4158af9665ecd2",
+              "Trang_Thai_Don": "Chờ Thanh Toán",
+              "Trang_Thai": "Chờ Xác Nhận",
+              "So_Tien": "105000.00",
+              "Da_Nhan": 0,
+              "Can_Hoan_Tien": false,
+              "Han_Thanh_Toan": 1797844523,
+              "demo": true,
+              "qr": "data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZlcnNpb249IjEuMSIgd2lkdGg9IjI0MCIgaGVpZ2h0PSIyNDAiIHZpZXdCb3g9IjAgMCAyNDAgMjQwIj48cmVjdCB4PSIwIiB5PSIwIiB3aWR0aD0iMjQwIiBoZWlnaHQ9IjI0MCIgZmlsbD0iI2ZmZmZmZiIvPjxnIHRyYW5zZm9ybT0ic2NhbGUoNS44NTQpIj48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg0LDQpIj48cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik05IDBMOSAxTDggMUw4IDNMOSAzTDkgNEw4IDRMOCA4TDYgOEw2IDlMNCA5TDQgOEwzIDhMMyAxMEwwIDEwTDAgMTFMMiAxMUwyIDEyTDMgMTJMMyAxMEw2IDEwTDYgMTFMNyAxMUw3IDEyTDYgMTJMNiAxM0w1IDEzTDUgMTRMNCAxNEw0IDE2TDMgMTZMMyAxNUwyIDE1TDIgMTRMMyAxNEwzIDEzTDIgMTNMMiAxNEwxIDE0TDEgMTJMMCAxMkwwIDE1TDEgMTVMMSAxOUwwIDE5TDAgMjBMMSAyMEwxIDE5TDIgMTlMMiAyMUwxIDIxTDEgMjJMMCAyMkwwIDIzTDEgMjNMMSAyNEwwIDI0TDAgMjVMMSAyNUwxIDI0TDIgMjRMMiAyNUwzIDI1TDMgMjRMNCAyNEw0IDI1TDUgMjVMNSAyNEw0IDI0TDQgMjNMNSAyM0w1IDIyTDYgMjJMNiAyM0w3IDIzTDcgMjJMMTEgMjJMMTEgMjRMMTAgMjRMMTAgMjVMOSAyNUw5IDIzTDggMjNMOCAyN0w5IDI3TDkgMjlMOCAyOUw4IDMwTDkgMzBMOSAyOUwxMSAyOUwxMSAyOEwxMiAyOEwxMiAzMEwxMSAzMEwxMSAzMUw4IDMxTDggMzNMMTEgMzNMMTEgMzFMMTIgMzFMMTIgMzJMMTMgMzJMMTMgMzBMMTQgMzBMMTQgMzJMMTYgMzJMMTYgMzNMMTcgMzNMMTcgMzJMMTkgMzJMMTkgMzFMMTcgMzFMMTcgMzJMMTYgMzJMMTYgMzFMMTUgMzFMMTUgMjlMMTQgMjlMMTQgMjhMMTIgMjhMMTIgMjRMMTQgMjRMMTQgMjVMMTMgMjVMMTMgMjdMMTUgMjdMMTUgMjRMMTYgMjRMMTYgMjVMMTcgMjVMMTcgMjZMMjAgMjZMMjAgMjVMMTkgMjVMMTkgMjRMMjEgMjRMMjEgMjVMMjIgMjVMMjIgMjZMMjMgMjZMMjMgMjdMMjEgMjdMMjEgMjhMMjAgMjhMMjAgMjdMMTkgMjdMMTkgMjhMMTggMjhMMTggMjdMMTcgMjdMMTcgMjlMMTYgMjlMMTYgMzBMMTcgMzBMMTcgMjlMMTggMjlMMTggMzBMMjAgMzBMMjAgMzJMMjMgMzJMMjMgMzNMMjggMzNMMjggMzJMMjkgMzJMMjkgMzNMMzIgMzNMMzIgMzJMMjkgMzJMMjkgMzFMMzEgMzFMMzEgMzBMMzAgMzBMMzAgMjlMMzEgMjlMMzEgMjhMMzAgMjhMMzAgMjlMMjkgMjlMMjkgMjdMMzIgMjdMMzIgMjlMMzMgMjlMMzMgMjdMMzIgMjdMMzIgMjVMMzMgMjVMMzMgMjJMMzIgMjJMMzIgMjFMMzEgMjFMMzEgMjJMMzAgMjJMMzAgMTlMMzEgMTlMMzEgMjBMMzIgMjBMMzIgMTlMMzMgMTlMMzMgMTVMMzIgMTVMMzIgMTRMMzEgMTRMMzEgMTVMMzIgMTVMMzIgMThMMzAgMThMMzAgMTdMMzEgMTdMMzEgMTZMMjkgMTZMMjkgMTRMMzAgMTRMMzAgMTNMMzIgMTNMMzIgMTFMMzMgMTFMMzMgMTBMMzIgMTBMMzIgOEwzMCA4TDMwIDlMMzEgOUwzMSAxMEwyOSAxMEwyOSAxM0wyNyAxM0wyNyAxMkwyOCAxMkwyOCAxMUwyNyAxMUwyNyAxMkwyNSAxMkwyNSAxM0wyNCAxM0wyNCAxMkwyMyAxMkwyMyAxMUwyMSAxMUwyMSAxMEwxOCAxMEwxOCA5TDE3IDlMMTcgMTBMMTYgMTBMMTYgOEwxNSA4TDE1IDRMMTYgNEwxNiA1TDE4IDVMMTggNEwxNiA0TDE2IDNMMTggM0wxOCAyTDE5IDJMMTkgMUwyMCAxTDIwIDJMMjIgMkwyMiAzTDE5IDNMMTkgNEwyMCA0TDIwIDVMMTkgNUwxOSA2TDE4IDZMMTggN0wxNyA3TDE3IDZMMTYgNkwxNiA3TDE3IDdMMTcgOEwxOCA4TDE4IDdMMTkgN0wxOSA2TDIwIDZMMjAgOUwyMSA5TDIxIDhMMjMgOEwyMyAxMEwyNSAxMEwyNSAxMUwyNiAxMUwyNiA5TDI5IDlMMjkgOEwyNiA4TDI2IDlMMjUgOUwyNSA1TDI0IDVMMjQgN0wyMyA3TDIzIDJMMjQgMkwyNCAxTDI1IDFMMjUgMEwyMiAwTDIyIDFMMjEgMUwyMSAwTDE5IDBMMTkgMUwxNyAxTDE3IDBMMTYgMEwxNiAxTDE0IDFMMTQgMEwxMiAwTDEyIDFMMTEgMUwxMSAyTDkgMkw5IDFMMTAgMUwxMCAwWk0xNiAxTDE2IDJMMTQgMkwxNCAzTDE2IDNMMTYgMkwxNyAyTDE3IDFaTTEyIDNMMTIgNEw5IDRMOSA1TDEwIDVMMTAgNkw5IDZMOSA3TDEwIDdMMTAgOEw4IDhMOCA5TDYgOUw2IDEwTDcgMTBMNyAxMUw4IDExTDggMTVMNiAxNUw2IDE2TDUgMTZMNSAxN0w0IDE3TDQgMThMMyAxOEwzIDE3TDIgMTdMMiAxOEwzIDE4TDMgMTlMNiAxOUw2IDIwTDMgMjBMMyAyMUwyIDIxTDIgMjJMMyAyMkwzIDIzTDQgMjNMNCAyMkwzIDIyTDMgMjFMNiAyMUw2IDIyTDcgMjJMNyAyMUw5IDIxTDkgMTlMOCAxOUw4IDIwTDcgMjBMNyAxOUw2IDE5TDYgMThMOCAxOEw4IDE3TDkgMTdMOSAxNkwxMCAxNkwxMCAxNUwxMSAxNUwxMSAxNkwxMiAxNkwxMiAxN0wxMSAxN0wxMSAxOEwxMCAxOEwxMCAxOUwxMiAxOUwxMiAyMEwxMyAyMEwxMyAyMUwxNCAyMUwxNCAyMkwxNSAyMkwxNSAyM0wxNCAyM0wxNCAyNEwxNSAyNEwxNSAyM0wxNyAyM0wxNyAyNEwxOSAyNEwxOSAyMkwyMCAyMkwyMCAyM0wyMiAyM0wyMiAyNEwyMyAyNEwyMyAyNUwyNCAyNUwyNCAyNEwyNSAyNEwyNSAyM0wyNiAyM0wyNiAyNEwyOCAyNEwyOCAyM0wyNyAyM0wyNyAyMUwyOCAyMUwyOCAyMkwyOSAyMkwyOSAyM0wzMCAyM0wzMCAyNEwyOSAyNEwyOSAyNkwzMSAyNkwzMSAyNUwzMiAyNUwzMiAyNEwzMSAyNEwzMSAyM0wzMiAyM0wzMiAyMkwzMSAyMkwzMSAyM0wzMCAyM0wzMCAyMkwyOSAyMkwyOSAyMEwyNiAyMEwyNiAyMkwyMyAyMkwyMyAyMUwyNCAyMUwyNCAyMEwyNSAyMEwyNSAxOUwyNCAxOUwyNCAxN0wyNiAxN0wyNiAxNkwyNyAxNkwyNyAxN0wyOCAxN0wyOCAxOEwyNiAxOEwyNiAxOUwyOCAxOUwyOCAxOEwyOSAxOEwyOSAxOUwzMCAxOUwzMCAxOEwyOSAxOEwyOSAxN0wyOCAxN0wyOCAxNUwyNiAxNUwyNiAxNEwyNyAxNEwyNyAxM0wyNSAxM0wyNSAxNEwyNCAxNEwyNCAxNUwyNiAxNUwyNiAxNkwyMyAxNkwyMyAxN0wyMiAxN0wyMiAxNkwyMSAxNkwyMSAxN0wxOSAxN0wxOSAyMkwxOCAyMkwxOCAyM0wxNyAyM0wxNyAyMUwxOCAyMUwxOCAyMEwxNiAyMEwxNiAxOEwxNyAxOEwxNyAxOUwxOCAxOUwxOCAxOEwxNyAxOEwxNyAxNkwxNiAxNkwxNiAxNUwxNSAxNUwxNSAxM0wxNiAxM0wxNiAxNEwxNyAxNEwxNyAxNUwxOCAxNUwxOCAxNkwxOSAxNkwxOSAxNUwyMyAxNUwyMyAxNEwxOSAxNEwxOSAxM0wyMCAxM0wyMCAxMUwxOSAxMUwxOSAxMkwxOCAxMkwxOCAxMEwxNyAxMEwxNyAxMUwxNiAxMUwxNiAxMEwxNCAxMEwxNCA5TDE1IDlMMTUgOEwxNCA4TDE0IDZMMTMgNkwxMyAzWk0yMSA0TDIxIDVMMjIgNUwyMiA0Wk0xMSA1TDExIDZMMTAgNkwxMCA3TDExIDdMMTEgNkwxMiA2TDEyIDhMMTMgOEwxMyA2TDEyIDZMMTIgNVpNMjEgNkwyMSA3TDIyIDdMMjIgNlpNMCA4TDAgOUwyIDlMMiA4Wk0xMCA4TDEwIDEwTDkgMTBMOSAxMUwxMSAxMUwxMSAxMEwxMiAxMEwxMiA5TDExIDlMMTEgOFpNMzEgMTBMMzEgMTFMMzAgMTFMMzAgMTJMMzEgMTJMMzEgMTFMMzIgMTFMMzIgMTBaTTE0IDExTDE0IDEyTDE2IDEyTDE2IDEzTDE3IDEzTDE3IDE0TDE4IDE0TDE4IDEyTDE2IDEyTDE2IDExWk0xMiAxMkwxMiAxM0w5IDEzTDkgMTRMMTIgMTRMMTIgMTZMMTMgMTZMMTMgMTdMMTUgMTdMMTUgMThMMTYgMThMMTYgMTZMMTUgMTZMMTUgMTVMMTMgMTVMMTMgMTJaTTIxIDEyTDIxIDEzTDIzIDEzTDIzIDEyWk02IDEzTDYgMTRMNyAxNEw3IDEzWk04IDE1TDggMTZMOSAxNkw5IDE1Wk02IDE2TDYgMTdMNSAxN0w1IDE4TDYgMThMNiAxN0w3IDE3TDcgMTZaTTEzIDE4TDEzIDIwTDE0IDIwTDE0IDIxTDE1IDIxTDE1IDIwTDE0IDIwTDE0IDE4Wk0yMCAxOEwyMCAxOUwyMSAxOUwyMSAyMEwyMCAyMEwyMCAyMUwyMSAyMUwyMSAyMkwyMiAyMkwyMiAyMUwyMyAyMUwyMyAyMEwyNCAyMEwyNCAxOUwyMiAxOUwyMiAxOFpNNiAyMEw2IDIxTDcgMjFMNyAyMFpNMjMgMjNMMjMgMjRMMjQgMjRMMjQgMjNaTTYgMjRMNiAyNUw3IDI1TDcgMjRaTTMwIDI0TDMwIDI1TDMxIDI1TDMxIDI0Wk0xMCAyNUwxMCAyNkwxMSAyNkwxMSAyNVpNMjUgMjVMMjUgMjhMMjggMjhMMjggMjVaTTI2IDI2TDI2IDI3TDI3IDI3TDI3IDI2Wk0xMCAyN0wxMCAyOEwxMSAyOEwxMSAyN1pNMjMgMjdMMjMgMjhMMjIgMjhMMjIgMzBMMjEgMzBMMjEgMjlMMjAgMjlMMjAgMjhMMTkgMjhMMTkgMjlMMjAgMjlMMjAgMzBMMjEgMzBMMjEgMzFMMjIgMzFMMjIgMzBMMjMgMzBMMjMgMzFMMjQgMzFMMjQgMzBMMjUgMzBMMjUgMzFMMjYgMzFMMjYgMzJMMjggMzJMMjggMzFMMjYgMzFMMjYgMjlMMjQgMjlMMjQgMjdaTTI4IDI5TDI4IDMwTDI5IDMwTDI5IDI5Wk0zMiAzMEwzMiAzMUwzMyAzMUwzMyAzMFpNMCAwTDAgN0w3IDdMNyAwWk0xIDFMMSA2TDYgNkw2IDFaTTIgMkwyIDVMNSA1TDUgMlpNMzMgMEwyNiAwTDI2IDdMMzMgN1pNMzIgMUwyNyAxTDI3IDZMMzIgNlpNMzEgMkwyOCAyTDI4IDVMMzEgNVpNMCAzM0w3IDMzTDcgMjZMMCAyNlpNMSAzMkw2IDMyTDYgMjdMMSAyN1pNMiAzMUw1IDMxTDUgMjhMMiAyOFoiIGZpbGw9IiMwMDAwMDAiLz48L2c+PC9nPjwvc3ZnPgo=",
+              "url": null
+            }
+          }
+        ]
+      },
+      "csrf_token": "[redacted]"
+    },
+    {
+      "email": "lt01@pawnest.test",
+      "endpoint": "thanh-toan.php?action=xac-nhan-demo&id=DH10db4158af9665ecd2",
+      "http": 200,
+      "success": true,
+      "message": "Đã xử lý yêu cầu thanh toán.",
+      "data": {
+        "Ma_DH": "DH10db4158af9665ecd2",
+        "Trang_Thai_Don": "Chờ Xử Lý",
+        "Trang_Thai": "Thành Công",
+        "So_Tien": "105000.00",
+        "Da_Nhan": 105000,
+        "Can_Hoan_Tien": false,
+        "Han_Thanh_Toan": 1797844523,
+        "demo": true,
+        "qr": null,
+        "url": null
+      },
+      "csrf_token": "[redacted]"
+    },
+    {
+      "email": "lt01@pawnest.test",
+      "endpoint": "don-hang.php?action=tiep-nhan&id=DH10db4158af9665ecd2",
+      "http": 200,
+      "success": true,
+      "message": "Đã tiếp nhận đơn.",
+      "data": {
+        "Ma_DH": "DH10db4158af9665ecd2",
+        "Trang_Thai": "Đang Chuẩn Bị",
+        "Ma_NV_Ho_Tro": "NV002",
+        "tai_chinh": {
+          "du_dieu_kien": true,
+          "thong_bao": "Đã thanh toán đủ.",
+          "tien_thua": "0.00",
+          "trang_thai_hoan": null
+        }
+      },
+      "csrf_token": "[redacted]"
+    },
+    {
+      "email": "k01@pawnest.test",
+      "endpoint": "kho.php?phan_he=xuat-hang&action=ban-giao&id=DH10db4158af9665ecd2",
+      "http": 200,
+      "success": true,
+      "message": "Đã xử lý yêu cầu.",
+      "data": {
+        "Ma_DH": "DH10db4158af9665ecd2",
+        "Ma_CN": "CN01",
+        "Ma_PTG": "PTG03",
+        "Ma_Voucher": null,
+        "Phuong_Thuc_TT": "Trực Tuyến",
+        "Trang_Thai": "Hoàn Thành",
+        "Ten_Nguoi_Nhan": "Minh Anh",
+        "SDT_Nguoi_Nhan": "0900000001",
+        "Dia_Chi_Giao_Hang": "101 Đường Demo, An Khánh, TP. Hồ Chí Minh",
+        "Tien_Hang": "105000.00",
+        "Phi_Giao": "0.00",
+        "Giam_Tien_Hang": "0.00",
+        "Giam_Phi_Giao": "0.00",
+        "Tong_Tien": "105000.00",
+        "Loi_Nhan": "Fullstack integration isolated demo",
+        "Han_Thanh_Toan": "2026-12-21 16:15:23",
+        "Ngay_Tao": "2026-12-21 16:00:23",
+        "Ngay_Hoan_Thanh": "2026-12-21 16:00:23",
+        "Ma_NV_Ho_Tro": "NV002",
+        "Ma_KH": "KH01",
+        "items": [
+          {
+            "Ma_SKU": "SKU011",
+            "So_Luong": 1,
+            "Don_Gia_Khi_Dat": "105000.00",
+            "Ten_Hang_Khi_Dat": "Royal Canin Mini Adult · 800g"
+          }
+        ],
+        "du_giu_ton": false,
+        "bat_thuong": null,
+        "lich_su": {
+          "items": [
+            {
+              "Ma_BD_TK": 200,
+              "Ma_Kho": "K01",
+              "Ma_CN": "CN01",
+              "Ma_SKU": "SKU011",
+              "Loai_Bien_Dong": "ORDER_OUT",
+              "Ma_NV_Ghi_Nhan": "NV004",
+              "SL_Bien_Dong_Thuc_Te": "-1.000",
+              "SL_Bien_Dong_Giu_Cho": "-1.000",
+              "Thoi_Diem_Phat_Sinh": "2026-12-21 16:00:23",
+              "Ma_Chung_Tu_Tham_Chieu": "DH10db4158af9665ecd2"
+            },
+            {
+              "Ma_BD_TK": 199,
+              "Ma_Kho": "K01",
+              "Ma_CN": "CN01",
+              "Ma_SKU": "SKU011",
+              "Loai_Bien_Dong": "ORDER_HOLD",
+              "Ma_NV_Ghi_Nhan": null,
+              "SL_Bien_Dong_Thuc_Te": "0.000",
+              "SL_Bien_Dong_Giu_Cho": "1.000",
+              "Thoi_Diem_Phat_Sinh": "2026-12-21 16:00:23",
+              "Ma_Chung_Tu_Tham_Chieu": "DH10db4158af9665ecd2"
+            }
+          ],
+          "has_more": false,
+          "page": 1
+        },
+        "tai_chinh": {
+          "du_dieu_kien": true,
+          "thong_bao": "Đã thanh toán đủ.",
+          "tien_thua": "0.00",
+          "trang_thai_hoan": null
+        }
+      },
+      "csrf_token": "[redacted]"
+    },
+    {
+      "email": "kh01@pawnest.test",
+      "endpoint": "don-hang.php?action=chi-tiet&id=DH10db4158af9665ecd2",
+      "http": 200,
+      "success": true,
+      "message": "Đã tải đơn hàng.",
+      "data": {
+        "Ma_DH": "DH10db4158af9665ecd2",
+        "Ma_CN": "CN01",
+        "Ma_PTG": "PTG03",
+        "Ma_Voucher": null,
+        "Phuong_Thuc_TT": "Trực Tuyến",
+        "Trang_Thai": "Hoàn Thành",
+        "Ten_Nguoi_Nhan": "Minh Anh",
+        "SDT_Nguoi_Nhan": "0900000001",
+        "Dia_Chi_Giao_Hang": "101 Đường Demo, An Khánh, TP. Hồ Chí Minh",
+        "Tien_Hang": "105000.00",
+        "Phi_Giao": "0.00",
+        "Giam_Tien_Hang": "0.00",
+        "Giam_Phi_Giao": "0.00",
+        "Tong_Tien": "105000.00",
+        "Loi_Nhan": "Fullstack integration isolated demo",
+        "Han_Thanh_Toan": "2026-12-21 16:15:23",
+        "Ngay_Tao": "2026-12-21 16:00:23",
+        "Ngay_Hoan_Thanh": "2026-12-21 16:00:23",
+        "Ma_NV_Ho_Tro": "NV002",
+        "Ma_KH": "KH01",
+        "items": [
+          {
+            "Ma_SKU": "SKU011",
+            "So_Luong": 1,
+            "Don_Gia_Khi_Dat": "105000.00",
+            "Ten_Hang_Khi_Dat": "Royal Canin Mini Adult · 800g"
+          }
+        ],
+        "thanh_toan": [
+          {
+            "Ma_TT": "TT70ae0178aaee0c5d78",
+            "Loai_GD": "Thanh Toán",
+            "Phuong_Thuc_TT": "Trực Tuyến",
+            "So_Tien": "105000.00",
+            "Trang_Thai": "Thành Công",
+            "Thoi_Diem_TT": "2026-12-21 16:00:23",
+            "Cong_Thanh_Toan": "PAWNEST_DEMO"
+          }
+        ],
+        "lich_su": [
+          {
+            "Loai_Bien_Dong": "ORDER_HOLD",
+            "Thoi_Diem": "2026-12-21 16:00:23"
+          },
+          {
+            "Loai_Bien_Dong": "ORDER_OUT",
+            "Thoi_Diem": "2026-12-21 16:00:23"
+          }
+        ],
+        "demo": true,
+        "tai_chinh": {
+          "du_dieu_kien": true,
+          "thong_bao": "Đã thanh toán đủ.",
+          "tien_thua": "0.00",
+          "trang_thai_hoan": null
+        },
+        "giao_hang": {
+          "ban_giao": [
+            {
+              "Ma_SKU": "SKU011",
+              "Ma_Kho": "K01",
+              "Ma_NV_Ghi_Nhan": "NV004",
+              "Thoi_Diem_Phat_Sinh": "2026-12-21 16:00:23",
+              "SL_Bien_Dong_Thuc_Te": "-1.000"
+            }
+          ],
+          "hoan_thanh": {
+            "cho_phep": false,
+            "trang_thai": "KHONG_HOP_LE",
+            "ly_do": "Đơn chưa ở trạng thái Đang Giao."
+          }
+        }
+      },
+      "csrf_token": "[redacted]"
+    },
+    {
+      "email": "ql01@pawnest.test",
+      "endpoint": "don-hang.php?action=van-hanh-chi-tiet&id=DH10db4158af9665ecd2",
+      "http": 200,
+      "success": true,
+      "message": "Đã tải chi tiết đơn tại chi nhánh.",
+      "data": {
+        "Ma_DH": "DH10db4158af9665ecd2",
+        "Ma_CN": "CN01",
+        "Ma_PTG": "PTG03",
+        "Ma_Voucher": null,
+        "Phuong_Thuc_TT": "Trực Tuyến",
+        "Trang_Thai": "Hoàn Thành",
+        "Ten_Nguoi_Nhan": "Minh Anh",
+        "SDT_Nguoi_Nhan": "0900000001",
+        "Dia_Chi_Giao_Hang": "101 Đường Demo, An Khánh, TP. Hồ Chí Minh",
+        "Tien_Hang": "105000.00",
+        "Phi_Giao": "0.00",
+        "Giam_Tien_Hang": "0.00",
+        "Giam_Phi_Giao": "0.00",
+        "Tong_Tien": "105000.00",
+        "Loi_Nhan": "Fullstack integration isolated demo",
+        "Han_Thanh_Toan": "2026-12-21 16:15:23",
+        "Ngay_Tao": "2026-12-21 16:00:23",
+        "Ngay_Hoan_Thanh": "2026-12-21 16:00:23",
+        "Ma_NV_Ho_Tro": "NV002",
+        "Ma_KH": "KH01",
+        "items": [
+          {
+            "Ma_SKU": "SKU011",
+            "So_Luong": 1,
+            "Don_Gia_Khi_Dat": "105000.00",
+            "Ten_Hang_Khi_Dat": "Royal Canin Mini Adult · 800g"
+          }
+        ],
+        "thanh_toan": [
+          {
+            "Ma_TT": "TT70ae0178aaee0c5d78",
+            "Loai_GD": "Thanh Toán",
+            "Phuong_Thuc_TT": "Trực Tuyến",
+            "So_Tien": "105000.00",
+            "Trang_Thai": "Thành Công",
+            "Thoi_Diem_TT": "2026-12-21 16:00:23",
+            "Cong_Thanh_Toan": "PAWNEST_DEMO"
+          }
+        ],
+        "lich_su": [
+          {
+            "Loai_Bien_Dong": "ORDER_HOLD",
+            "Thoi_Diem": "2026-12-21 16:00:23"
+          },
+          {
+            "Loai_Bien_Dong": "ORDER_OUT",
+            "Thoi_Diem": "2026-12-21 16:00:23"
+          }
+        ],
+        "demo": true,
+        "tai_chinh": {
+          "du_dieu_kien": true,
+          "thong_bao": "Đã thanh toán đủ.",
+          "tien_thua": "0.00",
+          "trang_thai_hoan": null
+        },
+        "giao_hang": {
+          "ban_giao": [
+            {
+              "Ma_SKU": "SKU011",
+              "Ma_Kho": "K01",
+              "Ma_NV_Ghi_Nhan": "NV004",
+              "Thoi_Diem_Phat_Sinh": "2026-12-21 16:00:23",
+              "SL_Bien_Dong_Thuc_Te": "-1.000"
+            }
+          ],
+          "hoan_thanh": {
+            "cho_phep": false,
+            "trang_thai": "KHONG_HOP_LE",
+            "ly_do": "Đơn chưa ở trạng thái Đang Giao."
+          }
+        }
+      },
+      "csrf_token": "[redacted]"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+--- app/Views/Components/ManagementPages.php.before
++++ app/Views/Components/ManagementPages.php
+@@ -23,7 +23,7 @@
+     'donations' => ['Quyên góp', '♡', 'dashboard'],
+     'inventory' => ['Kho hàng', '▤', 'dashboard'],
+     'approvals' => ['Phê duyệt phiếu kho', '✓'],
+-    'reports' => ['Thống kê chi nhánh', '⌁'],
++    'reports' => ['Báo cáo thống kê', '⌁'],
+ ];
+ $prefix = $system ? 'system-' : 'branch-';
+ $managementPage = null;

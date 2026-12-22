@@ -1,0 +1,6 @@
+{
+  "status": "PASS",
+  "scope": "Disconnected UI only: route, four viewports captured, exclusive dropdown, Escape, invalid range, search clear, sort ARIA, no JS errors or writes",
+  "errors": [],
+  "writes": []
+}

@@ -1,0 +1,86 @@
+/* Chỉ nạp trong khung Nhân viên chăm sóc. */
+.care-detail svg { width: 18px; height: 18px; flex: none; }
+.care-list td small { display: block; }
+.care-detail header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid var(--ops-line);
+    margin-bottom: 5px;
+    padding-bottom: 15px;
+}
+.care-portrait {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 50px;
+    height: 50px;
+    background: var(--ops-bg-soft);
+    border-radius: 50%;
+    color: var(--ops-dark);
+    object-fit: cover;
+}
+.care-portrait[src$=".svg"] { padding: 5px; }
+.care-portrait svg { width: 25px; height: 25px; }
+.care-detail .care-portrait { width: 68px; height: 68px; }
+.care-fields dt { font-size: 12px; color: var(--ops-muted); }
+.role-vt03 .modal-box .care-detail h2 {
+    font-size: 20px;
+    line-height: 1.35;
+    letter-spacing: -.4px;
+    margin: 2px 0 0;
+}
+.role-vt03.staff-ops-theme .care-detail .admin-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    font-size: 14px;
+    min-height: 46px;
+    width: 100%;
+    margin-top: auto;
+}
+.role-vt03 .modal-box:has(.care-detail) { width: min(650px,100%); padding: 0; }
+.role-vt03 .modal-box .close { width: 42px; height: 42px; }
+.care-detail { padding: 22px 24px 0; }
+.care-detail header { padding-right: 40px; }
+.care-detail h3 { font-size: 16px; margin: 0; }
+.care-fields {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 12px 20px;
+    margin: 15px 0 20px;
+}
+.care-fields dd { margin: 2px 0 0; font-weight: 500; }
+.care-detail .admin-log-panel { margin: 0 0 15px; }
+.care-detail footer {
+    position: sticky;
+    bottom: 0;
+    background: var(--ops-card);
+    padding: 14px 0 18px;
+    margin-top: 14px;
+    border-top: 1px solid var(--ops-line);
+}
+.role-vt03.staff-ops-theme .care-detail #care-confirm { min-height: 50px; font-size: 15px; }
+.care-detail > :last-child:not(footer) { margin-bottom: 20px; }
+@media(max-width: 640px) {
+    .role-vt03 .staff-menu-toggle { width: 44px; height: 44px; flex: none; }
+    .role-vt03 .staff-topbar { gap: 8px; }
+    .role-vt03 .modal-backdrop { padding: 10px; }
+    .role-vt03 .modal-box { max-height: 94dvh; }
+    .care-detail { padding: 18px 16px 0; }
+    .care-detail .care-portrait { width: 56px; height: 56px; }
+    .care-fields { gap: 12px; }
+    .care-detail footer { padding-bottom: max(14px,env(safe-area-inset-bottom)); }
+    .role-vt03.staff-ops-theme :is(input,select,textarea) { font-size: 16px; }
+}
+
+.clean-proof {display:grid;gap:10px;margin:14px 0;padding:14px;border-radius:14px;background:#f4f8fc}
+.clean-proof small {color:#526176}
+.clean-proof div {display:flex;flex-wrap:wrap;gap:8px}
+.clean-proof button {color:#27364b;border:1px solid #c5d6e7;background:white;padding:10px;border-radius:10px;font-weight:600;cursor:pointer}
+.clean-proof img {width:100%;max-height:210px;object-fit:contain;border-radius:10px}
+.clean-proof [role=alert] {color:#983d31}
+.clean-proof [hidden],.clean-proof [role=alert]:empty {display:none}
+.clean-dialog {border:0;border-radius:18px;width:min(440px,94vw);padding:18px;color:#27364b}
+.clean-dialog::backdrop {background:#17253a80}

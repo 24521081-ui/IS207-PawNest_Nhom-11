@@ -1,0 +1,104 @@
+/* Assignment-only rules; the shared Inter/header/sidebar baseline is ReceptionOverview.css. */
+.staff-body.reception-assignment { --assignment-line:#D6DCE1; --assignment-border:#C8D1DA; color:#111; font-variant-numeric:tabular-nums; }
+.reception-assignment .staff-main-column { height:100dvh; }
+.reception-assignment .staff-topbar,.reception-assignment .reception-brand { height:58px; min-height:58px; }
+.staff-body.reception-assignment .staff-content { display:flex; min-height:0; padding:24px 28px 20px; }
+.reception-assignment .staff-content-inner { display:flex; min-height:0; }
+.assignment-workspace { display:flex; flex:1; min-width:0; min-height:0; gap:24px; font-size:13px; line-height:1.5; }
+.assignment-board { flex:1; min-width:0; display:flex; flex-direction:column; }
+.assignment-kpis { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); margin-bottom:16px; }
+.assignment-kpi { padding:0 16px; border-right:1px solid var(--assignment-line); min-width:0; }
+.assignment-kpi:first-child { padding-left:0; }
+.assignment-kpi:last-child { border:0; padding-right:0; }
+.assignment-kpi h2 { position:relative; margin:0 0 12px; padding-bottom:8px; border-bottom:1px solid var(--assignment-line); color:#111; font-size:14px; line-height:20px; font-weight:500; letter-spacing:0; }
+.assignment-kpi h2::after { content:''; position:absolute; bottom:-1px; left:0; height:2px; width:28px; background:#003459; }
+.assignment-kpi>div { display:flex; align-items:baseline; flex-wrap:wrap; gap:8px; }
+.assignment-kpi strong { font-size:42px; line-height:48px; font-weight:400; letter-spacing:-.5px; }
+.assignment-kpi span { color:#525252; font-size:12px; }
+.assignment-toolbar { display:flex; align-items:center; flex-wrap:wrap; gap:8px; padding:12px 0; border-block:1px solid var(--assignment-line); }
+.assignment-workspace :is(button,input,select) { font:inherit; color:inherit; }
+.assignment-toolbar :is(button,select,input) { min-height:32px; border:1px solid var(--assignment-line); border-radius:3px; padding:4px 12px; background:#fff; }
+.assignment-toolbar button[data-day]:not([data-day="today"]) { border-color:transparent; padding:0 8px; font-size:24px; line-height:28px; }
+.assignment-toolbar input { border-color:transparent; max-width:152px; padding:4px; }
+.assignment-date { position:relative; display:flex; align-items:center; min-height:32px; padding:4px 8px; cursor:pointer; }
+.assignment-date input { position:absolute; inset:0; width:100%; min-width:0; max-width:none; opacity:0; cursor:pointer; }
+.assignment-date:focus-within { outline:2px solid #003459; outline-offset:2px; }
+.assignment-toolbar select { margin-left:auto; color:#003459; max-width:100%; }
+.assignment-workspace button:enabled:hover { background:#EDF4F9; }
+.assignment-workspace :is(button,input,select):focus-visible { outline:2px solid #003459; outline-offset:2px; }
+.assignment-timeline { flex:1; min-height:0; overflow:auto; overscroll-behavior:contain; scrollbar-gutter:stable; }
+.assignment-timeline-inner { display:flex; flex-direction:column; min-height:100%; min-width:760px; }
+.has-panel .assignment-timeline-inner { min-width:880px; }
+.assignment-axis { position:sticky; top:0; z-index:6; flex:none; height:40px; display:grid; grid-template-columns:174px minmax(0,1fr); background:white; border-bottom:1px solid var(--assignment-line); font-size:11px; color:#525252; }
+.assignment-axis>span { position:sticky; left:0; z-index:2; display:flex; align-items:center; background:white; }
+.assignment-axis>div { position:relative; margin-right:0; }
+.assignment-axis time { position:absolute; top:12px; transform:translateX(-50%); white-space:nowrap; }
+.assignment-axis time:first-child { transform:none; }
+.assignment-axis time:last-child { transform:translateX(-100%); }
+.assignment-row { flex:1 0 calc(34px + var(--lanes)*62px); display:grid; grid-template-columns:174px minmax(0,1fr); border-bottom:1px solid var(--assignment-line); min-height:96px; }
+.assignment-employee { position:sticky; left:0; z-index:4; display:flex; flex-direction:column; justify-content:center; background:#fff; border-right:1px solid var(--assignment-line); padding:12px 16px 12px 0; }
+.assignment-employee>button { padding:0; align-self:flex-start; text-align:left; font-size:13px; font-weight:400; border-radius:2px; }
+.assignment-employee>small { margin-top:4px; color:#525252; font-size:11px; }
+.assignment-load { display:flex; align-items:center; gap:8px; margin-top:8px; }
+.assignment-load>span { display:block; width:94px; height:3px; background:#E0E8EF; }
+.assignment-load i { display:block; height:100%; background:#365B7D; }
+.assignment-load small { color:#525252; font-size:11px; }
+.assignment-track { position:relative; isolation:isolate; background:#F1F3F5; }
+.assignment-on-shift { position:absolute; inset-block:0; background:white; z-index:-2; }
+.assignment-grid { position:absolute; inset:0; pointer-events:none; z-index:-1; background:repeating-linear-gradient(to right,transparent 0,transparent calc(8.333333% - 1px),#EBEEF1 calc(8.333333% - 1px),#EBEEF1 8.333333%); }
+.assignment-task { position:absolute; height:62px; max-height:calc(100% - 16px); border:1px solid var(--assignment-border); background:#fff; border-radius:3px; padding:8px; display:flex; flex-direction:column; justify-content:center; align-items:stretch; text-align:left; overflow:hidden; font-size:12px; line-height:18px; font-weight:400; transition:background-color 140ms; }
+.assignment-task>span { display:flex; align-items:center; gap:4px; color:#003459; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.assignment-task small { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:#525252; font-size:11px; }
+.assignment-task svg { width:14px; height:14px; flex:none; }
+.assignment-task.is-running { border:1.5px dashed #003459; }
+.assignment-task.is-completed { background:#F1F3F5; }
+.assignment-task.is-overdue { border:1.5px dashed #B54B4B; }
+.assignment-task.is-overdue small { color:#B54B4B; }
+.assignment-task.is-selected,.assignment-task.is-preview { outline:2px solid #003459; outline-offset:2px; }
+.assignment-now { position:absolute; top:0; bottom:0; width:1px; background:#B54B4B; pointer-events:none; z-index:3; }
+.assignment-axis + .assignment-row .assignment-now::before { content:''; position:absolute; left:-2px; top:0; width:5px; height:5px; border-radius:50%; background:#B54B4B; }
+.assignment-slot { position:absolute; inset-block:12px; background:#EDF4F9; outline:1px solid #397453; pointer-events:none; }
+.assignment-slot.is-choice { outline-width:2px; }
+.assignment-empty { margin:auto; padding:32px; color:#525252; text-align:center; }
+.assignment-panel { flex:0 0 328px; min-width:0; display:flex; flex-direction:column; border-left:1px solid var(--assignment-line); padding:0 0 0 16px; animation:assignment-panel-in 250ms ease-out; }
+.assignment-panel>header { display:flex; align-items:center; gap:8px; padding-bottom:16px; }
+.assignment-panel h2 { margin:0; font-size:14px; line-height:20px; letter-spacing:0; font-weight:500; }
+.assignment-panel>header button { padding:0; width:28px; height:28px; flex:none; font-size:24px; }
+.assignment-panel>header [data-close] { margin-left:auto; }
+.assignment-panel-body { display:flex; flex-direction:column; min-height:0; }
+.assignment-panel h3 { margin:0 0 4px; font-size:20px; line-height:28px; letter-spacing:0; font-weight:500; overflow-wrap:anywhere; }
+.assignment-panel p { margin:0; color:#525252; font-size:13px; line-height:20px; }
+.assignment-facts,.assignment-counts { border-block:1px solid var(--assignment-line); padding:16px 0; margin:16px 0 0; }
+.assignment-facts>div { display:flex; align-items:center; gap:12px; margin-bottom:8px; }
+.assignment-facts>div:last-child { margin-bottom:0; }
+.assignment-facts svg { width:16px; height:16px; flex:none; color:#525252; }
+.assignment-counts>div { display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin-bottom:8px; }
+.assignment-counts>div:last-child { margin:0; }
+.assignment-counts dd { margin:0; color:#525252; }
+.assignment-panel footer { display:flex; flex-direction:column; gap:8px; padding-top:16px; }
+.assignment-panel footer button { flex:none; min-height:36px; border:1px solid var(--assignment-line); border-radius:3px; background:white; padding:8px 12px; font-size:13px; text-align:center; }
+.assignment-workspace button:disabled { opacity:1; background:#F5F5F5; color:#A3A3A3; border-color:#E5E7EB; cursor:default; }
+.assignment-options { flex:1; min-height:0; overflow-y:auto; border-top:1px solid var(--assignment-line); margin-top:16px; }
+.assignment-options label { display:flex; gap:12px; align-items:center; padding:12px 4px; border-bottom:1px solid var(--assignment-line); cursor:pointer; }
+.assignment-options label:hover { background:#EDF4F9; }
+.assignment-options input { accent-color:#003459; flex:none; }
+.assignment-options small,.assignment-preview small { display:block; color:#525252; font-size:11px; margin-top:4px; }
+.assignment-panel:has(.assignment-options) .assignment-panel-body { flex:1; }
+.assignment-preview { padding-top:12px; }
+.assignment-panel .assignment-unavailable { font-size:12px; }
+.assignment-tooltip { position:fixed; z-index:40; max-width:min(360px,calc(100vw - 16px)); padding:8px 12px; background:#fff; border:1px solid var(--assignment-line); border-radius:3px; font-size:12px; pointer-events:none; }
+.assignment-legacy-links { margin:4px 16px; font-size:11px; color:#525252; }
+.assignment-legacy-links summary { cursor:pointer; }
+.assignment-legacy-links a { display:block; padding:6px 0; }
+@keyframes assignment-panel-in { from { opacity:0; } to { opacity:1; } }
+@media (min-width:761px) { .reception-assignment .assignment-panel { margin-top:-24px; margin-right:-28px; margin-bottom:-20px; padding:16px; } }
+@media (max-width:1100px) { .assignment-axis,.assignment-row { grid-template-columns:156px minmax(0,1fr); } .assignment-kpi { padding-inline:12px; } .assignment-workspace { gap:16px; } }
+@media (max-width:760px) {
+    .staff-body.reception-assignment .staff-content { padding:16px; }
+    .assignment-kpi h2 { font-size:12px; }
+    .assignment-kpi strong { font-size:34px; line-height:42px; }
+    .assignment-panel { position:fixed; top:58px; right:0; bottom:0; z-index:18; width:min(340px,100vw); background:#fff; padding:16px; }
+    .assignment-toolbar input { max-width:134px; }
+    .assignment-kpi { padding-inline:8px; }
+}
+@media (prefers-reduced-motion:reduce) { .assignment-panel { animation:none; } .assignment-task { transition:none; } }

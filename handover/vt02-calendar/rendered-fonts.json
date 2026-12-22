@@ -1,0 +1,10 @@
+{
+  "fonts": [
+    {
+      "familyName": "Inter",
+      "postScriptName": "Inter-18pt-Medium",
+      "isCustomFont": true,
+      "glyphCount": 16
+    }
+  ]
+}

@@ -1,0 +1,194 @@
+{
+  "engine": "Chromium (installed Chrome)",
+  "fixtureIsNotLiveEvidence": true,
+  "results": [
+    {
+      "name": "Runtime unknown values; no analytics demo scripts; export disabled",
+      "status": "PASSED"
+    },
+    {
+      "name": "Runtime layout 1280x720",
+      "status": "PASSED",
+      "width": 1280,
+      "scrollWidth": 1280,
+      "height": 720,
+      "scrollHeight": 720
+    },
+    {
+      "name": "Runtime layout 1366x768",
+      "status": "PASSED",
+      "width": 1366,
+      "scrollWidth": 1366,
+      "height": 768,
+      "scrollHeight": 768
+    },
+    {
+      "name": "Runtime layout 1440x900",
+      "status": "PASSED",
+      "width": 1440,
+      "scrollWidth": 1440,
+      "height": 900,
+      "scrollHeight": 900
+    },
+    {
+      "name": "Runtime layout 1920x1080",
+      "status": "PASSED",
+      "width": 1920,
+      "scrollWidth": 1920,
+      "height": 1080,
+      "scrollHeight": 1080
+    },
+    {
+      "name": "Runtime layout 390x844",
+      "status": "PASSED",
+      "width": 390,
+      "scrollWidth": 390,
+      "height": 844,
+      "scrollHeight": 1247
+    },
+    {
+      "name": "Runtime layout 768x1024",
+      "status": "PASSED",
+      "width": 768,
+      "scrollWidth": 768,
+      "height": 1024,
+      "scrollHeight": 1024
+    },
+    {
+      "name": "HTTP invalid period/array/unknown branch rejected",
+      "status": "PASSED"
+    },
+    {
+      "name": "Legacy system reports redirects into the four-tab overview",
+      "status": "PASSED"
+    },
+    {
+      "name": "Anonymous runtime denied through existing login guard",
+      "status": "PASSED"
+    },
+    {
+      "name": "Fixture all approved charts and modes: summary",
+      "status": "PASSED"
+    },
+    {
+      "name": "Fixture all approved charts and modes: services",
+      "status": "PASSED"
+    },
+    {
+      "name": "Fixture all approved charts and modes: goods",
+      "status": "PASSED"
+    },
+    {
+      "name": "Fixture all approved charts and modes: customers",
+      "status": "PASSED"
+    },
+    {
+      "name": "Cannot disable every line series",
+      "status": "PASSED"
+    },
+    {
+      "name": "Glass follows pointer, body overlay, 0.28 background, 8px blur, sharp text; revenue path fill",
+      "status": "PASSED",
+      "background": "rgba(255, 255, 255, 0.28)",
+      "blur": "blur(8px)",
+      "opacity": "1",
+      "borderRadius": "18px",
+      "parent": "BODY"
+    },
+    {
+      "name": "Tab change hides tooltip",
+      "status": "PASSED"
+    },
+    {
+      "name": "Row panel and Escape",
+      "status": "PASSED"
+    },
+    {
+      "name": "Repeated selected row toggles panel closed",
+      "status": "PASSED"
+    },
+    {
+      "name": "Sorting, table pagination, pinned server total",
+      "status": "PASSED"
+    },
+    {
+      "name": "Isolate branch preserves tab and period and refreshes scope",
+      "status": "PASSED"
+    },
+    {
+      "name": "Global period preserves tab and branch",
+      "status": "PASSED"
+    },
+    {
+      "name": "Unique customer server total is not summed from branches",
+      "status": "PASSED"
+    },
+    {
+      "name": "Keyboard tab navigation",
+      "status": "PASSED"
+    },
+    {
+      "name": "Fixture layout 1280x720",
+      "status": "PASSED",
+      "scrollWidth": 1280,
+      "scrollHeight": 720
+    },
+    {
+      "name": "Fixture layout 1366x768",
+      "status": "PASSED",
+      "scrollWidth": 1366,
+      "scrollHeight": 768
+    },
+    {
+      "name": "Fixture layout 1440x900",
+      "status": "PASSED",
+      "scrollWidth": 1440,
+      "scrollHeight": 900
+    },
+    {
+      "name": "Fixture layout 1920x1080",
+      "status": "PASSED",
+      "scrollWidth": 1920,
+      "scrollHeight": 1080
+    },
+    {
+      "name": "Fixture layout 390x844",
+      "status": "PASSED",
+      "scrollWidth": 390,
+      "scrollHeight": 1336
+    },
+    {
+      "name": "Isolated fixture CSV: UTF-8 BOM, units, all pages, total and ranges",
+      "status": "PASSED"
+    },
+    {
+      "name": "Zero, missing, negative values and percentage-point changes",
+      "status": "PASSED"
+    },
+    {
+      "name": "Keyboard tooltip and viewport bounds",
+      "status": "PASSED"
+    },
+    {
+      "name": "Regression preview route isolation VT02",
+      "status": "PASSED"
+    },
+    {
+      "name": "Regression preview route isolation VT03",
+      "status": "PASSED"
+    },
+    {
+      "name": "Regression preview route isolation VT04",
+      "status": "PASSED"
+    },
+    {
+      "name": "Regression preview route isolation VT05",
+      "status": "PASSED"
+    },
+    {
+      "name": "No browser JavaScript or resource errors",
+      "status": "PASSED"
+    }
+  ],
+  "errors": []
+}

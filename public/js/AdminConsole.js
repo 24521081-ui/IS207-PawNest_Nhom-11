@@ -39,11 +39,12 @@ const seed={
 };
 // VT02 chỉ đọc danh mục phòng mẫu tại chi nhánh, không khởi tạo màn quản trị.
 if(role==='VT02'){
-    const map=document.querySelector('#reception-rooms');
+    const map=document.querySelector('#reception-rooms, #staff-app[data-view="dashboard"]');
     if(map && branch)map.roomCatalog={
         rooms:seed.rooms.filter(r=>r.branch===branch),
         types:seed.roomTypes.filter(t=>t.branch===branch)
     };
+    if(map?.dataset.view==='dashboard') renderLeTan();
     return;
 }
 let saved;
@@ -360,7 +361,7 @@ const x=scopeRows(pageMeta[page]).find(y=>y.id===id);if(!x||x.status!=='Bản nh
     return !sku||!Number.isSafeInteger(l.quantity)||l.quantity<(page==='stocktake'?0:1)||
         (page==='outbound'&&l.quantity>sku.stock)||(page==='stocktake'&&(l.quantity<sku.reserved||l.expected!==sku.physical));
 }))return notify('Kiểm tra tồn khả dụng và lượng giữ chỗ trước khi gửi.');
-x.status='Chờ xem xét demo';x.submittedAt=new Date().toLocaleString('vi-VN');if(save()){closeModal();render();notify('Phiếu đã chuyển sang chờ xem xét. Tồn kho không đổi.')}}function drawRows(){const m=pageMeta[page],tbody=document.querySelector('#admin-body');if(!m||!tbody)return;const a=getRows(m),pages=Math.max(1,Math.ceil(a.length/6));filters.page=Math.min(filters.page,pages);const rows=a.slice((filters.page-1)*6,filters.page*6);tbody.innerHTML=rows.map(x=>{const actions=[`<button class="admin-button secondary small" data-action="detail" data-id="${escAdmin(x.id)}">Chi tiết</button>`];if(role==='VT04'&&m.key==='docs'&&!m.movement&&x.status==='Bản nháp demo')actions.push(`<button class="admin-button small" data-action="submit-doc" data-id="${escAdmin(x.id)}">Gửi xem xét</button>`);else if(m.action && (m.action!=='prepare'||stages[x.status]) && (m.action!=='receive'||x.approved&&x.status==='Đã duyệt') && (m.action!=='progress'||careChoices(x).length) && (m.action!=='stay-log'||activeStay(x)))actions.push(`<button class="admin-button small" data-action="${m.action}" data-id="${escAdmin(x.id)}">${m.action==='decision'?'Xem xét':m.action==='clean'?roomActionLabel(x):m.action==='stay-log'?'Ghi nhật ký':m.action==='prepare'?stages[x.status][0]:m.action==='receive'?'Nhận hàng':'Cập nhật tiến độ'}</button>`);return `<tr>${m.cols.map(([,k],i)=>`<td class="${i?'':'primary-cell'}">${k==='status'?statusAdmin(x[k]):fmtAdmin(x[k],k)}</td>`).join('')}<td><div class="admin-row-actions">${actions.join('')}</div></td></tr>`}).join('');tbody.querySelectorAll('tr').forEach(tr=>tr.querySelectorAll('td').forEach((td,i)=>td.dataset.label=i<m.cols.length?labelAdmin(m.cols[i][0]):'Thao tác'));document.querySelector('#admin-empty').hidden=rows.length>0;document.querySelector('.admin-table').hidden=!rows.length;document.querySelector('#admin-count').textContent=`${a.length} kết quả`;document.querySelector('#admin-pages').innerHTML=`<button class="admin-page-button" data-action="page" data-page="${filters.page-1}" ${filters.page<=1?'disabled':''}>‹</button><span>Trang ${filters.page}/${pages}</span><button class="admin-page-button" data-action="page" data-page="${filters.page+1}" ${filters.page>=pages?'disabled':''}>›</button>`}function filterRoomCards(){if(page!=='rooms')return false;const q=filters.q.trim().toLocaleLowerCase('vi'),cards=[...adminRoot.querySelectorAll('.admin-room-card')];let count=0;cards.forEach(card=>{const show=(!q||card.textContent.toLocaleLowerCase('vi').includes(q))&&(!filters.status||card.dataset.status===filters.status);card.hidden=!show;if(show)count++});const empty=adminRoot.querySelector('#room-empty');if(empty)empty.hidden=count>0;const label=adminRoot.querySelector('#room-count');if(label)label.textContent=count+' phòng';return true}
+x.status='Chờ xem xét demo';x.submittedAt=new Date().toLocaleString('vi-VN');if(save()){closeModal();render();notify('Phiếu đã chuyển sang chờ xem xét. Tồn kho không đổi.')}}function drawRows(){const m=pageMeta[page],tbody=document.querySelector('#admin-body');if(!m||!tbody)return;const a=getRows(m),pages=Math.max(1,Math.ceil(a.length/6));filters.page=Math.min(filters.page,pages);const rows=a.slice((filters.page-1)*6,filters.page*6);tbody.innerHTML=rows.map(x=>{const actions=[`<button class="admin-button secondary small" data-action="detail" data-id="${escAdmin(x.id)}">Chi tiết</button>`];if(role==='VT04'&&m.key==='docs'&&!m.movement&&x.status==='Bản nháp demo')actions.push(`<button class="admin-button small" data-action="submit-doc" data-id="${escAdmin(x.id)}">Gửi xem xét</button>`);else if(m.action && (m.action!=='prepare'||stages[x.status]) && (m.action!=='receive'||x.approved&&x.status==='Đã duyệt') && (m.action!=='progress'||careChoices(x).length) && (m.action!=='stay-log'||activeStay(x)))actions.push(`<button class="admin-button small" data-action="${m.action}" data-id="${escAdmin(x.id)}">${m.action==='decision'?'Xem xét':m.action==='clean'?roomActionLabel(x):m.action==='stay-log'?'Ghi nhật ký':m.action==='prepare'?stages[x.status][0]:m.action==='receive'?'Nhận hàng':'Cập nhật tiến độ'}</button>`);return `<tr>${m.cols.map(([,k],i)=>`<td class="${i?'':'primary-cell'}">${tableCell(x[k],k)}</td>`).join('')}<td>${StaffTable.actions(...actions)}</td></tr>`}).join('');tbody.querySelectorAll('tr').forEach(tr=>tr.querySelectorAll('td').forEach((td,i)=>td.dataset.label=i<m.cols.length?labelAdmin(m.cols[i][0]):'Thao tác'));document.querySelector('#admin-empty').hidden=rows.length>0;document.querySelector('.admin-table').hidden=!rows.length;document.querySelector('#admin-count').textContent=`${a.length} kết quả`;document.querySelector('#admin-pages').innerHTML=`<button class="admin-page-button" data-action="page" data-page="${filters.page-1}" ${filters.page<=1?'disabled':''}>‹</button><span>Trang ${filters.page}/${pages}</span><button class="admin-page-button" data-action="page" data-page="${filters.page+1}" ${filters.page>=pages?'disabled':''}>›</button>`}function filterRoomCards(){if(page!=='rooms')return false;const q=filters.q.trim().toLocaleLowerCase('vi'),cards=[...adminRoot.querySelectorAll('.admin-room-card')];let count=0;cards.forEach(card=>{const show=(!q||card.textContent.toLocaleLowerCase('vi').includes(q))&&(!filters.status||card.dataset.status===filters.status);card.hidden=!show;if(show)count++});const empty=adminRoot.querySelector('#room-empty');if(empty)empty.hidden=count>0;const label=adminRoot.querySelector('#room-count');if(label)label.textContent=count+' phòng';return true}
 adminRoot.addEventListener('input',e=>{if(e.target.id==='admin-search'){filters.q=e.target.value;filters.page=1;if(!filterRoomCards())drawRows()}});adminRoot.addEventListener('change',e=>{if(e.target.id==='admin-status'){filters.status=e.target.value;filters.page=1;if(!filterRoomCards())drawRows()}if(e.target.id==='move-type'){filters.type=e.target.value;filters.page=1;drawRows()}if(e.target.id==='admin-date'){filters.date=e.target.value;filters.page=1;drawRows()}if(e.target.id==='admin-branch'){filters.branch=e.target.value;filters.page=1;drawRows()}});adminRoot.addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(!b||b.disabled)return;const a=b.dataset.action;if((a==='create'||a==='empty-create')&&pageMeta[page]?.create)return openCreate(pageMeta[page].create);if(a==='submit-doc'&&role==='VT04'&&pageMeta[page]?.create)return submitDoc(b.dataset.id);if(a==='clear-filters'){filters={q:'',status:'',branch:'',date:'',page:1};for(const id of ['admin-search','admin-status','admin-date','admin-branch','move-type']){const el=adminRoot.querySelector('#'+id);if(el)el.value=''}if(page==='rooms'){filterRoomCards();return}return drawRows()}if(a==='clear-room-filters'){filters.q='';filters.status='';filters.page=1;const search=adminRoot.querySelector('#admin-search'),status=adminRoot.querySelector('#admin-status');if(search)search.value='';if(status)status.value='';return filterRoomCards()}if(a==='page'){filters.page=Number(b.dataset.page)||1;return drawRows()}runAction(a,b.dataset.id)});document.addEventListener('submit',async e=>{const f=e.target;if(!['admin-form','care-log-form','stay-log-form'].includes(f.id))return;e.preventDefault();if(!f.reportValidity())return;if(ops && (f.id==='admin-form'?role!=='VT04'||pageMeta[page]?.create!==f.dataset.kind:role!=='VT03'))return;if(f.id==='admin-form')createDraft(f.dataset.kind,f);else await submitCareLog(f,f.id==='stay-log-form')});
 async function adminLogout(){if(admin.preview)return;const b=document.querySelector('#staff-logout');if(b)b.disabled=true;try{await P.api('api/auth.php?action=logout',{method:'POST'});location.assign(P.url('trang-chu'))}catch(e){notify(e.message||'Không thể đăng xuất.');if(b)b.disabled=false}}document.querySelector('#staff-logout')?.addEventListener('click',adminLogout);
 const menuButton=document.querySelector('#staff-menu-toggle'),shell=document.querySelector('.staff-shell'),sidebar=document.querySelector('#staff-sidebar'),backdrop=document.querySelector('#staff-sidebar-backdrop');function toggleAdminMenu(){if(matchMedia('(min-width:901px)').matches){const collapsed=shell?.classList.toggle('is-collapsed');menuButton?.setAttribute('aria-expanded',String(!collapsed));return}const open=!sidebar?.classList.contains('is-open');sidebar?.classList.toggle('is-open',open);if(backdrop)backdrop.hidden=!open;menuButton?.setAttribute('aria-expanded',String(open))}menuButton?.addEventListener('click',toggleAdminMenu);backdrop?.addEventListener('click',()=>{sidebar?.classList.remove('is-open');backdrop.hidden=true;menuButton?.setAttribute('aria-expanded','false')});sidebar?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{sidebar.classList.remove('is-open');if(backdrop)backdrop.hidden=true}));document.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopImmediatePropagation();closeModal();sidebar?.classList.remove('is-open');if(backdrop)backdrop.hidden=true;menuButton?.setAttribute('aria-expanded','false')}},true);function scopeRows(m){let a=[...(db[m.key]||[])];
@@ -368,10 +369,35 @@ if(role==='VT03'&&!employee)return [];
 if(role==='VT03' && m.key==='pets')a=a.filter(x=>[...db.care,...db.stays].some(y=>y.branch===branch&&y.employee===employee&&y.owner===x.owner&&y.pet===x.pet));if(m.type)a=a.filter(x=>x.type===m.type);if(role==='VT03'&&['care','careLogs','stayLogs'].includes(m.key))a=a.filter(x=>x.employee===employee);if(ops) a=a.filter(x=>branch && x.branch===branch);
 if(role==='VT03'&&m.key==='stays') a=a.filter(x=>x.employee===employee);
 if(role!=='VT06')a=a.filter(x=>!x.branch||x.branch===branch);if(role==='VT06'&&filters.branch)a=a.filter(x=>!x.branch||x.branch===filters.branch);return a}
-function movementRows(){return scopeRows({key:'docs'}).filter(x=>Array.isArray(x.lines)&&x.lines.length).flatMap(x=>x.lines.map(line=>({id:x.id,sourceId:x.id,createdBy:x.createdBy,sku:line.sku,title:x.title,product:line.product,movement:x.status==='Đã xác nhận'?x.type+' · đã xác nhận':x.type==='Phiếu kiểm kê'?'Kiểm kê · chênh lệch dự kiến':`${x.type} · số lượng dự kiến`,quantity:x.type==='Phiếu kiểm kê'?line.variance:['Phiếu xuất','Hao hụt'].includes(x.type)?-line.quantity:line.quantity,date:x.date,status:x.status,branch:x.branch,type:x.type,items:x.items,lines:x.lines,total:x.total,note:x.note,reference:x.id}))) }function getRows(m){let q=filters.q.trim().toLocaleLowerCase('vi'),a=m.movement?movementRows():scopeRows(m),day=filters.date?filters.date.split('-').reverse().join('/'):'',dateOk=x=>!day||(page==='stays'?x.checkin.slice(0,10)<=filters.date&&x.checkout.slice(0,10)>=filters.date:String(x.date||x.id||'').includes(day));return a.filter(x=>(!q||(ops?JSON.stringify(Object.values(x)):Object.values(x).join(' ')).toLocaleLowerCase('vi').includes(q))&&(!filters.status||x.status===filters.status)&&(!filters.type||x.type===filters.type)&&dateOk(x))}
+function movementRows(){return scopeRows({key:'docs'}).filter(x=>Array.isArray(x.lines)&&x.lines.length).flatMap(x=>x.lines.map(line=>({id:x.id,sourceId:x.id,createdBy:x.createdBy,sku:line.sku,title:x.title,product:line.product,movement:x.status==='Đã xác nhận'?x.type+' · đã xác nhận':x.type==='Phiếu kiểm kê'?'Kiểm kê · chênh lệch dự kiến':`${x.type} · số lượng dự kiến`,quantity:x.type==='Phiếu kiểm kê'?line.variance:['Phiếu xuất','Hao hụt'].includes(x.type)?-line.quantity:line.quantity,date:x.date,status:x.status,branch:x.branch,type:x.type,items:x.items,lines:x.lines,total:x.total,note:x.note,reference:x.id}))) }
+function getRows(m){
+    const query=filters.q.trim().toLocaleLowerCase('vi');
+    const rows=m.movement?movementRows():scopeRows(m);
+    const day=filters.date.split('-').reverse().join('/');
+    const dateOk=row=>!day || (page==='stays'
+        ? row.checkin.slice(0,10)<=filters.date && row.checkout.slice(0,10)>=filters.date
+        : String(row.date||row.id||'').includes(day));
+    const visible=rows.filter(row=>(!query||(ops?JSON.stringify(Object.values(row)):Object.values(row).join(' ')).toLocaleLowerCase('vi').includes(query))
+        && (!filters.status||row.status===filters.status) && (!filters.type||row.type===filters.type) && dateOk(row));
+    const priority={
+        care:row=>({'Đang thực hiện':0,'Chờ thực hiện':1}[row.status]??2),
+        stays:row=>Number(!activeStay(row)),
+        inventory:row=>row.qty<=0?0:row.qty<=row.minimum?1:2,
+        docs:row=>({'Chờ xem xét demo':0,'Bản nháp demo':1}[row.status]??2),
+        orders:row=>stages[row.status]?0:row.status==='Đang Giao'?1:2,
+        returns:row=>Number(!(row.approved&&row.status==='Đã duyệt'))
+    }[m.key];
+    return priority ? visible.sort((a,b)=>priority(a)-priority(b)) : visible;
+}
 function escAdmin(v){return String(v??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function labelAdmin(k){return ({booking:'Mã lịch',request:'Yêu cầu',intake:'Tiếp nhận',start:'Bắt đầu',finish:'Kết thúc',cleanHistory:'Nhật ký vệ sinh',physical:'Tồn thực tế',reserved:'Giữ chỗ',minimum:'Định mức',id:'Mã',sourceId:'Mã chứng từ',branch:'Chi nhánh',owner:'Chủ nuôi',breed:'Giống',employee:'Nhân viên',status:'Trạng thái',sku:'SKU',movement:'Biến động dự kiến',quantity:'Số lượng',qty:'Tồn khả dụng',price:'Đơn giá',total:'Tổng tiền',note:'Ghi chú',date:'Ngày',checkin:'Ngày nhận',checkout:'Ngày dự kiến trả',phone:'Điện thoại',email:'Email',role:'Vai trò',title:'Tên',product:'Sản phẩm',category:'Danh mục',items:'Số mặt hàng',capacity:'Sức chứa',destination:'Chi nhánh nhận',manager:'Quản lý',address:'Địa chỉ',customer:'Khách hàng',pet:'Thú cưng',service:'Dịch vụ',time:'Thời gian',reason:'Lý do',amount:'Số tiền tham khảo',revenue:'Doanh thu',orders:'Số đơn',bookings:'Số lịch',occupancy:'Công suất',visits:'Lượt ghé',organization:'Đơn vị tổ chức',duration:'Thời lượng',scope:'Phạm vi công việc',room:'Phòng',type:'Loại phiếu',weight:'Cân nặng (kg)',name:'Tên thú cưng',ownerId:'Mã chủ nuôi',species:'Loài',age:'Tuổi',pets:'Thú cưng'})[k]||k}
 // Đổi nhãn khi hiển thị, giữ mã gốc cho bộ lọc, phân công và thao tác trên phiếu.
+function tableCell(value,key) {
+    if (key === 'status') return statusAdmin(value);
+    if (key === 'pets') return StaffTable.pets(value);
+    if (key === 'id' || key === 'sku') return StaffTable.code(value, fmtAdmin(value,key));
+    return fmtAdmin(value,key);
+}
 function fmtAdmin(v,k){
     if(['revenue','total','price','amount'].includes(k))
         return new Intl.NumberFormat('vi-VN').format(Number(v)||0)+' ₫';
@@ -400,15 +426,14 @@ function fmtAdmin(v,k){
     return escAdmin(v);
 }
 function statusAdmin(v){let s=String(v||'').toLowerCase(),c=ops && s.startsWith('đang')?'info':s.includes('đủ')||s.includes('hoạt động')||s.includes('sẵn sàng')?'good':s.includes('chờ')||s.includes('demo')||s.includes('đang')||s.includes('sắp hết')?'warn':s.includes('hủy')||s.includes('ngừng')?'bad':'';return `<span class="admin-status ${c}">${fmtAdmin(v,'status')}</span>`}
-function heading(tag,title,desc,action=''){return '<div class="admin-page-heading"><div><span class="admin-kicker">'+escAdmin(tag)+'</span><p>'+escAdmin(desc)+'</p></div>'+action+'</div>'}
 
-// VT03 · Mỗi thẻ tham chiếu bản ghi đã lọc theo chi nhánh và nhân viên.
+// VT03 · Mỗi dòng tham chiếu bản ghi đã lọc theo chi nhánh và nhân viên.
 const carePage = role==='VT03' && ['assignments','dashboard','rooms'].includes(page);
 const cleaningPage = page==='rooms';
 const careLabels = cleaningPage
-    ? ['Tất cả','Chưa vệ sinh','Đang vệ sinh','Đã hoàn thành']
-    : ['Tất cả','Chưa thực hiện','Đang thực hiện','Đã hoàn thành'];
-let careFilter=0;
+    ? ['', 'Chưa vệ sinh','Đang vệ sinh','Đã hoàn thành']
+    : ['', 'Chưa thực hiện','Đang thực hiện','Đã hoàn thành'];
+let careSearch='';
 
 function careTime(value){
     if(!value)return '—';
@@ -462,7 +487,14 @@ function careJobs(){
         const id=j.entries?.find(l=>l.status==='Hoàn thành')?.id;
         return Number(id?.match(/-(\d{13})$/)?.[1]||0);
     };
-    return jobs.sort((a,b)=>a.state-b.state ||
+    const now=StaffDemo.now(), today=now.slice(0,10);
+    function priority(job){
+        if(job.state===3)return 4;
+        if(job.state===2)return 1;
+        if(!cleaningPage && job.at && (job.at.length===10 ? job.at<today : job.at<now))return 0;
+        return cleaningPage || job.day===today ? 2 : 3;
+    }
+    return jobs.sort((a,b)=>priority(a)-priority(b) ||
         (a.state===3?-1:1)*sortTime(a).localeCompare(sortTime(b)) ||
         (a.state===3 && sequence(b)-sequence(a)) || a.row.id.localeCompare(b.row.id));
 }
@@ -516,22 +548,41 @@ function careSchedule(job){
     return job.at?.length===10 ? 'Trong ngày · '+dateVN(job.at) : careTime(job.at);
 }
 function careBoard(){
-    const jobs=careJobs();
-    const tabs=careLabels.map((label,i)=>`<button type="button" data-care-filter="${i}" aria-pressed="${i===careFilter}">
-        ${label}<span>${i?jobs.filter(j=>j.state===i).length:jobs.length}</span></button>`).join('');
-    const cards=jobs.filter(j=>!careFilter||j.state===careFilter).map(j=>{
-        const {row}=j, title=cleaningPage?row.title:row.pet;
-        return `<article class="staff-card care-job">
-            <header>${carePortrait(j)}<div><small>${cleaningPage?'Phòng':'Lịch'} ${escAdmin(row.booking||row.id)}</small>
-                <h2>${escAdmin(title)}</h2></div>${careBadge(j.state)}</header>
-            <strong>${escAdmin(cleaningPage?'Loại phòng · '+j.service:j.service)}</strong>
-            <div class="care-time">${icon('clock')}${escAdmin(careSchedule(j))}${row.scheduled?' · Chờ tiếp nhận':''}</div>
-            <button type="button" class="admin-button" data-care-id="${escAdmin(row.id)}" data-day="${escAdmin(j.day||'')}">
-                Xem chi tiết ${icon('arrow')}</button></article>`;
+    const first=cleaningPage?'Phòng':'Thú cưng', service=cleaningPage?'Loại phòng':'Dịch vụ';
+    const columns=[first,service,'Thời gian','Trạng thái','Thao tác'];
+    const rows=careJobs().map(job=>{
+        const {row,day,state}=job, title=cleaningPage?row.title:row.pet;
+        const schedule=careSchedule(job)+(row.scheduled?' · Chờ tiếp nhận':'');
+        const search=[row.id,row.booking,title,row.owner,job.service,schedule,careLabels[state]].join(' ').toLocaleLowerCase('vi');
+        return `<tr data-care-search="${escAdmin(search)}">
+            <td data-label="${first}"><span><strong>${escAdmin(title)}</strong><small>${StaffTable.code(row.booking||row.id)}</small></span></td>
+            <td data-label="${service}">${escAdmin(job.service)}</td>
+            <td data-label="Thời gian">${escAdmin(schedule)}</td>
+            <td data-label="Trạng thái">${careBadge(state)}</td>
+            <td data-label="Thao tác"><button type="button" class="admin-button secondary small" data-care-id="${escAdmin(row.id)}" data-day="${escAdmin(day||'')}">Xem chi tiết</button></td>
+        </tr>`;
     }).join('');
-    return `<div class="care-tabs" role="group" aria-label="Lọc theo trạng thái">${tabs}</div>
-        ${cards?`<div class="care-grid">${cards}</div>`:
-            `<div class="staff-card admin-empty">Chưa có công việc ${careFilter?'ở trạng thái này':'được phân công'}.</div>`}`;
+    return `<section class="admin-panel">
+        <div class="admin-toolbar"><div class="admin-filters"><label class="admin-search">
+            <input id="care-search" type="search" aria-label="Tìm công việc" placeholder="Tìm công việc…" value="${escAdmin(careSearch)}">
+        </label></div></div>
+        <div class="admin-table-wrap"><table class="admin-table care-table">
+            <thead><tr>${columns.map(label=>`<th scope="col">${label}</th>`).join('')}</tr></thead>
+            <tbody>${rows}</tbody>
+        </table><p class="admin-empty" id="care-empty" role="status" hidden></p></div>
+    </section>`;
+}
+
+function filterCareRows(){
+    const query=careSearch.trim().toLocaleLowerCase('vi');
+    let visible=0;
+    for(const row of adminRoot.querySelectorAll('[data-care-search]')){
+        row.hidden=!row.dataset.careSearch.includes(query);
+        if(!row.hidden)visible++;
+    }
+    const empty=adminRoot.querySelector('#care-empty');
+    empty.hidden=visible>0;
+    empty.textContent=query?'Không tìm thấy công việc phù hợp.':'Chưa có công việc được phân công.';
 }
 
 function careFields(fields){
@@ -610,7 +661,9 @@ function showCareJob(job){
             }
             closeModal();
             render();
-            adminRoot.querySelector('[aria-pressed=true]')?.focus({preventScroll:true});
+            const button=[...adminRoot.querySelectorAll('.care-table tr:not([hidden]) [data-care-id]')].find(button=>
+                button.dataset.careId===row.id && button.dataset.day===(job.day||''));
+            (button||adminRoot.querySelector('#care-search'))?.focus({preventScroll:true});
             notify(state===1?'Đã bắt đầu công việc.':'Đã hoàn thành công việc.');
         }catch(error){
             db=loadAdmin();closeModal();render();notify(error.message);
@@ -657,14 +710,12 @@ function recordCareLog(row,entry,stay){
     (stay?db.stayLogs:db.careLogs).unshift(entry);
 }
 
+if(carePage)adminRoot.addEventListener('input',event=>{
+    if(event.target.id!=='care-search')return;
+    careSearch=event.target.value;
+    filterCareRows();
+});
 if(carePage)adminRoot.addEventListener('click',event=>{
-    const tab=event.target.closest('[data-care-filter]');
-    if(tab){
-        careFilter=Number(tab.dataset.careFilter);
-        render();
-        adminRoot.querySelector('[aria-pressed=true]')?.focus({preventScroll:true});
-        return;
-    }
     const button=event.target.closest('[data-care-id]');
     if(!button)return;
     const job=careJobs().find(j=>j.row.id===button.dataset.careId && (j.day||'')===button.dataset.day);
@@ -702,11 +753,11 @@ function warehouseDashboard(){
  const forecast=expected.length?expected.slice(0,6).map(x=>`<div class="warehouse-forecast-row"><span>${escAdmin(x.name)}<small>${escAdmin(x.type)} · dự kiến</small></span><strong class="${x.type==='Phiếu nhập'?'is-in':'is-out'}">${x.type==='Phiếu nhập'?'+':'−'}${x.qty}</strong></div>`).join(''):'<p class="admin-dashboard-empty">Chưa có phiếu chờ tạo biến động dự kiến.</p>';
  const confirmed=docs.filter(d=>d.status==='Đã xác nhận'&&['Phiếu nhập','Phiếu xuất'].includes(d.type));
  const realMovement=confirmed.length?confirmed.slice(0,6).map(x=>`<div class="warehouse-forecast-row"><span>${escAdmin(x.date)}<small>${escAdmin(x.type)} · ${fmtAdmin(x.id,'id')}</small></span><strong>${x.type==='Phiếu nhập'?'+':'−'}${(x.lines||[]).reduce((sum,l)=>sum+(Number(l.quantity)||0),0)}</strong></div>`).join(''):'<p class="admin-dashboard-empty">Chưa có phiếu nhập hoặc xuất đã xác nhận.</p>';
- const rows=inventory.filter(x=>x.qty<=x.minimum).slice(0,6).map(x=>`<tr><td>${escAdmin(x.id)}</td><td><img class="warehouse-product-image" src="tainguyen/images/products/${/cát|vệ sinh/i.test(x.title)?'litter.jpg':/pate|mèo/i.test(x.title)?'pate.jpg':'food-dog.jpg'}" alt=""></td><td><strong>${escAdmin(x.title)}</strong></td><td>${x.physical}</td><td>${x.reserved}</td><td>${x.qty}</td><td>${x.minimum}</td><td>${statusAdmin(x.status)}</td><td><a class="admin-table-link" href="${productUrl}">Chi tiết</a></td></tr>`).join('')||'<tr><td colspan="9">Không có SKU dưới định mức tại chi nhánh này.</td></tr>';
+ const rows=inventory.filter(x=>x.qty<=x.minimum).slice(0,6).map(x=>`<tr><td>${StaffTable.code(x.id)}</td><td><img class="warehouse-product-image" src="tainguyen/images/products/${/cát|vệ sinh/i.test(x.title)?'litter.jpg':/pate|mèo/i.test(x.title)?'pate.jpg':'food-dog.jpg'}" alt=""></td><td><strong>${escAdmin(x.title)}</strong></td><td>${x.physical}</td><td>${x.reserved}</td><td>${x.qty}</td><td>${x.minimum}</td><td>${statusAdmin(x.status)}</td><td><a class="admin-table-link" href="${productUrl}">Chi tiết</a></td></tr>`).join('')||'<tr><td colspan="9">Không có SKU dưới định mức tại chi nhánh này.</td></tr>';
  const taskHtml=tasks.map(([title,list,route,query])=>`<a class="warehouse-task" href="${escAdmin(P.staffUrl(route,query))}"><span>${title}</span><strong>${list.length}</strong><span aria-hidden="true">→</span></a>`).join('');
  return `<section class="warehouse-dashboard"><header class="warehouse-heading"><div><span class="admin-kicker">${escAdmin(admin.branchName||'Kho chi nhánh')}</span><h2>Quản lý tồn kho</h2><p>Theo dõi khả dụng, giữ chỗ và công việc cần xử lý tại kho hiện tại.</p></div><a class="admin-button" href="${stockUrl}">Xem tồn kho <span aria-hidden="true">→</span></a></header><div class="admin-stat-grid warehouse-stats">${stats}</div><section class="admin-panel warehouse-main-chart"><div class="warehouse-panel-heading"><div><h3>Tồn kho theo sản phẩm</h3><p class="admin-panel-subtitle">Số lượng hiện tại theo SKU · chỉ kho ${escAdmin(branch)}</p></div><div class="warehouse-legend"><span><i></i>Tồn khả dụng</span><span><i></i>Số lượng giữ chỗ</span></div></div>${bars.length?`<div class="warehouse-chart" role="img" aria-label="Biểu đồ cột nhóm tồn khả dụng và số lượng giữ chỗ theo SKU"><div class="warehouse-y-axis"><span>${max}</span><span>${Math.ceil(max/2)}</span><span>0</span></div><div class="warehouse-plot">${grouped}</div></div>`:'<p class="admin-dashboard-empty">Chưa có SKU tại chi nhánh này.</p>'}<div class="warehouse-chart-axis-caption">Số lượng (sản phẩm) <span>Mã SKU</span></div></section><div class="warehouse-secondary-charts"><section class="admin-panel"><h3>Nhập và xuất kho</h3><p class="admin-panel-subtitle">Số lượng theo phiếu đã xác nhận</p><div class="warehouse-forecast-list">${realMovement}</div></section><section class="admin-panel"><h3>Biến động dự kiến</h3><p class="admin-panel-subtitle">Chỉ từ phiếu đang chờ · chưa thay đổi tồn kho</p><div class="warehouse-forecast-list">${forecast}</div></section></div><section class="admin-panel warehouse-attention"><div class="warehouse-panel-heading"><div><h3>Sản phẩm cần chú ý</h3><p class="admin-panel-subtitle">Tồn thực tế, giữ chỗ, khả dụng và định mức.</p></div><a class="admin-table-link" href="${stockUrl}">Tất cả sản phẩm →</a></div><div class="admin-table-wrap"><table class="admin-table warehouse-products-table"><thead><tr><th>SKU</th><th>Ảnh</th><th>Sản phẩm</th><th>Tồn thực tế</th><th>Giữ chỗ</th><th>Khả dụng</th><th>Định mức</th><th>Trạng thái</th><th></th></tr></thead><tbody>${rows}</tbody></table></div></section><section class="admin-panel warehouse-work"><h3>Công việc kho cần xử lý</h3><p class="admin-panel-subtitle">Lối tắt đến phiếu và đơn hàng trong phạm vi chi nhánh.</p><div class="warehouse-task-grid">${taskHtml}</div></section></section>`;
 }
-function roomBoard(){const m=pageMeta[page],rows=scopeRows(m),cards=rows.map(x=>`<article class="admin-room-card" data-status="${escAdmin(x.status)}"><div class="admin-room-card-top"><span class="admin-room-icon" aria-hidden="true">⌂</span>${statusAdmin(x.status)}</div><h3>${escAdmin(x.title||x.id)}</h3><p>${escAdmin(x.id)} · ${escAdmin(x.capacity||'')}</p><div class="admin-room-pet"><span>Thú cưng</span><strong>${escAdmin(x.pet||'Trống')}</strong></div>${x.booking?`<p>${escAdmin(x.booking)} · ${escAdmin(x.checkin)} → ${escAdmin(x.checkout)}</p>`:''}<div class="admin-room-actions"><button class="admin-button secondary small" data-action="detail" data-id="${escAdmin(x.id)}">Chi tiết</button><button class="admin-button small" data-action="clean" data-id="${escAdmin(x.id)}" ${roomChoices(x).length?'':'disabled'}>${roomActionLabel(x)}</button></div></article>`).join('');return heading('VẬN HÀNH',admin.pageTitle,admin.description)+`<section class="admin-panel"><div class="admin-toolbar"><div class="admin-filters"><label class="admin-search"><input id="admin-search" type="search" placeholder="Tìm theo mã hoặc tên phòng…" aria-label="Tìm kiếm" value="${escAdmin(filters.q)}"></label><select id="admin-status" class="admin-filter-select" aria-label="Lọc trạng thái"><option value="">Tất cả trạng thái</option>${[...new Set(rows.map(x=>x.status))].map(x=>`<option value="${escAdmin(x)}" ${filters.status===x?'selected':''}>${fmtAdmin(x,'status')}</option>`).join('')}</select></div></div><div class="admin-room-grid">${cards}</div><div class="admin-empty" id="room-empty" hidden><strong>Không tìm thấy phòng phù hợp</strong><p>Thử đổi mã, tên phòng hoặc trạng thái.</p><button class="admin-button secondary" type="button" data-action="clear-room-filters">Xóa bộ lọc</button></div><div class="admin-list-footer"><span id="room-count">${rows.length} phòng</span></div></section>`}function listing(){const m=pageMeta[page];if(!m)return '<p class="admin-error" role="alert">Trang này chưa có dữ liệu.</p>';const statuses=[...new Set(scopeRows(m).map(x=>x.status).filter(Boolean))],create=m.create?`<button class="admin-button" data-action="create">${m.create==='loss'?'Lập chứng từ hao hụt':m.create==='inbound'?'Tạo phiếu nhập':m.create==='outbound'?'Tạo phiếu xuất':m.create==='stocktake'?'Tạo phiếu kiểm kê':m.create==='account'?'Tạo tài khoản · bản nháp':m.create==='branch'?'Thêm chi nhánh':'Thêm mục'}</button>`:'',branchFilter=role==='VT06'?`<select id="admin-branch" aria-label="Lọc chi nhánh"><option value="">Tất cả chi nhánh</option>${branches.map(([id,n])=>`<option value="${id}" ${filters.branch===id?'selected':''}>${id} · ${escAdmin(n)}</option>`).join('')}</select>`:'',dateFilter=['orders','reports','stays','donations','assignments','service-tasks','movements','inbound','outbound','stocktake'].includes(page)?`<input id="admin-date" type="date" aria-label="Lọc theo ngày" value="${escAdmin(filters.date)}">`:'';return `${warehouseTabs()}${heading('VẬN HÀNH',admin.pageTitle,losses?'Lập chứng từ hao hụt, chờ quản lý duyệt.':receiving?'Yêu cầu trả hàng đã duyệt.':admin.description,create)}<section class="admin-panel"><div class="admin-toolbar"><div class="admin-filters"><label class="admin-search"><input id="admin-search" type="search" placeholder="Tìm theo mã, tên hoặc trạng thái…" aria-label="Tìm kiếm" value="${escAdmin(filters.q)}"></label><select id="admin-status" class="admin-filter-select" aria-label="Lọc trạng thái"><option value="">Tất cả trạng thái</option>${statuses.map(x=>`<option value="${escAdmin(x)}" ${filters.status===x?'selected':''}>${fmtAdmin(x,'status')}</option>`).join('')}</select>${branchFilter}${dateFilter}${page==='movements'?`<select class="admin-filter-select" aria-label="Loại biến động" id="move-type"><option value="">Mọi loại</option>${[...new Set(movementRows().map(y=>y.type))].map(t=>`<option>${escAdmin(t)}</option>`).join('')}</select>`:''}<button class="admin-button secondary" type="button" data-action="clear-filters">Xóa bộ lọc</button></div></div><div class="admin-table-wrap"><table class="admin-table"><thead><tr>${m.cols.map(([label])=>`<th scope="col">${escAdmin(label)}</th>`).join('')}<th>Thao tác</th></tr></thead><tbody id="admin-body"></tbody></table><div class="admin-empty" id="admin-empty" hidden><span class="admin-empty-icon" aria-hidden="true">⌕</span><strong>Không tìm thấy dữ liệu phù hợp</strong><p>Đổi điều kiện tìm kiếm hoặc xóa bộ lọc.</p><button class="admin-button secondary" type="button" data-action="clear-filters">Xóa bộ lọc</button>${m.create?`<button class="admin-button" type="button" data-action="empty-create">Tạo bản nháp</button>`:''}</div></div><div class="admin-list-footer"><span id="admin-count"></span><nav id="admin-pages" class="admin-pagination" aria-label="Phân trang"></nav></div></section>`}function profile(){const u=source.initial?.profile||{};return `${heading('TÀI KHOẢN','Hồ sơ cá nhân','Thông tin nhân viên và chi nhánh phụ trách.')}<div class="admin-profile-grid">${[['Họ tên',u.name],['Email',u.email],['Điện thoại',u.phone],['Vai trò',admin.roleTitle],...(admin.preview?[]:[['Mã nhân viên',admin.employeeId]]),['Chi nhánh',admin.branchName||'Toàn hệ thống']].map(([a,b])=>`<div class="admin-profile-field"><small>${escAdmin(a)}</small><strong>${escAdmin(b)}</strong></div>`).join('')}</div>${ops?'<button class="admin-button" data-staff-profile>Chỉnh sửa hồ sơ</button> <button class="admin-button secondary" data-staff-profile="password">Đổi mật khẩu</button>':''}`}
+function roomBoard(){const m=pageMeta[page],rows=scopeRows(m),cards=rows.map(x=>`<article class="admin-room-card" data-status="${escAdmin(x.status)}"><div class="admin-room-card-top"><span class="admin-room-icon" aria-hidden="true">⌂</span>${statusAdmin(x.status)}</div><h3>${escAdmin(x.title||x.id)}</h3><p>${escAdmin(x.id)} · ${escAdmin(x.capacity||'')}</p><div class="admin-room-pet"><span>Thú cưng</span><strong>${escAdmin(x.pet||'Trống')}</strong></div>${x.booking?`<p>${escAdmin(x.booking)} · ${escAdmin(x.checkin)} → ${escAdmin(x.checkout)}</p>`:''}<div class="admin-room-actions"><button class="admin-button secondary small" data-action="detail" data-id="${escAdmin(x.id)}">Chi tiết</button><button class="admin-button small" data-action="clean" data-id="${escAdmin(x.id)}" ${roomChoices(x).length?'':'disabled'}>${roomActionLabel(x)}</button></div></article>`).join('');return `<section class="admin-panel"><div class="admin-toolbar"><div class="admin-filters"><label class="admin-search"><input id="admin-search" type="search" placeholder="Tìm theo mã hoặc tên phòng…" aria-label="Tìm kiếm" value="${escAdmin(filters.q)}"></label><select id="admin-status" class="admin-filter-select" aria-label="Lọc trạng thái"><option value="">Tất cả trạng thái</option>${[...new Set(rows.map(x=>x.status))].map(x=>`<option value="${escAdmin(x)}" ${filters.status===x?'selected':''}>${fmtAdmin(x,'status')}</option>`).join('')}</select></div></div><div class="admin-room-grid">${cards}</div><div class="admin-empty" id="room-empty" hidden><strong>Không tìm thấy phòng phù hợp</strong><p>Thử đổi mã, tên phòng hoặc trạng thái.</p><button class="admin-button secondary" type="button" data-action="clear-room-filters">Xóa bộ lọc</button></div><div class="admin-list-footer"><span id="room-count">${rows.length} phòng</span></div></section>`}function listing(){const m=pageMeta[page];if(!m)return '<p class="admin-error" role="alert">Trang này chưa có dữ liệu.</p>';const statuses=[...new Set(scopeRows(m).map(x=>x.status).filter(Boolean))],create=m.create?`<button class="admin-button" data-action="create">${m.create==='loss'?'Lập chứng từ hao hụt':m.create==='inbound'?'Tạo phiếu nhập':m.create==='outbound'?'Tạo phiếu xuất':m.create==='stocktake'?'Tạo phiếu kiểm kê':m.create==='account'?'Tạo tài khoản · bản nháp':m.create==='branch'?'Thêm chi nhánh':'Thêm mục'}</button>`:'',branchFilter=role==='VT06'?`<select id="admin-branch" aria-label="Lọc chi nhánh"><option value="">Tất cả chi nhánh</option>${branches.map(([id,n])=>`<option value="${id}" ${filters.branch===id?'selected':''}>${id} · ${escAdmin(n)}</option>`).join('')}</select>`:'',dateFilter=['orders','reports','stays','donations','assignments','service-tasks','movements','inbound','outbound','stocktake'].includes(page)?`<input id="admin-date" type="date" aria-label="Lọc theo ngày" value="${escAdmin(filters.date)}">`:'';return `${warehouseTabs()}<section class="admin-panel"><div class="admin-toolbar"><div class="admin-filters"><label class="admin-search"><input id="admin-search" type="search" placeholder="Tìm theo mã, tên hoặc trạng thái…" aria-label="Tìm kiếm" value="${escAdmin(filters.q)}"></label><select id="admin-status" class="admin-filter-select" aria-label="Lọc trạng thái"><option value="">Tất cả trạng thái</option>${statuses.map(x=>`<option value="${escAdmin(x)}" ${filters.status===x?'selected':''}>${fmtAdmin(x,'status')}</option>`).join('')}</select>${branchFilter}${dateFilter}${page==='movements'?`<select class="admin-filter-select" aria-label="Loại biến động" id="move-type"><option value="">Mọi loại</option>${[...new Set(movementRows().map(y=>y.type))].map(t=>`<option>${escAdmin(t)}</option>`).join('')}</select>`:''}<button class="admin-button secondary" type="button" data-action="clear-filters">Xóa bộ lọc</button></div>${create}</div><div class="admin-table-wrap"><table class="admin-table"><thead><tr>${m.cols.map(([label])=>`<th scope="col">${escAdmin(label)}</th>`).join('')}<th>Thao tác</th></tr></thead><tbody id="admin-body"></tbody></table><div class="admin-empty" id="admin-empty" hidden><span class="admin-empty-icon" aria-hidden="true">⌕</span><strong>Không tìm thấy dữ liệu phù hợp</strong><p>Đổi điều kiện tìm kiếm hoặc xóa bộ lọc.</p><button class="admin-button secondary" type="button" data-action="clear-filters">Xóa bộ lọc</button>${m.create?`<button class="admin-button" type="button" data-action="empty-create">Tạo bản nháp</button>`:''}</div></div><div class="admin-list-footer"><span id="admin-count"></span><nav id="admin-pages" class="admin-pagination" aria-label="Phân trang"></nav></div></section>`}function profile(){const u=source.initial?.profile||{};return `<div class="admin-profile-grid">${[['Họ tên',u.name],['Email',u.email],['Điện thoại',u.phone],['Vai trò',admin.roleTitle],...(admin.preview?[]:[['Mã nhân viên',admin.employeeId]]),['Chi nhánh',admin.branchName||'Toàn hệ thống']].map(([a,b])=>`<div class="admin-profile-field"><small>${escAdmin(a)}</small><strong>${escAdmin(b)}</strong></div>`).join('')}</div>${ops?'<button class="admin-button" data-staff-profile>Chỉnh sửa hồ sơ</button> <button class="admin-button secondary" data-staff-profile="password">Đổi mật khẩu</button>':''}`}
 function render(){try{
     if (window.renderManagement && ['VT05','VT06'].includes(role)) {
         return window.renderManagement({root:adminRoot,admin,db,esc:escAdmin,operations:loadOperations});
@@ -748,7 +799,7 @@ function render(){try{
             }
         });
     }
-    if(carePage){adminRoot.innerHTML=careBoard();return}if(page==='dashboard'){adminRoot.innerHTML=dashboard();return}if(page==='rooms'){adminRoot.innerHTML=roomBoard();return}if(page==='profile'){adminRoot.innerHTML=profile();return}adminRoot.innerHTML=listing();drawRows()}catch(e){adminRoot.innerHTML=`<p class="admin-error" role="alert">Không thể tải nội dung. Vui lòng tải lại trang.</p>`}}
+    if(carePage){adminRoot.innerHTML=careBoard();filterCareRows();return}if(page==='dashboard'){adminRoot.innerHTML=dashboard();return}if(page==='rooms'){adminRoot.innerHTML=roomBoard();return}if(page==='profile'){adminRoot.innerHTML=profile();return}adminRoot.innerHTML=listing();drawRows()}catch(e){adminRoot.innerHTML=`<p class="admin-error" role="alert">Không thể tải nội dung. Vui lòng tải lại trang.</p>`}}
 setTimeout(()=>{
     render();
     const id=params.get('careDetail');

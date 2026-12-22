@@ -1,0 +1,210 @@
+{
+  "base": "http://127.0.0.1:60928",
+  "results": [
+    {
+      "name": "Guest lifecycle API requires a real session",
+      "status": "PASS"
+    },
+    {
+      "name": "Real demo login and Calendar loaded via MySQL-backed HTTP API",
+      "status": "PASS"
+    },
+    {
+      "name": "List returns only the signed-in branch",
+      "status": "PASS",
+      "bookingCount": 12
+    },
+    {
+      "name": "Another branch booking is rejected by backend scope",
+      "status": "PASS"
+    },
+    {
+      "name": "Refined room list is served by actual room/lifecycle APIs",
+      "status": "PASS"
+    },
+    {
+      "name": "Room panel fetches its real stay, pets and care diary",
+      "status": "PASS"
+    },
+    {
+      "name": "Overview uses service/room/cashflow API projections",
+      "status": "PASS"
+    },
+    {
+      "name": "Assignment displays actual staff and booking tasks; no shift/cleaning task is fabricated",
+      "status": "PASS"
+    },
+    {
+      "name": "Calendar can open the existing backend service workflow",
+      "status": "PASS"
+    },
+    {
+      "name": "VT03 writes a real care diary through its authorized API and VT02 reads the persisted entry",
+      "status": "PASS",
+      "bookingId": "DLdeca00000000000005"
+    },
+    {
+      "name": "No JavaScript exceptions across authenticated routes",
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "api": [
+    {
+      "path": "/api/xac-thuc.php?action=dang-nhap",
+      "status": 200
+    },
+    {
+      "path": "/api/phong.php?action=danh-sach",
+      "status": 200
+    },
+    {
+      "path": "/api/dich-vu-dat-lich.php?action=danh-sach&page=1&page_size=100&ngay=dich-vu",
+      "status": 200
+    },
+    {
+      "path": "/api/dich-vu-dat-lich.php?action=phong",
+      "status": 200
+    },
+    {
+      "path": "/api/dich-vu-dat-lich.php?action=tong-quan",
+      "status": 200
+    },
+    {
+      "path": "/api/dich-vu-dat-lich.php?action=chi-tiet&id=DL02",
+      "status": 200
+    },
+    {
+      "path": "/api/dich-vu-dat-lich.php?action=chi-tiet&id=DLdeca00000000000005",
+      "status": 200
+    },
+    {
+      "path": "/api/dich-vu-dat-lich.php?action=danh-sach&page=1&page_size=100&ngay=dich-vu",
+      "status": 200
+    },
+    {
+      "path": "/api/phong.php?action=danh-sach",
+      "status": 200
+    },
+    {
+      "path": "/api/dich-vu-dat-lich.php?action=phong",
+      "status": 200
+    },
+    {
+      "path": "/api/dich-vu-dat-lich.php?action=tong-quan",
+      "status": 200
+    },
+    {
+      "path": "/api/dich-vu-dat-lich.php?action=chi-tiet&id=DL02",
+      "status": 200
+    },
+    {
+      "path": "/api/dich-vu-dat-lich.php?action=chi-tiet&id=DLdeca00000000000005",
+      "status": 200
+    },
+    {
+      "path": "/api/dich-vu-dat-lich.php?action=chi-tiet&id=DLdeca00000000000017",
+      "status": 200
+    },
+    {
+      "path": "/api/dich-vu-dat-lich.php?action=danh-sach&page=1&page_size=100&ngay=dich-vu",
+      "status": 200
+    },
+    {
+      "path": "/api/phong.php?action=danh-sach",
+      "status": 200
+    },
+    {
+      "path": "/api/dich-vu-dat-lich.php?action=phong",
+      "status": 200
+    },
+    {
+      "path": "/api/dich-vu-dat-lich.php?action=tong-quan",
+      "status": 200
+    },
+    {
+      "path": "/api/dich-vu-dat-lich.php?action=danh-sach&page=1&page_size=1&ngay=giao-dich&tu_ngay=2026-12-21&den_ngay=2026-12-21",
+      "status": 200
+    },
+    {
+      "path": "/api/dich-vu-dat-lich.php?action=chi-tiet&id=DLdeca00000000000005",
+      "status": 200
+    },
+    {
+      "path": "/api/dich-vu-dat-lich.php?action=chi-tiet&id=DL02",
+      "status": 200
+    },
+    {
+      "path": "/api/dich-vu-dat-lich.php?action=danh-sach&page=1&page_size=100&ngay=dich-vu",
+      "status": 200
+    },
+    {
+      "path": "/api/phong.php?action=danh-sach",
+      "status": 200
+    },
+    {
+      "path": "/api/dich-vu-dat-lich.php?action=phong",
+      "status": 200
+    },
+    {
+      "path": "/api/dich-vu-dat-lich.php?action=tong-quan",
+      "status": 200
+    },
+    {
+      "path": "/api/dich-vu-dat-lich.php?action=chi-tiet&id=DLdeca00000000000014",
+      "status": 200
+    },
+    {
+      "path": "/api/dich-vu-dat-lich.php?action=chi-tiet&id=DLbf0000000000000320",
+      "status": 200
+    },
+    {
+      "path": "/api/dich-vu-dat-lich.php?action=chi-tiet&id=DL04",
+      "status": 200
+    },
+    {
+      "path": "/api/dich-vu-dat-lich.php?action=chi-tiet&id=DL02",
+      "status": 200
+    },
+    {
+      "path": "/api/dich-vu-dat-lich.php?action=chi-tiet&id=DL01",
+      "status": 200
+    },
+    {
+      "path": "/api/dich-vu-dat-lich.php?action=chi-tiet&id=DLdeca00000000000001",
+      "status": 200
+    },
+    {
+      "path": "/api/dich-vu-dat-lich.php?action=chi-tiet&id=DLdeca00000000000008",
+      "status": 200
+    },
+    {
+      "path": "/api/dich-vu-dat-lich.php?action=chi-tiet&id=DLdeca00000000000005",
+      "status": 200
+    },
+    {
+      "path": "/api/dich-vu-dat-lich.php?action=chi-tiet&id=DLdeca00000000000015",
+      "status": 200
+    },
+    {
+      "path": "/api/dich-vu-dat-lich.php?action=chi-tiet&id=DLdeca00000000000021",
+      "status": 200
+    },
+    {
+      "path": "/api/dich-vu-dat-lich.php?action=chi-tiet&id=DL05",
+      "status": 200
+    },
+    {
+      "path": "/api/dich-vu-dat-lich.php?action=chi-tiet&id=DLdeca00000000000017",
+      "status": 200
+    },
+    {
+      "path": "/api/dich-vu-dat-lich.php?action=chi-tiet&id=DLbf0000000000000320",
+      "status": 200
+    },
+    {
+      "path": "/api/dich-vu-dat-lich.php?action=nhan-vien&ma_dl=DLbf0000000000000320",
+      "status": 200
+    }
+  ]
+}

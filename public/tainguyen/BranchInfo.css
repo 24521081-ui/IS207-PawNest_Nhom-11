@@ -1,0 +1,77 @@
+/* V1.3 Branch Profile: existing shell and panel primitives, scoped content only. */
+.bi-workspace{color:#25282B;font-size:13px;line-height:1.5;--bi-line:#E0E5E9;--bi-muted:#78838B;--bi-brand:#003959;--bi-active:#278C83}
+.bi-workspace svg{width:18px;height:18px;flex:none;color:var(--bi-brand)}
+.bi-source-state{font-size:12px;color:var(--bi-muted);margin:0 0 14px}
+.bi-identity{display:flex;align-items:center;justify-content:space-between;gap:26px;border-bottom:1px solid var(--bi-line);padding:0 0 22px;margin-bottom:22px}
+.bi-branch{display:flex;align-items:center;gap:18px;min-width:0}
+.bi-branch-icon{height:72px;width:72px;border-radius:4px;background:#EDF3F7;display:grid;place-items:center;flex:none}
+.bi-branch-icon svg{height:32px;width:32px}
+.bi-branch h1{font-size:27px;line-height:1.3;margin:0 0 10px;font-weight:600;overflow-wrap:anywhere}
+.bi-subtitle{display:flex;align-items:center;gap:16px;font-size:12px}
+.bi-subtitle>span:first-child{color:var(--bi-muted);border-right:1px solid var(--bi-line);padding-right:16px}
+.bi-status{display:inline-flex;align-items:center;gap:7px;color:#25282B;font-size:12px;white-space:normal}
+.bi-status i{width:7px;height:7px;border-radius:50%;background:var(--bi-active);flex:none}
+.bi-status.bi-inactive i{background:#A7AFB8}
+.bi-muted,.bi-missing{color:var(--bi-muted);font-size:12px}
+.bi-missing{margin:0}
+.bi-hours{border-left:1px solid var(--bi-line);padding-left:24px;flex:none;max-width:40%}
+.bi-hours>small{display:block;color:var(--bi-muted);font-size:12px;margin-bottom:6px}
+.bi-hour-group strong{display:flex;align-items:center;gap:8px;font-size:25px;font-weight:400;line-height:1.4;white-space:nowrap}
+.bi-hour-group>span{display:block;font-size:12px;color:var(--bi-muted);margin:5px 0}
+.bi-hour-group+.bi-hour-group{margin-top:8px}
+.bi-workspace .bi-section-title{position:relative;font-size:15px;font-weight:500;border-bottom:1px solid var(--bi-line);padding-bottom:12px;margin:0 0 16px}
+.bi-section-title:after{content:'';position:absolute;left:0;bottom:-1px;height:2px;width:29px;background:var(--bi-brand)}
+.bi-administration{display:grid;grid-template-columns:1.25fr 1fr;gap:24px;border-bottom:1px solid var(--bi-line);padding-bottom:22px;margin-bottom:20px}
+.bi-administration>section+section{padding-left:24px;border-left:1px solid var(--bi-line)}
+.bi-general{display:grid;grid-template-columns:1fr 1fr;gap:16px 24px;margin:0}
+.bi-general .bi-address,.bi-general .bi-email{grid-column:1/-1}
+.bi-workspace .bi-general>div{display:block;border:0;padding:0}
+.bi-general dt{font-size:12px;color:var(--bi-muted);margin-bottom:6px}
+.bi-workspace .bi-general dd{margin:0;max-width:none;text-align:left;font-size:13px;overflow-wrap:anywhere}
+.bi-contact-value{display:inline-flex;align-items:center;gap:8px;max-width:100%;overflow-wrap:anywhere}
+.bi-contact-value>span{min-width:0;overflow-wrap:anywhere}
+.bi-contact-value>button{display:grid;place-items:center;padding:3px;flex:none}
+.bi-contact-value>button svg{width:13px;height:13px;color:var(--bi-muted)}
+.bi-person .be-identity{margin:12px 0 16px;gap:12px}
+.bi-person .be-identity strong{font-size:16px;font-weight:500}
+.bi-person .be-identity small{display:block;font-size:12px;margin-top:4px;color:var(--bi-muted)}
+.bi-avatar{height:48px;width:48px;border-radius:50%;object-fit:cover;flex:none}
+.bi-person p{margin:12px 0;font-size:13px}
+.bi-facility-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+.bi-facility-grid>section{display:flex;flex-direction:column;padding:0 18px;min-width:0}
+.bi-facility-grid>section:first-child{padding-left:0}
+.bi-facility-grid>section:last-child{padding-right:0}
+.bi-facility-grid>section+section{border-left:1px solid var(--bi-line)}
+.bi-facility-grid h3{font-size:14px;font-weight:400;margin:0 0 12px;display:flex;align-items:center;gap:10px}
+.bi-facility-value{font-size:34px;line-height:1.3;font-weight:400;margin-bottom:14px}
+.bi-facility-value small{font-size:12px;color:var(--bi-muted)}
+.bi-facility-details{flex:1}
+.bi-workspace .bi-pairs{margin:0}
+.bi-workspace .bi-pairs>div{display:flex;justify-content:space-between;gap:14px;border:0;padding:4px 0;font-size:12px}
+.bi-pairs dt{color:var(--bi-muted)}
+.bi-workspace .bi-pairs dd{margin:0;max-width:65%;text-align:right;overflow-wrap:anywhere}
+.bi-workspace .bi-detail-link{display:inline-flex;align-items:center;gap:5px;align-self:flex-start;color:var(--bi-brand);font-size:12px;font-weight:500;padding:0;margin-top:16px;white-space:nowrap}
+.bi-detail-link svg{width:14px;height:14px}
+.bi-activities{border-top:1px solid var(--bi-line);margin-top:20px;padding-top:15px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;font-size:12px}
+.bi-activities>strong{font-weight:500}
+.bi-activities>span{display:inline-flex;align-items:center;gap:7px;color:var(--bi-muted)}
+.bi-activities .bi-status{font-size:0;gap:0}
+.bi-activities>span>span:last-child{color:#25282B}
+.bi-workspace .bi-panel{width:365px;min-width:0;max-width:calc(100vw - 20px)}
+.bi-panel .be-panel-body>section{margin-bottom:26px}
+.bi-panel .bi-person .be-identity strong{font-size:14px}
+.bi-panel header button{display:grid;place-items:center}
+.bi-total{border-top:1px solid var(--bi-line);padding-top:14px;margin-top:12px;display:flex;justify-content:space-between;font-size:13px}
+@media(max-height:800px) and (min-width:1100px){body.vt05-info-page .staff-content{padding-top:16px;padding-bottom:16px}.bi-identity{padding-bottom:16px;margin-bottom:16px}.bi-administration{padding-bottom:16px;margin-bottom:16px}.bi-general{gap:13px 20px}.bi-section-title{margin-bottom:12px}.bi-facility-value{margin-bottom:8px}.bi-activities{margin-top:16px;padding-top:12px}}
+@media(max-height:800px) and (min-width:1100px){
+ .bi-identity{padding-bottom:12px;margin-bottom:12px}.bi-branch-icon{height:60px;width:60px}
+ .bi-administration{padding-bottom:12px;margin-bottom:12px}.bi-general{gap:10px 20px}
+ .bi-workspace .bi-section-title{margin-bottom:12px;padding-bottom:10px}
+ .bi-person .be-identity{margin:8px 0 12px}.bi-person p{margin:8px 0}
+ .bi-facility-grid h3{margin-bottom:8px}.bi-workspace .bi-detail-link{margin-top:12px}
+ .bi-activities{margin-top:12px;padding-top:10px}
+ .bi-workspace .bi-pairs>div{padding-top:3px;padding-bottom:3px}
+ body.vt05-info-page .staff-content{padding-top:12px}
+}
+@media(max-width:1000px){.bi-branch h1{font-size:24px}.bi-branch-icon{height:58px;width:58px}.bi-hours{padding-left:16px}.bi-hour-group strong{font-size:22px}.bi-facility-grid>section{padding:0 12px}}
+@media(max-width:760px){.bi-identity{align-items:flex-start;flex-direction:column;gap:18px}.bi-hours{border:0;padding:0;max-width:100%}.bi-administration{grid-template-columns:1fr}.bi-administration>section+section{border:0;padding:0}.bi-facility-grid{grid-template-columns:1fr;gap:22px}.bi-facility-grid>section{padding:0}.bi-facility-grid>section+section{border:0;border-top:1px solid var(--bi-line);padding-top:18px}.bi-general{column-gap:12px}.bi-activities{gap:12px}.bi-branch h1{font-size:23px}}

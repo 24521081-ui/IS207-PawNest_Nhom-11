@@ -1,0 +1,10 @@
+{
+  "base": "origin/merge/test",
+  "commit": "1f00e3e",
+  "customerSource": "origin/fe/merge-20/12 (Dinh customer + merged backend)",
+  "localUIHead": "acc30858",
+  "runtime": "C:\\Users\\anhhi\\Documents\\GitHub\\PawNest-Integration\\handover\\fullstack-demo\\runtime",
+  "url": "http://127.0.0.1:60940/",
+  "databasePort": 64559,
+  "database": "existing isolated demo; no reset/seed"
+}

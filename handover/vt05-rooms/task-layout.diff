@@ -1,0 +1,58 @@
+--- app/Views/layouts/KhungVanHanh.php.before
++++ app/Views/layouts/KhungVanHanh.php
+@@ -90,8 +90,9 @@
+ $branchOverview = $roleCode === 'VT05' && $trang === 'branch-dashboard' && ($managementPage ?? '') === 'dashboard';
+ $branchEmployees = $roleCode === 'VT05' && $trang === 'branch-employees' && ($managementPage ?? '') === 'employees';
+ $branchBookings = $roleCode === 'VT05' && $trang === 'branch-bookings' && ($managementPage ?? '') === 'bookings';
++$branchRooms = $roleCode === 'VT05' && $trang === 'branch-rooms' && ($managementPage ?? '') === 'rooms';
+ // Auth currently provides Ma_CN, not Ten_CN. Do not present the demo name map as verified identity.
+-if ($branchOverview || $branchEmployees || $branchBookings) $branchName = (string) ($user['Ten_CN'] ?? ('Chi nhánh ' . $branchCode));
++if ($branchOverview || $branchEmployees || $branchBookings || $branchRooms) $branchName = (string) ($user['Ten_CN'] ?? ('Chi nhánh ' . $branchCode));
+ ?>
+ <!doctype html>
+ <html lang="vi">
+@@ -128,10 +129,11 @@
+     <?php if ($branchOverview): ?><link rel="stylesheet" href="tainguyen/BranchOverview.css"><?php endif; ?>
+     <?php if ($branchEmployees): ?><link rel="stylesheet" href="tainguyen/BranchOverview.css"><link rel="stylesheet" href="tainguyen/BranchEmployees.css"><?php endif; ?>
+     <?php if ($branchBookings): ?><link rel="stylesheet" href="tainguyen/BranchOverview.css"><link rel="stylesheet" href="tainguyen/BranchEmployees.css"><link rel="stylesheet" href="tainguyen/BranchBookings.css"><?php endif; ?>
++    <?php if ($branchRooms): ?><link rel="stylesheet" href="tainguyen/BranchOverview.css"><link rel="stylesheet" href="tainguyen/BranchRooms.css"><?php endif; ?>
+     <script src="js/StaffTable.js" defer></script>
+ </head>
+ <body class="staff-body role-<?= h(strtolower($roleCode)) ?><?= in_array($roleCode, ['VT02', 'VT03', 'VT04'], true) ? ' staff-ops-theme' : '' ?><?= ($warehouseWorkspace || $warehouseMovements || $receptionOverview || $receptionAssignment || $receptionCalendar || $roomMap || $paymentWorkspace) ? ' reception-overview' : '' ?><?= $paymentWorkspace ? ' reception-payment' : '' ?><?= $receptionAssignment ? ' reception-assignment' : '' ?><?= $receptionCalendar ? ' reception-calendar' : '' ?><?= !empty($adminPreview) ? ' is-preview' : '' ?>">
+-    <?php if ($branchOverview || $branchEmployees || $branchBookings): ?><script>document.body.classList.add('vt05-overview-page');</script><?php if ($branchBookings): ?><script>document.body.classList.add('vt05-bookings-page');</script><?php endif; ?><?php endif; ?>
++    <?php if ($branchOverview || $branchEmployees || $branchBookings || $branchRooms): ?><script>document.body.classList.add('vt05-overview-page');</script><?php if ($branchBookings): ?><script>document.body.classList.add('vt05-bookings-page');</script><?php endif; ?><?php endif; ?>
+     <a class="skip-link" href="#staff-main">Đến nội dung chính</a>
+     <div class="staff-shell">
+         <aside class="staff-sidebar" id="staff-sidebar" aria-label="Điều hướng vận hành">
+@@ -178,6 +180,8 @@
+                         <?php require THU_MUC_VIEWS . '/VanHanh/TongQuanChiNhanh.php'; ?>
+                     <?php elseif ($warehouseMovements): ?>
+                         <?php require THU_MUC_VIEWS . '/VanHanh/Kho/Movements.php'; ?>
++                    <?php elseif ($branchRooms): ?>
++                        <?php require THU_MUC_VIEWS . '/VanHanh/PhongLuuTruChiNhanh.php'; ?>
+                     <?php elseif ($branchBookings): ?>
+                         <?php require THU_MUC_VIEWS . '/VanHanh/LichHenChiNhanh.php'; ?>
+                     <?php elseif ($branchEmployees): ?>
+@@ -223,11 +227,11 @@
+             'branchName' => $branchName,
+             'staffName' => $staffName,
+             'serviceApi' => $receptionLive ? 'api/dich-vu-dat-lich.php' : null,
+-            ...(($paymentWorkspace || $branchOverview || $branchEmployees || $branchBookings) ? ['logoutApi' => 'api/auth.php?action=logout'] : []),
++            ...(($paymentWorkspace || $branchOverview || $branchEmployees || $branchBookings || $branchRooms) ? ['logoutApi' => 'api/auth.php?action=logout'] : []),
+         ],
+     ], JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?></script>
+     <script src="js/Chung.js" defer></script>
+-    <?php if (isset($managementPage) && !$branchOverview && !$branchEmployees && !$branchBookings): ?>
++    <?php if (isset($managementPage) && !$branchOverview && !$branchEmployees && !$branchBookings && !$branchRooms): ?>
+     <script src="js/StaffDemo.js" defer></script>
+     <script src="js/Management.js" defer></script>
+     <?php endif; ?>
+@@ -236,6 +240,8 @@
+     <?php endif; ?>
+     <?php if ($branchOverview): ?>
+     <script src="js/ReceptionShell.js" defer></script><script src="js/BranchOverview.js" defer></script>
++    <?php elseif ($branchRooms): ?>
++    <script src="js/ReceptionShell.js" defer></script><script src="js/BranchRooms.js" defer></script>
+     <?php elseif ($branchBookings): ?>
+     <script src="js/ReceptionShell.js" defer></script><script src="js/BranchBookings.js" defer></script>
+     <?php elseif ($branchEmployees): ?>

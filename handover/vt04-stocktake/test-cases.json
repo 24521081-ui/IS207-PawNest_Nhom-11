@@ -1,0 +1,1202 @@
+[
+  {
+    "id": "UI-T01",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Sidebar đúng thứ tự",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Sidebar đúng thứ tự",
+    "actual": "Not individually run",
+    "status": "NOT_RUN",
+    "evidence": null
+  },
+  {
+    "id": "UI-T02",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Header Kiểm kê",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Header Kiểm kê",
+    "actual": "Not individually run",
+    "status": "NOT_RUN",
+    "evidence": null
+  },
+  {
+    "id": "UI-T03",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Không lặp tiêu đề",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Không lặp tiêu đề",
+    "actual": "Not individually run",
+    "status": "NOT_RUN",
+    "evidence": null
+  },
+  {
+    "id": "UI-T04",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Toolbar đúng bố cục",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Toolbar đúng bố cục",
+    "actual": "Not individually run",
+    "status": "NOT_RUN",
+    "evidence": null
+  },
+  {
+    "id": "UI-T05",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Search tiếng Việt không dấu",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Search tiếng Việt không dấu",
+    "actual": "Executed isolated fixture/presentation assertion PASS",
+    "status": "PASS",
+    "evidence": "browser-results.json / check.cjs / screenshots"
+  },
+  {
+    "id": "UI-T06",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Search giữ focus",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Search giữ focus",
+    "actual": "Executed isolated fixture/presentation assertion PASS",
+    "status": "PASS",
+    "evidence": "browser-results.json / check.cjs / screenshots"
+  },
+  {
+    "id": "UI-T07",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Xóa search",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Xóa search",
+    "actual": "Executed isolated fixture/presentation assertion PASS",
+    "status": "PASS",
+    "evidence": "browser-results.json / check.cjs / screenshots"
+  },
+  {
+    "id": "UI-T08",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Bộ lọc viền 1px",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Bộ lọc viền 1px",
+    "actual": "Not individually run",
+    "status": "NOT_RUN",
+    "evidence": null
+  },
+  {
+    "id": "UI-T09",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Không viền đậm khi click",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Không viền đậm khi click",
+    "actual": "Not individually run",
+    "status": "NOT_RUN",
+    "evidence": null
+  },
+  {
+    "id": "UI-T10",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Keyboard focus rõ ràng",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Keyboard focus rõ ràng",
+    "actual": "Not individually run",
+    "status": "NOT_RUN",
+    "evidence": null
+  },
+  {
+    "id": "UI-T11",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Popover đúng vị trí",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Popover đúng vị trí",
+    "actual": "Not individually run",
+    "status": "NOT_RUN",
+    "evidence": null
+  },
+  {
+    "id": "UI-T12",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Escape đóng popover",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Escape đóng popover",
+    "actual": "Executed isolated fixture/presentation assertion PASS",
+    "status": "PASS",
+    "evidence": "browser-results.json / check.cjs / screenshots"
+  },
+  {
+    "id": "UI-T13",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Click ngoài đóng popover",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Click ngoài đóng popover",
+    "actual": "Not individually run",
+    "status": "NOT_RUN",
+    "evidence": null
+  },
+  {
+    "id": "UI-T14",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Đặt lại bộ lọc",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Đặt lại bộ lọc",
+    "actual": "Not individually run",
+    "status": "NOT_RUN",
+    "evidence": null
+  },
+  {
+    "id": "UI-T15",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Tab active underline",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Tab active underline",
+    "actual": "Not individually run",
+    "status": "NOT_RUN",
+    "evidence": null
+  },
+  {
+    "id": "UI-T16",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Bảng đúng cột",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Bảng đúng cột",
+    "actual": "Not individually run",
+    "status": "NOT_RUN",
+    "evidence": null
+  },
+  {
+    "id": "UI-T17",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Status dot đúng mapping",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Status dot đúng mapping",
+    "actual": "Not individually run",
+    "status": "NOT_RUN",
+    "evidence": null
+  },
+  {
+    "id": "UI-T18",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Hover toàn dòng",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Hover toàn dòng",
+    "actual": "Not individually run",
+    "status": "NOT_RUN",
+    "evidence": null
+  },
+  {
+    "id": "UI-T19",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Chevron nhỏ",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Chevron nhỏ",
+    "actual": "Not individually run",
+    "status": "NOT_RUN",
+    "evidence": null
+  },
+  {
+    "id": "UI-T20",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Pagination đúng",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Pagination đúng",
+    "actual": "Not individually run",
+    "status": "NOT_RUN",
+    "evidence": null
+  },
+  {
+    "id": "UI-T21",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Panel không ép bảng",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Panel không ép bảng",
+    "actual": "Not individually run",
+    "status": "NOT_RUN",
+    "evidence": null
+  },
+  {
+    "id": "UI-T22",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Panel cuộn độc lập",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Panel cuộn độc lập",
+    "actual": "Not individually run",
+    "status": "NOT_RUN",
+    "evidence": null
+  },
+  {
+    "id": "UI-T23",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "X và Escape đóng panel",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "X và Escape đóng panel",
+    "actual": "Executed isolated fixture/presentation assertion PASS",
+    "status": "PASS",
+    "evidence": "browser-results.json / check.cjs / screenshots"
+  },
+  {
+    "id": "UI-T24",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Shared SKU selector đúng layout",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Shared SKU selector đúng layout",
+    "actual": "Not individually run",
+    "status": "NOT_RUN",
+    "evidence": null
+  },
+  {
+    "id": "UI-T25",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Progress đúng dữ liệu",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Progress đúng dữ liệu",
+    "actual": "Executed isolated fixture/presentation assertion PASS",
+    "status": "PASS",
+    "evidence": "browser-results.json / check.cjs / screenshots"
+  },
+  {
+    "id": "UI-T26",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Một table header",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Một table header",
+    "actual": "Executed isolated fixture/presentation assertion PASS",
+    "status": "PASS",
+    "evidence": "browser-results.json / check.cjs / screenshots"
+  },
+  {
+    "id": "UI-T27",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Header không che nội dung",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Header không che nội dung",
+    "actual": "Not individually run",
+    "status": "NOT_RUN",
+    "evidence": null
+  },
+  {
+    "id": "UI-T28",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Footer cố định",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Footer cố định",
+    "actual": "Executed isolated fixture/presentation assertion PASS",
+    "status": "PASS",
+    "evidence": "browser-results.json / check.cjs / screenshots"
+  },
+  {
+    "id": "UI-T29",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Input thực đếm nhỏ gọn",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Input thực đếm nhỏ gọn",
+    "actual": "Not individually run",
+    "status": "NOT_RUN",
+    "evidence": null
+  },
+  {
+    "id": "UI-T30",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Chênh lệch đúng màu và dấu",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Chênh lệch đúng màu và dấu",
+    "actual": "Executed isolated fixture/presentation assertion PASS",
+    "status": "PASS",
+    "evidence": "browser-results.json / check.cjs / screenshots"
+  },
+  {
+    "id": "UI-T31",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Input lý do đúng điều kiện",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Input lý do đúng điều kiện",
+    "actual": "Not individually run",
+    "status": "NOT_RUN",
+    "evidence": null
+  },
+  {
+    "id": "UI-T32",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Giữ scroll và focus khi nhập",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Giữ scroll và focus khi nhập",
+    "actual": "Not individually run",
+    "status": "NOT_RUN",
+    "evidence": null
+  },
+  {
+    "id": "UI-T33",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Layout 1366 × 768",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Layout 1366 × 768",
+    "actual": "Executed isolated fixture/presentation assertion PASS",
+    "status": "PASS",
+    "evidence": "browser-results.json / check.cjs / screenshots"
+  },
+  {
+    "id": "UI-T34",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Layout 1440 × 900",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Layout 1440 × 900",
+    "actual": "Executed isolated fixture/presentation assertion PASS",
+    "status": "PASS",
+    "evidence": "browser-results.json / check.cjs / screenshots"
+  },
+  {
+    "id": "UI-T35",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Layout 1920 × 1080",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Layout 1920 × 1080",
+    "actual": "Executed isolated fixture/presentation assertion PASS",
+    "status": "PASS",
+    "evidence": "browser-results.json / check.cjs / screenshots"
+  },
+  {
+    "id": "UI-T36",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Viewport nhỏ và zoom lớn",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Viewport nhỏ và zoom lớn",
+    "actual": "Not individually run",
+    "status": "NOT_RUN",
+    "evidence": null
+  },
+  {
+    "id": "BUS-T01",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Khởi tạo phiếu từ Kiểm kê",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Khởi tạo phiếu từ Kiểm kê",
+    "actual": "Executed isolated fixture/presentation assertion PASS",
+    "status": "PASS",
+    "evidence": "browser-results.json / check.cjs / screenshots"
+  },
+  {
+    "id": "BUS-T02",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Tái sử dụng SKU selector",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Tái sử dụng SKU selector",
+    "actual": "Executed isolated fixture/presentation assertion PASS",
+    "status": "PASS",
+    "evidence": "browser-results.json / check.cjs / screenshots"
+  },
+  {
+    "id": "BUS-T03",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Chọn một SKU",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Chọn một SKU",
+    "actual": "Executed isolated fixture/presentation assertion PASS",
+    "status": "PASS",
+    "evidence": "browser-results.json / check.cjs / screenshots"
+  },
+  {
+    "id": "BUS-T04",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Chọn nhiều SKU",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Chọn nhiều SKU",
+    "actual": "Executed isolated fixture/presentation assertion PASS",
+    "status": "PASS",
+    "evidence": "browser-results.json / check.cjs / screenshots"
+  },
+  {
+    "id": "BUS-T05",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Chọn theo danh mục",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Chọn theo danh mục",
+    "actual": "Not individually run",
+    "status": "NOT_RUN",
+    "evidence": null
+  },
+  {
+    "id": "BUS-T06",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Chọn toàn bộ kho",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Chọn toàn bộ kho",
+    "actual": "Executed isolated fixture/presentation assertion PASS",
+    "status": "PASS",
+    "evidence": "browser-results.json / check.cjs / screenshots"
+  },
+  {
+    "id": "BUS-T07",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Chọn toàn bộ trang",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Chọn toàn bộ trang",
+    "actual": "Not individually run",
+    "status": "NOT_RUN",
+    "evidence": null
+  },
+  {
+    "id": "BUS-T08",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Checkbox indeterminate",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Checkbox indeterminate",
+    "actual": "Executed isolated fixture/presentation assertion PASS",
+    "status": "PASS",
+    "evidence": "browser-results.json / check.cjs / screenshots"
+  },
+  {
+    "id": "BUS-T09",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Selection qua nhiều trang",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Selection qua nhiều trang",
+    "actual": "Not individually run",
+    "status": "NOT_RUN",
+    "evidence": null
+  },
+  {
+    "id": "BUS-T10",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Không thêm SKU trùng",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Không thêm SKU trùng",
+    "actual": "Executed isolated fixture/presentation assertion PASS",
+    "status": "PASS",
+    "evidence": "model-results.json / model.cjs"
+  },
+  {
+    "id": "BUS-T11",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Chưa chọn SKU không thể bắt đầu",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Chưa chọn SKU không thể bắt đầu",
+    "actual": "Executed isolated fixture/presentation assertion PASS",
+    "status": "PASS",
+    "evidence": "browser-results.json / check.cjs / screenshots"
+  },
+  {
+    "id": "BUS-T12",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "SKU tồn bằng 0 được kiểm kê",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "SKU tồn bằng 0 được kiểm kê",
+    "actual": "Executed isolated fixture/presentation assertion PASS",
+    "status": "PASS",
+    "evidence": "browser-results.json / check.cjs / screenshots"
+  },
+  {
+    "id": "BUS-T13",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Input thực đếm mặc định trống",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Input thực đếm mặc định trống",
+    "actual": "Executed isolated fixture/presentation assertion PASS",
+    "status": "PASS",
+    "evidence": "model-results.json / model.cjs"
+  },
+  {
+    "id": "BUS-T14",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Không tự điền tồn hệ thống",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Không tự điền tồn hệ thống",
+    "actual": "Executed isolated fixture/presentation assertion PASS",
+    "status": "PASS",
+    "evidence": "model-results.json / model.cjs"
+  },
+  {
+    "id": "BUS-T15",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Giá trị 0 hợp lệ",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Giá trị 0 hợp lệ",
+    "actual": "Executed isolated fixture/presentation assertion PASS",
+    "status": "PASS",
+    "evidence": "model-results.json / model.cjs"
+  },
+  {
+    "id": "BUS-T16",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Giá trị âm bị chặn",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Giá trị âm bị chặn",
+    "actual": "Executed isolated fixture/presentation assertion PASS",
+    "status": "PASS",
+    "evidence": "model-results.json / model.cjs"
+  },
+  {
+    "id": "BUS-T17",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Giá trị không hữu hạn bị chặn",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Giá trị không hữu hạn bị chặn",
+    "actual": "Executed isolated fixture/presentation assertion PASS",
+    "status": "PASS",
+    "evidence": "model-results.json / model.cjs"
+  },
+  {
+    "id": "BUS-T18",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Precision đúng kiểu dữ liệu",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Precision đúng kiểu dữ liệu",
+    "actual": "Executed isolated fixture/presentation assertion PASS",
+    "status": "PASS",
+    "evidence": "model-results.json / model.cjs"
+  },
+  {
+    "id": "BUS-T19",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Chưa đếm khác với 0",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Chưa đếm khác với 0",
+    "actual": "Executed isolated fixture/presentation assertion PASS",
+    "status": "PASS",
+    "evidence": "model-results.json / model.cjs"
+  },
+  {
+    "id": "BUS-T20",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Đối chiếu tồn thực tế",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Đối chiếu tồn thực tế",
+    "actual": "Executed isolated fixture/presentation assertion PASS",
+    "status": "PASS",
+    "evidence": "model-results.json / model.cjs"
+  },
+  {
+    "id": "BUS-T21",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Không đối chiếu tồn khả dụng",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Không đối chiếu tồn khả dụng",
+    "actual": "Executed isolated fixture/presentation assertion PASS",
+    "status": "PASS",
+    "evidence": "model-results.json / model.cjs"
+  },
+  {
+    "id": "BUS-T22",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Tính chênh lệch âm",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Tính chênh lệch âm",
+    "actual": "Executed isolated fixture/presentation assertion PASS",
+    "status": "PASS",
+    "evidence": "model-results.json / model.cjs"
+  },
+  {
+    "id": "BUS-T23",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Tính chênh lệch dương",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Tính chênh lệch dương",
+    "actual": "Executed isolated fixture/presentation assertion PASS",
+    "status": "PASS",
+    "evidence": "model-results.json / model.cjs"
+  },
+  {
+    "id": "BUS-T24",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Tính chênh lệch bằng 0",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Tính chênh lệch bằng 0",
+    "actual": "Executed isolated fixture/presentation assertion PASS",
+    "status": "PASS",
+    "evidence": "model-results.json / model.cjs"
+  },
+  {
+    "id": "BUS-T25",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Hệ thống 0, thực đếm dương",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Hệ thống 0, thực đếm dương",
+    "actual": "Executed isolated fixture/presentation assertion PASS",
+    "status": "PASS",
+    "evidence": "model-results.json / model.cjs"
+  },
+  {
+    "id": "BUS-T26",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Chưa đếm không có chênh lệch xác định",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Chưa đếm không có chênh lệch xác định",
+    "actual": "Executed isolated fixture/presentation assertion PASS",
+    "status": "PASS",
+    "evidence": "model-results.json / model.cjs"
+  },
+  {
+    "id": "BUS-T27",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Bắt buộc lý do khi chênh lệch",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Bắt buộc lý do khi chênh lệch",
+    "actual": "Executed isolated fixture/presentation assertion PASS",
+    "status": "PASS",
+    "evidence": "model-results.json / model.cjs"
+  },
+  {
+    "id": "BUS-T28",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Không yêu cầu lý do khi khớp tồn",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Không yêu cầu lý do khi khớp tồn",
+    "actual": "Executed isolated fixture/presentation assertion PASS",
+    "status": "PASS",
+    "evidence": "model-results.json / model.cjs"
+  },
+  {
+    "id": "BUS-T29",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Chấp nhận ghi nhận chưa xác định nguyên nhân",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Chấp nhận ghi nhận chưa xác định nguyên nhân",
+    "actual": "Executed isolated fixture/presentation assertion PASS",
+    "status": "PASS",
+    "evidence": "model-results.json / model.cjs"
+  },
+  {
+    "id": "BUS-T30",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Progress tính đúng",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Progress tính đúng",
+    "actual": "Executed isolated fixture/presentation assertion PASS",
+    "status": "PASS",
+    "evidence": "model-results.json / model.cjs"
+  },
+  {
+    "id": "BUS-T31",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Tab Chưa đếm",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Tab Chưa đếm",
+    "actual": "Executed isolated fixture/presentation assertion PASS",
+    "status": "PASS",
+    "evidence": "model-results.json / model.cjs"
+  },
+  {
+    "id": "BUS-T32",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Tab Chênh lệch",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Tab Chênh lệch",
+    "actual": "Executed isolated fixture/presentation assertion PASS",
+    "status": "PASS",
+    "evidence": "model-results.json / model.cjs"
+  },
+  {
+    "id": "BUS-T33",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Tab Khớp tồn",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Tab Khớp tồn",
+    "actual": "Executed isolated fixture/presentation assertion PASS",
+    "status": "PASS",
+    "evidence": "model-results.json / model.cjs"
+  },
+  {
+    "id": "BUS-T34",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Chuyển tab giữ dữ liệu",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Chuyển tab giữ dữ liệu",
+    "actual": "Executed isolated fixture/presentation assertion PASS",
+    "status": "PASS",
+    "evidence": "model-results.json / model.cjs"
+  },
+  {
+    "id": "BUS-T35",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Bổ sung SKU giữ kết quả cũ",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Bổ sung SKU giữ kết quả cũ",
+    "actual": "Executed isolated fixture/presentation assertion PASS",
+    "status": "PASS",
+    "evidence": "model-results.json / model.cjs"
+  },
+  {
+    "id": "BUS-T36",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Xóa SKU cập nhật progress",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Xóa SKU cập nhật progress",
+    "actual": "Executed isolated fixture/presentation assertion PASS",
+    "status": "PASS",
+    "evidence": "model-results.json / model.cjs"
+  },
+  {
+    "id": "BUS-T37",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Hủy draft đúng phạm vi",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Hủy draft đúng phạm vi",
+    "actual": "Executed isolated fixture/presentation assertion PASS",
+    "status": "PASS",
+    "evidence": "model-results.json / model.cjs"
+  },
+  {
+    "id": "BUS-T38",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Không gửi phiếu rỗng",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Không gửi phiếu rỗng",
+    "actual": "Executed isolated fixture/presentation assertion PASS",
+    "status": "PASS",
+    "evidence": "model-results.json / model.cjs"
+  },
+  {
+    "id": "BUS-T39",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Không gửi phiếu chưa đếm đủ",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Không gửi phiếu chưa đếm đủ",
+    "actual": "Executed isolated fixture/presentation assertion PASS",
+    "status": "PASS",
+    "evidence": "model-results.json / model.cjs"
+  },
+  {
+    "id": "BUS-T40",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Không gửi phiếu thiếu lý do",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Không gửi phiếu thiếu lý do",
+    "actual": "Executed isolated fixture/presentation assertion PASS",
+    "status": "PASS",
+    "evidence": "model-results.json / model.cjs"
+  },
+  {
+    "id": "BUS-T41",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Phiếu không chênh lệch theo lifecycle hợp lệ",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Phiếu không chênh lệch theo lifecycle hợp lệ",
+    "actual": "No verified live backend contract/environment",
+    "status": "BLOCKED",
+    "evidence": null
+  },
+  {
+    "id": "BUS-T42",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Phiếu có chênh lệch gửi duyệt",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Phiếu có chênh lệch gửi duyệt",
+    "actual": "No verified live backend contract/environment",
+    "status": "BLOCKED",
+    "evidence": null
+  },
+  {
+    "id": "BUS-T43",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Gửi duyệt không cập nhật tồn",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Gửi duyệt không cập nhật tồn",
+    "actual": "No verified live backend contract/environment",
+    "status": "BLOCKED",
+    "evidence": null
+  },
+  {
+    "id": "BUS-T44",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Phiếu từ chối không điều chỉnh tồn",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Phiếu từ chối không điều chỉnh tồn",
+    "actual": "No verified live backend contract/environment",
+    "status": "BLOCKED",
+    "evidence": null
+  },
+  {
+    "id": "BUS-T45",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Phiếu lịch sử giữ snapshot",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Phiếu lịch sử giữ snapshot",
+    "actual": "Executed isolated fixture/presentation assertion PASS",
+    "status": "PASS",
+    "evidence": "browser-results.json / check.cjs / screenshots"
+  },
+  {
+    "id": "BUS-T46",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Phát hiện biến động trong lúc kiểm đếm",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Phát hiện biến động trong lúc kiểm đếm",
+    "actual": "No verified live backend contract/environment",
+    "status": "BLOCKED",
+    "evidence": null
+  },
+  {
+    "id": "BUS-T47",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Phát hiện stale count trước submit",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Phát hiện stale count trước submit",
+    "actual": "No verified live backend contract/environment",
+    "status": "BLOCKED",
+    "evidence": null
+  },
+  {
+    "id": "BUS-T48",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Revalidate trước duyệt",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Revalidate trước duyệt",
+    "actual": "No verified live backend contract/environment",
+    "status": "BLOCKED",
+    "evidence": null
+  },
+  {
+    "id": "BUS-T49",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Không ghi đè giao dịch phát sinh sau kiểm đếm",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Không ghi đè giao dịch phát sinh sau kiểm đếm",
+    "actual": "No verified live backend contract/environment",
+    "status": "BLOCKED",
+    "evidence": null
+  },
+  {
+    "id": "BUS-T50",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Xử lý xung đột tồn giữ chỗ",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Xử lý xung đột tồn giữ chỗ",
+    "actual": "No verified live backend contract/environment",
+    "status": "BLOCKED",
+    "evidence": null
+  },
+  {
+    "id": "BUS-T51",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Duyệt không tạo biến động trùng",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Duyệt không tạo biến động trùng",
+    "actual": "No verified live backend contract/environment",
+    "status": "BLOCKED",
+    "evidence": null
+  },
+  {
+    "id": "BUS-T52",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Transaction tạo phiếu và chi tiết nhất quán",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Transaction tạo phiếu và chi tiết nhất quán",
+    "actual": "No verified live backend contract/environment",
+    "status": "BLOCKED",
+    "evidence": null
+  },
+  {
+    "id": "SEC-T01",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Chưa đăng nhập",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Chưa đăng nhập",
+    "actual": "No verified live backend contract/environment",
+    "status": "BLOCKED",
+    "evidence": null
+  },
+  {
+    "id": "SEC-T02",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Session hết hạn",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Session hết hạn",
+    "actual": "No verified live backend contract/environment",
+    "status": "BLOCKED",
+    "evidence": null
+  },
+  {
+    "id": "SEC-T03",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Sai vai trò",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Sai vai trò",
+    "actual": "No verified live backend contract/environment",
+    "status": "BLOCKED",
+    "evidence": null
+  },
+  {
+    "id": "SEC-T04",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Truy cập phiếu chi nhánh khác",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Truy cập phiếu chi nhánh khác",
+    "actual": "No verified live backend contract/environment",
+    "status": "BLOCKED",
+    "evidence": null
+  },
+  {
+    "id": "SEC-T05",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Giả mạo warehouse ID",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Giả mạo warehouse ID",
+    "actual": "No verified live backend contract/environment",
+    "status": "BLOCKED",
+    "evidence": null
+  },
+  {
+    "id": "SEC-T06",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Giả mạo branch ID",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Giả mạo branch ID",
+    "actual": "No verified live backend contract/environment",
+    "status": "BLOCKED",
+    "evidence": null
+  },
+  {
+    "id": "SEC-T07",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "SKU ngoài phạm vi",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "SKU ngoài phạm vi",
+    "actual": "No verified live backend contract/environment",
+    "status": "BLOCKED",
+    "evidence": null
+  },
+  {
+    "id": "SEC-T08",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Giả mạo người lập",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Giả mạo người lập",
+    "actual": "No verified live backend contract/environment",
+    "status": "BLOCKED",
+    "evidence": null
+  },
+  {
+    "id": "SEC-T09",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Giả mạo người duyệt",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Giả mạo người duyệt",
+    "actual": "No verified live backend contract/environment",
+    "status": "BLOCKED",
+    "evidence": null
+  },
+  {
+    "id": "SEC-T10",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Giả mạo trạng thái",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Giả mạo trạng thái",
+    "actual": "No verified live backend contract/environment",
+    "status": "BLOCKED",
+    "evidence": null
+  },
+  {
+    "id": "SEC-T11",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Giả mạo chênh lệch từ client",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Giả mạo chênh lệch từ client",
+    "actual": "No verified live backend contract/environment",
+    "status": "BLOCKED",
+    "evidence": null
+  },
+  {
+    "id": "SEC-T12",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "VT04 gọi thao tác duyệt trái phép",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "VT04 gọi thao tác duyệt trái phép",
+    "actual": "No verified live backend contract/environment",
+    "status": "BLOCKED",
+    "evidence": null
+  },
+  {
+    "id": "SEC-T13",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "CSRF không hợp lệ",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "CSRF không hợp lệ",
+    "actual": "No verified live backend contract/environment",
+    "status": "BLOCKED",
+    "evidence": null
+  },
+  {
+    "id": "SEC-T14",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "XSS qua lý do hoặc ghi chú",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "XSS qua lý do hoặc ghi chú",
+    "actual": "No verified live backend contract/environment",
+    "status": "BLOCKED",
+    "evidence": null
+  },
+  {
+    "id": "SEC-T15",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "SQL injection qua search",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "SQL injection qua search",
+    "actual": "No verified live backend contract/environment",
+    "status": "BLOCKED",
+    "evidence": null
+  },
+  {
+    "id": "SEC-T16",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Double submit và retry",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Double submit và retry",
+    "actual": "No verified live backend contract/environment",
+    "status": "BLOCKED",
+    "evidence": null
+  },
+  {
+    "id": "REG-T01",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Tổng quan giữ nguyên layout",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Tổng quan giữ nguyên layout",
+    "actual": "Not individually run",
+    "status": "NOT_RUN",
+    "evidence": null
+  },
+  {
+    "id": "REG-T02",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Tổng quan cập nhật phiếu chờ duyệt",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Tổng quan cập nhật phiếu chờ duyệt",
+    "actual": "No verified live backend contract/environment",
+    "status": "BLOCKED",
+    "evidence": null
+  },
+  {
+    "id": "REG-T03",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Điều hướng đúng danh sách đã lọc",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Điều hướng đúng danh sách đã lọc",
+    "actual": "Not individually run",
+    "status": "NOT_RUN",
+    "evidence": null
+  },
+  {
+    "id": "REG-T04",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Tồn kho giữ nguyên layout",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Tồn kho giữ nguyên layout",
+    "actual": "Not individually run",
+    "status": "NOT_RUN",
+    "evidence": null
+  },
+  {
+    "id": "REG-T05",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Ba trạng thái tồn kho không đổi",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Ba trạng thái tồn kho không đổi",
+    "actual": "Not individually run",
+    "status": "NOT_RUN",
+    "evidence": null
+  },
+  {
+    "id": "REG-T06",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Tồn thực tế không đổi khi gửi duyệt",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Tồn thực tế không đổi khi gửi duyệt",
+    "actual": "No verified live backend contract/environment",
+    "status": "BLOCKED",
+    "evidence": null
+  },
+  {
+    "id": "REG-T07",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Tồn giữ chỗ không đổi khi gửi duyệt",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Tồn giữ chỗ không đổi khi gửi duyệt",
+    "actual": "No verified live backend contract/environment",
+    "status": "BLOCKED",
+    "evidence": null
+  },
+  {
+    "id": "REG-T08",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Tồn khả dụng không đổi khi gửi duyệt",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Tồn khả dụng không đổi khi gửi duyệt",
+    "actual": "No verified live backend contract/environment",
+    "status": "BLOCKED",
+    "evidence": null
+  },
+  {
+    "id": "REG-T09",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Duyệt hợp lệ đồng bộ tồn kho",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Duyệt hợp lệ đồng bộ tồn kho",
+    "actual": "No verified live backend contract/environment",
+    "status": "BLOCKED",
+    "evidence": null
+  },
+  {
+    "id": "REG-T10",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Biến động liên kết đúng chứng từ",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Biến động liên kết đúng chứng từ",
+    "actual": "No verified live backend contract/environment",
+    "status": "BLOCKED",
+    "evidence": null
+  },
+  {
+    "id": "REG-T11",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Phiếu không chênh lệch không tạo biến động giả",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Phiếu không chênh lệch không tạo biến động giả",
+    "actual": "No verified live backend contract/environment",
+    "status": "BLOCKED",
+    "evidence": null
+  },
+  {
+    "id": "REG-T12",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Phiếu nhập kho không regression",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Phiếu nhập kho không regression",
+    "actual": "Executed isolated fixture/presentation assertion PASS",
+    "status": "PASS",
+    "evidence": "browser-results.json / check.cjs / screenshots"
+  },
+  {
+    "id": "REG-T13",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "API lỗi không báo thành công",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "API lỗi không báo thành công",
+    "actual": "No verified live backend contract/environment",
+    "status": "BLOCKED",
+    "evidence": null
+  },
+  {
+    "id": "REG-T14",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Timeout giữ dữ liệu chưa xác nhận",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Timeout giữ dữ liệu chưa xác nhận",
+    "actual": "No verified live backend contract/environment",
+    "status": "BLOCKED",
+    "evidence": null
+  },
+  {
+    "id": "REG-T15",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Không ảnh hưởng vai trò ngoài scope",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Không ảnh hưởng vai trò ngoài scope",
+    "actual": "Not individually run",
+    "status": "NOT_RUN",
+    "evidence": null
+  },
+  {
+    "id": "REG-T16",
+    "preconditions": "Local PHP 8074 / Chrome / server-gated VT04 preview; no live count API",
+    "input": "Database Freeze và Git Safety",
+    "steps": "Run model.cjs / check.cjs for executed assertions. Otherwise execute the described case after backend contract is available.",
+    "expected": "Database Freeze và Git Safety",
+    "actual": "Not individually run",
+    "status": "NOT_RUN",
+    "evidence": null
+  }
+]

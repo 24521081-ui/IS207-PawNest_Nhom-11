@@ -1,0 +1,20 @@
+{
+  "database": {
+    "schema_name": "paw_nest",
+    "port": 64559,
+    "datadir": "C:\\Users\\anhhi\\AppData\\Local\\Temp\\PawNest-backend-live-s1n29r38\\isolated-mysql\\data\\"
+  },
+  "counts": {
+    "Dat_Lich": 31,
+    "Phong": 72,
+    "Nhat_Ky_Luu_Tru": 32,
+    "Nhan_Vien": 29
+  },
+  "confirmed_booking": {
+    "Ma_DL": "DLdeca00000000000001",
+    "Trang_Thai": "Đã Xác Nhận",
+    "Ma_NV_Duyet": "NV002",
+    "Ngay_Duyet": null
+  },
+  "care_api_entries": 1
+}

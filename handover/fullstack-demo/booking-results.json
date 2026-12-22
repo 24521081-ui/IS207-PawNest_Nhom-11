@@ -1,0 +1,867 @@
+{
+  "status": "PASS",
+  "scope": "Customer quote/deposit -> reception confirmation -> customer/manager readback. Future booking not checked in early.",
+  "id": "DL39ca19fd748bcc9ecf",
+  "staffStatus": "Đã Xác Nhận",
+  "managerStatus": "Đã Xác Nhận",
+  "customerStatus": "Đã Xác Nhận",
+  "log": [
+    {
+      "email": "kh01@pawnest.test",
+      "endpoint": "xac-thuc.php?action=dang-nhap",
+      "http": 200,
+      "message": "Đăng nhập thành công.",
+      "data": {
+        "Ma_TK": "TK_KH01",
+        "Email": "kh01@pawnest.test",
+        "Ho_Ten": "Minh Anh",
+        "SDT": "0900000001",
+        "Ma_VT": "VT01",
+        "Ten_VT": "Khách hàng",
+        "Ma_KH": "KH01",
+        "Ma_NV": null,
+        "Ma_CN": null
+      }
+    },
+    {
+      "email": "lt01@pawnest.test",
+      "endpoint": "xac-thuc.php?action=dang-nhap",
+      "http": 200,
+      "message": "Đăng nhập thành công.",
+      "data": {
+        "Ma_TK": "TK_LT01",
+        "Email": "lt01@pawnest.test",
+        "Ho_Ten": "Lễ tân Thảo Điền",
+        "SDT": null,
+        "Ma_VT": "VT02",
+        "Ten_VT": "Nhân viên lễ tân",
+        "Ma_KH": null,
+        "Ma_NV": "NV002",
+        "Ma_CN": "CN01"
+      }
+    },
+    {
+      "email": "ql01@pawnest.test",
+      "endpoint": "xac-thuc.php?action=dang-nhap",
+      "http": 200,
+      "message": "Đăng nhập thành công.",
+      "data": {
+        "Ma_TK": "TK_QL01",
+        "Email": "ql01@pawnest.test",
+        "Ho_Ten": "Quản lý Thảo Điền",
+        "SDT": null,
+        "Ma_VT": "VT05",
+        "Ten_VT": "Quản lý chi nhánh",
+        "Ma_KH": null,
+        "Ma_NV": "NV005",
+        "Ma_CN": "CN01"
+      }
+    },
+    {
+      "email": "kh01@pawnest.test",
+      "endpoint": "thu-cung.php?action=danh-sach",
+      "http": 200,
+      "message": "Đã tải danh sách thú cưng.",
+      "data": [
+        {
+          "Ma_TC": "TC21",
+          "Ten_TC": "Tôm",
+          "Loai": "Chó",
+          "Giong": "Poodle",
+          "Gioi_Tinh": null,
+          "Ngay_Sinh": null,
+          "Can_Nang_Kg": "5.05",
+          "Ghi_Chu_Suc_Khoe": null,
+          "Duong_Dan_Anh": null,
+          "Dang_Hoat_Dong": true
+        },
+        {
+          "Ma_TC": "TC11",
+          "Ten_TC": "Kem",
+          "Loai": "Chó",
+          "Giong": "Pomeranian",
+          "Gioi_Tinh": null,
+          "Ngay_Sinh": null,
+          "Can_Nang_Kg": "2.85",
+          "Ghi_Chu_Suc_Khoe": null,
+          "Duong_Dan_Anh": null,
+          "Dang_Hoat_Dong": true
+        },
+        {
+          "Ma_TC": "TC01",
+          "Ten_TC": "Bông",
+          "Loai": "Chó",
+          "Giong": "Poodle",
+          "Gioi_Tinh": null,
+          "Ngay_Sinh": null,
+          "Can_Nang_Kg": "3.25",
+          "Ghi_Chu_Suc_Khoe": null,
+          "Duong_Dan_Anh": null,
+          "Dang_Hoat_Dong": true
+        }
+      ]
+    },
+    {
+      "email": "kh01@pawnest.test",
+      "endpoint": "dat-lich.php?action=khoi-tao",
+      "http": 200,
+      "message": "Dữ liệu khởi tạo hợp lệ.",
+      "data": {
+        "Khach_Hang": {
+          "Ma_KH": "KH01"
+        },
+        "Thu_Cung": [
+          {
+            "Ma_TC": "TC21",
+            "Ten_TC": "Tôm",
+            "Loai": "Chó",
+            "Giong": "Poodle",
+            "Gioi_Tinh": null,
+            "Ngay_Sinh": null,
+            "Can_Nang_Kg": "5.05",
+            "Ghi_Chu_Suc_Khoe": null,
+            "Duong_Dan_Anh": null,
+            "Dang_Hoat_Dong": true
+          }
+        ],
+        "Hinh_Thuc": "spa",
+        "Chi_Nhanh": {
+          "Ma_CN": "CN01",
+          "Ten_CN": "PawNest Thảo Điền",
+          "Dia_Chi": "101 Đường Demo",
+          "Phuong_Xa": "An Khánh",
+          "Tinh_Thanh": "TP. Hồ Chí Minh",
+          "SDT": null,
+          "Email": null,
+          "Trang_Thai": "Hoạt Động"
+        }
+      }
+    },
+    {
+      "email": "kh01@pawnest.test",
+      "endpoint": "dich-vu.php?action=danh-sach-cong-khai&ma_cn=CN01",
+      "http": 200,
+      "message": "Lấy dữ liệu grooming thành công.",
+      "data": [
+        {
+          "Ma_DV": "DV05",
+          "Ma_DM_DV": "DMDV03",
+          "Ten_DM_DV": "Vệ sinh",
+          "Ten_DV": "Cắt móng",
+          "Gia_DV": "60000.00",
+          "Thoi_Luong_Phut": 20,
+          "Loai_TC_Tiep_Nhan": "Cả Hai",
+          "Mo_Ta": null
+        },
+        {
+          "Ma_DV": "DV02",
+          "Ma_DM_DV": "DMDV02",
+          "Ten_DM_DV": "Cắt tỉa",
+          "Ten_DV": "Cắt tỉa lông",
+          "Gia_DV": "350000.00",
+          "Thoi_Luong_Phut": 90,
+          "Loai_TC_Tiep_Nhan": "Cả Hai",
+          "Mo_Ta": null
+        },
+        {
+          "Ma_DV": "DV06",
+          "Ma_DM_DV": "DMDV02",
+          "Ten_DM_DV": "Cắt tỉa",
+          "Ten_DV": "Chải lông",
+          "Gia_DV": "120000.00",
+          "Thoi_Luong_Phut": 30,
+          "Loai_TC_Tiep_Nhan": "Cả Hai",
+          "Mo_Ta": null
+        },
+        {
+          "Ma_DV": "DV03",
+          "Ma_DM_DV": "DMDV01",
+          "Ten_DM_DV": "Tắm và spa",
+          "Ten_DV": "Spa toàn diện",
+          "Gia_DV": "450000.00",
+          "Thoi_Luong_Phut": 120,
+          "Loai_TC_Tiep_Nhan": "Cả Hai",
+          "Mo_Ta": null
+        },
+        {
+          "Ma_DV": "DV01",
+          "Ma_DM_DV": "DMDV01",
+          "Ten_DM_DV": "Tắm và spa",
+          "Ten_DV": "Tắm cơ bản",
+          "Gia_DV": "180000.00",
+          "Thoi_Luong_Phut": 60,
+          "Loai_TC_Tiep_Nhan": "Cả Hai",
+          "Mo_Ta": null
+        },
+        {
+          "Ma_DV": "DV04",
+          "Ma_DM_DV": "DMDV03",
+          "Ten_DM_DV": "Vệ sinh",
+          "Ten_DV": "Vệ sinh tai",
+          "Gia_DV": "70000.00",
+          "Thoi_Luong_Phut": 20,
+          "Loai_TC_Tiep_Nhan": "Cả Hai",
+          "Mo_Ta": null
+        }
+      ]
+    },
+    {
+      "email": "kh01@pawnest.test",
+      "endpoint": "dat-lich.php?action=de-xuat-grooming",
+      "http": 200,
+      "message": "Đã kiểm tra dịch vụ và phương án đặt lịch.",
+      "data": {
+        "Context": {
+          "Khach_Hang": {
+            "Ma_KH": "KH01"
+          },
+          "Thu_Cung": [
+            {
+              "Ma_TC": "TC21",
+              "Ten_TC": "Tôm",
+              "Loai": "Chó",
+              "Giong": "Poodle",
+              "Gioi_Tinh": null,
+              "Ngay_Sinh": null,
+              "Can_Nang_Kg": "5.05",
+              "Ghi_Chu_Suc_Khoe": null,
+              "Duong_Dan_Anh": null,
+              "Dang_Hoat_Dong": true
+            }
+          ],
+          "Hinh_Thuc": "spa",
+          "Chi_Nhanh": {
+            "Ma_CN": "CN01",
+            "Ten_CN": "PawNest Thảo Điền",
+            "Dia_Chi": "101 Đường Demo",
+            "Phuong_Xa": "An Khánh",
+            "Tinh_Thanh": "TP. Hồ Chí Minh",
+            "SDT": null,
+            "Email": null,
+            "Trang_Thai": "Hoạt Động"
+          }
+        },
+        "Thu_Cung": [
+          {
+            "Ma_TC": "TC21",
+            "Ten_TC": "Tôm",
+            "Dich_Vu": [
+              {
+                "Ma_DV": "DV05",
+                "Ten_DV": "Cắt móng",
+                "Gia_DV": "60000.00",
+                "Thoi_Luong_Phut": 20
+              }
+            ],
+            "Tong_Tien": "60000.00",
+            "Tong_Phut": 20
+          }
+        ],
+        "Tong_Tien": "60000.00",
+        "Tong_Phut_Cong_Viec": 20,
+        "Gio_Giao_Mong_Muon": "2026-12-22T09:00:00+07:00",
+        "Ket_Qua": "FEASIBLE",
+        "Ly_Do": "Có phương án theo công suất danh nghĩa; chưa giữ tài nguyên.",
+        "Lich_De_Xuat": [
+          {
+            "Ma_TC": "TC21",
+            "Bat_Dau": "2026-12-22T09:00:00+07:00",
+            "Ket_Thuc": "2026-12-22T09:20:00+07:00",
+            "Cho_Truoc_Phut": 0,
+            "Cho_Sau_Phut": 0,
+            "Tong_Cho_Phut": 0,
+            "Dich_Vu": [
+              {
+                "Ma_DV": "DV05",
+                "Bat_Dau": "2026-12-22T09:00:00+07:00",
+                "Ket_Thuc": "2026-12-22T09:20:00+07:00",
+                "Thoi_Luong_Phut": 20,
+                "Don_Gia_Khi_Dat": "60000.00"
+              }
+            ]
+          }
+        ],
+        "Gio_Giao_De_Xuat": "2026-12-22T09:00:00+07:00",
+        "Gio_Nhan_Du_Kien": "2026-12-22T09:20:00+07:00",
+        "Tong_Cho_Phut": 0,
+        "Thoi_Gian_Nhom_Phut": 20,
+        "So_Nut_Tim_Kiem": 1,
+        "Toi_Uu_Toan_Cuc": false,
+        "Da_Kiem_Suc_Chua_Khu_Cho": false,
+        "Phuong_An_Thay_The": null,
+        "Cong_Suat": {
+          "Nhan_Vien_Cham_Soc_Active": 4,
+          "Danh_Cho_Luu_Tru": 2,
+          "Cong_Suat_Danh_Nghia": 2,
+          "Da_Xac_Minh_Ca_Lam": false,
+          "Mo_Hinh": "DANH_NGHIA_TRONG_GIO_PHUC_VU",
+          "Da_Doc_Nguon": true,
+          "Ly_Do": "Dùng care active đúng chi nhánh trong giờ phục vụ theo chính sách B.2; không xác minh có mặt theo ca."
+        },
+        "Can_Doi_Soat_Lich": false,
+        "So_Chi_Tiet_Dang_Chiem": 3,
+        "Cho_Phep_Ghi": true,
+        "Gioi_Han": [
+          "Công suất danh nghĩa, không xác minh có mặt theo ca. Sức chứa khu chờ chưa được mô hình hóa.",
+          "Phương án thay thế chỉ tìm tối đa 7 ngày tiếp theo trong horizon, chưa tự đổi giờ giao.",
+          "Hồ sơ thú cưng hiển thị hiện hành; chống gửi trùng theo Ma_DL và phương án tạm, không bảo đảm replay khi mất căn cứ."
+        ],
+        "Chinh_Sach": {
+          "timezone": "Asia/Ho_Chi_Minh",
+          "iso_offset": "+07:00",
+          "gio_mo": "08:00",
+          "gio_dong": "20:00",
+          "buoc_giao_phut": 30,
+          "dat_truoc_phut": 60,
+          "dat_truoc_ngay": 30,
+          "nhan_vien_luu_tru": 2,
+          "max_nodes": 50000,
+          "max_body_bytes": 65536,
+          "max_pets": 200,
+          "max_lua_chon": 2000,
+          "so_ngay_tim_thay_the": 7
+        },
+        "Ma_DL": "DL39ca19fd748bcc9ecf",
+        "Dat_Coc": {
+          "Thu_Nghiem": true,
+          "Ty_Le_Minh_Hoa": 30,
+          "So_Tien": "18000.00",
+          "Thoi_Han_Giu_Giay": 300
+        }
+      }
+    },
+    {
+      "email": "kh01@pawnest.test",
+      "endpoint": "dat-lich.php?action=xac-nhan-dat-coc",
+      "http": 201,
+      "message": "Đã giữ chỗ 5 phút để đặt cọc thử nghiệm.",
+      "data": {
+        "Dat_Lich": {
+          "Ma_DL": "DL39ca19fd748bcc9ecf",
+          "Ma_KH": "KH01",
+          "Ma_CN": "CN01",
+          "Trang_Thai": "Chờ Duyệt",
+          "Ly_Do_Huy": null,
+          "Han_Thanh_Toan": "2026-12-21 16:08:23",
+          "Tong_Tien": "60000.00",
+          "Ngay_Tao": "2026-12-21 16:03:23",
+          "Ngay_Cap_Nhat": "2026-12-21 16:03:23",
+          "Tien_Coc_Yeu_Cau": "18000.00",
+          "Ngay_Duyet": null,
+          "Ma_Voucher": null,
+          "Giam_Gia": "0.00",
+          "Ten_CN": "PawNest Thảo Điền",
+          "Gio_Server": "2026-12-21 16:03:23",
+          "Giay_Con_Lai": 300
+        },
+        "Chi_Tiet": [
+          {
+            "Ma_CT_DV": "DV29912ca62090538ca6",
+            "Ma_TC": "TC21",
+            "Ma_DV": "DV05",
+            "Ten_DV": "Cắt móng",
+            "Bat_Dau_Du_Kien": "2026-12-22 09:00:00",
+            "Ket_Thuc_Du_Kien": "2026-12-22 09:20:00",
+            "Don_Gia_Khi_Dat": "60000.00",
+            "Trang_Thai": "Đã Giữ Chỗ",
+            "Thoi_Luong_Phut": 20,
+            "Ten_TC": "Tôm",
+            "Loai": "Chó",
+            "Can_Nang_Kg": "5.05"
+          }
+        ],
+        "Gio_Giao": "2026-12-22 09:00:00",
+        "Gio_Nhan": "2026-12-22 09:20:00",
+        "Thanh_Toan": [
+          {
+            "Ma_TT": "TT5c0b24ecde9ff4380b",
+            "Ma_DL": "DL39ca19fd748bcc9ecf",
+            "So_Tien": "18000.00",
+            "Trang_Thai": "Chờ Xác Nhận",
+            "Thoi_Diem_TT": null,
+            "Cong_Thanh_Toan": "PAWNEST_DEMO",
+            "Ma_Tham_Chieu_GD": null
+          }
+        ],
+        "Trang_Thai_Giu": "DANG_GIU",
+        "Da_Thanh_Toan": "0.00",
+        "Con_Lai": "60000.00",
+        "Thu_Nghiem": true,
+        "Da_Tao": true,
+        "Lap_Lai": false
+      }
+    },
+    {
+      "email": "kh01@pawnest.test",
+      "endpoint": "dat-lich.php?action=mo-phong-dat-coc",
+      "http": 200,
+      "message": "Đã kiểm tra catalog chi nhánh.",
+      "data": {
+        "Dat_Lich": {
+          "Ma_DL": "DL39ca19fd748bcc9ecf",
+          "Ma_KH": "KH01",
+          "Ma_CN": "CN01",
+          "Trang_Thai": "Chờ Duyệt",
+          "Ly_Do_Huy": null,
+          "Han_Thanh_Toan": "2026-12-21 16:08:23",
+          "Tong_Tien": "60000.00",
+          "Ngay_Tao": "2026-12-21 16:03:23",
+          "Ngay_Cap_Nhat": "2026-12-21 16:03:23",
+          "Tien_Coc_Yeu_Cau": "18000.00",
+          "Ngay_Duyet": null,
+          "Ma_Voucher": null,
+          "Giam_Gia": "0.00",
+          "Ten_CN": "PawNest Thảo Điền",
+          "Gio_Server": "2026-12-21 16:03:23",
+          "Giay_Con_Lai": 300
+        },
+        "Chi_Tiet": [
+          {
+            "Ma_CT_DV": "DV29912ca62090538ca6",
+            "Ma_TC": "TC21",
+            "Ma_DV": "DV05",
+            "Ten_DV": "Cắt móng",
+            "Bat_Dau_Du_Kien": "2026-12-22 09:00:00",
+            "Ket_Thuc_Du_Kien": "2026-12-22 09:20:00",
+            "Don_Gia_Khi_Dat": "60000.00",
+            "Trang_Thai": "Đã Giữ Chỗ",
+            "Thoi_Luong_Phut": 20,
+            "Ten_TC": "Tôm",
+            "Loai": "Chó",
+            "Can_Nang_Kg": "5.05"
+          }
+        ],
+        "Gio_Giao": "2026-12-22 09:00:00",
+        "Gio_Nhan": "2026-12-22 09:20:00",
+        "Thanh_Toan": [
+          {
+            "Ma_TT": "TT5c0b24ecde9ff4380b",
+            "Ma_DL": "DL39ca19fd748bcc9ecf",
+            "So_Tien": "18000.00",
+            "Trang_Thai": "Thành Công",
+            "Thoi_Diem_TT": "2026-12-21 16:03:23",
+            "Cong_Thanh_Toan": "PAWNEST_DEMO",
+            "Ma_Tham_Chieu_GD": "DEMO-TT5c0b24ecde9ff4380b"
+          }
+        ],
+        "Trang_Thai_Giu": "DA_DAT_COC",
+        "Da_Thanh_Toan": "18000.00",
+        "Con_Lai": "42000.00",
+        "Thu_Nghiem": true
+      }
+    },
+    {
+      "email": "lt01@pawnest.test",
+      "endpoint": "dich-vu-dat-lich.php?action=xac-nhan-lich",
+      "http": 200,
+      "message": "Đã cập nhật dữ liệu dịch vụ.",
+      "data": {
+        "Dat_Lich": {
+          "Ma_DL": "DL39ca19fd748bcc9ecf",
+          "Ma_KH": "KH01",
+          "Ma_CN": "CN01",
+          "Trang_Thai": "Đã Xác Nhận",
+          "Ghi_Chu": "Demo fullstack from customer UI contract",
+          "Ly_Do_Huy": null,
+          "Ma_NV_Duyet": "NV002",
+          "Han_Thanh_Toan": "2026-12-21 16:08:23",
+          "Tong_Tien": "60000.00",
+          "Ngay_Tao": "2026-12-21 16:03:23",
+          "Ngay_Cap_Nhat": "2026-12-21 16:03:23",
+          "Tien_Coc_Yeu_Cau": "18000.00",
+          "Ngay_Duyet": null,
+          "Ma_Voucher": null,
+          "Giam_Gia": "0.00",
+          "Ten_CN": "PawNest Thảo Điền"
+        },
+        "Chi_Tiet": [
+          {
+            "Ma_CT_DV": "DV29912ca62090538ca6",
+            "Ma_TC": "TC21",
+            "Ma_DV": "DV05",
+            "Ten_DV": "Cắt móng",
+            "Bat_Dau_Du_Kien": "2026-12-22 09:00:00",
+            "Ket_Thuc_Du_Kien": "2026-12-22 09:20:00",
+            "Don_Gia_Khi_Dat": "60000.00",
+            "Trang_Thai": "Đã Giữ Chỗ",
+            "Thoi_Luong_Phut": 20,
+            "Ten_TC": "Tôm",
+            "Loai": "Chó",
+            "Can_Nang_Kg": "5.05"
+          }
+        ],
+        "Gio_Giao": null,
+        "Gio_Nhan": null,
+        "Phong": [],
+        "Phan_Cong": [],
+        "Nhat_Ky": [],
+        "Phu_Thu": [],
+        "Hoa_Don": null,
+        "Trang_Thai_Giu": "DA_DAT_COC",
+        "Gio_Server": "2026-12-21 16:03:23",
+        "Giay_Con_Lai": 300,
+        "Thanh_Toan": [
+          {
+            "Ma_TT": "TT5c0b24ecde9ff4380b",
+            "Loai_GD": "Đặt Cọc",
+            "Phuong_Thuc_TT": "Trực Tuyến",
+            "So_Tien": "18000.00",
+            "Trang_Thai": "Thành Công",
+            "Cong_Thanh_Toan": "PAWNEST_DEMO",
+            "Thoi_Diem_TT": "2026-12-21 16:03:23",
+            "Ngay_Tao": "2026-12-21 16:03:23"
+          }
+        ],
+        "Chi_Phi": {
+          "Truoc_Giam": "60000.00",
+          "Giam_Gia": "0.00",
+          "Phu_Thu": "0.00",
+          "Sau_Giam": "60000.00",
+          "Da_Thanh_Toan": "18000.00",
+          "Con_Lai": "42000.00"
+        },
+        "Phan_Cong_Luu_Tru": [],
+        "Ho_So_Thu_Cung": [
+          {
+            "Ma_TC": "TC21",
+            "Ten_TC": "Tôm",
+            "Loai": "Chó",
+            "Giong": "Poodle",
+            "Can_Nang_Kg": "5.05",
+            "Ghi_Chu_Suc_Khoe": null
+          }
+        ]
+      }
+    },
+    {
+      "email": "lt01@pawnest.test",
+      "endpoint": "dich-vu-dat-lich.php?action=chi-tiet&id=DL39ca19fd748bcc9ecf",
+      "http": 200,
+      "message": "Đã cập nhật dữ liệu dịch vụ.",
+      "data": {
+        "Dat_Lich": {
+          "Ma_DL": "DL39ca19fd748bcc9ecf",
+          "Ma_KH": "KH01",
+          "Ma_CN": "CN01",
+          "Trang_Thai": "Đã Xác Nhận",
+          "Ghi_Chu": "Demo fullstack from customer UI contract",
+          "Ly_Do_Huy": null,
+          "Ma_NV_Duyet": "NV002",
+          "Han_Thanh_Toan": "2026-12-21 16:08:23",
+          "Tong_Tien": "60000.00",
+          "Ngay_Tao": "2026-12-21 16:03:23",
+          "Ngay_Cap_Nhat": "2026-12-21 16:03:23",
+          "Tien_Coc_Yeu_Cau": "18000.00",
+          "Ngay_Duyet": null,
+          "Ma_Voucher": null,
+          "Giam_Gia": "0.00",
+          "Ten_CN": "PawNest Thảo Điền"
+        },
+        "Chi_Tiet": [
+          {
+            "Ma_CT_DV": "DV29912ca62090538ca6",
+            "Ma_TC": "TC21",
+            "Ma_DV": "DV05",
+            "Ten_DV": "Cắt móng",
+            "Bat_Dau_Du_Kien": "2026-12-22 09:00:00",
+            "Ket_Thuc_Du_Kien": "2026-12-22 09:20:00",
+            "Don_Gia_Khi_Dat": "60000.00",
+            "Trang_Thai": "Đã Giữ Chỗ",
+            "Thoi_Luong_Phut": 20,
+            "Ten_TC": "Tôm",
+            "Loai": "Chó",
+            "Can_Nang_Kg": "5.05"
+          }
+        ],
+        "Gio_Giao": null,
+        "Gio_Nhan": null,
+        "Phong": [],
+        "Phan_Cong": [],
+        "Nhat_Ky": [],
+        "Phu_Thu": [],
+        "Hoa_Don": null,
+        "Trang_Thai_Giu": "DA_DAT_COC",
+        "Gio_Server": "2026-12-21 16:03:23",
+        "Giay_Con_Lai": 300,
+        "Thanh_Toan": [
+          {
+            "Ma_TT": "TT5c0b24ecde9ff4380b",
+            "Loai_GD": "Đặt Cọc",
+            "Phuong_Thuc_TT": "Trực Tuyến",
+            "So_Tien": "18000.00",
+            "Trang_Thai": "Thành Công",
+            "Cong_Thanh_Toan": "PAWNEST_DEMO",
+            "Thoi_Diem_TT": "2026-12-21 16:03:23",
+            "Ngay_Tao": "2026-12-21 16:03:23"
+          }
+        ],
+        "Chi_Phi": {
+          "Truoc_Giam": "60000.00",
+          "Giam_Gia": "0.00",
+          "Phu_Thu": "0.00",
+          "Sau_Giam": "60000.00",
+          "Da_Thanh_Toan": "18000.00",
+          "Con_Lai": "42000.00"
+        },
+        "Phan_Cong_Luu_Tru": [],
+        "Ho_So_Thu_Cung": [
+          {
+            "Ma_TC": "TC21",
+            "Ten_TC": "Tôm",
+            "Loai": "Chó",
+            "Giong": "Poodle",
+            "Can_Nang_Kg": "5.05",
+            "Ghi_Chu_Suc_Khoe": null
+          }
+        ]
+      }
+    },
+    {
+      "email": "ql01@pawnest.test",
+      "endpoint": "dich-vu-dat-lich.php?action=chi-tiet&id=DL39ca19fd748bcc9ecf",
+      "http": 200,
+      "message": "Đã cập nhật dữ liệu dịch vụ.",
+      "data": {
+        "Dat_Lich": {
+          "Ma_DL": "DL39ca19fd748bcc9ecf",
+          "Ma_KH": "KH01",
+          "Ma_CN": "CN01",
+          "Trang_Thai": "Đã Xác Nhận",
+          "Ghi_Chu": "Demo fullstack from customer UI contract",
+          "Ly_Do_Huy": null,
+          "Ma_NV_Duyet": "NV002",
+          "Han_Thanh_Toan": "2026-12-21 16:08:23",
+          "Tong_Tien": "60000.00",
+          "Ngay_Tao": "2026-12-21 16:03:23",
+          "Ngay_Cap_Nhat": "2026-12-21 16:03:23",
+          "Tien_Coc_Yeu_Cau": "18000.00",
+          "Ngay_Duyet": null,
+          "Ma_Voucher": null,
+          "Giam_Gia": "0.00",
+          "Ten_CN": "PawNest Thảo Điền"
+        },
+        "Chi_Tiet": [
+          {
+            "Ma_CT_DV": "DV29912ca62090538ca6",
+            "Ma_TC": "TC21",
+            "Ma_DV": "DV05",
+            "Ten_DV": "Cắt móng",
+            "Bat_Dau_Du_Kien": "2026-12-22 09:00:00",
+            "Ket_Thuc_Du_Kien": "2026-12-22 09:20:00",
+            "Don_Gia_Khi_Dat": "60000.00",
+            "Trang_Thai": "Đã Giữ Chỗ",
+            "Thoi_Luong_Phut": 20,
+            "Ten_TC": "Tôm",
+            "Loai": "Chó",
+            "Can_Nang_Kg": "5.05"
+          }
+        ],
+        "Gio_Giao": null,
+        "Gio_Nhan": null,
+        "Phong": [],
+        "Phan_Cong": [],
+        "Nhat_Ky": [],
+        "Phu_Thu": [],
+        "Hoa_Don": null,
+        "Trang_Thai_Giu": "DA_DAT_COC",
+        "Gio_Server": "2026-12-21 16:03:23",
+        "Giay_Con_Lai": 300,
+        "Thanh_Toan": [
+          {
+            "Ma_TT": "TT5c0b24ecde9ff4380b",
+            "Loai_GD": "Đặt Cọc",
+            "Phuong_Thuc_TT": "Trực Tuyến",
+            "So_Tien": "18000.00",
+            "Trang_Thai": "Thành Công",
+            "Cong_Thanh_Toan": "PAWNEST_DEMO",
+            "Thoi_Diem_TT": "2026-12-21 16:03:23",
+            "Ngay_Tao": "2026-12-21 16:03:23"
+          }
+        ],
+        "Chi_Phi": {
+          "Truoc_Giam": "60000.00",
+          "Giam_Gia": "0.00",
+          "Phu_Thu": "0.00",
+          "Sau_Giam": "60000.00",
+          "Da_Thanh_Toan": "18000.00",
+          "Con_Lai": "42000.00"
+        },
+        "Phan_Cong_Luu_Tru": [],
+        "Ho_So_Thu_Cung": [
+          {
+            "Ma_TC": "TC21",
+            "Ten_TC": "Tôm",
+            "Loai": "Chó",
+            "Giong": "Poodle",
+            "Can_Nang_Kg": "5.05",
+            "Ghi_Chu_Suc_Khoe": null
+          }
+        ]
+      }
+    },
+    {
+      "email": "kh01@pawnest.test",
+      "endpoint": "dich-vu-dat-lich.php?action=chi-tiet&id=DL39ca19fd748bcc9ecf",
+      "http": 200,
+      "message": "Đã cập nhật dữ liệu dịch vụ.",
+      "data": {
+        "Dat_Lich": {
+          "Ma_DL": "DL39ca19fd748bcc9ecf",
+          "Ma_CN": "CN01",
+          "Trang_Thai": "Đã Xác Nhận",
+          "Ghi_Chu": "Demo fullstack from customer UI contract",
+          "Han_Thanh_Toan": "2026-12-21 16:08:23",
+          "Tong_Tien": "60000.00",
+          "Ngay_Tao": "2026-12-21 16:03:23",
+          "Tien_Coc_Yeu_Cau": "18000.00",
+          "Ma_Voucher": null,
+          "Giam_Gia": "0.00",
+          "Ten_CN": "PawNest Thảo Điền",
+          "Da_Phan_Cong": false
+        },
+        "Chi_Tiet": [
+          {
+            "Ma_CT_DV": "DV29912ca62090538ca6",
+            "Ma_TC": "TC21",
+            "Ma_DV": "DV05",
+            "Ten_DV": "Cắt móng",
+            "Bat_Dau_Du_Kien": "2026-12-22 09:00:00",
+            "Ket_Thuc_Du_Kien": "2026-12-22 09:20:00",
+            "Don_Gia_Khi_Dat": "60000.00",
+            "Trang_Thai": "Đã Giữ Chỗ",
+            "Thoi_Luong_Phut": 20,
+            "Ten_TC": "Tôm",
+            "Loai": "Chó",
+            "Can_Nang_Kg": "5.05"
+          }
+        ],
+        "Gio_Giao": null,
+        "Gio_Nhan": null,
+        "Phong": [],
+        "Phan_Cong": [],
+        "Nhat_Ky": [],
+        "Phu_Thu": [],
+        "Hoa_Don": null,
+        "Trang_Thai_Giu": "DA_DAT_COC",
+        "Gio_Server": "2026-12-21 16:03:23",
+        "Giay_Con_Lai": 300,
+        "Thanh_Toan": [
+          {
+            "Ma_TT": "TT5c0b24ecde9ff4380b",
+            "Loai_GD": "Đặt Cọc",
+            "Phuong_Thuc_TT": "Trực Tuyến",
+            "So_Tien": "18000.00",
+            "Trang_Thai": "Thành Công",
+            "Cong_Thanh_Toan": "PAWNEST_DEMO",
+            "Thoi_Diem_TT": "2026-12-21 16:03:23",
+            "Ngay_Tao": "2026-12-21 16:03:23"
+          }
+        ],
+        "Chi_Phi": {
+          "Truoc_Giam": "60000.00",
+          "Giam_Gia": "0.00",
+          "Phu_Thu": "0.00",
+          "Sau_Giam": "60000.00",
+          "Da_Thanh_Toan": "18000.00",
+          "Con_Lai": "42000.00"
+        }
+      }
+    },
+    {
+      "email": "lt01@pawnest.test",
+      "endpoint": "dich-vu-dat-lich.php?action=nhan-vien&ma_dl=DL39ca19fd748bcc9ecf",
+      "http": 200,
+      "message": "Đã cập nhật dữ liệu dịch vụ.",
+      "data": [
+        {
+          "Ma_NV": "NVdemoCS013",
+          "Ho_Ten": "Care demo CN01 3",
+          "Viec_Hom_Nay": 0,
+          "Grooming_Mo": 0,
+          "Phong_Mo": 0,
+          "So_Thu": 0,
+          "Trung_Gio": [],
+          "Cong_Suat_Grooming": 2
+        },
+        {
+          "Ma_NV": "NVdemoCS014",
+          "Ho_Ten": "Care demo CN01 4",
+          "Viec_Hom_Nay": 0,
+          "Grooming_Mo": 0,
+          "Phong_Mo": 0,
+          "So_Thu": 0,
+          "Trung_Gio": [],
+          "Cong_Suat_Grooming": 2
+        },
+        {
+          "Ma_NV": "NVdemoCS01",
+          "Ho_Ten": "Chăm sóc demo CN01 2",
+          "Viec_Hom_Nay": 0,
+          "Grooming_Mo": 0,
+          "Phong_Mo": 0,
+          "So_Thu": 0,
+          "Trung_Gio": [],
+          "Cong_Suat_Grooming": 2
+        },
+        {
+          "Ma_NV": "NV003",
+          "Ho_Ten": "Chăm sóc Thảo Điền",
+          "Viec_Hom_Nay": 1,
+          "Grooming_Mo": 1,
+          "Phong_Mo": 1,
+          "So_Thu": 2,
+          "Trung_Gio": [
+            "DV29912ca62090538ca6"
+          ],
+          "Cong_Suat_Grooming": 2
+        }
+      ]
+    },
+    {
+      "assignmentCandidates": [
+        {
+          "Ma_NV": "NVdemoCS013",
+          "Ho_Ten": "Care demo CN01 3",
+          "Viec_Hom_Nay": 0,
+          "Grooming_Mo": 0,
+          "Phong_Mo": 0,
+          "So_Thu": 0,
+          "Trung_Gio": [],
+          "Cong_Suat_Grooming": 2
+        },
+        {
+          "Ma_NV": "NVdemoCS014",
+          "Ho_Ten": "Care demo CN01 4",
+          "Viec_Hom_Nay": 0,
+          "Grooming_Mo": 0,
+          "Phong_Mo": 0,
+          "So_Thu": 0,
+          "Trung_Gio": [],
+          "Cong_Suat_Grooming": 2
+        },
+        {
+          "Ma_NV": "NVdemoCS01",
+          "Ho_Ten": "Chăm sóc demo CN01 2",
+          "Viec_Hom_Nay": 0,
+          "Grooming_Mo": 0,
+          "Phong_Mo": 0,
+          "So_Thu": 0,
+          "Trung_Gio": [],
+          "Cong_Suat_Grooming": 2
+        },
+        {
+          "Ma_NV": "NV003",
+          "Ho_Ten": "Chăm sóc Thảo Điền",
+          "Viec_Hom_Nay": 1,
+          "Grooming_Mo": 1,
+          "Phong_Mo": 1,
+          "So_Thu": 2,
+          "Trung_Gio": [
+            "DV29912ca62090538ca6"
+          ],
+          "Cong_Suat_Grooming": 2
+        }
+      ]
+    }
+  ]
+}

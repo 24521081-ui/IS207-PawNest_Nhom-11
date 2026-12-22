@@ -53,7 +53,7 @@
 @media(min-width:901px) {
     .staff-ops-theme .staff-sidebar { position: sticky; top: 0; align-self: flex-start; }
 }
-.staff-body.staff-ops-theme :is(.staff-sidebar,.staff-topbar,.staff-footer) {
+.staff-body.staff-ops-theme :is(.staff-sidebar,.staff-topbar) {
     background: var(--ops-card);
     border-color: var(--ops-line);
     box-shadow: none;
@@ -74,18 +74,16 @@
 .staff-body.staff-ops-theme .staff-back-link { display: flex; align-items: center; gap: 8px; padding: 8px; margin-top: 4px; border-radius: 8px; font-size: 12px; color: var(--ops-dark); }
 .staff-body.staff-ops-theme .staff-shell.is-collapsed .staff-back-link { display: none; }
 .staff-ops-theme .staff-topbar { min-height: 64px; padding: 7px 24px; gap: 12px; }
-.staff-body.staff-ops-theme .staff-eyebrow { font-size: 10px; }
 .staff-ops-theme .staff-heading h1 { margin: 2px 0 0; font-size: 18px; }
 .staff-body.staff-ops-theme .staff-content { background: var(--ops-bg); padding: 24px; }
-.staff-ops-theme .staff-footer { padding: 14px 24px; }
 .staff-body.staff-ops-theme :is(.staff-sidebar-note,.staff-branch,.staff-payment-note,.staff-branch-summary,.admin-form-help,.admin-hero,.admin-preview-banner,.staff-demo-notice,.admin-demo-banner) {
     background: var(--ops-bg-soft); color: var(--ops-dark); border-color: var(--ops-line); border-radius: 12px;
 }
 .staff-ops-theme .staff-branch { padding: 6px 12px; }
-.staff-body.staff-ops-theme :is(.staff-brand small,.staff-role-card small,.staff-nav-caption,.staff-sidebar-note span,.staff-sidebar-note strong,.staff-account-info small,.staff-eyebrow,.staff-footer,.staff-demo-label,.staff-table td small,.staff-page-heading p,.admin-page-heading p,.admin-list-footer,.admin-profile-field small,.admin-panel-subtitle,.admin-form-help,.admin-empty p,.staff-help-text,.staff-demo-notice p,.admin-demo-banner span,.admin-room-card p,.admin-draft-note) { color: var(--ops-muted); }
+.staff-body.staff-ops-theme :is(.staff-brand small,.staff-role-card small,.staff-nav-caption,.staff-sidebar-note span,.staff-sidebar-note strong,.staff-account-info small,.staff-demo-label,.staff-table td small,.admin-list-footer,.admin-profile-field small,.admin-panel-subtitle,.admin-form-help,.admin-empty p,.staff-help-text,.staff-demo-notice p,.admin-demo-banner span,.admin-room-card p,.admin-draft-note) { color: var(--ops-muted); }
 .staff-body.staff-ops-theme .admin-form-help { color: var(--ops-muted) !important; }
 .staff-body.staff-ops-theme :is(h1,h2,h3,.admin-profile-field strong,.admin-form label,.admin-table .primary-cell,.staff-stat-card>strong) { color: var(--ops-text); font-family: inherit; }
-.staff-body.staff-ops-theme :is(.staff-page-heading,.admin-page-heading) h2 { font: 700 clamp(22px,2vw,28px)/1.3 'Be Vietnam Pro',Arial,sans-serif; letter-spacing: -.5px; }
+.staff-body.staff-ops-theme .staff-page-heading h2 { font: 700 clamp(22px,2vw,28px)/1.3 'Be Vietnam Pro',Arial,sans-serif; letter-spacing: -.5px; }
 .staff-body.staff-ops-theme :is(.staff-section-kicker,.admin-kicker,.staff-table-link,.staff-text-link,.admin-hero-tag,.staff-quick-links b) { color: var(--ops-dark); }
 .staff-body.staff-ops-theme :is(.staff-table-link,.staff-text-link) { font-size: 13px; }
 .staff-body.staff-ops-theme :is(.admin-room-card,.staff-card,.staff-stat-card,.admin-stat,.admin-panel,.admin-profile-field,.staff-pos-product,.staff-pet-card,.modal-box) {
@@ -135,7 +133,7 @@
 .staff-ops-theme :is(.staff-pos-product,.staff-pos-cart-row) { flex-wrap: wrap; overflow-wrap: anywhere; }
 .staff-body.staff-ops-theme .staff-qty-control button { width: 32px; height: 32px; border-radius: 8px; }
 @media(max-width:640px) {
-    .staff-body.staff-ops-theme :is(.staff-topbar,.staff-footer,.staff-content) { padding-inline: 14px; }
+    .staff-body.staff-ops-theme :is(.staff-topbar,.staff-content) { padding-inline: 14px; }
     .staff-body.staff-ops-theme .staff-content { padding-block: 16px; }
     .staff-body.staff-ops-theme .staff-heading h1 { font-size: 16px; }
     .staff-ops-theme .staff-filter-form { grid-template-columns: minmax(0,1fr); }
@@ -240,11 +238,6 @@
 .staff-ops-theme .admin-row-actions{min-width:0}
 
 @media(max-width:540px){.staff-body.staff-ops-theme .admin-doc-line{grid-template-columns:minmax(0,1fr)}}
-@media print {
- .staff-ops-theme:has(.staff-receipt) :is(.staff-shell,button,#toast){display:none!important}
- .staff-ops-theme:has(.staff-receipt) :is(.modal-backdrop,.modal-box){position:static;overflow:visible;max-height:none;box-shadow:none}
-}
-
 .staff-ops-theme .staff-billing-form,.staff-ops-theme .staff-fee{display:grid;gap:12px;margin-block:14px;overflow-wrap:anywhere}
 .staff-ops-theme .staff-billing-form label{display:grid;gap:6px}
 .staff-ops-theme .staff-billing-form :is(input,select,textarea){padding:10px;border-radius:8px;border:1px solid var(--ops-line);width:100%;min-width:0}

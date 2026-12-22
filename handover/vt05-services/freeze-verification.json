@@ -1,0 +1,7 @@
+{
+  "changed_existing": [
+    "app/Views/layouts/KhungVanHanh.php"
+  ],
+  "unchanged": 226,
+  "database_unchanged": true
+}

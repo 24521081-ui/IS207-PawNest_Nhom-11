@@ -1,0 +1,10 @@
+{
+  "passed": 5,
+  "results": [
+    "Vietnam DATETIME offset is explicit; malformed/null dates are not coerced",
+    "Scheduled arrival never implies actual reception; mixed service type survives mapping",
+    "Physical state uses the verified active stay; diary is scoped to the room detail",
+    "Two actual visits by the same pet retain their distinct stay identities",
+    "Maintenance never counts as ready"
+  ]
+}

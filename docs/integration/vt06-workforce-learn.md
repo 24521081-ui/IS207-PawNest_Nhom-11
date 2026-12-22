@@ -1,0 +1,18 @@
+# VT06 Nhân sự V1.3 — Glacier Motion Learn
+
+22/12/2026, `fe/my@acc3085` + local task changes. [Audit](../../handover/vt06-workforce/AUDIT.md), [API](vt06-workforce-api.md), [report](../../handover/vt06-workforce/REPORT.md), [checkpoint](../../handover/vt06-workforce/VT06_NhanSu_V1.3_Checkpoint.md).
+
+1. Chốt trước phạm vi active/left/account-lock/assigned/VT06 và contact ACL. Minh đã chốt trong phiên: active assigned VT02–05 cho KPI, không loại account Khóa; directory cả hai employment states, contacts đầy đủ cho VT06. Không suy policy từ demo 60 người.
+2. Nhan_Vien.Ma_TK UNIQUE và Tai_Khoan.Ma_VT đơn cho phép snapshot một role/một branch; COUNT DISTINCT Ma_NV ngăn nhân bản. Chưa có lịch sử chuyển nhánh hoặc reporting-line FK; không tạo direct manager, hiệu suất, ca hay tăng trưởng nhân sự.
+3. API/model không lấy toàn bộ PII về browser. Overview chỉ aggregates và identity quản lý nhánh; directory paged không contacts; profile lấy phone/email theo ID sau VT06 guard. Không trả salary/CCCD/hash/account ID. Preview không có quyền gọi API.
+4. Multi-query aggregate phải cùng read snapshot. Model owns read-only REPEATABLE READ transaction, rollback khi lỗi. Không coi count(*) directory (cả inactive/unassigned) tương đương tổng KPI active assigned.
+5. Không lọc `Tai_Khoan.Trang_Thai` trong query thống kê nếu policy nói vẫn tính account Khóa. Trạng thái hiển thị lấy Nhan_Vien nguyên enum, không thay bằng active account hoặc đang trong ca.
+6. P.api chung chưa hỗ trợ AbortSignal: debounce search + request sequence per overview/directory/detail. Invalidate sequence ngay khi input đổi, trước debounce; response cũ không được render hay cache profile.
+7. Một state role selection điều khiển dropdown/donut/bars/signatures. Hover state khác selected state; không lọc số liệu bảng/KPI. Dataset `data-role` ở root chỉ để CSS; delegated handler phải giới hạn button/segment để không bắt mọi click thành chọn role.
+8. Bar interpolation phải tiếp tục từ trạng thái hiện tại, cancel frame cũ, clamp progress cả đầu 0 và cuối 1. rAF timestamp có thể sớm hơn performance.now() ghi start; thiếu clamp dưới 0 có thể tạo height âm. Test console phát hiện và đã sửa.
+9. Row reorder dùng FLIP 300ms, chart order không đổi; rebuild table phải giữ focus sort/row. Panel overlay/inert/aria-hidden + Escape/close/toggle; restore theo ID khi opener row bị thay thế. Resize có thể xảy ra trong screenshot/browser nên không dựa vào node cũ còn sống.
+10. Reuse VT06 CSS material/shell và body fixed tooltip; workforce override kính trắng .25/blur7/radius19, panel .83/blur18. Không opacity trên cả tooltip, không tint, không overlay tối. Tooltip content chỉ đổi khi target đổi; transform theo pointer rAF, clamped viewport; không request API khi hover.
+11. Signature 8px là cơ cấu với segment lengths bất biến; chọn role chỉ đổi opacity. Donut segment dịch 6.5px theo midpoint, không đổi tỷ trọng hoặc xoay cả hình. Zero có empty signature/ring outline, không fake segment hoặc NaN.
+12. Shared control selector có :is chứa class làm specificity tăng; search input phải override padding-left đủ để icon không đè chữ. Tất cả controls 36px; fixed dropdown166 để đủ Quản lý chi nhánh, không co khi chọn ngắn.
+13. Overview 1280×720 cần compact spacing + bounded branch paging, không cắt dữ liệu. Directory 6/7 rows theo chiều cao, branches nhiều có local chart scroll; không root overflow. Dùng test scrollWidth/scrollHeight và ảnh thực, không suy từ CSS.
+14. PDO trace double chỉ kiểm SQL boundaries/bind/projection, không chứng minh MySQL collation/plan/ACL. Playwright response-intercept fixture kiểm UI, không phải dữ liệu live. DB probe hiện PDOException: live integration **IMPLEMENTED_NOT_VERIFIED**; không tự sửa cấu hình/DB/service để tuyên bố đã nghiệm thu.

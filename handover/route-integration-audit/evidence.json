@@ -1,0 +1,4040 @@
+{
+  "scope": "Local refs and registered worktrees on 2026-12-22; no fetch or checkout.",
+  "head": {
+    "exit": 0,
+    "output": "acc30858afeb4c64d0457dd70137ee43ee288e88",
+    "error": ""
+  },
+  "branch": {
+    "exit": 0,
+    "output": "fe/my",
+    "error": ""
+  },
+  "worktrees": {
+    "exit": 0,
+    "output": "worktree C:/Users/anhhi/Documents/GitHub/PawNest-Integration\nHEAD acc30858afeb4c64d0457dd70137ee43ee288e88\nbranch refs/heads/fe/my\n\nworktree C:/Users/anhhi/AppData/Local/Temp/PawNest-fe-merge-14\nHEAD d5ee56db67919e5ebd708d673660d8931ade832d\nbranch refs/heads/fe/merge",
+    "error": ""
+  },
+  "references": {
+    "fe/my": {
+      "head": "acc30858afeb4c64d0457dd70137ee43ee288e88",
+      "candidate_paths": [],
+      "stock_supplier_text": {
+        "exit": 1,
+        "output": "",
+        "error": ""
+      }
+    },
+    "feature/my-vt02-vt06": {
+      "head": "7b16000ce0ca58a6cb795c91fee60ad162cab72d",
+      "candidate_paths": [],
+      "stock_supplier_text": {
+        "exit": 1,
+        "output": "",
+        "error": ""
+      }
+    },
+    "fe/merge": {
+      "head": "d5ee56db67919e5ebd708d673660d8931ade832d",
+      "candidate_paths": [],
+      "stock_supplier_text": {
+        "exit": 1,
+        "output": "",
+        "error": ""
+      }
+    }
+  },
+  "history": {
+    "goods_documents": {
+      "exit": 0,
+      "output": "",
+      "error": ""
+    },
+    "supplier_screen": {
+      "exit": 0,
+      "output": "",
+      "error": ""
+    },
+    "stock_screen": {
+      "exit": 0,
+      "output": "",
+      "error": ""
+    },
+    "ui_layout": {
+      "exit": 0,
+      "output": "d7b49ba Ghep role khach hang cua Dinh va van hanh cua My\ne70b403 feat(fe): update PawNest staff operations and management UI\n321f8b9 Merge remote-tracking branch 'origin/BE/minhforFE' into merge/test\n830175d feat(frontend): integrate PawNest routes and SSR\n5874f00 ae fe test phát hiện lỗi báo tui\n484a858 Chỉnh sửa tích hợp fe + be và 1 số file về tiếng việt\nd036c17 Merge fe/my into fe/merge: integrate VT02-VT06 with fe/dinh storefront and VT01\nacc3085 feat: complete PawNest staff and management roles VT02-VT06\n534134d Bàn giao frontend PawNest mốc 13/12\n7a722ed Bo sung toan bo suon do an PawNest",
+      "error": ""
+    },
+    "all_ui_paths": {
+      "exit": 0,
+      "output": "",
+      "error": ""
+    }
+  },
+  "render": [
+    {
+      "query": {
+        "trang": "le-tan-tong-quan",
+        "previewRole": "VT02"
+      },
+      "exit": 0,
+      "stderr": "",
+      "http": false,
+      "resolved": "le-tan-tong-quan",
+      "view": "VanHanh/TongQuan.php",
+      "includes": [
+        "public/index.php",
+        "app/Core/Auth.php",
+        "app/Models/TaiKhoan.php",
+        "Config/database.php",
+        "app/Views/layouts/KhungVanHanh.php",
+        "app/Views/Components/MenuHopNhat.php",
+        "app/Views/Components/TaiKhoanHeader.php",
+        "app/Views/VanHanh/ThanhToan/Workspace.php"
+      ],
+      "fatal": null,
+      "scripts": [
+        "js/StaffTable.js",
+        "js/Chung.js",
+        "js/ReceptionDashboard.js",
+        "js/ReceptionShell.js",
+        "js/ReceptionPayment.js",
+        "js/StaffShellIntegration.js"
+      ],
+      "styles": [
+        "tainguyen/VanHanhBase.css",
+        "tainguyen/VanHanh.css",
+        "tainguyen/AdminConsole.css",
+        "tainguyen/StaffOpsTheme.css",
+        "tainguyen/MenuTaiKhoan.css",
+        "tainguyen/ThuNgan.css",
+        "tainguyen/ReceptionDashboard.css",
+        "tainguyen/ReceptionOverview.css",
+        "tainguyen/ReceptionPayment.css",
+        "tainguyen/StaffTable.css",
+        "tainguyen/LegacyStaffShell.css"
+      ],
+      "mount_ids": [
+        "staff-sidebar",
+        "staff-menu-toggle",
+        "staff-main",
+        "reception-payment",
+        "staff-sidebar-backdrop",
+        "modal",
+        "toast",
+        "pawnest-data"
+      ],
+      "h1": [
+        "Thanh toán"
+      ],
+      "missing_assets": [],
+      "html_bytes": 13734,
+      "result": "PASS"
+    },
+    {
+      "query": {
+        "trang": "le-tan-lich-dat",
+        "previewRole": "VT02"
+      },
+      "exit": 0,
+      "stderr": "",
+      "http": false,
+      "resolved": "le-tan-lich-dat",
+      "view": "VanHanh/LichDat/DanhSach.php",
+      "includes": [
+        "public/index.php",
+        "app/Core/Auth.php",
+        "app/Models/TaiKhoan.php",
+        "Config/database.php",
+        "app/Views/layouts/KhungVanHanh.php",
+        "app/Views/Components/MenuHopNhat.php",
+        "app/Views/Components/TaiKhoanHeader.php",
+        "app/Views/VanHanh/LichDat/Calendar.php"
+      ],
+      "fatal": null,
+      "scripts": [
+        "js/ReceptionCalendar.js",
+        "js/StaffTable.js",
+        "js/Chung.js",
+        "js/StaffDemo.js",
+        "js/ReceptionRoomData.js",
+        "js/ReceptionDashboard.js",
+        "js/ThuNgan.js",
+        "js/LeTan.js",
+        "js/StaffShellIntegration.js"
+      ],
+      "styles": [
+        "tainguyen/VanHanhBase.css",
+        "tainguyen/VanHanh.css",
+        "tainguyen/AdminConsole.css",
+        "tainguyen/StaffOpsTheme.css",
+        "tainguyen/MenuTaiKhoan.css",
+        "tainguyen/ThuNgan.css",
+        "tainguyen/ReceptionDashboard.css",
+        "tainguyen/ReceptionOverview.css",
+        "tainguyen/ReceptionCalendar.css",
+        "tainguyen/StaffTable.css",
+        "tainguyen/LegacyStaffShell.css"
+      ],
+      "mount_ids": [
+        "staff-sidebar",
+        "staff-menu-toggle",
+        "staff-main",
+        "reception-calendar",
+        "staff-sidebar-backdrop",
+        "modal",
+        "toast",
+        "pawnest-data"
+      ],
+      "h1": [
+        "Lịch hẹn"
+      ],
+      "missing_assets": [],
+      "html_bytes": 13292,
+      "result": "PASS"
+    },
+    {
+      "query": {
+        "trang": "le-tan-chi-tiet-lich-dat",
+        "previewRole": "VT02"
+      },
+      "exit": 0,
+      "stderr": "",
+      "http": false,
+      "resolved": "le-tan-chi-tiet-lich-dat",
+      "view": "VanHanh/LichDat/ChiTiet.php",
+      "includes": [
+        "public/index.php",
+        "app/Core/Auth.php",
+        "app/Models/TaiKhoan.php",
+        "Config/database.php",
+        "app/Views/layouts/KhungVanHanh.php",
+        "app/Views/Components/MenuHopNhat.php",
+        "app/Views/Components/TaiKhoanHeader.php",
+        "app/Views/VanHanh/LichDat/ChiTiet.php"
+      ],
+      "fatal": null,
+      "scripts": [
+        "js/StaffTable.js",
+        "js/Chung.js",
+        "js/StaffDemo.js",
+        "js/ReceptionRoomData.js",
+        "js/ReceptionDashboard.js",
+        "js/ThuNgan.js",
+        "js/LeTan.js",
+        "js/StaffShellIntegration.js"
+      ],
+      "styles": [
+        "tainguyen/VanHanhBase.css",
+        "tainguyen/VanHanh.css",
+        "tainguyen/AdminConsole.css",
+        "tainguyen/StaffOpsTheme.css",
+        "tainguyen/MenuTaiKhoan.css",
+        "tainguyen/ThuNgan.css",
+        "tainguyen/ReceptionDashboard.css",
+        "tainguyen/StaffTable.css",
+        "tainguyen/LegacyStaffShell.css"
+      ],
+      "mount_ids": [
+        "staff-sidebar",
+        "staff-menu-toggle",
+        "staff-main",
+        "staff-app",
+        "staff-sidebar-backdrop",
+        "modal",
+        "toast",
+        "pawnest-data"
+      ],
+      "h1": [
+        "Chi tiết lịch đặt"
+      ],
+      "missing_assets": [],
+      "html_bytes": 13162,
+      "result": "PASS"
+    },
+    {
+      "query": {
+        "trang": "le-tan-don-hang",
+        "previewRole": "VT02"
+      },
+      "exit": 0,
+      "stderr": "",
+      "http": false,
+      "resolved": "le-tan-don-hang",
+      "view": "VanHanh/DonHang/DanhSach.php",
+      "includes": [
+        "public/index.php",
+        "app/Core/Auth.php",
+        "app/Models/TaiKhoan.php",
+        "Config/database.php",
+        "app/Views/layouts/KhungVanHanh.php",
+        "app/Views/Components/MenuHopNhat.php",
+        "app/Views/Components/TaiKhoanHeader.php",
+        "app/Views/VanHanh/DonHang/DanhSach.php"
+      ],
+      "fatal": null,
+      "scripts": [
+        "js/StaffTable.js",
+        "js/Chung.js",
+        "js/StaffDemo.js",
+        "js/ReceptionRoomData.js",
+        "js/ReceptionDashboard.js",
+        "js/ThuNgan.js",
+        "js/LeTan.js",
+        "js/StaffShellIntegration.js"
+      ],
+      "styles": [
+        "tainguyen/VanHanhBase.css",
+        "tainguyen/VanHanh.css",
+        "tainguyen/AdminConsole.css",
+        "tainguyen/StaffOpsTheme.css",
+        "tainguyen/MenuTaiKhoan.css",
+        "tainguyen/ThuNgan.css",
+        "tainguyen/ReceptionDashboard.css",
+        "tainguyen/StaffTable.css",
+        "tainguyen/LegacyStaffShell.css"
+      ],
+      "mount_ids": [
+        "staff-sidebar",
+        "staff-menu-toggle",
+        "staff-main",
+        "staff-app",
+        "staff-sidebar-backdrop",
+        "modal",
+        "toast",
+        "pawnest-data"
+      ],
+      "h1": [
+        "Đơn hàng sản phẩm"
+      ],
+      "missing_assets": [],
+      "html_bytes": 13139,
+      "result": "PASS"
+    },
+    {
+      "query": {
+        "trang": "le-tan-chi-tiet-don-hang",
+        "previewRole": "VT02"
+      },
+      "exit": 0,
+      "stderr": "",
+      "http": false,
+      "resolved": "le-tan-chi-tiet-don-hang",
+      "view": "VanHanh/DonHang/ChiTiet.php",
+      "includes": [
+        "public/index.php",
+        "app/Core/Auth.php",
+        "app/Models/TaiKhoan.php",
+        "Config/database.php",
+        "app/Views/layouts/KhungVanHanh.php",
+        "app/Views/Components/MenuHopNhat.php",
+        "app/Views/Components/TaiKhoanHeader.php",
+        "app/Views/VanHanh/DonHang/ChiTiet.php"
+      ],
+      "fatal": null,
+      "scripts": [
+        "js/StaffTable.js",
+        "js/Chung.js",
+        "js/StaffDemo.js",
+        "js/ReceptionRoomData.js",
+        "js/ReceptionDashboard.js",
+        "js/ThuNgan.js",
+        "js/LeTan.js",
+        "js/StaffShellIntegration.js"
+      ],
+      "styles": [
+        "tainguyen/VanHanhBase.css",
+        "tainguyen/VanHanh.css",
+        "tainguyen/AdminConsole.css",
+        "tainguyen/StaffOpsTheme.css",
+        "tainguyen/MenuTaiKhoan.css",
+        "tainguyen/ThuNgan.css",
+        "tainguyen/ReceptionDashboard.css",
+        "tainguyen/StaffTable.css",
+        "tainguyen/LegacyStaffShell.css"
+      ],
+      "mount_ids": [
+        "staff-sidebar",
+        "staff-menu-toggle",
+        "staff-main",
+        "staff-app",
+        "staff-sidebar-backdrop",
+        "modal",
+        "toast",
+        "pawnest-data"
+      ],
+      "h1": [
+        "Chi tiết đơn hàng"
+      ],
+      "missing_assets": [],
+      "html_bytes": 13148,
+      "result": "PASS"
+    },
+    {
+      "query": {
+        "trang": "le-tan-khach-hang",
+        "previewRole": "VT02"
+      },
+      "exit": 0,
+      "stderr": "",
+      "http": false,
+      "resolved": "le-tan-khach-hang",
+      "view": "VanHanh/KhachHang/DanhSach.php",
+      "includes": [
+        "public/index.php",
+        "app/Core/Auth.php",
+        "app/Models/TaiKhoan.php",
+        "Config/database.php",
+        "app/Views/layouts/KhungVanHanh.php",
+        "app/Views/Components/MenuHopNhat.php",
+        "app/Views/Components/TaiKhoanHeader.php",
+        "app/Views/VanHanh/KhachHang/DanhSach.php"
+      ],
+      "fatal": null,
+      "scripts": [
+        "js/StaffTable.js",
+        "js/Chung.js",
+        "js/StaffDemo.js",
+        "js/ReceptionRoomData.js",
+        "js/ReceptionDashboard.js",
+        "js/ThuNgan.js",
+        "js/LeTan.js",
+        "js/StaffShellIntegration.js"
+      ],
+      "styles": [
+        "tainguyen/VanHanhBase.css",
+        "tainguyen/VanHanh.css",
+        "tainguyen/AdminConsole.css",
+        "tainguyen/StaffOpsTheme.css",
+        "tainguyen/MenuTaiKhoan.css",
+        "tainguyen/ThuNgan.css",
+        "tainguyen/ReceptionDashboard.css",
+        "tainguyen/StaffTable.css",
+        "tainguyen/LegacyStaffShell.css"
+      ],
+      "mount_ids": [
+        "staff-sidebar",
+        "staff-menu-toggle",
+        "staff-main",
+        "staff-app",
+        "staff-sidebar-backdrop",
+        "modal",
+        "toast",
+        "pawnest-data"
+      ],
+      "h1": [
+        "Khách hàng và thú cưng"
+      ],
+      "missing_assets": [],
+      "html_bytes": 13154,
+      "result": "PASS"
+    },
+    {
+      "query": {
+        "trang": "le-tan-chi-tiet-khach-hang",
+        "previewRole": "VT02"
+      },
+      "exit": 0,
+      "stderr": "",
+      "http": false,
+      "resolved": "le-tan-chi-tiet-khach-hang",
+      "view": "VanHanh/KhachHang/ChiTiet.php",
+      "includes": [
+        "public/index.php",
+        "app/Core/Auth.php",
+        "app/Models/TaiKhoan.php",
+        "Config/database.php",
+        "app/Views/layouts/KhungVanHanh.php",
+        "app/Views/Components/MenuHopNhat.php",
+        "app/Views/Components/TaiKhoanHeader.php",
+        "app/Views/VanHanh/KhachHang/ChiTiet.php"
+      ],
+      "fatal": null,
+      "scripts": [
+        "js/StaffTable.js",
+        "js/Chung.js",
+        "js/StaffDemo.js",
+        "js/ReceptionRoomData.js",
+        "js/ReceptionDashboard.js",
+        "js/ThuNgan.js",
+        "js/LeTan.js",
+        "js/StaffShellIntegration.js"
+      ],
+      "styles": [
+        "tainguyen/VanHanhBase.css",
+        "tainguyen/VanHanh.css",
+        "tainguyen/AdminConsole.css",
+        "tainguyen/StaffOpsTheme.css",
+        "tainguyen/MenuTaiKhoan.css",
+        "tainguyen/ThuNgan.css",
+        "tainguyen/ReceptionDashboard.css",
+        "tainguyen/StaffTable.css",
+        "tainguyen/LegacyStaffShell.css"
+      ],
+      "mount_ids": [
+        "staff-sidebar",
+        "staff-menu-toggle",
+        "staff-main",
+        "staff-app",
+        "staff-sidebar-backdrop",
+        "modal",
+        "toast",
+        "pawnest-data"
+      ],
+      "h1": [
+        "Hồ sơ khách hàng"
+      ],
+      "missing_assets": [],
+      "html_bytes": 13149,
+      "result": "PASS"
+    },
+    {
+      "query": {
+        "trang": "le-tan-pos",
+        "previewRole": "VT02"
+      },
+      "exit": 0,
+      "stderr": "",
+      "http": false,
+      "resolved": "le-tan-pos",
+      "view": "VanHanh/POS/DanhSach.php",
+      "includes": [
+        "public/index.php",
+        "app/Core/Auth.php",
+        "app/Models/TaiKhoan.php",
+        "Config/database.php",
+        "app/Views/layouts/KhungVanHanh.php",
+        "app/Views/Components/MenuHopNhat.php",
+        "app/Views/Components/TaiKhoanHeader.php",
+        "app/Views/VanHanh/ThanhToan/Workspace.php"
+      ],
+      "fatal": null,
+      "scripts": [
+        "js/StaffTable.js",
+        "js/Chung.js",
+        "js/ReceptionDashboard.js",
+        "js/ReceptionShell.js",
+        "js/ReceptionPayment.js",
+        "js/StaffShellIntegration.js"
+      ],
+      "styles": [
+        "tainguyen/VanHanhBase.css",
+        "tainguyen/VanHanh.css",
+        "tainguyen/AdminConsole.css",
+        "tainguyen/StaffOpsTheme.css",
+        "tainguyen/MenuTaiKhoan.css",
+        "tainguyen/ThuNgan.css",
+        "tainguyen/ReceptionDashboard.css",
+        "tainguyen/ReceptionOverview.css",
+        "tainguyen/ReceptionPayment.css",
+        "tainguyen/StaffTable.css",
+        "tainguyen/LegacyStaffShell.css"
+      ],
+      "mount_ids": [
+        "staff-sidebar",
+        "staff-menu-toggle",
+        "staff-main",
+        "reception-payment",
+        "staff-sidebar-backdrop",
+        "modal",
+        "toast",
+        "pawnest-data"
+      ],
+      "h1": [
+        "Thanh toán"
+      ],
+      "missing_assets": [],
+      "html_bytes": 13218,
+      "result": "PASS"
+    },
+    {
+      "query": {
+        "trang": "care-dashboard",
+        "previewRole": "VT03"
+      },
+      "exit": 0,
+      "stderr": "",
+      "http": false,
+      "resolved": "care-assignments",
+      "view": "VanHanh/Portal.php",
+      "includes": [
+        "public/index.php",
+        "app/Core/Auth.php",
+        "app/Models/TaiKhoan.php",
+        "Config/database.php",
+        "app/Views/layouts/KhungVanHanh.php",
+        "app/Views/Components/MenuHopNhat.php",
+        "app/Views/Components/TaiKhoanHeader.php",
+        "app/Views/VanHanh/Portal.php"
+      ],
+      "fatal": null,
+      "scripts": [
+        "js/StaffTable.js",
+        "js/Chung.js",
+        "js/StaffDemo.js",
+        "js/AdminConsole.js",
+        "js/StaffShellIntegration.js"
+      ],
+      "styles": [
+        "tainguyen/VanHanhBase.css",
+        "tainguyen/VanHanh.css",
+        "tainguyen/AdminConsole.css",
+        "tainguyen/StaffOpsTheme.css",
+        "tainguyen/ChamSoc.css",
+        "tainguyen/MenuTaiKhoan.css",
+        "tainguyen/StaffTable.css",
+        "tainguyen/LegacyStaffShell.css"
+      ],
+      "mount_ids": [
+        "staff-sidebar",
+        "staff-menu-toggle",
+        "staff-main",
+        "admin-console",
+        "staff-sidebar-backdrop",
+        "modal",
+        "toast",
+        "pawnest-data"
+      ],
+      "h1": [
+        "Lịch được phân công"
+      ],
+      "missing_assets": [],
+      "html_bytes": 12218,
+      "result": "PASS"
+    },
+    {
+      "query": {
+        "trang": "care-assignments",
+        "previewRole": "VT03"
+      },
+      "exit": 0,
+      "stderr": "",
+      "http": false,
+      "resolved": "care-assignments",
+      "view": "VanHanh/Portal.php",
+      "includes": [
+        "public/index.php",
+        "app/Core/Auth.php",
+        "app/Models/TaiKhoan.php",
+        "Config/database.php",
+        "app/Views/layouts/KhungVanHanh.php",
+        "app/Views/Components/MenuHopNhat.php",
+        "app/Views/Components/TaiKhoanHeader.php",
+        "app/Views/VanHanh/Portal.php"
+      ],
+      "fatal": null,
+      "scripts": [
+        "js/StaffTable.js",
+        "js/Chung.js",
+        "js/StaffDemo.js",
+        "js/AdminConsole.js",
+        "js/StaffShellIntegration.js"
+      ],
+      "styles": [
+        "tainguyen/VanHanhBase.css",
+        "tainguyen/VanHanh.css",
+        "tainguyen/AdminConsole.css",
+        "tainguyen/StaffOpsTheme.css",
+        "tainguyen/ChamSoc.css",
+        "tainguyen/MenuTaiKhoan.css",
+        "tainguyen/StaffTable.css",
+        "tainguyen/LegacyStaffShell.css"
+      ],
+      "mount_ids": [
+        "staff-sidebar",
+        "staff-menu-toggle",
+        "staff-main",
+        "admin-console",
+        "staff-sidebar-backdrop",
+        "modal",
+        "toast",
+        "pawnest-data"
+      ],
+      "h1": [
+        "Lịch được phân công"
+      ],
+      "missing_assets": [],
+      "html_bytes": 12218,
+      "result": "PASS"
+    },
+    {
+      "query": {
+        "trang": "care-services",
+        "previewRole": "VT03"
+      },
+      "exit": 0,
+      "stderr": "",
+      "http": false,
+      "resolved": "care-services",
+      "view": "VanHanh/Portal.php",
+      "includes": [
+        "public/index.php",
+        "app/Core/Auth.php",
+        "app/Models/TaiKhoan.php",
+        "Config/database.php",
+        "app/Views/layouts/KhungVanHanh.php",
+        "app/Views/Components/MenuHopNhat.php",
+        "app/Views/Components/TaiKhoanHeader.php",
+        "app/Views/VanHanh/Portal.php"
+      ],
+      "fatal": null,
+      "scripts": [
+        "js/StaffTable.js",
+        "js/Chung.js",
+        "js/StaffDemo.js",
+        "js/AdminConsole.js",
+        "js/StaffShellIntegration.js"
+      ],
+      "styles": [
+        "tainguyen/VanHanhBase.css",
+        "tainguyen/VanHanh.css",
+        "tainguyen/AdminConsole.css",
+        "tainguyen/StaffOpsTheme.css",
+        "tainguyen/ChamSoc.css",
+        "tainguyen/MenuTaiKhoan.css",
+        "tainguyen/StaffTable.css",
+        "tainguyen/LegacyStaffShell.css"
+      ],
+      "mount_ids": [
+        "staff-sidebar",
+        "staff-menu-toggle",
+        "staff-main",
+        "admin-console",
+        "staff-sidebar-backdrop",
+        "modal",
+        "toast",
+        "pawnest-data"
+      ],
+      "h1": [
+        "Dịch vụ đang thực hiện"
+      ],
+      "missing_assets": [],
+      "html_bytes": 12246,
+      "result": "PASS"
+    },
+    {
+      "query": {
+        "trang": "care-pets",
+        "previewRole": "VT03"
+      },
+      "exit": 0,
+      "stderr": "",
+      "http": false,
+      "resolved": "care-pets",
+      "view": "VanHanh/Portal.php",
+      "includes": [
+        "public/index.php",
+        "app/Core/Auth.php",
+        "app/Models/TaiKhoan.php",
+        "Config/database.php",
+        "app/Views/layouts/KhungVanHanh.php",
+        "app/Views/Components/MenuHopNhat.php",
+        "app/Views/Components/TaiKhoanHeader.php",
+        "app/Views/VanHanh/Portal.php"
+      ],
+      "fatal": null,
+      "scripts": [
+        "js/StaffTable.js",
+        "js/Chung.js",
+        "js/StaffDemo.js",
+        "js/AdminConsole.js",
+        "js/StaffShellIntegration.js"
+      ],
+      "styles": [
+        "tainguyen/VanHanhBase.css",
+        "tainguyen/VanHanh.css",
+        "tainguyen/AdminConsole.css",
+        "tainguyen/StaffOpsTheme.css",
+        "tainguyen/ChamSoc.css",
+        "tainguyen/MenuTaiKhoan.css",
+        "tainguyen/StaffTable.css",
+        "tainguyen/LegacyStaffShell.css"
+      ],
+      "mount_ids": [
+        "staff-sidebar",
+        "staff-menu-toggle",
+        "staff-main",
+        "admin-console",
+        "staff-sidebar-backdrop",
+        "modal",
+        "toast",
+        "pawnest-data"
+      ],
+      "h1": [
+        "Hồ sơ thú cưng"
+      ],
+      "missing_assets": [],
+      "html_bytes": 12192,
+      "result": "PASS"
+    },
+    {
+      "query": {
+        "trang": "care-stays",
+        "previewRole": "VT03"
+      },
+      "exit": 0,
+      "stderr": "",
+      "http": false,
+      "resolved": "care-stays",
+      "view": "VanHanh/Portal.php",
+      "includes": [
+        "public/index.php",
+        "app/Core/Auth.php",
+        "app/Models/TaiKhoan.php",
+        "Config/database.php",
+        "app/Views/layouts/KhungVanHanh.php",
+        "app/Views/Components/MenuHopNhat.php",
+        "app/Views/Components/TaiKhoanHeader.php",
+        "app/Views/VanHanh/Portal.php"
+      ],
+      "fatal": null,
+      "scripts": [
+        "js/StaffTable.js",
+        "js/Chung.js",
+        "js/StaffDemo.js",
+        "js/AdminConsole.js",
+        "js/StaffShellIntegration.js"
+      ],
+      "styles": [
+        "tainguyen/VanHanhBase.css",
+        "tainguyen/VanHanh.css",
+        "tainguyen/AdminConsole.css",
+        "tainguyen/StaffOpsTheme.css",
+        "tainguyen/ChamSoc.css",
+        "tainguyen/MenuTaiKhoan.css",
+        "tainguyen/StaffTable.css",
+        "tainguyen/LegacyStaffShell.css"
+      ],
+      "mount_ids": [
+        "staff-sidebar",
+        "staff-menu-toggle",
+        "staff-main",
+        "admin-console",
+        "staff-sidebar-backdrop",
+        "modal",
+        "toast",
+        "pawnest-data"
+      ],
+      "h1": [
+        "Nhật ký lưu trú"
+      ],
+      "missing_assets": [],
+      "html_bytes": 12188,
+      "result": "PASS"
+    },
+    {
+      "query": {
+        "trang": "care-rooms",
+        "previewRole": "VT03"
+      },
+      "exit": 0,
+      "stderr": "",
+      "http": false,
+      "resolved": "care-rooms",
+      "view": "VanHanh/Portal.php",
+      "includes": [
+        "public/index.php",
+        "app/Core/Auth.php",
+        "app/Models/TaiKhoan.php",
+        "Config/database.php",
+        "app/Views/layouts/KhungVanHanh.php",
+        "app/Views/Components/MenuHopNhat.php",
+        "app/Views/Components/TaiKhoanHeader.php",
+        "app/Views/VanHanh/Portal.php"
+      ],
+      "fatal": null,
+      "scripts": [
+        "js/StaffTable.js",
+        "js/Chung.js",
+        "js/StaffDemo.js",
+        "js/AdminConsole.js",
+        "js/StaffShellIntegration.js"
+      ],
+      "styles": [
+        "tainguyen/VanHanhBase.css",
+        "tainguyen/VanHanh.css",
+        "tainguyen/AdminConsole.css",
+        "tainguyen/StaffOpsTheme.css",
+        "tainguyen/ChamSoc.css",
+        "tainguyen/MenuTaiKhoan.css",
+        "tainguyen/StaffTable.css",
+        "tainguyen/LegacyStaffShell.css"
+      ],
+      "mount_ids": [
+        "staff-sidebar",
+        "staff-menu-toggle",
+        "staff-main",
+        "admin-console",
+        "staff-sidebar-backdrop",
+        "modal",
+        "toast",
+        "pawnest-data"
+      ],
+      "h1": [
+        "Vệ sinh phòng"
+      ],
+      "missing_assets": [],
+      "html_bytes": 12183,
+      "result": "PASS"
+    },
+    {
+      "query": {
+        "trang": "care-profile",
+        "previewRole": "VT03"
+      },
+      "exit": 0,
+      "stderr": "",
+      "http": false,
+      "resolved": "care-profile",
+      "view": "VanHanh/Portal.php",
+      "includes": [
+        "public/index.php",
+        "app/Core/Auth.php",
+        "app/Models/TaiKhoan.php",
+        "Config/database.php",
+        "app/Views/layouts/KhungVanHanh.php",
+        "app/Views/Components/MenuHopNhat.php",
+        "app/Views/Components/TaiKhoanHeader.php",
+        "app/Views/VanHanh/Portal.php"
+      ],
+      "fatal": null,
+      "scripts": [
+        "js/StaffTable.js",
+        "js/Chung.js",
+        "js/StaffDemo.js",
+        "js/AdminConsole.js",
+        "js/StaffShellIntegration.js"
+      ],
+      "styles": [
+        "tainguyen/VanHanhBase.css",
+        "tainguyen/VanHanh.css",
+        "tainguyen/AdminConsole.css",
+        "tainguyen/StaffOpsTheme.css",
+        "tainguyen/ChamSoc.css",
+        "tainguyen/MenuTaiKhoan.css",
+        "tainguyen/StaffTable.css",
+        "tainguyen/LegacyStaffShell.css"
+      ],
+      "mount_ids": [
+        "staff-sidebar",
+        "staff-menu-toggle",
+        "staff-main",
+        "admin-console",
+        "staff-sidebar-backdrop",
+        "modal",
+        "toast",
+        "pawnest-data"
+      ],
+      "h1": [
+        "Hồ sơ cá nhân"
+      ],
+      "missing_assets": [],
+      "html_bytes": 12177,
+      "result": "PASS"
+    },
+    {
+      "query": {
+        "trang": "warehouse-dashboard",
+        "previewRole": "VT04"
+      },
+      "exit": 0,
+      "stderr": "",
+      "http": false,
+      "resolved": "warehouse-dashboard",
+      "view": "VanHanh/Portal.php",
+      "includes": [
+        "public/index.php",
+        "app/Core/Auth.php",
+        "app/Models/TaiKhoan.php",
+        "Config/database.php",
+        "app/Views/layouts/KhungVanHanh.php",
+        "app/Views/Components/MenuHopNhat.php",
+        "app/Views/Components/TaiKhoanHeader.php",
+        "app/Views/VanHanh/Kho/Workspace.php",
+        "app/Views/VanHanh/Kho/TongQuan.php",
+        "app/Views/VanHanh/Kho/Inventory.php",
+        "app/Views/VanHanh/Kho/NhapKho/Workspace.php",
+        "app/Views/VanHanh/Kho/CountWorkspace.php"
+      ],
+      "fatal": null,
+      "scripts": [
+        "js/WarehouseStatus.js",
+        "js/StaffTable.js",
+        "js/WarehouseOverviewFixture.js",
+        "js/WarehouseCountFixture.js",
+        "js/WarehouseReceiptFixture.js",
+        "js/Chung.js",
+        "js/WarehouseOverview.js",
+        "js/WarehouseInventory.js",
+        "js/WarehouseReceiptDraft.js",
+        "js/WarehouseReceipts.js",
+        "js/WarehouseCountDraft.js",
+        "js/WarehouseCount.js",
+        "js/StaffShellIntegration.js"
+      ],
+      "styles": [
+        "tainguyen/VanHanhBase.css",
+        "tainguyen/VanHanh.css",
+        "tainguyen/AdminConsole.css",
+        "tainguyen/StaffOpsTheme.css",
+        "tainguyen/MenuTaiKhoan.css",
+        "tainguyen/ReceptionOverview.css",
+        "tainguyen/WarehouseOverview.css",
+        "tainguyen/WarehouseInventory.css",
+        "tainguyen/WarehouseReceipts.css",
+        "tainguyen/WarehouseCount.css",
+        "tainguyen/StaffTable.css",
+        "tainguyen/LegacyStaffShell.css"
+      ],
+      "mount_ids": [
+        "staff-sidebar",
+        "staff-menu-toggle",
+        "staff-main",
+        "warehouse-workspace",
+        "warehouse-overview",
+        "wo-stock-title",
+        "wo-stock",
+        "wo-low-title",
+        "wo-create",
+        "wo-low",
+        "wo-context",
+        "wo-more",
+        "wo-doc-title",
+        "wo-docs",
+        "wo-activity-title",
+        "wo-activity",
+        "wo-panel",
+        "wo-panel-title",
+        "wo-close",
+        "wo-panel-content",
+        "wr-picking",
+        "wr-return",
+        "warehouse-inventory",
+        "wi-search",
+        "wi-clear",
+        "wi-filter",
+        "wi-popover",
+        "wi-filter-close",
+        "wi-category",
+        "wi-reset",
+        "wi-create",
+        "wi-tabs",
+        "wi-message",
+        "wi-all",
+        "wi-sort",
+        "wi-rows",
+        "wi-count",
+        "wi-pages",
+        "wi-panel",
+        "wi-title",
+        "wi-close",
+        "wi-detail",
+        "warehouse-receipts",
+        "wr-search",
+        "wr-clear",
+        "wr-filter",
+        "wr-popover",
+        "wr-filter-close",
+        "wr-supplier",
+        "wr-reset",
+        "wr-create",
+        "wr-tabs",
+        "wr-list-message",
+        "wr-list-rows",
+        "wr-count",
+        "wr-pages",
+        "wr-panel",
+        "wr-panel-title",
+        "wr-panel-close",
+        "wr-panel-body",
+        "warehouse-stocktake",
+        "wc-search",
+        "wc-clear",
+        "wc-filter",
+        "wc-popover",
+        "wc-filter-close",
+        "wc-result",
+        "wc-reset",
+        "wc-resume",
+        "wc-create",
+        "wc-tabs",
+        "wc-message",
+        "wc-rows",
+        "wc-count",
+        "wc-pages",
+        "wc-panel",
+        "wc-panel-title",
+        "wc-close",
+        "wc-panel-body",
+        "wc-form",
+        "wc-back",
+        "wc-add",
+        "wc-progress",
+        "wc-form-tabs",
+        "wc-scroll",
+        "wc-form-rows",
+        "wc-empty",
+        "wc-note",
+        "wc-summary",
+        "wc-cancel",
+        "wc-review",
+        "wc-dialog",
+        "wc-dialog-title",
+        "wc-dialog-body",
+        "wc-keep",
+        "wc-confirm",
+        "wr-draft",
+        "wr-back",
+        "wr-add",
+        "wr-form-scroll",
+        "wr-form-rows",
+        "wr-empty",
+        "wr-draft-count",
+        "wr-cancel",
+        "wr-review",
+        "wr-confirm",
+        "wr-confirm-title",
+        "wr-confirm-content",
+        "wr-keep",
+        "wr-confirm-action",
+        "staff-sidebar-backdrop",
+        "modal",
+        "toast",
+        "pawnest-data"
+      ],
+      "h1": [
+        "Tổng quan"
+      ],
+      "missing_assets": [],
+      "html_bytes": 24324,
+      "result": "PASS"
+    },
+    {
+      "query": {
+        "trang": "warehouse-inventory",
+        "previewRole": "VT04"
+      },
+      "exit": 0,
+      "stderr": "",
+      "http": false,
+      "resolved": "warehouse-inventory",
+      "view": "VanHanh/Portal.php",
+      "includes": [
+        "public/index.php",
+        "app/Core/Auth.php",
+        "app/Models/TaiKhoan.php",
+        "Config/database.php",
+        "app/Views/layouts/KhungVanHanh.php",
+        "app/Views/Components/MenuHopNhat.php",
+        "app/Views/Components/TaiKhoanHeader.php",
+        "app/Views/VanHanh/Kho/Workspace.php",
+        "app/Views/VanHanh/Kho/TongQuan.php",
+        "app/Views/VanHanh/Kho/Inventory.php",
+        "app/Views/VanHanh/Kho/NhapKho/Workspace.php",
+        "app/Views/VanHanh/Kho/CountWorkspace.php"
+      ],
+      "fatal": null,
+      "scripts": [
+        "js/WarehouseStatus.js",
+        "js/StaffTable.js",
+        "js/WarehouseOverviewFixture.js",
+        "js/WarehouseCountFixture.js",
+        "js/WarehouseReceiptFixture.js",
+        "js/Chung.js",
+        "js/WarehouseOverview.js",
+        "js/WarehouseInventory.js",
+        "js/WarehouseReceiptDraft.js",
+        "js/WarehouseReceipts.js",
+        "js/WarehouseCountDraft.js",
+        "js/WarehouseCount.js",
+        "js/StaffShellIntegration.js"
+      ],
+      "styles": [
+        "tainguyen/VanHanhBase.css",
+        "tainguyen/VanHanh.css",
+        "tainguyen/AdminConsole.css",
+        "tainguyen/StaffOpsTheme.css",
+        "tainguyen/MenuTaiKhoan.css",
+        "tainguyen/ReceptionOverview.css",
+        "tainguyen/WarehouseOverview.css",
+        "tainguyen/WarehouseInventory.css",
+        "tainguyen/WarehouseReceipts.css",
+        "tainguyen/WarehouseCount.css",
+        "tainguyen/StaffTable.css",
+        "tainguyen/LegacyStaffShell.css"
+      ],
+      "mount_ids": [
+        "staff-sidebar",
+        "staff-menu-toggle",
+        "staff-main",
+        "warehouse-workspace",
+        "warehouse-overview",
+        "wo-stock-title",
+        "wo-stock",
+        "wo-low-title",
+        "wo-create",
+        "wo-low",
+        "wo-context",
+        "wo-more",
+        "wo-doc-title",
+        "wo-docs",
+        "wo-activity-title",
+        "wo-activity",
+        "wo-panel",
+        "wo-panel-title",
+        "wo-close",
+        "wo-panel-content",
+        "wr-picking",
+        "wr-return",
+        "warehouse-inventory",
+        "wi-search",
+        "wi-clear",
+        "wi-filter",
+        "wi-popover",
+        "wi-filter-close",
+        "wi-category",
+        "wi-reset",
+        "wi-create",
+        "wi-tabs",
+        "wi-message",
+        "wi-all",
+        "wi-sort",
+        "wi-rows",
+        "wi-count",
+        "wi-pages",
+        "wi-panel",
+        "wi-title",
+        "wi-close",
+        "wi-detail",
+        "warehouse-receipts",
+        "wr-search",
+        "wr-clear",
+        "wr-filter",
+        "wr-popover",
+        "wr-filter-close",
+        "wr-supplier",
+        "wr-reset",
+        "wr-create",
+        "wr-tabs",
+        "wr-list-message",
+        "wr-list-rows",
+        "wr-count",
+        "wr-pages",
+        "wr-panel",
+        "wr-panel-title",
+        "wr-panel-close",
+        "wr-panel-body",
+        "warehouse-stocktake",
+        "wc-search",
+        "wc-clear",
+        "wc-filter",
+        "wc-popover",
+        "wc-filter-close",
+        "wc-result",
+        "wc-reset",
+        "wc-resume",
+        "wc-create",
+        "wc-tabs",
+        "wc-message",
+        "wc-rows",
+        "wc-count",
+        "wc-pages",
+        "wc-panel",
+        "wc-panel-title",
+        "wc-close",
+        "wc-panel-body",
+        "wc-form",
+        "wc-back",
+        "wc-add",
+        "wc-progress",
+        "wc-form-tabs",
+        "wc-scroll",
+        "wc-form-rows",
+        "wc-empty",
+        "wc-note",
+        "wc-summary",
+        "wc-cancel",
+        "wc-review",
+        "wc-dialog",
+        "wc-dialog-title",
+        "wc-dialog-body",
+        "wc-keep",
+        "wc-confirm",
+        "wr-draft",
+        "wr-back",
+        "wr-add",
+        "wr-form-scroll",
+        "wr-form-rows",
+        "wr-empty",
+        "wr-draft-count",
+        "wr-cancel",
+        "wr-review",
+        "wr-confirm",
+        "wr-confirm-title",
+        "wr-confirm-content",
+        "wr-keep",
+        "wr-confirm-action",
+        "staff-sidebar-backdrop",
+        "modal",
+        "toast",
+        "pawnest-data"
+      ],
+      "h1": [
+        "Tồn kho"
+      ],
+      "missing_assets": [],
+      "html_bytes": 24364,
+      "result": "PASS"
+    },
+    {
+      "query": {
+        "trang": "warehouse-movements",
+        "previewRole": "VT04"
+      },
+      "exit": 0,
+      "stderr": "",
+      "http": false,
+      "resolved": "warehouse-movements",
+      "view": "VanHanh/Portal.php",
+      "includes": [
+        "public/index.php",
+        "app/Core/Auth.php",
+        "app/Models/TaiKhoan.php",
+        "Config/database.php",
+        "app/Views/layouts/KhungVanHanh.php",
+        "app/Views/Components/MenuHopNhat.php",
+        "app/Views/Components/TaiKhoanHeader.php",
+        "app/Views/VanHanh/Kho/Movements.php"
+      ],
+      "fatal": null,
+      "scripts": [
+        "js/WarehouseMovements.js",
+        "js/ReceptionShell.js",
+        "js/StaffTable.js",
+        "js/Chung.js",
+        "js/StaffShellIntegration.js"
+      ],
+      "styles": [
+        "tainguyen/VanHanhBase.css",
+        "tainguyen/VanHanh.css",
+        "tainguyen/AdminConsole.css",
+        "tainguyen/StaffOpsTheme.css",
+        "tainguyen/MenuTaiKhoan.css",
+        "tainguyen/ReceptionOverview.css",
+        "tainguyen/WarehouseOverview.css",
+        "tainguyen/WarehouseInventory.css",
+        "tainguyen/WarehouseMovements.css",
+        "tainguyen/StaffTable.css",
+        "tainguyen/LegacyStaffShell.css"
+      ],
+      "mount_ids": [
+        "staff-sidebar",
+        "staff-menu-toggle",
+        "staff-main",
+        "warehouse-movements",
+        "wm-search",
+        "wm-clear",
+        "wm-context",
+        "wm-time",
+        "wm-time-menu",
+        "wm-presets",
+        "wm-custom",
+        "wm-from",
+        "wm-to",
+        "wm-validation",
+        "wm-back",
+        "wm-operation",
+        "wm-operation-menu",
+        "wm-message",
+        "wm-sort",
+        "wm-rows",
+        "wm-count",
+        "wm-pages",
+        "wm-panel",
+        "wm-title",
+        "wm-close",
+        "wm-detail",
+        "staff-sidebar-backdrop",
+        "modal",
+        "toast",
+        "pawnest-data"
+      ],
+      "h1": [
+        "Biến động kho"
+      ],
+      "missing_assets": [],
+      "html_bytes": 14717,
+      "result": "PASS"
+    },
+    {
+      "query": {
+        "trang": "warehouse-products",
+        "previewRole": "VT04"
+      },
+      "exit": 0,
+      "stderr": "",
+      "http": 302,
+      "resolved": "warehouse-products",
+      "view": "VanHanh/Portal.php",
+      "includes": [
+        "public/index.php",
+        "app/Core/Auth.php",
+        "app/Models/TaiKhoan.php",
+        "Config/database.php",
+        "app/Views/layouts/KhungVanHanh.php"
+      ],
+      "fatal": null,
+      "scripts": [],
+      "styles": [],
+      "mount_ids": [],
+      "h1": [],
+      "missing_assets": [],
+      "html_bytes": 0,
+      "result": "PASS"
+    },
+    {
+      "query": {
+        "trang": "warehouse-inbound",
+        "previewRole": "VT04"
+      },
+      "exit": 0,
+      "stderr": "",
+      "http": false,
+      "resolved": "warehouse-inbound",
+      "view": "VanHanh/Portal.php",
+      "includes": [
+        "public/index.php",
+        "app/Core/Auth.php",
+        "app/Models/TaiKhoan.php",
+        "Config/database.php",
+        "app/Views/layouts/KhungVanHanh.php",
+        "app/Views/Components/MenuHopNhat.php",
+        "app/Views/Components/TaiKhoanHeader.php",
+        "app/Views/VanHanh/Kho/Workspace.php",
+        "app/Views/VanHanh/Kho/TongQuan.php",
+        "app/Views/VanHanh/Kho/Inventory.php",
+        "app/Views/VanHanh/Kho/NhapKho/Workspace.php",
+        "app/Views/VanHanh/Kho/CountWorkspace.php"
+      ],
+      "fatal": null,
+      "scripts": [
+        "js/WarehouseStatus.js",
+        "js/StaffTable.js",
+        "js/WarehouseOverviewFixture.js",
+        "js/WarehouseCountFixture.js",
+        "js/WarehouseReceiptFixture.js",
+        "js/Chung.js",
+        "js/WarehouseOverview.js",
+        "js/WarehouseInventory.js",
+        "js/WarehouseReceiptDraft.js",
+        "js/WarehouseReceipts.js",
+        "js/WarehouseCountDraft.js",
+        "js/WarehouseCount.js",
+        "js/StaffShellIntegration.js"
+      ],
+      "styles": [
+        "tainguyen/VanHanhBase.css",
+        "tainguyen/VanHanh.css",
+        "tainguyen/AdminConsole.css",
+        "tainguyen/StaffOpsTheme.css",
+        "tainguyen/MenuTaiKhoan.css",
+        "tainguyen/ReceptionOverview.css",
+        "tainguyen/WarehouseOverview.css",
+        "tainguyen/WarehouseInventory.css",
+        "tainguyen/WarehouseReceipts.css",
+        "tainguyen/WarehouseCount.css",
+        "tainguyen/StaffTable.css",
+        "tainguyen/LegacyStaffShell.css"
+      ],
+      "mount_ids": [
+        "staff-sidebar",
+        "staff-menu-toggle",
+        "staff-main",
+        "warehouse-workspace",
+        "warehouse-overview",
+        "wo-stock-title",
+        "wo-stock",
+        "wo-low-title",
+        "wo-create",
+        "wo-low",
+        "wo-context",
+        "wo-more",
+        "wo-doc-title",
+        "wo-docs",
+        "wo-activity-title",
+        "wo-activity",
+        "wo-panel",
+        "wo-panel-title",
+        "wo-close",
+        "wo-panel-content",
+        "wr-picking",
+        "wr-return",
+        "warehouse-inventory",
+        "wi-search",
+        "wi-clear",
+        "wi-filter",
+        "wi-popover",
+        "wi-filter-close",
+        "wi-category",
+        "wi-reset",
+        "wi-create",
+        "wi-tabs",
+        "wi-message",
+        "wi-all",
+        "wi-sort",
+        "wi-rows",
+        "wi-count",
+        "wi-pages",
+        "wi-panel",
+        "wi-title",
+        "wi-close",
+        "wi-detail",
+        "warehouse-receipts",
+        "wr-search",
+        "wr-clear",
+        "wr-filter",
+        "wr-popover",
+        "wr-filter-close",
+        "wr-supplier",
+        "wr-reset",
+        "wr-create",
+        "wr-tabs",
+        "wr-list-message",
+        "wr-list-rows",
+        "wr-count",
+        "wr-pages",
+        "wr-panel",
+        "wr-panel-title",
+        "wr-panel-close",
+        "wr-panel-body",
+        "warehouse-stocktake",
+        "wc-search",
+        "wc-clear",
+        "wc-filter",
+        "wc-popover",
+        "wc-filter-close",
+        "wc-result",
+        "wc-reset",
+        "wc-resume",
+        "wc-create",
+        "wc-tabs",
+        "wc-message",
+        "wc-rows",
+        "wc-count",
+        "wc-pages",
+        "wc-panel",
+        "wc-panel-title",
+        "wc-close",
+        "wc-panel-body",
+        "wc-form",
+        "wc-back",
+        "wc-add",
+        "wc-progress",
+        "wc-form-tabs",
+        "wc-scroll",
+        "wc-form-rows",
+        "wc-empty",
+        "wc-note",
+        "wc-summary",
+        "wc-cancel",
+        "wc-review",
+        "wc-dialog",
+        "wc-dialog-title",
+        "wc-dialog-body",
+        "wc-keep",
+        "wc-confirm",
+        "wr-draft",
+        "wr-back",
+        "wr-add",
+        "wr-form-scroll",
+        "wr-form-rows",
+        "wr-empty",
+        "wr-draft-count",
+        "wr-cancel",
+        "wr-review",
+        "wr-confirm",
+        "wr-confirm-title",
+        "wr-confirm-content",
+        "wr-keep",
+        "wr-confirm-action",
+        "staff-sidebar-backdrop",
+        "modal",
+        "toast",
+        "pawnest-data"
+      ],
+      "h1": [
+        "Phiếu nhập kho"
+      ],
+      "missing_assets": [],
+      "html_bytes": 24343,
+      "result": "PASS"
+    },
+    {
+      "query": {
+        "trang": "warehouse-outbound",
+        "previewRole": "VT04"
+      },
+      "exit": 0,
+      "stderr": "",
+      "http": false,
+      "resolved": "warehouse-outbound",
+      "view": "VanHanh/Portal.php",
+      "includes": [
+        "public/index.php",
+        "app/Core/Auth.php",
+        "app/Models/TaiKhoan.php",
+        "Config/database.php",
+        "app/Views/layouts/KhungVanHanh.php",
+        "app/Views/Components/MenuHopNhat.php",
+        "app/Views/Components/TaiKhoanHeader.php",
+        "app/Views/VanHanh/Portal.php"
+      ],
+      "fatal": null,
+      "scripts": [
+        "js/StaffTable.js",
+        "js/Chung.js",
+        "js/StaffDemo.js",
+        "js/AdminConsole.js",
+        "js/StaffShellIntegration.js"
+      ],
+      "styles": [
+        "tainguyen/VanHanhBase.css",
+        "tainguyen/VanHanh.css",
+        "tainguyen/AdminConsole.css",
+        "tainguyen/StaffOpsTheme.css",
+        "tainguyen/MenuTaiKhoan.css",
+        "tainguyen/StaffTable.css",
+        "tainguyen/LegacyStaffShell.css"
+      ],
+      "mount_ids": [
+        "staff-sidebar",
+        "staff-menu-toggle",
+        "staff-main",
+        "admin-console",
+        "staff-sidebar-backdrop",
+        "modal",
+        "toast",
+        "pawnest-data"
+      ],
+      "h1": [
+        "Phiếu xuất kho"
+      ],
+      "missing_assets": [],
+      "html_bytes": 12536,
+      "result": "PASS"
+    },
+    {
+      "query": {
+        "trang": "warehouse-stocktake",
+        "previewRole": "VT04"
+      },
+      "exit": 0,
+      "stderr": "",
+      "http": false,
+      "resolved": "warehouse-stocktake",
+      "view": "VanHanh/Portal.php",
+      "includes": [
+        "public/index.php",
+        "app/Core/Auth.php",
+        "app/Models/TaiKhoan.php",
+        "Config/database.php",
+        "app/Views/layouts/KhungVanHanh.php",
+        "app/Views/Components/MenuHopNhat.php",
+        "app/Views/Components/TaiKhoanHeader.php",
+        "app/Views/VanHanh/Kho/Workspace.php",
+        "app/Views/VanHanh/Kho/TongQuan.php",
+        "app/Views/VanHanh/Kho/Inventory.php",
+        "app/Views/VanHanh/Kho/NhapKho/Workspace.php",
+        "app/Views/VanHanh/Kho/CountWorkspace.php"
+      ],
+      "fatal": null,
+      "scripts": [
+        "js/WarehouseStatus.js",
+        "js/StaffTable.js",
+        "js/WarehouseOverviewFixture.js",
+        "js/WarehouseCountFixture.js",
+        "js/WarehouseReceiptFixture.js",
+        "js/Chung.js",
+        "js/WarehouseOverview.js",
+        "js/WarehouseInventory.js",
+        "js/WarehouseReceiptDraft.js",
+        "js/WarehouseReceipts.js",
+        "js/WarehouseCountDraft.js",
+        "js/WarehouseCount.js",
+        "js/StaffShellIntegration.js"
+      ],
+      "styles": [
+        "tainguyen/VanHanhBase.css",
+        "tainguyen/VanHanh.css",
+        "tainguyen/AdminConsole.css",
+        "tainguyen/StaffOpsTheme.css",
+        "tainguyen/MenuTaiKhoan.css",
+        "tainguyen/ReceptionOverview.css",
+        "tainguyen/WarehouseOverview.css",
+        "tainguyen/WarehouseInventory.css",
+        "tainguyen/WarehouseReceipts.css",
+        "tainguyen/WarehouseCount.css",
+        "tainguyen/StaffTable.css",
+        "tainguyen/LegacyStaffShell.css"
+      ],
+      "mount_ids": [
+        "staff-sidebar",
+        "staff-menu-toggle",
+        "staff-main",
+        "warehouse-workspace",
+        "warehouse-overview",
+        "wo-stock-title",
+        "wo-stock",
+        "wo-low-title",
+        "wo-create",
+        "wo-low",
+        "wo-context",
+        "wo-more",
+        "wo-doc-title",
+        "wo-docs",
+        "wo-activity-title",
+        "wo-activity",
+        "wo-panel",
+        "wo-panel-title",
+        "wo-close",
+        "wo-panel-content",
+        "wr-picking",
+        "wr-return",
+        "warehouse-inventory",
+        "wi-search",
+        "wi-clear",
+        "wi-filter",
+        "wi-popover",
+        "wi-filter-close",
+        "wi-category",
+        "wi-reset",
+        "wi-create",
+        "wi-tabs",
+        "wi-message",
+        "wi-all",
+        "wi-sort",
+        "wi-rows",
+        "wi-count",
+        "wi-pages",
+        "wi-panel",
+        "wi-title",
+        "wi-close",
+        "wi-detail",
+        "warehouse-receipts",
+        "wr-search",
+        "wr-clear",
+        "wr-filter",
+        "wr-popover",
+        "wr-filter-close",
+        "wr-supplier",
+        "wr-reset",
+        "wr-create",
+        "wr-tabs",
+        "wr-list-message",
+        "wr-list-rows",
+        "wr-count",
+        "wr-pages",
+        "wr-panel",
+        "wr-panel-title",
+        "wr-panel-close",
+        "wr-panel-body",
+        "warehouse-stocktake",
+        "wc-search",
+        "wc-clear",
+        "wc-filter",
+        "wc-popover",
+        "wc-filter-close",
+        "wc-result",
+        "wc-reset",
+        "wc-resume",
+        "wc-create",
+        "wc-tabs",
+        "wc-message",
+        "wc-rows",
+        "wc-count",
+        "wc-pages",
+        "wc-panel",
+        "wc-panel-title",
+        "wc-close",
+        "wc-panel-body",
+        "wc-form",
+        "wc-back",
+        "wc-add",
+        "wc-progress",
+        "wc-form-tabs",
+        "wc-scroll",
+        "wc-form-rows",
+        "wc-empty",
+        "wc-note",
+        "wc-summary",
+        "wc-cancel",
+        "wc-review",
+        "wc-dialog",
+        "wc-dialog-title",
+        "wc-dialog-body",
+        "wc-keep",
+        "wc-confirm",
+        "wr-draft",
+        "wr-back",
+        "wr-add",
+        "wr-form-scroll",
+        "wr-form-rows",
+        "wr-empty",
+        "wr-draft-count",
+        "wr-cancel",
+        "wr-review",
+        "wr-confirm",
+        "wr-confirm-title",
+        "wr-confirm-content",
+        "wr-keep",
+        "wr-confirm-action",
+        "staff-sidebar-backdrop",
+        "modal",
+        "toast",
+        "pawnest-data"
+      ],
+      "h1": [
+        "Kiểm kê"
+      ],
+      "missing_assets": [],
+      "html_bytes": 24335,
+      "result": "PASS"
+    },
+    {
+      "query": {
+        "trang": "warehouse-orders",
+        "previewRole": "VT04"
+      },
+      "exit": 0,
+      "stderr": "",
+      "http": false,
+      "resolved": "warehouse-orders",
+      "view": "VanHanh/Portal.php",
+      "includes": [
+        "public/index.php",
+        "app/Core/Auth.php",
+        "app/Models/TaiKhoan.php",
+        "Config/database.php",
+        "app/Views/layouts/KhungVanHanh.php",
+        "app/Views/Components/MenuHopNhat.php",
+        "app/Views/Components/TaiKhoanHeader.php",
+        "app/Views/VanHanh/Portal.php"
+      ],
+      "fatal": null,
+      "scripts": [
+        "js/StaffTable.js",
+        "js/Chung.js",
+        "js/StaffDemo.js",
+        "js/AdminConsole.js",
+        "js/StaffShellIntegration.js"
+      ],
+      "styles": [
+        "tainguyen/VanHanhBase.css",
+        "tainguyen/VanHanh.css",
+        "tainguyen/AdminConsole.css",
+        "tainguyen/StaffOpsTheme.css",
+        "tainguyen/MenuTaiKhoan.css",
+        "tainguyen/StaffTable.css",
+        "tainguyen/LegacyStaffShell.css"
+      ],
+      "mount_ids": [
+        "staff-sidebar",
+        "staff-menu-toggle",
+        "staff-main",
+        "admin-console",
+        "staff-sidebar-backdrop",
+        "modal",
+        "toast",
+        "pawnest-data"
+      ],
+      "h1": [
+        "Xử lý đơn sản phẩm"
+      ],
+      "missing_assets": [],
+      "html_bytes": 12574,
+      "result": "PASS"
+    },
+    {
+      "query": {
+        "trang": "warehouse-profile",
+        "previewRole": "VT04"
+      },
+      "exit": 0,
+      "stderr": "",
+      "http": false,
+      "resolved": "warehouse-profile",
+      "view": "VanHanh/Portal.php",
+      "includes": [
+        "public/index.php",
+        "app/Core/Auth.php",
+        "app/Models/TaiKhoan.php",
+        "Config/database.php",
+        "app/Views/layouts/KhungVanHanh.php",
+        "app/Views/Components/MenuHopNhat.php",
+        "app/Views/Components/TaiKhoanHeader.php",
+        "app/Views/VanHanh/Portal.php"
+      ],
+      "fatal": null,
+      "scripts": [
+        "js/StaffTable.js",
+        "js/Chung.js",
+        "js/StaffDemo.js",
+        "js/AdminConsole.js",
+        "js/StaffShellIntegration.js"
+      ],
+      "styles": [
+        "tainguyen/VanHanhBase.css",
+        "tainguyen/VanHanh.css",
+        "tainguyen/AdminConsole.css",
+        "tainguyen/StaffOpsTheme.css",
+        "tainguyen/MenuTaiKhoan.css",
+        "tainguyen/StaffTable.css",
+        "tainguyen/LegacyStaffShell.css"
+      ],
+      "mount_ids": [
+        "staff-sidebar",
+        "staff-menu-toggle",
+        "staff-main",
+        "admin-console",
+        "staff-sidebar-backdrop",
+        "modal",
+        "toast",
+        "pawnest-data"
+      ],
+      "h1": [
+        "Hồ sơ cá nhân"
+      ],
+      "missing_assets": [],
+      "html_bytes": 12530,
+      "result": "PASS"
+    },
+    {
+      "query": {
+        "trang": "branch-dashboard",
+        "previewRole": "VT05"
+      },
+      "exit": 0,
+      "stderr": "",
+      "http": false,
+      "resolved": "branch-dashboard",
+      "view": "VanHanh/Portal.php",
+      "includes": [
+        "public/index.php",
+        "app/Core/Auth.php",
+        "app/Models/TaiKhoan.php",
+        "Config/database.php",
+        "app/Views/layouts/KhungVanHanh.php",
+        "app/Views/Components/ManagementPages.php",
+        "app/Views/Components/MenuHopNhat.php",
+        "app/Views/Components/TaiKhoanHeader.php",
+        "app/Views/VanHanh/TongQuanChiNhanh.php"
+      ],
+      "fatal": null,
+      "scripts": [
+        "js/StaffTable.js",
+        "js/Chung.js",
+        "js/ReceptionShell.js",
+        "js/BranchOverview.js",
+        "js/StaffShellIntegration.js"
+      ],
+      "styles": [
+        "tainguyen/VanHanhBase.css",
+        "tainguyen/VanHanh.css",
+        "tainguyen/AdminConsole.css",
+        "tainguyen/MenuTaiKhoan.css",
+        "tainguyen/Management.css",
+        "tainguyen/StaffTable.css",
+        "tainguyen/BranchOverview.css",
+        "tainguyen/LegacyStaffShell.css"
+      ],
+      "mount_ids": [
+        "staff-sidebar",
+        "staff-menu-toggle",
+        "staff-main",
+        "vt05-overview",
+        "vt05-business",
+        "vt05-period",
+        "vt05-range",
+        "vt05-tip-revenue",
+        "vt05-tip-profit",
+        "vt05-tip-orders",
+        "vt05-tip-pets",
+        "vt05-revenue-title",
+        "vt05-line",
+        "vt05-action-title",
+        "vt05-composition-title",
+        "vt05-donut",
+        "vt05-operations-title",
+        "vt05-panel",
+        "vt05-panel-title",
+        "vt05-panel-close",
+        "staff-sidebar-backdrop",
+        "modal",
+        "toast",
+        "pawnest-data"
+      ],
+      "h1": [
+        "Tổng quan"
+      ],
+      "missing_assets": [],
+      "html_bytes": 23078,
+      "result": "PASS"
+    },
+    {
+      "query": {
+        "trang": "branch-bookings",
+        "previewRole": "VT05"
+      },
+      "exit": 0,
+      "stderr": "",
+      "http": false,
+      "resolved": "branch-bookings",
+      "view": "VanHanh/Portal.php",
+      "includes": [
+        "public/index.php",
+        "app/Core/Auth.php",
+        "app/Models/TaiKhoan.php",
+        "Config/database.php",
+        "app/Views/layouts/KhungVanHanh.php",
+        "app/Views/Components/ManagementPages.php",
+        "app/Views/Components/MenuHopNhat.php",
+        "app/Views/Components/TaiKhoanHeader.php",
+        "app/Views/VanHanh/LichHenChiNhanh.php"
+      ],
+      "fatal": null,
+      "scripts": [
+        "js/StaffTable.js",
+        "js/Chung.js",
+        "js/ReceptionShell.js",
+        "js/BranchBookings.js",
+        "js/StaffShellIntegration.js"
+      ],
+      "styles": [
+        "tainguyen/VanHanhBase.css",
+        "tainguyen/VanHanh.css",
+        "tainguyen/AdminConsole.css",
+        "tainguyen/MenuTaiKhoan.css",
+        "tainguyen/Management.css",
+        "tainguyen/StaffTable.css",
+        "tainguyen/BranchOverview.css",
+        "tainguyen/BranchEmployees.css",
+        "tainguyen/BranchBookings.css",
+        "tainguyen/LegacyStaffShell.css"
+      ],
+      "mount_ids": [
+        "staff-sidebar",
+        "staff-menu-toggle",
+        "staff-main",
+        "branch-bookings",
+        "staff-sidebar-backdrop",
+        "modal",
+        "toast",
+        "pawnest-data"
+      ],
+      "h1": [
+        "Lịch hẹn"
+      ],
+      "missing_assets": [],
+      "html_bytes": 15296,
+      "result": "PASS"
+    },
+    {
+      "query": {
+        "trang": "branch-rooms",
+        "previewRole": "VT05"
+      },
+      "exit": 0,
+      "stderr": "",
+      "http": false,
+      "resolved": "branch-rooms",
+      "view": "VanHanh/Portal.php",
+      "includes": [
+        "public/index.php",
+        "app/Core/Auth.php",
+        "app/Models/TaiKhoan.php",
+        "Config/database.php",
+        "app/Views/layouts/KhungVanHanh.php",
+        "app/Views/Components/ManagementPages.php",
+        "app/Views/Components/MenuHopNhat.php",
+        "app/Views/Components/TaiKhoanHeader.php",
+        "app/Views/VanHanh/PhongLuuTruChiNhanh.php"
+      ],
+      "fatal": null,
+      "scripts": [
+        "js/StaffTable.js",
+        "js/Chung.js",
+        "js/ReceptionShell.js",
+        "js/BranchRooms.js",
+        "js/StaffShellIntegration.js"
+      ],
+      "styles": [
+        "tainguyen/VanHanhBase.css",
+        "tainguyen/VanHanh.css",
+        "tainguyen/AdminConsole.css",
+        "tainguyen/MenuTaiKhoan.css",
+        "tainguyen/Management.css",
+        "tainguyen/StaffTable.css",
+        "tainguyen/BranchOverview.css",
+        "tainguyen/BranchRooms.css",
+        "tainguyen/LegacyStaffShell.css"
+      ],
+      "mount_ids": [
+        "staff-sidebar",
+        "staff-menu-toggle",
+        "staff-main",
+        "branch-rooms",
+        "staff-sidebar-backdrop",
+        "modal",
+        "toast",
+        "pawnest-data"
+      ],
+      "h1": [
+        "Phòng lưu trú"
+      ],
+      "missing_assets": [],
+      "html_bytes": 15131,
+      "result": "PASS"
+    },
+    {
+      "query": {
+        "trang": "branch-employees",
+        "previewRole": "VT05"
+      },
+      "exit": 0,
+      "stderr": "",
+      "http": false,
+      "resolved": "branch-employees",
+      "view": "VanHanh/Portal.php",
+      "includes": [
+        "public/index.php",
+        "app/Core/Auth.php",
+        "app/Models/TaiKhoan.php",
+        "Config/database.php",
+        "app/Views/layouts/KhungVanHanh.php",
+        "app/Views/Components/ManagementPages.php",
+        "app/Views/Components/MenuHopNhat.php",
+        "app/Views/Components/TaiKhoanHeader.php",
+        "app/Views/VanHanh/NhanVien.php"
+      ],
+      "fatal": null,
+      "scripts": [
+        "js/StaffTable.js",
+        "js/Chung.js",
+        "js/ReceptionShell.js",
+        "js/BranchEmployees.js",
+        "js/StaffShellIntegration.js"
+      ],
+      "styles": [
+        "tainguyen/VanHanhBase.css",
+        "tainguyen/VanHanh.css",
+        "tainguyen/AdminConsole.css",
+        "tainguyen/MenuTaiKhoan.css",
+        "tainguyen/Management.css",
+        "tainguyen/StaffTable.css",
+        "tainguyen/BranchOverview.css",
+        "tainguyen/BranchEmployees.css",
+        "tainguyen/LegacyStaffShell.css"
+      ],
+      "mount_ids": [
+        "staff-sidebar",
+        "staff-menu-toggle",
+        "staff-main",
+        "branch-employees",
+        "staff-sidebar-backdrop",
+        "modal",
+        "toast",
+        "pawnest-data"
+      ],
+      "h1": [
+        "Nhân viên"
+      ],
+      "missing_assets": [],
+      "html_bytes": 15168,
+      "result": "PASS"
+    },
+    {
+      "query": {
+        "trang": "branch-accounts",
+        "previewRole": "VT05"
+      },
+      "exit": 0,
+      "stderr": "",
+      "http": false,
+      "resolved": "branch-accounts",
+      "view": "VanHanh/Portal.php",
+      "includes": [
+        "public/index.php",
+        "app/Core/Auth.php",
+        "app/Models/TaiKhoan.php",
+        "Config/database.php",
+        "app/Views/layouts/KhungVanHanh.php",
+        "app/Views/Components/ManagementPages.php",
+        "app/Views/Components/MenuHopNhat.php",
+        "app/Views/Components/TaiKhoanHeader.php",
+        "app/Views/VanHanh/Portal.php"
+      ],
+      "fatal": null,
+      "scripts": [
+        "js/StaffTable.js",
+        "js/Chung.js",
+        "js/StaffDemo.js",
+        "js/Management.js",
+        "js/AdminConsole.js",
+        "js/StaffShellIntegration.js"
+      ],
+      "styles": [
+        "tainguyen/VanHanhBase.css",
+        "tainguyen/VanHanh.css",
+        "tainguyen/AdminConsole.css",
+        "tainguyen/MenuTaiKhoan.css",
+        "tainguyen/Management.css",
+        "tainguyen/StaffTable.css",
+        "tainguyen/LegacyStaffShell.css"
+      ],
+      "mount_ids": [
+        "staff-sidebar",
+        "staff-menu-toggle",
+        "staff-main",
+        "admin-console",
+        "staff-sidebar-backdrop",
+        "modal",
+        "toast",
+        "pawnest-data"
+      ],
+      "h1": [
+        "Tài khoản nhân viên"
+      ],
+      "missing_assets": [],
+      "html_bytes": 15010,
+      "result": "PASS"
+    },
+    {
+      "query": {
+        "trang": "branch-approvals",
+        "previewRole": "VT05"
+      },
+      "exit": 0,
+      "stderr": "",
+      "http": false,
+      "resolved": "branch-approvals",
+      "view": "VanHanh/Portal.php",
+      "includes": [
+        "public/index.php",
+        "app/Core/Auth.php",
+        "app/Models/TaiKhoan.php",
+        "Config/database.php",
+        "app/Views/layouts/KhungVanHanh.php",
+        "app/Views/Components/ManagementPages.php",
+        "app/Views/Components/MenuHopNhat.php",
+        "app/Views/Components/TaiKhoanHeader.php",
+        "app/Views/VanHanh/HangHoaChiNhanh.php"
+      ],
+      "fatal": null,
+      "scripts": [
+        "js/StaffTable.js",
+        "js/Chung.js",
+        "js/WarehouseStatus.js",
+        "js/ReceptionShell.js",
+        "js/BranchGoods.js",
+        "js/StaffShellIntegration.js"
+      ],
+      "styles": [
+        "tainguyen/VanHanhBase.css",
+        "tainguyen/VanHanh.css",
+        "tainguyen/AdminConsole.css",
+        "tainguyen/MenuTaiKhoan.css",
+        "tainguyen/Management.css",
+        "tainguyen/StaffTable.css",
+        "tainguyen/BranchOverview.css",
+        "tainguyen/BranchEmployees.css",
+        "tainguyen/BranchGoods.css",
+        "tainguyen/LegacyStaffShell.css"
+      ],
+      "mount_ids": [
+        "staff-sidebar",
+        "staff-menu-toggle",
+        "staff-main",
+        "branch-goods",
+        "staff-sidebar-backdrop",
+        "modal",
+        "toast",
+        "pawnest-data"
+      ],
+      "h1": [
+        "Hàng hóa"
+      ],
+      "missing_assets": [],
+      "html_bytes": 15265,
+      "result": "PASS"
+    },
+    {
+      "query": {
+        "trang": "branch-orders",
+        "previewRole": "VT05"
+      },
+      "exit": 0,
+      "stderr": "",
+      "http": false,
+      "resolved": "branch-orders",
+      "view": "VanHanh/Portal.php",
+      "includes": [
+        "public/index.php",
+        "app/Core/Auth.php",
+        "app/Models/TaiKhoan.php",
+        "Config/database.php",
+        "app/Views/layouts/KhungVanHanh.php",
+        "app/Views/Components/ManagementPages.php",
+        "app/Views/Components/MenuHopNhat.php",
+        "app/Views/Components/TaiKhoanHeader.php",
+        "app/Views/VanHanh/Portal.php"
+      ],
+      "fatal": null,
+      "scripts": [
+        "js/StaffTable.js",
+        "js/Chung.js",
+        "js/StaffDemo.js",
+        "js/Management.js",
+        "js/AdminConsole.js",
+        "js/StaffShellIntegration.js"
+      ],
+      "styles": [
+        "tainguyen/VanHanhBase.css",
+        "tainguyen/VanHanh.css",
+        "tainguyen/AdminConsole.css",
+        "tainguyen/MenuTaiKhoan.css",
+        "tainguyen/Management.css",
+        "tainguyen/StaffTable.css",
+        "tainguyen/LegacyStaffShell.css"
+      ],
+      "mount_ids": [
+        "staff-sidebar",
+        "staff-menu-toggle",
+        "staff-main",
+        "admin-console",
+        "staff-sidebar-backdrop",
+        "modal",
+        "toast",
+        "pawnest-data"
+      ],
+      "h1": [
+        "Tổng quan"
+      ],
+      "missing_assets": [],
+      "html_bytes": 14952,
+      "result": "PASS"
+    },
+    {
+      "query": {
+        "trang": "branch-customers",
+        "previewRole": "VT05"
+      },
+      "exit": 0,
+      "stderr": "",
+      "http": false,
+      "resolved": "branch-customers",
+      "view": "VanHanh/Portal.php",
+      "includes": [
+        "public/index.php",
+        "app/Core/Auth.php",
+        "app/Models/TaiKhoan.php",
+        "Config/database.php",
+        "app/Views/layouts/KhungVanHanh.php",
+        "app/Views/Components/ManagementPages.php",
+        "app/Views/Components/MenuHopNhat.php",
+        "app/Views/Components/TaiKhoanHeader.php",
+        "app/Views/VanHanh/Portal.php"
+      ],
+      "fatal": null,
+      "scripts": [
+        "js/StaffTable.js",
+        "js/Chung.js",
+        "js/StaffDemo.js",
+        "js/Management.js",
+        "js/AdminConsole.js",
+        "js/StaffShellIntegration.js"
+      ],
+      "styles": [
+        "tainguyen/VanHanhBase.css",
+        "tainguyen/VanHanh.css",
+        "tainguyen/AdminConsole.css",
+        "tainguyen/MenuTaiKhoan.css",
+        "tainguyen/Management.css",
+        "tainguyen/StaffTable.css",
+        "tainguyen/LegacyStaffShell.css"
+      ],
+      "mount_ids": [
+        "staff-sidebar",
+        "staff-menu-toggle",
+        "staff-main",
+        "admin-console",
+        "staff-sidebar-backdrop",
+        "modal",
+        "toast",
+        "pawnest-data"
+      ],
+      "h1": [
+        "Tổng quan"
+      ],
+      "missing_assets": [],
+      "html_bytes": 14974,
+      "result": "PASS"
+    },
+    {
+      "query": {
+        "trang": "branch-reports",
+        "previewRole": "VT05"
+      },
+      "exit": 0,
+      "stderr": "",
+      "http": false,
+      "resolved": "branch-reports",
+      "view": "VanHanh/Portal.php",
+      "includes": [
+        "public/index.php",
+        "app/Core/Auth.php",
+        "app/Models/TaiKhoan.php",
+        "Config/database.php",
+        "app/Views/layouts/KhungVanHanh.php",
+        "app/Views/Components/ManagementPages.php",
+        "app/Views/Components/MenuHopNhat.php",
+        "app/Views/Components/TaiKhoanHeader.php",
+        "app/Views/VanHanh/BaoCaoChiNhanh.php"
+      ],
+      "fatal": null,
+      "scripts": [
+        "js/StaffTable.js",
+        "js/Chung.js",
+        "js/WarehouseStatus.js",
+        "js/ReceptionShell.js",
+        "js/BranchReportCharts.js",
+        "js/BranchReports.js",
+        "js/StaffShellIntegration.js"
+      ],
+      "styles": [
+        "tainguyen/VanHanhBase.css",
+        "tainguyen/VanHanh.css",
+        "tainguyen/AdminConsole.css",
+        "tainguyen/MenuTaiKhoan.css",
+        "tainguyen/Management.css",
+        "tainguyen/StaffTable.css",
+        "tainguyen/BranchOverview.css",
+        "tainguyen/BranchEmployees.css",
+        "tainguyen/BranchReports.css",
+        "tainguyen/LegacyStaffShell.css"
+      ],
+      "mount_ids": [
+        "staff-sidebar",
+        "staff-menu-toggle",
+        "staff-main",
+        "branch-reports",
+        "staff-sidebar-backdrop",
+        "modal",
+        "toast",
+        "pawnest-data"
+      ],
+      "h1": [
+        "Báo cáo thống kê"
+      ],
+      "missing_assets": [],
+      "html_bytes": 15413,
+      "result": "PASS"
+    },
+    {
+      "query": {
+        "trang": "branch-profile",
+        "previewRole": "VT05"
+      },
+      "exit": 0,
+      "stderr": "",
+      "http": false,
+      "resolved": "branch-profile",
+      "view": "VanHanh/Portal.php",
+      "includes": [
+        "public/index.php",
+        "app/Core/Auth.php",
+        "app/Models/TaiKhoan.php",
+        "Config/database.php",
+        "app/Views/layouts/KhungVanHanh.php",
+        "app/Views/Components/ManagementPages.php",
+        "app/Views/Components/MenuHopNhat.php",
+        "app/Views/Components/TaiKhoanHeader.php",
+        "app/Views/VanHanh/Portal.php"
+      ],
+      "fatal": null,
+      "scripts": [
+        "js/StaffTable.js",
+        "js/Chung.js",
+        "js/StaffDemo.js",
+        "js/AdminConsole.js",
+        "js/StaffShellIntegration.js"
+      ],
+      "styles": [
+        "tainguyen/VanHanhBase.css",
+        "tainguyen/VanHanh.css",
+        "tainguyen/AdminConsole.css",
+        "tainguyen/MenuTaiKhoan.css",
+        "tainguyen/StaffTable.css",
+        "tainguyen/LegacyStaffShell.css"
+      ],
+      "mount_ids": [
+        "staff-sidebar",
+        "staff-menu-toggle",
+        "staff-main",
+        "admin-console",
+        "staff-sidebar-backdrop",
+        "modal",
+        "toast",
+        "pawnest-data"
+      ],
+      "h1": [
+        "Hồ sơ cá nhân"
+      ],
+      "missing_assets": [],
+      "html_bytes": 14797,
+      "result": "PASS"
+    },
+    {
+      "query": {
+        "trang": "branch-info",
+        "previewRole": "VT05"
+      },
+      "exit": 0,
+      "stderr": "",
+      "http": false,
+      "resolved": "branch-info",
+      "view": "VanHanh/Portal.php",
+      "includes": [
+        "public/index.php",
+        "app/Core/Auth.php",
+        "app/Models/TaiKhoan.php",
+        "Config/database.php",
+        "app/Views/layouts/KhungVanHanh.php",
+        "app/Views/Components/ManagementPages.php",
+        "app/Views/Components/MenuHopNhat.php",
+        "app/Views/Components/TaiKhoanHeader.php",
+        "app/Views/VanHanh/ThongTinChiNhanh.php"
+      ],
+      "fatal": null,
+      "scripts": [
+        "js/StaffTable.js",
+        "js/Chung.js",
+        "js/ReceptionShell.js",
+        "js/BranchInfo.js",
+        "js/StaffShellIntegration.js"
+      ],
+      "styles": [
+        "tainguyen/VanHanhBase.css",
+        "tainguyen/VanHanh.css",
+        "tainguyen/AdminConsole.css",
+        "tainguyen/MenuTaiKhoan.css",
+        "tainguyen/Management.css",
+        "tainguyen/StaffTable.css",
+        "tainguyen/BranchOverview.css",
+        "tainguyen/BranchEmployees.css",
+        "tainguyen/BranchInfo.css",
+        "tainguyen/LegacyStaffShell.css"
+      ],
+      "mount_ids": [
+        "staff-sidebar",
+        "staff-menu-toggle",
+        "staff-main",
+        "branch-info",
+        "staff-sidebar-backdrop",
+        "modal",
+        "toast",
+        "pawnest-data"
+      ],
+      "h1": [
+        "Thông tin chi nhánh"
+      ],
+      "missing_assets": [],
+      "html_bytes": 15264,
+      "result": "PASS"
+    },
+    {
+      "query": {
+        "trang": "system-dashboard",
+        "previewRole": "VT06"
+      },
+      "exit": 0,
+      "stderr": "",
+      "http": false,
+      "resolved": "system-dashboard",
+      "view": "VanHanh/Portal.php",
+      "includes": [
+        "public/index.php",
+        "app/Core/Auth.php",
+        "app/Models/TaiKhoan.php",
+        "Config/database.php",
+        "app/Views/layouts/KhungVanHanh.php",
+        "app/Controllers/TongQuanHeThongController.php",
+        "app/Models/TongQuanHeThong.php",
+        "app/Services/KyBaoCaoHeThong.php",
+        "app/Views/Components/ManagementPages.php",
+        "app/Views/Components/MenuHopNhat.php",
+        "app/Views/Components/TaiKhoanHeader.php",
+        "app/Views/VanHanh/TongQuanHeThong.php"
+      ],
+      "fatal": null,
+      "scripts": [
+        "js/StaffTable.js",
+        "js/Chung.js",
+        "js/ReceptionShell.js",
+        "js/ExecutiveCharts.js",
+        "js/ExecutiveDashboard.js",
+        "js/StaffShellIntegration.js"
+      ],
+      "styles": [
+        "tainguyen/VanHanhBase.css",
+        "tainguyen/VanHanh.css",
+        "tainguyen/AdminConsole.css",
+        "tainguyen/MenuTaiKhoan.css",
+        "tainguyen/Management.css",
+        "tainguyen/StaffTable.css",
+        "tainguyen/ExecutiveDashboard.css",
+        "tainguyen/LegacyStaffShell.css"
+      ],
+      "mount_ids": [
+        "staff-sidebar",
+        "staff-menu-toggle",
+        "staff-main",
+        "executive-dashboard",
+        "exec-range",
+        "exec-tab-summary",
+        "exec-tab-services",
+        "exec-tab-goods",
+        "exec-tab-customers",
+        "exec-panel",
+        "exec-kpis",
+        "exec-left-title",
+        "exec-left-control",
+        "exec-left",
+        "exec-right-title",
+        "exec-right-control",
+        "exec-right",
+        "exec-table-title",
+        "exec-export",
+        "exec-table",
+        "exec-prev",
+        "exec-page",
+        "exec-next",
+        "exec-status",
+        "exec-detail",
+        "exec-detail-title",
+        "exec-close",
+        "exec-detail-body",
+        "exec-isolate",
+        "executive-data",
+        "staff-sidebar-backdrop",
+        "modal",
+        "toast",
+        "pawnest-data"
+      ],
+      "h1": [
+        "Tổng quan"
+      ],
+      "missing_assets": [],
+      "html_bytes": 17941,
+      "result": "PASS"
+    },
+    {
+      "query": {
+        "trang": "system-employees",
+        "previewRole": "VT06"
+      },
+      "exit": 0,
+      "stderr": "",
+      "http": false,
+      "resolved": "system-employees",
+      "view": "VanHanh/Portal.php",
+      "includes": [
+        "public/index.php",
+        "app/Core/Auth.php",
+        "app/Models/TaiKhoan.php",
+        "Config/database.php",
+        "app/Views/layouts/KhungVanHanh.php",
+        "app/Controllers/NhanSuHeThongController.php",
+        "app/Models/NhanSuHeThong.php",
+        "app/Services/NhanSuHeThongProjection.php",
+        "app/Views/Components/ManagementPages.php",
+        "app/Views/Components/MenuHopNhat.php",
+        "app/Views/Components/TaiKhoanHeader.php",
+        "app/Views/VanHanh/NhanSuHeThong.php"
+      ],
+      "fatal": null,
+      "scripts": [
+        "js/StaffTable.js",
+        "js/Chung.js",
+        "js/ReceptionShell.js",
+        "js/WorkforceCharts.js",
+        "js/WorkforceDashboard.js",
+        "js/StaffShellIntegration.js"
+      ],
+      "styles": [
+        "tainguyen/VanHanhBase.css",
+        "tainguyen/VanHanh.css",
+        "tainguyen/AdminConsole.css",
+        "tainguyen/MenuTaiKhoan.css",
+        "tainguyen/Management.css",
+        "tainguyen/StaffTable.css",
+        "tainguyen/ExecutiveDashboard.css",
+        "tainguyen/WorkforceDashboard.css",
+        "tainguyen/LegacyStaffShell.css"
+      ],
+      "mount_ids": [
+        "staff-sidebar",
+        "staff-menu-toggle",
+        "staff-main",
+        "workforce-dashboard",
+        "hr-title",
+        "hr-tab-overview",
+        "hr-tab-directory",
+        "hr-tab-indicator",
+        "hr-kpis",
+        "hr-overview",
+        "hr-distribution-title",
+        "hr-chart-role",
+        "hr-bars",
+        "hr-composition-title",
+        "hr-donut",
+        "hr-structure-title",
+        "hr-structure-table",
+        "hr-structure-pagination",
+        "hr-directory",
+        "hr-search",
+        "hr-list-branch",
+        "hr-list-role",
+        "hr-directory-table",
+        "hr-directory-pagination",
+        "hr-status",
+        "hr-retry",
+        "hr-detail",
+        "hr-detail-title",
+        "hr-close",
+        "hr-detail-body",
+        "hr-detail-footer",
+        "workforce-data",
+        "staff-sidebar-backdrop",
+        "modal",
+        "toast",
+        "pawnest-data"
+      ],
+      "h1": [
+        "Nhân sự"
+      ],
+      "missing_assets": [],
+      "html_bytes": 18276,
+      "result": "PASS"
+    },
+    {
+      "query": {
+        "trang": "system-branches",
+        "previewRole": "VT06"
+      },
+      "exit": 0,
+      "stderr": "",
+      "http": false,
+      "resolved": "system-branches",
+      "view": "VanHanh/Portal.php",
+      "includes": [
+        "public/index.php",
+        "app/Core/Auth.php",
+        "app/Models/TaiKhoan.php",
+        "Config/database.php",
+        "app/Views/layouts/KhungVanHanh.php",
+        "app/Views/Components/ManagementPages.php",
+        "app/Views/Components/MenuHopNhat.php",
+        "app/Views/Components/TaiKhoanHeader.php",
+        "app/Views/VanHanh/Portal.php"
+      ],
+      "fatal": null,
+      "scripts": [
+        "js/StaffTable.js",
+        "js/Chung.js",
+        "js/StaffDemo.js",
+        "js/Management.js",
+        "js/AdminConsole.js",
+        "js/StaffShellIntegration.js"
+      ],
+      "styles": [
+        "tainguyen/VanHanhBase.css",
+        "tainguyen/VanHanh.css",
+        "tainguyen/AdminConsole.css",
+        "tainguyen/MenuTaiKhoan.css",
+        "tainguyen/Management.css",
+        "tainguyen/StaffTable.css",
+        "tainguyen/LegacyStaffShell.css"
+      ],
+      "mount_ids": [
+        "staff-sidebar",
+        "staff-menu-toggle",
+        "staff-main",
+        "admin-console",
+        "staff-sidebar-backdrop",
+        "modal",
+        "toast",
+        "pawnest-data"
+      ],
+      "h1": [
+        "Chi nhánh"
+      ],
+      "missing_assets": [],
+      "html_bytes": 13524,
+      "result": "PASS"
+    },
+    {
+      "query": {
+        "trang": "system-customers",
+        "previewRole": "VT06"
+      },
+      "exit": 0,
+      "stderr": "",
+      "http": false,
+      "resolved": "system-customers",
+      "view": "VanHanh/Portal.php",
+      "includes": [
+        "public/index.php",
+        "app/Core/Auth.php",
+        "app/Models/TaiKhoan.php",
+        "Config/database.php",
+        "app/Views/layouts/KhungVanHanh.php",
+        "app/Views/Components/ManagementPages.php",
+        "app/Views/Components/MenuHopNhat.php",
+        "app/Views/Components/TaiKhoanHeader.php",
+        "app/Views/VanHanh/Portal.php"
+      ],
+      "fatal": null,
+      "scripts": [
+        "js/StaffTable.js",
+        "js/Chung.js",
+        "js/StaffDemo.js",
+        "js/Management.js",
+        "js/AdminConsole.js",
+        "js/StaffShellIntegration.js"
+      ],
+      "styles": [
+        "tainguyen/VanHanhBase.css",
+        "tainguyen/VanHanh.css",
+        "tainguyen/AdminConsole.css",
+        "tainguyen/MenuTaiKhoan.css",
+        "tainguyen/Management.css",
+        "tainguyen/StaffTable.css",
+        "tainguyen/LegacyStaffShell.css"
+      ],
+      "mount_ids": [
+        "staff-sidebar",
+        "staff-menu-toggle",
+        "staff-main",
+        "admin-console",
+        "staff-sidebar-backdrop",
+        "modal",
+        "toast",
+        "pawnest-data"
+      ],
+      "h1": [
+        "Tổng quan hệ thống"
+      ],
+      "missing_assets": [],
+      "html_bytes": 13568,
+      "result": "PASS"
+    },
+    {
+      "query": {
+        "trang": "system-products",
+        "previewRole": "VT06"
+      },
+      "exit": 0,
+      "stderr": "",
+      "http": false,
+      "resolved": "system-products",
+      "view": "VanHanh/Portal.php",
+      "includes": [
+        "public/index.php",
+        "app/Core/Auth.php",
+        "app/Models/TaiKhoan.php",
+        "Config/database.php",
+        "app/Views/layouts/KhungVanHanh.php",
+        "app/Views/Components/ManagementPages.php",
+        "app/Views/Components/MenuHopNhat.php",
+        "app/Views/Components/TaiKhoanHeader.php",
+        "app/Views/VanHanh/Portal.php"
+      ],
+      "fatal": null,
+      "scripts": [
+        "js/StaffTable.js",
+        "js/Chung.js",
+        "js/StaffDemo.js",
+        "js/Management.js",
+        "js/AdminConsole.js",
+        "js/StaffShellIntegration.js"
+      ],
+      "styles": [
+        "tainguyen/VanHanhBase.css",
+        "tainguyen/VanHanh.css",
+        "tainguyen/AdminConsole.css",
+        "tainguyen/MenuTaiKhoan.css",
+        "tainguyen/Management.css",
+        "tainguyen/StaffTable.css",
+        "tainguyen/LegacyStaffShell.css"
+      ],
+      "mount_ids": [
+        "staff-sidebar",
+        "staff-menu-toggle",
+        "staff-main",
+        "admin-console",
+        "staff-sidebar-backdrop",
+        "modal",
+        "toast",
+        "pawnest-data"
+      ],
+      "h1": [
+        "Tổng quan hệ thống"
+      ],
+      "missing_assets": [],
+      "html_bytes": 13568,
+      "result": "PASS"
+    },
+    {
+      "query": {
+        "trang": "system-services",
+        "previewRole": "VT06"
+      },
+      "exit": 0,
+      "stderr": "",
+      "http": false,
+      "resolved": "system-services",
+      "view": "VanHanh/Portal.php",
+      "includes": [
+        "public/index.php",
+        "app/Core/Auth.php",
+        "app/Models/TaiKhoan.php",
+        "Config/database.php",
+        "app/Views/layouts/KhungVanHanh.php",
+        "app/Views/Components/ManagementPages.php",
+        "app/Views/Components/MenuHopNhat.php",
+        "app/Views/Components/TaiKhoanHeader.php",
+        "app/Views/VanHanh/Portal.php"
+      ],
+      "fatal": null,
+      "scripts": [
+        "js/StaffTable.js",
+        "js/Chung.js",
+        "js/StaffDemo.js",
+        "js/Management.js",
+        "js/AdminConsole.js",
+        "js/StaffShellIntegration.js"
+      ],
+      "styles": [
+        "tainguyen/VanHanhBase.css",
+        "tainguyen/VanHanh.css",
+        "tainguyen/AdminConsole.css",
+        "tainguyen/MenuTaiKhoan.css",
+        "tainguyen/Management.css",
+        "tainguyen/StaffTable.css",
+        "tainguyen/LegacyStaffShell.css"
+      ],
+      "mount_ids": [
+        "staff-sidebar",
+        "staff-menu-toggle",
+        "staff-main",
+        "admin-console",
+        "staff-sidebar-backdrop",
+        "modal",
+        "toast",
+        "pawnest-data"
+      ],
+      "h1": [
+        "Tổng quan hệ thống"
+      ],
+      "missing_assets": [],
+      "html_bytes": 13559,
+      "result": "PASS"
+    },
+    {
+      "query": {
+        "trang": "system-room-types",
+        "previewRole": "VT06"
+      },
+      "exit": 0,
+      "stderr": "",
+      "http": false,
+      "resolved": "system-room-types",
+      "view": "VanHanh/Portal.php",
+      "includes": [
+        "public/index.php",
+        "app/Core/Auth.php",
+        "app/Models/TaiKhoan.php",
+        "Config/database.php",
+        "app/Views/layouts/KhungVanHanh.php",
+        "app/Views/Components/ManagementPages.php",
+        "app/Views/Components/MenuHopNhat.php",
+        "app/Views/Components/TaiKhoanHeader.php",
+        "app/Views/VanHanh/Portal.php"
+      ],
+      "fatal": null,
+      "scripts": [
+        "js/StaffTable.js",
+        "js/Chung.js",
+        "js/StaffDemo.js",
+        "js/Management.js",
+        "js/AdminConsole.js",
+        "js/StaffShellIntegration.js"
+      ],
+      "styles": [
+        "tainguyen/VanHanhBase.css",
+        "tainguyen/VanHanh.css",
+        "tainguyen/AdminConsole.css",
+        "tainguyen/MenuTaiKhoan.css",
+        "tainguyen/Management.css",
+        "tainguyen/StaffTable.css",
+        "tainguyen/LegacyStaffShell.css"
+      ],
+      "mount_ids": [
+        "staff-sidebar",
+        "staff-menu-toggle",
+        "staff-main",
+        "admin-console",
+        "staff-sidebar-backdrop",
+        "modal",
+        "toast",
+        "pawnest-data"
+      ],
+      "h1": [
+        "Tổng quan hệ thống"
+      ],
+      "missing_assets": [],
+      "html_bytes": 13566,
+      "result": "PASS"
+    },
+    {
+      "query": {
+        "trang": "system-donations",
+        "previewRole": "VT06"
+      },
+      "exit": 0,
+      "stderr": "",
+      "http": false,
+      "resolved": "system-donations",
+      "view": "VanHanh/Portal.php",
+      "includes": [
+        "public/index.php",
+        "app/Core/Auth.php",
+        "app/Models/TaiKhoan.php",
+        "Config/database.php",
+        "app/Views/layouts/KhungVanHanh.php",
+        "app/Views/Components/ManagementPages.php",
+        "app/Views/Components/MenuHopNhat.php",
+        "app/Views/Components/TaiKhoanHeader.php",
+        "app/Views/VanHanh/Portal.php"
+      ],
+      "fatal": null,
+      "scripts": [
+        "js/StaffTable.js",
+        "js/Chung.js",
+        "js/StaffDemo.js",
+        "js/Management.js",
+        "js/AdminConsole.js",
+        "js/StaffShellIntegration.js"
+      ],
+      "styles": [
+        "tainguyen/VanHanhBase.css",
+        "tainguyen/VanHanh.css",
+        "tainguyen/AdminConsole.css",
+        "tainguyen/MenuTaiKhoan.css",
+        "tainguyen/Management.css",
+        "tainguyen/StaffTable.css",
+        "tainguyen/LegacyStaffShell.css"
+      ],
+      "mount_ids": [
+        "staff-sidebar",
+        "staff-menu-toggle",
+        "staff-main",
+        "admin-console",
+        "staff-sidebar-backdrop",
+        "modal",
+        "toast",
+        "pawnest-data"
+      ],
+      "h1": [
+        "Tổng quan hệ thống"
+      ],
+      "missing_assets": [],
+      "html_bytes": 13557,
+      "result": "PASS"
+    },
+    {
+      "query": {
+        "trang": "system-returns",
+        "previewRole": "VT06"
+      },
+      "exit": 0,
+      "stderr": "",
+      "http": false,
+      "resolved": "system-returns",
+      "view": "VanHanh/Portal.php",
+      "includes": [
+        "public/index.php",
+        "app/Core/Auth.php",
+        "app/Models/TaiKhoan.php",
+        "Config/database.php",
+        "app/Views/layouts/KhungVanHanh.php",
+        "app/Views/Components/ManagementPages.php",
+        "app/Views/Components/MenuHopNhat.php",
+        "app/Views/Components/TaiKhoanHeader.php",
+        "app/Views/VanHanh/Portal.php"
+      ],
+      "fatal": null,
+      "scripts": [
+        "js/StaffTable.js",
+        "js/Chung.js",
+        "js/StaffDemo.js",
+        "js/Management.js",
+        "js/AdminConsole.js",
+        "js/StaffShellIntegration.js"
+      ],
+      "styles": [
+        "tainguyen/VanHanhBase.css",
+        "tainguyen/VanHanh.css",
+        "tainguyen/AdminConsole.css",
+        "tainguyen/MenuTaiKhoan.css",
+        "tainguyen/Management.css",
+        "tainguyen/StaffTable.css",
+        "tainguyen/LegacyStaffShell.css"
+      ],
+      "mount_ids": [
+        "staff-sidebar",
+        "staff-menu-toggle",
+        "staff-main",
+        "admin-console",
+        "staff-sidebar-backdrop",
+        "modal",
+        "toast",
+        "pawnest-data"
+      ],
+      "h1": [
+        "Tổng quan hệ thống"
+      ],
+      "missing_assets": [],
+      "html_bytes": 13584,
+      "result": "PASS"
+    },
+    {
+      "query": {
+        "trang": "system-reports",
+        "previewRole": "VT06"
+      },
+      "exit": 0,
+      "stderr": "",
+      "http": 302,
+      "resolved": "system-reports",
+      "view": "VanHanh/Portal.php",
+      "includes": [
+        "public/index.php",
+        "app/Core/Auth.php",
+        "app/Models/TaiKhoan.php",
+        "Config/database.php",
+        "app/Views/layouts/KhungVanHanh.php"
+      ],
+      "fatal": null,
+      "scripts": [],
+      "styles": [],
+      "mount_ids": [],
+      "h1": [],
+      "missing_assets": [],
+      "html_bytes": 0,
+      "result": "PASS"
+    },
+    {
+      "query": {
+        "trang": "system-profile",
+        "previewRole": "VT06"
+      },
+      "exit": 0,
+      "stderr": "",
+      "http": false,
+      "resolved": "system-profile",
+      "view": "VanHanh/Portal.php",
+      "includes": [
+        "public/index.php",
+        "app/Core/Auth.php",
+        "app/Models/TaiKhoan.php",
+        "Config/database.php",
+        "app/Views/layouts/KhungVanHanh.php",
+        "app/Views/Components/ManagementPages.php",
+        "app/Views/Components/MenuHopNhat.php",
+        "app/Views/Components/TaiKhoanHeader.php",
+        "app/Views/VanHanh/Portal.php"
+      ],
+      "fatal": null,
+      "scripts": [
+        "js/StaffTable.js",
+        "js/Chung.js",
+        "js/StaffDemo.js",
+        "js/AdminConsole.js",
+        "js/StaffShellIntegration.js"
+      ],
+      "styles": [
+        "tainguyen/VanHanhBase.css",
+        "tainguyen/VanHanh.css",
+        "tainguyen/AdminConsole.css",
+        "tainguyen/MenuTaiKhoan.css",
+        "tainguyen/StaffTable.css",
+        "tainguyen/LegacyStaffShell.css"
+      ],
+      "mount_ids": [
+        "staff-sidebar",
+        "staff-menu-toggle",
+        "staff-main",
+        "admin-console",
+        "staff-sidebar-backdrop",
+        "modal",
+        "toast",
+        "pawnest-data"
+      ],
+      "h1": [
+        "Hồ sơ cá nhân"
+      ],
+      "missing_assets": [],
+      "html_bytes": 13164,
+      "result": "PASS"
+    },
+    {
+      "query": {
+        "trang": "le-tan-tong-quan",
+        "tab": "overview",
+        "previewRole": "VT02"
+      },
+      "exit": 0,
+      "stderr": "",
+      "http": false,
+      "resolved": "le-tan-tong-quan",
+      "view": "VanHanh/TongQuan.php",
+      "includes": [
+        "public/index.php",
+        "app/Core/Auth.php",
+        "app/Models/TaiKhoan.php",
+        "Config/database.php",
+        "app/Views/layouts/KhungVanHanh.php",
+        "app/Views/Components/MenuHopNhat.php",
+        "app/Views/Components/TaiKhoanHeader.php",
+        "app/Views/VanHanh/TongQuan.php",
+        "app/Views/VanHanh/TongQuanNguon.php"
+      ],
+      "fatal": null,
+      "scripts": [
+        "js/StaffTable.js",
+        "js/Chung.js",
+        "js/StaffDemo.js",
+        "js/ReceptionRoomData.js",
+        "js/ReceptionDashboard.js",
+        "js/ThuNgan.js",
+        "js/LeTan.js",
+        "js/AdminConsole.js",
+        "js/StaffShellIntegration.js"
+      ],
+      "styles": [
+        "tainguyen/VanHanhBase.css",
+        "tainguyen/VanHanh.css",
+        "tainguyen/AdminConsole.css",
+        "tainguyen/StaffOpsTheme.css",
+        "tainguyen/MenuTaiKhoan.css",
+        "tainguyen/ThuNgan.css",
+        "tainguyen/ReceptionDashboard.css",
+        "tainguyen/ReceptionOverview.css",
+        "tainguyen/StaffTable.css",
+        "tainguyen/LegacyStaffShell.css"
+      ],
+      "mount_ids": [
+        "staff-sidebar",
+        "staff-menu-toggle",
+        "staff-main",
+        "staff-sidebar-backdrop",
+        "modal",
+        "toast",
+        "pawnest-data"
+      ],
+      "h1": [
+        "Tổng quan"
+      ],
+      "missing_assets": [],
+      "html_bytes": 14999,
+      "result": "PASS"
+    },
+    {
+      "query": {
+        "trang": "le-tan-tong-quan",
+        "tab": "history",
+        "previewRole": "VT02"
+      },
+      "exit": 0,
+      "stderr": "",
+      "http": false,
+      "resolved": "le-tan-tong-quan",
+      "view": "VanHanh/TongQuan.php",
+      "includes": [
+        "public/index.php",
+        "app/Core/Auth.php",
+        "app/Models/TaiKhoan.php",
+        "Config/database.php",
+        "app/Views/layouts/KhungVanHanh.php",
+        "app/Views/Components/MenuHopNhat.php",
+        "app/Views/Components/TaiKhoanHeader.php",
+        "app/Views/VanHanh/TongQuan.php"
+      ],
+      "fatal": null,
+      "scripts": [
+        "js/StaffTable.js",
+        "js/Chung.js",
+        "js/StaffDemo.js",
+        "js/ReceptionRoomData.js",
+        "js/ReceptionDashboard.js",
+        "js/ThuNgan.js",
+        "js/LeTan.js",
+        "js/StaffShellIntegration.js"
+      ],
+      "styles": [
+        "tainguyen/VanHanhBase.css",
+        "tainguyen/VanHanh.css",
+        "tainguyen/AdminConsole.css",
+        "tainguyen/StaffOpsTheme.css",
+        "tainguyen/MenuTaiKhoan.css",
+        "tainguyen/ThuNgan.css",
+        "tainguyen/ReceptionDashboard.css",
+        "tainguyen/StaffTable.css",
+        "tainguyen/LegacyStaffShell.css"
+      ],
+      "mount_ids": [
+        "staff-sidebar",
+        "staff-menu-toggle",
+        "staff-main",
+        "staff-app",
+        "staff-sidebar-backdrop",
+        "modal",
+        "toast",
+        "pawnest-data"
+      ],
+      "h1": [
+        "Lịch sử giao dịch"
+      ],
+      "missing_assets": [],
+      "html_bytes": 13397,
+      "result": "PASS"
+    },
+    {
+      "query": {
+        "trang": "le-tan-lich-dat",
+        "tab": "rooms",
+        "previewRole": "VT02"
+      },
+      "exit": 0,
+      "stderr": "",
+      "http": false,
+      "resolved": "le-tan-lich-dat",
+      "view": "VanHanh/LichDat/DanhSach.php",
+      "includes": [
+        "public/index.php",
+        "app/Core/Auth.php",
+        "app/Models/TaiKhoan.php",
+        "Config/database.php",
+        "app/Views/layouts/KhungVanHanh.php",
+        "app/Views/Components/MenuHopNhat.php",
+        "app/Views/Components/TaiKhoanHeader.php",
+        "app/Views/VanHanh/PhongLuuTru.php"
+      ],
+      "fatal": null,
+      "scripts": [
+        "js/StaffTable.js",
+        "js/Chung.js",
+        "js/StaffDemo.js",
+        "js/ReceptionRoomData.js",
+        "js/ReceptionDashboard.js",
+        "js/ThuNgan.js",
+        "js/LeTan.js",
+        "js/PhongLeTan.js",
+        "js/StaffShellIntegration.js"
+      ],
+      "styles": [
+        "tainguyen/VanHanhBase.css",
+        "tainguyen/VanHanh.css",
+        "tainguyen/AdminConsole.css",
+        "tainguyen/StaffOpsTheme.css",
+        "tainguyen/MenuTaiKhoan.css",
+        "tainguyen/ThuNgan.css",
+        "tainguyen/PhongLeTan.css",
+        "tainguyen/ReceptionDashboard.css",
+        "tainguyen/ReceptionOverview.css",
+        "tainguyen/StaffTable.css",
+        "tainguyen/LegacyStaffShell.css"
+      ],
+      "mount_ids": [
+        "staff-sidebar",
+        "staff-menu-toggle",
+        "staff-main",
+        "reception-rooms",
+        "staff-sidebar-backdrop",
+        "modal",
+        "toast",
+        "pawnest-data"
+      ],
+      "h1": [
+        "Phòng lưu trú"
+      ],
+      "missing_assets": [],
+      "html_bytes": 13292,
+      "result": "PASS"
+    },
+    {
+      "query": {
+        "trang": "le-tan-lich-dat",
+        "tab": "services",
+        "previewRole": "VT02"
+      },
+      "exit": 0,
+      "stderr": "",
+      "http": false,
+      "resolved": "le-tan-lich-dat",
+      "view": "VanHanh/LichDat/DanhSach.php",
+      "includes": [
+        "public/index.php",
+        "app/Core/Auth.php",
+        "app/Models/TaiKhoan.php",
+        "Config/database.php",
+        "app/Views/layouts/KhungVanHanh.php",
+        "app/Views/Components/MenuHopNhat.php",
+        "app/Views/Components/TaiKhoanHeader.php",
+        "app/Views/VanHanh/LichDat/DanhSach.php"
+      ],
+      "fatal": null,
+      "scripts": [
+        "js/StaffTable.js",
+        "js/Chung.js",
+        "js/StaffDemo.js",
+        "js/ReceptionRoomData.js",
+        "js/ReceptionDashboard.js",
+        "js/ThuNgan.js",
+        "js/LeTan.js",
+        "js/StaffShellIntegration.js"
+      ],
+      "styles": [
+        "tainguyen/VanHanhBase.css",
+        "tainguyen/VanHanh.css",
+        "tainguyen/AdminConsole.css",
+        "tainguyen/StaffOpsTheme.css",
+        "tainguyen/MenuTaiKhoan.css",
+        "tainguyen/ThuNgan.css",
+        "tainguyen/ReceptionDashboard.css",
+        "tainguyen/StaffTable.css",
+        "tainguyen/LegacyStaffShell.css"
+      ],
+      "mount_ids": [
+        "staff-sidebar",
+        "staff-menu-toggle",
+        "staff-main",
+        "staff-app",
+        "staff-sidebar-backdrop",
+        "modal",
+        "toast",
+        "pawnest-data"
+      ],
+      "h1": [
+        "Dịch vụ"
+      ],
+      "missing_assets": [],
+      "html_bytes": 13108,
+      "result": "PASS"
+    },
+    {
+      "query": {
+        "trang": "le-tan-lich-dat",
+        "tab": "assignments",
+        "previewRole": "VT02"
+      },
+      "exit": 0,
+      "stderr": "",
+      "http": false,
+      "resolved": "le-tan-lich-dat",
+      "view": "VanHanh/LichDat/DanhSach.php",
+      "includes": [
+        "public/index.php",
+        "app/Core/Auth.php",
+        "app/Models/TaiKhoan.php",
+        "Config/database.php",
+        "app/Views/layouts/KhungVanHanh.php",
+        "app/Views/Components/MenuHopNhat.php",
+        "app/Views/Components/TaiKhoanHeader.php",
+        "app/Views/VanHanh/PhanCong.php"
+      ],
+      "fatal": null,
+      "scripts": [
+        "js/ReceptionAssignment.js",
+        "js/StaffTable.js",
+        "js/Chung.js",
+        "js/StaffDemo.js",
+        "js/ReceptionRoomData.js",
+        "js/ReceptionDashboard.js",
+        "js/ThuNgan.js",
+        "js/LeTan.js",
+        "js/StaffShellIntegration.js"
+      ],
+      "styles": [
+        "tainguyen/VanHanhBase.css",
+        "tainguyen/VanHanh.css",
+        "tainguyen/AdminConsole.css",
+        "tainguyen/StaffOpsTheme.css",
+        "tainguyen/MenuTaiKhoan.css",
+        "tainguyen/ThuNgan.css",
+        "tainguyen/ReceptionDashboard.css",
+        "tainguyen/ReceptionOverview.css",
+        "tainguyen/ReceptionAssignment.css",
+        "tainguyen/StaffTable.css",
+        "tainguyen/LegacyStaffShell.css"
+      ],
+      "mount_ids": [
+        "staff-sidebar",
+        "staff-menu-toggle",
+        "staff-main",
+        "reception-assignment",
+        "staff-sidebar-backdrop",
+        "modal",
+        "toast",
+        "pawnest-data"
+      ],
+      "h1": [
+        "Phân công"
+      ],
+      "missing_assets": [],
+      "html_bytes": 13312,
+      "result": "PASS"
+    },
+    {
+      "query": {
+        "trang": "le-tan-lich-dat",
+        "queue": "fees",
+        "previewRole": "VT02"
+      },
+      "exit": 0,
+      "stderr": "",
+      "http": false,
+      "resolved": "le-tan-lich-dat",
+      "view": "VanHanh/LichDat/DanhSach.php",
+      "includes": [
+        "public/index.php",
+        "app/Core/Auth.php",
+        "app/Models/TaiKhoan.php",
+        "Config/database.php",
+        "app/Views/layouts/KhungVanHanh.php",
+        "app/Views/Components/MenuHopNhat.php",
+        "app/Views/Components/TaiKhoanHeader.php",
+        "app/Views/VanHanh/LichDat/DanhSach.php"
+      ],
+      "fatal": null,
+      "scripts": [
+        "js/StaffTable.js",
+        "js/Chung.js",
+        "js/StaffDemo.js",
+        "js/ReceptionRoomData.js",
+        "js/ReceptionDashboard.js",
+        "js/ThuNgan.js",
+        "js/LeTan.js",
+        "js/StaffShellIntegration.js"
+      ],
+      "styles": [
+        "tainguyen/VanHanhBase.css",
+        "tainguyen/VanHanh.css",
+        "tainguyen/AdminConsole.css",
+        "tainguyen/StaffOpsTheme.css",
+        "tainguyen/MenuTaiKhoan.css",
+        "tainguyen/ThuNgan.css",
+        "tainguyen/ReceptionDashboard.css",
+        "tainguyen/StaffTable.css",
+        "tainguyen/LegacyStaffShell.css"
+      ],
+      "mount_ids": [
+        "staff-sidebar",
+        "staff-menu-toggle",
+        "staff-main",
+        "staff-app",
+        "staff-sidebar-backdrop",
+        "modal",
+        "toast",
+        "pawnest-data"
+      ],
+      "h1": [
+        "Lịch đặt dịch vụ"
+      ],
+      "missing_assets": [],
+      "html_bytes": 13122,
+      "result": "PASS"
+    },
+    {
+      "query": {
+        "trang": "branch-dashboard",
+        "view": "services",
+        "previewRole": "VT05"
+      },
+      "exit": 0,
+      "stderr": "",
+      "http": false,
+      "resolved": "branch-dashboard",
+      "view": "VanHanh/Portal.php",
+      "includes": [
+        "public/index.php",
+        "app/Core/Auth.php",
+        "app/Models/TaiKhoan.php",
+        "Config/database.php",
+        "app/Views/layouts/KhungVanHanh.php",
+        "app/Views/Components/ManagementPages.php",
+        "app/Views/Components/MenuHopNhat.php",
+        "app/Views/Components/TaiKhoanHeader.php",
+        "app/Views/VanHanh/DichVuChiNhanh.php"
+      ],
+      "fatal": null,
+      "scripts": [
+        "js/StaffTable.js",
+        "js/Chung.js",
+        "js/ReceptionShell.js",
+        "js/BranchServices.js",
+        "js/StaffShellIntegration.js"
+      ],
+      "styles": [
+        "tainguyen/VanHanhBase.css",
+        "tainguyen/VanHanh.css",
+        "tainguyen/AdminConsole.css",
+        "tainguyen/MenuTaiKhoan.css",
+        "tainguyen/Management.css",
+        "tainguyen/StaffTable.css",
+        "tainguyen/BranchOverview.css",
+        "tainguyen/BranchEmployees.css",
+        "tainguyen/BranchServices.css",
+        "tainguyen/LegacyStaffShell.css"
+      ],
+      "mount_ids": [
+        "staff-sidebar",
+        "staff-menu-toggle",
+        "staff-main",
+        "branch-services",
+        "staff-sidebar-backdrop",
+        "modal",
+        "toast",
+        "pawnest-data"
+      ],
+      "h1": [
+        "Dịch vụ"
+      ],
+      "missing_assets": [],
+      "html_bytes": 15489,
+      "result": "PASS"
+    },
+    {
+      "query": {
+        "trang": "branch-dashboard",
+        "view": "materials",
+        "previewRole": "VT05"
+      },
+      "exit": 0,
+      "stderr": "",
+      "http": false,
+      "resolved": "branch-dashboard",
+      "view": "VanHanh/Portal.php",
+      "includes": [
+        "public/index.php",
+        "app/Core/Auth.php",
+        "app/Models/TaiKhoan.php",
+        "Config/database.php",
+        "app/Views/layouts/KhungVanHanh.php",
+        "app/Views/Components/ManagementPages.php",
+        "app/Views/Components/MenuHopNhat.php",
+        "app/Views/Components/TaiKhoanHeader.php",
+        "app/Views/VanHanh/Portal.php"
+      ],
+      "fatal": null,
+      "scripts": [
+        "js/StaffTable.js",
+        "js/Chung.js",
+        "js/StaffDemo.js",
+        "js/Management.js",
+        "js/AdminConsole.js",
+        "js/StaffShellIntegration.js"
+      ],
+      "styles": [
+        "tainguyen/VanHanhBase.css",
+        "tainguyen/VanHanh.css",
+        "tainguyen/AdminConsole.css",
+        "tainguyen/MenuTaiKhoan.css",
+        "tainguyen/Management.css",
+        "tainguyen/StaffTable.css",
+        "tainguyen/LegacyStaffShell.css"
+      ],
+      "mount_ids": [
+        "staff-sidebar",
+        "staff-menu-toggle",
+        "staff-main",
+        "admin-console",
+        "staff-sidebar-backdrop",
+        "modal",
+        "toast",
+        "pawnest-data"
+      ],
+      "h1": [
+        "Định mức vật tư"
+      ],
+      "missing_assets": [],
+      "html_bytes": 15222,
+      "result": "PASS"
+    },
+    {
+      "query": {
+        "trang": "branch-dashboard",
+        "view": "products",
+        "previewRole": "VT05"
+      },
+      "exit": 0,
+      "stderr": "",
+      "http": false,
+      "resolved": "branch-dashboard",
+      "view": "VanHanh/Portal.php",
+      "includes": [
+        "public/index.php",
+        "app/Core/Auth.php",
+        "app/Models/TaiKhoan.php",
+        "Config/database.php",
+        "app/Views/layouts/KhungVanHanh.php",
+        "app/Views/Components/ManagementPages.php",
+        "app/Views/Components/MenuHopNhat.php",
+        "app/Views/Components/TaiKhoanHeader.php",
+        "app/Views/VanHanh/HangHoaChiNhanh.php"
+      ],
+      "fatal": null,
+      "scripts": [
+        "js/StaffTable.js",
+        "js/Chung.js",
+        "js/WarehouseStatus.js",
+        "js/ReceptionShell.js",
+        "js/BranchGoods.js",
+        "js/StaffShellIntegration.js"
+      ],
+      "styles": [
+        "tainguyen/VanHanhBase.css",
+        "tainguyen/VanHanh.css",
+        "tainguyen/AdminConsole.css",
+        "tainguyen/MenuTaiKhoan.css",
+        "tainguyen/Management.css",
+        "tainguyen/StaffTable.css",
+        "tainguyen/BranchOverview.css",
+        "tainguyen/BranchEmployees.css",
+        "tainguyen/BranchGoods.css",
+        "tainguyen/LegacyStaffShell.css"
+      ],
+      "mount_ids": [
+        "staff-sidebar",
+        "staff-menu-toggle",
+        "staff-main",
+        "branch-goods",
+        "staff-sidebar-backdrop",
+        "modal",
+        "toast",
+        "pawnest-data"
+      ],
+      "h1": [
+        "Hàng hóa"
+      ],
+      "missing_assets": [],
+      "html_bytes": 15474,
+      "result": "PASS"
+    },
+    {
+      "query": {
+        "trang": "branch-dashboard",
+        "view": "inventory",
+        "previewRole": "VT05"
+      },
+      "exit": 0,
+      "stderr": "",
+      "http": false,
+      "resolved": "branch-dashboard",
+      "view": "VanHanh/Portal.php",
+      "includes": [
+        "public/index.php",
+        "app/Core/Auth.php",
+        "app/Models/TaiKhoan.php",
+        "Config/database.php",
+        "app/Views/layouts/KhungVanHanh.php",
+        "app/Views/Components/ManagementPages.php",
+        "app/Views/Components/MenuHopNhat.php",
+        "app/Views/Components/TaiKhoanHeader.php",
+        "app/Views/VanHanh/HangHoaChiNhanh.php"
+      ],
+      "fatal": null,
+      "scripts": [
+        "js/StaffTable.js",
+        "js/Chung.js",
+        "js/WarehouseStatus.js",
+        "js/ReceptionShell.js",
+        "js/BranchGoods.js",
+        "js/StaffShellIntegration.js"
+      ],
+      "styles": [
+        "tainguyen/VanHanhBase.css",
+        "tainguyen/VanHanh.css",
+        "tainguyen/AdminConsole.css",
+        "tainguyen/MenuTaiKhoan.css",
+        "tainguyen/Management.css",
+        "tainguyen/StaffTable.css",
+        "tainguyen/BranchOverview.css",
+        "tainguyen/BranchEmployees.css",
+        "tainguyen/BranchGoods.css",
+        "tainguyen/LegacyStaffShell.css"
+      ],
+      "mount_ids": [
+        "staff-sidebar",
+        "staff-menu-toggle",
+        "staff-main",
+        "branch-goods",
+        "staff-sidebar-backdrop",
+        "modal",
+        "toast",
+        "pawnest-data"
+      ],
+      "h1": [
+        "Hàng hóa"
+      ],
+      "missing_assets": [],
+      "html_bytes": 15489,
+      "result": "PASS"
+    },
+    {
+      "query": {
+        "trang": "branch-dashboard",
+        "view": "donations",
+        "previewRole": "VT05"
+      },
+      "exit": 0,
+      "stderr": "",
+      "http": false,
+      "resolved": "branch-dashboard",
+      "view": "VanHanh/Portal.php",
+      "includes": [
+        "public/index.php",
+        "app/Core/Auth.php",
+        "app/Models/TaiKhoan.php",
+        "Config/database.php",
+        "app/Views/layouts/KhungVanHanh.php",
+        "app/Views/Components/ManagementPages.php",
+        "app/Views/Components/MenuHopNhat.php",
+        "app/Views/Components/TaiKhoanHeader.php",
+        "app/Views/VanHanh/Portal.php"
+      ],
+      "fatal": null,
+      "scripts": [
+        "js/StaffTable.js",
+        "js/Chung.js",
+        "js/StaffDemo.js",
+        "js/Management.js",
+        "js/AdminConsole.js",
+        "js/StaffShellIntegration.js"
+      ],
+      "styles": [
+        "tainguyen/VanHanhBase.css",
+        "tainguyen/VanHanh.css",
+        "tainguyen/AdminConsole.css",
+        "tainguyen/MenuTaiKhoan.css",
+        "tainguyen/Management.css",
+        "tainguyen/StaffTable.css",
+        "tainguyen/LegacyStaffShell.css"
+      ],
+      "mount_ids": [
+        "staff-sidebar",
+        "staff-menu-toggle",
+        "staff-main",
+        "admin-console",
+        "staff-sidebar-backdrop",
+        "modal",
+        "toast",
+        "pawnest-data"
+      ],
+      "h1": [
+        "Quyên góp"
+      ],
+      "missing_assets": [],
+      "html_bytes": 15186,
+      "result": "PASS"
+    },
+    {
+      "query": {
+        "trang": "system-reports",
+        "view": "finance",
+        "previewRole": "VT06"
+      },
+      "exit": 0,
+      "stderr": "",
+      "http": 302,
+      "resolved": "system-reports",
+      "view": "VanHanh/Portal.php",
+      "includes": [
+        "public/index.php",
+        "app/Core/Auth.php",
+        "app/Models/TaiKhoan.php",
+        "Config/database.php",
+        "app/Views/layouts/KhungVanHanh.php"
+      ],
+      "fatal": null,
+      "scripts": [],
+      "styles": [],
+      "mount_ids": [],
+      "h1": [],
+      "missing_assets": [],
+      "html_bytes": 0,
+      "result": "PASS"
+    },
+    {
+      "query": {
+        "trang": "system-reports",
+        "view": "sales",
+        "previewRole": "VT06"
+      },
+      "exit": 0,
+      "stderr": "",
+      "http": 302,
+      "resolved": "system-reports",
+      "view": "VanHanh/Portal.php",
+      "includes": [
+        "public/index.php",
+        "app/Core/Auth.php",
+        "app/Models/TaiKhoan.php",
+        "Config/database.php",
+        "app/Views/layouts/KhungVanHanh.php"
+      ],
+      "fatal": null,
+      "scripts": [],
+      "styles": [],
+      "mount_ids": [],
+      "h1": [],
+      "missing_assets": [],
+      "html_bytes": 0,
+      "result": "PASS"
+    },
+    {
+      "query": {
+        "trang": "system-reports",
+        "view": "services",
+        "previewRole": "VT06"
+      },
+      "exit": 0,
+      "stderr": "",
+      "http": 302,
+      "resolved": "system-reports",
+      "view": "VanHanh/Portal.php",
+      "includes": [
+        "public/index.php",
+        "app/Core/Auth.php",
+        "app/Models/TaiKhoan.php",
+        "Config/database.php",
+        "app/Views/layouts/KhungVanHanh.php"
+      ],
+      "fatal": null,
+      "scripts": [],
+      "styles": [],
+      "mount_ids": [],
+      "h1": [],
+      "missing_assets": [],
+      "html_bytes": 0,
+      "result": "PASS"
+    },
+    {
+      "query": {
+        "trang": "system-reports",
+        "view": "stays",
+        "previewRole": "VT06"
+      },
+      "exit": 0,
+      "stderr": "",
+      "http": 302,
+      "resolved": "system-reports",
+      "view": "VanHanh/Portal.php",
+      "includes": [
+        "public/index.php",
+        "app/Core/Auth.php",
+        "app/Models/TaiKhoan.php",
+        "Config/database.php",
+        "app/Views/layouts/KhungVanHanh.php"
+      ],
+      "fatal": null,
+      "scripts": [],
+      "styles": [],
+      "mount_ids": [],
+      "h1": [],
+      "missing_assets": [],
+      "html_bytes": 0,
+      "result": "PASS"
+    },
+    {
+      "query": {
+        "trang": "system-reports",
+        "view": "inventory",
+        "previewRole": "VT06"
+      },
+      "exit": 0,
+      "stderr": "",
+      "http": 302,
+      "resolved": "system-reports",
+      "view": "VanHanh/Portal.php",
+      "includes": [
+        "public/index.php",
+        "app/Core/Auth.php",
+        "app/Models/TaiKhoan.php",
+        "Config/database.php",
+        "app/Views/layouts/KhungVanHanh.php"
+      ],
+      "fatal": null,
+      "scripts": [],
+      "styles": [],
+      "mount_ids": [],
+      "h1": [],
+      "missing_assets": [],
+      "html_bytes": 0,
+      "result": "PASS"
+    },
+    {
+      "query": {
+        "trang": "system-reports",
+        "view": "donations",
+        "previewRole": "VT06"
+      },
+      "exit": 0,
+      "stderr": "",
+      "http": 302,
+      "resolved": "system-reports",
+      "view": "VanHanh/Portal.php",
+      "includes": [
+        "public/index.php",
+        "app/Core/Auth.php",
+        "app/Models/TaiKhoan.php",
+        "Config/database.php",
+        "app/Views/layouts/KhungVanHanh.php"
+      ],
+      "fatal": null,
+      "scripts": [],
+      "styles": [],
+      "mount_ids": [],
+      "h1": [],
+      "missing_assets": [],
+      "html_bytes": 0,
+      "result": "PASS"
+    }
+  ],
+  "limitations": [
+    "PHP HTML preview smoke only, not JavaScript execution, real login, live DB, ACL or mutation verification.",
+    "No claim about unfetched remote commits, deleted refs or external artifacts."
+  ],
+  "merge_worktree_status": {
+    "exit": 0,
+    "output": "D .agents/skills/pawnest-development/SKILL.md\n D .agents/skills/pawnest-development/references/ajax-conventions.md\n D .agents/skills/pawnest-development/references/api-contract.md\n D .agents/skills/pawnest-development/references/architecture.md\n D .agents/skills/pawnest-development/references/auth-operations.md\n D .agents/skills/pawnest-development/references/auth-test-history.md\n D .agents/skills/pawnest-development/references/coding-conventions.md\n D .agents/skills/pawnest-development/references/database.md\n D .agents/skills/pawnest-development/references/dependency-matrix.md\n D .agents/skills/pawnest-development/references/environment.md\n D .agents/skills/pawnest-development/references/file-ownership.md\n D .agents/skills/pawnest-development/references/frontend-integration.md\n D .agents/skills/pawnest-development/references/git-workflow.md\n D .agents/skills/pawnest-development/references/handover-checklist.md\n D .agents/skills/pawnest-development/references/integration-contract.md\n D .agents/skills/pawnest-development/references/responsibilities.md\n D .agents/skills/pawnest-development/references/service-contract.md\n D .agents/skills/pawnest-development/references/sources-and-decisions.md\n D .agents/skills/pawnest-development/references/testing.md\n D .agents/skills/pawnest-fe/SKILL.md\n D .agents/skills/pawnest-integration/SKILL.md\n D .agents/skills/pawnest-integration/agents/openai.yaml\n D .agents/skills/pawnest-integration/references/contract-template.md\n D .agents/skills/pawnest-integration/references/team-ownership.md\n D .agents/skills/pawnest-integration/references/transport-auth.md\n D Config/database.example.php\n M app/Views/Components/ManagementPages.php\n M app/Views/Components/MenuQuanTri.php\n M app/Views/Components/MenuVanHanh.php\n M app/Views/layouts/KhungVanHanh.php\n D docs/CauTrucGiaoDienSauChuanHoa.md\n D docs/KiemKeCauTrucGiaoDien.md\n D docs/NhatKyThucHien-Minh\n D docs/NhatKyThucHien-Minh.md\n D docs/ThamChieuPawNest/DatLich.html\n D docs/ThamChieuPawNest/DoiChieuCuoi.json\n D docs/ThamChieuPawNest/DoiChieuHienThi.json\n D docs/ThamChieuPawNest/DuLieuThamChieu.json\n D docs/ThamChieuPawNest/KetQuaKiemThu.json\n D docs/ThamChieuPawNest/KiemThuBoSung.json\n D docs/ThamChieuPawNest/KiemTraConsole.json\n D docs/ThamChieuPawNest/KiemTraNhomFocus.json\n D docs/ThamChieuPawNest/LienHe.html\n D docs/ThamChieuPawNest/LoiKiemThu.png\n D docs/ThamChieuPawNest/LuuTru.html\n D docs/ThamChieuPawNest/QuyenGop.html\n D docs/ThamChieuPawNest/Spa.html\n D docs/ThamChieuPawNest/TrangChu.html\n D docs/ThamChieuPawNest/app.js\n D docs/ThamChieuPawNest/art/cat.svg\n D docs/ThamChieuPawNest/art/dog.svg\n D docs/ThamChieuPawNest/art/doodles.svg\n D docs/ThamChieuPawNest/brush.jpg\n D docs/ThamChieuPawNest/cat-toy.jpg\n D docs/ThamChieuPawNest/food-cat.jpg\n D docs/ThamChieuPawNest/goc-chi-tiet-1440.png\n D docs/ThamChieuPawNest/goc-chi-tiet-390.png\n D docs/ThamChieuPawNest/goc-dat-lich-ket-hop-1440.png\n D docs/ThamChieuPawNest/goc-dat-lich-ket-hop-390.png\n D docs/ThamChieuPawNest/goc-lien-he-1440.png\n D docs/ThamChieuPawNest/goc-lien-he-390.png\n D docs/ThamChieuPawNest/goc-luu-tru-1440.png\n D docs/ThamChieuPawNest/goc-luu-tru-390.png\n D docs/ThamChieuPawNest/goc-quyen-gop-1440.png\n D docs/ThamChieuPawNest/goc-quyen-gop-390.png\n D docs/ThamChieuPawNest/goc-san-pham-1440.png\n D docs/ThamChieuPawNest/goc-san-pham-390.png\n D docs/ThamChieuPawNest/goc-spa-1440.png\n D docs/ThamChieuPawNest/goc-spa-390.png\n D docs/ThamChieuPawNest/goc-tai-khoan-1440.png\n D docs/ThamChieuPawNest/goc-tai-khoan-390.png\n D docs/ThamChieuPawNest/goc-thanh-toan-1440.png\n D docs/ThamChieuPawNest/goc-thanh-toan-390.png\n D docs/ThamChieuPawNest/goc-trang-chu-1440.png\n D docs/ThamChieuPawNest/goc-trang-chu-390.png\n D docs/ThamChieuPawNest/leash.jpg\n D docs/ThamChieuPawNest/litter.jpg\n D docs/ThamChieuPawNest/local-chi-tiet-1440.png\n D docs/ThamChieuPawNest/local-chi-tiet-390.png\n D docs/ThamChieuPawNest/local-dat-lich-ket-hop-1440.png\n D docs/ThamChieuPawNest/local-dat-lich-ket-hop-390.png\n D docs/ThamChieuPawNest/local-lien-he-1440.png\n D docs/ThamChieuPawNest/local-lien-he-390.png\n D docs/ThamChieuPawNest/local-luu-tru-1440.png\n D docs/ThamChieuPawNest/local-luu-tru-390.png\n D docs/ThamChieuPawNest/local-quyen-gop-1440.png\n D docs/ThamChieuPawNest/local-quyen-gop-390.png\n D docs/ThamChieuPawNest/local-san-pham-1440.png\n D docs/ThamChieuPawNest/local-san-pham-390.png\n D docs/ThamChieuPawNest/local-spa-1440.png\n D docs/ThamChieuPawNest/local-spa-390.png\n D docs/ThamChieuPawNest/local-tai-khoan-1440.png\n D docs/ThamChieuPawNest/local-tai-khoan-390.png\n D docs/ThamChieuPawNest/local-thanh-toan-1440.png\n D docs/ThamChieuPawNest/local-thanh-toan-390.png\n D docs/ThamChieuPawNest/local-trang-chu-1440.png\n D docs/ThamChieuPawNest/local-trang-chu-390.png\n D docs/ThamChieuPawNest/pate-dog.jpg\n D docs/ThamChieuPawNest/pate.jpg\n D docs/ThamChieuPawNest/room.jpg\n D docs/ThamChieuPawNest/style.css\n D docs/ThamChieuPawNest/toy.jpg\n D docs/ThamChieuPawNest/ux.js\n D docs/frontend/IMAGE_SOURCES.md\n D docs/frontend/anh-goc/pexels-20329051.jpg\n D docs/frontend/anh-goc/pexels-31318382.jpg\n D docs/frontend/anh-goc/pexels-6131162.jpg\n D docs/frontend/anh-goc/pexels-6131569.jpg\n D docs/frontend/frontend-integration-input.md\n D docs/frontend/frontend-skill-update-report.md\n D docs/integration/handover-checklist.md\n D docs/integration/luong-backend-skill-acceptance.md\n D docs/integration/luong-review/luong-auth-contract.md\n D docs/integration/luong-review/luong-backend-review.md\n D docs/integration/luong-review/luong-integration-input.md\n D docs/integration/luong-review/luong-service-requirements.md\n D docs/integration/luong-review/luong-shared-core-review.md\n D docs/integration/luong-review/luong-test-results.md\n D docs/integration/minh-contract-review.md\n D docs/integration/parallel-development-plan.md\n D docs/integration/pawnest-integration-adoption.md\n D docs/integration/pawnest-skill-acceptance-final.md\n D docs/integration/pending-decisions.md\n D docs/integration/skill-system-handover.md\n D docs/shared-skill-comparison.md\n M public/js/AdminConsole.js\n M public/js/LeTan.js\n M public/js/Management.js\n M public/js/StaffDemo.js\n M public/js/Stocktake.js\n M public/js/ThuNgan.js\n M public/tainguyen/ChamSoc.css\n M public/tainguyen/Management.css\n M public/tainguyen/ThuNgan.css\n M public/tainguyen/VanHanh.css\n D routes/web.php\n?? handover/menu-badges-cleaning/\n?? public/js/DongHoVanHanh.js",
+    "error": ""
+  },
+  "merge_worktree_candidate_paths": [
+    "handover/menu-badges-cleaning/stocktake-approved-warehouse.png",
+    "handover/menu-badges-cleaning/VT06-1440.png",
+    "handover/menu-badges-cleaning/VT06-390.png",
+    "handover/menu-badges-cleaning/VT06-768.png"
+  ]
+}

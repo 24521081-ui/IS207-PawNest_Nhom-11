@@ -1,0 +1,9 @@
+
+.vn-date,.vn-clock {display:block;position:relative;min-width:0}
+.vn-date::after,.vn-clock::after {position:absolute;right:11px;top:50%;transform:translateY(-50%);content:"▾";pointer-events:none;color:#38525e}
+.vn-date::after {content:"";width:13px;height:12px;border:1.5px solid currentColor;border-top-width:4px;border-radius:2px}
+body .vn-date input[type=date],body .vn-clock select {position:absolute!important;right:0;top:0;bottom:0;width:34px!important;height:100%!important;min-width:0!important;opacity:0;cursor:pointer;padding:0!important}
+body .vn-date input[type=text],body .vn-clock input[type=text] {width:100%!important;min-width:0!important;padding-right:33px!important}
+.service-filter .vn-date {width:145px;max-width:100%}
+.vn-date:focus-within,.vn-clock:focus-within {outline:2px solid #3e7c96;outline-offset:1px;border-radius:6px}
+.vn-date input[type=text]:invalid {border-color:#a43828}

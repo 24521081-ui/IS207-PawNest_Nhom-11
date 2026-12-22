@@ -1,0 +1,11 @@
+--- app/Views/Components/ManagementPages.php.before
++++ app/Views/Components/ManagementPages.php
+@@ -19,7 +19,7 @@
+     'services' => ['Dịch vụ', '✦', 'dashboard'],
+     'materials' => ['Định mức vật tư', '≡', 'dashboard'],
+     'rooms' => ['Phòng lưu trú', '▦'],
+-    'products' => ['Sản phẩm', '◈', 'dashboard'],
++    'products' => ['Hàng hóa', '◈', 'dashboard'],
+     'donations' => ['Quyên góp', '♡', 'dashboard'],
+     'inventory' => ['Kho hàng', '▤', 'dashboard'],
+     'approvals' => ['Phê duyệt phiếu kho', '✓'],

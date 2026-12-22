@@ -1,0 +1,21 @@
+{
+  "base": "http://localhost:8012",
+  "attempts": "One documented demo credential per role. No account/password changes.",
+  "results": [
+    {
+      "role": "VT02",
+      "email": "letan.demo@pawnest.local",
+      "http": 200,
+      "success": true,
+      "message": "Response navigated; authenticated session checked separately.",
+      "authenticatedRole": "VT02",
+      "branch": "CN01",
+      "sessionHttp": 200,
+      "url": "http://localhost:8012/index.php?trang=le-tan-tong-quan",
+      "result": "PASS",
+      "sessionAfterRefresh": 200,
+      "logoutHttp": 200,
+      "sessionAfterLogout": 401
+    }
+  ]
+}

@@ -30,7 +30,7 @@ function auth(mode = 'login') {
                 auth();
                 $('#auth-message').textContent = result.message;
             } else {
-                if (result.data.Ma_VT !== 'VT01' && P.page === 'dang-nhap' && new URLSearchParams(location.search).has('next')) {
+                if (P.page === 'dang-nhap' && new URLSearchParams(location.search).has('next')) {
                     // Router kiểm tra đích theo phiên vừa đăng nhập.
                     location.replace(location.href);
                     return;

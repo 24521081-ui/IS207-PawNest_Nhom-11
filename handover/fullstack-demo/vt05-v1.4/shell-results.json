@@ -1,0 +1,45 @@
+{
+  "results": [
+    {
+      "name": "Refined header reused",
+      "status": "PASS",
+      "scope": "CLI shell harness; live customer CRUD NOT_RUN"
+    },
+    {
+      "name": "Five approved navigation groups",
+      "status": "PASS",
+      "scope": "CLI shell harness; live customer CRUD NOT_RUN"
+    },
+    {
+      "name": "Customer active menu",
+      "status": "PASS",
+      "scope": "CLI shell harness; live customer CRUD NOT_RUN"
+    },
+    {
+      "name": "Original content retained",
+      "status": "PASS",
+      "scope": "CLI shell harness; live customer CRUD NOT_RUN"
+    },
+    {
+      "name": "CSRF JSON retained",
+      "status": "PASS",
+      "scope": "CLI shell harness; live customer CRUD NOT_RUN"
+    },
+    {
+      "name": "Single toggle handler",
+      "status": "PASS",
+      "scope": "CLI shell harness; live customer CRUD NOT_RUN"
+    },
+    {
+      "name": "Sidebar matches refined width",
+      "status": "PASS",
+      "scope": "CLI shell harness; live customer CRUD NOT_RUN"
+    },
+    {
+      "name": "No JS exceptions",
+      "status": "PASS",
+      "scope": "CLI shell harness; live customer CRUD NOT_RUN"
+    }
+  ],
+  "errors": []
+}

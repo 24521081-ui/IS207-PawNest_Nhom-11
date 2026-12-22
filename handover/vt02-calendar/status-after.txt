@@ -1,0 +1,59 @@
+﻿ M .agents/skills/pawnest-fe/SKILL.md
+ M .agents/skills/pawnest-integration/SKILL.md
+ M app/Views/Components/DauTrang.php
+ M app/Views/Components/ManagementPages.php
+ M app/Views/Components/MenuQuanTri.php
+ M app/Views/Components/MenuVanHanh.php
+ M app/Views/VanHanh/TongQuan.php
+ M app/Views/layouts/KhungCuaHang.php
+ M app/Views/layouts/KhungVanHanh.php
+ M public/index.php
+ M public/js/AdminConsole.js
+ M public/js/LeTan.js
+ M public/js/Management.js
+ M public/js/PhongLeTan.js
+ M public/js/Stocktake.js
+ M public/js/ThuNgan.js
+ M public/js/XacThuc.js
+ M public/tainguyen/AdminConsole.css
+ M public/tainguyen/ChamSoc.css
+ M public/tainguyen/Management.css
+ M public/tainguyen/StaffOpsTheme.css
+ M public/tainguyen/ThuNgan.css
+ M public/tainguyen/VanHanh.css
+?? .agents/skills/pawnest-integration/references/vt02-schema-freeze-learn.md
+?? app/Views/VanHanh/LichDat/Calendar.php
+?? app/Views/VanHanh/PhanCong.php
+?? app/Views/VanHanh/TongQuanNguon.php
+?? docs/frontend/assignment-principles.md
+?? docs/frontend/reception-design-system.md
+?? docs/integration/vt02-assignment-learn.md
+?? docs/integration/vt02-workspace-audit.md
+?? handover/.merge-copy-manifest.json
+?? handover/BUSINESS_REQUIREMENTS_AUDIT.md
+?? handover/FE_BE_INTEGRATION.md
+?? handover/FRONTEND_DATABASE_AUDIT.md
+?? handover/IMPLEMENTATION_STATUS.md
+?? handover/PROGRESS.md
+?? handover/README.md
+?? handover/ROLE_THEME_AUTH_ALIGNMENT.md
+?? handover/VT02-POS/
+?? handover/VT02-THANH-TOAN.md
+?? handover/VT02-VT04_BACKEND_TEST_READINESS.md
+?? handover/baseline-sha256.json
+?? handover/screenshots/
+?? handover/vt02-assignment/
+?? handover/vt02-calendar/
+?? handover/vt02-dashboard/
+?? handover/vt02-menu/
+?? public/js/ReceptionAssignment.js
+?? public/js/ReceptionCalendar.js
+?? public/js/ReceptionDashboard.js
+?? public/js/ReceptionRoomData.js
+?? public/js/StaffTable.js
+?? public/tainguyen/ReceptionAssignment.css
+?? public/tainguyen/ReceptionCalendar.css
+?? public/tainguyen/ReceptionDashboard.css
+?? public/tainguyen/ReceptionOverview.css
+?? public/tainguyen/StaffTable.css
+?? public/tainguyen/fonts/

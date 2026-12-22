@@ -1,0 +1,96 @@
+﻿ M .agents/skills/pawnest-fe/SKILL.md
+ M .agents/skills/pawnest-integration/SKILL.md
+ M app/Views/Components/DauTrang.php
+ M app/Views/Components/ManagementPages.php
+ M app/Views/Components/MenuQuanTri.php
+ M app/Views/Components/MenuVanHanh.php
+ M app/Views/VanHanh/TongQuan.php
+ M app/Views/layouts/KhungCuaHang.php
+ M app/Views/layouts/KhungVanHanh.php
+ M public/index.php
+ M public/js/AdminConsole.js
+ M public/js/LeTan.js
+ M public/js/Management.js
+ M public/js/PhongLeTan.js
+ M public/js/Stocktake.js
+ M public/js/ThuNgan.js
+ M public/js/XacThuc.js
+ M public/tainguyen/AdminConsole.css
+ M public/tainguyen/ChamSoc.css
+ M public/tainguyen/Management.css
+ M public/tainguyen/PhongLeTan.css
+ M public/tainguyen/StaffOpsTheme.css
+ M public/tainguyen/ThuNgan.css
+ M public/tainguyen/VanHanh.css
+?? .agents/skills/pawnest-integration/references/vt02-schema-freeze-learn.md
+?? app/Views/Components/MenuKho.php
+?? app/Views/VanHanh/Kho/Inventory.php
+?? app/Views/VanHanh/Kho/NhapKho/Workspace.php
+?? app/Views/VanHanh/Kho/TongQuan.php
+?? app/Views/VanHanh/Kho/Workspace.php
+?? app/Views/VanHanh/LichDat/Calendar.php
+?? app/Views/VanHanh/PhanCong.php
+?? app/Views/VanHanh/PhongLuuTru.php
+?? app/Views/VanHanh/ThanhToan/Workspace.php
+?? app/Views/VanHanh/TongQuanNguon.php
+?? docs/frontend/assignment-principles.md
+?? docs/frontend/reception-design-system.md
+?? docs/frontend/room-monitoring-principles.md
+?? docs/integration/vt02-assignment-learn.md
+?? docs/integration/vt02-backend-demo-learn.md
+?? docs/integration/vt02-payment-learn.md
+?? docs/integration/vt02-rooms-learn.md
+?? docs/integration/vt02-workspace-audit.md
+?? docs/integration/vt04-inventory-learn.md
+?? docs/integration/vt04-receipts-learn.md
+?? handover/.merge-copy-manifest.json
+?? handover/BUSINESS_REQUIREMENTS_AUDIT.md
+?? handover/FE_BE_INTEGRATION.md
+?? handover/FRONTEND_DATABASE_AUDIT.md
+?? handover/IMPLEMENTATION_STATUS.md
+?? handover/PROGRESS.md
+?? handover/README.md
+?? handover/ROLE_THEME_AUTH_ALIGNMENT.md
+?? handover/VT02-POS/
+?? handover/VT02-THANH-TOAN.md
+?? handover/VT02-VT04_BACKEND_TEST_READINESS.md
+?? handover/backend-connected/
+?? handover/baseline-sha256.json
+?? handover/git-sync/
+?? handover/payment-v1.4/
+?? handover/screenshots/
+?? handover/vt02-assignment/
+?? handover/vt02-calendar/
+?? handover/vt02-dashboard/
+?? handover/vt02-menu/
+?? handover/vt02-rooms/
+?? handover/vt04-inventory/
+?? handover/vt04-overview/
+?? handover/vt04-receipts/
+?? handover/vt04-stocktake/
+?? public/js/ReceptionAssignment.js
+?? public/js/ReceptionCalendar.js
+?? public/js/ReceptionDashboard.js
+?? public/js/ReceptionLive.js
+?? public/js/ReceptionPayment.js
+?? public/js/ReceptionRoomData.js
+?? public/js/ReceptionShell.js
+?? public/js/StaffTable.js
+?? public/js/WarehouseInventory.js
+?? public/js/WarehouseOverview.js
+?? public/js/WarehouseOverviewFixture.js
+?? public/js/WarehouseReceiptDraft.js
+?? public/js/WarehouseReceiptFixture.js
+?? public/js/WarehouseReceipts.js
+?? public/js/WarehouseStatus.js
+?? public/tainguyen/ReceptionAssignment.css
+?? public/tainguyen/ReceptionCalendar.css
+?? public/tainguyen/ReceptionDashboard.css
+?? public/tainguyen/ReceptionLive.css
+?? public/tainguyen/ReceptionOverview.css
+?? public/tainguyen/ReceptionPayment.css
+?? public/tainguyen/StaffTable.css
+?? public/tainguyen/WarehouseInventory.css
+?? public/tainguyen/WarehouseOverview.css
+?? public/tainguyen/WarehouseReceipts.css
+?? public/tainguyen/fonts/

@@ -1,0 +1,16 @@
+{
+  "database\\00_Drop_Objects.sql": true,
+  "database\\01_Tables.sql": true,
+  "database\\02_Functions.sql": true,
+  "database\\03_Triggers.sql": true,
+  "database\\04_Procedures.sql": true,
+  "database\\05_Views.sql": true,
+  "database\\06_Events.sql": true,
+  "database\\08_Sample_Data_v3.sql": true,
+  "database\\09_Test_Cases.sql": true,
+  "database\\README.txt": true,
+  "public\\api\\auth.php": true,
+  "app\\Core\\Auth.php": true,
+  "public\\js\\PhongLeTan.js": true,
+  "public\\tainguyen\\PhongLeTan.css": true
+}

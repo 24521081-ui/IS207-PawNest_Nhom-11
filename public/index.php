@@ -348,7 +348,9 @@ $adminRouteConfig = [
 'branch-customers'=>['role'=>'VT05','page'=>'customers','ten'=>'Khách hàng','moTa'=>'Tra cứu khách hàng và thú cưng tại chi nhánh.'],
 'branch-reports'=>['role'=>'VT05','page'=>'reports','ten'=>'Báo cáo chi nhánh','moTa'=>'Theo dõi doanh thu, đơn hàng và lịch đặt của chi nhánh.'],
 'branch-profile'=>['role'=>'VT05','page'=>'profile','ten'=>'Hồ sơ cá nhân','moTa'=>'Thông tin phiên đăng nhập.'],
+'branch-info'=>['role'=>'VT05','page'=>'branch-info','ten'=>'Thông tin chi nhánh','moTa'=>'Hồ sơ vận hành chi nhánh đang quản lý.'],
 'system-dashboard'=>['role'=>'VT06','page'=>'dashboard','ten'=>'Tổng quan hệ thống','moTa'=>'Tổng hợp hoạt động toàn hệ thống.'],
+'system-employees'=>['role'=>'VT06','page'=>'employees','ten'=>'Nhân sự','moTa'=>'Tra cứu nhân sự toàn hệ thống.'],
 'system-branches'=>['role'=>'VT06','page'=>'branches','ten'=>'Quản lý chi nhánh','moTa'=>'Theo dõi tình trạng hoạt động của từng chi nhánh.'],
 'system-customers'=>['role'=>'VT06','page'=>'customers','ten'=>'Quản lý khách hàng','moTa'=>'Tra cứu khách hàng và thú cưng theo chi nhánh.'],
 'system-products'=>['role'=>'VT06','page'=>'products','ten'=>'Quản lý sản phẩm','moTa'=>'Tra cứu sản phẩm theo mã, tên hoặc danh mục.'],
@@ -377,7 +379,7 @@ $returnParams = static function (string $route) use ($danhSachTrang): array {
     $file = $danhSachTrang[$route]['file'] ?? '';
     $keys = str_starts_with($file, 'VanHanh/')
         ? ['id', 'tab', 'bill', 'careDetail', 'q', 'queue', 'status', 'date', 'kind', 'page']
-        : [];
+        : ($route === 'dat-lich' ? ['dich-vu', 'cn', 'goi'] : ['id']);
     $params = [];
     foreach ($keys as $key) {
         $value = thamSo($key);
@@ -389,12 +391,14 @@ $adminPreview = false;
 require_once THU_MUC_GOC . '/app/Core/Auth.php';
 try {
     $user = currentUser();
-    if ($user && $user['Ma_VT'] !== 'VT01' && $trang === 'dang-nhap') {
+    if ($user && $trang === 'dang-nhap') {
         $role = $user['Ma_VT'];
         $next = thamSo('next');
         $target = $danhSachTrang[$next] ?? [];
-        $allowed = isset($previewDashboards[$role]) && ($target['role'] ?? null) === $role;
-        $home = ($previewDashboards[$role] ?? 'trang-chu');
+        $allowed = $role === 'VT01'
+            ? str_starts_with($target['file'] ?? '', 'TaiKhoan/') || $next === 'dat-lich'
+            : isset($previewDashboards[$role]) && ($target['role'] ?? null) === $role;
+        $home = $role === 'VT01' ? 'tai-khoan' : ($previewDashboards[$role] ?? 'trang-chu');
         header('Location: ' . ($allowed ? url($next, $returnParams($next)) : url($home)));
         exit;
     }
@@ -433,7 +437,7 @@ try {
     }
     if ($cauHinh && str_starts_with($cauHinh['file'], 'TaiKhoan/')) {
         if (!$user) {
-            header('Location: ' . url('dang-nhap'));
+            header('Location: ' . url('dang-nhap', ['next' => $trang] + $returnParams($trang)));
             exit;
         }
         requireRole(['VT01']);

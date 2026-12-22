@@ -1,0 +1,66 @@
+--- app/Views/layouts/KhungVanHanh.php.before
++++ app/Views/layouts/KhungVanHanh.php
+@@ -93,6 +93,7 @@
+ $branchRooms = $roleCode === 'VT05' && $trang === 'branch-rooms' && ($managementPage ?? '') === 'rooms';
+ $branchServices = $roleCode === 'VT05' && $trang === 'branch-dashboard' && ($managementPage ?? '') === 'services';
+ $branchReports = $roleCode === 'VT05' && $trang === 'branch-reports' && ($managementPage ?? '') === 'reports';
++$branchInfo = $roleCode === 'VT05' && $trang === 'branch-info';
+ $branchGoods = $roleCode === 'VT05' && in_array($managementPage ?? '', ['products','inventory','approvals'], true);
+ $goodsTab = $branchGoods ? (['inventory'=>'inventory','approvals'=>'documents'][$managementPage] ?? 'orders') : 'orders';
+ if ($branchGoods) { $managementPage = 'products'; $tenTrang = 'Hàng hóa'; $tieuDeTrang = $tenTrang . ' | PawNest'; }
+@@ -100,6 +101,7 @@
+ if ($branchOverview || $branchEmployees || $branchBookings || $branchRooms || $branchServices) $branchName = (string) ($user['Ten_CN'] ?? ('Chi nhánh ' . $branchCode));
+ if ($branchGoods) $branchName = (string) ($user['Ten_CN'] ?? ('Chi nhánh ' . $branchCode));
+ if ($branchReports) $branchName = (string) ($user['Ten_CN'] ?? ('Chi nhánh ' . $branchCode));
++if ($branchInfo) $branchName = (string) ($user['Ten_CN'] ?? ('Chi nhánh ' . $branchCode));
+ ?>
+ <!doctype html>
+ <html lang="vi">
+@@ -140,6 +142,7 @@
+     <?php if ($branchServices): ?><link rel="stylesheet" href="tainguyen/BranchOverview.css"><link rel="stylesheet" href="tainguyen/BranchEmployees.css"><link rel="stylesheet" href="tainguyen/BranchServices.css"><?php endif; ?>
+     <?php if ($branchGoods): ?><link rel="stylesheet" href="tainguyen/BranchOverview.css"><link rel="stylesheet" href="tainguyen/BranchEmployees.css"><link rel="stylesheet" href="tainguyen/BranchGoods.css"><?php endif; ?>
+     <?php if ($branchReports): ?><link rel="stylesheet" href="tainguyen/BranchOverview.css"><link rel="stylesheet" href="tainguyen/BranchEmployees.css"><link rel="stylesheet" href="tainguyen/BranchReports.css"><?php endif; ?>
++    <?php if ($branchInfo): ?><link rel="stylesheet" href="tainguyen/BranchOverview.css"><link rel="stylesheet" href="tainguyen/BranchEmployees.css"><link rel="stylesheet" href="tainguyen/BranchInfo.css"><?php endif; ?>
+     <script src="js/StaffTable.js" defer></script>
+ </head>
+ <body class="staff-body role-<?= h(strtolower($roleCode)) ?><?= in_array($roleCode, ['VT02', 'VT03', 'VT04'], true) ? ' staff-ops-theme' : '' ?><?= ($warehouseWorkspace || $warehouseMovements || $receptionOverview || $receptionAssignment || $receptionCalendar || $roomMap || $paymentWorkspace) ? ' reception-overview' : '' ?><?= $paymentWorkspace ? ' reception-payment' : '' ?><?= $receptionAssignment ? ' reception-assignment' : '' ?><?= $receptionCalendar ? ' reception-calendar' : '' ?><?= !empty($adminPreview) ? ' is-preview' : '' ?>">
+@@ -147,6 +150,7 @@
+     <a class="skip-link" href="#staff-main">Đến nội dung chính</a>
+     <?php if ($branchGoods): ?><script>document.body.classList.add('vt05-overview-page','vt05-goods-page');</script><?php endif; ?>
+     <?php if ($branchReports): ?><script>document.body.classList.add('vt05-overview-page','vt05-reports-page');</script><?php endif; ?>
++    <?php if ($branchInfo): ?><script>document.body.classList.add('vt05-overview-page','vt05-info-page');</script><?php endif; ?>
+     <div class="staff-shell">
+         <aside class="staff-sidebar" id="staff-sidebar" aria-label="Điều hướng vận hành">
+             <?php require THU_MUC_VIEWS . '/Components/' . ($roleCode === 'VT04' ? 'MenuKho.php' : ($roleCode === 'VT02' ? 'MenuVanHanh.php' : 'MenuQuanTri.php')); ?>
+@@ -190,6 +194,8 @@
+                 <div class="staff-content-inner">
+                     <?php if ($branchOverview): ?>
+                         <?php require THU_MUC_VIEWS . '/VanHanh/TongQuanChiNhanh.php'; ?>
++                    <?php elseif ($branchInfo): ?>
++                        <?php require THU_MUC_VIEWS . '/VanHanh/ThongTinChiNhanh.php'; ?>
+                     <?php elseif ($branchReports): ?>
+                         <?php require THU_MUC_VIEWS . '/VanHanh/BaoCaoChiNhanh.php'; ?>
+                     <?php elseif ($branchGoods): ?>
+@@ -245,11 +251,11 @@
+             'branchName' => $branchName,
+             'staffName' => $staffName,
+             'serviceApi' => $receptionLive ? 'api/dich-vu-dat-lich.php' : null,
+-            ...(($paymentWorkspace || $branchOverview || $branchEmployees || $branchBookings || $branchRooms || $branchServices || $branchGoods || $branchReports) ? ['logoutApi' => 'api/auth.php?action=logout'] : []),
++            ...(($paymentWorkspace || $branchOverview || $branchEmployees || $branchBookings || $branchRooms || $branchServices || $branchGoods || $branchReports || $branchInfo) ? ['logoutApi' => 'api/auth.php?action=logout'] : []),
+         ],
+     ], JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?></script>
+     <script src="js/Chung.js" defer></script>
+-    <?php if (isset($managementPage) && !$branchOverview && !$branchEmployees && !$branchBookings && !$branchRooms && !$branchServices && !$branchGoods && !$branchReports): ?>
++    <?php if (isset($managementPage) && !$branchOverview && !$branchEmployees && !$branchBookings && !$branchRooms && !$branchServices && !$branchGoods && !$branchReports && !$branchInfo): ?>
+     <script src="js/StaffDemo.js" defer></script>
+     <script src="js/Management.js" defer></script>
+     <?php endif; ?>
+@@ -258,6 +264,8 @@
+     <?php endif; ?>
+     <?php if ($branchOverview): ?>
+     <script src="js/ReceptionShell.js" defer></script><script src="js/BranchOverview.js" defer></script>
++    <?php elseif ($branchInfo): ?>
++    <script src="js/ReceptionShell.js" defer></script><script src="js/BranchInfo.js" defer></script>
+     <?php elseif ($branchReports): ?>
+     <script src="js/WarehouseStatus.js" defer></script><script src="js/ReceptionShell.js" defer></script><script src="js/BranchReportCharts.js" defer></script><script src="js/BranchReports.js" defer></script>
+     <?php elseif ($branchGoods): ?>

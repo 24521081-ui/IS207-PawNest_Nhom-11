@@ -1,0 +1,92 @@
+[
+  {
+    "role": "VT02",
+    "route": "le-tan-tong-quan",
+    "status": "PASS",
+    "scope": "HTTP status 200 + VT05 assets absent only; workflows NOT_RUN"
+  },
+  {
+    "role": "VT02",
+    "route": "le-tan-lich-dat",
+    "status": "PASS",
+    "scope": "HTTP status 200 + VT05 assets absent only; workflows NOT_RUN"
+  },
+  {
+    "role": "VT02",
+    "route": "le-tan-phan-cong",
+    "status": "FAIL",
+    "scope": "HTTP status 200 + VT05 assets absent only; workflows NOT_RUN"
+  },
+  {
+    "role": "VT02",
+    "route": "le-tan-thanh-toan",
+    "status": "FAIL",
+    "scope": "HTTP status 200 + VT05 assets absent only; workflows NOT_RUN"
+  },
+  {
+    "role": "VT03",
+    "route": "care-dashboard",
+    "status": "PASS",
+    "scope": "HTTP status 200 + VT05 assets absent only; workflows NOT_RUN"
+  },
+  {
+    "role": "VT03",
+    "route": "care-assignments",
+    "status": "PASS",
+    "scope": "HTTP status 200 + VT05 assets absent only; workflows NOT_RUN"
+  },
+  {
+    "role": "VT03",
+    "route": "care-rooms",
+    "status": "PASS",
+    "scope": "HTTP status 200 + VT05 assets absent only; workflows NOT_RUN"
+  },
+  {
+    "role": "VT04",
+    "route": "warehouse-dashboard",
+    "status": "PASS",
+    "scope": "HTTP status 200 + VT05 assets absent only; workflows NOT_RUN"
+  },
+  {
+    "role": "VT04",
+    "route": "warehouse-inventory",
+    "status": "PASS",
+    "scope": "HTTP status 200 + VT05 assets absent only; workflows NOT_RUN"
+  },
+  {
+    "role": "VT04",
+    "route": "warehouse-inbound",
+    "status": "PASS",
+    "scope": "HTTP status 200 + VT05 assets absent only; workflows NOT_RUN"
+  },
+  {
+    "role": "VT04",
+    "route": "warehouse-stocktake",
+    "status": "PASS",
+    "scope": "HTTP status 200 + VT05 assets absent only; workflows NOT_RUN"
+  },
+  {
+    "role": "VT04",
+    "route": "warehouse-movements",
+    "status": "PASS",
+    "scope": "HTTP status 200 + VT05 assets absent only; workflows NOT_RUN"
+  },
+  {
+    "role": "VT05",
+    "route": "branch-dashboard&view=services",
+    "status": "PASS",
+    "scope": "HTTP status 200 + VT05 assets absent only; workflows NOT_RUN"
+  },
+  {
+    "role": "VT05",
+    "route": "branch-employees",
+    "status": "PASS",
+    "scope": "HTTP status 200 + VT05 assets absent only; workflows NOT_RUN"
+  },
+  {
+    "role": "VT06",
+    "route": "system-dashboard",
+    "status": "PASS",
+    "scope": "HTTP status 200 + VT05 assets absent only; workflows NOT_RUN"
+  }
+]

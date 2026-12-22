@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demo VT05 Tổng quan V1.4 — PawNest</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fff;color:#27364b;font:15px/1.6 'Segoe UI',Arial,sans-serif}header{padding:24px 5vw;border-bottom:1px solid #d6dce1}h1{font-size:24px;margin:0 0 8px;font-weight:600}p{margin:8px 0}a{color:#326acb}main{padding:24px 5vw;max-width:1500px;margin:auto}.live{display:inline-block;background:#27364b;color:#fff;padding:10px 18px;border-radius:5px;text-decoration:none;margin:8px 12px 8px 0}.layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px}nav{display:flex;flex-direction:column;gap:5px;align-self:start;position:sticky;top:14px}button{font:inherit;text-align:left;padding:8px 12px;color:inherit;background:white;border:1px solid transparent;border-radius:4px;cursor:pointer}button:hover,button[aria-pressed=true]{background:#edf4ff;border-color:#b5d8fc}button:focus-visible,a:focus-visible{outline:2px solid #326acb;outline-offset:3px}figure{margin:0;min-width:0}img{display:block;max-width:100%;height:auto;border:1px solid #d6dce1}figcaption{margin:0 0 14px}h2{font-size:18px;font-weight:500;margin:0 0 6px}.note{padding:12px 0;border-block:1px solid #edf0f4;margin:16px 0 24px}.muted{color:#526176;font-size:13px}.links{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:24px}@media(max-width:760px){.layout{grid-template-columns:1fr}nav{position:static;max-height:260px;overflow:auto}}
+</style>
+<header><h1>PawNest · Demo Tổng quan VT05 V1.4</h1><p>Toàn bộ phần đã triển khai trong đợt này: giao diện, tương tác, responsive, bằng chứng kiểm thử và tài liệu bàn giao.</p><a class="live" href="http://127.0.0.1:60937/index.php?trang=branch-dashboard&amp;previewRole=VT05" target="_blank" rel="noopener">Mở bản chạy tương tác</a></header>
+<main>
+<h2>Thử trực tiếp trên bản chạy</h2>
+<p>Đổi bốn kỳ báo cáo; thu gọn/mở Sidebar; hover hoặc Tab vào “Chưa có dữ liệu” dưới KPI; nhấn từng mục Cần xử lý; chuyển nhóm trong panel; nhấn lại cùng nhóm, nút × hoặc Escape để đóng.</p>
+<div class="note"><strong>Trạng thái hiện tại: IMPLEMENTED_NOT_VERIFIED.</strong><p>KPI và vận hành hiển thị — vì chưa có nguồn/API được xác nhận. Line chart, donut có số liệu, panel nhân viên và danh sách nghiệp vụ thật chưa triển khai xong. 1366×768 còn cuộn dọc. Đây là bản xem trước, không phải dữ liệu kinh doanh thật.</p><p class="muted">29 assertion trình duyệt, 17 helper test và 15 route smoke đạt. Matrix 120 ca: 10 PASS · 63 BLOCKED · 47 NOT_RUN. Không thay đổi database hoặc commit/push.</p></div>
+<div class="links"><a href="VT05_TongQuan_V1.4_Checkpoint.md">Checkpoint và file thay đổi</a><a href="AUDIT.md">Audit nguồn và dependency</a><a href="TEST_MATRIX.md">120 ca nghiệm thu</a><a href="../../docs/integration/vt05-overview-learn.md">32 mục Learn</a></div>
+<div class="layout"><nav aria-label="Ảnh demo" id="nav"></nav><figure><figcaption><h2 id="title"></h2><p id="description" class="muted"></p></figcaption><img id="screen" alt="" loading="eager"></figure></div>
+</main>
+<script>
+const screens=[
+['01-default-blocked','Tổng quan mặc định','Ba tầng nội dung, bốn vị trí KPI và trạng thái chưa kết nối nguồn.'],
+['02-sidebar-collapsed','Sidebar thu gọn','Component hiện có, cơ chế thu gọn dành cho desktop.'],
+['03-period-focus','Bộ chọn kỳ báo cáo','Một dropdown dùng chung; ảnh focus bằng bàn phím, không phải ảnh dropdown native đang mở.'],
+['04-today-blocked','Kỳ Hôm nay','Nhãn kỳ đổi; số liệu vẫn chưa xác định, không thay bằng 0.'],
+['05-last7-blocked','Kỳ 7 ngày gần nhất','Nhóm vận hành hôm nay không đổi theo kỳ báo cáo.'],
+['06-previous-month-blocked','Kỳ Tháng trước','Chỉ đổi trạng thái hiển thị; chưa có truy vấn analytics.'],
+['07-profit-blocked-tooltip','Tooltip lợi nhuận gộp','Giải thích thiếu dữ liệu giá vốn; hỗ trợ focus và Escape.'],
+['08-line-unavailable','Vùng doanh thu lũy kế','Chưa có series thật; không có crosshair hoặc đường doanh thu giả.'],
+['09-donut-unavailable','Vùng cơ cấu doanh thu','Vòng neutral và ba nguồn đã duyệt; chưa có phân bổ số liệu.'],
+['10-legend-disabled','Legend khi thiếu dữ liệu','Không bật tương tác lựa chọn khi chưa có dữ liệu nguồn.'],
+['11-panel-receipts-blocked','Panel phiếu nhập kho','Overlay bên phải, thông báo thiếu nguồn và lifecycle duyệt.'],
+['12-panel-counts-blocked','Panel phiếu kiểm kê','Chuyển nhóm ngay trong cùng panel; không tự map Nháp thành Chờ duyệt.'],
+['13-panel-late-blocked','Panel lịch hẹn quá giờ','Ghi rõ thiếu mốc tiếp nhận và trạng thái thực tế.'],
+['14-panel-stock-blocked','Panel sản phẩm dưới định mức','Chưa nối tồn khả dụng/định mức theo chi nhánh.'],
+['15-workload-unavailable','Vùng khối lượng nhân viên','Chưa có ca và thời lượng hợp lệ; không hardcode ca 8 giờ. Ảnh cùng bố cục mặc định để đối chiếu vùng này.'],
+['16-whole-dashboard-blocked','Trạng thái thiếu dữ liệu','Thông báo chung và dấu —; ảnh không đại diện cho một dataset khác.'],
+['17-laptop-1366','Laptop 1366 × 768','Ảnh toàn trang; có cuộn dọc, chưa đạt mục tiêu hiển thị hết trên một màn.'],
+['18-desktop-1920','Desktop 1920 × 1080','Bố cục trên viewport lớn.'],
+['19-mobile-390','Mobile 390 px','Các vùng chuyển xuống một cột và cho cuộn nội dung.'],
+['20-effective-150-percent-1440','Viewport hiệu dụng 960 × 600','Proxy tương ứng 1440×900 chia 1,5; chưa phải kiểm thử zoom trình duyệt thật.'],
+['21-reduced-motion-panel','Reduced motion','Panel khi thiết lập giảm chuyển động; animation bị tắt.']
+];
+const nav=document.getElementById('nav');
+function show(i){const [file,title,description]=screens[i];document.getElementById('title').textContent=title;document.getElementById('description').textContent=description;const image=document.getElementById('screen');image.src='screenshots/'+file+'.png';image.alt=title;nav.querySelectorAll('button').forEach((button,index)=>button.setAttribute('aria-pressed',String(i===index)));}
+screens.forEach((screen,i)=>{const button=document.createElement('button');button.type='button';button.textContent=String(i+1).padStart(2,'0')+' · '+screen[1];button.addEventListener('click',()=>show(i));nav.append(button);});show(0);
+</script></html>

@@ -1,0 +1,10 @@
+{
+  "comparisonBaseline": "Native git archive export of exact origin/main commit (Windows line endings preserved)",
+  "originalLocalFilesChecked": 277,
+  "originalLocalDifferences": [],
+  "upstreamBackendFilesChecked": 63,
+  "upstreamBackendDifferences": [],
+  "headStill": "acc30858afeb4c64d0457dd70137ee43ee288e88",
+  "commitOrPush": "NONE",
+  "databaseChanges": "NONE"
+}

@@ -21,8 +21,33 @@
 .mg th,.mg td {padding:12px;text-align:left;border-bottom:1px solid #D6DCE1}
 .mg th {background:#E5EEF7;color:#526176}
 .mg td button {min-height:34px;padding:6px 14px}
+.mg td .mg-row-link {margin-top:0;padding:6px 14px;border:1px solid #D6DCE1;border-radius:12px}
+.mg td .mg-row-link:hover {background:#E5EEF7}
 .mg dialog {margin:auto;width:min(550px,94vw);max-height:88dvh;overflow:auto;color:inherit}
 .mg dialog::backdrop {background:#27364B5C}
+.mg .mg-add-service {margin-inline-start:auto}
+.mg dialog.mg-service-drawer {
+    inset:0 0 0 auto;
+    margin:0;
+    box-sizing:border-box;
+    width:min(480px,100%);
+    max-width:100%;
+    height:100dvh;
+    max-height:100dvh;
+    border-radius:20px 0 0 20px;
+}
+.mg-service-drawer textarea {
+    box-sizing:border-box;
+    width:100%;
+    border:1px solid #D6DCE1;
+    border-radius:12px;
+    padding:10px 14px;
+    color:inherit;
+    font:inherit;
+    resize:vertical;
+}
+.mg-service-actions {display:flex;justify-content:flex-end;gap:10px}
+.mg-service-actions button.primary:disabled {opacity:.55;cursor:not-allowed}
 .mg .mg-close {float:right;font-size:20px;padding:4px 12px}
 .mg dl {display:grid;grid-template-columns:1fr 1.5fr;gap:14px;clear:both}
 .mg dd {margin:0;overflow-wrap:anywhere}

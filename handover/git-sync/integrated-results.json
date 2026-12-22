@@ -1,0 +1,39 @@
+{
+  "base": "http://127.0.0.1:60924",
+  "results": [
+    {
+      "name": "Real UI room route requires login without explicit local development preview",
+      "status": "PASS"
+    },
+    {
+      "name": "Upstream room/type/Auth read APIs run and return 401 without a real session",
+      "status": "PASS"
+    },
+    {
+      "name": "Actual PHP entry point renders refined room UI honestly without a monitoring source",
+      "status": "PASS"
+    },
+    {
+      "name": "Actual PHP shell plus isolated fixture: 18 rooms, diary, 60 completed history entries, Escape",
+      "status": "PASS"
+    },
+    {
+      "name": "Overview, Calendar and Assignment load through real PHP routing",
+      "status": "PASS"
+    },
+    {
+      "name": "Real login page renders with upstream Auth backend available; no credentials submitted",
+      "status": "PASS"
+    },
+    {
+      "name": "No browser JavaScript exceptions across integrated routes",
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "limits": [
+    "No database credentials configured; authenticated DB/business E2E not performed",
+    "Demo route injects fixtures only into local preview UI; upstream API/Auth is unmodified",
+    "No DB migrations, seed or business writes performed"
+  ]
+}

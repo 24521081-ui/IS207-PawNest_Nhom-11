@@ -1,0 +1,65 @@
+{
+  "results": [
+    {
+      "name": "Snapshot orders value",
+      "status": "PASS",
+      "scope": "Snapshot fixture only; no live DB/API certification"
+    },
+    {
+      "name": "Positive growth",
+      "status": "PASS",
+      "scope": "Snapshot fixture only; no live DB/API certification"
+    },
+    {
+      "name": "Missing revenue stays unknown",
+      "status": "PASS",
+      "scope": "Snapshot fixture only; no live DB/API certification"
+    },
+    {
+      "name": "Room occupancy",
+      "status": "PASS",
+      "scope": "Snapshot fixture only; no live DB/API certification"
+    },
+    {
+      "name": "Stock snapshot count",
+      "status": "PASS",
+      "scope": "Snapshot fixture only; no live DB/API certification"
+    },
+    {
+      "name": "Period switches orders",
+      "status": "PASS",
+      "scope": "Snapshot fixture only; no live DB/API certification"
+    },
+    {
+      "name": "Negative growth",
+      "status": "PASS",
+      "scope": "Snapshot fixture only; no live DB/API certification"
+    },
+    {
+      "name": "Neutral growth",
+      "status": "PASS",
+      "scope": "Snapshot fixture only; no live DB/API certification"
+    },
+    {
+      "name": "Undefined ratio distinct",
+      "status": "PASS",
+      "scope": "Snapshot fixture only; no live DB/API certification"
+    },
+    {
+      "name": "Stale stock failure cannot replace another panel",
+      "status": "PASS",
+      "scope": "Snapshot fixture only; no live DB/API certification"
+    },
+    {
+      "name": "Escape closes panel",
+      "status": "PASS",
+      "scope": "Snapshot fixture only; no live DB/API certification"
+    },
+    {
+      "name": "No exceptions",
+      "status": "PASS",
+      "scope": "Snapshot fixture only; no live DB/API certification"
+    }
+  ],
+  "errors": []
+}

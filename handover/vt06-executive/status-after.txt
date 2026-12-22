@@ -1,0 +1,162 @@
+﻿ M .agents/skills/pawnest-fe/SKILL.md
+ M .agents/skills/pawnest-integration/SKILL.md
+ M app/Views/Components/DauTrang.php
+ M app/Views/Components/ManagementPages.php
+ M app/Views/Components/MenuQuanTri.php
+ M app/Views/Components/MenuVanHanh.php
+ M app/Views/VanHanh/TongQuan.php
+ M app/Views/layouts/KhungCuaHang.php
+ M app/Views/layouts/KhungVanHanh.php
+ M public/index.php
+ M public/js/AdminConsole.js
+ M public/js/LeTan.js
+ M public/js/Management.js
+ M public/js/PhongLeTan.js
+ M public/js/Stocktake.js
+ M public/js/ThuNgan.js
+ M public/js/XacThuc.js
+ M public/tainguyen/AdminConsole.css
+ M public/tainguyen/ChamSoc.css
+ M public/tainguyen/Management.css
+ M public/tainguyen/PhongLeTan.css
+ M public/tainguyen/StaffOpsTheme.css
+ M public/tainguyen/ThuNgan.css
+ M public/tainguyen/VanHanh.css
+?? .agents/skills/pawnest-integration/references/vt02-schema-freeze-learn.md
+?? app/Controllers/TongQuanHeThongController.php
+?? app/Models/TongQuanHeThong.php
+?? app/Services/
+?? app/Views/Components/MenuKho.php
+?? app/Views/Components/MenuTongQuanHeThong.php
+?? app/Views/VanHanh/BaoCaoChiNhanh.php
+?? app/Views/VanHanh/DichVuChiNhanh.php
+?? app/Views/VanHanh/HangHoaChiNhanh.php
+?? app/Views/VanHanh/Kho/CountWorkspace.php
+?? app/Views/VanHanh/Kho/Inventory.php
+?? app/Views/VanHanh/Kho/Movements.php
+?? app/Views/VanHanh/Kho/NhapKho/Workspace.php
+?? app/Views/VanHanh/Kho/TongQuan.php
+?? app/Views/VanHanh/Kho/Workspace.php
+?? app/Views/VanHanh/LichDat/Calendar.php
+?? app/Views/VanHanh/LichHenChiNhanh.php
+?? app/Views/VanHanh/NhanVien.php
+?? app/Views/VanHanh/PhanCong.php
+?? app/Views/VanHanh/PhongLuuTru.php
+?? app/Views/VanHanh/PhongLuuTruChiNhanh.php
+?? app/Views/VanHanh/ThanhToan/Workspace.php
+?? app/Views/VanHanh/ThongTinChiNhanh.php
+?? app/Views/VanHanh/TongQuanChiNhanh.php
+?? app/Views/VanHanh/TongQuanHeThong.php
+?? app/Views/VanHanh/TongQuanNguon.php
+?? docs/frontend/assignment-principles.md
+?? docs/frontend/reception-design-system.md
+?? docs/frontend/room-monitoring-principles.md
+?? docs/integration/vt02-assignment-learn.md
+?? docs/integration/vt02-backend-demo-learn.md
+?? docs/integration/vt02-payment-learn.md
+?? docs/integration/vt02-rooms-learn.md
+?? docs/integration/vt02-workspace-audit.md
+?? docs/integration/vt04-inventory-learn.md
+?? docs/integration/vt04-movements-learn.md
+?? docs/integration/vt04-receipts-learn.md
+?? docs/integration/vt04-stocktake-learn.md
+?? docs/integration/vt05-bookings-learn.md
+?? docs/integration/vt05-branch-info-learn.md
+?? docs/integration/vt05-employees-learn.md
+?? docs/integration/vt05-goods-learn.md
+?? docs/integration/vt05-overview-learn.md
+?? docs/integration/vt05-overview-v1.4-runtime-learn.md
+?? docs/integration/vt05-reports-learn.md
+?? docs/integration/vt05-rooms-learn.md
+?? docs/integration/vt05-services-learn.md
+?? docs/integration/vt06-executive-learn.md
+?? handover/.merge-copy-manifest.json
+?? handover/BUSINESS_REQUIREMENTS_AUDIT.md
+?? handover/FE_BE_INTEGRATION.md
+?? handover/FRONTEND_DATABASE_AUDIT.md
+?? handover/IMPLEMENTATION_STATUS.md
+?? handover/PROGRESS.md
+?? handover/README.md
+?? handover/ROLE_THEME_AUTH_ALIGNMENT.md
+?? handover/VT02-POS/
+?? handover/VT02-THANH-TOAN.md
+?? handover/VT02-VT04_BACKEND_TEST_READINESS.md
+?? handover/backend-connected/
+?? handover/baseline-sha256.json
+?? handover/fullstack-demo/
+?? handover/git-sync/
+?? handover/payment-v1.4/
+?? handover/role-sample-demo/
+?? handover/screenshots/
+?? handover/vt02-assignment/
+?? handover/vt02-calendar/
+?? handover/vt02-dashboard/
+?? handover/vt02-menu/
+?? handover/vt02-rooms/
+?? handover/vt04-inventory/
+?? handover/vt04-movements/
+?? handover/vt04-overview/
+?? handover/vt04-receipts/
+?? handover/vt04-stocktake/
+?? handover/vt05-bookings/
+?? handover/vt05-branch-info/
+?? handover/vt05-employees/
+?? handover/vt05-goods/
+?? handover/vt05-overview/
+?? handover/vt05-reports/
+?? handover/vt05-rooms/
+?? handover/vt05-services/
+?? handover/vt06-executive/
+?? public/js/BranchAnalytics.js
+?? public/js/BranchBookings.js
+?? public/js/BranchEmployees.js
+?? public/js/BranchGoods.js
+?? public/js/BranchInfo.js
+?? public/js/BranchOverview.js
+?? public/js/BranchReportCharts.js
+?? public/js/BranchReports.js
+?? public/js/BranchRooms.js
+?? public/js/BranchServices.js
+?? public/js/ExecutiveCharts.js
+?? public/js/ExecutiveDashboard.js
+?? public/js/ReceptionAssignment.js
+?? public/js/ReceptionCalendar.js
+?? public/js/ReceptionDashboard.js
+?? public/js/ReceptionLive.js
+?? public/js/ReceptionPayment.js
+?? public/js/ReceptionRoomData.js
+?? public/js/ReceptionShell.js
+?? public/js/StaffTable.js
+?? public/js/WarehouseCount.js
+?? public/js/WarehouseCountDraft.js
+?? public/js/WarehouseCountFixture.js
+?? public/js/WarehouseInventory.js
+?? public/js/WarehouseMovements.js
+?? public/js/WarehouseOverview.js
+?? public/js/WarehouseOverviewFixture.js
+?? public/js/WarehouseReceiptDraft.js
+?? public/js/WarehouseReceiptFixture.js
+?? public/js/WarehouseReceipts.js
+?? public/js/WarehouseStatus.js
+?? public/tainguyen/BranchBookings.css
+?? public/tainguyen/BranchEmployees.css
+?? public/tainguyen/BranchGoods.css
+?? public/tainguyen/BranchInfo.css
+?? public/tainguyen/BranchOverview.css
+?? public/tainguyen/BranchReports.css
+?? public/tainguyen/BranchRooms.css
+?? public/tainguyen/BranchServices.css
+?? public/tainguyen/ExecutiveDashboard.css
+?? public/tainguyen/ReceptionAssignment.css
+?? public/tainguyen/ReceptionCalendar.css
+?? public/tainguyen/ReceptionDashboard.css
+?? public/tainguyen/ReceptionLive.css
+?? public/tainguyen/ReceptionOverview.css
+?? public/tainguyen/ReceptionPayment.css
+?? public/tainguyen/StaffTable.css
+?? public/tainguyen/WarehouseCount.css
+?? public/tainguyen/WarehouseInventory.css
+?? public/tainguyen/WarehouseMovements.css
+?? public/tainguyen/WarehouseOverview.css
+?? public/tainguyen/WarehouseReceipts.css
+?? public/tainguyen/fonts/

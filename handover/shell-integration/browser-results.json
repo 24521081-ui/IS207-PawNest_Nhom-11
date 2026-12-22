@@ -1,0 +1,2158 @@
+{
+  "results": [
+    {
+      "route": "trang=le-tan-tong-quan&previewRole=VT02",
+      "headers": 1,
+      "sidebars": 1,
+      "footers": 1,
+      "logo": true,
+      "active": [
+        "▤Thanh toán"
+      ],
+      "links": [
+        "http://127.0.0.1:60963/index.php?trang=le-tan-tong-quan&tab=overview&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-lich-dat&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-lich-dat&tab=services&status=%C4%90ang%20Th%E1%BB%B1c%20Hi%E1%BB%87n&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-lich-dat&tab=assignments&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-lich-dat&tab=rooms&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-tong-quan&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-pos&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-don-hang&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-khach-hang&previewRole=VT02"
+      ],
+      "background": "rgb(255, 255, 255)",
+      "sidebarWidth": 240,
+      "overflow": false,
+      "h1": "Thanh toán",
+      "pass": true
+    },
+    {
+      "route": "trang=le-tan-lich-dat&previewRole=VT02",
+      "headers": 1,
+      "sidebars": 1,
+      "footers": 1,
+      "logo": true,
+      "active": [
+        "▦Lịch hẹn"
+      ],
+      "links": [
+        "http://127.0.0.1:60963/index.php?trang=le-tan-tong-quan&tab=overview&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-lich-dat&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-lich-dat&tab=services&status=%C4%90ang%20Th%E1%BB%B1c%20Hi%E1%BB%87n&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-lich-dat&tab=assignments&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-lich-dat&tab=rooms&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-tong-quan&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-pos&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-don-hang&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-khach-hang&previewRole=VT02"
+      ],
+      "background": "rgb(255, 255, 255)",
+      "sidebarWidth": 240,
+      "overflow": false,
+      "h1": "Lịch hẹn",
+      "pass": true
+    },
+    {
+      "route": "trang=le-tan-chi-tiet-lich-dat&previewRole=VT02",
+      "headers": 1,
+      "sidebars": 1,
+      "footers": 1,
+      "logo": true,
+      "active": [
+        "▦Lịch hẹn"
+      ],
+      "links": [
+        "http://127.0.0.1:60963/index.php?trang=le-tan-tong-quan&tab=overview&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-lich-dat&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-lich-dat&tab=services&status=%C4%90ang%20Th%E1%BB%B1c%20Hi%E1%BB%87n&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-lich-dat&tab=assignments&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-lich-dat&tab=rooms&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-tong-quan&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-pos&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-don-hang&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-khach-hang&previewRole=VT02"
+      ],
+      "background": "rgb(255, 255, 255)",
+      "sidebarWidth": 240,
+      "overflow": false,
+      "h1": "Chi tiết lịch đặt",
+      "pass": true
+    },
+    {
+      "route": "trang=le-tan-don-hang&previewRole=VT02",
+      "headers": 1,
+      "sidebars": 1,
+      "footers": 1,
+      "logo": true,
+      "active": [
+        "▧Đơn hàng"
+      ],
+      "links": [
+        "http://127.0.0.1:60963/index.php?trang=le-tan-tong-quan&tab=overview&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-lich-dat&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-lich-dat&tab=services&status=%C4%90ang%20Th%E1%BB%B1c%20Hi%E1%BB%87n&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-lich-dat&tab=assignments&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-lich-dat&tab=rooms&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-tong-quan&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-pos&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-don-hang&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-khach-hang&previewRole=VT02"
+      ],
+      "background": "rgb(255, 255, 255)",
+      "sidebarWidth": 240,
+      "overflow": false,
+      "h1": "Đơn hàng sản phẩm",
+      "pass": true
+    },
+    {
+      "route": "trang=le-tan-chi-tiet-don-hang&previewRole=VT02",
+      "headers": 1,
+      "sidebars": 1,
+      "footers": 1,
+      "logo": true,
+      "active": [
+        "▧Đơn hàng"
+      ],
+      "links": [
+        "http://127.0.0.1:60963/index.php?trang=le-tan-tong-quan&tab=overview&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-lich-dat&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-lich-dat&tab=services&status=%C4%90ang%20Th%E1%BB%B1c%20Hi%E1%BB%87n&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-lich-dat&tab=assignments&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-lich-dat&tab=rooms&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-tong-quan&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-pos&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-don-hang&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-khach-hang&previewRole=VT02"
+      ],
+      "background": "rgb(255, 255, 255)",
+      "sidebarWidth": 240,
+      "overflow": false,
+      "h1": "Chi tiết đơn hàng",
+      "pass": true
+    },
+    {
+      "route": "trang=le-tan-khach-hang&previewRole=VT02",
+      "headers": 1,
+      "sidebars": 1,
+      "footers": 1,
+      "logo": true,
+      "active": [
+        "♧Khách hàng & thú cưng"
+      ],
+      "links": [
+        "http://127.0.0.1:60963/index.php?trang=le-tan-tong-quan&tab=overview&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-lich-dat&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-lich-dat&tab=services&status=%C4%90ang%20Th%E1%BB%B1c%20Hi%E1%BB%87n&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-lich-dat&tab=assignments&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-lich-dat&tab=rooms&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-tong-quan&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-pos&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-don-hang&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-khach-hang&previewRole=VT02"
+      ],
+      "background": "rgb(255, 255, 255)",
+      "sidebarWidth": 240,
+      "overflow": false,
+      "h1": "Khách hàng và thú cưng",
+      "pass": true
+    },
+    {
+      "route": "trang=le-tan-chi-tiet-khach-hang&previewRole=VT02",
+      "headers": 1,
+      "sidebars": 1,
+      "footers": 1,
+      "logo": true,
+      "active": [
+        "♧Khách hàng & thú cưng"
+      ],
+      "links": [
+        "http://127.0.0.1:60963/index.php?trang=le-tan-tong-quan&tab=overview&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-lich-dat&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-lich-dat&tab=services&status=%C4%90ang%20Th%E1%BB%B1c%20Hi%E1%BB%87n&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-lich-dat&tab=assignments&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-lich-dat&tab=rooms&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-tong-quan&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-pos&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-don-hang&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-khach-hang&previewRole=VT02"
+      ],
+      "background": "rgb(255, 255, 255)",
+      "sidebarWidth": 240,
+      "overflow": false,
+      "h1": "Hồ sơ khách hàng",
+      "pass": true
+    },
+    {
+      "route": "trang=le-tan-pos&previewRole=VT02",
+      "headers": 1,
+      "sidebars": 1,
+      "footers": 1,
+      "logo": true,
+      "active": [
+        "＋Bán hàng tại quầy"
+      ],
+      "links": [
+        "http://127.0.0.1:60963/index.php?trang=le-tan-tong-quan&tab=overview&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-lich-dat&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-lich-dat&tab=services&status=%C4%90ang%20Th%E1%BB%B1c%20Hi%E1%BB%87n&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-lich-dat&tab=assignments&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-lich-dat&tab=rooms&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-tong-quan&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-pos&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-don-hang&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-khach-hang&previewRole=VT02"
+      ],
+      "background": "rgb(255, 255, 255)",
+      "sidebarWidth": 240,
+      "overflow": false,
+      "h1": "Thanh toán",
+      "pass": true
+    },
+    {
+      "route": "trang=care-dashboard&previewRole=VT03",
+      "headers": 1,
+      "sidebars": 1,
+      "footers": 1,
+      "logo": true,
+      "active": [
+        "▦Lịch được phân công"
+      ],
+      "links": [
+        "http://127.0.0.1:60963/index.php?trang=care-assignments&previewRole=VT03",
+        "http://127.0.0.1:60963/index.php?trang=care-services&previewRole=VT03",
+        "http://127.0.0.1:60963/index.php?trang=care-pets&previewRole=VT03",
+        "http://127.0.0.1:60963/index.php?trang=care-stays&previewRole=VT03",
+        "http://127.0.0.1:60963/index.php?trang=care-rooms&previewRole=VT03",
+        "http://127.0.0.1:60963/index.php?trang=care-profile&previewRole=VT03"
+      ],
+      "background": "rgb(255, 255, 255)",
+      "sidebarWidth": 240,
+      "overflow": false,
+      "h1": "Lịch được phân công",
+      "pass": true
+    },
+    {
+      "route": "trang=care-assignments&previewRole=VT03",
+      "headers": 1,
+      "sidebars": 1,
+      "footers": 1,
+      "logo": true,
+      "active": [
+        "▦Lịch được phân công"
+      ],
+      "links": [
+        "http://127.0.0.1:60963/index.php?trang=care-assignments&previewRole=VT03",
+        "http://127.0.0.1:60963/index.php?trang=care-services&previewRole=VT03",
+        "http://127.0.0.1:60963/index.php?trang=care-pets&previewRole=VT03",
+        "http://127.0.0.1:60963/index.php?trang=care-stays&previewRole=VT03",
+        "http://127.0.0.1:60963/index.php?trang=care-rooms&previewRole=VT03",
+        "http://127.0.0.1:60963/index.php?trang=care-profile&previewRole=VT03"
+      ],
+      "background": "rgb(255, 255, 255)",
+      "sidebarWidth": 240,
+      "overflow": false,
+      "h1": "Lịch được phân công",
+      "pass": true
+    },
+    {
+      "route": "trang=care-services&previewRole=VT03",
+      "headers": 1,
+      "sidebars": 1,
+      "footers": 1,
+      "logo": true,
+      "active": [
+        "✦Dịch vụ đang thực hiện"
+      ],
+      "links": [
+        "http://127.0.0.1:60963/index.php?trang=care-assignments&previewRole=VT03",
+        "http://127.0.0.1:60963/index.php?trang=care-services&previewRole=VT03",
+        "http://127.0.0.1:60963/index.php?trang=care-pets&previewRole=VT03",
+        "http://127.0.0.1:60963/index.php?trang=care-stays&previewRole=VT03",
+        "http://127.0.0.1:60963/index.php?trang=care-rooms&previewRole=VT03",
+        "http://127.0.0.1:60963/index.php?trang=care-profile&previewRole=VT03"
+      ],
+      "background": "rgb(255, 255, 255)",
+      "sidebarWidth": 240,
+      "overflow": false,
+      "h1": "Dịch vụ đang thực hiện",
+      "pass": true
+    },
+    {
+      "route": "trang=care-pets&previewRole=VT03",
+      "headers": 1,
+      "sidebars": 1,
+      "footers": 1,
+      "logo": true,
+      "active": [
+        "♧Hồ sơ thú cưng"
+      ],
+      "links": [
+        "http://127.0.0.1:60963/index.php?trang=care-assignments&previewRole=VT03",
+        "http://127.0.0.1:60963/index.php?trang=care-services&previewRole=VT03",
+        "http://127.0.0.1:60963/index.php?trang=care-pets&previewRole=VT03",
+        "http://127.0.0.1:60963/index.php?trang=care-stays&previewRole=VT03",
+        "http://127.0.0.1:60963/index.php?trang=care-rooms&previewRole=VT03",
+        "http://127.0.0.1:60963/index.php?trang=care-profile&previewRole=VT03"
+      ],
+      "background": "rgb(255, 255, 255)",
+      "sidebarWidth": 240,
+      "overflow": false,
+      "h1": "Hồ sơ thú cưng",
+      "pass": true
+    },
+    {
+      "route": "trang=care-stays&previewRole=VT03",
+      "headers": 1,
+      "sidebars": 1,
+      "footers": 1,
+      "logo": true,
+      "active": [
+        "▤Nhật ký lưu trú"
+      ],
+      "links": [
+        "http://127.0.0.1:60963/index.php?trang=care-assignments&previewRole=VT03",
+        "http://127.0.0.1:60963/index.php?trang=care-services&previewRole=VT03",
+        "http://127.0.0.1:60963/index.php?trang=care-pets&previewRole=VT03",
+        "http://127.0.0.1:60963/index.php?trang=care-stays&previewRole=VT03",
+        "http://127.0.0.1:60963/index.php?trang=care-rooms&previewRole=VT03",
+        "http://127.0.0.1:60963/index.php?trang=care-profile&previewRole=VT03"
+      ],
+      "background": "rgb(255, 255, 255)",
+      "sidebarWidth": 240,
+      "overflow": false,
+      "h1": "Nhật ký lưu trú",
+      "pass": true
+    },
+    {
+      "route": "trang=care-rooms&previewRole=VT03",
+      "headers": 1,
+      "sidebars": 1,
+      "footers": 1,
+      "logo": true,
+      "active": [
+        "◌Vệ sinh phòng"
+      ],
+      "links": [
+        "http://127.0.0.1:60963/index.php?trang=care-assignments&previewRole=VT03",
+        "http://127.0.0.1:60963/index.php?trang=care-services&previewRole=VT03",
+        "http://127.0.0.1:60963/index.php?trang=care-pets&previewRole=VT03",
+        "http://127.0.0.1:60963/index.php?trang=care-stays&previewRole=VT03",
+        "http://127.0.0.1:60963/index.php?trang=care-rooms&previewRole=VT03",
+        "http://127.0.0.1:60963/index.php?trang=care-profile&previewRole=VT03"
+      ],
+      "background": "rgb(255, 255, 255)",
+      "sidebarWidth": 240,
+      "overflow": false,
+      "h1": "Vệ sinh phòng",
+      "pass": true
+    },
+    {
+      "route": "trang=care-profile&previewRole=VT03",
+      "headers": 1,
+      "sidebars": 1,
+      "footers": 1,
+      "logo": true,
+      "active": [
+        "◎Hồ sơ cá nhân"
+      ],
+      "links": [
+        "http://127.0.0.1:60963/index.php?trang=care-assignments&previewRole=VT03",
+        "http://127.0.0.1:60963/index.php?trang=care-services&previewRole=VT03",
+        "http://127.0.0.1:60963/index.php?trang=care-pets&previewRole=VT03",
+        "http://127.0.0.1:60963/index.php?trang=care-stays&previewRole=VT03",
+        "http://127.0.0.1:60963/index.php?trang=care-rooms&previewRole=VT03",
+        "http://127.0.0.1:60963/index.php?trang=care-profile&previewRole=VT03"
+      ],
+      "background": "rgb(255, 255, 255)",
+      "sidebarWidth": 240,
+      "overflow": false,
+      "h1": "Hồ sơ cá nhân",
+      "pass": true
+    },
+    {
+      "route": "trang=warehouse-dashboard&previewRole=VT04",
+      "headers": 1,
+      "sidebars": 1,
+      "footers": 1,
+      "logo": true,
+      "active": [
+        "⌂Tổng quan"
+      ],
+      "links": [
+        "http://127.0.0.1:60963/index.php?trang=warehouse-dashboard&previewRole=VT04",
+        "http://127.0.0.1:60963/index.php?trang=warehouse-inventory&previewRole=VT04",
+        "http://127.0.0.1:60963/index.php?trang=warehouse-inbound&previewRole=VT04",
+        "http://127.0.0.1:60963/index.php?trang=warehouse-outbound&previewRole=VT04",
+        "http://127.0.0.1:60963/index.php?trang=warehouse-stocktake&previewRole=VT04",
+        "http://127.0.0.1:60963/index.php?trang=warehouse-movements&previewRole=VT04",
+        "http://127.0.0.1:60963/index.php?trang=warehouse-orders&previewRole=VT04",
+        "http://127.0.0.1:60963/index.php?trang=warehouse-profile&previewRole=VT04"
+      ],
+      "background": "rgb(255, 255, 255)",
+      "sidebarWidth": 240,
+      "overflow": false,
+      "h1": "Tổng quan",
+      "pass": true
+    },
+    {
+      "route": "trang=warehouse-inventory&previewRole=VT04",
+      "headers": 1,
+      "sidebars": 1,
+      "footers": 1,
+      "logo": true,
+      "active": [
+        "▤Tồn kho chi nhánh"
+      ],
+      "links": [
+        "http://127.0.0.1:60963/index.php?trang=warehouse-dashboard&previewRole=VT04",
+        "http://127.0.0.1:60963/index.php?trang=warehouse-inventory&previewRole=VT04",
+        "http://127.0.0.1:60963/index.php?trang=warehouse-inbound&previewRole=VT04",
+        "http://127.0.0.1:60963/index.php?trang=warehouse-outbound&previewRole=VT04",
+        "http://127.0.0.1:60963/index.php?trang=warehouse-stocktake&previewRole=VT04",
+        "http://127.0.0.1:60963/index.php?trang=warehouse-movements&previewRole=VT04",
+        "http://127.0.0.1:60963/index.php?trang=warehouse-orders&previewRole=VT04",
+        "http://127.0.0.1:60963/index.php?trang=warehouse-profile&previewRole=VT04"
+      ],
+      "background": "rgb(255, 255, 255)",
+      "sidebarWidth": 240,
+      "overflow": false,
+      "h1": "Tồn kho",
+      "pass": true
+    },
+    {
+      "route": "trang=warehouse-movements&previewRole=VT04",
+      "headers": 1,
+      "sidebars": 1,
+      "footers": 1,
+      "logo": true,
+      "active": [
+        "↕Biến động kho"
+      ],
+      "links": [
+        "http://127.0.0.1:60963/index.php?trang=warehouse-dashboard&previewRole=VT04",
+        "http://127.0.0.1:60963/index.php?trang=warehouse-inventory&previewRole=VT04",
+        "http://127.0.0.1:60963/index.php?trang=warehouse-inbound&previewRole=VT04",
+        "http://127.0.0.1:60963/index.php?trang=warehouse-outbound&previewRole=VT04",
+        "http://127.0.0.1:60963/index.php?trang=warehouse-stocktake&previewRole=VT04",
+        "http://127.0.0.1:60963/index.php?trang=warehouse-movements&previewRole=VT04",
+        "http://127.0.0.1:60963/index.php?trang=warehouse-orders&previewRole=VT04",
+        "http://127.0.0.1:60963/index.php?trang=warehouse-profile&previewRole=VT04"
+      ],
+      "background": "rgb(255, 255, 255)",
+      "sidebarWidth": 240,
+      "overflow": false,
+      "h1": "Biến động kho",
+      "pass": true
+    },
+    {
+      "route": "trang=warehouse-products&previewRole=VT04",
+      "headers": 1,
+      "sidebars": 1,
+      "footers": 1,
+      "logo": true,
+      "active": [
+        "▤Tồn kho chi nhánh"
+      ],
+      "links": [
+        "http://127.0.0.1:60963/index.php?trang=warehouse-dashboard&previewRole=VT04",
+        "http://127.0.0.1:60963/index.php?trang=warehouse-inventory&previewRole=VT04",
+        "http://127.0.0.1:60963/index.php?trang=warehouse-inbound&previewRole=VT04",
+        "http://127.0.0.1:60963/index.php?trang=warehouse-outbound&previewRole=VT04",
+        "http://127.0.0.1:60963/index.php?trang=warehouse-stocktake&previewRole=VT04",
+        "http://127.0.0.1:60963/index.php?trang=warehouse-movements&previewRole=VT04",
+        "http://127.0.0.1:60963/index.php?trang=warehouse-orders&previewRole=VT04",
+        "http://127.0.0.1:60963/index.php?trang=warehouse-profile&previewRole=VT04"
+      ],
+      "background": "rgb(255, 255, 255)",
+      "sidebarWidth": 240,
+      "overflow": false,
+      "h1": "Tồn kho",
+      "pass": true
+    },
+    {
+      "route": "trang=warehouse-inbound&previewRole=VT04",
+      "headers": 1,
+      "sidebars": 1,
+      "footers": 1,
+      "logo": true,
+      "active": [
+        "＋Phiếu nhập kho"
+      ],
+      "links": [
+        "http://127.0.0.1:60963/index.php?trang=warehouse-dashboard&previewRole=VT04",
+        "http://127.0.0.1:60963/index.php?trang=warehouse-inventory&previewRole=VT04",
+        "http://127.0.0.1:60963/index.php?trang=warehouse-inbound&previewRole=VT04",
+        "http://127.0.0.1:60963/index.php?trang=warehouse-outbound&previewRole=VT04",
+        "http://127.0.0.1:60963/index.php?trang=warehouse-stocktake&previewRole=VT04",
+        "http://127.0.0.1:60963/index.php?trang=warehouse-movements&previewRole=VT04",
+        "http://127.0.0.1:60963/index.php?trang=warehouse-orders&previewRole=VT04",
+        "http://127.0.0.1:60963/index.php?trang=warehouse-profile&previewRole=VT04"
+      ],
+      "background": "rgb(255, 255, 255)",
+      "sidebarWidth": 240,
+      "overflow": false,
+      "h1": "Phiếu nhập kho",
+      "pass": true
+    },
+    {
+      "route": "trang=warehouse-outbound&previewRole=VT04",
+      "headers": 1,
+      "sidebars": 1,
+      "footers": 1,
+      "logo": true,
+      "active": [
+        "−Phiếu xuất kho"
+      ],
+      "links": [
+        "http://127.0.0.1:60963/index.php?trang=warehouse-dashboard&previewRole=VT04",
+        "http://127.0.0.1:60963/index.php?trang=warehouse-inventory&previewRole=VT04",
+        "http://127.0.0.1:60963/index.php?trang=warehouse-inbound&previewRole=VT04",
+        "http://127.0.0.1:60963/index.php?trang=warehouse-outbound&previewRole=VT04",
+        "http://127.0.0.1:60963/index.php?trang=warehouse-stocktake&previewRole=VT04",
+        "http://127.0.0.1:60963/index.php?trang=warehouse-movements&previewRole=VT04",
+        "http://127.0.0.1:60963/index.php?trang=warehouse-orders&previewRole=VT04",
+        "http://127.0.0.1:60963/index.php?trang=warehouse-profile&previewRole=VT04"
+      ],
+      "background": "rgb(255, 255, 255)",
+      "sidebarWidth": 240,
+      "overflow": false,
+      "h1": "Phiếu xuất kho",
+      "pass": true
+    },
+    {
+      "route": "trang=warehouse-stocktake&previewRole=VT04",
+      "headers": 1,
+      "sidebars": 1,
+      "footers": 1,
+      "logo": true,
+      "active": [
+        "☷Kiểm kê"
+      ],
+      "links": [
+        "http://127.0.0.1:60963/index.php?trang=warehouse-dashboard&previewRole=VT04",
+        "http://127.0.0.1:60963/index.php?trang=warehouse-inventory&previewRole=VT04",
+        "http://127.0.0.1:60963/index.php?trang=warehouse-inbound&previewRole=VT04",
+        "http://127.0.0.1:60963/index.php?trang=warehouse-outbound&previewRole=VT04",
+        "http://127.0.0.1:60963/index.php?trang=warehouse-stocktake&previewRole=VT04",
+        "http://127.0.0.1:60963/index.php?trang=warehouse-movements&previewRole=VT04",
+        "http://127.0.0.1:60963/index.php?trang=warehouse-orders&previewRole=VT04",
+        "http://127.0.0.1:60963/index.php?trang=warehouse-profile&previewRole=VT04"
+      ],
+      "background": "rgb(255, 255, 255)",
+      "sidebarWidth": 240,
+      "overflow": false,
+      "h1": "Kiểm kê",
+      "pass": true
+    },
+    {
+      "route": "trang=warehouse-orders&previewRole=VT04",
+      "headers": 1,
+      "sidebars": 1,
+      "footers": 1,
+      "logo": true,
+      "active": [
+        "▧Xử lý đơn"
+      ],
+      "links": [
+        "http://127.0.0.1:60963/index.php?trang=warehouse-dashboard&previewRole=VT04",
+        "http://127.0.0.1:60963/index.php?trang=warehouse-inventory&previewRole=VT04",
+        "http://127.0.0.1:60963/index.php?trang=warehouse-inbound&previewRole=VT04",
+        "http://127.0.0.1:60963/index.php?trang=warehouse-outbound&previewRole=VT04",
+        "http://127.0.0.1:60963/index.php?trang=warehouse-stocktake&previewRole=VT04",
+        "http://127.0.0.1:60963/index.php?trang=warehouse-movements&previewRole=VT04",
+        "http://127.0.0.1:60963/index.php?trang=warehouse-orders&previewRole=VT04",
+        "http://127.0.0.1:60963/index.php?trang=warehouse-profile&previewRole=VT04"
+      ],
+      "background": "rgb(255, 255, 255)",
+      "sidebarWidth": 240,
+      "overflow": false,
+      "h1": "Xử lý đơn sản phẩm",
+      "pass": true
+    },
+    {
+      "route": "trang=warehouse-profile&previewRole=VT04",
+      "headers": 1,
+      "sidebars": 1,
+      "footers": 1,
+      "logo": true,
+      "active": [
+        "◎Hồ sơ cá nhân"
+      ],
+      "links": [
+        "http://127.0.0.1:60963/index.php?trang=warehouse-dashboard&previewRole=VT04",
+        "http://127.0.0.1:60963/index.php?trang=warehouse-inventory&previewRole=VT04",
+        "http://127.0.0.1:60963/index.php?trang=warehouse-inbound&previewRole=VT04",
+        "http://127.0.0.1:60963/index.php?trang=warehouse-outbound&previewRole=VT04",
+        "http://127.0.0.1:60963/index.php?trang=warehouse-stocktake&previewRole=VT04",
+        "http://127.0.0.1:60963/index.php?trang=warehouse-movements&previewRole=VT04",
+        "http://127.0.0.1:60963/index.php?trang=warehouse-orders&previewRole=VT04",
+        "http://127.0.0.1:60963/index.php?trang=warehouse-profile&previewRole=VT04"
+      ],
+      "background": "rgb(255, 255, 255)",
+      "sidebarWidth": 240,
+      "overflow": false,
+      "h1": "Hồ sơ cá nhân",
+      "pass": true
+    },
+    {
+      "route": "trang=branch-dashboard&previewRole=VT05",
+      "headers": 1,
+      "sidebars": 1,
+      "footers": 1,
+      "logo": true,
+      "active": [
+        "⌂Tổng quan"
+      ],
+      "links": [
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-employees&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-accounts&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-bookings&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&view=services&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&view=materials&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-rooms&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&view=products&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&view=inventory&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-approvals&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&view=donations&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-reports&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-info&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-orders&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-customers&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-profile&previewRole=VT05"
+      ],
+      "background": "rgb(28, 41, 59)",
+      "sidebarWidth": 258,
+      "overflow": false,
+      "h1": "Tổng quan",
+      "pass": true
+    },
+    {
+      "route": "trang=branch-bookings&previewRole=VT05",
+      "headers": 1,
+      "sidebars": 1,
+      "footers": 1,
+      "logo": true,
+      "active": [
+        "▦Lịch hẹn"
+      ],
+      "links": [
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-employees&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-accounts&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-bookings&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&view=services&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&view=materials&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-rooms&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&view=products&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&view=inventory&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-approvals&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&view=donations&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-reports&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-info&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-orders&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-customers&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-profile&previewRole=VT05"
+      ],
+      "background": "rgb(28, 41, 59)",
+      "sidebarWidth": 258,
+      "overflow": false,
+      "h1": "Lịch hẹn",
+      "pass": true
+    },
+    {
+      "route": "trang=branch-rooms&previewRole=VT05",
+      "headers": 1,
+      "sidebars": 1,
+      "footers": 1,
+      "logo": true,
+      "active": [
+        "▦Phòng lưu trú"
+      ],
+      "links": [
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-employees&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-accounts&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-bookings&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&view=services&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&view=materials&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-rooms&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&view=products&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&view=inventory&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-approvals&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&view=donations&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-reports&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-info&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-orders&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-customers&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-profile&previewRole=VT05"
+      ],
+      "background": "rgb(28, 41, 59)",
+      "sidebarWidth": 258,
+      "overflow": false,
+      "h1": "Phòng lưu trú",
+      "pass": true
+    },
+    {
+      "route": "trang=branch-employees&previewRole=VT05",
+      "headers": 1,
+      "sidebars": 1,
+      "footers": 1,
+      "logo": true,
+      "active": [
+        "♙Nhân viên"
+      ],
+      "links": [
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-employees&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-accounts&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-bookings&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&view=services&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&view=materials&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-rooms&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&view=products&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&view=inventory&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-approvals&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&view=donations&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-reports&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-info&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-orders&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-customers&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-profile&previewRole=VT05"
+      ],
+      "background": "rgb(28, 41, 59)",
+      "sidebarWidth": 258,
+      "overflow": false,
+      "h1": "Nhân viên",
+      "pass": true
+    },
+    {
+      "route": "trang=branch-accounts&previewRole=VT05",
+      "headers": 1,
+      "sidebars": 1,
+      "footers": 1,
+      "logo": true,
+      "active": [
+        "◎Tài khoản nhân viên"
+      ],
+      "links": [
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-employees&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-accounts&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-bookings&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&view=services&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&view=materials&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-rooms&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&view=products&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&view=inventory&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-approvals&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&view=donations&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-reports&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-info&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-orders&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-customers&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-profile&previewRole=VT05"
+      ],
+      "background": "rgb(28, 41, 59)",
+      "sidebarWidth": 258,
+      "overflow": false,
+      "h1": "Tài khoản nhân viên",
+      "pass": true
+    },
+    {
+      "route": "trang=branch-approvals&previewRole=VT05",
+      "headers": 1,
+      "sidebars": 1,
+      "footers": 1,
+      "logo": true,
+      "active": [
+        "✓Phê duyệt phiếu kho"
+      ],
+      "links": [
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-employees&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-accounts&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-bookings&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&view=services&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&view=materials&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-rooms&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&view=products&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&view=inventory&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-approvals&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&view=donations&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-reports&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-info&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-orders&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-customers&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-profile&previewRole=VT05"
+      ],
+      "background": "rgb(28, 41, 59)",
+      "sidebarWidth": 258,
+      "overflow": false,
+      "h1": "Hàng hóa",
+      "pass": true
+    },
+    {
+      "route": "trang=branch-orders&previewRole=VT05",
+      "headers": 1,
+      "sidebars": 1,
+      "footers": 1,
+      "logo": true,
+      "active": [
+        "▧Đơn hàng"
+      ],
+      "links": [
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-employees&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-accounts&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-bookings&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&view=services&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&view=materials&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-rooms&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&view=products&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&view=inventory&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-approvals&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&view=donations&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-reports&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-info&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-orders&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-customers&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-profile&previewRole=VT05"
+      ],
+      "background": "rgb(28, 41, 59)",
+      "sidebarWidth": 258,
+      "overflow": false,
+      "h1": "Tổng quan",
+      "pass": true
+    },
+    {
+      "route": "trang=branch-customers&previewRole=VT05",
+      "headers": 1,
+      "sidebars": 1,
+      "footers": 1,
+      "logo": true,
+      "active": [
+        "♧Khách hàng & thú cưng"
+      ],
+      "links": [
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-employees&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-accounts&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-bookings&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&view=services&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&view=materials&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-rooms&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&view=products&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&view=inventory&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-approvals&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&view=donations&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-reports&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-info&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-orders&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-customers&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-profile&previewRole=VT05"
+      ],
+      "background": "rgb(28, 41, 59)",
+      "sidebarWidth": 258,
+      "overflow": false,
+      "h1": "Tổng quan",
+      "pass": true
+    },
+    {
+      "route": "trang=branch-reports&previewRole=VT05",
+      "headers": 1,
+      "sidebars": 1,
+      "footers": 1,
+      "logo": true,
+      "active": [
+        "⌁Báo cáo thống kê"
+      ],
+      "links": [
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-employees&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-accounts&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-bookings&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&view=services&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&view=materials&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-rooms&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&view=products&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&view=inventory&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-approvals&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&view=donations&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-reports&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-info&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-orders&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-customers&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-profile&previewRole=VT05"
+      ],
+      "background": "rgb(28, 41, 59)",
+      "sidebarWidth": 258,
+      "overflow": false,
+      "h1": "Báo cáo thống kê",
+      "pass": true
+    },
+    {
+      "route": "trang=branch-profile&previewRole=VT05",
+      "headers": 1,
+      "sidebars": 1,
+      "footers": 1,
+      "logo": true,
+      "active": [
+        "◎Hồ sơ cá nhân"
+      ],
+      "links": [
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-employees&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-accounts&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-bookings&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&view=services&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&view=materials&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-rooms&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&view=products&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&view=inventory&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-approvals&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&view=donations&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-reports&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-info&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-orders&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-customers&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-profile&previewRole=VT05"
+      ],
+      "background": "rgb(28, 41, 59)",
+      "sidebarWidth": 258,
+      "overflow": false,
+      "h1": "Hồ sơ cá nhân",
+      "pass": true
+    },
+    {
+      "route": "trang=branch-info&previewRole=VT05",
+      "headers": 1,
+      "sidebars": 1,
+      "footers": 1,
+      "logo": true,
+      "active": [
+        "⌂Thông tin chi nhánh"
+      ],
+      "links": [
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-employees&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-accounts&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-bookings&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&view=services&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&view=materials&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-rooms&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&view=products&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&view=inventory&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-approvals&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&view=donations&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-reports&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-info&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-orders&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-customers&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-profile&previewRole=VT05"
+      ],
+      "background": "rgb(28, 41, 59)",
+      "sidebarWidth": 258,
+      "overflow": false,
+      "h1": "Thông tin chi nhánh",
+      "pass": true
+    },
+    {
+      "route": "trang=system-dashboard&previewRole=VT06",
+      "headers": 1,
+      "sidebars": 1,
+      "footers": 1,
+      "logo": true,
+      "active": [
+        "⌂Tổng quan hệ thống"
+      ],
+      "links": [
+        "http://127.0.0.1:60963/index.php?trang=system-dashboard&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-branches&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-employees&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-products&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-services&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-room-types&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-customers&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-returns&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-donations&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-profile&previewRole=VT06"
+      ],
+      "background": "rgb(28, 41, 59)",
+      "sidebarWidth": 258,
+      "overflow": false,
+      "h1": "Tổng quan",
+      "pass": true
+    },
+    {
+      "route": "trang=system-employees&previewRole=VT06",
+      "headers": 1,
+      "sidebars": 1,
+      "footers": 1,
+      "logo": true,
+      "active": [
+        "♙Nhân sự"
+      ],
+      "links": [
+        "http://127.0.0.1:60963/index.php?trang=system-dashboard&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-branches&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-employees&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-products&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-services&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-room-types&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-customers&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-returns&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-donations&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-profile&previewRole=VT06"
+      ],
+      "background": "rgb(28, 41, 59)",
+      "sidebarWidth": 258,
+      "overflow": false,
+      "h1": "Nhân sự",
+      "pass": true
+    },
+    {
+      "route": "trang=system-branches&previewRole=VT06",
+      "headers": 1,
+      "sidebars": 1,
+      "footers": 1,
+      "logo": true,
+      "active": [
+        "◈Chi nhánh"
+      ],
+      "links": [
+        "http://127.0.0.1:60963/index.php?trang=system-dashboard&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-branches&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-employees&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-products&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-services&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-room-types&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-customers&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-returns&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-donations&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-profile&previewRole=VT06"
+      ],
+      "background": "rgb(28, 41, 59)",
+      "sidebarWidth": 258,
+      "overflow": false,
+      "h1": "Chi nhánh",
+      "pass": true
+    },
+    {
+      "route": "trang=system-customers&previewRole=VT06",
+      "headers": 1,
+      "sidebars": 1,
+      "footers": 1,
+      "logo": true,
+      "active": [
+        "♧Khách hàng & thú cưng"
+      ],
+      "links": [
+        "http://127.0.0.1:60963/index.php?trang=system-dashboard&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-branches&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-employees&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-products&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-services&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-room-types&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-customers&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-returns&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-donations&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-profile&previewRole=VT06"
+      ],
+      "background": "rgb(28, 41, 59)",
+      "sidebarWidth": 258,
+      "overflow": false,
+      "h1": "Tổng quan hệ thống",
+      "pass": true
+    },
+    {
+      "route": "trang=system-products&previewRole=VT06",
+      "headers": 1,
+      "sidebars": 1,
+      "footers": 1,
+      "logo": true,
+      "active": [
+        "◈Hàng hóa & cung ứng"
+      ],
+      "links": [
+        "http://127.0.0.1:60963/index.php?trang=system-dashboard&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-branches&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-employees&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-products&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-services&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-room-types&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-customers&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-returns&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-donations&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-profile&previewRole=VT06"
+      ],
+      "background": "rgb(28, 41, 59)",
+      "sidebarWidth": 258,
+      "overflow": false,
+      "h1": "Tổng quan hệ thống",
+      "pass": true
+    },
+    {
+      "route": "trang=system-services&previewRole=VT06",
+      "headers": 1,
+      "sidebars": 1,
+      "footers": 1,
+      "logo": true,
+      "active": [
+        "✦Dịch vụ grooming"
+      ],
+      "links": [
+        "http://127.0.0.1:60963/index.php?trang=system-dashboard&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-branches&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-employees&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-products&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-services&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-room-types&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-customers&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-returns&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-donations&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-profile&previewRole=VT06"
+      ],
+      "background": "rgb(28, 41, 59)",
+      "sidebarWidth": 258,
+      "overflow": false,
+      "h1": "Tổng quan hệ thống",
+      "pass": true
+    },
+    {
+      "route": "trang=system-room-types&previewRole=VT06",
+      "headers": 1,
+      "sidebars": 1,
+      "footers": 1,
+      "logo": true,
+      "active": [
+        "▦Loại phòng"
+      ],
+      "links": [
+        "http://127.0.0.1:60963/index.php?trang=system-dashboard&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-branches&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-employees&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-products&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-services&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-room-types&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-customers&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-returns&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-donations&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-profile&previewRole=VT06"
+      ],
+      "background": "rgb(28, 41, 59)",
+      "sidebarWidth": 258,
+      "overflow": false,
+      "h1": "Tổng quan hệ thống",
+      "pass": true
+    },
+    {
+      "route": "trang=system-donations&previewRole=VT06",
+      "headers": 1,
+      "sidebars": 1,
+      "footers": 1,
+      "logo": true,
+      "active": [
+        "♡Quyên góp"
+      ],
+      "links": [
+        "http://127.0.0.1:60963/index.php?trang=system-dashboard&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-branches&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-employees&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-products&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-services&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-room-types&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-customers&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-returns&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-donations&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-profile&previewRole=VT06"
+      ],
+      "background": "rgb(28, 41, 59)",
+      "sidebarWidth": 258,
+      "overflow": false,
+      "h1": "Tổng quan hệ thống",
+      "pass": true
+    },
+    {
+      "route": "trang=system-returns&previewRole=VT06",
+      "headers": 1,
+      "sidebars": 1,
+      "footers": 1,
+      "logo": true,
+      "active": [
+        "↩Trả hàng và hoàn tiền"
+      ],
+      "links": [
+        "http://127.0.0.1:60963/index.php?trang=system-dashboard&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-branches&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-employees&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-products&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-services&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-room-types&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-customers&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-returns&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-donations&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-profile&previewRole=VT06"
+      ],
+      "background": "rgb(28, 41, 59)",
+      "sidebarWidth": 258,
+      "overflow": false,
+      "h1": "Tổng quan hệ thống",
+      "pass": true
+    },
+    {
+      "route": "trang=system-reports&previewRole=VT06",
+      "headers": 1,
+      "sidebars": 1,
+      "footers": 1,
+      "logo": true,
+      "active": [
+        "⌂Tổng quan hệ thống"
+      ],
+      "links": [
+        "http://127.0.0.1:60963/index.php?trang=system-dashboard&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-branches&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-employees&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-products&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-services&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-room-types&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-customers&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-returns&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-donations&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-profile&previewRole=VT06"
+      ],
+      "background": "rgb(28, 41, 59)",
+      "sidebarWidth": 258,
+      "overflow": false,
+      "h1": "Tổng quan",
+      "pass": true
+    },
+    {
+      "route": "trang=system-profile&previewRole=VT06",
+      "headers": 1,
+      "sidebars": 1,
+      "footers": 1,
+      "logo": true,
+      "active": [
+        "◎Hồ sơ cá nhân"
+      ],
+      "links": [
+        "http://127.0.0.1:60963/index.php?trang=system-dashboard&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-branches&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-employees&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-products&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-services&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-room-types&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-customers&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-returns&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-donations&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-profile&previewRole=VT06"
+      ],
+      "background": "rgb(28, 41, 59)",
+      "sidebarWidth": 258,
+      "overflow": false,
+      "h1": "Hồ sơ cá nhân",
+      "pass": true
+    },
+    {
+      "route": "trang=le-tan-tong-quan&tab=overview&previewRole=VT02",
+      "headers": 1,
+      "sidebars": 1,
+      "footers": 1,
+      "logo": true,
+      "active": [
+        "⌂Tổng quan"
+      ],
+      "links": [
+        "http://127.0.0.1:60963/index.php?trang=le-tan-tong-quan&tab=overview&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-lich-dat&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-lich-dat&tab=services&status=%C4%90ang%20Th%E1%BB%B1c%20Hi%E1%BB%87n&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-lich-dat&tab=assignments&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-lich-dat&tab=rooms&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-tong-quan&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-pos&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-don-hang&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-khach-hang&previewRole=VT02"
+      ],
+      "background": "rgb(255, 255, 255)",
+      "sidebarWidth": 240,
+      "overflow": false,
+      "h1": "Tổng quan",
+      "pass": true
+    },
+    {
+      "route": "trang=le-tan-tong-quan&tab=history&previewRole=VT02",
+      "headers": 1,
+      "sidebars": 1,
+      "footers": 1,
+      "logo": true,
+      "active": [
+        "▤Thanh toán"
+      ],
+      "links": [
+        "http://127.0.0.1:60963/index.php?trang=le-tan-tong-quan&tab=overview&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-lich-dat&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-lich-dat&tab=services&status=%C4%90ang%20Th%E1%BB%B1c%20Hi%E1%BB%87n&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-lich-dat&tab=assignments&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-lich-dat&tab=rooms&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-tong-quan&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-pos&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-don-hang&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-khach-hang&previewRole=VT02"
+      ],
+      "background": "rgb(255, 255, 255)",
+      "sidebarWidth": 240,
+      "overflow": false,
+      "h1": "Lịch sử giao dịch",
+      "pass": true
+    },
+    {
+      "route": "trang=le-tan-lich-dat&tab=rooms&previewRole=VT02",
+      "headers": 1,
+      "sidebars": 1,
+      "footers": 1,
+      "logo": true,
+      "active": [
+        "⌂Phòng lưu trú"
+      ],
+      "links": [
+        "http://127.0.0.1:60963/index.php?trang=le-tan-tong-quan&tab=overview&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-lich-dat&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-lich-dat&tab=services&status=%C4%90ang%20Th%E1%BB%B1c%20Hi%E1%BB%87n&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-lich-dat&tab=assignments&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-lich-dat&tab=rooms&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-tong-quan&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-pos&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-don-hang&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-khach-hang&previewRole=VT02"
+      ],
+      "background": "rgb(255, 255, 255)",
+      "sidebarWidth": 240,
+      "overflow": false,
+      "h1": "Phòng lưu trú",
+      "pass": true
+    },
+    {
+      "route": "trang=le-tan-lich-dat&tab=services&previewRole=VT02",
+      "headers": 1,
+      "sidebars": 1,
+      "footers": 1,
+      "logo": true,
+      "active": [
+        "✦Dịch vụ"
+      ],
+      "links": [
+        "http://127.0.0.1:60963/index.php?trang=le-tan-tong-quan&tab=overview&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-lich-dat&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-lich-dat&tab=services&status=%C4%90ang%20Th%E1%BB%B1c%20Hi%E1%BB%87n&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-lich-dat&tab=assignments&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-lich-dat&tab=rooms&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-tong-quan&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-pos&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-don-hang&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-khach-hang&previewRole=VT02"
+      ],
+      "background": "rgb(255, 255, 255)",
+      "sidebarWidth": 240,
+      "overflow": false,
+      "h1": "Dịch vụ",
+      "pass": true
+    },
+    {
+      "route": "trang=le-tan-lich-dat&tab=assignments&previewRole=VT02",
+      "headers": 1,
+      "sidebars": 1,
+      "footers": 1,
+      "logo": true,
+      "active": [
+        "☷Phân công"
+      ],
+      "links": [
+        "http://127.0.0.1:60963/index.php?trang=le-tan-tong-quan&tab=overview&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-lich-dat&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-lich-dat&tab=services&status=%C4%90ang%20Th%E1%BB%B1c%20Hi%E1%BB%87n&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-lich-dat&tab=assignments&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-lich-dat&tab=rooms&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-tong-quan&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-pos&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-don-hang&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-khach-hang&previewRole=VT02"
+      ],
+      "background": "rgb(255, 255, 255)",
+      "sidebarWidth": 240,
+      "overflow": false,
+      "h1": "Phân công",
+      "pass": true
+    },
+    {
+      "route": "trang=le-tan-lich-dat&queue=fees&previewRole=VT02",
+      "headers": 1,
+      "sidebars": 1,
+      "footers": 1,
+      "logo": true,
+      "active": [
+        "✦Dịch vụ"
+      ],
+      "links": [
+        "http://127.0.0.1:60963/index.php?trang=le-tan-tong-quan&tab=overview&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-lich-dat&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-lich-dat&tab=services&status=%C4%90ang%20Th%E1%BB%B1c%20Hi%E1%BB%87n&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-lich-dat&tab=assignments&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-lich-dat&tab=rooms&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-tong-quan&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-pos&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-don-hang&previewRole=VT02",
+        "http://127.0.0.1:60963/index.php?trang=le-tan-khach-hang&previewRole=VT02"
+      ],
+      "background": "rgb(255, 255, 255)",
+      "sidebarWidth": 240,
+      "overflow": false,
+      "h1": "Lịch đặt dịch vụ",
+      "pass": true
+    },
+    {
+      "route": "trang=branch-dashboard&view=services&previewRole=VT05",
+      "headers": 1,
+      "sidebars": 1,
+      "footers": 1,
+      "logo": true,
+      "active": [
+        "✦Dịch vụ"
+      ],
+      "links": [
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-employees&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-accounts&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-bookings&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&view=services&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&view=materials&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-rooms&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&view=products&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&view=inventory&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-approvals&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&view=donations&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-reports&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-info&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-orders&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-customers&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-profile&previewRole=VT05"
+      ],
+      "background": "rgb(28, 41, 59)",
+      "sidebarWidth": 258,
+      "overflow": false,
+      "h1": "Dịch vụ",
+      "pass": true
+    },
+    {
+      "route": "trang=branch-dashboard&view=materials&previewRole=VT05",
+      "headers": 1,
+      "sidebars": 1,
+      "footers": 1,
+      "logo": true,
+      "active": [
+        "≡Định mức vật tư"
+      ],
+      "links": [
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-employees&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-accounts&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-bookings&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&view=services&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&view=materials&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-rooms&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&view=products&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&view=inventory&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-approvals&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&view=donations&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-reports&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-info&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-orders&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-customers&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-profile&previewRole=VT05"
+      ],
+      "background": "rgb(28, 41, 59)",
+      "sidebarWidth": 258,
+      "overflow": false,
+      "h1": "Định mức vật tư",
+      "pass": true
+    },
+    {
+      "route": "trang=branch-dashboard&view=products&previewRole=VT05",
+      "headers": 1,
+      "sidebars": 1,
+      "footers": 1,
+      "logo": true,
+      "active": [
+        "◈Hàng hóa"
+      ],
+      "links": [
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-employees&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-accounts&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-bookings&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&view=services&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&view=materials&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-rooms&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&view=products&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&view=inventory&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-approvals&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&view=donations&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-reports&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-info&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-orders&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-customers&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-profile&previewRole=VT05"
+      ],
+      "background": "rgb(28, 41, 59)",
+      "sidebarWidth": 258,
+      "overflow": false,
+      "h1": "Hàng hóa",
+      "pass": true
+    },
+    {
+      "route": "trang=branch-dashboard&view=inventory&previewRole=VT05",
+      "headers": 1,
+      "sidebars": 1,
+      "footers": 1,
+      "logo": true,
+      "active": [
+        "▤Kho hàng"
+      ],
+      "links": [
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-employees&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-accounts&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-bookings&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&view=services&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&view=materials&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-rooms&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&view=products&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&view=inventory&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-approvals&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&view=donations&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-reports&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-info&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-orders&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-customers&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-profile&previewRole=VT05"
+      ],
+      "background": "rgb(28, 41, 59)",
+      "sidebarWidth": 258,
+      "overflow": false,
+      "h1": "Hàng hóa",
+      "pass": true
+    },
+    {
+      "route": "trang=branch-dashboard&view=donations&previewRole=VT05",
+      "headers": 1,
+      "sidebars": 1,
+      "footers": 1,
+      "logo": true,
+      "active": [
+        "♡Quyên góp"
+      ],
+      "links": [
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-employees&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-accounts&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-bookings&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&view=services&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&view=materials&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-rooms&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&view=products&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&view=inventory&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-approvals&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-dashboard&view=donations&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-reports&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-info&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-orders&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-customers&previewRole=VT05",
+        "http://127.0.0.1:60963/index.php?trang=branch-profile&previewRole=VT05"
+      ],
+      "background": "rgb(28, 41, 59)",
+      "sidebarWidth": 258,
+      "overflow": false,
+      "h1": "Quyên góp",
+      "pass": true
+    },
+    {
+      "route": "trang=system-reports&view=finance&previewRole=VT06",
+      "headers": 1,
+      "sidebars": 1,
+      "footers": 1,
+      "logo": true,
+      "active": [
+        "⌂Tổng quan hệ thống"
+      ],
+      "links": [
+        "http://127.0.0.1:60963/index.php?trang=system-dashboard&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-branches&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-employees&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-products&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-services&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-room-types&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-customers&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-returns&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-donations&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-profile&previewRole=VT06"
+      ],
+      "background": "rgb(28, 41, 59)",
+      "sidebarWidth": 258,
+      "overflow": false,
+      "h1": "Tổng quan",
+      "pass": true
+    },
+    {
+      "route": "trang=system-reports&view=sales&previewRole=VT06",
+      "headers": 1,
+      "sidebars": 1,
+      "footers": 1,
+      "logo": true,
+      "active": [
+        "⌂Tổng quan hệ thống"
+      ],
+      "links": [
+        "http://127.0.0.1:60963/index.php?trang=system-dashboard&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-branches&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-employees&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-products&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-services&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-room-types&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-customers&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-returns&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-donations&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-profile&previewRole=VT06"
+      ],
+      "background": "rgb(28, 41, 59)",
+      "sidebarWidth": 258,
+      "overflow": false,
+      "h1": "Tổng quan",
+      "pass": true
+    },
+    {
+      "route": "trang=system-reports&view=services&previewRole=VT06",
+      "headers": 1,
+      "sidebars": 1,
+      "footers": 1,
+      "logo": true,
+      "active": [
+        "⌂Tổng quan hệ thống"
+      ],
+      "links": [
+        "http://127.0.0.1:60963/index.php?trang=system-dashboard&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-branches&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-employees&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-products&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-services&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-room-types&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-customers&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-returns&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-donations&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-profile&previewRole=VT06"
+      ],
+      "background": "rgb(28, 41, 59)",
+      "sidebarWidth": 258,
+      "overflow": false,
+      "h1": "Tổng quan",
+      "pass": true
+    },
+    {
+      "route": "trang=system-reports&view=stays&previewRole=VT06",
+      "headers": 1,
+      "sidebars": 1,
+      "footers": 1,
+      "logo": true,
+      "active": [
+        "⌂Tổng quan hệ thống"
+      ],
+      "links": [
+        "http://127.0.0.1:60963/index.php?trang=system-dashboard&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-branches&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-employees&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-products&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-services&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-room-types&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-customers&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-returns&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-donations&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-profile&previewRole=VT06"
+      ],
+      "background": "rgb(28, 41, 59)",
+      "sidebarWidth": 258,
+      "overflow": false,
+      "h1": "Tổng quan",
+      "pass": true
+    },
+    {
+      "route": "trang=system-reports&view=inventory&previewRole=VT06",
+      "headers": 1,
+      "sidebars": 1,
+      "footers": 1,
+      "logo": true,
+      "active": [
+        "⌂Tổng quan hệ thống"
+      ],
+      "links": [
+        "http://127.0.0.1:60963/index.php?trang=system-dashboard&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-branches&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-employees&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-products&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-services&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-room-types&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-customers&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-returns&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-donations&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-profile&previewRole=VT06"
+      ],
+      "background": "rgb(28, 41, 59)",
+      "sidebarWidth": 258,
+      "overflow": false,
+      "h1": "Tổng quan",
+      "pass": true
+    },
+    {
+      "route": "trang=system-reports&view=donations&previewRole=VT06",
+      "headers": 1,
+      "sidebars": 1,
+      "footers": 1,
+      "logo": true,
+      "active": [
+        "⌂Tổng quan hệ thống"
+      ],
+      "links": [
+        "http://127.0.0.1:60963/index.php?trang=system-dashboard&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-branches&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-employees&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-products&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-services&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-room-types&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-customers&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-returns&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-donations&previewRole=VT06",
+        "http://127.0.0.1:60963/index.php?trang=system-profile&previewRole=VT06"
+      ],
+      "background": "rgb(28, 41, 59)",
+      "sidebarWidth": 258,
+      "overflow": false,
+      "h1": "Tổng quan",
+      "pass": true
+    },
+    {
+      "route": "VT02 menu ⌂Tổng quan",
+      "pass": true
+    },
+    {
+      "route": "VT02 menu ▦Lịch hẹn",
+      "pass": true
+    },
+    {
+      "route": "VT02 menu ✦Dịch vụ",
+      "pass": true
+    },
+    {
+      "route": "VT02 menu ☷Phân công",
+      "pass": true
+    },
+    {
+      "route": "VT02 menu ⌂Phòng lưu trú",
+      "pass": true
+    },
+    {
+      "route": "VT02 menu ▤Thanh toán",
+      "pass": true
+    },
+    {
+      "route": "VT02 menu ＋Bán hàng tại quầy",
+      "pass": true
+    },
+    {
+      "route": "VT02 menu ▧Đơn hàng",
+      "pass": true
+    },
+    {
+      "route": "VT02 menu ♧Khách hàng & thú cưng",
+      "pass": true
+    },
+    {
+      "route": "VT03 menu ▦Lịch được phân công",
+      "pass": true
+    },
+    {
+      "route": "VT03 menu ✦Dịch vụ đang thực hiện",
+      "pass": true
+    },
+    {
+      "route": "VT03 menu ♧Hồ sơ thú cưng",
+      "pass": true
+    },
+    {
+      "route": "VT03 menu ▤Nhật ký lưu trú",
+      "pass": true
+    },
+    {
+      "route": "VT03 menu ◌Vệ sinh phòng",
+      "pass": true
+    },
+    {
+      "route": "VT03 menu ◎Hồ sơ cá nhân",
+      "pass": true
+    },
+    {
+      "route": "VT04 menu ⌂Tổng quan",
+      "pass": true
+    },
+    {
+      "route": "VT04 menu ▤Tồn kho chi nhánh",
+      "pass": true
+    },
+    {
+      "route": "VT04 menu ＋Phiếu nhập kho",
+      "pass": true
+    },
+    {
+      "route": "VT04 menu −Phiếu xuất kho",
+      "pass": true
+    },
+    {
+      "route": "VT04 menu ☷Kiểm kê",
+      "pass": true
+    },
+    {
+      "route": "VT04 menu ↕Biến động kho",
+      "pass": true
+    },
+    {
+      "route": "VT04 menu ▧Xử lý đơn",
+      "pass": true
+    },
+    {
+      "route": "VT04 menu ◎Hồ sơ cá nhân",
+      "pass": true
+    },
+    {
+      "route": "VT05 menu ⌂Tổng quan",
+      "pass": true
+    },
+    {
+      "route": "VT05 menu ♙Nhân viên",
+      "pass": true
+    },
+    {
+      "route": "VT05 menu ◎Tài khoản nhân viên",
+      "pass": true
+    },
+    {
+      "route": "VT05 menu ▦Lịch hẹn",
+      "pass": true
+    },
+    {
+      "route": "VT05 menu ✦Dịch vụ",
+      "pass": true
+    },
+    {
+      "route": "VT05 menu ≡Định mức vật tư",
+      "pass": true
+    },
+    {
+      "route": "VT05 menu ▦Phòng lưu trú",
+      "pass": true
+    },
+    {
+      "route": "VT05 menu ◈Hàng hóa",
+      "pass": true
+    },
+    {
+      "route": "VT05 menu ▤Kho hàng",
+      "pass": true
+    },
+    {
+      "route": "VT05 menu ✓Phê duyệt phiếu kho",
+      "pass": true
+    },
+    {
+      "route": "VT05 menu ♡Quyên góp",
+      "pass": true
+    },
+    {
+      "route": "VT05 menu ⌁Báo cáo thống kê",
+      "pass": true
+    },
+    {
+      "route": "VT05 menu ⌂Thông tin chi nhánh",
+      "pass": true
+    },
+    {
+      "route": "VT05 menu ▧Đơn hàng",
+      "pass": true
+    },
+    {
+      "route": "VT05 menu ♧Khách hàng & thú cưng",
+      "pass": true
+    },
+    {
+      "route": "VT05 menu ◎Hồ sơ cá nhân",
+      "pass": true
+    },
+    {
+      "route": "VT06 menu ⌂Tổng quan hệ thống",
+      "pass": true
+    },
+    {
+      "route": "VT06 menu ◈Chi nhánh",
+      "pass": true
+    },
+    {
+      "route": "VT06 menu ♙Nhân sự",
+      "pass": true
+    },
+    {
+      "route": "VT06 menu ◈Hàng hóa & cung ứng",
+      "pass": true
+    },
+    {
+      "route": "VT06 menu ✦Dịch vụ grooming",
+      "pass": true
+    },
+    {
+      "route": "VT06 menu ▦Loại phòng",
+      "pass": true
+    },
+    {
+      "route": "VT06 menu ♧Khách hàng & thú cưng",
+      "pass": true
+    },
+    {
+      "route": "VT06 menu ↩Trả hàng và hoàn tiền",
+      "pass": true
+    },
+    {
+      "route": "VT06 menu ♡Quyên góp",
+      "pass": true
+    },
+    {
+      "route": "VT06 menu ◎Hồ sơ cá nhân",
+      "pass": true
+    },
+    {
+      "route": "VT02 content tabs available",
+      "pass": true
+    },
+    {
+      "route": "VT02 content tabs 0",
+      "pass": true
+    },
+    {
+      "route": "VT02 content tabs 1",
+      "pass": true
+    },
+    {
+      "route": "VT05 content tabs available",
+      "pass": true
+    },
+    {
+      "route": "VT05 content tabs 0",
+      "pass": true
+    },
+    {
+      "route": "VT05 content tabs 1",
+      "pass": true
+    },
+    {
+      "route": "VT05 content tabs 2",
+      "pass": true
+    },
+    {
+      "route": "VT06 content tabs available",
+      "pass": true
+    },
+    {
+      "route": "VT06 content tabs 0",
+      "pass": true
+    },
+    {
+      "route": "VT06 content tabs 1",
+      "pass": true
+    },
+    {
+      "route": "VT06 content tabs available",
+      "pass": true
+    },
+    {
+      "route": "VT06 content tabs 0",
+      "pass": true
+    },
+    {
+      "route": "VT06 content tabs 1",
+      "pass": true
+    },
+    {
+      "route": "VT06 content tabs 2",
+      "pass": true
+    },
+    {
+      "route": "VT06 content tabs 3",
+      "pass": true
+    },
+    {
+      "route": "VT02 responsive 1280",
+      "pass": true
+    },
+    {
+      "route": "VT02 responsive 1366",
+      "pass": true
+    },
+    {
+      "route": "VT02 responsive 1440",
+      "pass": true
+    },
+    {
+      "route": "VT02 responsive 1920",
+      "pass": true
+    },
+    {
+      "route": "VT02 responsive 800",
+      "pass": true
+    },
+    {
+      "route": "VT02 mobile menu 800",
+      "pass": true
+    },
+    {
+      "route": "VT02 responsive 390",
+      "pass": true
+    },
+    {
+      "route": "VT02 mobile menu 390",
+      "pass": true
+    },
+    {
+      "route": "VT03 responsive 1280",
+      "pass": true
+    },
+    {
+      "route": "VT03 responsive 1366",
+      "pass": true
+    },
+    {
+      "route": "VT03 responsive 1440",
+      "pass": true
+    },
+    {
+      "route": "VT03 responsive 1920",
+      "pass": true
+    },
+    {
+      "route": "VT03 responsive 800",
+      "pass": true
+    },
+    {
+      "route": "VT03 mobile menu 800",
+      "pass": true
+    },
+    {
+      "route": "VT03 responsive 390",
+      "pass": true
+    },
+    {
+      "route": "VT03 mobile menu 390",
+      "pass": true
+    },
+    {
+      "route": "VT04 responsive 1280",
+      "pass": true
+    },
+    {
+      "route": "VT04 responsive 1366",
+      "pass": true
+    },
+    {
+      "route": "VT04 responsive 1440",
+      "pass": true
+    },
+    {
+      "route": "VT04 responsive 1920",
+      "pass": true
+    },
+    {
+      "route": "VT04 responsive 800",
+      "pass": true
+    },
+    {
+      "route": "VT04 mobile menu 800",
+      "pass": true
+    },
+    {
+      "route": "VT04 responsive 390",
+      "pass": true
+    },
+    {
+      "route": "VT04 mobile menu 390",
+      "pass": true
+    },
+    {
+      "route": "VT05 responsive 1280",
+      "pass": true
+    },
+    {
+      "route": "VT05 responsive 1366",
+      "pass": true
+    },
+    {
+      "route": "VT05 responsive 1440",
+      "pass": true
+    },
+    {
+      "route": "VT05 responsive 1920",
+      "pass": true
+    },
+    {
+      "route": "VT05 responsive 800",
+      "pass": true
+    },
+    {
+      "route": "VT05 mobile menu 800",
+      "pass": true
+    },
+    {
+      "route": "VT05 responsive 390",
+      "pass": true
+    },
+    {
+      "route": "VT05 mobile menu 390",
+      "pass": true
+    },
+    {
+      "route": "VT06 responsive 1280",
+      "pass": true
+    },
+    {
+      "route": "VT06 responsive 1366",
+      "pass": true
+    },
+    {
+      "route": "VT06 responsive 1440",
+      "pass": true
+    },
+    {
+      "route": "VT06 responsive 1920",
+      "pass": true
+    },
+    {
+      "route": "VT06 responsive 800",
+      "pass": true
+    },
+    {
+      "route": "VT06 mobile menu 800",
+      "pass": true
+    },
+    {
+      "route": "VT06 responsive 390",
+      "pass": true
+    },
+    {
+      "route": "VT06 mobile menu 390",
+      "pass": true
+    }
+  ],
+  "errors": []
+}

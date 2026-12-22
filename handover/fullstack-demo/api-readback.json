@@ -1,0 +1,2946 @@
+{
+  "VT01 don-hang.php?action=danh-sach": {
+    "items": [
+      {
+        "Ma_DH": "DH01",
+        "Ma_CN": "CN01",
+        "Ma_PTG": "PTG01",
+        "Ma_Voucher": null,
+        "Phuong_Thuc_TT": "Trực Tuyến",
+        "Trang_Thai": "Chờ Thanh Toán",
+        "Ten_Nguoi_Nhan": "Minh Anh",
+        "SDT_Nguoi_Nhan": "0900000001",
+        "Dia_Chi_Giao_Hang": "11 Đường Demo, TP. Hồ Chí Minh",
+        "Tien_Hang": "155000.00",
+        "Phi_Giao": "25000.00",
+        "Giam_Tien_Hang": "0.00",
+        "Giam_Phi_Giao": "0.00",
+        "Tong_Tien": "180000.00",
+        "Loi_Nhan": null,
+        "Han_Thanh_Toan": "2026-12-21 08:48:49",
+        "Ngay_Tao": "2026-12-21 08:33:49",
+        "Ngay_Hoan_Thanh": null,
+        "Ma_NV_Ho_Tro": null,
+        "Trang_Thai_Thanh_Toan": "Chờ Xác Nhận"
+      }
+    ],
+    "has_more": false,
+    "page": 1
+  },
+  "VT01 thu-cung.php?action=danh-sach": [
+    {
+      "Ma_TC": "TC21",
+      "Ten_TC": "Tôm",
+      "Loai": "Chó",
+      "Giong": "Poodle",
+      "Gioi_Tinh": null,
+      "Ngay_Sinh": null,
+      "Can_Nang_Kg": "5.05",
+      "Ghi_Chu_Suc_Khoe": null,
+      "Duong_Dan_Anh": null,
+      "Dang_Hoat_Dong": true
+    },
+    {
+      "Ma_TC": "TC11",
+      "Ten_TC": "Kem",
+      "Loai": "Chó",
+      "Giong": "Pomeranian",
+      "Gioi_Tinh": null,
+      "Ngay_Sinh": null,
+      "Can_Nang_Kg": "2.85",
+      "Ghi_Chu_Suc_Khoe": null,
+      "Duong_Dan_Anh": null,
+      "Dang_Hoat_Dong": true
+    },
+    {
+      "Ma_TC": "TC01",
+      "Ten_TC": "Bông",
+      "Loai": "Chó",
+      "Giong": "Poodle",
+      "Gioi_Tinh": null,
+      "Ngay_Sinh": null,
+      "Can_Nang_Kg": "3.25",
+      "Ghi_Chu_Suc_Khoe": null,
+      "Duong_Dan_Anh": null,
+      "Dang_Hoat_Dong": true
+    }
+  ],
+  "VT02 dich-vu-dat-lich.php?action=danh-sach&page_size=100": {
+    "Tong_Giao_Dich": null,
+    "items": [
+      {
+        "Ma_DL": "DLdeca00000000000014",
+        "Ma_CN": "CN01",
+        "Ten_CN": "PawNest Thảo Điền",
+        "Trang_Thai": "Chờ Duyệt",
+        "Ngay_Tao": "2026-12-21 08:36:28",
+        "Ngay_Cap_Nhat": "2026-12-21 08:36:28",
+        "Tong_Tien": "180000.00",
+        "Giam_Gia": "0.00",
+        "Ma_Voucher": null,
+        "Tien_Coc_Yeu_Cau": "54000.00",
+        "Han_Thanh_Toan": "2026-12-21 08:41:28",
+        "Da_Xong": 0,
+        "Can_Doi_Soat": 0,
+        "Dang_Grooming": 0,
+        "Dang_Luu_Tru": 0,
+        "So_Dich_Vu": 1,
+        "So_Phong": 0,
+        "Da_Thanh_Toan": "0.00",
+        "Phu_Thu": "0.00",
+        "Hinh_Thuc": "spa",
+        "Thu_Cung": [
+          {
+            "Ma_TC": "TCbf000000000000000f",
+            "Ten_TC": "Cún 15",
+            "Loai": "Chó"
+          }
+        ],
+        "Gio_Giao": "2026-12-25 15:00:00",
+        "Gio_Nhan": "2026-12-25 16:00:00",
+        "Hoa_Don": null,
+        "Chi_Phi": {
+          "Truoc_Giam": "180000.00",
+          "Giam_Gia": "0.00",
+          "Phu_Thu": "0.00",
+          "Sau_Giam": "180000.00",
+          "Da_Thanh_Toan": "0.00",
+          "Con_Lai": "180000.00"
+        },
+        "Da_Coc": "0.00",
+        "Trang_Thai_Giu": "HET_HAN",
+        "Khach_Hang": {
+          "Ho_Ten": "Booking demo D",
+          "SDT": null
+        },
+        "Can_Phan_Cong": true,
+        "So_Phan_Cong": 0
+      },
+      {
+        "Ma_DL": "DLbf0000000000000320",
+        "Ma_CN": "CN01",
+        "Ten_CN": "PawNest Thảo Điền",
+        "Trang_Thai": "Đã Xác Nhận",
+        "Ngay_Tao": "2026-12-21 08:33:50",
+        "Ngay_Cap_Nhat": "2026-12-21 08:33:50",
+        "Tong_Tien": "2250000.00",
+        "Giam_Gia": "0.00",
+        "Ma_Voucher": null,
+        "Tien_Coc_Yeu_Cau": "0.00",
+        "Han_Thanh_Toan": null,
+        "Da_Xong": 0,
+        "Can_Doi_Soat": 0,
+        "Dang_Grooming": 0,
+        "Dang_Luu_Tru": 0,
+        "So_Dich_Vu": 0,
+        "So_Phong": 9,
+        "Da_Thanh_Toan": "0.00",
+        "Phu_Thu": "0.00",
+        "Hinh_Thuc": "luu-tru",
+        "Thu_Cung": [
+          {
+            "Ma_TC": "TCbf0000000000000002",
+            "Ten_TC": "Cún 2",
+            "Loai": "Chó"
+          },
+          {
+            "Ma_TC": "TCbf0000000000000003",
+            "Ten_TC": "Cún 3",
+            "Loai": "Chó"
+          },
+          {
+            "Ma_TC": "TCbf0000000000000004",
+            "Ten_TC": "Cún 4",
+            "Loai": "Chó"
+          },
+          {
+            "Ma_TC": "TCbf0000000000000005",
+            "Ten_TC": "Cún 5",
+            "Loai": "Chó"
+          },
+          {
+            "Ma_TC": "TCbf0000000000000006",
+            "Ten_TC": "Cún 6",
+            "Loai": "Chó"
+          },
+          {
+            "Ma_TC": "TCbf0000000000000007",
+            "Ten_TC": "Cún 7",
+            "Loai": "Chó"
+          },
+          {
+            "Ma_TC": "TCbf0000000000000008",
+            "Ten_TC": "Cún 8",
+            "Loai": "Chó"
+          },
+          {
+            "Ma_TC": "TCbf0000000000000009",
+            "Ten_TC": "Cún 9",
+            "Loai": "Chó"
+          },
+          {
+            "Ma_TC": "TCbf000000000000000a",
+            "Ten_TC": "Cún 10",
+            "Loai": "Chó"
+          }
+        ],
+        "Gio_Giao": "2026-12-28 09:00:00",
+        "Gio_Nhan": "2026-12-29 09:00:00",
+        "Hoa_Don": null,
+        "Chi_Phi": {
+          "Truoc_Giam": "2250000.00",
+          "Giam_Gia": "0.00",
+          "Phu_Thu": "0.00",
+          "Sau_Giam": "2250000.00",
+          "Da_Thanh_Toan": "0.00",
+          "Con_Lai": "2250000.00"
+        },
+        "Da_Coc": "0.00",
+        "Trang_Thai_Giu": "HET_HAN",
+        "Khach_Hang": {
+          "Ho_Ten": "Booking demo B",
+          "SDT": null
+        },
+        "Can_Phan_Cong": true,
+        "So_Phan_Cong": 0
+      },
+      {
+        "Ma_DL": "DL04",
+        "Ma_CN": "CN01",
+        "Ten_CN": "PawNest Thảo Điền",
+        "Trang_Thai": "Hoàn Thành",
+        "Ngay_Tao": "2026-12-21 08:33:49",
+        "Ngay_Cap_Nhat": "2026-12-21 08:33:49",
+        "Tong_Tien": "350000.00",
+        "Giam_Gia": "0.00",
+        "Ma_Voucher": null,
+        "Tien_Coc_Yeu_Cau": "0.00",
+        "Han_Thanh_Toan": null,
+        "Da_Xong": 1,
+        "Can_Doi_Soat": 0,
+        "Dang_Grooming": 0,
+        "Dang_Luu_Tru": 0,
+        "So_Dich_Vu": 1,
+        "So_Phong": 0,
+        "Da_Thanh_Toan": "350000.00",
+        "Phu_Thu": "0.00",
+        "Hinh_Thuc": "spa",
+        "Thu_Cung": [
+          {
+            "Ma_TC": "TC04",
+            "Ten_TC": "Coco",
+            "Loai": "Chó"
+          }
+        ],
+        "Gio_Giao": "2026-12-08 09:00:00",
+        "Gio_Nhan": "2026-12-08 10:30:00",
+        "Hoa_Don": {
+          "Ma_HD": "HDDL04",
+          "Tong_Tien": "350000.00",
+          "Giam_Gia": "0.00",
+          "Trang_Thai": "Đã Phát Hành"
+        },
+        "Chi_Phi": {
+          "Truoc_Giam": "350000.00",
+          "Giam_Gia": "0.00",
+          "Phu_Thu": "0.00",
+          "Sau_Giam": "350000.00",
+          "Da_Thanh_Toan": "350000.00",
+          "Con_Lai": "0.00"
+        },
+        "Da_Coc": "0.00",
+        "Trang_Thai_Giu": "HET_HAN",
+        "Khach_Hang": {
+          "Ho_Ten": "Thanh Trúc",
+          "SDT": "0900000004"
+        },
+        "Can_Phan_Cong": false,
+        "So_Phan_Cong": 1
+      },
+      {
+        "Ma_DL": "DL02",
+        "Ma_CN": "CN01",
+        "Ten_CN": "PawNest Thảo Điền",
+        "Trang_Thai": "Đang Thực Hiện",
+        "Ngay_Tao": "2026-12-21 08:33:49",
+        "Ngay_Cap_Nhat": "2026-12-21 08:33:49",
+        "Tong_Tien": "320000.00",
+        "Giam_Gia": "0.00",
+        "Ma_Voucher": null,
+        "Tien_Coc_Yeu_Cau": "160000.00",
+        "Han_Thanh_Toan": null,
+        "Da_Xong": 0,
+        "Can_Doi_Soat": 0,
+        "Dang_Grooming": 0,
+        "Dang_Luu_Tru": 1,
+        "So_Dich_Vu": 0,
+        "So_Phong": 1,
+        "Da_Thanh_Toan": "160000.00",
+        "Phu_Thu": "0.00",
+        "Hinh_Thuc": "luu-tru",
+        "Thu_Cung": [
+          {
+            "Ma_TC": "TC02",
+            "Ten_TC": "Milo",
+            "Loai": "Chó"
+          }
+        ],
+        "Gio_Giao": "2026-12-21 06:33:49",
+        "Gio_Nhan": "2026-12-22 06:33:49",
+        "Hoa_Don": null,
+        "Chi_Phi": {
+          "Truoc_Giam": "320000.00",
+          "Giam_Gia": "0.00",
+          "Phu_Thu": "0.00",
+          "Sau_Giam": "320000.00",
+          "Da_Thanh_Toan": "160000.00",
+          "Con_Lai": "160000.00"
+        },
+        "Da_Coc": "160000.00",
+        "Trang_Thai_Giu": "DA_DAT_COC",
+        "Khach_Hang": {
+          "Ho_Ten": "Gia Hân",
+          "SDT": "0900000002"
+        },
+        "Can_Phan_Cong": true,
+        "So_Phan_Cong": 0
+      },
+      {
+        "Ma_DL": "DL01",
+        "Ma_CN": "CN01",
+        "Ten_CN": "PawNest Thảo Điền",
+        "Trang_Thai": "Chờ Duyệt",
+        "Ngay_Tao": "2026-12-21 08:33:49",
+        "Ngay_Cap_Nhat": "2026-12-21 08:33:49",
+        "Tong_Tien": "180000.00",
+        "Giam_Gia": "0.00",
+        "Ma_Voucher": null,
+        "Tien_Coc_Yeu_Cau": "0.00",
+        "Han_Thanh_Toan": null,
+        "Da_Xong": 0,
+        "Can_Doi_Soat": 0,
+        "Dang_Grooming": 0,
+        "Dang_Luu_Tru": 0,
+        "So_Dich_Vu": 1,
+        "So_Phong": 0,
+        "Da_Thanh_Toan": "0.00",
+        "Phu_Thu": "0.00",
+        "Hinh_Thuc": "spa",
+        "Thu_Cung": [
+          {
+            "Ma_TC": "TC01",
+            "Ten_TC": "Bông",
+            "Loai": "Chó"
+          }
+        ],
+        "Gio_Giao": "2026-12-22 08:33:49",
+        "Gio_Nhan": "2026-12-22 09:33:49",
+        "Hoa_Don": null,
+        "Chi_Phi": {
+          "Truoc_Giam": "180000.00",
+          "Giam_Gia": "0.00",
+          "Phu_Thu": "0.00",
+          "Sau_Giam": "180000.00",
+          "Da_Thanh_Toan": "0.00",
+          "Con_Lai": "180000.00"
+        },
+        "Da_Coc": "0.00",
+        "Trang_Thai_Giu": null,
+        "Khach_Hang": {
+          "Ho_Ten": "Minh Anh",
+          "SDT": "0900000001"
+        },
+        "Can_Phan_Cong": false,
+        "So_Phan_Cong": 0
+      },
+      {
+        "Ma_DL": "DLdeca00000000000001",
+        "Ma_CN": "CN01",
+        "Ten_CN": "PawNest Thảo Điền",
+        "Trang_Thai": "Đã Xác Nhận",
+        "Ngay_Tao": "2026-12-21 08:33:28",
+        "Ngay_Cap_Nhat": "2026-12-21 08:47:50",
+        "Tong_Tien": "180000.00",
+        "Giam_Gia": "0.00",
+        "Ma_Voucher": null,
+        "Tien_Coc_Yeu_Cau": "54000.00",
+        "Han_Thanh_Toan": "2026-12-21 08:38:28",
+        "Da_Xong": 0,
+        "Can_Doi_Soat": 0,
+        "Dang_Grooming": 0,
+        "Dang_Luu_Tru": 0,
+        "So_Dich_Vu": 1,
+        "So_Phong": 0,
+        "Da_Thanh_Toan": "54000.00",
+        "Phu_Thu": "0.00",
+        "Hinh_Thuc": "spa",
+        "Thu_Cung": [
+          {
+            "Ma_TC": "TCbf0000000000000001",
+            "Ten_TC": "Cún 1",
+            "Loai": "Chó"
+          }
+        ],
+        "Gio_Giao": "2026-12-23 10:00:00",
+        "Gio_Nhan": "2026-12-23 11:00:00",
+        "Hoa_Don": null,
+        "Chi_Phi": {
+          "Truoc_Giam": "180000.00",
+          "Giam_Gia": "0.00",
+          "Phu_Thu": "0.00",
+          "Sau_Giam": "180000.00",
+          "Da_Thanh_Toan": "54000.00",
+          "Con_Lai": "126000.00"
+        },
+        "Da_Coc": "54000.00",
+        "Trang_Thai_Giu": "DA_DAT_COC",
+        "Khach_Hang": {
+          "Ho_Ten": "Booking demo A",
+          "SDT": null
+        },
+        "Can_Phan_Cong": true,
+        "So_Phan_Cong": 0
+      },
+      {
+        "Ma_DL": "DLdeca00000000000008",
+        "Ma_CN": "CN01",
+        "Ten_CN": "PawNest Thảo Điền",
+        "Trang_Thai": "Đã Xác Nhận",
+        "Ngay_Tao": "2026-12-21 06:36:28",
+        "Ngay_Cap_Nhat": "2026-12-21 06:46:28",
+        "Tong_Tien": "350000.00",
+        "Giam_Gia": "0.00",
+        "Ma_Voucher": null,
+        "Tien_Coc_Yeu_Cau": "105000.00",
+        "Han_Thanh_Toan": "2026-12-21 06:41:28",
+        "Da_Xong": 0,
+        "Can_Doi_Soat": 0,
+        "Dang_Grooming": 0,
+        "Dang_Luu_Tru": 0,
+        "So_Dich_Vu": 1,
+        "So_Phong": 0,
+        "Da_Thanh_Toan": "105000.00",
+        "Phu_Thu": "0.00",
+        "Hinh_Thuc": "spa",
+        "Thu_Cung": [
+          {
+            "Ma_TC": "TC07",
+            "Ten_TC": "Bơ",
+            "Loai": "Chó"
+          }
+        ],
+        "Gio_Giao": "2026-12-22 09:00:00",
+        "Gio_Nhan": "2026-12-22 10:30:00",
+        "Hoa_Don": null,
+        "Chi_Phi": {
+          "Truoc_Giam": "350000.00",
+          "Giam_Gia": "0.00",
+          "Phu_Thu": "0.00",
+          "Sau_Giam": "350000.00",
+          "Da_Thanh_Toan": "105000.00",
+          "Con_Lai": "245000.00"
+        },
+        "Da_Coc": "105000.00",
+        "Trang_Thai_Giu": "DA_DAT_COC",
+        "Khach_Hang": {
+          "Ho_Ten": "Khánh Linh",
+          "SDT": "0900000007"
+        },
+        "Can_Phan_Cong": false,
+        "So_Phan_Cong": 1
+      },
+      {
+        "Ma_DL": "DLdeca00000000000005",
+        "Ma_CN": "CN01",
+        "Ten_CN": "PawNest Thảo Điền",
+        "Trang_Thai": "Đang Thực Hiện",
+        "Ngay_Tao": "2026-12-21 03:36:00",
+        "Ngay_Cap_Nhat": "2026-12-21 06:36:00",
+        "Tong_Tien": "820000.00",
+        "Giam_Gia": "0.00",
+        "Ma_Voucher": null,
+        "Tien_Coc_Yeu_Cau": "246000.00",
+        "Han_Thanh_Toan": "2026-12-21 03:41:00",
+        "Da_Xong": 0,
+        "Can_Doi_Soat": 0,
+        "Dang_Grooming": 0,
+        "Dang_Luu_Tru": 1,
+        "So_Dich_Vu": 1,
+        "So_Phong": 1,
+        "Da_Thanh_Toan": "246000.00",
+        "Phu_Thu": "0.00",
+        "Hinh_Thuc": "ket-hop",
+        "Thu_Cung": [
+          {
+            "Ma_TC": "TCbf000000000000000c",
+            "Ten_TC": "Mèo 12",
+            "Loai": "Mèo"
+          },
+          {
+            "Ma_TC": "TCbf000000000000000d",
+            "Ten_TC": "Mèo 13",
+            "Loai": "Mèo"
+          }
+        ],
+        "Gio_Giao": "2026-12-21 06:36:00",
+        "Gio_Nhan": "2026-12-23 06:36:00",
+        "Hoa_Don": null,
+        "Chi_Phi": {
+          "Truoc_Giam": "820000.00",
+          "Giam_Gia": "0.00",
+          "Phu_Thu": "0.00",
+          "Sau_Giam": "820000.00",
+          "Da_Thanh_Toan": "246000.00",
+          "Con_Lai": "574000.00"
+        },
+        "Da_Coc": "246000.00",
+        "Trang_Thai_Giu": "DA_DAT_COC",
+        "Khach_Hang": {
+          "Ho_Ten": "Booking demo C",
+          "SDT": null
+        },
+        "Can_Phan_Cong": true,
+        "So_Phan_Cong": 1
+      },
+      {
+        "Ma_DL": "DLdeca00000000000015",
+        "Ma_CN": "CN01",
+        "Ten_CN": "PawNest Thảo Điền",
+        "Trang_Thai": "Hoàn Thành",
+        "Ngay_Tao": "2026-12-19 07:00:00",
+        "Ngay_Cap_Nhat": "2026-12-19 11:35:00",
+        "Tong_Tien": "350000.00",
+        "Giam_Gia": "30000.00",
+        "Ma_Voucher": "GROOM30",
+        "Tien_Coc_Yeu_Cau": "96000.00",
+        "Han_Thanh_Toan": "2026-12-19 07:05:00",
+        "Da_Xong": 1,
+        "Can_Doi_Soat": 0,
+        "Dang_Grooming": 0,
+        "Dang_Luu_Tru": 0,
+        "So_Dich_Vu": 1,
+        "So_Phong": 0,
+        "Da_Thanh_Toan": "320000.00",
+        "Phu_Thu": "0.00",
+        "Hinh_Thuc": "spa",
+        "Thu_Cung": [
+          {
+            "Ma_TC": "TCbf0000000000000001",
+            "Ten_TC": "Cún 1",
+            "Loai": "Chó"
+          }
+        ],
+        "Gio_Giao": "2026-12-19 10:00:00",
+        "Gio_Nhan": "2026-12-19 11:30:00",
+        "Hoa_Don": {
+          "Ma_HD": "HDdeca00000000000015",
+          "Tong_Tien": "320000.00",
+          "Giam_Gia": "30000.00",
+          "Trang_Thai": "Đã Phát Hành"
+        },
+        "Chi_Phi": {
+          "Truoc_Giam": "350000.00",
+          "Giam_Gia": "30000.00",
+          "Phu_Thu": "0.00",
+          "Sau_Giam": "320000.00",
+          "Da_Thanh_Toan": "320000.00",
+          "Con_Lai": "0.00"
+        },
+        "Da_Coc": "96000.00",
+        "Trang_Thai_Giu": "DA_DAT_COC",
+        "Khach_Hang": {
+          "Ho_Ten": "Booking demo A",
+          "SDT": null
+        },
+        "Can_Phan_Cong": false,
+        "So_Phan_Cong": 1
+      },
+      {
+        "Ma_DL": "DLdeca00000000000021",
+        "Ma_CN": "CN01",
+        "Ten_CN": "PawNest Thảo Điền",
+        "Trang_Thai": "Hoàn Thành",
+        "Ngay_Tao": "2026-12-13 06:00:00",
+        "Ngay_Cap_Nhat": "2026-12-13 15:05:00",
+        "Tong_Tien": "360000.00",
+        "Giam_Gia": "0.00",
+        "Ma_Voucher": null,
+        "Tien_Coc_Yeu_Cau": "108000.00",
+        "Han_Thanh_Toan": "2026-12-13 06:05:00",
+        "Da_Xong": 1,
+        "Can_Doi_Soat": 0,
+        "Dang_Grooming": 0,
+        "Dang_Luu_Tru": 0,
+        "So_Dich_Vu": 1,
+        "So_Phong": 1,
+        "Da_Thanh_Toan": "360000.00",
+        "Phu_Thu": "0.00",
+        "Hinh_Thuc": "ket-hop",
+        "Thu_Cung": [
+          {
+            "Ma_TC": "TC08",
+            "Ten_TC": "Đậu",
+            "Loai": "Chó"
+          }
+        ],
+        "Gio_Giao": "2026-12-13 09:00:00",
+        "Gio_Nhan": "2026-12-13 15:00:00",
+        "Hoa_Don": {
+          "Ma_HD": "HDdeca00000000000021",
+          "Tong_Tien": "360000.00",
+          "Giam_Gia": "0.00",
+          "Trang_Thai": "Đã Phát Hành"
+        },
+        "Chi_Phi": {
+          "Truoc_Giam": "360000.00",
+          "Giam_Gia": "0.00",
+          "Phu_Thu": "0.00",
+          "Sau_Giam": "360000.00",
+          "Da_Thanh_Toan": "360000.00",
+          "Con_Lai": "0.00"
+        },
+        "Da_Coc": "108000.00",
+        "Trang_Thai_Giu": "DA_DAT_COC",
+        "Khach_Hang": {
+          "Ho_Ten": "Tuấn Kiệt",
+          "SDT": "0900000008"
+        },
+        "Can_Phan_Cong": false,
+        "So_Phan_Cong": 2
+      },
+      {
+        "Ma_DL": "DL05",
+        "Ma_CN": "CN01",
+        "Ten_CN": "PawNest Thảo Điền",
+        "Trang_Thai": "Hoàn Thành",
+        "Ngay_Tao": "2026-12-01 08:00:00",
+        "Ngay_Cap_Nhat": "2026-12-21 08:33:49",
+        "Tong_Tien": "1771250.00",
+        "Giam_Gia": "50000.00",
+        "Ma_Voucher": "STAY50",
+        "Tien_Coc_Yeu_Cau": "860625.00",
+        "Han_Thanh_Toan": null,
+        "Da_Xong": 1,
+        "Can_Doi_Soat": 0,
+        "Dang_Grooming": 0,
+        "Dang_Luu_Tru": 0,
+        "So_Dich_Vu": 0,
+        "So_Phong": 1,
+        "Da_Thanh_Toan": "1748750.00",
+        "Phu_Thu": "27500.00",
+        "Hinh_Thuc": "luu-tru",
+        "Thu_Cung": [
+          {
+            "Ma_TC": "TC05",
+            "Ten_TC": "Nâu",
+            "Loai": "Chó"
+          }
+        ],
+        "Gio_Giao": "2026-12-03 09:00:00",
+        "Gio_Nhan": "2026-12-06 17:45:00",
+        "Hoa_Don": {
+          "Ma_HD": "HDDL05",
+          "Tong_Tien": "1748750.00",
+          "Giam_Gia": "50000.00",
+          "Trang_Thai": "Đã Phát Hành"
+        },
+        "Chi_Phi": {
+          "Truoc_Giam": "1771250.00",
+          "Giam_Gia": "50000.00",
+          "Phu_Thu": "27500.00",
+          "Sau_Giam": "1748750.00",
+          "Da_Thanh_Toan": "1748750.00",
+          "Con_Lai": "0.00"
+        },
+        "Da_Coc": "860625.00",
+        "Trang_Thai_Giu": "DA_DAT_COC",
+        "Khach_Hang": {
+          "Ho_Ten": "Bảo Ngọc",
+          "SDT": "0900000005"
+        },
+        "Can_Phan_Cong": false,
+        "So_Phan_Cong": 0
+      },
+      {
+        "Ma_DL": "DLdeca00000000000017",
+        "Ma_CN": "CN01",
+        "Ten_CN": "PawNest Thảo Điền",
+        "Trang_Thai": "Hoàn Thành",
+        "Ngay_Tao": "2026-11-17 08:00:00",
+        "Ngay_Cap_Nhat": "2026-11-18 11:05:00",
+        "Tong_Tien": "320000.00",
+        "Giam_Gia": "0.00",
+        "Ma_Voucher": null,
+        "Tien_Coc_Yeu_Cau": "96000.00",
+        "Han_Thanh_Toan": "2026-11-17 08:05:00",
+        "Da_Xong": 1,
+        "Can_Doi_Soat": 0,
+        "Dang_Grooming": 0,
+        "Dang_Luu_Tru": 0,
+        "So_Dich_Vu": 0,
+        "So_Phong": 1,
+        "Da_Thanh_Toan": "320000.00",
+        "Phu_Thu": "0.00",
+        "Hinh_Thuc": "luu-tru",
+        "Thu_Cung": [
+          {
+            "Ma_TC": "TC21",
+            "Ten_TC": "Tôm",
+            "Loai": "Chó"
+          }
+        ],
+        "Gio_Giao": "2026-11-17 11:00:00",
+        "Gio_Nhan": "2026-11-18 11:00:00",
+        "Hoa_Don": {
+          "Ma_HD": "HDdeca00000000000017",
+          "Tong_Tien": "320000.00",
+          "Giam_Gia": "0.00",
+          "Trang_Thai": "Đã Phát Hành"
+        },
+        "Chi_Phi": {
+          "Truoc_Giam": "320000.00",
+          "Giam_Gia": "0.00",
+          "Phu_Thu": "0.00",
+          "Sau_Giam": "320000.00",
+          "Da_Thanh_Toan": "320000.00",
+          "Con_Lai": "0.00"
+        },
+        "Da_Coc": "96000.00",
+        "Trang_Thai_Giu": "DA_DAT_COC",
+        "Khach_Hang": {
+          "Ho_Ten": "Minh Anh",
+          "SDT": "0900000001"
+        },
+        "Can_Phan_Cong": false,
+        "So_Phan_Cong": 1
+      }
+    ],
+    "pagination": {
+      "page": 1,
+      "page_size": 100,
+      "total": 12,
+      "total_pages": 1
+    }
+  },
+  "VT03 dich-vu-dat-lich.php?action=danh-sach&page_size=100": {
+    "Tong_Giao_Dich": null,
+    "items": [
+      {
+        "Ma_DL": "DL04",
+        "Ma_CN": "CN01",
+        "Ten_CN": "PawNest Thảo Điền",
+        "Trang_Thai": "Hoàn Thành",
+        "Ngay_Tao": "2026-12-21 08:33:49",
+        "Hinh_Thuc": "spa",
+        "Gio_Giao": "2026-12-08 09:00:00",
+        "Gio_Nhan": "2026-12-08 10:30:00",
+        "Thu_Cung": [
+          {
+            "Ma_TC": "TC04",
+            "Ten_TC": "Coco",
+            "Loai": "Chó"
+          }
+        ],
+        "Cong_Viec": [
+          {
+            "Loai": "Grooming",
+            "Ten": "Cắt tỉa lông",
+            "Thu_Cung": "Coco",
+            "Tu": "2026-12-08 09:00:00",
+            "Den": "2026-12-08 10:30:00",
+            "Trang_Thai": "Hoàn Thành"
+          }
+        ]
+      },
+      {
+        "Ma_DL": "DLdeca00000000000008",
+        "Ma_CN": "CN01",
+        "Ten_CN": "PawNest Thảo Điền",
+        "Trang_Thai": "Đã Xác Nhận",
+        "Ngay_Tao": "2026-12-21 06:36:28",
+        "Hinh_Thuc": "spa",
+        "Gio_Giao": "2026-12-22 09:00:00",
+        "Gio_Nhan": "2026-12-22 10:30:00",
+        "Thu_Cung": [
+          {
+            "Ma_TC": "TC07",
+            "Ten_TC": "Bơ",
+            "Loai": "Chó"
+          }
+        ],
+        "Cong_Viec": [
+          {
+            "Loai": "Grooming",
+            "Ten": "Cắt tỉa lông",
+            "Thu_Cung": "Bơ",
+            "Tu": "2026-12-22 09:00:00",
+            "Den": "2026-12-22 10:30:00",
+            "Trang_Thai": "Đã Giữ Chỗ"
+          }
+        ]
+      },
+      {
+        "Ma_DL": "DLdeca00000000000005",
+        "Ma_CN": "CN01",
+        "Ten_CN": "PawNest Thảo Điền",
+        "Trang_Thai": "Đang Thực Hiện",
+        "Ngay_Tao": "2026-12-21 03:36:00",
+        "Hinh_Thuc": "luu-tru",
+        "Gio_Giao": "2026-12-21 06:36:00",
+        "Gio_Nhan": "2026-12-23 06:36:00",
+        "Thu_Cung": [
+          {
+            "Ma_TC": "TCbf000000000000000c",
+            "Ten_TC": "Mèo 12",
+            "Loai": "Mèo"
+          },
+          {
+            "Ma_TC": "TCbf000000000000000d",
+            "Ten_TC": "Mèo 13",
+            "Loai": "Mèo"
+          }
+        ],
+        "Cong_Viec": [
+          {
+            "Loai": "Lưu trú",
+            "Ten": "B002",
+            "Thu_Cung": "Mèo 12, Mèo 13",
+            "Tu": "2026-12-21 06:36:00",
+            "Den": "2026-12-23 06:36:00",
+            "Trang_Thai": "Đang Lưu Trú"
+          }
+        ]
+      },
+      {
+        "Ma_DL": "DLdeca00000000000015",
+        "Ma_CN": "CN01",
+        "Ten_CN": "PawNest Thảo Điền",
+        "Trang_Thai": "Hoàn Thành",
+        "Ngay_Tao": "2026-12-19 07:00:00",
+        "Hinh_Thuc": "spa",
+        "Gio_Giao": "2026-12-19 10:00:00",
+        "Gio_Nhan": "2026-12-19 11:30:00",
+        "Thu_Cung": [
+          {
+            "Ma_TC": "TCbf0000000000000001",
+            "Ten_TC": "Cún 1",
+            "Loai": "Chó"
+          }
+        ],
+        "Cong_Viec": [
+          {
+            "Loai": "Grooming",
+            "Ten": "Cắt tỉa lông",
+            "Thu_Cung": "Cún 1",
+            "Tu": "2026-12-19 10:00:00",
+            "Den": "2026-12-19 11:30:00",
+            "Trang_Thai": "Hoàn Thành"
+          }
+        ]
+      },
+      {
+        "Ma_DL": "DLdeca00000000000021",
+        "Ma_CN": "CN01",
+        "Ten_CN": "PawNest Thảo Điền",
+        "Trang_Thai": "Hoàn Thành",
+        "Ngay_Tao": "2026-12-13 06:00:00",
+        "Hinh_Thuc": "ket-hop",
+        "Gio_Giao": "2026-12-13 09:00:00",
+        "Gio_Nhan": "2026-12-13 15:00:00",
+        "Thu_Cung": [
+          {
+            "Ma_TC": "TC08",
+            "Ten_TC": "Đậu",
+            "Loai": "Chó"
+          }
+        ],
+        "Cong_Viec": [
+          {
+            "Loai": "Grooming",
+            "Ten": "Tắm cơ bản",
+            "Thu_Cung": "Đậu",
+            "Tu": "2026-12-13 10:00:00",
+            "Den": "2026-12-13 11:00:00",
+            "Trang_Thai": "Hoàn Thành"
+          },
+          {
+            "Loai": "Lưu trú",
+            "Ten": "A001",
+            "Thu_Cung": "Đậu",
+            "Tu": "2026-12-13 09:00:00",
+            "Den": "2026-12-13 15:00:00",
+            "Trang_Thai": "Hoàn Thành"
+          }
+        ]
+      },
+      {
+        "Ma_DL": "DLdeca00000000000017",
+        "Ma_CN": "CN01",
+        "Ten_CN": "PawNest Thảo Điền",
+        "Trang_Thai": "Hoàn Thành",
+        "Ngay_Tao": "2026-11-17 08:00:00",
+        "Hinh_Thuc": "luu-tru",
+        "Gio_Giao": "2026-11-17 11:00:00",
+        "Gio_Nhan": "2026-11-18 11:00:00",
+        "Thu_Cung": [
+          {
+            "Ma_TC": "TC21",
+            "Ten_TC": "Tôm",
+            "Loai": "Chó"
+          }
+        ],
+        "Cong_Viec": [
+          {
+            "Loai": "Lưu trú",
+            "Ten": "B001",
+            "Thu_Cung": "Tôm",
+            "Tu": "2026-11-17 11:00:00",
+            "Den": "2026-11-18 11:00:00",
+            "Trang_Thai": "Hoàn Thành"
+          }
+        ]
+      }
+    ],
+    "pagination": {
+      "page": 1,
+      "page_size": 100,
+      "total": 6,
+      "total_pages": 1
+    }
+  },
+  "VT04 kho.php?phan_he=ton-kho&action=danh-sach": {
+    "items": [
+      {
+        "Ma_Kho": "K01",
+        "Ma_CN": "CN01",
+        "Ten_CN": "PawNest Thảo Điền",
+        "Ma_SKU": "SKU011",
+        "Ma_SP": "SP01",
+        "Ten_SP": "Royal Canin Mini Adult",
+        "Ten_Phan_Loai": "800g",
+        "Ma_DM_SP": "DMSP01",
+        "Trang_Thai_SP": "Hoạt Động",
+        "Trang_Thai_SKU": "Hoạt Động",
+        "SL_Ton_Thuc_Te": "30.000",
+        "SL_Giu_Cho": "0.000",
+        "SL_Kha_Dung": "30.000",
+        "Dinh_Muc_Ton_Toi_Thieu": "5.000",
+        "Canh_Bao": 0,
+        "Gia_Ban": "105000.00"
+      },
+      {
+        "Ma_Kho": "K01",
+        "Ma_CN": "CN01",
+        "Ten_CN": "PawNest Thảo Điền",
+        "Ma_SKU": "SKU012",
+        "Ma_SP": "SP01",
+        "Ten_SP": "Royal Canin Mini Adult",
+        "Ten_Phan_Loai": "2kg",
+        "Ma_DM_SP": "DMSP01",
+        "Trang_Thai_SP": "Hoạt Động",
+        "Trang_Thai_SKU": "Hoạt Động",
+        "SL_Ton_Thuc_Te": "28.000",
+        "SL_Giu_Cho": "1.000",
+        "SL_Kha_Dung": "27.000",
+        "Dinh_Muc_Ton_Toi_Thieu": "5.000",
+        "Canh_Bao": 0,
+        "Gia_Ban": "155000.00"
+      },
+      {
+        "Ma_Kho": "K01",
+        "Ma_CN": "CN01",
+        "Ten_CN": "PawNest Thảo Điền",
+        "Ma_SKU": "SKU021",
+        "Ma_SP": "SP02",
+        "Ten_SP": "Royal Canin Indoor",
+        "Ten_Phan_Loai": "800g",
+        "Ma_DM_SP": "DMSP01",
+        "Trang_Thai_SP": "Hoạt Động",
+        "Trang_Thai_SKU": "Hoạt Động",
+        "SL_Ton_Thuc_Te": "23.000",
+        "SL_Giu_Cho": "1.000",
+        "SL_Kha_Dung": "22.000",
+        "Dinh_Muc_Ton_Toi_Thieu": "5.000",
+        "Canh_Bao": 0,
+        "Gia_Ban": "110000.00"
+      },
+      {
+        "Ma_Kho": "K01",
+        "Ma_CN": "CN01",
+        "Ten_CN": "PawNest Thảo Điền",
+        "Ma_SKU": "SKU022",
+        "Ma_SP": "SP02",
+        "Ten_SP": "Royal Canin Indoor",
+        "Ten_Phan_Loai": "2kg",
+        "Ma_DM_SP": "DMSP01",
+        "Trang_Thai_SP": "Hoạt Động",
+        "Trang_Thai_SKU": "Hoạt Động",
+        "SL_Ton_Thuc_Te": "26.000",
+        "SL_Giu_Cho": "1.000",
+        "SL_Kha_Dung": "25.000",
+        "Dinh_Muc_Ton_Toi_Thieu": "5.000",
+        "Canh_Bao": 0,
+        "Gia_Ban": "160000.00"
+      },
+      {
+        "Ma_Kho": "K01",
+        "Ma_CN": "CN01",
+        "Ten_CN": "PawNest Thảo Điền",
+        "Ma_SKU": "SKU031",
+        "Ma_SP": "SP03",
+        "Ten_SP": "Hạt chó SmartHeart",
+        "Ten_Phan_Loai": "800g",
+        "Ma_DM_SP": "DMSP01",
+        "Trang_Thai_SP": "Hoạt Động",
+        "Trang_Thai_SKU": "Hoạt Động",
+        "SL_Ton_Thuc_Te": "28.000",
+        "SL_Giu_Cho": "0.000",
+        "SL_Kha_Dung": "28.000",
+        "Dinh_Muc_Ton_Toi_Thieu": "5.000",
+        "Canh_Bao": 0,
+        "Gia_Ban": "115000.00"
+      },
+      {
+        "Ma_Kho": "K01",
+        "Ma_CN": "CN01",
+        "Ten_CN": "PawNest Thảo Điền",
+        "Ma_SKU": "SKU032",
+        "Ma_SP": "SP03",
+        "Ten_SP": "Hạt chó SmartHeart",
+        "Ten_Phan_Loai": "2kg",
+        "Ma_DM_SP": "DMSP01",
+        "Trang_Thai_SP": "Hoạt Động",
+        "Trang_Thai_SKU": "Hoạt Động",
+        "SL_Ton_Thuc_Te": "41.000",
+        "SL_Giu_Cho": "0.000",
+        "SL_Kha_Dung": "41.000",
+        "Dinh_Muc_Ton_Toi_Thieu": "5.000",
+        "Canh_Bao": 0,
+        "Gia_Ban": "165000.00"
+      },
+      {
+        "Ma_Kho": "K01",
+        "Ma_CN": "CN01",
+        "Ten_CN": "PawNest Thảo Điền",
+        "Ma_SKU": "SKU041",
+        "Ma_SP": "SP04",
+        "Ten_SP": "Hạt mèo Me-O",
+        "Ten_Phan_Loai": "800g",
+        "Ma_DM_SP": "DMSP01",
+        "Trang_Thai_SP": "Hoạt Động",
+        "Trang_Thai_SKU": "Hoạt Động",
+        "SL_Ton_Thuc_Te": "35.000",
+        "SL_Giu_Cho": "0.000",
+        "SL_Kha_Dung": "35.000",
+        "Dinh_Muc_Ton_Toi_Thieu": "5.000",
+        "Canh_Bao": 0,
+        "Gia_Ban": "120000.00"
+      },
+      {
+        "Ma_Kho": "K01",
+        "Ma_CN": "CN01",
+        "Ten_CN": "PawNest Thảo Điền",
+        "Ma_SKU": "SKU042",
+        "Ma_SP": "SP04",
+        "Ten_SP": "Hạt mèo Me-O",
+        "Ten_Phan_Loai": "2kg",
+        "Ma_DM_SP": "DMSP01",
+        "Trang_Thai_SP": "Hoạt Động",
+        "Trang_Thai_SKU": "Hoạt Động",
+        "SL_Ton_Thuc_Te": "38.000",
+        "SL_Giu_Cho": "0.000",
+        "SL_Kha_Dung": "38.000",
+        "Dinh_Muc_Ton_Toi_Thieu": "5.000",
+        "Canh_Bao": 0,
+        "Gia_Ban": "170000.00"
+      },
+      {
+        "Ma_Kho": "K01",
+        "Ma_CN": "CN01",
+        "Ten_CN": "PawNest Thảo Điền",
+        "Ma_SKU": "SKU051",
+        "Ma_SP": "SP05",
+        "Ten_SP": "Snack gà",
+        "Ten_Phan_Loai": "Tiêu chuẩn",
+        "Ma_DM_SP": "DMSP02",
+        "Trang_Thai_SP": "Hoạt Động",
+        "Trang_Thai_SKU": "Hoạt Động",
+        "SL_Ton_Thuc_Te": "51.000",
+        "SL_Giu_Cho": "0.000",
+        "SL_Kha_Dung": "51.000",
+        "Dinh_Muc_Ton_Toi_Thieu": "5.000",
+        "Canh_Bao": 0,
+        "Gia_Ban": "125000.00"
+      },
+      {
+        "Ma_Kho": "K01",
+        "Ma_CN": "CN01",
+        "Ten_CN": "PawNest Thảo Điền",
+        "Ma_SKU": "SKU052",
+        "Ma_SP": "SP05",
+        "Ten_SP": "Snack gà",
+        "Ten_Phan_Loai": "Lớn",
+        "Ma_DM_SP": "DMSP02",
+        "Trang_Thai_SP": "Hoạt Động",
+        "Trang_Thai_SKU": "Hoạt Động",
+        "SL_Ton_Thuc_Te": "44.000",
+        "SL_Giu_Cho": "0.000",
+        "SL_Kha_Dung": "44.000",
+        "Dinh_Muc_Ton_Toi_Thieu": "5.000",
+        "Canh_Bao": 0,
+        "Gia_Ban": "175000.00"
+      },
+      {
+        "Ma_Kho": "K01",
+        "Ma_CN": "CN01",
+        "Ten_CN": "PawNest Thảo Điền",
+        "Ma_SKU": "SKU061",
+        "Ma_SP": "SP06",
+        "Ten_SP": "Snack cá hồi",
+        "Ten_Phan_Loai": "Tiêu chuẩn",
+        "Ma_DM_SP": "DMSP02",
+        "Trang_Thai_SP": "Hoạt Động",
+        "Trang_Thai_SKU": "Hoạt Động",
+        "SL_Ton_Thuc_Te": "12.000",
+        "SL_Giu_Cho": "0.000",
+        "SL_Kha_Dung": "12.000",
+        "Dinh_Muc_Ton_Toi_Thieu": "5.000",
+        "Canh_Bao": 0,
+        "Gia_Ban": "130000.00"
+      },
+      {
+        "Ma_Kho": "K01",
+        "Ma_CN": "CN01",
+        "Ten_CN": "PawNest Thảo Điền",
+        "Ma_SKU": "SKU062",
+        "Ma_SP": "SP06",
+        "Ten_SP": "Snack cá hồi",
+        "Ten_Phan_Loai": "Lớn",
+        "Ma_DM_SP": "DMSP02",
+        "Trang_Thai_SP": "Hoạt Động",
+        "Trang_Thai_SKU": "Hoạt Động",
+        "SL_Ton_Thuc_Te": "15.000",
+        "SL_Giu_Cho": "0.000",
+        "SL_Kha_Dung": "15.000",
+        "Dinh_Muc_Ton_Toi_Thieu": "5.000",
+        "Canh_Bao": 0,
+        "Gia_Ban": "180000.00"
+      },
+      {
+        "Ma_Kho": "K01",
+        "Ma_CN": "CN01",
+        "Ten_CN": "PawNest Thảo Điền",
+        "Ma_SKU": "SKU071",
+        "Ma_SP": "SP07",
+        "Ten_SP": "Pate mèo",
+        "Ten_Phan_Loai": "Tiêu chuẩn",
+        "Ma_DM_SP": "DMSP02",
+        "Trang_Thai_SP": "Hoạt Động",
+        "Trang_Thai_SKU": "Hoạt Động",
+        "SL_Ton_Thuc_Te": "18.000",
+        "SL_Giu_Cho": "0.000",
+        "SL_Kha_Dung": "18.000",
+        "Dinh_Muc_Ton_Toi_Thieu": "5.000",
+        "Canh_Bao": 0,
+        "Gia_Ban": "135000.00"
+      },
+      {
+        "Ma_Kho": "K01",
+        "Ma_CN": "CN01",
+        "Ten_CN": "PawNest Thảo Điền",
+        "Ma_SKU": "SKU072",
+        "Ma_SP": "SP07",
+        "Ten_SP": "Pate mèo",
+        "Ten_Phan_Loai": "Lớn",
+        "Ma_DM_SP": "DMSP02",
+        "Trang_Thai_SP": "Hoạt Động",
+        "Trang_Thai_SKU": "Hoạt Động",
+        "SL_Ton_Thuc_Te": "21.000",
+        "SL_Giu_Cho": "0.000",
+        "SL_Kha_Dung": "21.000",
+        "Dinh_Muc_Ton_Toi_Thieu": "5.000",
+        "Canh_Bao": 0,
+        "Gia_Ban": "185000.00"
+      },
+      {
+        "Ma_Kho": "K01",
+        "Ma_CN": "CN01",
+        "Ten_CN": "PawNest Thảo Điền",
+        "Ma_SKU": "SKU081",
+        "Ma_SP": "SP08",
+        "Ten_SP": "Bánh thưởng chó",
+        "Ten_Phan_Loai": "Tiêu chuẩn",
+        "Ma_DM_SP": "DMSP02",
+        "Trang_Thai_SP": "Hoạt Động",
+        "Trang_Thai_SKU": "Hoạt Động",
+        "SL_Ton_Thuc_Te": "24.000",
+        "SL_Giu_Cho": "0.000",
+        "SL_Kha_Dung": "24.000",
+        "Dinh_Muc_Ton_Toi_Thieu": "5.000",
+        "Canh_Bao": 0,
+        "Gia_Ban": "140000.00"
+      },
+      {
+        "Ma_Kho": "K01",
+        "Ma_CN": "CN01",
+        "Ten_CN": "PawNest Thảo Điền",
+        "Ma_SKU": "SKU082",
+        "Ma_SP": "SP08",
+        "Ten_SP": "Bánh thưởng chó",
+        "Ten_Phan_Loai": "Lớn",
+        "Ma_DM_SP": "DMSP02",
+        "Trang_Thai_SP": "Hoạt Động",
+        "Trang_Thai_SKU": "Hoạt Động",
+        "SL_Ton_Thuc_Te": "27.000",
+        "SL_Giu_Cho": "0.000",
+        "SL_Kha_Dung": "27.000",
+        "Dinh_Muc_Ton_Toi_Thieu": "5.000",
+        "Canh_Bao": 0,
+        "Gia_Ban": "190000.00"
+      },
+      {
+        "Ma_Kho": "K01",
+        "Ma_CN": "CN01",
+        "Ten_CN": "PawNest Thảo Điền",
+        "Ma_SKU": "SKU091",
+        "Ma_SP": "SP09",
+        "Ten_SP": "Cát đậu nành",
+        "Ten_Phan_Loai": "Tiêu chuẩn",
+        "Ma_DM_SP": "DMSP03",
+        "Trang_Thai_SP": "Hoạt Động",
+        "Trang_Thai_SKU": "Hoạt Động",
+        "SL_Ton_Thuc_Te": "30.000",
+        "SL_Giu_Cho": "0.000",
+        "SL_Kha_Dung": "30.000",
+        "Dinh_Muc_Ton_Toi_Thieu": "5.000",
+        "Canh_Bao": 0,
+        "Gia_Ban": "145000.00"
+      },
+      {
+        "Ma_Kho": "K01",
+        "Ma_CN": "CN01",
+        "Ten_CN": "PawNest Thảo Điền",
+        "Ma_SKU": "SKU092",
+        "Ma_SP": "SP09",
+        "Ten_SP": "Cát đậu nành",
+        "Ten_Phan_Loai": "Lớn",
+        "Ma_DM_SP": "DMSP03",
+        "Trang_Thai_SP": "Hoạt Động",
+        "Trang_Thai_SKU": "Hoạt Động",
+        "SL_Ton_Thuc_Te": "33.000",
+        "SL_Giu_Cho": "0.000",
+        "SL_Kha_Dung": "33.000",
+        "Dinh_Muc_Ton_Toi_Thieu": "5.000",
+        "Canh_Bao": 0,
+        "Gia_Ban": "195000.00"
+      },
+      {
+        "Ma_Kho": "K01",
+        "Ma_CN": "CN01",
+        "Ten_CN": "PawNest Thảo Điền",
+        "Ma_SKU": "SKU101",
+        "Ma_SP": "SP10",
+        "Ten_SP": "Cát bentonite",
+        "Ten_Phan_Loai": "Tiêu chuẩn",
+        "Ma_DM_SP": "DMSP03",
+        "Trang_Thai_SP": "Hoạt Động",
+        "Trang_Thai_SKU": "Hoạt Động",
+        "SL_Ton_Thuc_Te": "36.000",
+        "SL_Giu_Cho": "0.000",
+        "SL_Kha_Dung": "36.000",
+        "Dinh_Muc_Ton_Toi_Thieu": "5.000",
+        "Canh_Bao": 0,
+        "Gia_Ban": "150000.00"
+      },
+      {
+        "Ma_Kho": "K01",
+        "Ma_CN": "CN01",
+        "Ten_CN": "PawNest Thảo Điền",
+        "Ma_SKU": "SKU102",
+        "Ma_SP": "SP10",
+        "Ten_SP": "Cát bentonite",
+        "Ten_Phan_Loai": "Lớn",
+        "Ma_DM_SP": "DMSP03",
+        "Trang_Thai_SP": "Hoạt Động",
+        "Trang_Thai_SKU": "Hoạt Động",
+        "SL_Ton_Thuc_Te": "39.000",
+        "SL_Giu_Cho": "0.000",
+        "SL_Kha_Dung": "39.000",
+        "Dinh_Muc_Ton_Toi_Thieu": "5.000",
+        "Canh_Bao": 0,
+        "Gia_Ban": "200000.00"
+      }
+    ],
+    "has_more": true,
+    "page": 1
+  },
+  "VT05 bao-cao.php?action=tong-quan-chi-nhanh": {
+    "bo_loc": {
+      "ma_cn": "CN01",
+      "tu_ngay": "2026-12-21",
+      "den_ngay": "2026-12-21",
+      "thoi_diem_doc": "2026-12-21 15:58:57"
+    },
+    "demo": true,
+    "chi_nhanh": [
+      {
+        "Ma_CN": "CN01",
+        "Ten_CN": "PawNest Thảo Điền",
+        "Trang_Thai": "Hoạt Động"
+      }
+    ],
+    "ban_hang": {
+      "tong": {
+        "so_don_hoan_thanh": 0,
+        "doanh_so_truoc_hoan": "0.00",
+        "doanh_so_truc_tuyen": "0.00",
+        "doanh_so_pos": "0.00",
+        "tien_hang_sau_giam": "0.00",
+        "phi_giao_sau_giam": "0.00",
+        "so_don_thieu_gia_von": 0,
+        "gia_von": "0.00",
+        "lai_gop_hang_truoc_hoan": "0.00"
+      },
+      "theo_chi_nhanh": [
+        {
+          "Ma_CN": "CN01",
+          "Ten_CN": "PawNest Thảo Điền",
+          "so_don_hoan_thanh": 0,
+          "doanh_so_truoc_hoan": "0.00",
+          "doanh_so_truc_tuyen": "0.00",
+          "doanh_so_pos": "0.00",
+          "tien_hang_sau_giam": "0.00",
+          "phi_giao_sau_giam": "0.00",
+          "so_don_thieu_gia_von": 0,
+          "gia_von": "0.00",
+          "lai_gop_hang_truoc_hoan": "0.00"
+        }
+      ],
+      "theo_ngay": []
+    },
+    "don_hang": {
+      "tong": {
+        "so_don_tao": 6,
+        "so_khach_co_don": 6,
+        "so_nhan_vien_co_don": 0,
+        "so_don_truc_tuyen": 6,
+        "so_don_pos": 0,
+        "cho_thanh_toan": 1,
+        "cho_xu_ly": 1,
+        "dang_chuan_bi": 1,
+        "dang_giao": 1,
+        "hoan_thanh": 1,
+        "da_huy": 1
+      },
+      "theo_chi_nhanh": [
+        {
+          "Ma_CN": "CN01",
+          "Ten_CN": "PawNest Thảo Điền",
+          "so_don_tao": 6,
+          "so_khach_co_don": 6,
+          "so_nhan_vien_co_don": 0,
+          "so_don_truc_tuyen": 6,
+          "so_don_pos": 0,
+          "cho_thanh_toan": 1,
+          "cho_xu_ly": 1,
+          "dang_chuan_bi": 1,
+          "dang_giao": 1,
+          "hoan_thanh": 1,
+          "da_huy": 1
+        }
+      ],
+      "theo_ngay": [
+        {
+          "Ngay": "2026-12-21",
+          "so_don_tao": 6,
+          "so_khach_co_don": 6,
+          "so_nhan_vien_co_don": 0,
+          "so_don_truc_tuyen": 6,
+          "so_don_pos": 0,
+          "cho_thanh_toan": 1,
+          "cho_xu_ly": 1,
+          "dang_chuan_bi": 1,
+          "dang_giao": 1,
+          "hoan_thanh": 1,
+          "da_huy": 1
+        }
+      ]
+    },
+    "tra_hang": {
+      "tong": {
+        "so_yeu_cau": 1,
+        "so_don_co_yeu_cau": 1,
+        "cho_duyet": 1,
+        "da_duyet": 0,
+        "tu_choi": 0,
+        "da_nhan_hang": 0,
+        "hoan_thanh": 0,
+        "da_huy": 0
+      },
+      "theo_chi_nhanh": [
+        {
+          "Ma_CN": "CN01",
+          "Ten_CN": "PawNest Thảo Điền",
+          "so_yeu_cau": 1,
+          "so_don_co_yeu_cau": 1,
+          "cho_duyet": 1,
+          "da_duyet": 0,
+          "tu_choi": 0,
+          "da_nhan_hang": 0,
+          "hoan_thanh": 0,
+          "da_huy": 0
+        }
+      ],
+      "theo_ngay": [
+        {
+          "Ngay": "2026-12-21",
+          "so_yeu_cau": 1,
+          "so_don_co_yeu_cau": 1,
+          "cho_duyet": 1,
+          "da_duyet": 0,
+          "tu_choi": 0,
+          "da_nhan_hang": 0,
+          "hoan_thanh": 0,
+          "da_huy": 0
+        }
+      ]
+    },
+    "nhan_tra": {
+      "tong": {
+        "so_phieu_da_nhan": 0,
+        "so_phieu_thieu_so_luong_nhan": 0
+      },
+      "theo_chi_nhanh": [
+        {
+          "Ma_CN": "CN01",
+          "Ten_CN": "PawNest Thảo Điền",
+          "so_phieu_da_nhan": 0,
+          "so_phieu_thieu_so_luong_nhan": 0
+        }
+      ],
+      "theo_ngay": [],
+      "theo_don_vi": [],
+      "theo_chi_nhanh_va_don_vi": [],
+      "theo_ngay_va_don_vi": []
+    },
+    "hoan_tra": {
+      "tong": {
+        "so_giao_dich_da_hoan": 0,
+        "so_giao_dich_can_doi_soat": 0,
+        "tien_hoan_da_xac_nhan": "0.00"
+      },
+      "theo_chi_nhanh": [
+        {
+          "Ma_CN": "CN01",
+          "Ten_CN": "PawNest Thảo Điền",
+          "so_giao_dich_da_hoan": 0,
+          "so_giao_dich_can_doi_soat": 0,
+          "tien_hoan_da_xac_nhan": "0.00"
+        }
+      ],
+      "theo_ngay": []
+    },
+    "thanh_toan_demo": {
+      "tong": {
+        "thu_mo_phong": "0.00",
+        "cho_hoan_mo_phong": "0.00",
+        "da_hoan_mo_phong": "0.00",
+        "thu_rong_mo_phong": "0.00"
+      },
+      "theo_chi_nhanh": [
+        {
+          "Ma_CN": "CN01",
+          "Ten_CN": "PawNest Thảo Điền",
+          "thu_mo_phong": "0.00",
+          "cho_hoan_mo_phong": "0.00",
+          "da_hoan_mo_phong": "0.00",
+          "thu_rong_mo_phong": "0.00"
+        }
+      ],
+      "theo_ngay": []
+    },
+    "thanh_toan_pos_tien_mat": {
+      "tong": {
+        "thu_pos_tien_mat": "0.00",
+        "cho_hoan_pos_tien_mat": "0.00",
+        "da_hoan_pos_tien_mat": "0.00",
+        "thu_rong_pos_tien_mat": "0.00"
+      },
+      "theo_chi_nhanh": [
+        {
+          "Ma_CN": "CN01",
+          "Ten_CN": "PawNest Thảo Điền",
+          "thu_pos_tien_mat": "0.00",
+          "cho_hoan_pos_tien_mat": "0.00",
+          "da_hoan_pos_tien_mat": "0.00",
+          "thu_rong_pos_tien_mat": "0.00"
+        }
+      ],
+      "theo_ngay": []
+    },
+    "doanh_so_sau_hoan_demo": {
+      "tong": {
+        "so_don_du_nguon": 0,
+        "doanh_so_goc": "0.00",
+        "so_don_can_doi_soat": 0,
+        "doanh_so_sau_hoan": "0.00"
+      },
+      "theo_chi_nhanh": [
+        {
+          "Ma_CN": "CN01",
+          "Ten_CN": "PawNest Thảo Điền",
+          "so_don_du_nguon": 0,
+          "doanh_so_goc": "0.00",
+          "so_don_can_doi_soat": 0,
+          "doanh_so_sau_hoan": "0.00"
+        }
+      ],
+      "theo_ngay": []
+    },
+    "doanh_so_sau_hoan_pos_tien_mat": {
+      "tong": {
+        "so_don_du_nguon": 0,
+        "doanh_so_goc": "0.00",
+        "so_don_can_doi_soat": 0,
+        "doanh_so_sau_hoan": "0.00"
+      },
+      "theo_chi_nhanh": [
+        {
+          "Ma_CN": "CN01",
+          "Ten_CN": "PawNest Thảo Điền",
+          "so_don_du_nguon": 0,
+          "doanh_so_goc": "0.00",
+          "so_don_can_doi_soat": 0,
+          "doanh_so_sau_hoan": "0.00"
+        }
+      ],
+      "theo_ngay": []
+    },
+    "hao_hut": {
+      "tong": {
+        "so_phieu_tao": 0,
+        "cho_duyet": 0,
+        "da_duyet": 0,
+        "tu_choi": 0
+      },
+      "theo_chi_nhanh": [
+        {
+          "Ma_CN": "CN01",
+          "Ten_CN": "PawNest Thảo Điền",
+          "so_phieu_tao": 0,
+          "cho_duyet": 0,
+          "da_duyet": 0,
+          "tu_choi": 0
+        }
+      ],
+      "theo_ngay": []
+    },
+    "ton_kho": {
+      "tong": {
+        "so_dong_ton": 44,
+        "so_sku": 44,
+        "so_dong_ton_thap": 0,
+        "so_dong_het_hang": 0
+      },
+      "theo_chi_nhanh": [
+        {
+          "Ma_CN": "CN01",
+          "Ten_CN": "PawNest Thảo Điền",
+          "so_dong_ton": 44,
+          "so_sku": 44,
+          "so_dong_ton_thap": 0,
+          "so_dong_het_hang": 0
+        }
+      ],
+      "theo_don_vi": [
+        {
+          "Don_Vi_Tinh": "Cái",
+          "sl_ton_thuc_te": "716.000",
+          "sl_giu_cho": "0.000",
+          "sl_kha_dung": "716.000"
+        },
+        {
+          "Don_Vi_Tinh": "Gói",
+          "sl_ton_thuc_te": "599.000",
+          "sl_giu_cho": "3.000",
+          "sl_kha_dung": "596.000"
+        }
+      ],
+      "theo_chi_nhanh_va_don_vi": [
+        {
+          "Ma_CN": "CN01",
+          "Don_Vi_Tinh": "Cái",
+          "sl_ton_thuc_te": "716.000",
+          "sl_giu_cho": "0.000",
+          "sl_kha_dung": "716.000"
+        },
+        {
+          "Ma_CN": "CN01",
+          "Don_Vi_Tinh": "Gói",
+          "sl_ton_thuc_te": "599.000",
+          "sl_giu_cho": "3.000",
+          "sl_kha_dung": "596.000"
+        }
+      ]
+    },
+    "bien_dong": {
+      "tong": [
+        {
+          "Loai_Bien_Dong": "RECEIPT",
+          "Don_Vi_Tinh": "Cái",
+          "so_but_toan": 24,
+          "so_chung_tu_trong_nhom": 1,
+          "sl_nhap_thuc_te": "716.000",
+          "sl_xuat_thuc_te": "0.000",
+          "sl_tang_giu_cho": "0.000",
+          "sl_giam_giu_cho": "0.000"
+        },
+        {
+          "Loai_Bien_Dong": "RECEIPT",
+          "Don_Vi_Tinh": "Gói",
+          "so_but_toan": 23,
+          "so_chung_tu_trong_nhom": 2,
+          "sl_nhap_thuc_te": "603.000",
+          "sl_xuat_thuc_te": "0.000",
+          "sl_tang_giu_cho": "0.000",
+          "sl_giam_giu_cho": "0.000"
+        },
+        {
+          "Loai_Bien_Dong": "ORDER_HOLD",
+          "Don_Vi_Tinh": "Gói",
+          "so_but_toan": 6,
+          "so_chung_tu_trong_nhom": 6,
+          "sl_nhap_thuc_te": "0.000",
+          "sl_xuat_thuc_te": "0.000",
+          "sl_tang_giu_cho": "6.000",
+          "sl_giam_giu_cho": "0.000"
+        },
+        {
+          "Loai_Bien_Dong": "ORDER_RELEASE",
+          "Don_Vi_Tinh": "Gói",
+          "so_but_toan": 1,
+          "so_chung_tu_trong_nhom": 1,
+          "sl_nhap_thuc_te": "0.000",
+          "sl_xuat_thuc_te": "0.000",
+          "sl_tang_giu_cho": "0.000",
+          "sl_giam_giu_cho": "1.000"
+        },
+        {
+          "Loai_Bien_Dong": "ORDER_OUT",
+          "Don_Vi_Tinh": "Gói",
+          "so_but_toan": 2,
+          "so_chung_tu_trong_nhom": 2,
+          "sl_nhap_thuc_te": "0.000",
+          "sl_xuat_thuc_te": "2.000",
+          "sl_tang_giu_cho": "0.000",
+          "sl_giam_giu_cho": "2.000"
+        },
+        {
+          "Loai_Bien_Dong": "POS_OUT",
+          "Don_Vi_Tinh": "Gói",
+          "so_but_toan": 1,
+          "so_chung_tu_trong_nhom": 1,
+          "sl_nhap_thuc_te": "0.000",
+          "sl_xuat_thuc_te": "2.000",
+          "sl_tang_giu_cho": "0.000",
+          "sl_giam_giu_cho": "0.000"
+        }
+      ],
+      "theo_chi_nhanh": [
+        {
+          "Ma_CN": "CN01",
+          "Loai_Bien_Dong": "RECEIPT",
+          "Don_Vi_Tinh": "Cái",
+          "so_but_toan": 24,
+          "so_chung_tu_trong_nhom": 1,
+          "sl_nhap_thuc_te": "716.000",
+          "sl_xuat_thuc_te": "0.000",
+          "sl_tang_giu_cho": "0.000",
+          "sl_giam_giu_cho": "0.000"
+        },
+        {
+          "Ma_CN": "CN01",
+          "Loai_Bien_Dong": "RECEIPT",
+          "Don_Vi_Tinh": "Gói",
+          "so_but_toan": 23,
+          "so_chung_tu_trong_nhom": 2,
+          "sl_nhap_thuc_te": "603.000",
+          "sl_xuat_thuc_te": "0.000",
+          "sl_tang_giu_cho": "0.000",
+          "sl_giam_giu_cho": "0.000"
+        },
+        {
+          "Ma_CN": "CN01",
+          "Loai_Bien_Dong": "ORDER_HOLD",
+          "Don_Vi_Tinh": "Gói",
+          "so_but_toan": 6,
+          "so_chung_tu_trong_nhom": 6,
+          "sl_nhap_thuc_te": "0.000",
+          "sl_xuat_thuc_te": "0.000",
+          "sl_tang_giu_cho": "6.000",
+          "sl_giam_giu_cho": "0.000"
+        },
+        {
+          "Ma_CN": "CN01",
+          "Loai_Bien_Dong": "ORDER_RELEASE",
+          "Don_Vi_Tinh": "Gói",
+          "so_but_toan": 1,
+          "so_chung_tu_trong_nhom": 1,
+          "sl_nhap_thuc_te": "0.000",
+          "sl_xuat_thuc_te": "0.000",
+          "sl_tang_giu_cho": "0.000",
+          "sl_giam_giu_cho": "1.000"
+        },
+        {
+          "Ma_CN": "CN01",
+          "Loai_Bien_Dong": "ORDER_OUT",
+          "Don_Vi_Tinh": "Gói",
+          "so_but_toan": 2,
+          "so_chung_tu_trong_nhom": 2,
+          "sl_nhap_thuc_te": "0.000",
+          "sl_xuat_thuc_te": "2.000",
+          "sl_tang_giu_cho": "0.000",
+          "sl_giam_giu_cho": "2.000"
+        },
+        {
+          "Ma_CN": "CN01",
+          "Loai_Bien_Dong": "POS_OUT",
+          "Don_Vi_Tinh": "Gói",
+          "so_but_toan": 1,
+          "so_chung_tu_trong_nhom": 1,
+          "sl_nhap_thuc_te": "0.000",
+          "sl_xuat_thuc_te": "2.000",
+          "sl_tang_giu_cho": "0.000",
+          "sl_giam_giu_cho": "0.000"
+        }
+      ],
+      "theo_ngay": [
+        {
+          "Ngay": "2026-12-21",
+          "Loai_Bien_Dong": "RECEIPT",
+          "Don_Vi_Tinh": "Cái",
+          "so_but_toan": 24,
+          "so_chung_tu_trong_nhom": 1,
+          "sl_nhap_thuc_te": "716.000",
+          "sl_xuat_thuc_te": "0.000",
+          "sl_tang_giu_cho": "0.000",
+          "sl_giam_giu_cho": "0.000"
+        },
+        {
+          "Ngay": "2026-12-21",
+          "Loai_Bien_Dong": "RECEIPT",
+          "Don_Vi_Tinh": "Gói",
+          "so_but_toan": 23,
+          "so_chung_tu_trong_nhom": 2,
+          "sl_nhap_thuc_te": "603.000",
+          "sl_xuat_thuc_te": "0.000",
+          "sl_tang_giu_cho": "0.000",
+          "sl_giam_giu_cho": "0.000"
+        },
+        {
+          "Ngay": "2026-12-21",
+          "Loai_Bien_Dong": "ORDER_HOLD",
+          "Don_Vi_Tinh": "Gói",
+          "so_but_toan": 6,
+          "so_chung_tu_trong_nhom": 6,
+          "sl_nhap_thuc_te": "0.000",
+          "sl_xuat_thuc_te": "0.000",
+          "sl_tang_giu_cho": "6.000",
+          "sl_giam_giu_cho": "0.000"
+        },
+        {
+          "Ngay": "2026-12-21",
+          "Loai_Bien_Dong": "ORDER_RELEASE",
+          "Don_Vi_Tinh": "Gói",
+          "so_but_toan": 1,
+          "so_chung_tu_trong_nhom": 1,
+          "sl_nhap_thuc_te": "0.000",
+          "sl_xuat_thuc_te": "0.000",
+          "sl_tang_giu_cho": "0.000",
+          "sl_giam_giu_cho": "1.000"
+        },
+        {
+          "Ngay": "2026-12-21",
+          "Loai_Bien_Dong": "ORDER_OUT",
+          "Don_Vi_Tinh": "Gói",
+          "so_but_toan": 2,
+          "so_chung_tu_trong_nhom": 2,
+          "sl_nhap_thuc_te": "0.000",
+          "sl_xuat_thuc_te": "2.000",
+          "sl_tang_giu_cho": "0.000",
+          "sl_giam_giu_cho": "2.000"
+        },
+        {
+          "Ngay": "2026-12-21",
+          "Loai_Bien_Dong": "POS_OUT",
+          "Don_Vi_Tinh": "Gói",
+          "so_but_toan": 1,
+          "so_chung_tu_trong_nhom": 1,
+          "sl_nhap_thuc_te": "0.000",
+          "sl_xuat_thuc_te": "2.000",
+          "sl_tang_giu_cho": "0.000",
+          "sl_giam_giu_cho": "0.000"
+        }
+      ]
+    },
+    "nhan_vien": {
+      "tong": {
+        "so_nhan_vien_dang_lam_viec": 7
+      },
+      "theo_chi_nhanh": [
+        {
+          "Ma_CN": "CN01",
+          "Ten_CN": "PawNest Thảo Điền",
+          "so_nhan_vien_dang_lam_viec": 7
+        }
+      ]
+    },
+    "canh_bao_du_lieu": {
+      "so_don_hoan_thanh_thieu_moc": 0,
+      "so_hoan_tra_thieu_moc": 0,
+      "so_phieu_nhan_tra_thieu_moc": 0
+    },
+    "chi_so_chua_ho_tro": {
+      "doanh_thu_sau_hoan": {
+        "gia_tri": null,
+        "trang_thai": "PENDING",
+        "ly_do": "Đã có chỉ số riêng cho demo và POS tiền mặt; tổng mọi nguồn còn thiếu đối soát giao dịch legacy và COD thật."
+      },
+      "tien_thuc_thu": {
+        "gia_tri": null,
+        "trang_thai": "PENDING",
+        "ly_do": "Đã tính thu ròng theo từng nguồn đã xác minh; tổng mọi nguồn còn thiếu đối soát legacy và COD thật."
+      },
+      "gia_von_sau_tra": {
+        "gia_tri": null,
+        "trang_thai": "PENDING",
+        "ly_do": "Chưa có chính sách ghi nhận giá vốn sau trả đối với hàng không nhập lại và dữ liệu lịch sử."
+      },
+      "lai_gop_sau_tra": {
+        "gia_tri": null,
+        "trang_thai": "PENDING",
+        "ly_do": "Chưa xác định được giá vốn sau trả cho toàn bộ kỳ báo cáo."
+      },
+      "loi_nhuan_rong": {
+        "gia_tri": null,
+        "trang_thai": "PENDING",
+        "ly_do": "Chưa có nguồn đầy đủ về chi phí và giá trị hoàn trả."
+      },
+      "gia_tri_hao_hut": {
+        "gia_tri": null,
+        "trang_thai": "BLOCKED",
+        "ly_do": "Chưa có snapshot giá vốn và chính sách định giá hao hụt/kiểm kê của Minh."
+      },
+      "ton_kho_lich_su": {
+        "gia_tri": null,
+        "trang_thai": "PENDING",
+        "ly_do": "Chưa có hợp đồng snapshot tồn và giá vốn lịch sử theo kỳ."
+      },
+      "lich_dat_va_doanh_thu_dich_vu": {
+        "gia_tri": null,
+        "trang_thai": "PENDING",
+        "ly_do": "Chờ hợp đồng thống kê dịch vụ và tài chính của Minh."
+      },
+      "quyen_gop": {
+        "gia_tri": null,
+        "trang_thai": "PENDING",
+        "ly_do": "Chưa có hợp đồng báo cáo quyên góp trong phạm vi này."
+      }
+    }
+  },
+  "VT06 bao-cao.php?action=tong-quan-he-thong": {
+    "bo_loc": {
+      "ma_cn": null,
+      "tu_ngay": "2026-12-21",
+      "den_ngay": "2026-12-21",
+      "thoi_diem_doc": "2026-12-21 15:58:57"
+    },
+    "demo": true,
+    "chi_nhanh": [
+      {
+        "Ma_CN": "CN01",
+        "Ten_CN": "PawNest Thảo Điền",
+        "Trang_Thai": "Hoạt Động"
+      },
+      {
+        "Ma_CN": "CN02",
+        "Ten_CN": "PawNest Phú Nhuận",
+        "Trang_Thai": "Hoạt Động"
+      },
+      {
+        "Ma_CN": "CN03",
+        "Ten_CN": "PawNest Quận 7",
+        "Trang_Thai": "Hoạt Động"
+      },
+      {
+        "Ma_CN": "CN04",
+        "Ten_CN": "PawNest Bình Thạnh",
+        "Trang_Thai": "Hoạt Động"
+      }
+    ],
+    "ban_hang": {
+      "tong": {
+        "so_don_hoan_thanh": 0,
+        "doanh_so_truoc_hoan": "0.00",
+        "doanh_so_truc_tuyen": "0.00",
+        "doanh_so_pos": "0.00",
+        "tien_hang_sau_giam": "0.00",
+        "phi_giao_sau_giam": "0.00",
+        "so_don_thieu_gia_von": 0,
+        "gia_von": "0.00",
+        "lai_gop_hang_truoc_hoan": "0.00"
+      },
+      "theo_chi_nhanh": [
+        {
+          "Ma_CN": "CN01",
+          "Ten_CN": "PawNest Thảo Điền",
+          "so_don_hoan_thanh": 0,
+          "doanh_so_truoc_hoan": "0.00",
+          "doanh_so_truc_tuyen": "0.00",
+          "doanh_so_pos": "0.00",
+          "tien_hang_sau_giam": "0.00",
+          "phi_giao_sau_giam": "0.00",
+          "so_don_thieu_gia_von": 0,
+          "gia_von": "0.00",
+          "lai_gop_hang_truoc_hoan": "0.00"
+        },
+        {
+          "Ma_CN": "CN02",
+          "Ten_CN": "PawNest Phú Nhuận",
+          "so_don_hoan_thanh": 0,
+          "doanh_so_truoc_hoan": "0.00",
+          "doanh_so_truc_tuyen": "0.00",
+          "doanh_so_pos": "0.00",
+          "tien_hang_sau_giam": "0.00",
+          "phi_giao_sau_giam": "0.00",
+          "so_don_thieu_gia_von": 0,
+          "gia_von": "0.00",
+          "lai_gop_hang_truoc_hoan": "0.00"
+        },
+        {
+          "Ma_CN": "CN03",
+          "Ten_CN": "PawNest Quận 7",
+          "so_don_hoan_thanh": 0,
+          "doanh_so_truoc_hoan": "0.00",
+          "doanh_so_truc_tuyen": "0.00",
+          "doanh_so_pos": "0.00",
+          "tien_hang_sau_giam": "0.00",
+          "phi_giao_sau_giam": "0.00",
+          "so_don_thieu_gia_von": 0,
+          "gia_von": "0.00",
+          "lai_gop_hang_truoc_hoan": "0.00"
+        },
+        {
+          "Ma_CN": "CN04",
+          "Ten_CN": "PawNest Bình Thạnh",
+          "so_don_hoan_thanh": 0,
+          "doanh_so_truoc_hoan": "0.00",
+          "doanh_so_truc_tuyen": "0.00",
+          "doanh_so_pos": "0.00",
+          "tien_hang_sau_giam": "0.00",
+          "phi_giao_sau_giam": "0.00",
+          "so_don_thieu_gia_von": 0,
+          "gia_von": "0.00",
+          "lai_gop_hang_truoc_hoan": "0.00"
+        }
+      ],
+      "theo_ngay": []
+    },
+    "don_hang": {
+      "tong": {
+        "so_don_tao": 6,
+        "so_khach_co_don": 6,
+        "so_nhan_vien_co_don": 0,
+        "so_don_truc_tuyen": 6,
+        "so_don_pos": 0,
+        "cho_thanh_toan": 1,
+        "cho_xu_ly": 1,
+        "dang_chuan_bi": 1,
+        "dang_giao": 1,
+        "hoan_thanh": 1,
+        "da_huy": 1
+      },
+      "theo_chi_nhanh": [
+        {
+          "Ma_CN": "CN01",
+          "Ten_CN": "PawNest Thảo Điền",
+          "so_don_tao": 6,
+          "so_khach_co_don": 6,
+          "so_nhan_vien_co_don": 0,
+          "so_don_truc_tuyen": 6,
+          "so_don_pos": 0,
+          "cho_thanh_toan": 1,
+          "cho_xu_ly": 1,
+          "dang_chuan_bi": 1,
+          "dang_giao": 1,
+          "hoan_thanh": 1,
+          "da_huy": 1
+        },
+        {
+          "Ma_CN": "CN02",
+          "Ten_CN": "PawNest Phú Nhuận",
+          "so_don_tao": 0,
+          "so_khach_co_don": 0,
+          "so_nhan_vien_co_don": 0,
+          "so_don_truc_tuyen": 0,
+          "so_don_pos": 0,
+          "cho_thanh_toan": 0,
+          "cho_xu_ly": 0,
+          "dang_chuan_bi": 0,
+          "dang_giao": 0,
+          "hoan_thanh": 0,
+          "da_huy": 0
+        },
+        {
+          "Ma_CN": "CN03",
+          "Ten_CN": "PawNest Quận 7",
+          "so_don_tao": 0,
+          "so_khach_co_don": 0,
+          "so_nhan_vien_co_don": 0,
+          "so_don_truc_tuyen": 0,
+          "so_don_pos": 0,
+          "cho_thanh_toan": 0,
+          "cho_xu_ly": 0,
+          "dang_chuan_bi": 0,
+          "dang_giao": 0,
+          "hoan_thanh": 0,
+          "da_huy": 0
+        },
+        {
+          "Ma_CN": "CN04",
+          "Ten_CN": "PawNest Bình Thạnh",
+          "so_don_tao": 0,
+          "so_khach_co_don": 0,
+          "so_nhan_vien_co_don": 0,
+          "so_don_truc_tuyen": 0,
+          "so_don_pos": 0,
+          "cho_thanh_toan": 0,
+          "cho_xu_ly": 0,
+          "dang_chuan_bi": 0,
+          "dang_giao": 0,
+          "hoan_thanh": 0,
+          "da_huy": 0
+        }
+      ],
+      "theo_ngay": [
+        {
+          "Ngay": "2026-12-21",
+          "so_don_tao": 6,
+          "so_khach_co_don": 6,
+          "so_nhan_vien_co_don": 0,
+          "so_don_truc_tuyen": 6,
+          "so_don_pos": 0,
+          "cho_thanh_toan": 1,
+          "cho_xu_ly": 1,
+          "dang_chuan_bi": 1,
+          "dang_giao": 1,
+          "hoan_thanh": 1,
+          "da_huy": 1
+        }
+      ]
+    },
+    "tra_hang": {
+      "tong": {
+        "so_yeu_cau": 1,
+        "so_don_co_yeu_cau": 1,
+        "cho_duyet": 1,
+        "da_duyet": 0,
+        "tu_choi": 0,
+        "da_nhan_hang": 0,
+        "hoan_thanh": 0,
+        "da_huy": 0
+      },
+      "theo_chi_nhanh": [
+        {
+          "Ma_CN": "CN01",
+          "Ten_CN": "PawNest Thảo Điền",
+          "so_yeu_cau": 1,
+          "so_don_co_yeu_cau": 1,
+          "cho_duyet": 1,
+          "da_duyet": 0,
+          "tu_choi": 0,
+          "da_nhan_hang": 0,
+          "hoan_thanh": 0,
+          "da_huy": 0
+        },
+        {
+          "Ma_CN": "CN02",
+          "Ten_CN": "PawNest Phú Nhuận",
+          "so_yeu_cau": 0,
+          "so_don_co_yeu_cau": 0,
+          "cho_duyet": 0,
+          "da_duyet": 0,
+          "tu_choi": 0,
+          "da_nhan_hang": 0,
+          "hoan_thanh": 0,
+          "da_huy": 0
+        },
+        {
+          "Ma_CN": "CN03",
+          "Ten_CN": "PawNest Quận 7",
+          "so_yeu_cau": 0,
+          "so_don_co_yeu_cau": 0,
+          "cho_duyet": 0,
+          "da_duyet": 0,
+          "tu_choi": 0,
+          "da_nhan_hang": 0,
+          "hoan_thanh": 0,
+          "da_huy": 0
+        },
+        {
+          "Ma_CN": "CN04",
+          "Ten_CN": "PawNest Bình Thạnh",
+          "so_yeu_cau": 0,
+          "so_don_co_yeu_cau": 0,
+          "cho_duyet": 0,
+          "da_duyet": 0,
+          "tu_choi": 0,
+          "da_nhan_hang": 0,
+          "hoan_thanh": 0,
+          "da_huy": 0
+        }
+      ],
+      "theo_ngay": [
+        {
+          "Ngay": "2026-12-21",
+          "so_yeu_cau": 1,
+          "so_don_co_yeu_cau": 1,
+          "cho_duyet": 1,
+          "da_duyet": 0,
+          "tu_choi": 0,
+          "da_nhan_hang": 0,
+          "hoan_thanh": 0,
+          "da_huy": 0
+        }
+      ]
+    },
+    "nhan_tra": {
+      "tong": {
+        "so_phieu_da_nhan": 0,
+        "so_phieu_thieu_so_luong_nhan": 0
+      },
+      "theo_chi_nhanh": [
+        {
+          "Ma_CN": "CN01",
+          "Ten_CN": "PawNest Thảo Điền",
+          "so_phieu_da_nhan": 0,
+          "so_phieu_thieu_so_luong_nhan": 0
+        },
+        {
+          "Ma_CN": "CN02",
+          "Ten_CN": "PawNest Phú Nhuận",
+          "so_phieu_da_nhan": 0,
+          "so_phieu_thieu_so_luong_nhan": 0
+        },
+        {
+          "Ma_CN": "CN03",
+          "Ten_CN": "PawNest Quận 7",
+          "so_phieu_da_nhan": 0,
+          "so_phieu_thieu_so_luong_nhan": 0
+        },
+        {
+          "Ma_CN": "CN04",
+          "Ten_CN": "PawNest Bình Thạnh",
+          "so_phieu_da_nhan": 0,
+          "so_phieu_thieu_so_luong_nhan": 0
+        }
+      ],
+      "theo_ngay": [],
+      "theo_don_vi": [],
+      "theo_chi_nhanh_va_don_vi": [],
+      "theo_ngay_va_don_vi": []
+    },
+    "hoan_tra": {
+      "tong": {
+        "so_giao_dich_da_hoan": 0,
+        "so_giao_dich_can_doi_soat": 0,
+        "tien_hoan_da_xac_nhan": "0.00"
+      },
+      "theo_chi_nhanh": [
+        {
+          "Ma_CN": "CN01",
+          "Ten_CN": "PawNest Thảo Điền",
+          "so_giao_dich_da_hoan": 0,
+          "so_giao_dich_can_doi_soat": 0,
+          "tien_hoan_da_xac_nhan": "0.00"
+        },
+        {
+          "Ma_CN": "CN02",
+          "Ten_CN": "PawNest Phú Nhuận",
+          "so_giao_dich_da_hoan": 0,
+          "so_giao_dich_can_doi_soat": 0,
+          "tien_hoan_da_xac_nhan": "0.00"
+        },
+        {
+          "Ma_CN": "CN03",
+          "Ten_CN": "PawNest Quận 7",
+          "so_giao_dich_da_hoan": 0,
+          "so_giao_dich_can_doi_soat": 0,
+          "tien_hoan_da_xac_nhan": "0.00"
+        },
+        {
+          "Ma_CN": "CN04",
+          "Ten_CN": "PawNest Bình Thạnh",
+          "so_giao_dich_da_hoan": 0,
+          "so_giao_dich_can_doi_soat": 0,
+          "tien_hoan_da_xac_nhan": "0.00"
+        }
+      ],
+      "theo_ngay": []
+    },
+    "thanh_toan_demo": {
+      "tong": {
+        "thu_mo_phong": "0.00",
+        "cho_hoan_mo_phong": "0.00",
+        "da_hoan_mo_phong": "0.00",
+        "thu_rong_mo_phong": "0.00"
+      },
+      "theo_chi_nhanh": [
+        {
+          "Ma_CN": "CN01",
+          "Ten_CN": "PawNest Thảo Điền",
+          "thu_mo_phong": "0.00",
+          "cho_hoan_mo_phong": "0.00",
+          "da_hoan_mo_phong": "0.00",
+          "thu_rong_mo_phong": "0.00"
+        },
+        {
+          "Ma_CN": "CN02",
+          "Ten_CN": "PawNest Phú Nhuận",
+          "thu_mo_phong": "0.00",
+          "cho_hoan_mo_phong": "0.00",
+          "da_hoan_mo_phong": "0.00",
+          "thu_rong_mo_phong": "0.00"
+        },
+        {
+          "Ma_CN": "CN03",
+          "Ten_CN": "PawNest Quận 7",
+          "thu_mo_phong": "0.00",
+          "cho_hoan_mo_phong": "0.00",
+          "da_hoan_mo_phong": "0.00",
+          "thu_rong_mo_phong": "0.00"
+        },
+        {
+          "Ma_CN": "CN04",
+          "Ten_CN": "PawNest Bình Thạnh",
+          "thu_mo_phong": "0.00",
+          "cho_hoan_mo_phong": "0.00",
+          "da_hoan_mo_phong": "0.00",
+          "thu_rong_mo_phong": "0.00"
+        }
+      ],
+      "theo_ngay": []
+    },
+    "thanh_toan_pos_tien_mat": {
+      "tong": {
+        "thu_pos_tien_mat": "0.00",
+        "cho_hoan_pos_tien_mat": "0.00",
+        "da_hoan_pos_tien_mat": "0.00",
+        "thu_rong_pos_tien_mat": "0.00"
+      },
+      "theo_chi_nhanh": [
+        {
+          "Ma_CN": "CN01",
+          "Ten_CN": "PawNest Thảo Điền",
+          "thu_pos_tien_mat": "0.00",
+          "cho_hoan_pos_tien_mat": "0.00",
+          "da_hoan_pos_tien_mat": "0.00",
+          "thu_rong_pos_tien_mat": "0.00"
+        },
+        {
+          "Ma_CN": "CN02",
+          "Ten_CN": "PawNest Phú Nhuận",
+          "thu_pos_tien_mat": "0.00",
+          "cho_hoan_pos_tien_mat": "0.00",
+          "da_hoan_pos_tien_mat": "0.00",
+          "thu_rong_pos_tien_mat": "0.00"
+        },
+        {
+          "Ma_CN": "CN03",
+          "Ten_CN": "PawNest Quận 7",
+          "thu_pos_tien_mat": "0.00",
+          "cho_hoan_pos_tien_mat": "0.00",
+          "da_hoan_pos_tien_mat": "0.00",
+          "thu_rong_pos_tien_mat": "0.00"
+        },
+        {
+          "Ma_CN": "CN04",
+          "Ten_CN": "PawNest Bình Thạnh",
+          "thu_pos_tien_mat": "0.00",
+          "cho_hoan_pos_tien_mat": "0.00",
+          "da_hoan_pos_tien_mat": "0.00",
+          "thu_rong_pos_tien_mat": "0.00"
+        }
+      ],
+      "theo_ngay": []
+    },
+    "doanh_so_sau_hoan_demo": {
+      "tong": {
+        "so_don_du_nguon": 0,
+        "doanh_so_goc": "0.00",
+        "so_don_can_doi_soat": 0,
+        "doanh_so_sau_hoan": "0.00"
+      },
+      "theo_chi_nhanh": [
+        {
+          "Ma_CN": "CN01",
+          "Ten_CN": "PawNest Thảo Điền",
+          "so_don_du_nguon": 0,
+          "doanh_so_goc": "0.00",
+          "so_don_can_doi_soat": 0,
+          "doanh_so_sau_hoan": "0.00"
+        },
+        {
+          "Ma_CN": "CN02",
+          "Ten_CN": "PawNest Phú Nhuận",
+          "so_don_du_nguon": 0,
+          "doanh_so_goc": "0.00",
+          "so_don_can_doi_soat": 0,
+          "doanh_so_sau_hoan": "0.00"
+        },
+        {
+          "Ma_CN": "CN03",
+          "Ten_CN": "PawNest Quận 7",
+          "so_don_du_nguon": 0,
+          "doanh_so_goc": "0.00",
+          "so_don_can_doi_soat": 0,
+          "doanh_so_sau_hoan": "0.00"
+        },
+        {
+          "Ma_CN": "CN04",
+          "Ten_CN": "PawNest Bình Thạnh",
+          "so_don_du_nguon": 0,
+          "doanh_so_goc": "0.00",
+          "so_don_can_doi_soat": 0,
+          "doanh_so_sau_hoan": "0.00"
+        }
+      ],
+      "theo_ngay": []
+    },
+    "doanh_so_sau_hoan_pos_tien_mat": {
+      "tong": {
+        "so_don_du_nguon": 0,
+        "doanh_so_goc": "0.00",
+        "so_don_can_doi_soat": 0,
+        "doanh_so_sau_hoan": "0.00"
+      },
+      "theo_chi_nhanh": [
+        {
+          "Ma_CN": "CN01",
+          "Ten_CN": "PawNest Thảo Điền",
+          "so_don_du_nguon": 0,
+          "doanh_so_goc": "0.00",
+          "so_don_can_doi_soat": 0,
+          "doanh_so_sau_hoan": "0.00"
+        },
+        {
+          "Ma_CN": "CN02",
+          "Ten_CN": "PawNest Phú Nhuận",
+          "so_don_du_nguon": 0,
+          "doanh_so_goc": "0.00",
+          "so_don_can_doi_soat": 0,
+          "doanh_so_sau_hoan": "0.00"
+        },
+        {
+          "Ma_CN": "CN03",
+          "Ten_CN": "PawNest Quận 7",
+          "so_don_du_nguon": 0,
+          "doanh_so_goc": "0.00",
+          "so_don_can_doi_soat": 0,
+          "doanh_so_sau_hoan": "0.00"
+        },
+        {
+          "Ma_CN": "CN04",
+          "Ten_CN": "PawNest Bình Thạnh",
+          "so_don_du_nguon": 0,
+          "doanh_so_goc": "0.00",
+          "so_don_can_doi_soat": 0,
+          "doanh_so_sau_hoan": "0.00"
+        }
+      ],
+      "theo_ngay": []
+    },
+    "hao_hut": {
+      "tong": {
+        "so_phieu_tao": 0,
+        "cho_duyet": 0,
+        "da_duyet": 0,
+        "tu_choi": 0
+      },
+      "theo_chi_nhanh": [
+        {
+          "Ma_CN": "CN01",
+          "Ten_CN": "PawNest Thảo Điền",
+          "so_phieu_tao": 0,
+          "cho_duyet": 0,
+          "da_duyet": 0,
+          "tu_choi": 0
+        },
+        {
+          "Ma_CN": "CN02",
+          "Ten_CN": "PawNest Phú Nhuận",
+          "so_phieu_tao": 0,
+          "cho_duyet": 0,
+          "da_duyet": 0,
+          "tu_choi": 0
+        },
+        {
+          "Ma_CN": "CN03",
+          "Ten_CN": "PawNest Quận 7",
+          "so_phieu_tao": 0,
+          "cho_duyet": 0,
+          "da_duyet": 0,
+          "tu_choi": 0
+        },
+        {
+          "Ma_CN": "CN04",
+          "Ten_CN": "PawNest Bình Thạnh",
+          "so_phieu_tao": 0,
+          "cho_duyet": 0,
+          "da_duyet": 0,
+          "tu_choi": 0
+        }
+      ],
+      "theo_ngay": []
+    },
+    "ton_kho": {
+      "tong": {
+        "so_dong_ton": 176,
+        "so_sku": 44,
+        "so_dong_ton_thap": 2,
+        "so_dong_het_hang": 1
+      },
+      "theo_chi_nhanh": [
+        {
+          "Ma_CN": "CN01",
+          "Ten_CN": "PawNest Thảo Điền",
+          "so_dong_ton": 44,
+          "so_sku": 44,
+          "so_dong_ton_thap": 0,
+          "so_dong_het_hang": 0
+        },
+        {
+          "Ma_CN": "CN02",
+          "Ten_CN": "PawNest Phú Nhuận",
+          "so_dong_ton": 44,
+          "so_sku": 44,
+          "so_dong_ton_thap": 1,
+          "so_dong_het_hang": 0
+        },
+        {
+          "Ma_CN": "CN03",
+          "Ten_CN": "PawNest Quận 7",
+          "so_dong_ton": 44,
+          "so_sku": 44,
+          "so_dong_ton_thap": 1,
+          "so_dong_het_hang": 1
+        },
+        {
+          "Ma_CN": "CN04",
+          "Ten_CN": "PawNest Bình Thạnh",
+          "so_dong_ton": 44,
+          "so_sku": 44,
+          "so_dong_ton_thap": 0,
+          "so_dong_het_hang": 0
+        }
+      ],
+      "theo_don_vi": [
+        {
+          "Don_Vi_Tinh": "Cái",
+          "sl_ton_thuc_te": "2779.000",
+          "sl_giu_cho": "0.000",
+          "sl_kha_dung": "2779.000"
+        },
+        {
+          "Don_Vi_Tinh": "Gói",
+          "sl_ton_thuc_te": "2451.000",
+          "sl_giu_cho": "3.000",
+          "sl_kha_dung": "2448.000"
+        }
+      ],
+      "theo_chi_nhanh_va_don_vi": [
+        {
+          "Ma_CN": "CN01",
+          "Don_Vi_Tinh": "Cái",
+          "sl_ton_thuc_te": "716.000",
+          "sl_giu_cho": "0.000",
+          "sl_kha_dung": "716.000"
+        },
+        {
+          "Ma_CN": "CN01",
+          "Don_Vi_Tinh": "Gói",
+          "sl_ton_thuc_te": "599.000",
+          "sl_giu_cho": "3.000",
+          "sl_kha_dung": "596.000"
+        },
+        {
+          "Ma_CN": "CN02",
+          "Don_Vi_Tinh": "Cái",
+          "sl_ton_thuc_te": "696.000",
+          "sl_giu_cho": "0.000",
+          "sl_kha_dung": "696.000"
+        },
+        {
+          "Ma_CN": "CN02",
+          "Don_Vi_Tinh": "Gói",
+          "sl_ton_thuc_te": "636.000",
+          "sl_giu_cho": "0.000",
+          "sl_kha_dung": "636.000"
+        },
+        {
+          "Ma_CN": "CN03",
+          "Don_Vi_Tinh": "Cái",
+          "sl_ton_thuc_te": "676.000",
+          "sl_giu_cho": "0.000",
+          "sl_kha_dung": "676.000"
+        },
+        {
+          "Ma_CN": "CN03",
+          "Don_Vi_Tinh": "Gói",
+          "sl_ton_thuc_te": "623.000",
+          "sl_giu_cho": "0.000",
+          "sl_kha_dung": "623.000"
+        },
+        {
+          "Ma_CN": "CN04",
+          "Don_Vi_Tinh": "Cái",
+          "sl_ton_thuc_te": "691.000",
+          "sl_giu_cho": "0.000",
+          "sl_kha_dung": "691.000"
+        },
+        {
+          "Ma_CN": "CN04",
+          "Don_Vi_Tinh": "Gói",
+          "sl_ton_thuc_te": "593.000",
+          "sl_giu_cho": "0.000",
+          "sl_kha_dung": "593.000"
+        }
+      ]
+    },
+    "bien_dong": {
+      "tong": [
+        {
+          "Loai_Bien_Dong": "RECEIPT",
+          "Don_Vi_Tinh": "Cái",
+          "so_but_toan": 96,
+          "so_chung_tu_trong_nhom": 4,
+          "sl_nhap_thuc_te": "2779.000",
+          "sl_xuat_thuc_te": "0.000",
+          "sl_tang_giu_cho": "0.000",
+          "sl_giam_giu_cho": "0.000"
+        },
+        {
+          "Loai_Bien_Dong": "RECEIPT",
+          "Don_Vi_Tinh": "Gói",
+          "so_but_toan": 91,
+          "so_chung_tu_trong_nhom": 8,
+          "sl_nhap_thuc_te": "2455.000",
+          "sl_xuat_thuc_te": "0.000",
+          "sl_tang_giu_cho": "0.000",
+          "sl_giam_giu_cho": "0.000"
+        },
+        {
+          "Loai_Bien_Dong": "ORDER_HOLD",
+          "Don_Vi_Tinh": "Gói",
+          "so_but_toan": 6,
+          "so_chung_tu_trong_nhom": 6,
+          "sl_nhap_thuc_te": "0.000",
+          "sl_xuat_thuc_te": "0.000",
+          "sl_tang_giu_cho": "6.000",
+          "sl_giam_giu_cho": "0.000"
+        },
+        {
+          "Loai_Bien_Dong": "ORDER_RELEASE",
+          "Don_Vi_Tinh": "Gói",
+          "so_but_toan": 1,
+          "so_chung_tu_trong_nhom": 1,
+          "sl_nhap_thuc_te": "0.000",
+          "sl_xuat_thuc_te": "0.000",
+          "sl_tang_giu_cho": "0.000",
+          "sl_giam_giu_cho": "1.000"
+        },
+        {
+          "Loai_Bien_Dong": "ORDER_OUT",
+          "Don_Vi_Tinh": "Gói",
+          "so_but_toan": 2,
+          "so_chung_tu_trong_nhom": 2,
+          "sl_nhap_thuc_te": "0.000",
+          "sl_xuat_thuc_te": "2.000",
+          "sl_tang_giu_cho": "0.000",
+          "sl_giam_giu_cho": "2.000"
+        },
+        {
+          "Loai_Bien_Dong": "POS_OUT",
+          "Don_Vi_Tinh": "Gói",
+          "so_but_toan": 1,
+          "so_chung_tu_trong_nhom": 1,
+          "sl_nhap_thuc_te": "0.000",
+          "sl_xuat_thuc_te": "2.000",
+          "sl_tang_giu_cho": "0.000",
+          "sl_giam_giu_cho": "0.000"
+        }
+      ],
+      "theo_chi_nhanh": [
+        {
+          "Ma_CN": "CN01",
+          "Loai_Bien_Dong": "RECEIPT",
+          "Don_Vi_Tinh": "Cái",
+          "so_but_toan": 24,
+          "so_chung_tu_trong_nhom": 1,
+          "sl_nhap_thuc_te": "716.000",
+          "sl_xuat_thuc_te": "0.000",
+          "sl_tang_giu_cho": "0.000",
+          "sl_giam_giu_cho": "0.000"
+        },
+        {
+          "Ma_CN": "CN01",
+          "Loai_Bien_Dong": "RECEIPT",
+          "Don_Vi_Tinh": "Gói",
+          "so_but_toan": 23,
+          "so_chung_tu_trong_nhom": 2,
+          "sl_nhap_thuc_te": "603.000",
+          "sl_xuat_thuc_te": "0.000",
+          "sl_tang_giu_cho": "0.000",
+          "sl_giam_giu_cho": "0.000"
+        },
+        {
+          "Ma_CN": "CN01",
+          "Loai_Bien_Dong": "ORDER_HOLD",
+          "Don_Vi_Tinh": "Gói",
+          "so_but_toan": 6,
+          "so_chung_tu_trong_nhom": 6,
+          "sl_nhap_thuc_te": "0.000",
+          "sl_xuat_thuc_te": "0.000",
+          "sl_tang_giu_cho": "6.000",
+          "sl_giam_giu_cho": "0.000"
+        },
+        {
+          "Ma_CN": "CN01",
+          "Loai_Bien_Dong": "ORDER_RELEASE",
+          "Don_Vi_Tinh": "Gói",
+          "so_but_toan": 1,
+          "so_chung_tu_trong_nhom": 1,
+          "sl_nhap_thuc_te": "0.000",
+          "sl_xuat_thuc_te": "0.000",
+          "sl_tang_giu_cho": "0.000",
+          "sl_giam_giu_cho": "1.000"
+        },
+        {
+          "Ma_CN": "CN01",
+          "Loai_Bien_Dong": "ORDER_OUT",
+          "Don_Vi_Tinh": "Gói",
+          "so_but_toan": 2,
+          "so_chung_tu_trong_nhom": 2,
+          "sl_nhap_thuc_te": "0.000",
+          "sl_xuat_thuc_te": "2.000",
+          "sl_tang_giu_cho": "0.000",
+          "sl_giam_giu_cho": "2.000"
+        },
+        {
+          "Ma_CN": "CN01",
+          "Loai_Bien_Dong": "POS_OUT",
+          "Don_Vi_Tinh": "Gói",
+          "so_but_toan": 1,
+          "so_chung_tu_trong_nhom": 1,
+          "sl_nhap_thuc_te": "0.000",
+          "sl_xuat_thuc_te": "2.000",
+          "sl_tang_giu_cho": "0.000",
+          "sl_giam_giu_cho": "0.000"
+        },
+        {
+          "Ma_CN": "CN02",
+          "Loai_Bien_Dong": "RECEIPT",
+          "Don_Vi_Tinh": "Cái",
+          "so_but_toan": 24,
+          "so_chung_tu_trong_nhom": 1,
+          "sl_nhap_thuc_te": "696.000",
+          "sl_xuat_thuc_te": "0.000",
+          "sl_tang_giu_cho": "0.000",
+          "sl_giam_giu_cho": "0.000"
+        },
+        {
+          "Ma_CN": "CN02",
+          "Loai_Bien_Dong": "RECEIPT",
+          "Don_Vi_Tinh": "Gói",
+          "so_but_toan": 23,
+          "so_chung_tu_trong_nhom": 2,
+          "sl_nhap_thuc_te": "636.000",
+          "sl_xuat_thuc_te": "0.000",
+          "sl_tang_giu_cho": "0.000",
+          "sl_giam_giu_cho": "0.000"
+        },
+        {
+          "Ma_CN": "CN03",
+          "Loai_Bien_Dong": "RECEIPT",
+          "Don_Vi_Tinh": "Cái",
+          "so_but_toan": 24,
+          "so_chung_tu_trong_nhom": 1,
+          "sl_nhap_thuc_te": "676.000",
+          "sl_xuat_thuc_te": "0.000",
+          "sl_tang_giu_cho": "0.000",
+          "sl_giam_giu_cho": "0.000"
+        },
+        {
+          "Ma_CN": "CN03",
+          "Loai_Bien_Dong": "RECEIPT",
+          "Don_Vi_Tinh": "Gói",
+          "so_but_toan": 22,
+          "so_chung_tu_trong_nhom": 2,
+          "sl_nhap_thuc_te": "623.000",
+          "sl_xuat_thuc_te": "0.000",
+          "sl_tang_giu_cho": "0.000",
+          "sl_giam_giu_cho": "0.000"
+        },
+        {
+          "Ma_CN": "CN04",
+          "Loai_Bien_Dong": "RECEIPT",
+          "Don_Vi_Tinh": "Cái",
+          "so_but_toan": 24,
+          "so_chung_tu_trong_nhom": 1,
+          "sl_nhap_thuc_te": "691.000",
+          "sl_xuat_thuc_te": "0.000",
+          "sl_tang_giu_cho": "0.000",
+          "sl_giam_giu_cho": "0.000"
+        },
+        {
+          "Ma_CN": "CN04",
+          "Loai_Bien_Dong": "RECEIPT",
+          "Don_Vi_Tinh": "Gói",
+          "so_but_toan": 23,
+          "so_chung_tu_trong_nhom": 2,
+          "sl_nhap_thuc_te": "593.000",
+          "sl_xuat_thuc_te": "0.000",
+          "sl_tang_giu_cho": "0.000",
+          "sl_giam_giu_cho": "0.000"
+        }
+      ],
+      "theo_ngay": [
+        {
+          "Ngay": "2026-12-21",
+          "Loai_Bien_Dong": "RECEIPT",
+          "Don_Vi_Tinh": "Cái",
+          "so_but_toan": 96,
+          "so_chung_tu_trong_nhom": 4,
+          "sl_nhap_thuc_te": "2779.000",
+          "sl_xuat_thuc_te": "0.000",
+          "sl_tang_giu_cho": "0.000",
+          "sl_giam_giu_cho": "0.000"
+        },
+        {
+          "Ngay": "2026-12-21",
+          "Loai_Bien_Dong": "RECEIPT",
+          "Don_Vi_Tinh": "Gói",
+          "so_but_toan": 91,
+          "so_chung_tu_trong_nhom": 8,
+          "sl_nhap_thuc_te": "2455.000",
+          "sl_xuat_thuc_te": "0.000",
+          "sl_tang_giu_cho": "0.000",
+          "sl_giam_giu_cho": "0.000"
+        },
+        {
+          "Ngay": "2026-12-21",
+          "Loai_Bien_Dong": "ORDER_HOLD",
+          "Don_Vi_Tinh": "Gói",
+          "so_but_toan": 6,
+          "so_chung_tu_trong_nhom": 6,
+          "sl_nhap_thuc_te": "0.000",
+          "sl_xuat_thuc_te": "0.000",
+          "sl_tang_giu_cho": "6.000",
+          "sl_giam_giu_cho": "0.000"
+        },
+        {
+          "Ngay": "2026-12-21",
+          "Loai_Bien_Dong": "ORDER_RELEASE",
+          "Don_Vi_Tinh": "Gói",
+          "so_but_toan": 1,
+          "so_chung_tu_trong_nhom": 1,
+          "sl_nhap_thuc_te": "0.000",
+          "sl_xuat_thuc_te": "0.000",
+          "sl_tang_giu_cho": "0.000",
+          "sl_giam_giu_cho": "1.000"
+        },
+        {
+          "Ngay": "2026-12-21",
+          "Loai_Bien_Dong": "ORDER_OUT",
+          "Don_Vi_Tinh": "Gói",
+          "so_but_toan": 2,
+          "so_chung_tu_trong_nhom": 2,
+          "sl_nhap_thuc_te": "0.000",
+          "sl_xuat_thuc_te": "2.000",
+          "sl_tang_giu_cho": "0.000",
+          "sl_giam_giu_cho": "2.000"
+        },
+        {
+          "Ngay": "2026-12-21",
+          "Loai_Bien_Dong": "POS_OUT",
+          "Don_Vi_Tinh": "Gói",
+          "so_but_toan": 1,
+          "so_chung_tu_trong_nhom": 1,
+          "sl_nhap_thuc_te": "0.000",
+          "sl_xuat_thuc_te": "2.000",
+          "sl_tang_giu_cho": "0.000",
+          "sl_giam_giu_cho": "0.000"
+        }
+      ]
+    },
+    "nhan_vien": {
+      "tong": {
+        "so_nhan_vien_dang_lam_viec": 28
+      },
+      "theo_chi_nhanh": [
+        {
+          "Ma_CN": "CN01",
+          "Ten_CN": "PawNest Thảo Điền",
+          "so_nhan_vien_dang_lam_viec": 7
+        },
+        {
+          "Ma_CN": "CN02",
+          "Ten_CN": "PawNest Phú Nhuận",
+          "so_nhan_vien_dang_lam_viec": 7
+        },
+        {
+          "Ma_CN": "CN03",
+          "Ten_CN": "PawNest Quận 7",
+          "so_nhan_vien_dang_lam_viec": 7
+        },
+        {
+          "Ma_CN": "CN04",
+          "Ten_CN": "PawNest Bình Thạnh",
+          "so_nhan_vien_dang_lam_viec": 7
+        }
+      ]
+    },
+    "canh_bao_du_lieu": {
+      "so_don_hoan_thanh_thieu_moc": 0,
+      "so_hoan_tra_thieu_moc": 0,
+      "so_phieu_nhan_tra_thieu_moc": 0
+    },
+    "chi_so_chua_ho_tro": {
+      "doanh_thu_sau_hoan": {
+        "gia_tri": null,
+        "trang_thai": "PENDING",
+        "ly_do": "Đã có chỉ số riêng cho demo và POS tiền mặt; tổng mọi nguồn còn thiếu đối soát giao dịch legacy và COD thật."
+      },
+      "tien_thuc_thu": {
+        "gia_tri": null,
+        "trang_thai": "PENDING",
+        "ly_do": "Đã tính thu ròng theo từng nguồn đã xác minh; tổng mọi nguồn còn thiếu đối soát legacy và COD thật."
+      },
+      "gia_von_sau_tra": {
+        "gia_tri": null,
+        "trang_thai": "PENDING",
+        "ly_do": "Chưa có chính sách ghi nhận giá vốn sau trả đối với hàng không nhập lại và dữ liệu lịch sử."
+      },
+      "lai_gop_sau_tra": {
+        "gia_tri": null,
+        "trang_thai": "PENDING",
+        "ly_do": "Chưa xác định được giá vốn sau trả cho toàn bộ kỳ báo cáo."
+      },
+      "loi_nhuan_rong": {
+        "gia_tri": null,
+        "trang_thai": "PENDING",
+        "ly_do": "Chưa có nguồn đầy đủ về chi phí và giá trị hoàn trả."
+      },
+      "gia_tri_hao_hut": {
+        "gia_tri": null,
+        "trang_thai": "BLOCKED",
+        "ly_do": "Chưa có snapshot giá vốn và chính sách định giá hao hụt/kiểm kê của Minh."
+      },
+      "ton_kho_lich_su": {
+        "gia_tri": null,
+        "trang_thai": "PENDING",
+        "ly_do": "Chưa có hợp đồng snapshot tồn và giá vốn lịch sử theo kỳ."
+      },
+      "lich_dat_va_doanh_thu_dich_vu": {
+        "gia_tri": null,
+        "trang_thai": "PENDING",
+        "ly_do": "Chờ hợp đồng thống kê dịch vụ và tài chính của Minh."
+      },
+      "quyen_gop": {
+        "gia_tri": null,
+        "trang_thai": "PENDING",
+        "ly_do": "Chưa có hợp đồng báo cáo quyên góp trong phạm vi này."
+      }
+    }
+  },
+  "warehouseMutation": {
+    "id": "PNdemomxx1mfqr",
+    "sku": "SKU011",
+    "before": 30,
+    "after": 31,
+    "verified": true,
+    "created": {
+      "Ma_PNH": "PNdemomxx1mfqr",
+      "Ma_Kho": "K01",
+      "Ma_NV_Lap": "NV004",
+      "Ma_NV_Duyet": null,
+      "Nha_Cung_Cap": "Demo integration supplier",
+      "Ngay_Nhap": null,
+      "Trang_Thai": "Nháp",
+      "Ghi_Chu": "Integration E2E isolated DB",
+      "Ngay_Tao": "2026-12-21 15:58:57",
+      "Ngay_Cap_Nhat": "2026-12-21 15:58:57",
+      "Ma_CN": "CN01",
+      "phien": "b78bfe59afb39b21543fcda2762a8faa4a559bc1cbdd0bc85711737615858abf",
+      "items": [
+        {
+          "Ma_CT_PNH": "DN887c0a5b7b645ff73b",
+          "Ma_PNH": "PNdemomxx1mfqr",
+          "Ma_SKU": "SKU011",
+          "So_Luong": "1.000",
+          "Don_Gia_Nhap": "10000.00",
+          "Ten_Phan_Loai": "800g",
+          "Ten_SP": "Royal Canin Mini Adult"
+        }
+      ],
+      "lich_su": {
+        "items": [],
+        "has_more": false,
+        "page": 1
+      }
+    },
+    "approved": {
+      "Ma_PNH": "PNdemomxx1mfqr",
+      "Ma_Kho": "K01",
+      "Ma_NV_Lap": "NV004",
+      "Ma_NV_Duyet": "NV005",
+      "Nha_Cung_Cap": "Demo integration supplier",
+      "Ngay_Nhap": "2026-12-21 15:58:57",
+      "Trang_Thai": "Đã Duyệt",
+      "Ghi_Chu": "Integration E2E isolated DB",
+      "Ngay_Tao": "2026-12-21 15:58:57",
+      "Ngay_Cap_Nhat": "2026-12-21 15:58:57",
+      "Ma_CN": "CN01",
+      "phien": "e08b62cf1995506059edffc2e902ae748a60d7d4a508d78c8118ff3cf3d2ee86",
+      "items": [
+        {
+          "Ma_CT_PNH": "DN887c0a5b7b645ff73b",
+          "Ma_PNH": "PNdemomxx1mfqr",
+          "Ma_SKU": "SKU011",
+          "So_Luong": "1.000",
+          "Don_Gia_Nhap": "10000.00",
+          "Ten_Phan_Loai": "800g",
+          "Ten_SP": "Royal Canin Mini Adult"
+        }
+      ],
+      "lich_su": {
+        "items": [
+          {
+            "Ma_BD_TK": 198,
+            "Ma_Kho": "K01",
+            "Ma_CN": "CN01",
+            "Ma_SKU": "SKU011",
+            "Loai_Bien_Dong": "RECEIPT",
+            "Ma_NV_Ghi_Nhan": "NV005",
+            "SL_Bien_Dong_Thuc_Te": "1.000",
+            "SL_Bien_Dong_Giu_Cho": "0.000",
+            "Thoi_Diem_Phat_Sinh": "2026-12-21 15:58:57",
+            "Ma_Chung_Tu_Tham_Chieu": "PNdemomxx1mfqr"
+          }
+        ],
+        "has_more": false,
+        "page": 1
+      }
+    }
+  }
+}

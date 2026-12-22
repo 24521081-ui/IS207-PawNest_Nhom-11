@@ -1,0 +1,310 @@
+{
+  "environment": "Local PHP 8.2 preview + Edge headless; fixture only. Clipboard API stub verifies payload/error behavior, not OS clipboard. Live data/ACL BLOCKED.",
+  "results": [
+    {
+      "name": "Title/active menu",
+      "status": "PASS"
+    },
+    {
+      "name": "Exactly eight ordered menu entries",
+      "status": "PASS"
+    },
+    {
+      "name": "No demo scripts",
+      "status": "PASS"
+    },
+    {
+      "name": "Runtime missing not fake branch",
+      "status": "PASS"
+    },
+    {
+      "name": "Runtime no fake counts",
+      "status": "PASS"
+    },
+    {
+      "name": "Hours seven days one group",
+      "status": "PASS"
+    },
+    {
+      "name": "Opening date formatted",
+      "status": "PASS"
+    },
+    {
+      "name": "Branch code appears once in content",
+      "status": "PASS"
+    },
+    {
+      "name": "No inputs/editor/selector",
+      "status": "PASS"
+    },
+    {
+      "name": "No horizontal page overflow 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "Entire profile in laptop viewport 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "Detail links aligned 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "Chevron shares link baseline 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "No horizontal page overflow 1366",
+      "status": "PASS"
+    },
+    {
+      "name": "Entire profile in laptop viewport 1366",
+      "status": "PASS"
+    },
+    {
+      "name": "Detail links aligned 1366",
+      "status": "PASS"
+    },
+    {
+      "name": "Chevron shares link baseline 1366",
+      "status": "PASS"
+    },
+    {
+      "name": "No horizontal page overflow 1440",
+      "status": "PASS"
+    },
+    {
+      "name": "Entire profile in laptop viewport 1440",
+      "status": "PASS"
+    },
+    {
+      "name": "Detail links aligned 1440",
+      "status": "PASS"
+    },
+    {
+      "name": "Chevron shares link baseline 1440",
+      "status": "PASS"
+    },
+    {
+      "name": "No horizontal page overflow 1920",
+      "status": "PASS"
+    },
+    {
+      "name": "Entire profile in laptop viewport 1920",
+      "status": "PASS"
+    },
+    {
+      "name": "Detail links aligned 1920",
+      "status": "PASS"
+    },
+    {
+      "name": "Chevron shares link baseline 1920",
+      "status": "PASS"
+    },
+    {
+      "name": "Copy receives full phone",
+      "status": "PASS"
+    },
+    {
+      "name": "Copy receives full email",
+      "status": "PASS"
+    },
+    {
+      "name": "Copy failure explicit",
+      "status": "PASS"
+    },
+    {
+      "name": "Rooms panel opens",
+      "status": "PASS"
+    },
+    {
+      "name": "Rooms total reconciles",
+      "status": "PASS"
+    },
+    {
+      "name": "No gallery/actions in room panel",
+      "status": "PASS"
+    },
+    {
+      "name": "Escape focus restore",
+      "status": "PASS"
+    },
+    {
+      "name": "Warehouse detail and full contact",
+      "status": "PASS"
+    },
+    {
+      "name": "No inventory/doc operational buttons",
+      "status": "PASS"
+    },
+    {
+      "name": "Repeat detail closes",
+      "status": "PASS"
+    },
+    {
+      "name": "Hours grouped weekday/weekend",
+      "status": "PASS"
+    },
+    {
+      "name": "Nonconsecutive days not invented range",
+      "status": "PASS"
+    },
+    {
+      "name": "Missing schedule no default 08:00",
+      "status": "PASS"
+    },
+    {
+      "name": "Missing grooming no inferred capacity",
+      "status": "PASS"
+    },
+    {
+      "name": "No default all activities",
+      "status": "PASS"
+    },
+    {
+      "name": "Manager not login user",
+      "status": "PASS"
+    },
+    {
+      "name": "Multiple managers not silently selected",
+      "status": "PASS"
+    },
+    {
+      "name": "Multiple assigned warehouse staff",
+      "status": "PASS"
+    },
+    {
+      "name": "Mismatched rooms fail closed",
+      "status": "PASS"
+    },
+    {
+      "name": "Cross-branch staff rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "Wrong branch rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "Duplicate day rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "Names escaped",
+      "status": "PASS"
+    },
+    {
+      "name": "Invalid date safe",
+      "status": "PASS"
+    },
+    {
+      "name": "Status not inferred from hours",
+      "status": "PASS"
+    },
+    {
+      "name": "Confirmed empty zero counts",
+      "status": "PASS"
+    },
+    {
+      "name": "No warehouse distinct from unknown",
+      "status": "PASS"
+    },
+    {
+      "name": "Source loading",
+      "status": "PASS"
+    },
+    {
+      "name": "Source blocked",
+      "status": "PASS"
+    },
+    {
+      "name": "Source error",
+      "status": "PASS"
+    },
+    {
+      "name": "Source offline",
+      "status": "PASS"
+    },
+    {
+      "name": "Source forbidden",
+      "status": "PASS"
+    },
+    {
+      "name": "Source expired",
+      "status": "PASS"
+    },
+    {
+      "name": "Source incomplete",
+      "status": "PASS"
+    },
+    {
+      "name": "Mobile no horizontal page overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "No mutation requests",
+      "status": "PASS"
+    },
+    {
+      "name": "No JS errors",
+      "status": "PASS"
+    },
+    {
+      "name": "Regression branch-dashboard",
+      "status": "PASS"
+    },
+    {
+      "name": "Regression branch-employees",
+      "status": "PASS"
+    },
+    {
+      "name": "Regression branch-bookings",
+      "status": "PASS"
+    },
+    {
+      "name": "Regression branch-rooms",
+      "status": "PASS"
+    },
+    {
+      "name": "Regression branch-dashboard&view=services",
+      "status": "PASS"
+    },
+    {
+      "name": "Regression branch-dashboard&view=products",
+      "status": "PASS"
+    },
+    {
+      "name": "Regression branch-reports",
+      "status": "PASS"
+    },
+    {
+      "name": "Regression branch-dashboard&view=inventory",
+      "status": "PASS"
+    },
+    {
+      "name": "Regression branch-approvals",
+      "status": "PASS"
+    },
+    {
+      "name": "Regression branch-dashboard&view=materials",
+      "status": "PASS"
+    },
+    {
+      "name": "Regression branch-profile",
+      "status": "PASS"
+    },
+    {
+      "name": "Regression system-reports",
+      "status": "PASS"
+    },
+    {
+      "name": "Regression warehouse-inventory",
+      "status": "PASS"
+    },
+    {
+      "name": "Regression le-tan-lich-dat&tab=rooms",
+      "status": "PASS"
+    }
+  ],
+  "errors": []
+}

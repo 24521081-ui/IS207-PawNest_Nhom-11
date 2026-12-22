@@ -1,0 +1,140 @@
+﻿[
+    {
+        "path":  "app/Views/layouts/KhungVanHanh.php",
+        "before":  "AE316F3BC2C7CC5AFEC2B01A8F83D4463FE9D54080A3C58FDE22C1EF3D1CC7F0",
+        "after":  "6D008B02BDDCC3DE3C3ECF1B930404D4F6C05018A9924C76960CF2C6D6328C61",
+        "unchanged":  false
+    },
+    {
+        "path":  "app/Views/Components/MenuVanHanh.php",
+        "before":  "8F42C8BE97195771A000B9C424A0813D98491BA08AAA429396EC19FF4B40AB3C",
+        "after":  "EAD68C2B16A995D5FB40A1FB724B9A7588FCC548E57B0C87681784C718D2700A",
+        "unchanged":  false
+    },
+    {
+        "path":  "app/Views/VanHanh/TongQuan.php",
+        "before":  "DC76EAC06DD957F4630DC815D8E099E7CF77604B3BF23C493E64555D55DAB7C2",
+        "after":  "E6A1F1EB29F278B31D0C8FDD0BE42DA60B42E896F710313954F90114F7DB7D0C",
+        "unchanged":  false
+    },
+    {
+        "path":  "public/js/ReceptionDashboard.js",
+        "before":  "C31CCED9DF5C1787E888A50B0C6921F50F5504A7E1E4F534705997318BC4471E",
+        "after":  "C31CCED9DF5C1787E888A50B0C6921F50F5504A7E1E4F534705997318BC4471E",
+        "unchanged":  true
+    },
+    {
+        "path":  "public/api\\auth.php",
+        "before":  "F567F6F51C8C3626ABBF608161CE8F880E5AC23835CBAF4223664103915D1F53",
+        "after":  "F567F6F51C8C3626ABBF608161CE8F880E5AC23835CBAF4223664103915D1F53",
+        "unchanged":  true
+    },
+    {
+        "path":  "app/Core\\Auth.php",
+        "before":  "B360C82460E22808BB53DEE11332F20CBA1138B4E971175C82DF46866AC974A1",
+        "after":  "B360C82460E22808BB53DEE11332F20CBA1138B4E971175C82DF46866AC974A1",
+        "unchanged":  true
+    },
+    {
+        "path":  "app/Controllers\\AuthController.php",
+        "before":  "CB890287714ABC286A131CB416A87BB0B79A5475FE0F31452DA578960870E67C",
+        "after":  "CB890287714ABC286A131CB416A87BB0B79A5475FE0F31452DA578960870E67C",
+        "unchanged":  true
+    },
+    {
+        "path":  "app/Models\\TaiKhoan.php",
+        "before":  "BBD5B6BAD414191AFCA6C48354DB93A6885BF686D1E911377AF81126EE03FB17",
+        "after":  "BBD5B6BAD414191AFCA6C48354DB93A6885BF686D1E911377AF81126EE03FB17",
+        "unchanged":  true
+    },
+    {
+        "path":  "database\\00_Drop_Objects.sql",
+        "before":  "7E1E60B8B06B63FF19ABBE0B8C45CD1B8A5C4AEF4DD79147BDFA536E3994C08C",
+        "after":  "7E1E60B8B06B63FF19ABBE0B8C45CD1B8A5C4AEF4DD79147BDFA536E3994C08C",
+        "unchanged":  true
+    },
+    {
+        "path":  "database\\README.txt",
+        "before":  "106DD9C90F2F5B93A62A3A4350300C6162E6879DB7299AA443E84FC69CE89EE4",
+        "after":  "106DD9C90F2F5B93A62A3A4350300C6162E6879DB7299AA443E84FC69CE89EE4",
+        "unchanged":  true
+    },
+    {
+        "path":  "database\\09_Test_Cases.sql",
+        "before":  "80A4DFEC47429F1E3CC3FC53E674DAE9CD70FA01634A90DBC639EE266740C72F",
+        "after":  "80A4DFEC47429F1E3CC3FC53E674DAE9CD70FA01634A90DBC639EE266740C72F",
+        "unchanged":  true
+    },
+    {
+        "path":  "database\\08_Sample_Data_v3.sql",
+        "before":  "7A23C9A2163B4B5A2BCA2680AED4CD3875B1DE426086FB2EE9E7870B3256FB5F",
+        "after":  "7A23C9A2163B4B5A2BCA2680AED4CD3875B1DE426086FB2EE9E7870B3256FB5F",
+        "unchanged":  true
+    },
+    {
+        "path":  "database\\06_Events.sql",
+        "before":  "01CE65B289E7827A6F62850ED13E237A51F816347A34E333FA759FB5C647FD85",
+        "after":  "01CE65B289E7827A6F62850ED13E237A51F816347A34E333FA759FB5C647FD85",
+        "unchanged":  true
+    },
+    {
+        "path":  "database\\05_Views.sql",
+        "before":  "224E88DACE5B94E287E28F6A7719BDA4697A9FA1BCCD4BCC869E876EF0AD92C7",
+        "after":  "224E88DACE5B94E287E28F6A7719BDA4697A9FA1BCCD4BCC869E876EF0AD92C7",
+        "unchanged":  true
+    },
+    {
+        "path":  "database\\04_Procedures.sql",
+        "before":  "64296708CF672992BAA239BCBE12805C32CCC2F60255228B2C7E3D81945D6EE4",
+        "after":  "64296708CF672992BAA239BCBE12805C32CCC2F60255228B2C7E3D81945D6EE4",
+        "unchanged":  true
+    },
+    {
+        "path":  "database\\03_Triggers.sql",
+        "before":  "A1E9B8684AAFB28E6D1B1AC110491B16276F6C314BA5640B9F494B3382C82CB9",
+        "after":  "A1E9B8684AAFB28E6D1B1AC110491B16276F6C314BA5640B9F494B3382C82CB9",
+        "unchanged":  true
+    },
+    {
+        "path":  "database\\02_Functions.sql",
+        "before":  "BAEF78D41FBB2E5A26BC3AB58C3852BBC0D943B8C9624A8054CD6C9785ADB3B5",
+        "after":  "BAEF78D41FBB2E5A26BC3AB58C3852BBC0D943B8C9624A8054CD6C9785ADB3B5",
+        "unchanged":  true
+    },
+    {
+        "path":  "database\\01_Tables.sql",
+        "before":  "B2E532EC507C4141504A79077230B4E4B626B91D4BCBA92DF048D9137CFABE2F",
+        "after":  "B2E532EC507C4141504A79077230B4E4B626B91D4BCBA92DF048D9137CFABE2F",
+        "unchanged":  true
+    },
+    {
+        "path":  "public/js/LeTan.js",
+        "before":  "E2E328F79A42C7887A82B6331ADF7C40DFF96DD4F4939D02524D99EAA06ECCED",
+        "after":  "E2E328F79A42C7887A82B6331ADF7C40DFF96DD4F4939D02524D99EAA06ECCED",
+        "unchanged":  true
+    },
+    {
+        "path":  "public/js/DatLich.js",
+        "before":  "AD5ED568FEE9494AB1758F5261BBCC495A33B328D6805C636A8EF9DA0FD4EB60",
+        "after":  "AD5ED568FEE9494AB1758F5261BBCC495A33B328D6805C636A8EF9DA0FD4EB60",
+        "unchanged":  true
+    },
+    {
+        "path":  "public/js/ThuNgan.js",
+        "before":  "BA65D2E29DC69C7692863F6A2D9DEE2604973E94BA9BCC4AFAA7911056917A22",
+        "after":  "BA65D2E29DC69C7692863F6A2D9DEE2604973E94BA9BCC4AFAA7911056917A22",
+        "unchanged":  true
+    },
+    {
+        "path":  "public/js/ReceptionAssignment.js",
+        "before":  "1F127894698CF0E5040886B7904BC2401C1247DFF25AC738CD4C5813633832C3",
+        "after":  "1F127894698CF0E5040886B7904BC2401C1247DFF25AC738CD4C5813633832C3",
+        "unchanged":  true
+    },
+    {
+        "path":  "public/tainguyen/ReceptionOverview.css",
+        "before":  "A7E39F6735B92E8C802286DCF78E7B38283A2C1F08318DE1DD5560A864671D25",
+        "after":  "A7E39F6735B92E8C802286DCF78E7B38283A2C1F08318DE1DD5560A864671D25",
+        "unchanged":  true
+    }
+]

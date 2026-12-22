@@ -1,0 +1,90 @@
+{
+  "results": [
+    {
+      "name": "Runtime empty/blocked; no cashier fixtures or legacy renderer",
+      "status": "PASS"
+    },
+    {
+      "name": "Branch catalog, inventory 0, escaped hostile product name",
+      "status": "PASS"
+    },
+    {
+      "name": "Vietnamese accent-insensitive search and highlight",
+      "status": "PASS"
+    },
+    {
+      "name": "Product draft merges quantities and uses exact amounts",
+      "status": "PASS"
+    },
+    {
+      "name": "Fixture A: many pets, snapshots, fees and prepaid once",
+      "status": "PASS"
+    },
+    {
+      "name": "Collapsed display preserves full receipt; browser print/PDF",
+      "status": "PASS"
+    },
+    {
+      "name": "Unavailable voucher never applies a fabricated discount",
+      "status": "PASS"
+    },
+    {
+      "name": "Cash preview: dynamic suggestions, insufficient tender, no mutation",
+      "status": "PASS"
+    },
+    {
+      "name": "Replace/remove booking preserves products without canceling booking",
+      "status": "PASS"
+    },
+    {
+      "name": "F2/F4/result arrow navigation and Enter",
+      "status": "PASS"
+    },
+    {
+      "name": "Quantity limit and decrement-to-zero",
+      "status": "PASS"
+    },
+    {
+      "name": "Shared room renders exactly one charge",
+      "status": "PASS"
+    },
+    {
+      "name": "Financial fixtures B/C supplied discounts reconcile without reapplying voucher",
+      "status": "PASS"
+    },
+    {
+      "name": "Viewport matrix including effective 125%/150% dimensions and mobile; no horizontal overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "Shared sidebar toggle",
+      "status": "PASS"
+    },
+    {
+      "name": "Confirmed reset only clears draft",
+      "status": "PASS"
+    },
+    {
+      "name": "Decimal hundredths avoid binary floating point drift",
+      "status": "PASS"
+    },
+    {
+      "name": "Long catalog/bill independently scroll, footer visible, reduced motion",
+      "status": "PASS"
+    },
+    {
+      "name": "Mismatched financial data and branch rejected by presentation validation",
+      "status": "PASS"
+    },
+    {
+      "name": "Existing POS route uses same workspace",
+      "status": "PASS"
+    },
+    {
+      "name": "No JS exceptions or payment API calls",
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "requests": []
+}

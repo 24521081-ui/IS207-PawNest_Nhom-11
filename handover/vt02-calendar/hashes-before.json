@@ -1,0 +1,94 @@
+﻿[
+    {
+        "path":  "app/Views/layouts/KhungVanHanh.php",
+        "hash":  "AE316F3BC2C7CC5AFEC2B01A8F83D4463FE9D54080A3C58FDE22C1EF3D1CC7F0"
+    },
+    {
+        "path":  "app/Views/Components/MenuVanHanh.php",
+        "hash":  "8F42C8BE97195771A000B9C424A0813D98491BA08AAA429396EC19FF4B40AB3C"
+    },
+    {
+        "path":  "app/Views/VanHanh/TongQuan.php",
+        "hash":  "DC76EAC06DD957F4630DC815D8E099E7CF77604B3BF23C493E64555D55DAB7C2"
+    },
+    {
+        "path":  "public/js/ReceptionDashboard.js",
+        "hash":  "C31CCED9DF5C1787E888A50B0C6921F50F5504A7E1E4F534705997318BC4471E"
+    },
+    {
+        "path":  "public/api\\auth.php",
+        "hash":  "F567F6F51C8C3626ABBF608161CE8F880E5AC23835CBAF4223664103915D1F53"
+    },
+    {
+        "path":  "app/Core\\Auth.php",
+        "hash":  "B360C82460E22808BB53DEE11332F20CBA1138B4E971175C82DF46866AC974A1"
+    },
+    {
+        "path":  "app/Controllers\\AuthController.php",
+        "hash":  "CB890287714ABC286A131CB416A87BB0B79A5475FE0F31452DA578960870E67C"
+    },
+    {
+        "path":  "app/Models\\TaiKhoan.php",
+        "hash":  "BBD5B6BAD414191AFCA6C48354DB93A6885BF686D1E911377AF81126EE03FB17"
+    },
+    {
+        "path":  "database\\00_Drop_Objects.sql",
+        "hash":  "7E1E60B8B06B63FF19ABBE0B8C45CD1B8A5C4AEF4DD79147BDFA536E3994C08C"
+    },
+    {
+        "path":  "database\\README.txt",
+        "hash":  "106DD9C90F2F5B93A62A3A4350300C6162E6879DB7299AA443E84FC69CE89EE4"
+    },
+    {
+        "path":  "database\\09_Test_Cases.sql",
+        "hash":  "80A4DFEC47429F1E3CC3FC53E674DAE9CD70FA01634A90DBC639EE266740C72F"
+    },
+    {
+        "path":  "database\\08_Sample_Data_v3.sql",
+        "hash":  "7A23C9A2163B4B5A2BCA2680AED4CD3875B1DE426086FB2EE9E7870B3256FB5F"
+    },
+    {
+        "path":  "database\\06_Events.sql",
+        "hash":  "01CE65B289E7827A6F62850ED13E237A51F816347A34E333FA759FB5C647FD85"
+    },
+    {
+        "path":  "database\\05_Views.sql",
+        "hash":  "224E88DACE5B94E287E28F6A7719BDA4697A9FA1BCCD4BCC869E876EF0AD92C7"
+    },
+    {
+        "path":  "database\\04_Procedures.sql",
+        "hash":  "64296708CF672992BAA239BCBE12805C32CCC2F60255228B2C7E3D81945D6EE4"
+    },
+    {
+        "path":  "database\\03_Triggers.sql",
+        "hash":  "A1E9B8684AAFB28E6D1B1AC110491B16276F6C314BA5640B9F494B3382C82CB9"
+    },
+    {
+        "path":  "database\\02_Functions.sql",
+        "hash":  "BAEF78D41FBB2E5A26BC3AB58C3852BBC0D943B8C9624A8054CD6C9785ADB3B5"
+    },
+    {
+        "path":  "database\\01_Tables.sql",
+        "hash":  "B2E532EC507C4141504A79077230B4E4B626B91D4BCBA92DF048D9137CFABE2F"
+    },
+    {
+        "path":  "public/js/LeTan.js",
+        "hash":  "E2E328F79A42C7887A82B6331ADF7C40DFF96DD4F4939D02524D99EAA06ECCED"
+    },
+    {
+        "path":  "public/js/DatLich.js",
+        "hash":  "AD5ED568FEE9494AB1758F5261BBCC495A33B328D6805C636A8EF9DA0FD4EB60"
+    },
+    {
+        "path":  "public/js/ThuNgan.js",
+        "hash":  "BA65D2E29DC69C7692863F6A2D9DEE2604973E94BA9BCC4AFAA7911056917A22"
+    },
+    {
+        "path":  "public/js/ReceptionAssignment.js",
+        "hash":  "1F127894698CF0E5040886B7904BC2401C1247DFF25AC738CD4C5813633832C3"
+    },
+    {
+        "path":  "public/tainguyen/ReceptionOverview.css",
+        "hash":  "A7E39F6735B92E8C802286DCF78E7B38283A2C1F08318DE1DD5560A864671D25"
+    }
+]

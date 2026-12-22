@@ -2,6 +2,9 @@
 
 // Only VT02 reads these projections. StaffDemo remains the single source of fixtures.
 const billingRoute = 'le-tan-tong-quan';
+const paymentSimulationLabel = 'Mô phỏng – Không thu tiền thật';
+const paymentUnavailable = 'Chưa có API xác nhận thanh toán và phát hành hóa đơn. Không thể ghi nhận giao dịch.';
+const canSimulatePayment = () => source.admin?.preview === true && source.role === 'VT02' && !!leTanBranch;
 let bookingId = '';
 let bookingChoice = 'no';
 let bookingQuery = '';
@@ -11,6 +14,7 @@ const selectedBooking = () => {
     return x && bookingCanLink(x) ? x : null;
 };
 const finalized = b => b.status === 'Đã Phát Hành' || ['Đã quyết toán demo','Đã thu demo'].includes(b.status);
+const canOpenReceipt = b => finalized(b) && b.remaining === 0;
 const billUrl = (route, params = {}) => leTanLink(route, {tab:null, bill:null, q:null, id:null, ...params});
 
 function bookingCanLink(x) {
@@ -57,7 +61,6 @@ function posIcon(key) {
 
 function setupCounter() {
     document.body.classList.add('counter-page');
-    document.querySelector('.staff-eyebrow').textContent = 'VT02 / Lễ tân';
     document.querySelectorAll('.staff-nav-icon').forEach((el,i)=>{
         const link = el.closest('a');
         link.title = el.nextElementSibling.textContent.trim();
@@ -68,7 +71,7 @@ function setupCounter() {
     account.insertAdjacentHTML('afterbegin',`<button class="counter-bell" aria-label="Thông báo">${posIcon('bell')}</button>`);
     account.querySelector('.counter-bell').onclick = () => {
         const count = branchBills().filter(b=>!finalized(b) && b.remaining>0).length;
-        modal(`<h2>Thông báo</h2><p>${count} hóa đơn còn phải thu tại ${esc(leTanBranchName)} (mô phỏng).</p>
+        modal(`<h2>Thông báo</h2><p>${count} hóa đơn còn phải thu tại ${esc(leTanBranchName)}.</p><p><small>${paymentSimulationLabel}</small></p>
             <a href="${billUrl(billingRoute)}">Xem hóa đơn</a>`);
     };
 }
@@ -166,60 +169,76 @@ function availableProducts() {
         .map(p => ({...p, stock:Math.max(0, Math.floor(p.stock - (used.get(p.sku) || 0)))}));
 }
 
-function billingTabs(active) {
-    const tabs = [['pending','Chờ thanh toán'],['all','Tất cả hóa đơn'],['pos','Bán tại quầy']];
-    return `<nav class="bill-tabs" aria-label="Thanh toán và hóa đơn">${tabs.map(([key,label]) =>
-        `<a href="${billUrl(key==='pos'?'le-tan-pos':billingRoute,{tab:key==='all'?'all':null})}" ${active===key?'aria-current="page"':''}>${label}</a>`).join('')}</nav>
-        <p class="staff-help-text">Dữ liệu mô phỏng tại ${esc(leTanBranchName)} · Không thu tiền hoặc xuất kho thật.</p>`;
-}
-
 function billInfo(b) {
     const x = bookingById(b.appointment || b.reference);
     const c = leTanCustomer(b.customerId || x?.customerId);
+    let payment = 'Chưa xác nhận qua API';
+    if (canOpenReceipt(b)) payment = 'Đã quyết toán (mẫu)';
+    else if (canSimulatePayment()) payment = b.transactions?.length ? 'Đã thu một phần (mẫu)' : 'Chờ thanh toán mô phỏng';
     return {x, phone:c?.phone || '—', pet:leTanPet(x?.petId)?.name || '—',
-        name:b.customerName || c?.name || 'Khách tại quầy',
-        payment:finalized(b) && b.remaining===0 ? 'Đã quyết toán' : b.remaining ? 'Chờ Xác Nhận' : 'Chờ chốt'};
+        name:b.customerName || c?.name || 'Khách tại quầy', payment};
 }
 
 function transactionLines(b) {
     return (b.transactions || []).map(t => leTanCostLine(t.date + ' · ' + t.method + ' · ' + t.status,t.amount)).join('');
 }
 
+function billItemTable(items, receipt = false) {
+    return `<table class="bill-items">
+        <thead><tr><th scope="col">${receipt ? 'Tên' : 'Khoản thu'}</th><th scope="col">SL</th><th scope="col">${receipt ? 'Giá' : 'Đơn giá'}</th><th scope="col">${receipt ? 'Tổng' : 'Thành tiền'}</th></tr></thead>
+        <tbody>${items.map(({name, sku, qty, price}) => `<tr>
+            <td>${esc(name)}${sku && !receipt ? `<small>${esc(sku)}</small>` : ''}</td>
+            <td>${esc(qty)}</td><td>${leTanMoney(price, !receipt)}</td><td>${leTanMoney(qty * price, !receipt)}</td>
+        </tr>`).join('')}</tbody>
+    </table>`;
+}
+
 function renderBilling() {
     const params = new URLSearchParams(location.search);
-    const tab = ['all','history'].includes(params.get('tab')) ? params.get('tab') : 'pending';
-    const history = tab === 'history';
+    const history = params.get('tab') === 'history';
     const filter = params.get('q') || '';
+    const priority = bill => finalized(bill) ? 2 : Number(bill.remaining<=0);
     const bills = branchBills().filter(b => {
         const {x,name,phone,pet} = billInfo(b);
-        return (history ? b.transactions?.length || finalized(b) : tab==='all' || !finalized(b))
+        return (!history || b.transactions?.length || finalized(b))
             && [b.id,x?.id,phone,pet,name].join(' ').toLowerCase().includes(filter.trim().toLowerCase());
-    }).sort((a,b) => history ? b.date.localeCompare(a.date) :
-        Number(finalized(a))-Number(finalized(b)) || b.remaining-a.remaining);
+    }).sort((a,b) => history ? (b.date||'').localeCompare(a.date||'') :
+        priority(a)-priority(b) || b.remaining-a.remaining);
     const rows = bills.map(b => {
         const {x,name,phone,pet,payment} = billInfo(b);
         const services = b.items.filter(l=>!l.sku).map(l=>l.name).join(', ');
-        return `<tr><td><strong>${esc(b.id)}</strong><small>${x ? `<a class="staff-table-link" href="${billUrl('le-tan-chi-tiet-lich-dat',{id:x.id})}">${esc(x.id)}</a>` : 'Không có lịch'}</small></td>
+        const detail = `<button type="button" class="staff-button staff-button-light" data-detail="${esc(b.id)}">Chi tiết</button>`;
+        const actions = canOpenReceipt(b)
+            ? StaffTable.actions(`<button type="button" class="staff-button staff-button-primary" data-receipt="${esc(b.id)}" aria-label="Xem hóa đơn mẫu">Hóa đơn</button>`, detail)
+            : StaffTable.actions(detail);
+        return `<tr><td><strong>${StaffTable.code(b.id)}</strong><small>${x ? `<a class="staff-table-link" href="${billUrl('le-tan-chi-tiet-lich-dat',{id:x.id})}">${StaffTable.code(x.id)}</a>` : 'Không có lịch'}</small></td>
             <td>${esc(name)}<small>${esc(phone)}</small></td><td>${esc(pet)}<small>${esc(services || 'Bán tại quầy')}</small></td>
             <td>${leTanMoney(b.total)}<small>Cọc ${leTanMoney(b.deposit)}</small></td>
             <td><strong>${leTanMoney(b.remaining)}</strong><small>${payment}</small></td>
-            <td><button class="staff-button staff-button-light" data-detail="${esc(b.id)}">Chi tiết</button>
-            ${!finalized(b) ? `<button class="staff-button staff-button-primary" data-pay="${esc(b.id)}">${b.remaining?'Thanh toán':'Chốt phiếu'}</button>` : ''}</td></tr>`;
+            <td>${actions}</td></tr>`;
     });
-    return `${history ? `<a class="staff-button staff-button-light" href="${billUrl('le-tan-don-hang')}">Đơn hàng sản phẩm →</a><p>Giao dịch mô phỏng theo hóa đơn · Xem từng lần thu trong chi tiết.</p>` : billingTabs(tab)}
-        <section class="staff-card bill-table"><form id="bill-filter"><input type="search" aria-label="Tìm hóa đơn" placeholder="Mã hóa đơn, mã lịch, điện thoại hoặc tên thú cưng" value="${esc(filter)}"><button class="staff-button staff-button-primary">Tìm kiếm</button></form>
-        ${leTanTable(['Hóa đơn / Lịch','Khách hàng','Thú cưng / Dịch vụ','Tổng / Cọc','Còn thu / Thanh toán','Thao tác'],rows,'Không có hóa đơn phù hợp')}</section>`;
+    return `<section class="staff-card bill-table">
+        <div class="bill-table-heading">
+            <small>${paymentSimulationLabel}</small>
+            ${history ? `<a class="staff-button staff-button-light" href="${billUrl('le-tan-don-hang')}">Đơn hàng sản phẩm →</a>` : ''}
+        </div>
+        ${canSimulatePayment() ? '' : `<p class="bill-unavailable" role="status">${history ? 'Chưa có API tải hóa đơn đã thanh toán. Danh sách chỉ hiển thị dữ liệu mẫu đã lưu.' : paymentUnavailable}</p>`}
+        <form id="bill-filter"><input type="search" aria-label="Tìm hóa đơn" placeholder="Mã hóa đơn, mã lịch, điện thoại hoặc tên thú cưng" value="${esc(filter)}"><button class="staff-button staff-button-primary">Tìm kiếm</button></form>
+        ${leTanTable(['Hóa đơn / Lịch','Khách hàng','Thú cưng / Dịch vụ','Tổng / Cọc','Còn thu / Trạng thái','Thao tác'],rows,'Không có hóa đơn phù hợp')}</section>`;
 }
 
 function bindBilling(root) {
     const filter = root.querySelector('#bill-filter');
     if (filter) filter.onsubmit = event => {
         event.preventDefault();
-        location.assign(leTanLink(billingRoute,{tab:new URLSearchParams(location.search).get('tab'),q:filter.querySelector('input').value.trim() || null}));
+        const history = new URLSearchParams(location.search).get('tab') === 'history';
+        location.assign(billUrl(billingRoute,{tab:history?'history':null,q:filter.querySelector('input').value.trim() || null}));
     };
-    root.querySelectorAll('[data-detail],[data-pay]').forEach(button => button.onclick = () => {
-        const bill = branchBills().find(b => b.id === (button.dataset.detail || button.dataset.pay));
-        if (bill) openBill(bill, !!button.dataset.pay);
+    root.querySelectorAll('[data-detail],[data-receipt]').forEach(button => button.onclick = () => {
+        const bill = branchBills().find(b => b.id === (button.dataset.detail || button.dataset.receipt));
+        if (!bill) return;
+        if (button.hasAttribute('data-receipt')) leTanShowReceipt(bill);
+        else openBill(bill);
     });
     root.querySelectorAll('[data-select-booking]').forEach(button => button.onclick = () => {
         selectBooking(button.dataset.selectBooking);
@@ -298,19 +317,23 @@ function cartTotals(q,b,due,products) {
             ${cost('Giảm giá',-((b?.discount||0)+q.discount)||0)}
             ${cost('Tiền cọc đã nhận',b?.deposit)}
             ${cost('Đã thanh toán khác',(b?.prepaid||0)+(b?.collected||0))}
-            <div class="counter-row"><strong>Còn phải trả</strong><b>${leTanMoney(due)}</b></div>
+            ${b ? cost('Tổng cộng', b.total + q.total) : ''}
+            <div class="counter-row"><strong>${b ? 'Còn phải trả' : 'Tổng tiền'}</strong><b>${leTanMoney(due)}</b></div>
         </div>
         <h3>Phương thức thanh toán</h3>
         <div class="counter-switch">
             <label><input type="radio" name="payment" value="cash" ${transfer?'':'checked'}>${posIcon('cash')}Tiền mặt</label>
             <label><input type="radio" name="payment" value="bank" ${transfer?'checked':''}>${posIcon('bank')}Chuyển khoản</label>
         </div>
-        ${transfer?'<p>Chưa có cấu hình và xác nhận từ ngân hàng. Chưa ghi nhận thanh toán.</p>':
+        ${transfer?'<p>Chưa có xác nhận từ ngân hàng.</p>':
             `<label class="counter-row">Tiền khách đưa<input type="number" inputmode="numeric" id="counter-cash" min="0" placeholder="0 ₫" value="${esc(tendered)}"></label>
             <output class="counter-row" data-due="${due}"></output>`}
+        <small>${paymentSimulationLabel}</small>
+        ${canSimulatePayment() ? '' : `<p class="bill-unavailable" id="pos-payment-unavailable" role="status">${paymentUnavailable}</p>`}
         <div class="counter-actions"><button id="counter-save" ${ready?'':'disabled'}>Lưu tạm</button>
-        <button data-action="pos-checkout" ${ready&&!transfer?'':'disabled'}>Thanh toán</button></div>
-        <small>Mô phỏng tại ${esc(leTanBranchName)} · Không thu tiền thật</small>`;
+        ${canSimulatePayment()
+            ? `<button type="button" id="counter-pay" ${ready && !transfer ? '' : 'disabled'}>Thanh toán mô phỏng</button>`
+            : '<button type="button" disabled aria-describedby="pos-payment-unavailable">Thanh toán</button>'}</div>`;
 }
 
 const counterKey = () => 'pawnest:pos:'+leTanBranch+':'+(source.user?.Ma_TK || document.querySelector('.account-identity')?.textContent);
@@ -344,6 +367,8 @@ function bindCounter(root) {
     if (filter) filter.onchange = ()=>{ bookingFilter=filter.value; renderLeTan(); };
     get('.counter-mobile').onclick = ()=>{root.classList.add('show-panel');get('.counter-close').focus();};
     get('.counter-close').onclick = ()=>{root.classList.remove('show-panel');get('.counter-mobile').focus();};
+    const pay = get('#counter-pay');
+    if (pay) pay.onclick = checkoutCart;
     get('#counter-save').onclick = ()=>{
         try {
             sessionStorage.setItem(counterKey(),JSON.stringify({bookingId,
@@ -370,129 +395,139 @@ function bindCounter(root) {
 }
 
 function checkoutCart() {
+    if (!canSimulatePayment() || transfer) return;
     const q = leTanPOSQuote();
     const x = selectedBooking();
-    if (!q.valid || (bookingChoice !== 'no' && (!x || x.customerId !== q.customer?.id))) return notify('Kiểm tra lịch, khách hàng và tồn kho.');
-    const merge = x && serviceInvoiceReady(x);
-    const b = merge ? structuredClone(serviceBill(x)) : {
-        id:'POS-'+Date.now(), branchCode:leTanBranch, branchName:leTanBranchName,
+    if (!q.valid || (bookingChoice === 'yes' && (!x || x.customerId !== q.customer?.id))) {
+        return notify('Kiểm tra lịch, khách hàng và tồn kho.');
+    }
+    const bill = x && serviceInvoiceReady(x) ? structuredClone(serviceBill(x)) : {
+        id:'POS-' + Date.now(), branchCode:leTanBranch, branchName:leTanBranchName,
         customerId:q.customer?.id, customerName:q.customer?.name || 'Khách tại quầy',
         status:'Nháp', items:[], transactions:[], subtotal:0, discount:0, total:0, remaining:0, collected:0
     };
-    b.items.push(...leTanCart.map(({name,sku,qty,price})=>({name,sku,qty,price})));
-    b.subtotal += q.subtotal;
-    b.discount += q.discount;
-    if (!merge) b.voucher = leTanVoucher;
-    b.goodsTotal = (b.goodsTotal || 0) + q.total;
-    b.total += q.total;
-    b.remaining += q.total;
-    if (transfer || (merge && serviceBill(x).remaining<=0)) return;
-    openBill(b,true,true);
+    bill.items.push(...leTanCart.map(({name,sku,qty,price}) => ({name,sku,qty,price})));
+    bill.subtotal += q.subtotal;
+    bill.discount += q.discount;
+    bill.goodsTotal = (bill.goodsTotal || 0) + q.total;
+    bill.total += q.total;
+    bill.remaining += q.total;
+    openBill(bill, true);
 }
 
-function openBill(b, focusPayment=false, fromCart=false) {
-    const {x,name,phone,pet,payment} = billInfo(b);
-    const linked = fromCart && !b.appointment && selectedBooking();
-    const locked = finalized(b);
-    const due = b.remaining;
-    const payable = !locked && (!b.appointment || serviceInvoiceReady(x));
-    const lines = b.items.map(l=>leTanCostLine((l.sku ? l.sku+' · ' : '')+l.name+' × '+l.qty,l.price*l.qty)).join('');
-    modal(`<div class="bill-detail"><span class="staff-section-kicker">${fromCart ? 'XÁC NHẬN THANH TOÁN MÔ PHỎNG' : 'MÔ PHỎNG'} · ${esc(b.id)}</span>
-        ${linked ? `<p>Lịch ${esc(linked.id)} · Phiếu mới độc lập, không lưu liên kết lịch.</p>` : ''}
-        <h2>${esc(name)}</h2><p>${esc(phone)} ${x ? ' · '+esc(pet) : ''}</p>
-        ${x ? `<p>Lịch ${esc(x.id)} · ${esc(x.status)} · ${esc(x.date)} ${esc(x.time)} · ${esc(bookingInvoiceStatus(x))}</p>` : ''}
-        <p>Hóa đơn · ${locked?'Đã Phát Hành':'Nháp'}<br>Thanh toán · ${payment}</p>
-        ${lines}${(b.fees || []).map(f=>leTanCostLine('Phụ thu · '+f.type,f.amount)).join('')}
-        ${leTanCostLine('Giảm giá',-b.discount)}${leTanCostLine('Tổng cộng',b.total)}
-        ${leTanCostLine('Đã cọc',b.deposit)}${leTanCostLine('Đã trả trước',b.prepaid)}
-        ${transactionLines(b)}${leTanCostLine('Còn phải thu',due,true)}
-        ${x && !fromCart ? counterLink(x) : ''}
-        ${locked ? '<button class="staff-button staff-button-primary" id="print-bill">Xem / in phiếu</button>' :
-        !payable ? '<p>Kiểm tra dịch vụ và phụ thu trước khi thu tiền.</p>' :
-        `<form class="staff-billing-form" id="collect">
-            ${due ? `<label>Phương thức<select name="method">${leTanMethods.map(m=>`<option>${m}</option>`).join('')}</select></label>
-            <label>Thu lần này<input type="number" inputmode="numeric" min="1" max="${due}" value="${due}" name="amount" required></label>
-            <label id="cash-field">Tiền khách đưa<input type="number" inputmode="numeric" name="received" min="0" required></label>
-            <output aria-live="polite"></output>` : ''}
-            <p role="alert"></p><button class="staff-button staff-button-primary">${due?'Ghi nhận tiền mặt':'Chốt hóa đơn'} (mô phỏng)</button>
-        </form>`}</div>`);
-    const print = document.querySelector('#print-bill');
-    if (print) print.onclick = () => leTanShowReceipt(b);
-    const form = document.querySelector('#collect');
+function openBill(bill, fromCart = false) {
+    const {x, name, phone, pet, payment} = billInfo(bill);
+    const fees = bill.fees || [];
+    const due = bill.remaining;
+    const canCollect = canSimulatePayment() && !finalized(bill)
+        && Number.isSafeInteger(due) && due >= 0 && (bill.appointment ? serviceInvoiceReady(x) : true);
+    modal(`<section class="bill-detail">
+        <h2>Chi tiết thanh toán · ${esc(bill.id)}</h2>
+        <small>${paymentSimulationLabel}</small>
+        <p>${esc(name)} · ${esc(phone)}${x ? ' · ' + esc(pet) : ''}</p>
+        ${x ? `<p>Lịch ${esc(x.id)} · ${esc(leTanDateTime(x.date + ' ' + x.time))}</p>` : ''}
+        ${billItemTable(bill.items)}
+        ${fees.map(fee => leTanCostLine('Phụ thu · ' + fee.type, fee.amount)).join('')}
+        ${leTanCostLine('Tổng phụ thu', fees.reduce((sum, fee) => sum + Number(fee.amount), 0))}
+        ${leTanCostLine('Giảm giá', -bill.discount)}
+        ${leTanCostLine('Tổng cộng', bill.total)}
+        ${leTanCostLine('Tiền cọc đã nhận', bill.deposit)}
+        ${leTanCostLine('Đã trả ngoài cọc', bill.prepaid)}
+        ${transactionLines(bill)}
+        ${leTanCostLine('Còn phải thu', bill.remaining, true)}
+        <p>Trạng thái: ${esc(payment)}</p>
+        ${canOpenReceipt(bill)
+            ? `<p>Phương thức: ${esc(bill.payment || '—')}</p>`
+            : canCollect ? `<form class="staff-billing-form" id="collect">
+                ${due ? `<label>Phương thức<select name="method">${leTanMethods.map(method => `<option>${esc(method)}</option>`).join('')}</select></label>
+                <label>Thu lần này<input name="amount" type="number" min="1" max="${due}" value="${due}" inputmode="numeric" required></label>
+                <label>Tiền khách đưa<input name="received" type="number" min="0" inputmode="numeric" value="${fromCart ? esc(tendered) : ''}" required></label>
+                <output aria-live="polite"></output>` : ''}
+                <p role="alert"></p>
+                <button class="staff-button staff-button-primary">${due ? 'Ghi nhận thanh toán mô phỏng' : 'Chốt hóa đơn mô phỏng'}</button>
+            </form>` : canSimulatePayment() ? '<p>Kiểm tra dịch vụ, phụ thu và số dư trước khi thanh toán.</p>' : `<div class="staff-billing-form">
+                <label>Phương thức thanh toán
+                    <select>${leTanMethods.map(method => `<option>${esc(method)}</option>`).join('')}</select>
+                </label>
+                <p class="bill-unavailable" role="status" id="service-payment-unavailable">${paymentUnavailable}</p>
+                <button type="button" class="staff-button staff-button-primary" disabled aria-describedby="service-payment-unavailable">Thanh toán</button>
+            </div>`}
+        <div class="staff-modal-actions">
+            ${x && !fromCart ? counterLink(x) : ''}
+            ${canOpenReceipt(bill) ? '<button type="button" class="staff-button staff-button-primary" id="open-saved-receipt">Xem hóa đơn mẫu</button>' : ''}
+            <button type="button" class="staff-button staff-button-light" data-close-bill>Đóng</button>
+        </div>
+    </section>`);
+    const detail = document.querySelector('.bill-detail');
+    detail.querySelector('[data-close-bill]').onclick = closeModal;
+    const receipt = detail.querySelector('#open-saved-receipt');
+    if (receipt) receipt.onclick = () => leTanShowReceipt(bill);
+    const form = detail.querySelector('#collect');
     if (!form) return;
+    const {amount, received, method} = form.elements;
     const submit = form.querySelector('button');
-    const {amount,received,method} = form.elements;
     if (due) {
         form.oninput = () => {
-            const cash = method.value === 'Tiền Mặt';
+            const cash = method.value === leTanMethods[0];
             received.disabled = submit.disabled = !cash;
-            form.querySelector('#cash-field').style.display = cash ? '' : 'none';
-            submit.hidden = !cash;
             const change = received.valueAsNumber - amount.valueAsNumber;
-            form.querySelector('output').textContent = !cash
-                ? `Đối chiếu ${b.id} · ${x?.id || name} · ${leTanMoney(amount.value)}. Chưa có xác nhận từ ngân hàng. Chưa ghi nhận thanh toán.`
-                : !received.value ? '' : change < 0 ? 'Còn thiếu '+leTanMoney(-change) : 'Tiền thừa '+leTanMoney(change);
+            form.querySelector('output').textContent = cash
+                ? (Number.isFinite(change) ? (change < 0 ? 'Còn thiếu ' : 'Tiền thừa ') + leTanMoney(Math.abs(change)) : '')
+                : 'Chưa có xác nhận từ ngân hàng.';
         };
-        if (fromCart) {
-            received.value = tendered;
-            form.oninput();
-        }
-        if (focusPayment) received.focus();
+        form.oninput();
+        if (fromCart) received.focus();
     }
     form.onsubmit = event => {
         event.preventDefault();
-        if (submit.disabled || !form.isConnected || (due && method.value!=='Tiền Mặt')) return;
+        if (!form.isConnected || submit.disabled || !canSimulatePayment()) return;
         const paid = due ? amount.valueAsNumber : 0;
-        const tender = due ? received.valueAsNumber : 0;
-        const error = form.querySelector('[role=alert]');
-        if (![paid,tender,due].every(Number.isSafeInteger) || paid<0 || paid>due || tender<paid || (due && !paid)) {
-            error.textContent = 'Kiểm tra số tiền thu và tiền khách đưa.';
+        const cash = due ? received.valueAsNumber : 0;
+        if (![paid, cash].every(Number.isSafeInteger) || paid > due || cash < paid || (due && paid < 1)) {
+            form.querySelector('[role=alert]').textContent = 'Kiểm tra số tiền thu và tiền khách đưa.';
             return;
         }
-        if (fromCart && (!leTanPOSQuote().valid || (bookingId && !selectedBooking()))) {
-            error.textContent = 'Vui lòng kiểm tra lại giá và tồn kho.';
+        if (fromCart && !leTanPOSQuote().valid) {
+            form.querySelector('[role=alert]').textContent = 'Kiểm tra lại giá và tồn kho.';
             return;
         }
         submit.disabled = true;
-        if (!saveCollection(b,paid,tender,fromCart)) {
-            error.textContent = 'Chưa lưu giao dịch. Kiểm tra lại trước khi thử lại.';
-            submit.disabled = false;
-        }
+        if (!saveCollection(bill, paid, cash, fromCart)) submit.disabled = false;
     };
 }
 
-function saveCollection(b,amount,received,fromCart) {
+function saveCollection(bill, paid, received, fromCart) {
+    const x = bookingById(bill.appointment);
+    if (!canSimulatePayment() || bill.branchCode !== leTanBranch || finalized(bill)
+        || (bill.appointment && !serviceInvoiceReady(x))) return false;
     const date = leTanTimestamp();
-    const next = {...b,date,received,payment:amount?'Tiền Mặt':'Đã trả trước',
-        remaining:b.remaining-amount,collected:b.collected+amount,transactions:[...b.transactions]};
-    if (amount) next.transactions.push({date,amount,received,method:next.payment,status:'Thành Công'});
-    if (!next.remaining) next.status='Đã Phát Hành';
-    if (b.appointment) {
-        const x = bookingById(b.appointment);
-        if (!serviceInvoiceReady(x)) return false;
-        if (next.remaining && x.invoice && !finalized(x.invoice)) {
-            x.invoice = next;
-            delete x.billingDraft;
-        } else if (next.remaining) x.billingDraft = next;
+    const payment = paid ? leTanMethods[0] : 'Đã trả trước';
+    const employeeName = leTanInfo.staffName;
+    const next = {...bill, date, payment, employeeName, remaining:bill.remaining - paid,
+        collected:bill.collected + paid, transactions:[...(bill.transactions || [])]};
+    if (paid) next.transactions.push({date, method:payment, amount:paid, received, employeeName, status:'Thành Công'});
+    if (!next.remaining) next.status = 'Đã quyết toán demo';
+    if (x) {
+        if (next.remaining && !x.invoice) x.billingDraft = next;
         else {
-            delete x.billingDraft;
             x.invoice = next;
+            delete x.billingDraft;
         }
     } else {
-        leTanState.posReceipts = [next,...leTanState.posReceipts.filter(r=>r.id!==b.id)];
+        leTanState.posReceipts = [next, ...leTanState.posReceipts.filter(r => r.id !== bill.id)];
     }
     if (!saveLeTanData()) {
         leTanState = loadLeTanData();
         return false;
     }
     if (fromCart) {
-        try { sessionStorage.removeItem(counterKey()); } catch { /* Storage unavailable */ }
+        try { sessionStorage.removeItem(counterKey()); } catch { /* Giỏ hiện tại vẫn được xóa. */ }
         document.querySelector('#staff-app').classList.remove('show-panel');
         tendered = '';
         leTanCart = [];
         leTanVoucher = '';
         selectBooking('');
-        window.history.replaceState(null,'',billUrl('le-tan-pos'));
+        window.history.replaceState(null, '', billUrl('le-tan-pos'));
     }
     renderLeTan();
     if (next.remaining) openBill(next);

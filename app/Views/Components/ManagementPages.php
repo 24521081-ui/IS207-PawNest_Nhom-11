@@ -14,25 +14,39 @@ $managementPages = $system ? [
 ] : [
     'dashboard' => ['Tổng quan', '⌂'],
     'employees' => ['Nhân viên', '♙'],
+    'bookings' => ['Lịch hẹn', '▦'],
     'accounts' => ['Tài khoản nhân viên', '◎'],
     'services' => ['Dịch vụ', '✦', 'dashboard'],
     'materials' => ['Định mức vật tư', '≡', 'dashboard'],
     'rooms' => ['Phòng lưu trú', '▦'],
-    'products' => ['Sản phẩm', '◈', 'dashboard'],
+    'products' => ['Hàng hóa', '◈', 'dashboard'],
     'donations' => ['Quyên góp', '♡', 'dashboard'],
     'inventory' => ['Kho hàng', '▤', 'dashboard'],
     'approvals' => ['Phê duyệt phiếu kho', '✓'],
-    'reports' => ['Thống kê chi nhánh', '⌁'],
+    'reports' => ['Báo cáo thống kê', '⌁'],
+    'info' => ['Thông tin chi nhánh', '⌂'],
 ];
+// V1.3: eight VT05 menu entries; legacy URLs remain registered and authorized as before.
+if (!$system) {
+    $legacyManagementPages = $managementPages;
+    $managementPages = array_replace(array_fill_keys(['dashboard','employees','bookings','rooms','services','products','reports','info'], null), array_intersect_key($managementPages, array_flip(['dashboard','employees','bookings','rooms','services','products','reports','info'])));
+}
 $prefix = $system ? 'system-' : 'branch-';
 $managementPage = null;
+if (!$system) foreach ($legacyManagementPages as $key => $item) {
+    $route = $prefix . ($item[2] ?? $key);
+    if ($trang === $route && isset($item[2]) && thamSo('view') === $key) $managementPage = $key;
+    if ($trang === $route && !isset($item[2]) && $route !== 'branch-dashboard') $managementPage = $key;
+}
 foreach ($managementPages as $key => $item) {
     $route = $prefix . ($item[2] ?? $key);
-    $managementPages[$key]['url'] = $staffUrl($route, ['view' => isset($item[2]) ? $key : null]);
+    $params = ['view' => isset($item[2]) ? $key : null];
+    if ($system && $trang === 'system-branches') $params['id'] = null;
+    $managementPages[$key]['url'] = $staffUrl($route, $params);
     if ($trang === $route && (isset($item[2]) ? thamSo('view') === $key : $managementPage === null)) $managementPage = $key;
 }
 if ($trang !== $prefix . 'profile') {
     $managementPage ??= 'dashboard';
-    $tenTrang = $managementPages[$managementPage][0];
+    $tenTrang = ($managementPages[$managementPage] ?? $legacyManagementPages[$managementPage] ?? ['Tổng quan'])[0];
     $tieuDeTrang = $tenTrang . ' | PawNest';
 }

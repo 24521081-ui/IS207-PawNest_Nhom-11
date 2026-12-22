@@ -1,0 +1,56 @@
+﻿[
+    {
+        "selector":  ".reception-task strong",
+        "data":  [
+                     {
+
+                     },
+                     {
+                         "fonts":  [
+                                       {
+                                           "familyName":  "Inter",
+                                           "postScriptName":  "Inter-28pt",
+                                           "isCustomFont":  true,
+                                           "glyphCount":  2
+                                       }
+                                   ]
+                     }
+                 ]
+    },
+    {
+        "selector":  ".reception-task-label",
+        "data":  [
+                     {
+
+                     },
+                     {
+                         "fonts":  [
+                                       {
+                                           "familyName":  "Inter",
+                                           "postScriptName":  "Inter",
+                                           "isCustomFont":  true,
+                                           "glyphCount":  13
+                                       }
+                                   ]
+                     }
+                 ]
+    },
+    {
+        "selector":  ".reception-event strong",
+        "data":  [
+                     {
+
+                     },
+                     {
+                         "fonts":  [
+                                       {
+                                           "familyName":  "Inter",
+                                           "postScriptName":  "Inter-Medium",
+                                           "isCustomFont":  true,
+                                           "glyphCount":  10
+                                       }
+                                   ]
+                     }
+                 ]
+    }
+]

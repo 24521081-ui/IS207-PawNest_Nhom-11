@@ -1,0 +1,30 @@
+/* Frame compatibility for backend-powered VT02 screens only. */
+body.role-vt02.vt02-unified{background:#fff;font-family:Inter,"Segoe UI",Arial,sans-serif}
+.staff-body.role-vt02.vt02-unified .staff-shell{display:flex;min-height:100dvh;gap:0}
+.staff-body.role-vt02.vt02-unified .staff-main-column{flex:1;min-width:0;padding:0;display:flex;flex-direction:column}
+.staff-body.role-vt02.vt02-unified .staff-sidebar{position:sticky;inset:auto;top:0;display:flex;flex-direction:column;align-self:flex-start;width:184px;flex:0 0 184px;height:100dvh;min-height:100dvh;padding:0;background:#fff;transform:none;border-right:1px solid #d6dce1;box-shadow:none;overflow-y:auto;color:#003459}
+.staff-body.role-vt02.vt02-unified .reception-brand{display:flex;align-items:center;height:58px;min-height:58px;margin:0;padding:8px 12px;border-bottom:1px solid #d6dce1;gap:8px}
+.staff-body.role-vt02.vt02-unified .reception-brand strong{font-size:20px;font-weight:500;letter-spacing:-.5px}
+.staff-body.role-vt02.vt02-unified .reception-brand-symbol svg{width:28px;height:28px;display:block}
+.staff-body.role-vt02.vt02-unified .staff-nav{display:grid;gap:4px;padding:16px 8px;margin:0}
+.staff-body.role-vt02.vt02-unified .staff-nav-link{min-height:35px;padding:7px 10px;font-size:13px;font-weight:400;line-height:20px;gap:8px;border-radius:4px;margin:0}
+.staff-body.role-vt02.vt02-unified .staff-nav-link.is-active{font-weight:500;background:#e5eef7}
+.staff-body.role-vt02.vt02-unified .staff-nav-icon{width:16px;flex:0 0 16px;height:16px}
+.staff-body.role-vt02.vt02-unified .staff-nav-icon svg{width:16px;height:16px}
+.staff-body.role-vt02.vt02-unified .staff-topbar{display:flex;align-items:center;height:58px;min-height:58px;padding:10px 28px;gap:16px;background:#fff;border-bottom:1px solid #d6dce1}
+.staff-body.role-vt02.vt02-unified .staff-heading h1{font-size:19px;font-weight:500;line-height:26px;margin:0}
+.staff-body.role-vt02.vt02-unified .staff-menu-toggle{position:static;display:grid;place-content:center;width:24px;height:28px;min-height:0;padding:0;background:#fff;border:0;border-radius:0}
+.staff-body.role-vt02.vt02-unified #staff-menu-toggle{display:grid;margin:0;position:static}
+.staff-body.role-vt02.vt02-unified .staff-content{padding:24px 28px;background:#fff;flex:1;min-width:0}
+.staff-body.role-vt02.vt02-unified .staff-content-inner{max-width:none;width:100%;margin:0;min-width:0}
+.staff-body.role-vt02.vt02-unified .reception-header-tools{margin-left:auto;display:flex;align-items:center;gap:16px}
+.staff-body.role-vt02.vt02-unified .reception-identity{margin: auto 12px 0;padding:12px 0;border-top:1px solid #d6dce1}
+.staff-body.role-vt02.vt02-unified .reception-service-links{margin:0 12px 16px;font-size:12px;display:grid;gap:9px;padding-top:12px}
+.staff-body.role-vt02.vt02-unified .reception-profile{display:flex;text-align:left;gap:8px;padding:0;background:#fff;border:0;color:#003459}
+.staff-body.role-vt02.vt02-unified .reception-profile strong{font-size:12px;font-weight:500;display:block}.staff-body.role-vt02.vt02-unified .reception-profile small{display:block;font-size:11px}
+.staff-body.role-vt02.vt02-unified .reception-profile .staff-avatar{width:34px;height:34px;min-width:34px;display:grid;place-content:center;border-radius:50%;background:#003459;color:#fff;font-size:11px}
+.staff-body.role-vt02.vt02-unified .reception-logout{font-size:11px;background:#fff;border:0;padding:0;margin:10px 0 0}
+.staff-body.role-vt02.vt02-unified .staff-content-inner.van-hanh{display:block;min-height:0;background:#fff;padding:0}
+.staff-body.role-vt02.vt02-unified .is-collapsed .staff-sidebar{width:58px;flex-basis:58px}
+.staff-body.role-vt02.vt02-unified .is-collapsed .reception-brand>span:last-child,.staff-body.role-vt02.vt02-unified .is-collapsed .staff-nav-link>span:last-child,.staff-body.role-vt02.vt02-unified .is-collapsed .reception-service-links,.staff-body.role-vt02.vt02-unified .is-collapsed .reception-profile>span:last-child,.staff-body.role-vt02.vt02-unified .is-collapsed .reception-logout,.staff-body.role-vt02.vt02-unified .is-collapsed .staff-back-link{display:none}
+@media(max-width:760px){.staff-body.role-vt02.vt02-unified .staff-sidebar{position:fixed;z-index:120;inset:0 auto 0 0;width:216px;transform:translateX(-105%)}.staff-body.role-vt02.vt02-unified .staff-sidebar.is-open{transform:translateX(0)}.staff-body.role-vt02.vt02-unified .staff-content{padding:18px 14px}.staff-body.role-vt02.vt02-unified .staff-topbar{padding:10px 14px}.staff-body.role-vt02.vt02-unified #reception-clock{font-size:10px}}

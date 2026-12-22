@@ -1,0 +1,11 @@
+{
+  "backendBranch": "BE/minhforFE",
+  "commit": "5874f0052fdb682acfcf6c2fad1672c98ae4cbc7",
+  "protectedSourceFiles": 90,
+  "sourceDifferences": [],
+  "databaseException": "User explicitly approved isolated MySQL demo and sample data on 21/12/2026; no modifications to pre-existing database",
+  "demoPort": 64559,
+  "existingPort": 3307,
+  "gitHead": "acc30858afeb4c64d0457dd70137ee43ee288e88",
+  "commitPushMerge": "NONE"
+}

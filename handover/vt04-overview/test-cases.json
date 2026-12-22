@@ -1,0 +1,722 @@
+[
+  {
+    "id": "UI01",
+    "description": "Header đồng bộ VT02/VT03",
+    "status": "NOT_RUN",
+    "evidence": "No dedicated assertion or manual verification in this session"
+  },
+  {
+    "id": "UI02",
+    "description": "Sidebar đồng bộ VT02/VT03",
+    "status": "NOT_RUN",
+    "evidence": "No dedicated assertion or manual verification in this session"
+  },
+  {
+    "id": "UI03",
+    "description": "Sidebar thu gọn không làm vỡ layout",
+    "status": "PASS",
+    "evidence": "check.cjs / browser-results.json (presentation only)"
+  },
+  {
+    "id": "UI04",
+    "description": "Bố cục hai cột cân đối",
+    "status": "NOT_RUN",
+    "evidence": "No dedicated assertion or manual verification in this session"
+  },
+  {
+    "id": "UI05",
+    "description": "Hiển thị đủ bốn khu vực tại 1366 × 768",
+    "status": "PASS",
+    "evidence": "check.cjs / browser-results.json (presentation only)"
+  },
+  {
+    "id": "UI06",
+    "description": "Hiển thị đủ bốn khu vực tại 1440 × 900",
+    "status": "PASS",
+    "evidence": "check.cjs / browser-results.json (presentation only)"
+  },
+  {
+    "id": "UI07",
+    "description": "Hiển thị phù hợp tại 1920 × 1080",
+    "status": "PASS",
+    "evidence": "check.cjs / browser-results.json (presentation only)"
+  },
+  {
+    "id": "UI08",
+    "description": "Fallback phù hợp tại 1280 × 720",
+    "status": "NOT_RUN",
+    "evidence": "No dedicated assertion or manual verification in this session"
+  },
+  {
+    "id": "UI09",
+    "description": "Không mất chức năng khi zoom 125%",
+    "status": "NOT_RUN",
+    "evidence": "No dedicated assertion or manual verification in this session"
+  },
+  {
+    "id": "UI10",
+    "description": "Không mất chức năng khi zoom 150%",
+    "status": "NOT_RUN",
+    "evidence": "No dedicated assertion or manual verification in this session"
+  },
+  {
+    "id": "UI11",
+    "description": "Không dùng overflow:hidden để cắt dữ liệu",
+    "status": "NOT_RUN",
+    "evidence": "No dedicated assertion or manual verification in this session"
+  },
+  {
+    "id": "UI12",
+    "description": "Không xuất hiện horizontal overflow ngoài dự kiến",
+    "status": "PASS",
+    "evidence": "check.cjs / browser-results.json (presentation only)"
+  },
+  {
+    "id": "UI13",
+    "description": "Không lạm dụng navy",
+    "status": "NOT_RUN",
+    "evidence": "No dedicated assertion or manual verification in this session"
+  },
+  {
+    "id": "UI14",
+    "description": "Font tiếng Việt không lỗi",
+    "status": "NOT_RUN",
+    "evidence": "No dedicated assertion or manual verification in this session"
+  },
+  {
+    "id": "UI15",
+    "description": "Icon không có màu nền",
+    "status": "NOT_RUN",
+    "evidence": "No dedicated assertion or manual verification in this session"
+  },
+  {
+    "id": "UI16",
+    "description": "Typography phân cấp rõ",
+    "status": "NOT_RUN",
+    "evidence": "No dedicated assertion or manual verification in this session"
+  },
+  {
+    "id": "UI17",
+    "description": "Side Chart không có thanh trang trí vô nghĩa",
+    "status": "NOT_RUN",
+    "evidence": "No dedicated assertion or manual verification in this session"
+  },
+  {
+    "id": "UI18",
+    "description": "Table không có cột thiếu hụt",
+    "status": "NOT_RUN",
+    "evidence": "No dedicated assertion or manual verification in this session"
+  },
+  {
+    "id": "UI19",
+    "description": "Table không có cột đề xuất số lượng nhập",
+    "status": "NOT_RUN",
+    "evidence": "No dedicated assertion or manual verification in this session"
+  },
+  {
+    "id": "UI20",
+    "description": "Các dòng bảng có khoảng cách đồng nhất",
+    "status": "NOT_RUN",
+    "evidence": "No dedicated assertion or manual verification in this session"
+  },
+  {
+    "id": "UI21",
+    "description": "Nút nhập kho disabled khi chưa chọn",
+    "status": "PASS",
+    "evidence": "check.cjs / browser-results.json (presentation only)"
+  },
+  {
+    "id": "UI22",
+    "description": "Nút nhập kho chuyển sang outline khi đã chọn",
+    "status": "PASS",
+    "evidence": "check.cjs / browser-results.json (presentation only)"
+  },
+  {
+    "id": "UI23",
+    "description": "Nút không gây layout shift",
+    "status": "NOT_RUN",
+    "evidence": "No dedicated assertion or manual verification in this session"
+  },
+  {
+    "id": "UI24",
+    "description": "Checkbox indeterminate hoạt động",
+    "status": "PASS",
+    "evidence": "check.cjs / browser-results.json (presentation only)"
+  },
+  {
+    "id": "UI25",
+    "description": "Chứng từ đúng phương án B",
+    "status": "NOT_RUN",
+    "evidence": "No dedicated assertion or manual verification in this session"
+  },
+  {
+    "id": "UI26",
+    "description": "Icon chứng từ nét mảnh",
+    "status": "NOT_RUN",
+    "evidence": "No dedicated assertion or manual verification in this session"
+  },
+  {
+    "id": "UI27",
+    "description": "Tên nhóm nổi bật hơn mã phiếu",
+    "status": "NOT_RUN",
+    "evidence": "No dedicated assertion or manual verification in this session"
+  },
+  {
+    "id": "UI28",
+    "description": "Số lượng phiếu không bị phóng đại",
+    "status": "NOT_RUN",
+    "evidence": "No dedicated assertion or manual verification in this session"
+  },
+  {
+    "id": "UI29",
+    "description": "Đường dọc chỉ nằm trong phạm vi nhóm",
+    "status": "NOT_RUN",
+    "evidence": "No dedicated assertion or manual verification in this session"
+  },
+  {
+    "id": "UI30",
+    "description": "Không có đường kẻ ngang dư thừa giữa các phiếu",
+    "status": "NOT_RUN",
+    "evidence": "No dedicated assertion or manual verification in this session"
+  },
+  {
+    "id": "UI31",
+    "description": "Khoảng cách mã phiếu và nội dung phụ nhất quán",
+    "status": "NOT_RUN",
+    "evidence": "No dedicated assertion or manual verification in this session"
+  },
+  {
+    "id": "UI32",
+    "description": "Khoảng cách giữa hai nhóm cân đối",
+    "status": "NOT_RUN",
+    "evidence": "No dedicated assertion or manual verification in this session"
+  },
+  {
+    "id": "UI33",
+    "description": "Timeline có thời gian bên trái",
+    "status": "NOT_RUN",
+    "evidence": "No dedicated assertion or manual verification in this session"
+  },
+  {
+    "id": "UI34",
+    "description": "Không có khoảng trắng dư thừa bất hợp lý",
+    "status": "NOT_RUN",
+    "evidence": "No dedicated assertion or manual verification in this session"
+  },
+  {
+    "id": "UI35",
+    "description": "Hover không thay đổi font-weight",
+    "status": "NOT_RUN",
+    "evidence": "No dedicated assertion or manual verification in this session"
+  },
+  {
+    "id": "UI36",
+    "description": "Hover không scale icon",
+    "status": "NOT_RUN",
+    "evidence": "No dedicated assertion or manual verification in this session"
+  },
+  {
+    "id": "UI37",
+    "description": "Selected state đồng nhất",
+    "status": "NOT_RUN",
+    "evidence": "No dedicated assertion or manual verification in this session"
+  },
+  {
+    "id": "UI38",
+    "description": "Panel không làm co dashboard",
+    "status": "NOT_RUN",
+    "evidence": "No dedicated assertion or manual verification in this session"
+  },
+  {
+    "id": "UI39",
+    "description": "Panel cuộn độc lập",
+    "status": "NOT_RUN",
+    "evidence": "No dedicated assertion or manual verification in this session"
+  },
+  {
+    "id": "UI40",
+    "description": "Nhấn lại cùng đối tượng đóng panel",
+    "status": "PASS",
+    "evidence": "check.cjs / browser-results.json (presentation only)"
+  },
+  {
+    "id": "UI41",
+    "description": "Escape đóng panel",
+    "status": "PASS",
+    "evidence": "check.cjs / browser-results.json (presentation only)"
+  },
+  {
+    "id": "UI42",
+    "description": "Focus-visible hoạt động",
+    "status": "NOT_RUN",
+    "evidence": "No dedicated assertion or manual verification in this session"
+  },
+  {
+    "id": "UI43",
+    "description": "Reduced motion được hỗ trợ",
+    "status": "NOT_RUN",
+    "evidence": "No dedicated assertion or manual verification in this session"
+  },
+  {
+    "id": "UI44",
+    "description": "Tên sản phẩm dài không làm vỡ layout",
+    "status": "NOT_RUN",
+    "evidence": "No dedicated assertion or manual verification in this session"
+  },
+  {
+    "id": "UI45",
+    "description": "Tên nhà cung cấp dài không đè số liệu",
+    "status": "NOT_RUN",
+    "evidence": "No dedicated assertion or manual verification in this session"
+  },
+  {
+    "id": "UI46",
+    "description": "Empty state không tạo khoảng trắng lớn",
+    "status": "NOT_RUN",
+    "evidence": "No dedicated assertion or manual verification in this session"
+  },
+  {
+    "id": "UI47",
+    "description": "Loading state không giả lập số 0",
+    "status": "NOT_RUN",
+    "evidence": "No dedicated assertion or manual verification in this session"
+  },
+  {
+    "id": "UI48",
+    "description": "Error state không làm mất shell",
+    "status": "NOT_RUN",
+    "evidence": "No dedicated assertion or manual verification in this session"
+  },
+  {
+    "id": "BUS01",
+    "description": "Tổng SKU không đếm trùng",
+    "status": "BLOCKED",
+    "evidence": "Missing approved branch-scoped API/contract"
+  },
+  {
+    "id": "BUS02",
+    "description": "Tổng bốn nhóm bằng tổng SKU hợp lệ",
+    "status": "BLOCKED",
+    "evidence": "Missing approved branch-scoped API/contract"
+  },
+  {
+    "id": "BUS03",
+    "description": "Tồn thực tế bằng 0 thuộc nhóm hết hàng",
+    "status": "BLOCKED",
+    "evidence": "Missing approved branch-scoped API/contract"
+  },
+  {
+    "id": "BUS04",
+    "description": "Tồn thực tế dương, khả dụng bằng 0 thuộc nhóm hết khả dụng",
+    "status": "BLOCKED",
+    "evidence": "Missing approved branch-scoped API/contract"
+  },
+  {
+    "id": "BUS05",
+    "description": "Khả dụng bằng tối thiểu thuộc nhóm cảnh báo",
+    "status": "BLOCKED",
+    "evidence": "Missing approved branch-scoped API/contract"
+  },
+  {
+    "id": "BUS06",
+    "description": "Khả dụng dưới tối thiểu thuộc nhóm cảnh báo",
+    "status": "BLOCKED",
+    "evidence": "Missing approved branch-scoped API/contract"
+  },
+  {
+    "id": "BUS07",
+    "description": "Khả dụng trên tối thiểu thuộc nhóm bình thường",
+    "status": "BLOCKED",
+    "evidence": "Missing approved branch-scoped API/contract"
+  },
+  {
+    "id": "BUS08",
+    "description": "Không đếm một SKU vào nhiều nhóm",
+    "status": "BLOCKED",
+    "evidence": "Missing approved branch-scoped API/contract"
+  },
+  {
+    "id": "BUS09",
+    "description": "Không tự sửa dữ liệu tồn kho bất thường",
+    "status": "BLOCKED",
+    "evidence": "Missing approved branch-scoped API/contract"
+  },
+  {
+    "id": "BUS10",
+    "description": "Side Chart sử dụng cùng mẫu số",
+    "status": "BLOCKED",
+    "evidence": "Missing approved branch-scoped API/contract"
+  },
+  {
+    "id": "BUS11",
+    "description": "Tooltip số lượng và tỷ lệ chính xác",
+    "status": "BLOCKED",
+    "evidence": "Missing approved branch-scoped API/contract"
+  },
+  {
+    "id": "BUS12",
+    "description": "Danh sách cảnh báo thống nhất với backend",
+    "status": "BLOCKED",
+    "evidence": "Missing approved branch-scoped API/contract"
+  },
+  {
+    "id": "BUS13",
+    "description": "Thứ tự ưu tiên cảnh báo đúng",
+    "status": "BLOCKED",
+    "evidence": "Missing approved branch-scoped API/contract"
+  },
+  {
+    "id": "BUS14",
+    "description": "Preview không làm sai tổng số SKU",
+    "status": "BLOCKED",
+    "evidence": "Missing approved branch-scoped API/contract"
+  },
+  {
+    "id": "BUS15",
+    "description": "Chọn từng SKU chính xác",
+    "status": "PASS",
+    "evidence": "check.cjs / browser-results.json (presentation only)"
+  },
+  {
+    "id": "BUS16",
+    "description": "Chọn tất cả chỉ áp dụng phạm vi đang hiển thị",
+    "status": "PASS",
+    "evidence": "check.cjs / browser-results.json (presentation only)"
+  },
+  {
+    "id": "BUS17",
+    "description": "Bỏ chọn tất cả hoạt động",
+    "status": "PASS",
+    "evidence": "check.cjs / browser-results.json (presentation only)"
+  },
+  {
+    "id": "BUS18",
+    "description": "Checkbox không mở panel",
+    "status": "PASS",
+    "evidence": "check.cjs / browser-results.json (presentation only)"
+  },
+  {
+    "id": "BUS19",
+    "description": "Mở panel không làm mất lựa chọn",
+    "status": "PASS",
+    "evidence": "check.cjs / browser-results.json (presentation only)"
+  },
+  {
+    "id": "BUS20",
+    "description": "Context nhập kho chứa đúng SKU đã chọn",
+    "status": "BLOCKED",
+    "evidence": "Missing approved branch-scoped API/contract"
+  },
+  {
+    "id": "BUS21",
+    "description": "Không tự tạo phiếu nhập khi chọn SKU",
+    "status": "BLOCKED",
+    "evidence": "Missing approved branch-scoped API/contract"
+  },
+  {
+    "id": "BUS22",
+    "description": "Không tự cập nhật tồn kho",
+    "status": "BLOCKED",
+    "evidence": "Missing approved branch-scoped API/contract"
+  },
+  {
+    "id": "BUS23",
+    "description": "Không tự quyết định số lượng nhập",
+    "status": "BLOCKED",
+    "evidence": "Missing approved branch-scoped API/contract"
+  },
+  {
+    "id": "BUS24",
+    "description": "Số phiếu nhập chờ duyệt chính xác",
+    "status": "BLOCKED",
+    "evidence": "Missing approved branch-scoped API/contract"
+  },
+  {
+    "id": "BUS25",
+    "description": "Số phiếu kiểm kê cần theo dõi chính xác",
+    "status": "BLOCKED",
+    "evidence": "Missing approved branch-scoped API/contract"
+  },
+  {
+    "id": "BUS26",
+    "description": "Số mặt hàng trên chứng từ chính xác",
+    "status": "BLOCKED",
+    "evidence": "Missing approved branch-scoped API/contract"
+  },
+  {
+    "id": "BUS27",
+    "description": "Số mặt hàng chênh lệch chính xác",
+    "status": "BLOCKED",
+    "evidence": "Missing approved branch-scoped API/contract"
+  },
+  {
+    "id": "BUS28",
+    "description": "Preview chứng từ không làm sai tổng số phiếu",
+    "status": "BLOCKED",
+    "evidence": "Missing approved branch-scoped API/contract"
+  },
+  {
+    "id": "BUS29",
+    "description": "Phiếu đã duyệt không bị tính vào chờ duyệt",
+    "status": "BLOCKED",
+    "evidence": "Missing approved branch-scoped API/contract"
+  },
+  {
+    "id": "BUS30",
+    "description": "Không tự tạo trạng thái kiểm kê",
+    "status": "BLOCKED",
+    "evidence": "Missing approved branch-scoped API/contract"
+  },
+  {
+    "id": "BUS31",
+    "description": "Hoạt động sắp xếp mới nhất trước",
+    "status": "BLOCKED",
+    "evidence": "Missing approved branch-scoped API/contract"
+  },
+  {
+    "id": "BUS32",
+    "description": "Hoạt động không bị trùng",
+    "status": "BLOCKED",
+    "evidence": "Missing approved branch-scoped API/contract"
+  },
+  {
+    "id": "BUS33",
+    "description": "Timestamp lấy từ nguồn dữ liệu thật",
+    "status": "BLOCKED",
+    "evidence": "Missing approved branch-scoped API/contract"
+  },
+  {
+    "id": "BUS34",
+    "description": "Không biến lịch sử thành tồn kho hiện tại",
+    "status": "BLOCKED",
+    "evidence": "Missing approved branch-scoped API/contract"
+  },
+  {
+    "id": "BUS35",
+    "description": "Điều hướng biểu đồ giữ đúng bộ lọc nếu được hỗ trợ",
+    "status": "BLOCKED",
+    "evidence": "Missing approved branch-scoped API/contract"
+  },
+  {
+    "id": "BUS36",
+    "description": "Điều hướng chứng từ đúng loại",
+    "status": "BLOCKED",
+    "evidence": "Missing approved branch-scoped API/contract"
+  },
+  {
+    "id": "BUS37",
+    "description": "Dữ liệu rỗng được xử lý đúng",
+    "status": "BLOCKED",
+    "evidence": "Missing approved branch-scoped API/contract"
+  },
+  {
+    "id": "BUS38",
+    "description": "API lỗi không bị hiểu thành hết hàng",
+    "status": "BLOCKED",
+    "evidence": "Missing approved branch-scoped API/contract"
+  },
+  {
+    "id": "BUS39",
+    "description": "Không có dữ liệu demo hardcode trong production",
+    "status": "BLOCKED",
+    "evidence": "Missing approved branch-scoped API/contract"
+  },
+  {
+    "id": "BUS40",
+    "description": "Không phát sinh thay đổi database ngoài phạm vi",
+    "status": "BLOCKED",
+    "evidence": "Missing approved branch-scoped API/contract"
+  },
+  {
+    "id": "SEC01",
+    "description": "VT04 truy cập đúng chi nhánh",
+    "status": "BLOCKED",
+    "evidence": "Missing approved branch-scoped API/contract"
+  },
+  {
+    "id": "SEC02",
+    "description": "Không xem tổng tồn chi nhánh khác",
+    "status": "BLOCKED",
+    "evidence": "Missing approved branch-scoped API/contract"
+  },
+  {
+    "id": "SEC03",
+    "description": "Không xem chứng từ chi nhánh khác",
+    "status": "BLOCKED",
+    "evidence": "Missing approved branch-scoped API/contract"
+  },
+  {
+    "id": "SEC04",
+    "description": "Không xem hoạt động chi nhánh khác",
+    "status": "BLOCKED",
+    "evidence": "Missing approved branch-scoped API/contract"
+  },
+  {
+    "id": "SEC05",
+    "description": "Chống IDOR tại panel tồn kho",
+    "status": "BLOCKED",
+    "evidence": "Missing approved branch-scoped API/contract"
+  },
+  {
+    "id": "SEC06",
+    "description": "Chống IDOR tại panel phiếu nhập",
+    "status": "BLOCKED",
+    "evidence": "Missing approved branch-scoped API/contract"
+  },
+  {
+    "id": "SEC07",
+    "description": "Chống IDOR tại panel kiểm kê",
+    "status": "BLOCKED",
+    "evidence": "Missing approved branch-scoped API/contract"
+  },
+  {
+    "id": "SEC08",
+    "description": "Chống IDOR tại panel hoạt động",
+    "status": "BLOCKED",
+    "evidence": "Missing approved branch-scoped API/contract"
+  },
+  {
+    "id": "SEC09",
+    "description": "Không tin Ma_CN từ frontend",
+    "status": "BLOCKED",
+    "evidence": "Missing approved branch-scoped API/contract"
+  },
+  {
+    "id": "SEC10",
+    "description": "Không cho VT04 duyệt phiếu trái quyền",
+    "status": "BLOCKED",
+    "evidence": "Missing approved branch-scoped API/contract"
+  },
+  {
+    "id": "SEC11",
+    "description": "Không cho VT04 điều chỉnh tồn trái quyền",
+    "status": "BLOCKED",
+    "evidence": "Missing approved branch-scoped API/contract"
+  },
+  {
+    "id": "SEC12",
+    "description": "Không cho VT04 sửa nhà cung cấp trái quyền",
+    "status": "BLOCKED",
+    "evidence": "Missing approved branch-scoped API/contract"
+  },
+  {
+    "id": "SEC13",
+    "description": "Không cho VT04 tự quyết định giá mua",
+    "status": "BLOCKED",
+    "evidence": "Missing approved branch-scoped API/contract"
+  },
+  {
+    "id": "SEC14",
+    "description": "Escape nội dung sản phẩm và chứng từ",
+    "status": "BLOCKED",
+    "evidence": "Missing approved branch-scoped API/contract"
+  },
+  {
+    "id": "SEC15",
+    "description": "Session hết hạn được xử lý đúng",
+    "status": "BLOCKED",
+    "evidence": "Missing approved branch-scoped API/contract"
+  },
+  {
+    "id": "SEC16",
+    "description": "Không lộ lỗi SQL hoặc thông tin nội bộ",
+    "status": "BLOCKED",
+    "evidence": "Missing approved branch-scoped API/contract"
+  },
+  {
+    "id": "REG01",
+    "description": "Tổng quan VT02 không thay đổi ngoài phạm vi",
+    "status": "NOT_RUN",
+    "evidence": "No dedicated assertion or manual verification in this session"
+  },
+  {
+    "id": "REG02",
+    "description": "Lịch hẹn VT02 không bị ảnh hưởng",
+    "status": "NOT_RUN",
+    "evidence": "No dedicated assertion or manual verification in this session"
+  },
+  {
+    "id": "REG03",
+    "description": "Theo dõi phòng VT02 không bị ảnh hưởng",
+    "status": "NOT_RUN",
+    "evidence": "No dedicated assertion or manual verification in this session"
+  },
+  {
+    "id": "REG04",
+    "description": "Phân công VT02 không bị ảnh hưởng",
+    "status": "NOT_RUN",
+    "evidence": "No dedicated assertion or manual verification in this session"
+  },
+  {
+    "id": "REG05",
+    "description": "Thanh toán VT02 không bị ảnh hưởng",
+    "status": "NOT_RUN",
+    "evidence": "No dedicated assertion or manual verification in this session"
+  },
+  {
+    "id": "REG06",
+    "description": "Đơn hàng VT02 không bị ảnh hưởng",
+    "status": "NOT_RUN",
+    "evidence": "No dedicated assertion or manual verification in this session"
+  },
+  {
+    "id": "REG07",
+    "description": "Khách hàng VT02 không bị ảnh hưởng",
+    "status": "NOT_RUN",
+    "evidence": "No dedicated assertion or manual verification in this session"
+  },
+  {
+    "id": "REG08",
+    "description": "Lịch làm việc VT03 không bị ảnh hưởng",
+    "status": "NOT_RUN",
+    "evidence": "No dedicated assertion or manual verification in this session"
+  },
+  {
+    "id": "REG09",
+    "description": "Chăm sóc lưu trú VT03 không bị ảnh hưởng",
+    "status": "NOT_RUN",
+    "evidence": "No dedicated assertion or manual verification in this session"
+  },
+  {
+    "id": "REG10",
+    "description": "Tab Tồn kho VT04 không bị thiết kế lại",
+    "status": "NOT_RUN",
+    "evidence": "No dedicated assertion or manual verification in this session"
+  },
+  {
+    "id": "REG11",
+    "description": "Tab Nhập kho VT04 không bị thiết kế lại",
+    "status": "NOT_RUN",
+    "evidence": "No dedicated assertion or manual verification in this session"
+  },
+  {
+    "id": "REG12",
+    "description": "Tab Kiểm kê VT04 không bị thiết kế lại",
+    "status": "NOT_RUN",
+    "evidence": "No dedicated assertion or manual verification in this session"
+  },
+  {
+    "id": "REG13",
+    "description": "Tab Biến động kho VT04 không bị thiết kế lại",
+    "status": "NOT_RUN",
+    "evidence": "No dedicated assertion or manual verification in this session"
+  },
+  {
+    "id": "REG14",
+    "description": "API contract cũ không bị phá vỡ",
+    "status": "NOT_RUN",
+    "evidence": "No dedicated assertion or manual verification in this session"
+  },
+  {
+    "id": "REG15",
+    "description": "Database schema không thay đổi",
+    "status": "NOT_RUN",
+    "evidence": "No dedicated assertion or manual verification in this session"
+  },
+  {
+    "id": "REG16",
+    "description": "Không làm mất thay đổi của thành viên khác",
+    "status": "NOT_RUN",
+    "evidence": "No dedicated assertion or manual verification in this session"
+  }
+]

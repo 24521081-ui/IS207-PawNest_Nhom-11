@@ -1,0 +1,390 @@
+{
+  "environment": "PHP development preview; Edge headless; isolated presentation fixture; no live booking API",
+  "results": [
+    {
+      "name": "Route mounts correct title",
+      "status": "PASS"
+    },
+    {
+      "name": "Active booking menu",
+      "status": "PASS"
+    },
+    {
+      "name": "Default today",
+      "status": "PASS"
+    },
+    {
+      "name": "Four KPI in order",
+      "status": "PASS"
+    },
+    {
+      "name": "Runtime unknown not zero",
+      "status": "PASS"
+    },
+    {
+      "name": "Runtime no fixture rows",
+      "status": "PASS"
+    },
+    {
+      "name": "No legacy business scripts",
+      "status": "PASS"
+    },
+    {
+      "name": "Seven columns",
+      "status": "PASS"
+    },
+    {
+      "name": "Summary consistent total",
+      "status": "PASS"
+    },
+    {
+      "name": "Pet visit total",
+      "status": "PASS"
+    },
+    {
+      "name": "Completed numerator",
+      "status": "PASS"
+    },
+    {
+      "name": "Service counts",
+      "status": "PASS"
+    },
+    {
+      "name": "Default alert priority",
+      "status": "PASS"
+    },
+    {
+      "name": "One indicator",
+      "status": "PASS"
+    },
+    {
+      "name": "Three micro charts",
+      "status": "PASS"
+    },
+    {
+      "name": "Micro bars no labels",
+      "status": "PASS"
+    },
+    {
+      "name": "Keyboard micro tooltip",
+      "status": "PASS"
+    },
+    {
+      "name": "Tooltip has exact groups",
+      "status": "PASS"
+    },
+    {
+      "name": "Tooltip Escape",
+      "status": "PASS"
+    },
+    {
+      "name": "Grooming filters rows",
+      "status": "PASS"
+    },
+    {
+      "name": "Indicator aligned",
+      "status": "PASS"
+    },
+    {
+      "name": "Vietnamese search",
+      "status": "PASS"
+    },
+    {
+      "name": "Local filters keep overview counts",
+      "status": "PASS"
+    },
+    {
+      "name": "Attention resets conflicting search",
+      "status": "PASS"
+    },
+    {
+      "name": "Attention resets service tab",
+      "status": "PASS"
+    },
+    {
+      "name": "Attention matches summary",
+      "status": "PASS"
+    },
+    {
+      "name": "Attention sorted oldest",
+      "status": "PASS"
+    },
+    {
+      "name": "Attention toggle restores list",
+      "status": "PASS"
+    },
+    {
+      "name": "Attention chip clears filter",
+      "status": "PASS"
+    },
+    {
+      "name": "Service selection clears KPI mode",
+      "status": "PASS"
+    },
+    {
+      "name": "Service keeps compatible manual warning",
+      "status": "PASS"
+    },
+    {
+      "name": "Combined exact count",
+      "status": "PASS"
+    },
+    {
+      "name": "Handover warning filter",
+      "status": "PASS"
+    },
+    {
+      "name": "Status filter",
+      "status": "PASS"
+    },
+    {
+      "name": "Sort code ascending",
+      "status": "PASS"
+    },
+    {
+      "name": "Sort dropdown synchronized",
+      "status": "PASS"
+    },
+    {
+      "name": "Code desc first",
+      "status": "PASS"
+    },
+    {
+      "name": "Pagination changes row set",
+      "status": "PASS"
+    },
+    {
+      "name": "Search across pages",
+      "status": "PASS"
+    },
+    {
+      "name": "Correct row detail",
+      "status": "PASS"
+    },
+    {
+      "name": "Full phone in drawer",
+      "status": "PASS"
+    },
+    {
+      "name": "Missing actual not replaced with planned",
+      "status": "PASS"
+    },
+    {
+      "name": "No invented contact",
+      "status": "PASS"
+    },
+    {
+      "name": "Drawer does not shrink table",
+      "status": "PASS"
+    },
+    {
+      "name": "Same row toggles drawer",
+      "status": "PASS"
+    },
+    {
+      "name": "Different row updates detail",
+      "status": "PASS"
+    },
+    {
+      "name": "Escape restores row focus",
+      "status": "PASS"
+    },
+    {
+      "name": "Period updates all overview counts",
+      "status": "PASS"
+    },
+    {
+      "name": "No attention disables interaction",
+      "status": "PASS"
+    },
+    {
+      "name": "Multi-day intake includes date",
+      "status": "PASS"
+    },
+    {
+      "name": "Empty separate from failure",
+      "status": "PASS"
+    },
+    {
+      "name": "Zero chart neutral",
+      "status": "PASS"
+    },
+    {
+      "name": "Custom date changes scope",
+      "status": "PASS"
+    },
+    {
+      "name": "Search empty message",
+      "status": "PASS"
+    },
+    {
+      "name": "Indicator after collapse",
+      "status": "PASS"
+    },
+    {
+      "name": "No document overflow 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "Footer visible 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "No document overflow 1366",
+      "status": "PASS"
+    },
+    {
+      "name": "Footer visible 1366",
+      "status": "PASS"
+    },
+    {
+      "name": "No document overflow 1440",
+      "status": "PASS"
+    },
+    {
+      "name": "Footer visible 1440",
+      "status": "PASS"
+    },
+    {
+      "name": "No document overflow 1920",
+      "status": "PASS"
+    },
+    {
+      "name": "Footer visible 1920",
+      "status": "PASS"
+    },
+    {
+      "name": "No document overflow 1024",
+      "status": "PASS"
+    },
+    {
+      "name": "Footer visible 1024",
+      "status": "PASS"
+    },
+    {
+      "name": "No document overflow 853",
+      "status": "PASS"
+    },
+    {
+      "name": "Footer visible 853",
+      "status": "PASS"
+    },
+    {
+      "name": "No document overflow 390",
+      "status": "PASS"
+    },
+    {
+      "name": "Footer visible 390",
+      "status": "PASS"
+    },
+    {
+      "name": "Old response rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "Current response accepted",
+      "status": "PASS"
+    },
+    {
+      "name": "Removed booking closes stale drawer",
+      "status": "PASS"
+    },
+    {
+      "name": "Detail error distinct",
+      "status": "PASS"
+    },
+    {
+      "name": "Escaped customer content",
+      "status": "PASS"
+    },
+    {
+      "name": "State loading",
+      "status": "PASS"
+    },
+    {
+      "name": "No fake totals loading",
+      "status": "PASS"
+    },
+    {
+      "name": "State error",
+      "status": "PASS"
+    },
+    {
+      "name": "No fake totals error",
+      "status": "PASS"
+    },
+    {
+      "name": "State offline",
+      "status": "PASS"
+    },
+    {
+      "name": "No fake totals offline",
+      "status": "PASS"
+    },
+    {
+      "name": "State forbidden",
+      "status": "PASS"
+    },
+    {
+      "name": "No fake totals forbidden",
+      "status": "PASS"
+    },
+    {
+      "name": "State expired",
+      "status": "PASS"
+    },
+    {
+      "name": "No fake totals expired",
+      "status": "PASS"
+    },
+    {
+      "name": "State blocked",
+      "status": "PASS"
+    },
+    {
+      "name": "No fake totals blocked",
+      "status": "PASS"
+    },
+    {
+      "name": "Reduced motion disables indicator transition",
+      "status": "PASS"
+    },
+    {
+      "name": "Employee mount retained",
+      "status": "PASS"
+    },
+    {
+      "name": "Overview mount retained",
+      "status": "PASS"
+    },
+    {
+      "name": "No booking workspace on VT02",
+      "status": "PASS"
+    },
+    {
+      "name": "No booking workspace on VT03",
+      "status": "PASS"
+    },
+    {
+      "name": "No booking workspace on VT04",
+      "status": "PASS"
+    },
+    {
+      "name": "No booking workspace on VT06",
+      "status": "PASS"
+    },
+    {
+      "name": "No mutation requests",
+      "status": "PASS"
+    },
+    {
+      "name": "No fabricated booking endpoint",
+      "status": "PASS"
+    },
+    {
+      "name": "No JavaScript errors",
+      "status": "PASS"
+    }
+  ],
+  "errors": []
+}

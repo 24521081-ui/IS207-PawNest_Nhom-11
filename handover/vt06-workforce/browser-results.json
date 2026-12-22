@@ -1,0 +1,197 @@
+{
+  "engine": "Installed Chrome Chromium",
+  "fixtureNotLiveEvidence": true,
+  "results": [
+    {
+      "name": "Runtime two tabs, unknown values, no demo scripts or export",
+      "status": "PASSED"
+    },
+    {
+      "name": "Runtime preview no invented employee records or fake loading on search",
+      "status": "PASSED"
+    },
+    {
+      "name": "Anonymous route login redirect; previewRole cannot grant API access",
+      "status": "PASSED"
+    },
+    {
+      "name": "Fixture reconciles 60 employees / four branches / four roles",
+      "status": "PASSED"
+    },
+    {
+      "name": "Role dropdown coordinates donut/signatures/bars while KPI and table totals stay fixed",
+      "status": "PASSED"
+    },
+    {
+      "name": "Repeated role selection resets all coordinated views",
+      "status": "PASSED"
+    },
+    {
+      "name": "Keyboard donut; equal values have identical branch colors",
+      "status": "PASSED"
+    },
+    {
+      "name": "Rapid role changes end at current selection, no queued animations",
+      "status": "PASSED"
+    },
+    {
+      "name": "Glass focus links rows, fades other bars, shared body tooltip follows pointer",
+      "status": "PASSED",
+      "background": "rgba(255, 255, 255, 0.25)",
+      "blur": "blur(7px)",
+      "opacity": "1",
+      "parent": "BODY"
+    },
+    {
+      "name": "Pointer leave clears tooltip and linked highlight",
+      "status": "PASSED"
+    },
+    {
+      "name": "Row hover links branch bar",
+      "status": "PASSED"
+    },
+    {
+      "name": "Branch panel reuses loaded managers/counts without API",
+      "status": "PASSED",
+      "background": "rgba(255, 255, 255, 0.83)",
+      "blur": "blur(18px)"
+    },
+    {
+      "name": "Escape/focus restore and repeated branch toggle",
+      "status": "PASSED"
+    },
+    {
+      "name": "Numeric sort preserves total row and source chart order",
+      "status": "PASSED"
+    },
+    {
+      "name": "Branch panel switches to directory with clean filters/page and global KPI",
+      "status": "PASSED"
+    },
+    {
+      "name": "Accent-insensitive search on full directory; escaped identity",
+      "status": "PASSED"
+    },
+    {
+      "name": "Stale directory response cannot replace newer search",
+      "status": "PASSED"
+    },
+    {
+      "name": "Combined filters and server pagination",
+      "status": "PASSED"
+    },
+    {
+      "name": "Full contact wraps, employee profile cache prevents repeat API",
+      "status": "PASSED"
+    },
+    {
+      "name": "Employment status remains exact and list filters do not change global KPI",
+      "status": "PASSED"
+    },
+    {
+      "name": "Overview layout 1280x720",
+      "status": "PASSED",
+      "width": 1280,
+      "height": 720,
+      "scrollWidth": 1280,
+      "scrollHeight": 720
+    },
+    {
+      "name": "Overview layout 1366x768",
+      "status": "PASSED",
+      "width": 1366,
+      "height": 768,
+      "scrollWidth": 1366,
+      "scrollHeight": 768
+    },
+    {
+      "name": "Overview layout 1440x900",
+      "status": "PASSED",
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "scrollHeight": 900
+    },
+    {
+      "name": "Overview layout 1920x1080",
+      "status": "PASSED",
+      "width": 1920,
+      "height": 1080,
+      "scrollWidth": 1920,
+      "scrollHeight": 1080
+    },
+    {
+      "name": "Overview layout 390x844",
+      "status": "PASSED",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "scrollHeight": 1263
+    },
+    {
+      "name": "Overview layout 768x1024",
+      "status": "PASSED",
+      "width": 768,
+      "height": 1024,
+      "scrollWidth": 768,
+      "scrollHeight": 1024
+    },
+    {
+      "name": "Reduced motion updates without delayed counter",
+      "status": "PASSED"
+    },
+    {
+      "name": "Tab keyboard Home/End navigation",
+      "status": "PASSED"
+    },
+    {
+      "name": "Intensity extrema, Vietnamese fold and empty signature",
+      "status": "PASSED"
+    },
+    {
+      "name": "Tooltip flips at viewport right edge and stays within bounds",
+      "status": "PASSED"
+    },
+    {
+      "name": "Twelve branches use local chart scrolling and bounded structure pagination",
+      "status": "PASSED"
+    },
+    {
+      "name": "Zero workforce has no fabricated segments or invalid numbers",
+      "status": "PASSED"
+    },
+    {
+      "name": "Query failure stays distinct from zero; retry restores data",
+      "status": "PASSED"
+    },
+    {
+      "name": "Regression mount isolation VT02 le-tan-tong-quan",
+      "status": "PASSED"
+    },
+    {
+      "name": "Regression mount isolation VT03 care-assignments",
+      "status": "PASSED"
+    },
+    {
+      "name": "Regression mount isolation VT04 warehouse-dashboard",
+      "status": "PASSED"
+    },
+    {
+      "name": "Regression mount isolation VT05 branch-employees",
+      "status": "PASSED"
+    },
+    {
+      "name": "Regression mount isolation VT06 system-dashboard",
+      "status": "PASSED"
+    },
+    {
+      "name": "Regression mount isolation VT06 system-branches",
+      "status": "PASSED"
+    },
+    {
+      "name": "No browser console/resource or JavaScript errors",
+      "status": "PASSED"
+    }
+  ],
+  "errors": []
+}

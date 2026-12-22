@@ -1,0 +1,12 @@
+{
+  "baselineFiles": 330,
+  "changed": [
+    "app/Views/layouts/KhungVanHanh.php"
+  ],
+  "added": [
+    "app/Views/Components/MenuHopNhat.php",
+    "public/js/StaffShellIntegration.js",
+    "public/tainguyen/LegacyStaffShell.css"
+  ],
+  "backendAndCustomerUnchanged": true
+}

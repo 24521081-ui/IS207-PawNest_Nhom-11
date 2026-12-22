@@ -1,0 +1,74 @@
+[
+  {
+    "url": "don-hang.php?action=danh-sach",
+    "status": 200,
+    "success": true,
+    "message": "Đã tải danh sách đơn."
+  },
+  {
+    "url": "thu-cung.php?action=danh-sach",
+    "status": 200,
+    "success": true,
+    "message": "Đã tải danh sách thú cưng."
+  },
+  {
+    "url": "dich-vu-dat-lich.php?action=danh-sach&page_size=100",
+    "status": 200,
+    "success": true,
+    "message": "Đã cập nhật dữ liệu dịch vụ."
+  },
+  {
+    "url": "dich-vu-dat-lich.php?action=danh-sach&page_size=100",
+    "status": 200,
+    "success": true,
+    "message": "Đã cập nhật dữ liệu dịch vụ."
+  },
+  {
+    "url": "kho.php?phan_he=ton-kho&action=danh-sach",
+    "status": 200,
+    "success": true,
+    "message": "Đã xử lý yêu cầu."
+  },
+  {
+    "url": "bao-cao.php?action=tong-quan-chi-nhanh",
+    "status": 200,
+    "success": true,
+    "message": "Đã tải số liệu bán hàng và kho."
+  },
+  {
+    "url": "bao-cao.php?action=tong-quan-he-thong",
+    "status": 200,
+    "success": true,
+    "message": "Đã tải số liệu bán hàng và kho."
+  },
+  {
+    "url": "kho.php?phan_he=ton-kho&action=danh-sach",
+    "status": 200,
+    "success": true,
+    "message": "Đã xử lý yêu cầu."
+  },
+  {
+    "url": "kho.php?phan_he=nhap-kho&action=tao",
+    "status": 201,
+    "success": true,
+    "message": "Đã xử lý yêu cầu."
+  },
+  {
+    "url": "kho.php?phan_he=nhap-kho&action=chi-tiet&id=PNdemomxx1mfqr",
+    "status": 200,
+    "success": true,
+    "message": "Đã xử lý yêu cầu."
+  },
+  {
+    "url": "kho.php?phan_he=nhap-kho&action=duyet&id=PNdemomxx1mfqr",
+    "status": 200,
+    "success": true,
+    "message": "Đã xử lý yêu cầu."
+  },
+  {
+    "url": "kho.php?phan_he=ton-kho&action=danh-sach",
+    "status": 200,
+    "success": true,
+    "message": "Đã xử lý yêu cầu."
+  }
+]

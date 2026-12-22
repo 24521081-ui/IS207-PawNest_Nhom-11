@@ -1,0 +1,362 @@
+{
+  "environment": "Local PHP 8.2 development preview + Edge headless. Fixture UI only; live data/ACL/mutations BLOCKED.",
+  "results": [
+    {
+      "name": "Title and Hàng hóa active",
+      "status": "PASS"
+    },
+    {
+      "name": "Runtime blocked no zero",
+      "status": "PASS"
+    },
+    {
+      "name": "No demo runtime scripts",
+      "status": "PASS"
+    },
+    {
+      "name": "Order KPI global",
+      "status": "PASS"
+    },
+    {
+      "name": "Branch-wide pending count",
+      "status": "PASS"
+    },
+    {
+      "name": "All three tabs visible",
+      "status": "PASS"
+    },
+    {
+      "name": "Newest first",
+      "status": "PASS"
+    },
+    {
+      "name": "Status text neutral black",
+      "status": "PASS"
+    },
+    {
+      "name": "No horizontal page overflow 1366",
+      "status": "PASS"
+    },
+    {
+      "name": "Footer visible 1366",
+      "status": "PASS"
+    },
+    {
+      "name": "No horizontal page overflow 1440",
+      "status": "PASS"
+    },
+    {
+      "name": "Footer visible 1440",
+      "status": "PASS"
+    },
+    {
+      "name": "No horizontal page overflow 390",
+      "status": "PASS"
+    },
+    {
+      "name": "Footer visible 390",
+      "status": "PASS"
+    },
+    {
+      "name": "Page size follows available height",
+      "status": "PASS"
+    },
+    {
+      "name": "Paging changes rows",
+      "status": "PASS"
+    },
+    {
+      "name": "Paging preserves KPI",
+      "status": "PASS"
+    },
+    {
+      "name": "Accent-insensitive order search",
+      "status": "PASS"
+    },
+    {
+      "name": "Order panel and full phone",
+      "status": "PASS"
+    },
+    {
+      "name": "Only recorded timeline",
+      "status": "PASS"
+    },
+    {
+      "name": "Order has no actions",
+      "status": "PASS"
+    },
+    {
+      "name": "Repeat row closes",
+      "status": "PASS"
+    },
+    {
+      "name": "Keyboard open/Escape focus",
+      "status": "PASS"
+    },
+    {
+      "name": "Filter draft not applied",
+      "status": "PASS"
+    },
+    {
+      "name": "Channel filter applied",
+      "status": "PASS"
+    },
+    {
+      "name": "Code sort ascending",
+      "status": "PASS"
+    },
+    {
+      "name": "Amount sort ascending",
+      "status": "PASS"
+    },
+    {
+      "name": "Processing KPI filters",
+      "status": "PASS"
+    },
+    {
+      "name": "Period changes global source",
+      "status": "PASS"
+    },
+    {
+      "name": "Stock KPI uses shared classification",
+      "status": "PASS"
+    },
+    {
+      "name": "No inventory period picker",
+      "status": "PASS"
+    },
+    {
+      "name": "Real updated timestamp",
+      "status": "PASS"
+    },
+    {
+      "name": "Replenish priority",
+      "status": "PASS"
+    },
+    {
+      "name": "Stock shortage from available/minimum",
+      "status": "PASS"
+    },
+    {
+      "name": "Multiple supplied suppliers",
+      "status": "PASS"
+    },
+    {
+      "name": "Contact per branch",
+      "status": "PASS"
+    },
+    {
+      "name": "No supplier editor",
+      "status": "PASS"
+    },
+    {
+      "name": "No fabricated supplier/contact",
+      "status": "PASS"
+    },
+    {
+      "name": "Watch KPI filter",
+      "status": "PASS"
+    },
+    {
+      "name": "Reset clears applied filters",
+      "status": "PASS"
+    },
+    {
+      "name": "Document KPI",
+      "status": "PASS"
+    },
+    {
+      "name": "Pending badge independent of period",
+      "status": "PASS"
+    },
+    {
+      "name": "Pending first",
+      "status": "PASS"
+    },
+    {
+      "name": "Internal receipt no fake supplier",
+      "status": "PASS"
+    },
+    {
+      "name": "Internal source preserved",
+      "status": "PASS"
+    },
+    {
+      "name": "Receipt supplier from document",
+      "status": "PASS"
+    },
+    {
+      "name": "Supplier contacts not repeated",
+      "status": "PASS"
+    },
+    {
+      "name": "Creator full contact",
+      "status": "PASS"
+    },
+    {
+      "name": "Exact decimal stocktake variance",
+      "status": "PASS"
+    },
+    {
+      "name": "Variance colors",
+      "status": "PASS"
+    },
+    {
+      "name": "Whitespace reason invalid",
+      "status": "PASS"
+    },
+    {
+      "name": "Nonblank reason accepted",
+      "status": "PASS"
+    },
+    {
+      "name": "Final reject blocked without endpoint",
+      "status": "PASS"
+    },
+    {
+      "name": "Escape backs out of review",
+      "status": "PASS"
+    },
+    {
+      "name": "Confirm approve blocked",
+      "status": "PASS"
+    },
+    {
+      "name": "No optimistic status change",
+      "status": "PASS"
+    },
+    {
+      "name": "Processed has no approval footer",
+      "status": "PASS"
+    },
+    {
+      "name": "Processing metadata shown",
+      "status": "PASS"
+    },
+    {
+      "name": "Rejection reason from source",
+      "status": "PASS"
+    },
+    {
+      "name": "Tab resets search and panel",
+      "status": "PASS"
+    },
+    {
+      "name": "No search results",
+      "status": "PASS"
+    },
+    {
+      "name": "Invalid stock not classified safe",
+      "status": "PASS"
+    },
+    {
+      "name": "Draft not pending mapping rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "Duplicate SKU rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "Cross-branch contact rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "Cross-branch row rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "No unconfirmed stock threshold",
+      "status": "PASS"
+    },
+    {
+      "name": "Source state loading",
+      "status": "PASS"
+    },
+    {
+      "name": "Source state blocked",
+      "status": "PASS"
+    },
+    {
+      "name": "Source state error",
+      "status": "PASS"
+    },
+    {
+      "name": "Source state offline",
+      "status": "PASS"
+    },
+    {
+      "name": "Source state forbidden",
+      "status": "PASS"
+    },
+    {
+      "name": "Source state expired",
+      "status": "PASS"
+    },
+    {
+      "name": "Source state incomplete",
+      "status": "PASS"
+    },
+    {
+      "name": "Confirmed empty distinct from error",
+      "status": "PASS"
+    },
+    {
+      "name": "Reuse 40 percent decimal boundary",
+      "status": "PASS"
+    },
+    {
+      "name": "No business storage write",
+      "status": "PASS"
+    },
+    {
+      "name": "No mutation requests",
+      "status": "PASS"
+    },
+    {
+      "name": "No JS errors",
+      "status": "PASS"
+    },
+    {
+      "name": "Regression branch-dashboard&view=inventory",
+      "status": "PASS"
+    },
+    {
+      "name": "Regression branch-approvals",
+      "status": "PASS"
+    },
+    {
+      "name": "Regression branch-dashboard",
+      "status": "PASS"
+    },
+    {
+      "name": "Regression branch-employees",
+      "status": "PASS"
+    },
+    {
+      "name": "Regression branch-bookings",
+      "status": "PASS"
+    },
+    {
+      "name": "Regression branch-rooms",
+      "status": "PASS"
+    },
+    {
+      "name": "Regression branch-dashboard&view=services",
+      "status": "PASS"
+    },
+    {
+      "name": "Regression warehouse-inventory",
+      "status": "PASS"
+    },
+    {
+      "name": "Regression le-tan-lich-dat&tab=rooms",
+      "status": "PASS"
+    },
+    {
+      "name": "Regression care-assignments",
+      "status": "PASS"
+    }
+  ],
+  "errors": []
+}

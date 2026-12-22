@@ -1,0 +1,119 @@
+{
+  "results": [
+    {
+      "name": "Runtime unknown KPI, no demo rooms, correct heading and active menu",
+      "status": "PASS"
+    },
+    {
+      "name": "18-room fixture: dynamic 15/2/1 KPI and closed default panel",
+      "status": "PASS"
+    },
+    {
+      "name": "Compact cards: species counts, next time, no customer/pet identity",
+      "status": "PASS"
+    },
+    {
+      "name": "Responsive 1920x1080: all rooms accessible, no document horizontal overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "Responsive 1440x900: all rooms accessible, no document horizontal overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "Responsive 1366x768: all rooms accessible, no document horizontal overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "Responsive 1280x720: all rooms accessible, no document horizontal overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "Responsive 1024x768: all rooms accessible, no document horizontal overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "Responsive 1093x614: all rooms accessible, no document horizontal overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "Responsive 911x512: all rooms accessible, no document horizontal overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "Responsive 390x844: all rooms accessible, no document horizontal overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "KPI toggle/popover synchronization, stable branch denominator",
+      "status": "PASS"
+    },
+    {
+      "name": "Ready rooms with/without next stay, three consistent links, contextual empty states, card width stable",
+      "status": "PASS"
+    },
+    {
+      "name": "Occupied dog, diary scoped by stay detail AND pet, mixed service booking, 60 completed stays scroll with fixed header",
+      "status": "PASS"
+    },
+    {
+      "name": "Multiple cats, empty diary, cleaning read only, Escape closes panel",
+      "status": "PASS"
+    },
+    {
+      "name": "Keyboard activation, Escape priority/focus return, update preserves room and subview",
+      "status": "PASS"
+    },
+    {
+      "name": "Missing resources remain unknown, never converted to empty",
+      "status": "PASS"
+    },
+    {
+      "name": "Invalid or mixed branch model fails closed without displaying records",
+      "status": "PASS"
+    },
+    {
+      "name": "Confirmed empty list differs from unavailable source",
+      "status": "PASS"
+    },
+    {
+      "name": "Shared header metrics match overview/assignment; calendar/services route regression",
+      "status": "PASS"
+    },
+    {
+      "name": "Loading, failure, unavailable and empty are distinct at list and subview level",
+      "status": "PASS"
+    },
+    {
+      "name": "Escapes source text and never maps maintenance/unknown to ready",
+      "status": "PASS"
+    },
+    {
+      "name": "Ambiguous bookings are not silently merged or chosen",
+      "status": "PASS"
+    },
+    {
+      "name": "Rapid room selection and same-card close retain correct context; no async source exists to certify response races",
+      "status": "PASS"
+    },
+    {
+      "name": "Runtime never falls back to browser business records",
+      "status": "PASS"
+    },
+    {
+      "name": "Shared sidebar collapse remains functional",
+      "status": "PASS"
+    },
+    {
+      "name": "No console errors or non-GET network requests",
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "requests": [],
+  "limitations": [
+    "CLI shell + UI fixtures only; no Auth/session or database connection",
+    "1093/911 widths simulate zoom geometry; actual browser zoom not certified"
+  ],
+  "logo": "<div class=\"staff-brand reception-brand\">\n    <span class=\"reception-brand-symbol\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><path d=\"M12 13c-3 0-6 3-6 5s3 3 6 1c3 2 6 1 6-1s-3-5-6-5Z M5 12c-3 0-3-5-1-5s3 5 1 5Z M9 8c-2 0-3-6-1-6s3 6 1 6Z M15 8c-2 0-1-6 1-6s1 6-1 6Z M19 12c-2 0-1-5 1-5s2 5-1 5Z\"></path></svg></span>\n    <span><strong>PawNest</strong><small>Thảo Điền</small></span>\n</div>"
+}

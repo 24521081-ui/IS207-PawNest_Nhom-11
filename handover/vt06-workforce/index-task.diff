@@ -1,0 +1,12 @@
+﻿diff --git a/handover/vt06-workforce/index-before.txt b/public/index.php
+index aacce2b..47044ac 100644
+--- a/handover/vt06-workforce/index-before.txt
++++ b/public/index.php
+@@ -350,6 +350,7 @@ $adminRouteConfig = [
+ 'branch-profile'=>['role'=>'VT05','page'=>'profile','ten'=>'Hồ sơ cá nhân','moTa'=>'Thông tin phiên đăng nhập.'],
+ 'branch-info'=>['role'=>'VT05','page'=>'branch-info','ten'=>'Thông tin chi nhánh','moTa'=>'Hồ sơ vận hành chi nhánh đang quản lý.'],
+ 'system-dashboard'=>['role'=>'VT06','page'=>'dashboard','ten'=>'Tổng quan hệ thống','moTa'=>'Tổng hợp hoạt động toàn hệ thống.'],
++'system-employees'=>['role'=>'VT06','page'=>'employees','ten'=>'Nhân sự','moTa'=>'Tra cứu nhân sự toàn hệ thống.'],
+ 'system-branches'=>['role'=>'VT06','page'=>'branches','ten'=>'Quản lý chi nhánh','moTa'=>'Theo dõi tình trạng hoạt động của từng chi nhánh.'],
+ 'system-customers'=>['role'=>'VT06','page'=>'customers','ten'=>'Quản lý khách hàng','moTa'=>'Tra cứu khách hàng và thú cưng theo chi nhánh.'],
+ 'system-products'=>['role'=>'VT06','page'=>'products','ten'=>'Quản lý sản phẩm','moTa'=>'Tra cứu sản phẩm theo mã, tên hoặc danh mục.'],

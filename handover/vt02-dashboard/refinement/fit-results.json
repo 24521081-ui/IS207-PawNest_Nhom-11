@@ -1,0 +1,98 @@
+﻿[
+    {
+        "width":  1920,
+        "height":  1080,
+        "scrollHeight":  1080,
+        "scrollWidth":  1920,
+        "noVerticalScroll":  true,
+        "noHorizontalScroll":  true,
+        "allSectionsVisible":  true,
+        "feedCount":  6,
+        "clipping":  false,
+        "lowest":  646
+    },
+    {
+        "width":  1440,
+        "height":  900,
+        "scrollHeight":  900,
+        "scrollWidth":  1440,
+        "noVerticalScroll":  true,
+        "noHorizontalScroll":  true,
+        "allSectionsVisible":  true,
+        "feedCount":  6,
+        "clipping":  false,
+        "lowest":  645.984375
+    },
+    {
+        "width":  1366,
+        "height":  768,
+        "scrollHeight":  768,
+        "scrollWidth":  1366,
+        "noVerticalScroll":  true,
+        "noHorizontalScroll":  true,
+        "allSectionsVisible":  true,
+        "feedCount":  6,
+        "clipping":  false,
+        "lowest":  645.578125
+    },
+    {
+        "width":  1280,
+        "height":  720,
+        "scrollHeight":  720,
+        "scrollWidth":  1280,
+        "noVerticalScroll":  true,
+        "noHorizontalScroll":  true,
+        "allSectionsVisible":  true,
+        "feedCount":  6,
+        "clipping":  false,
+        "lowest":  645.109375
+    },
+    {
+        "width":  1200,
+        "height":  680,
+        "scrollHeight":  680,
+        "scrollWidth":  1200,
+        "noVerticalScroll":  true,
+        "noHorizontalScroll":  true,
+        "allSectionsVisible":  true,
+        "feedCount":  6,
+        "clipping":  false,
+        "lowest":  643.65625
+    },
+    {
+        "width":  1024,
+        "height":  768,
+        "scrollHeight":  768,
+        "scrollWidth":  1024,
+        "noVerticalScroll":  true,
+        "noHorizontalScroll":  true,
+        "allSectionsVisible":  true,
+        "feedCount":  6,
+        "clipping":  false,
+        "lowest":  642.6875
+    },
+    {
+        "width":  960,
+        "height":  600,
+        "scrollHeight":  600,
+        "scrollWidth":  960,
+        "noVerticalScroll":  true,
+        "noHorizontalScroll":  true,
+        "allSectionsVisible":  true,
+        "feedCount":  6,
+        "clipping":  false,
+        "lowest":  534.328125
+    },
+    {
+        "width":  857,
+        "height":  495,
+        "scrollHeight":  512,
+        "scrollWidth":  842,
+        "noVerticalScroll":  false,
+        "noHorizontalScroll":  true,
+        "allSectionsVisible":  false,
+        "feedCount":  6,
+        "clipping":  false,
+        "lowest":  503.796875
+    }
+]

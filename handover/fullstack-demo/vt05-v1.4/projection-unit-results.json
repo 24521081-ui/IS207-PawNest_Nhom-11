@@ -1,0 +1,62 @@
+﻿[
+    {
+        "name": "Count valid completed order only, exclude cross-branch\/cancelled\/future cutoff",
+        "status": "PASS",
+        "scope": "PDO boundary test double, not live SQL"
+    },
+    {
+        "name": "Same cutoff comparison",
+        "status": "PASS",
+        "scope": "PDO boundary test double, not live SQL"
+    },
+    {
+        "name": "Room partition invariant",
+        "status": "PASS",
+        "scope": "PDO boundary test double, not live SQL"
+    },
+    {
+        "name": "One read-only snapshot committed",
+        "status": "PASS",
+        "scope": "PDO boundary test double, not live SQL"
+    },
+    {
+        "name": "No unbounded history sent to frontend",
+        "status": "PASS",
+        "scope": "PDO boundary test double, not live SQL"
+    },
+    {
+        "name": "No business mutations",
+        "status": "PASS",
+        "scope": "PDO boundary test double, not live SQL"
+    },
+    {
+        "name": "Reject unverified DB timezone",
+        "status": "PASS",
+        "scope": "PDO boundary test double, not live SQL"
+    },
+    {
+        "name": "Role boundary VT01",
+        "status": "PASS",
+        "scope": "PDO boundary test double, not live SQL"
+    },
+    {
+        "name": "Role boundary VT02",
+        "status": "PASS",
+        "scope": "PDO boundary test double, not live SQL"
+    },
+    {
+        "name": "Role boundary VT03",
+        "status": "PASS",
+        "scope": "PDO boundary test double, not live SQL"
+    },
+    {
+        "name": "Role boundary VT04",
+        "status": "PASS",
+        "scope": "PDO boundary test double, not live SQL"
+    },
+    {
+        "name": "Role boundary VT06",
+        "status": "PASS",
+        "scope": "PDO boundary test double, not live SQL"
+    }
+]

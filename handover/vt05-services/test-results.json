@@ -1,0 +1,366 @@
+{
+  "environment": "PHP 8.2.12 local development preview + Edge headless; fixtures only; live ACL/data BLOCKED",
+  "results": [
+    {
+      "name": "Existing route and title",
+      "status": "PASS"
+    },
+    {
+      "name": "Services menu active",
+      "status": "PASS"
+    },
+    {
+      "name": "No demo/CRUD scripts",
+      "status": "PASS"
+    },
+    {
+      "name": "Runtime has em dash, no fixture",
+      "status": "PASS"
+    },
+    {
+      "name": "Default month and Grooming",
+      "status": "PASS"
+    },
+    {
+      "name": "Active catalog KPI is 8 of 9",
+      "status": "PASS"
+    },
+    {
+      "name": "Usage KPI is 527",
+      "status": "PASS"
+    },
+    {
+      "name": "Growth KPI +12.6%",
+      "status": "PASS"
+    },
+    {
+      "name": "Two separators",
+      "status": "PASS"
+    },
+    {
+      "name": "Composition sums to total",
+      "status": "PASS"
+    },
+    {
+      "name": "Tabs show complete counts",
+      "status": "PASS"
+    },
+    {
+      "name": "No horizontal overflow 1366",
+      "status": "PASS"
+    },
+    {
+      "name": "Footer fits viewport 1366",
+      "status": "PASS"
+    },
+    {
+      "name": "No horizontal overflow 1440",
+      "status": "PASS"
+    },
+    {
+      "name": "Footer fits viewport 1440",
+      "status": "PASS"
+    },
+    {
+      "name": "No horizontal overflow 390",
+      "status": "PASS"
+    },
+    {
+      "name": "Footer fits viewport 390",
+      "status": "PASS"
+    },
+    {
+      "name": "Default usage descending",
+      "status": "PASS"
+    },
+    {
+      "name": "Whole row opens selected panel",
+      "status": "PASS"
+    },
+    {
+      "name": "Negative computed color",
+      "status": "PASS"
+    },
+    {
+      "name": "Two columns correct proportional heights",
+      "status": "PASS"
+    },
+    {
+      "name": "Column colors fixed",
+      "status": "PASS"
+    },
+    {
+      "name": "Switch selection",
+      "status": "PASS"
+    },
+    {
+      "name": "Positive computed color",
+      "status": "PASS"
+    },
+    {
+      "name": "Zero computed color",
+      "status": "PASS"
+    },
+    {
+      "name": "Zero growth text",
+      "status": "PASS"
+    },
+    {
+      "name": "Repeat row closes",
+      "status": "PASS"
+    },
+    {
+      "name": "Keyboard row opens",
+      "status": "PASS"
+    },
+    {
+      "name": "Escape returns focus",
+      "status": "PASS"
+    },
+    {
+      "name": "Accent-insensitive search",
+      "status": "PASS"
+    },
+    {
+      "name": "Scale stable after search",
+      "status": "PASS"
+    },
+    {
+      "name": "Combined search/filter empty",
+      "status": "PASS"
+    },
+    {
+      "name": "Status filter count",
+      "status": "PASS"
+    },
+    {
+      "name": "KPI and group count remain global",
+      "status": "PASS"
+    },
+    {
+      "name": "Sort code ascending",
+      "status": "PASS"
+    },
+    {
+      "name": "Sort code descending",
+      "status": "PASS"
+    },
+    {
+      "name": "Growth descending",
+      "status": "PASS"
+    },
+    {
+      "name": "Only active column has arrow",
+      "status": "PASS"
+    },
+    {
+      "name": "Usage ascending",
+      "status": "PASS"
+    },
+    {
+      "name": "Composition switches tab",
+      "status": "PASS"
+    },
+    {
+      "name": "Tab resets sort",
+      "status": "PASS"
+    },
+    {
+      "name": "Actual package price structure",
+      "status": "PASS"
+    },
+    {
+      "name": "Period retains tab and selection",
+      "status": "PASS"
+    },
+    {
+      "name": "Period updates KPI and panel",
+      "status": "PASS"
+    },
+    {
+      "name": "Previous zero gives em dash",
+      "status": "PASS"
+    },
+    {
+      "name": "Zero previous column at baseline",
+      "status": "PASS"
+    },
+    {
+      "name": "Week uses distinct supplied aggregate",
+      "status": "PASS"
+    },
+    {
+      "name": "Period preserves search/filter",
+      "status": "PASS"
+    },
+    {
+      "name": "Tab clears search/filter",
+      "status": "PASS"
+    },
+    {
+      "name": "Search closes excluded selection",
+      "status": "PASS"
+    },
+    {
+      "name": "Missing previous no fabricated columns",
+      "status": "PASS"
+    },
+    {
+      "name": "No price explicit",
+      "status": "PASS"
+    },
+    {
+      "name": "Zero usage rows retained",
+      "status": "PASS"
+    },
+    {
+      "name": "Zero bars empty",
+      "status": "PASS"
+    },
+    {
+      "name": "Zero total no fictitious stacked bar",
+      "status": "PASS"
+    },
+    {
+      "name": "Both zero columns are zero",
+      "status": "PASS"
+    },
+    {
+      "name": "Incompatible units not added",
+      "status": "PASS"
+    },
+    {
+      "name": "Separate group units visible",
+      "status": "PASS"
+    },
+    {
+      "name": "Undefined growth sorted last descending",
+      "status": "PASS"
+    },
+    {
+      "name": "Undefined growth sorted last ascending",
+      "status": "PASS"
+    },
+    {
+      "name": "Period error explicit with known catalog",
+      "status": "PASS"
+    },
+    {
+      "name": "Period error not zero",
+      "status": "PASS"
+    },
+    {
+      "name": "Source state loading",
+      "status": "PASS"
+    },
+    {
+      "name": "Source state blocked",
+      "status": "PASS"
+    },
+    {
+      "name": "Source state error",
+      "status": "PASS"
+    },
+    {
+      "name": "Source state forbidden",
+      "status": "PASS"
+    },
+    {
+      "name": "Source state expired",
+      "status": "PASS"
+    },
+    {
+      "name": "Source state offline",
+      "status": "PASS"
+    },
+    {
+      "name": "Source state incomplete",
+      "status": "PASS"
+    },
+    {
+      "name": "Duplicate catalog rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "Mixed branch rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "Whole wrong branch rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "Duplicate metric rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "Confirmed empty is zero",
+      "status": "PASS"
+    },
+    {
+      "name": "Names HTML escaped",
+      "status": "PASS"
+    },
+    {
+      "name": "Invalid group rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "Invalid count stays unknown",
+      "status": "PASS"
+    },
+    {
+      "name": "Malformed unit rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "Formula edge cases",
+      "status": "PASS"
+    },
+    {
+      "name": "No business storage writes",
+      "status": "PASS"
+    },
+    {
+      "name": "No mutation requests",
+      "status": "PASS"
+    },
+    {
+      "name": "No JavaScript errors",
+      "status": "PASS"
+    },
+    {
+      "name": "Regression route branch-dashboard",
+      "status": "PASS"
+    },
+    {
+      "name": "Regression route branch-employees",
+      "status": "PASS"
+    },
+    {
+      "name": "Regression route branch-bookings",
+      "status": "PASS"
+    },
+    {
+      "name": "Regression route branch-rooms",
+      "status": "PASS"
+    },
+    {
+      "name": "Regression route le-tan-lich-dat&tab=rooms",
+      "status": "PASS"
+    },
+    {
+      "name": "Regression route care-assignments",
+      "status": "PASS"
+    },
+    {
+      "name": "Regression route branch-dashboard&view=materials",
+      "status": "PASS"
+    },
+    {
+      "name": "Regression route dat-lich",
+      "status": "PASS"
+    }
+  ],
+  "errors": []
+}

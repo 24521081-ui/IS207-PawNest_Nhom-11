@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-22",
+  "syntaxChecked": {
+    ".php": 308,
+    ".js": 121
+  },
+  "syntaxFailures": [],
+  "credentialPatternHits": [],
+  "existingModifiedFilesPreserved": 24,
+  "existingSourceChangedDuringPublish": [],
+  "snapshotFiles": 318,
+  "snapshotHashMismatches": [],
+  "businessE2E": "NOT_RUN: publish only; no DB writes",
+  "excludedLocalFiles": 13,
+  "originalTrackedDiffCheck": "PASSED",
+  "stagedDiffCheck": "WHITESPACE_WARNINGS_PRESERVED: 10 existing/new source, artifact or license files"
+}

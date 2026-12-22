@@ -1,0 +1,48 @@
+{
+  "databaseUnchanged": true,
+  "head": "acc30858afeb4c64d0457dd70137ee43ee288e88",
+  "nonPayment": [
+    {
+      "mode": "calendar",
+      "status": "IDENTICAL (normalized whitespace)"
+    },
+    {
+      "mode": "overview",
+      "status": "IDENTICAL (normalized whitespace)"
+    },
+    {
+      "mode": "services",
+      "status": "IDENTICAL (normalized whitespace)"
+    },
+    {
+      "mode": "assignments",
+      "status": "IDENTICAL (normalized whitespace)"
+    },
+    {
+      "mode": "rooms",
+      "status": "IDENTICAL (normalized whitespace)"
+    },
+    {
+      "mode": "history",
+      "status": "IDENTICAL (normalized whitespace)"
+    }
+  ],
+  "lint": [
+    "app/Views/layouts/KhungVanHanh.php",
+    "app/Views/Components/MenuVanHanh.php",
+    "public/js/ReceptionShell.js",
+    "app/Views/VanHanh/ThanhToan/Workspace.php",
+    "public/js/ReceptionPayment.js"
+  ],
+  "files": [
+    "app/Views/layouts/KhungVanHanh.php",
+    "app/Views/Components/MenuVanHanh.php",
+    "public/js/ReceptionShell.js",
+    ".agents/skills/pawnest-fe/SKILL.md",
+    ".agents/skills/pawnest-integration/SKILL.md",
+    "app/Views/VanHanh/ThanhToan/Workspace.php",
+    "public/js/ReceptionPayment.js",
+    "public/tainguyen/ReceptionPayment.css",
+    "docs/integration/vt02-payment-learn.md"
+  ]
+}

@@ -1,0 +1,58 @@
+﻿{
+  "passed": 6,
+  "total": 6,
+  "bookings": 33,
+  "pets": 61,
+  "series": [
+    {
+      "from": "2026-12-20 15:16",
+      "to": "2026-12-20 17:16",
+      "receive": 6,
+      "handover": 3
+    },
+    {
+      "from": "2026-12-20 17:16",
+      "to": "2026-12-20 19:16",
+      "receive": 12,
+      "handover": 7
+    },
+    {
+      "from": "2026-12-20 19:16",
+      "to": "2026-12-20 21:16",
+      "receive": 4,
+      "handover": 10
+    },
+    {
+      "from": "2026-12-20 21:16",
+      "to": "2026-12-20 23:16",
+      "receive": 9,
+      "handover": 5
+    }
+  ],
+  "checks": [
+    {
+      "name": "Arrival series matches sample pet counts; cancelled/pending/outside window excluded",
+      "status": "PASS"
+    },
+    {
+      "name": "Departure series matches sample pet counts",
+      "status": "PASS"
+    },
+    {
+      "name": "All eight bars are visible with nonzero heights",
+      "status": "PASS"
+    },
+    {
+      "name": "Multiple pets per booking are included",
+      "status": "PASS"
+    },
+    {
+      "name": "Fixture did not change saved demo data",
+      "status": "PASS"
+    },
+    {
+      "name": "Dashboard has no rendering fallback",
+      "status": "PASS"
+    }
+  ]
+}

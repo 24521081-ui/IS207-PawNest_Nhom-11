@@ -1,0 +1,70 @@
+﻿[
+    {
+        "name": "MTD begins at local midnight",
+        "status": "PASS"
+    },
+    {
+        "name": "MTD cutoff preserves microseconds",
+        "status": "PASS"
+    },
+    {
+        "name": "Short comparison month clamps day and preserves clock",
+        "status": "PASS"
+    },
+    {
+        "name": "Leap year February",
+        "status": "PASS"
+    },
+    {
+        "name": "Previous full month across year",
+        "status": "PASS"
+    },
+    {
+        "name": "Full comparison month",
+        "status": "PASS"
+    },
+    {
+        "name": "Today same cutoff yesterday",
+        "status": "PASS"
+    },
+    {
+        "name": "Last seven inclusive calendar days",
+        "status": "PASS"
+    },
+    {
+        "name": "Previous seven same cutoff",
+        "status": "PASS"
+    },
+    {
+        "name": "Reject invalid enum",
+        "status": "PASS"
+    },
+    {
+        "name": "Growth positive",
+        "status": "PASS"
+    },
+    {
+        "name": "Growth negative",
+        "status": "PASS"
+    },
+    {
+        "name": "Growth neutral",
+        "status": "PASS"
+    },
+    {
+        "name": "Zero previous unavailable",
+        "status": "PASS"
+    },
+    {
+        "name": "Negative previous unavailable",
+        "status": "PASS"
+    },
+    {
+        "name": "Missing comparison unavailable",
+        "status": "PASS"
+    },
+    {
+        "name": "Missing current unavailable",
+        "status": "PASS"
+    }
+]

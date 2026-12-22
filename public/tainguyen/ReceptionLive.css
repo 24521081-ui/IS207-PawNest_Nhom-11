@@ -1,0 +1,10 @@
+.reception-live-status { display:flex; align-items:center; justify-content:space-between; gap:12px; font-size:12px; color:#525252; padding:8px 0; }
+.reception-live-status[hidden] { display:none; }
+.reception-live-status :is(button,a),.calendar-live-link { font:inherit; border:1px solid #D6DCE1; border-radius:4px; background:#fff; padding:6px 10px; color:#003459; text-decoration:none; }
+.calendar-panel footer { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+.reception-overview .reception-dashboard .reception-serving-legend { margin-top:12px; }
+.reception-overview .reception-dashboard .reception-schedule-data { display:grid; gap:8px; padding-top:8px; }
+.reception-overview .reception-dashboard .reception-schedule-data>a { display:flex; justify-content:space-between; align-items:center; color:#000; border-bottom:1px solid #E5E7EB; padding:8px 0; text-decoration:none; }
+.reception-overview .reception-dashboard .reception-activity ul { list-style:none; padding:0; }
+.reception-overview .reception-dashboard .reception-activity li { padding:8px 0; border-bottom:1px solid #E5E7EB; font-size:12px; }
+.reception-overview .reception-dashboard .reception-activity li small { display:block; color:#525252; margin-top:4px; }

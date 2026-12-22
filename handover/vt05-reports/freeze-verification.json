@@ -1,0 +1,8 @@
+{
+  "changed_existing": [
+    "app/Views/Components/ManagementPages.php",
+    "app/Views/layouts/KhungVanHanh.php"
+  ],
+  "unchanged": 231,
+  "database_unchanged": true
+}

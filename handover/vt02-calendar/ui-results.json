@@ -1,0 +1,498 @@
+{
+  "scope": "Read-only presentation fixtures; NOT authenticated API/DB/E2E",
+  "results": [
+    {
+      "name": "Runtime calendar has no fabricated records, five approved navigation groups",
+      "status": "PASS"
+    },
+    {
+      "name": "Overview preserves approved sections but never reports demo revenue, counts or activity as live",
+      "status": "PASS"
+    },
+    {
+      "name": "Existing services and assignment views isolated; old routes preserved",
+      "status": "PASS"
+    },
+    {
+      "name": "Groups count unique bookings, not pets; pending reception 2/6; group detail preserves 3 pets",
+      "status": "PASS"
+    },
+    {
+      "name": "Booking detail: actual 09:00/11:00, multi-pet rows, named employee, no partial reception controls",
+      "status": "PASS"
+    },
+    {
+      "name": "Alternative rendering uses supplied variable durations/quotes, permits >3 days, never permits overnight holding or a business commit",
+      "status": "PASS"
+    },
+    {
+      "name": "Day/list preserve booking details and no 13-row cap; Today preserves active view",
+      "status": "PASS"
+    },
+    {
+      "name": "Search customer and filters apply to both event directions without cross-branch leakage",
+      "status": "PASS"
+    },
+    {
+      "name": "Week closed 1920x1080",
+      "status": "PASS",
+      "width": 1920,
+      "height": 1080,
+      "pageWidth": 1920,
+      "pageHeight": 1080,
+      "viewport": 1688,
+      "canvas": 1688,
+      "panelTop": 0,
+      "panelBottom": 0,
+      "footerBottom": 0,
+      "legendBottom": 1080
+    },
+    {
+      "name": "Week group panel 1920x1080",
+      "status": "PASS",
+      "width": 1920,
+      "height": 1080,
+      "pageWidth": 1920,
+      "pageHeight": 1080,
+      "viewport": 1328,
+      "canvas": 1688,
+      "panelTop": 114,
+      "panelBottom": 1040,
+      "footerBottom": 1024,
+      "legendBottom": 1080
+    },
+    {
+      "name": "Booking panel 1920x1080",
+      "status": "PASS",
+      "width": 1920,
+      "height": 1080,
+      "pageWidth": 1920,
+      "pageHeight": 1080,
+      "viewport": 1328,
+      "canvas": 1688,
+      "panelTop": 114,
+      "panelBottom": 1040,
+      "footerBottom": 1024,
+      "legendBottom": 1080
+    },
+    {
+      "name": "Reschedule panel 1920x1080",
+      "status": "PASS",
+      "width": 1920,
+      "height": 1080,
+      "pageWidth": 1920,
+      "pageHeight": 1080,
+      "viewport": 1328,
+      "canvas": 1688,
+      "panelTop": 114,
+      "panelBottom": 1040,
+      "footerBottom": 1024,
+      "legendBottom": 1080
+    },
+    {
+      "name": "Week closed 1440x900",
+      "status": "PASS",
+      "width": 1440,
+      "height": 900,
+      "pageWidth": 1440,
+      "pageHeight": 900,
+      "viewport": 1208,
+      "canvas": 1208,
+      "panelTop": 0,
+      "panelBottom": 0,
+      "footerBottom": 0,
+      "legendBottom": 900
+    },
+    {
+      "name": "Week group panel 1440x900",
+      "status": "PASS",
+      "width": 1440,
+      "height": 900,
+      "pageWidth": 1440,
+      "pageHeight": 900,
+      "viewport": 848,
+      "canvas": 1208,
+      "panelTop": 114,
+      "panelBottom": 860,
+      "footerBottom": 844,
+      "legendBottom": 900
+    },
+    {
+      "name": "Booking panel 1440x900",
+      "status": "PASS",
+      "width": 1440,
+      "height": 900,
+      "pageWidth": 1440,
+      "pageHeight": 900,
+      "viewport": 848,
+      "canvas": 1208,
+      "panelTop": 114,
+      "panelBottom": 860,
+      "footerBottom": 844,
+      "legendBottom": 900
+    },
+    {
+      "name": "Reschedule panel 1440x900",
+      "status": "PASS",
+      "width": 1440,
+      "height": 900,
+      "pageWidth": 1440,
+      "pageHeight": 900,
+      "viewport": 848,
+      "canvas": 1208,
+      "panelTop": 114,
+      "panelBottom": 860,
+      "footerBottom": 844,
+      "legendBottom": 900
+    },
+    {
+      "name": "Week closed 1366x768",
+      "status": "PASS",
+      "width": 1366,
+      "height": 768,
+      "pageWidth": 1366,
+      "pageHeight": 768,
+      "viewport": 1134,
+      "canvas": 1134,
+      "panelTop": 0,
+      "panelBottom": 0,
+      "footerBottom": 0,
+      "legendBottom": 768
+    },
+    {
+      "name": "Week group panel 1366x768",
+      "status": "PASS",
+      "width": 1366,
+      "height": 768,
+      "pageWidth": 1366,
+      "pageHeight": 768,
+      "viewport": 774,
+      "canvas": 1134,
+      "panelTop": 114,
+      "panelBottom": 728,
+      "footerBottom": 712,
+      "legendBottom": 768
+    },
+    {
+      "name": "Booking panel 1366x768",
+      "status": "PASS",
+      "width": 1366,
+      "height": 768,
+      "pageWidth": 1366,
+      "pageHeight": 768,
+      "viewport": 774,
+      "canvas": 1134,
+      "panelTop": 114,
+      "panelBottom": 728,
+      "footerBottom": 712,
+      "legendBottom": 768
+    },
+    {
+      "name": "Reschedule panel 1366x768",
+      "status": "PASS",
+      "width": 1366,
+      "height": 768,
+      "pageWidth": 1366,
+      "pageHeight": 768,
+      "viewport": 774,
+      "canvas": 1134,
+      "panelTop": 114,
+      "panelBottom": 728,
+      "footerBottom": 712,
+      "legendBottom": 768
+    },
+    {
+      "name": "Week closed 1280x720",
+      "status": "PASS",
+      "width": 1280,
+      "height": 720,
+      "pageWidth": 1280,
+      "pageHeight": 720,
+      "viewport": 1048,
+      "canvas": 1048,
+      "panelTop": 0,
+      "panelBottom": 0,
+      "footerBottom": 0,
+      "legendBottom": 720
+    },
+    {
+      "name": "Week group panel 1280x720",
+      "status": "PASS",
+      "width": 1280,
+      "height": 720,
+      "pageWidth": 1280,
+      "pageHeight": 720,
+      "viewport": 688,
+      "canvas": 1048,
+      "panelTop": 114,
+      "panelBottom": 680,
+      "footerBottom": 664,
+      "legendBottom": 720
+    },
+    {
+      "name": "Booking panel 1280x720",
+      "status": "PASS",
+      "width": 1280,
+      "height": 720,
+      "pageWidth": 1280,
+      "pageHeight": 720,
+      "viewport": 688,
+      "canvas": 1048,
+      "panelTop": 114,
+      "panelBottom": 680,
+      "footerBottom": 664,
+      "legendBottom": 720
+    },
+    {
+      "name": "Reschedule panel 1280x720",
+      "status": "PASS",
+      "width": 1280,
+      "height": 720,
+      "pageWidth": 1280,
+      "pageHeight": 720,
+      "viewport": 688,
+      "canvas": 1048,
+      "panelTop": 114,
+      "panelBottom": 680,
+      "footerBottom": 664,
+      "legendBottom": 720
+    },
+    {
+      "name": "Week closed 1024x768",
+      "status": "PASS",
+      "width": 1024,
+      "height": 768,
+      "pageWidth": 1024,
+      "pageHeight": 768,
+      "viewport": 844,
+      "canvas": 900,
+      "panelTop": 0,
+      "panelBottom": 0,
+      "footerBottom": 0,
+      "legendBottom": 768
+    },
+    {
+      "name": "Week group panel 1024x768",
+      "status": "PASS",
+      "width": 1024,
+      "height": 768,
+      "pageWidth": 1024,
+      "pageHeight": 768,
+      "viewport": 504,
+      "canvas": 900,
+      "panelTop": 114,
+      "panelBottom": 728,
+      "footerBottom": 712,
+      "legendBottom": 768
+    },
+    {
+      "name": "Booking panel 1024x768",
+      "status": "PASS",
+      "width": 1024,
+      "height": 768,
+      "pageWidth": 1024,
+      "pageHeight": 768,
+      "viewport": 504,
+      "canvas": 900,
+      "panelTop": 114,
+      "panelBottom": 728,
+      "footerBottom": 712,
+      "legendBottom": 768
+    },
+    {
+      "name": "Reschedule panel 1024x768",
+      "status": "PASS",
+      "width": 1024,
+      "height": 768,
+      "pageWidth": 1024,
+      "pageHeight": 768,
+      "viewport": 504,
+      "canvas": 900,
+      "panelTop": 114,
+      "panelBottom": 728,
+      "footerBottom": 712,
+      "legendBottom": 768
+    },
+    {
+      "name": "Week closed 1093x614",
+      "status": "PASS",
+      "width": 1093,
+      "height": 614,
+      "pageWidth": 1093,
+      "pageHeight": 614,
+      "viewport": 913,
+      "canvas": 913,
+      "panelTop": 0,
+      "panelBottom": 0,
+      "footerBottom": 0,
+      "legendBottom": 614
+    },
+    {
+      "name": "Week group panel 1093x614",
+      "status": "PASS",
+      "width": 1093,
+      "height": 614,
+      "pageWidth": 1093,
+      "pageHeight": 614,
+      "viewport": 573,
+      "canvas": 913,
+      "panelTop": 114,
+      "panelBottom": 574,
+      "footerBottom": 558,
+      "legendBottom": 614
+    },
+    {
+      "name": "Booking panel 1093x614",
+      "status": "PASS",
+      "width": 1093,
+      "height": 614,
+      "pageWidth": 1093,
+      "pageHeight": 614,
+      "viewport": 573,
+      "canvas": 913,
+      "panelTop": 114,
+      "panelBottom": 574,
+      "footerBottom": 558,
+      "legendBottom": 614
+    },
+    {
+      "name": "Reschedule panel 1093x614",
+      "status": "PASS",
+      "width": 1093,
+      "height": 614,
+      "pageWidth": 1093,
+      "pageHeight": 614,
+      "viewport": 573,
+      "canvas": 913,
+      "panelTop": 114,
+      "panelBottom": 574,
+      "footerBottom": 558,
+      "legendBottom": 614
+    },
+    {
+      "name": "Week closed 911x512",
+      "status": "PASS",
+      "width": 911,
+      "height": 512,
+      "pageWidth": 911,
+      "pageHeight": 512,
+      "viewport": 731,
+      "canvas": 900,
+      "panelTop": 0,
+      "panelBottom": 0,
+      "footerBottom": 0,
+      "legendBottom": 512
+    },
+    {
+      "name": "Week group panel 911x512",
+      "status": "PASS",
+      "width": 911,
+      "height": 512,
+      "pageWidth": 911,
+      "pageHeight": 512,
+      "viewport": 391,
+      "canvas": 900,
+      "panelTop": 114,
+      "panelBottom": 472,
+      "footerBottom": 456,
+      "legendBottom": 512
+    },
+    {
+      "name": "Booking panel 911x512",
+      "status": "PASS",
+      "width": 911,
+      "height": 512,
+      "pageWidth": 911,
+      "pageHeight": 512,
+      "viewport": 391,
+      "canvas": 900,
+      "panelTop": 114,
+      "panelBottom": 472,
+      "footerBottom": 456,
+      "legendBottom": 512
+    },
+    {
+      "name": "Reschedule panel 911x512",
+      "status": "PASS",
+      "width": 911,
+      "height": 512,
+      "pageWidth": 911,
+      "pageHeight": 512,
+      "viewport": 391,
+      "canvas": 900,
+      "panelTop": 114,
+      "panelBottom": 472,
+      "footerBottom": 456,
+      "legendBottom": 512
+    },
+    {
+      "name": "Tooltip delay works and is suppressed with panel; opening group/detail never fabricates persisted read state",
+      "status": "PASS"
+    },
+    {
+      "name": "No shared availability source means no invented slots or fixed service duration",
+      "status": "PASS"
+    },
+    {
+      "name": "Customer and pet model text is escaped",
+      "status": "PASS"
+    },
+    {
+      "name": "Hover keeps dimensions/weight and semantic SVG icons contain visible paths",
+      "status": "PASS"
+    },
+    {
+      "name": "11:00/11:05 aggregate without changing actual times; same booking in/out counts once in group total",
+      "status": "PASS"
+    },
+    {
+      "name": "Vietnam midnight and week navigation work independently of browser timezone",
+      "status": "PASS"
+    },
+    {
+      "name": "Invalid model is distinguished from empty calendar and missing source",
+      "status": "PASS"
+    },
+    {
+      "name": "Cancelled booking remains visible in history with no late warning or invalid action",
+      "status": "PASS"
+    },
+    {
+      "name": "Stay and combined booking preserve agreed return date and never enter standalone Grooming reschedule",
+      "status": "PASS"
+    },
+    {
+      "name": "Long group uses panel scrolling without moving page or legend",
+      "status": "PASS",
+      "width": 1366,
+      "height": 768,
+      "pageWidth": 1366,
+      "pageHeight": 768,
+      "viewport": 774,
+      "canvas": 1134,
+      "panelTop": 114,
+      "panelBottom": 728,
+      "footerBottom": 712,
+      "legendBottom": 768
+    },
+    {
+      "name": "Ordinary reschedule panel fits without hidden content; only long data scrolls",
+      "status": "PASS"
+    },
+    {
+      "name": "Local Inter loads for Vietnamese names; no fake weight introduced",
+      "status": "PASS"
+    },
+    {
+      "name": "Chrome CDP confirms Inter actually renders Vietnamese customer name",
+      "status": "PASS"
+    },
+    {
+      "name": "Reduced motion, no write requests, no JavaScript errors in new runtime/harness",
+      "status": "PASS",
+      "baselineErrors": []
+    }
+  ],
+  "errors": [],
+  "requests": []
+}

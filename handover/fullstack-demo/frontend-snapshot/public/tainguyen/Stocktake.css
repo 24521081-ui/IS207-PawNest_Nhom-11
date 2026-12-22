@@ -1,0 +1,64 @@
+.stocktake {
+    padding: clamp(14px, 2vw, 28px);
+    background: white;
+    border: 1px solid #D6DCE1;
+    border-radius: 18px;
+    color: #27364B;
+    font-size: 14px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    container-type: inline-size;
+}
+.stocktake h2 { margin: 0; font-size: 21px; outline: none }
+.stocktake .bar, .stocktake #choices { display: flex; flex-wrap: wrap; gap: 10px; align-items: center }
+.stocktake .bar { justify-content: space-between }
+.stocktake .fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(min(100%,165px),1fr));
+    gap: 14px;
+    margin: 20px 0;
+}
+.stocktake dl, .stocktake #totals { padding: 16px; border-radius: 12px; background: #E5EEF7 }
+.stocktake dd { margin: 0; font-weight: 600 }
+.stocktake dt, .stocktake label, .stocktake .notice { font-size: 13px; color: #526176 }
+.stocktake input, .stocktake select, .stocktake button {
+    box-sizing: border-box;
+    border-radius: 10px;
+    font: inherit;
+    min-height: 44px;
+    padding: 9px 12px;
+    max-width: 100%;
+}
+.stocktake input, .stocktake select {
+    display: block;
+    background: white;
+    color: #27364B;
+    border: 1px solid #D6DCE1;
+    width: 100%;
+    min-width: 0;
+}
+.stocktake label :is(input,select) { margin-top: 6px }
+.stocktake button { background: #27364B; border: 0; color: #FFF8EB; cursor: pointer; font-weight: 600 }
+.stocktake button.light { background: #E5EEF7; color: #27364B }
+.stocktake button:hover { background: #1C293B; color: #FFF8EB }
+.stocktake :is(input,select,button):focus-visible { outline: 2px solid #27364B; outline-offset: 2px }
+.stocktake table { margin: 18px 0; width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums }
+.stocktake th, .stocktake td { text-align: left; padding: 12px 8px; border-bottom: 1px solid #D6DCE1 }
+.stocktake th { font-size: 13px; background: #E5EEF7 }
+.stocktake td:first-child { width: 21% }
+.stocktake td img { width: 42px; height: 42px; object-fit: contain; float: left; margin-right: 8px }
+.stocktake .actual { width: 105px; font-size: 16px }
+.stocktake .reason { min-width: 125px }
+.stocktake .badge { display: inline-block; padding: 5px 10px; border-radius: 20px; font-weight: 600; background: #edf0f2 }
+.stocktake .waiting { color: #884600; background: #ffedc1 }
+.stocktake .approved { color: #16633c; background: #dcf5e7 }
+.stocktake .cancelled, .stocktake .rejected { color: #A12634; background: #ffe6e3 }
+.stocktake .minus, .stocktake small { color: #A12634 }
+.stocktake .plus { color: #137245 }
+.stocktake input[aria-invalid=true] { border-color: #A12634 }
+.stocktake .notice { margin: 20px 0 0 }
+@container (max-width: 850px) {
+    .stocktake table { min-width: 720px }
+    .stocktake .actual { width: 100% }
+    .stocktake input { font-size: 16px }
+}

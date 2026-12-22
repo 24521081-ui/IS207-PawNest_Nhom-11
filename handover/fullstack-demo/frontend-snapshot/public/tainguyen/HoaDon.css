@@ -1,0 +1,50 @@
+.phieu-cong-cu {display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:20px;max-width:1100px;margin:auto}
+.phieu-cong-cu span {font-size:12px;color:var(--muted)}
+.phieu-trang {max-width:1100px;margin:0 auto 32px;padding:0 16px}
+.phieu-trang .panel {padding:24px;border:1px solid var(--line);border-radius:12px}
+.phieu-noi-dung {max-width:186mm;margin:auto;padding:8mm;background:white;color:var(--blue);font-size:13px;overflow-wrap:anywhere}
+.phieu-noi-dung h1 {font-size:20px;margin:12px 0 6px}
+.phieu-noi-dung h2 {font-size:15px;margin:16px 0 8px}
+.phieu-noi-dung p {line-height:1.55;margin:8px 0}
+.phieu-dau {text-align:center;position:static;height:auto;border:0;z-index:auto}
+.phieu-dau img {margin:auto;object-fit:contain}
+.phieu-dong-hang,.phieu-bang table {width:100%;border-collapse:collapse;table-layout:fixed}
+.phieu-bang {overflow:auto;margin:20px 0}
+.phieu-bang table {min-width:650px}
+.phieu-dong-hang th,.phieu-dong-hang td,.phieu-bang th,.phieu-bang td {padding:9px 5px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left;overflow-wrap:anywhere}
+.phieu-dong-hang th:not(:first-child),.phieu-dong-hang td:not(:first-child) {text-align:right}
+.phieu-dong-hang small {display:block;font-size:11px;margin-top:5px}
+.phieu-cot-hang {width:48%}.phieu-cot-sl {width:8%}.phieu-cot-tien {width:22%}
+.phieu-tong p,.phieu-tai-chinh p:not(:first-of-type) {display:flex;justify-content:space-between;gap:12px}
+.phieu-tong {margin-top:16px;border-top:1px solid var(--line);padding-top:8px}
+.phieu-cuoi {border-top:1px dashed var(--line);margin-top:18px;padding-top:10px;font-size:10px}
+.phieu-bo-loc {display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+.phieu-bo-loc label {display:grid;gap:6px;max-width:100%}
+.phieu-bo-loc input,.phieu-bo-loc select,.phieu-cong-cu select {padding:8px;border:1px solid var(--line);border-radius:6px;min-width:0;max-width:100%}
+.phieu-phan-trang {display:flex;gap:12px;flex-wrap:wrap}
+body[data-kho-in="80"] .phieu-noi-dung {width:72mm;max-width:100%;padding:0;font-size:10px}
+body[data-kho-in="80"] .phieu-noi-dung h1 {font-size:14px}
+body[data-kho-in="80"] .phieu-noi-dung h2 {font-size:12px}
+body[data-kho-in="80"] .phieu-dong-hang {font-size:9px}
+body[data-kho-in="80"] .phieu-dong-hang th,body[data-kho-in="80"] .phieu-dong-hang td {padding:6px 2px}
+body[data-kho-in="80"] .phieu-dong-hang small {font-size:9px}
+body[data-kho-in="80"] .phieu-cuoi {font-size:9px}
+@media(max-width:600px) {.phieu-cong-cu {padding:12px}.phieu-trang {padding:0 8px}.phieu-noi-dung {padding:8px;font-size:11px}.phieu-noi-dung h1 {font-size:16px}}
+@page phieu-a4 {size:A4;margin:12mm}
+@page phieu-80 {size:80mm 297mm;margin:4mm}
+@media print {
+    body {background:white;color:black;letter-spacing:normal}
+    body[data-kho-in="a4"] {page:phieu-a4}
+    body[data-kho-in="80"] {page:phieu-80}
+    .phieu-cong-cu {display:none!important}
+    .phieu-trang {margin:0;padding:0;max-width:none}
+    .phieu-noi-dung {width:100%;max-width:none;padding:0;color:black;font-size:10pt}
+    .phieu-dong-hang thead {display:table-header-group}
+    .phieu-dong-hang tr {break-inside:avoid}
+    .phieu-tong,.phieu-tai-chinh,.phieu-cuoi {break-inside:avoid}
+    h1,h2 {break-after:avoid}
+    .phieu-noi-dung th,.phieu-noi-dung td {border-color:#aaa}
+    body[data-kho-in="80"] .phieu-noi-dung {width:72mm;font-size:8pt}
+    body[data-kho-in="80"] .phieu-dong-hang {font-size:7pt}
+    a {text-decoration:none}
+}

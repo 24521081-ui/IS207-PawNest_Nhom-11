@@ -1,0 +1,1202 @@
+[
+  {
+    "id": "UI01",
+    "requirement": "Header giữ nguyên.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Header giữ nguyên.",
+    "actual": "Route HTTP 500 prevents browser verification",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "UI02",
+    "requirement": "Sidebar giữ nguyên.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Sidebar giữ nguyên.",
+    "actual": "Route HTTP 500 prevents browser verification",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "UI03",
+    "requirement": "Active menu chính xác.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Active menu chính xác.",
+    "actual": "Route HTTP 500 prevents browser verification",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "UI04",
+    "requirement": "Thu gọn Sidebar hoạt động.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Thu gọn Sidebar hoạt động.",
+    "actual": "Route HTTP 500 prevents browser verification",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "UI05",
+    "requirement": "Không lặp tiêu đề trang.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Không lặp tiêu đề trang.",
+    "actual": "Route HTTP 500 prevents browser verification",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "UI06",
+    "requirement": "Toolbar chỉ một hàng ở desktop baseline.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Toolbar chỉ một hàng ở desktop baseline.",
+    "actual": "Route HTTP 500 prevents browser verification",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "UI07",
+    "requirement": "Search đúng chiều cao.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Search đúng chiều cao.",
+    "actual": "Route HTTP 500 prevents browser verification",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "UI08",
+    "requirement": "Hai filter đúng chiều cao.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Hai filter đúng chiều cao.",
+    "actual": "Route HTTP 500 prevents browser verification",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "UI09",
+    "requirement": "Filter không có border dày.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Filter không có border dày.",
+    "actual": "Route HTTP 500 prevents browser verification",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "UI10",
+    "requirement": "Không tồn tại thanh tab dư thừa.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Không tồn tại thanh tab dư thừa.",
+    "actual": "Route HTTP 500 prevents browser verification",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "UI11",
+    "requirement": "Không có KPI.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Không có KPI.",
+    "actual": "Route HTTP 500 prevents browser verification",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "UI12",
+    "requirement": "Không có biểu đồ.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Không có biểu đồ.",
+    "actual": "Route HTTP 500 prevents browser verification",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "UI13",
+    "requirement": "Không có checkbox.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Không có checkbox.",
+    "actual": "Route HTTP 500 prevents browser verification",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "UI14",
+    "requirement": "Không có nút tạo biến động.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Không có nút tạo biến động.",
+    "actual": "Route HTTP 500 prevents browser verification",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "UI15",
+    "requirement": "Dropdown thời gian mở đúng vị trí.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Dropdown thời gian mở đúng vị trí.",
+    "actual": "Route HTTP 500 prevents browser verification",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "UI16",
+    "requirement": "Dropdown nghiệp vụ cuộn nội bộ.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Dropdown nghiệp vụ cuộn nội bộ.",
+    "actual": "Route HTTP 500 prevents browser verification",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "UI17",
+    "requirement": "Dropdown không đẩy bảng xuống.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Dropdown không đẩy bảng xuống.",
+    "actual": "Route HTTP 500 prevents browser verification",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "UI18",
+    "requirement": "Dropdown không bị table header che.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Dropdown không bị table header che.",
+    "actual": "Route HTTP 500 prevents browser verification",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "UI19",
+    "requirement": "Dropdown không bị cắt lựa chọn cuối.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Dropdown không bị cắt lựa chọn cuối.",
+    "actual": "Route HTTP 500 prevents browser verification",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "UI20",
+    "requirement": "Chỉ một dropdown mở.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Chỉ một dropdown mở.",
+    "actual": "Route HTTP 500 prevents browser verification",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "UI21",
+    "requirement": "Click ngoài đóng dropdown.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Click ngoài đóng dropdown.",
+    "actual": "Route HTTP 500 prevents browser verification",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "UI22",
+    "requirement": "Escape đóng dropdown.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Escape đóng dropdown.",
+    "actual": "Route HTTP 500 prevents browser verification",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "UI23",
+    "requirement": "Selected option hiển thị đúng.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Selected option hiển thị đúng.",
+    "actual": "Route HTTP 500 prevents browser verification",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "UI24",
+    "requirement": "Tên nghiệp vụ dài không phá toolbar.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Tên nghiệp vụ dài không phá toolbar.",
+    "actual": "Route HTTP 500 prevents browser verification",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "UI25",
+    "requirement": "Custom date nằm trong dropdown.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Custom date nằm trong dropdown.",
+    "actual": "Route HTTP 500 prevents browser verification",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "UI26",
+    "requirement": "Khoảng ngày lỗi được thông báo.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Khoảng ngày lỗi được thông báo.",
+    "actual": "Route HTTP 500 prevents browser verification",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "UI27",
+    "requirement": "Khoảng cách cột hợp lý.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Khoảng cách cột hợp lý.",
+    "actual": "Route HTTP 500 prevents browser verification",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "UI28",
+    "requirement": "Số lượng và đơn vị không xuống dòng.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Số lượng và đơn vị không xuống dòng.",
+    "actual": "Route HTTP 500 prevents browser verification",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "UI29",
+    "requirement": "Cột số lượng căn phải.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Cột số lượng căn phải.",
+    "actual": "Route HTTP 500 prevents browser verification",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "UI30",
+    "requirement": "Màu tăng giảm đúng.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Màu tăng giảm đúng.",
+    "actual": "Route HTTP 500 prevents browser verification",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "UI31",
+    "requirement": "Giữ nhả tồn sử dụng màu trung tính.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Giữ nhả tồn sử dụng màu trung tính.",
+    "actual": "Route HTTP 500 prevents browser verification",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "UI32",
+    "requirement": "Hover không thay đổi font weight.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Hover không thay đổi font weight.",
+    "actual": "Route HTTP 500 prevents browser verification",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "UI33",
+    "requirement": "Selected row đúng.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Selected row đúng.",
+    "actual": "Route HTTP 500 prevents browser verification",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "UI34",
+    "requirement": "Table header sticky.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Table header sticky.",
+    "actual": "Route HTTP 500 prevents browser verification",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "UI35",
+    "requirement": "Pagination không bị che.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Pagination không bị che.",
+    "actual": "Route HTTP 500 prevents browser verification",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "UI36",
+    "requirement": "Panel không làm co bảng.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Panel không làm co bảng.",
+    "actual": "Route HTTP 500 prevents browser verification",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "UI37",
+    "requirement": "Panel cuộn độc lập.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Panel cuộn độc lập.",
+    "actual": "Route HTTP 500 prevents browser verification",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "UI38",
+    "requirement": "Không hiển thị người thực hiện trong panel.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Không hiển thị người thực hiện trong panel.",
+    "actual": "Route HTTP 500 prevents browser verification",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "UI39",
+    "requirement": "Bảng trước–sau đúng ba dòng.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Bảng trước–sau đúng ba dòng.",
+    "actual": "Route HTTP 500 prevents browser verification",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "UI40",
+    "requirement": "Chuyển chứng từ và quay lại không phát lại slide không cần thiết.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Chuyển chứng từ và quay lại không phát lại slide không cần thiết.",
+    "actual": "Route HTTP 500 prevents browser verification",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "BUS01",
+    "requirement": "Mặc định Hôm nay.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Mặc định Hôm nay.",
+    "actual": "Backend contract unavailable",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "BLOCKED"
+  },
+  {
+    "id": "BUS02",
+    "requirement": "Lọc Hôm qua.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Lọc Hôm qua.",
+    "actual": "Backend contract unavailable",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "BLOCKED"
+  },
+  {
+    "id": "BUS03",
+    "requirement": "Lọc 7 ngày gần nhất.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Lọc 7 ngày gần nhất.",
+    "actual": "Backend contract unavailable",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "BLOCKED"
+  },
+  {
+    "id": "BUS04",
+    "requirement": "Lọc 30 ngày gần nhất.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Lọc 30 ngày gần nhất.",
+    "actual": "Backend contract unavailable",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "BLOCKED"
+  },
+  {
+    "id": "BUS05",
+    "requirement": "Lọc Tháng này.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Lọc Tháng này.",
+    "actual": "Backend contract unavailable",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "BLOCKED"
+  },
+  {
+    "id": "BUS06",
+    "requirement": "Lọc khoảng ngày tùy chỉnh.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Lọc khoảng ngày tùy chỉnh.",
+    "actual": "Backend contract unavailable",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "BLOCKED"
+  },
+  {
+    "id": "BUS07",
+    "requirement": "Lọc Tất cả thời gian.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Lọc Tất cả thời gian.",
+    "actual": "Backend contract unavailable",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "BLOCKED"
+  },
+  {
+    "id": "BUS08",
+    "requirement": "Từ chối khoảng ngày không hợp lệ.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Từ chối khoảng ngày không hợp lệ.",
+    "actual": "Backend contract unavailable",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "BLOCKED"
+  },
+  {
+    "id": "BUS09",
+    "requirement": "Không lệch ngày do timezone.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Không lệch ngày do timezone.",
+    "actual": "Backend contract unavailable",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "BLOCKED"
+  },
+  {
+    "id": "BUS10",
+    "requirement": "Tìm theo tên sản phẩm.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Tìm theo tên sản phẩm.",
+    "actual": "Backend contract unavailable",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "BLOCKED"
+  },
+  {
+    "id": "BUS11",
+    "requirement": "Tìm theo SKU.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Tìm theo SKU.",
+    "actual": "Backend contract unavailable",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "BLOCKED"
+  },
+  {
+    "id": "BUS12",
+    "requirement": "Tìm theo mã chứng từ.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Tìm theo mã chứng từ.",
+    "actual": "Backend contract unavailable",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "BLOCKED"
+  },
+  {
+    "id": "BUS13",
+    "requirement": "Tìm tiếng Việt không dấu.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Tìm tiếng Việt không dấu.",
+    "actual": "Backend contract unavailable",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "BLOCKED"
+  },
+  {
+    "id": "BUS14",
+    "requirement": "Tìm trên toàn bộ tập dữ liệu được phép.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Tìm trên toàn bộ tập dữ liệu được phép.",
+    "actual": "Backend contract unavailable",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "BLOCKED"
+  },
+  {
+    "id": "BUS15",
+    "requirement": "Lọc Tăng tồn.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Lọc Tăng tồn.",
+    "actual": "Backend contract unavailable",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "BLOCKED"
+  },
+  {
+    "id": "BUS16",
+    "requirement": "Lọc Giảm tồn.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Lọc Giảm tồn.",
+    "actual": "Backend contract unavailable",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "BLOCKED"
+  },
+  {
+    "id": "BUS17",
+    "requirement": "Lọc Giữ / nhả tồn.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Lọc Giữ / nhả tồn.",
+    "actual": "Backend contract unavailable",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "BLOCKED"
+  },
+  {
+    "id": "BUS18",
+    "requirement": "Lọc nghiệp vụ cụ thể.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Lọc nghiệp vụ cụ thể.",
+    "actual": "Backend contract unavailable",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "BLOCKED"
+  },
+  {
+    "id": "BUS19",
+    "requirement": "Kết hợp thời gian và nghiệp vụ.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Kết hợp thời gian và nghiệp vụ.",
+    "actual": "Backend contract unavailable",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "BLOCKED"
+  },
+  {
+    "id": "BUS20",
+    "requirement": "Kết hợp tìm kiếm và bộ lọc.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Kết hợp tìm kiếm và bộ lọc.",
+    "actual": "Backend contract unavailable",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "BLOCKED"
+  },
+  {
+    "id": "BUS21",
+    "requirement": "Reset trang khi đổi bộ lọc.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Reset trang khi đổi bộ lọc.",
+    "actual": "Backend contract unavailable",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "BLOCKED"
+  },
+  {
+    "id": "BUS22",
+    "requirement": "Sắp xếp mới nhất.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Sắp xếp mới nhất.",
+    "actual": "Backend contract unavailable",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "BLOCKED"
+  },
+  {
+    "id": "BUS23",
+    "requirement": "Sắp xếp cũ nhất.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Sắp xếp cũ nhất.",
+    "actual": "Backend contract unavailable",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "BLOCKED"
+  },
+  {
+    "id": "BUS24",
+    "requirement": "Thứ tự ổn định khi trùng timestamp.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Thứ tự ổn định khi trùng timestamp.",
+    "actual": "Backend contract unavailable",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "BLOCKED"
+  },
+  {
+    "id": "BUS25",
+    "requirement": "Pagination count chính xác.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Pagination count chính xác.",
+    "actual": "Backend contract unavailable",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "BLOCKED"
+  },
+  {
+    "id": "BUS26",
+    "requirement": "Không nhầm tồn thực tế với tồn khả dụng.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Không nhầm tồn thực tế với tồn khả dụng.",
+    "actual": "Backend contract unavailable",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "BLOCKED"
+  },
+  {
+    "id": "BUS27",
+    "requirement": "Giữ tồn không làm giảm tồn thực tế.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Giữ tồn không làm giảm tồn thực tế.",
+    "actual": "Backend contract unavailable",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "BLOCKED"
+  },
+  {
+    "id": "BUS28",
+    "requirement": "Nhả tồn không làm tăng tồn thực tế.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Nhả tồn không làm tăng tồn thực tế.",
+    "actual": "Backend contract unavailable",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "BLOCKED"
+  },
+  {
+    "id": "BUS29",
+    "requirement": "Xuất hàng đã giữ không trừ tồn hai lần.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Xuất hàng đã giữ không trừ tồn hai lần.",
+    "actual": "Backend contract unavailable",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "BLOCKED"
+  },
+  {
+    "id": "BUS30",
+    "requirement": "Giữ tồn đúng nguồn đơn hàng.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Giữ tồn đúng nguồn đơn hàng.",
+    "actual": "Backend contract unavailable",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "BLOCKED"
+  },
+  {
+    "id": "BUS31",
+    "requirement": "Nhả tồn đúng nguồn nghiệp vụ.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Nhả tồn đúng nguồn nghiệp vụ.",
+    "actual": "Backend contract unavailable",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "BLOCKED"
+  },
+  {
+    "id": "BUS32",
+    "requirement": "Hiển thị đúng lý do hết hạn nếu source có lưu.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Hiển thị đúng lý do hết hạn nếu source có lưu.",
+    "actual": "Backend contract unavailable",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "BLOCKED"
+  },
+  {
+    "id": "BUS33",
+    "requirement": "Phiếu nhập chờ duyệt không tạo tăng tồn giả.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Phiếu nhập chờ duyệt không tạo tăng tồn giả.",
+    "actual": "Backend contract unavailable",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "BLOCKED"
+  },
+  {
+    "id": "BUS34",
+    "requirement": "Phiếu nhập bị từ chối không tạo tăng tồn giả.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Phiếu nhập bị từ chối không tạo tăng tồn giả.",
+    "actual": "Backend contract unavailable",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "BLOCKED"
+  },
+  {
+    "id": "BUS35",
+    "requirement": "Phiếu nhập được áp dụng không ghi nhận trùng.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Phiếu nhập được áp dụng không ghi nhận trùng.",
+    "actual": "Backend contract unavailable",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "BLOCKED"
+  },
+  {
+    "id": "BUS36",
+    "requirement": "Kiểm kê chờ duyệt không tạo điều chỉnh giả.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Kiểm kê chờ duyệt không tạo điều chỉnh giả.",
+    "actual": "Backend contract unavailable",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "BLOCKED"
+  },
+  {
+    "id": "BUS37",
+    "requirement": "Kiểm kê bị từ chối không tạo điều chỉnh giả.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Kiểm kê bị từ chối không tạo điều chỉnh giả.",
+    "actual": "Backend contract unavailable",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "BLOCKED"
+  },
+  {
+    "id": "BUS38",
+    "requirement": "Kiểm kê thừa hoặc thiếu phản ánh đúng chiều biến động.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Kiểm kê thừa hoặc thiếu phản ánh đúng chiều biến động.",
+    "actual": "Backend contract unavailable",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "BLOCKED"
+  },
+  {
+    "id": "BUS39",
+    "requirement": "Kiểm kê không chênh lệch không tạo event giả.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Kiểm kê không chênh lệch không tạo event giả.",
+    "actual": "Backend contract unavailable",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "BLOCKED"
+  },
+  {
+    "id": "BUS40",
+    "requirement": "Tiêu hao dịch vụ không bị ghi nhận hai lần.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Tiêu hao dịch vụ không bị ghi nhận hai lần.",
+    "actual": "Backend contract unavailable",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "BLOCKED"
+  },
+  {
+    "id": "BUS41",
+    "requirement": "Đơn vị và độ chính xác đúng nguồn.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Đơn vị và độ chính xác đúng nguồn.",
+    "actual": "Backend contract unavailable",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "BLOCKED"
+  },
+  {
+    "id": "BUS42",
+    "requirement": "Snapshot lịch sử không bị thay bằng tồn hiện tại.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Snapshot lịch sử không bị thay bằng tồn hiện tại.",
+    "actual": "Backend contract unavailable",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "BLOCKED"
+  },
+  {
+    "id": "BUS43",
+    "requirement": "Điều hướng lịch sử SKU đúng context.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Điều hướng lịch sử SKU đúng context.",
+    "actual": "Backend contract unavailable",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "BLOCKED"
+  },
+  {
+    "id": "BUS44",
+    "requirement": "Toàn bộ thao tác Biến động kho không ghi dữ liệu nghiệp vụ.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Toàn bộ thao tác Biến động kho không ghi dữ liệu nghiệp vụ.",
+    "actual": "Backend contract unavailable",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "BLOCKED"
+  },
+  {
+    "id": "SEC01",
+    "requirement": "VT04 xem đúng chi nhánh.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "VT04 xem đúng chi nhánh.",
+    "actual": "Backend contract unavailable",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "BLOCKED"
+  },
+  {
+    "id": "SEC02",
+    "requirement": "Không xem biến động chi nhánh khác.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Không xem biến động chi nhánh khác.",
+    "actual": "Backend contract unavailable",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "BLOCKED"
+  },
+  {
+    "id": "SEC03",
+    "requirement": "Không truy cập detail ngoài chi nhánh.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Không truy cập detail ngoài chi nhánh.",
+    "actual": "Backend contract unavailable",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "BLOCKED"
+  },
+  {
+    "id": "SEC04",
+    "requirement": "Không truy cập SKU ngoài quyền.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Không truy cập SKU ngoài quyền.",
+    "actual": "Backend contract unavailable",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "BLOCKED"
+  },
+  {
+    "id": "SEC05",
+    "requirement": "Không truy cập chứng từ ngoài quyền.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Không truy cập chứng từ ngoài quyền.",
+    "actual": "Backend contract unavailable",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "BLOCKED"
+  },
+  {
+    "id": "SEC06",
+    "requirement": "Count không làm lộ dữ liệu ngoài chi nhánh.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Count không làm lộ dữ liệu ngoài chi nhánh.",
+    "actual": "Backend contract unavailable",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "BLOCKED"
+  },
+  {
+    "id": "SEC07",
+    "requirement": "Role không hợp lệ bị từ chối.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Role không hợp lệ bị từ chối.",
+    "actual": "Backend contract unavailable",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "BLOCKED"
+  },
+  {
+    "id": "SEC08",
+    "requirement": "Session hết hạn xử lý đúng.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Session hết hạn xử lý đúng.",
+    "actual": "Backend contract unavailable",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "BLOCKED"
+  },
+  {
+    "id": "SEC09",
+    "requirement": "SQL injection qua search bị ngăn chặn.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "SQL injection qua search bị ngăn chặn.",
+    "actual": "Backend contract unavailable",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "BLOCKED"
+  },
+  {
+    "id": "SEC10",
+    "requirement": "SQL injection qua sort bị ngăn chặn.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "SQL injection qua sort bị ngăn chặn.",
+    "actual": "Backend contract unavailable",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "BLOCKED"
+  },
+  {
+    "id": "SEC11",
+    "requirement": "XSS qua tên sản phẩm bị ngăn chặn.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "XSS qua tên sản phẩm bị ngăn chặn.",
+    "actual": "Backend contract unavailable",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "BLOCKED"
+  },
+  {
+    "id": "SEC12",
+    "requirement": "XSS qua ghi chú bị ngăn chặn.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "XSS qua ghi chú bị ngăn chặn.",
+    "actual": "Backend contract unavailable",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "BLOCKED"
+  },
+  {
+    "id": "SEC13",
+    "requirement": "Validate ngày ở backend.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Validate ngày ở backend.",
+    "actual": "Backend contract unavailable",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "BLOCKED"
+  },
+  {
+    "id": "SEC14",
+    "requirement": "Validate loại nghiệp vụ.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Validate loại nghiệp vụ.",
+    "actual": "Backend contract unavailable",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "BLOCKED"
+  },
+  {
+    "id": "SEC15",
+    "requirement": "Validate page và page size.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Validate page và page size.",
+    "actual": "Backend contract unavailable",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "BLOCKED"
+  },
+  {
+    "id": "SEC16",
+    "requirement": "Không tồn tại endpoint ghi hoặc sửa biến động ngoài phạm vi.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Không tồn tại endpoint ghi hoặc sửa biến động ngoài phạm vi.",
+    "actual": "Backend contract unavailable",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "BLOCKED"
+  },
+  {
+    "id": "REG01",
+    "requirement": "Tổng quan không thay đổi layout.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Tổng quan không thay đổi layout.",
+    "actual": "Route HTTP 500 prevents browser verification",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "REG02",
+    "requirement": "Tồn kho không thay đổi layout.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Tồn kho không thay đổi layout.",
+    "actual": "Route HTTP 500 prevents browser verification",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "REG03",
+    "requirement": "Phiếu nhập kho không thay đổi layout.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Phiếu nhập kho không thay đổi layout.",
+    "actual": "Route HTTP 500 prevents browser verification",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "REG04",
+    "requirement": "Kiểm kê không thay đổi layout.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Kiểm kê không thay đổi layout.",
+    "actual": "Route HTTP 500 prevents browser verification",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "REG05",
+    "requirement": "Shared Header không bị ảnh hưởng.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Shared Header không bị ảnh hưởng.",
+    "actual": "Route HTTP 500 prevents browser verification",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "REG06",
+    "requirement": "Shared Sidebar không bị ảnh hưởng.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Shared Sidebar không bị ảnh hưởng.",
+    "actual": "Route HTTP 500 prevents browser verification",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "REG07",
+    "requirement": "Trạng thái tồn kho không bị thay đổi.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Trạng thái tồn kho không bị thay đổi.",
+    "actual": "Route HTTP 500 prevents browser verification",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "REG08",
+    "requirement": "Quy trình nhập kho không bị thay đổi.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Quy trình nhập kho không bị thay đổi.",
+    "actual": "Route HTTP 500 prevents browser verification",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "REG09",
+    "requirement": "Quy trình kiểm kê không bị thay đổi.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Quy trình kiểm kê không bị thay đổi.",
+    "actual": "Route HTTP 500 prevents browser verification",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "REG10",
+    "requirement": "Nghiệp vụ F20–F23 không bị thay đổi ngoài phạm vi.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Nghiệp vụ F20–F23 không bị thay đổi ngoài phạm vi.",
+    "actual": "Route HTTP 500 prevents browser verification",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "REG11",
+    "requirement": "Không ảnh hưởng VT02.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Không ảnh hưởng VT02.",
+    "actual": "Route HTTP 500 prevents browser verification",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "REG12",
+    "requirement": "Không ảnh hưởng VT03.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Không ảnh hưởng VT03.",
+    "actual": "Route HTTP 500 prevents browser verification",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "REG13",
+    "requirement": "Không ảnh hưởng VT05.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Không ảnh hưởng VT05.",
+    "actual": "Route HTTP 500 prevents browser verification",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "REG14",
+    "requirement": "Không ảnh hưởng VT06.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Không ảnh hưởng VT06.",
+    "actual": "Route HTTP 500 prevents browser verification",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "REG15",
+    "requirement": "Không có database schema diff.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Không có database schema diff.",
+    "actual": "Route HTTP 500 prevents browser verification",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "REG16",
+    "requirement": "Không có API contract diff ngoài phạm vi phê duyệt.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Không có API contract diff ngoài phạm vi phê duyệt.",
+    "actual": "Route HTTP 500 prevents browser verification",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "REG17",
+    "requirement": "Không có console error trong luồng chính.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Không có console error trong luồng chính.",
+    "actual": "Route HTTP 500 prevents browser verification",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "REG18",
+    "requirement": "Không có response cũ ghi đè response mới.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Không có response cũ ghi đè response mới.",
+    "actual": "Route HTTP 500 prevents browser verification",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "REG19",
+    "requirement": "Không có query N+1 bất hợp lý.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Không có query N+1 bất hợp lý.",
+    "actual": "Route HTTP 500 prevents browser verification",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "NOT_RUN"
+  },
+  {
+    "id": "REG20",
+    "requirement": "Kiểm tra đầy đủ viewport và zoom fallback.",
+    "preconditions": "Current checkout; read API unavailable",
+    "steps": "Exercise requirement on branch-scoped test environment; see check.cjs for smoke procedure",
+    "expected": "Kiểm tra đầy đủ viewport và zoom fallback.",
+    "actual": "Route HTTP 500 prevents browser verification",
+    "evidence": "VT04_BienDongKho_V1.5_Checkpoint.md",
+    "status": "NOT_RUN"
+  }
+]

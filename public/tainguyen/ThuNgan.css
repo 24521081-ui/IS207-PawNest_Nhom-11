@@ -7,7 +7,6 @@
     font-weight: 600;
     text-underline-offset: 3px;
 }
-.role-vt02 .bill-breadcrumb span[aria-hidden] { margin-inline: 4px; }
 .role-vt02 .staff-topbar .bill-history-link {
     margin-left: auto;
     gap: 7px;
@@ -19,26 +18,14 @@
     .role-vt02 .staff-topbar .bill-history-link { order: 1; }
 }
 
-ï»¿.role-vt02 .bill-tabs {
-    display:flex;
-    gap:4px;
-    padding:5px;
-    background:#E5EEF7;
-    border-radius:18px;
-    width:fit-content;
-    max-width:100%;
+.role-vt02 .bill-table-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
 }
-.role-vt02 .bill-tabs a {
-    display:grid;
-    place-items:center;
-    padding:12px 20px;
-    border-radius:14px;
-    color:#27364B;
-    text-align:center;
-    font-weight:700;
-    text-decoration:none;
-}
-.role-vt02 .bill-tabs [aria-current] { background:#27364B; color:#FFF8EB; }
 .role-vt02 #bill-filter { display:flex; gap:10px; margin-bottom:18px; }
 .role-vt02 #bill-filter input {
     min-width:0;
@@ -51,13 +38,122 @@
 .role-vt02 .bill-table td, .role-vt02 .bill-detail { font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
 .role-vt02 .bill-table small { display:block; margin-top:5px; color:#526176; }
 .role-vt02 .bill-table .staff-button, .role-vt02 .bill-detail .staff-button { margin:3px; }
-.role-vt02 .bill-detail output { color:#27364B; font-weight:700; }
-.role-vt02 .bill-detail [hidden] { display:none !important; }
-.role-vt02 .bill-detail form { margin-top:14px; }
-@media(max-width:640px) {
-    .role-vt02 .bill-tabs a { padding:10px 6px; font-size:13px; }
-    .role-vt02 .bill-tabs { width:100%; }
-    .role-vt02 .bill-tabs a { flex:1; }
+.role-vt02 .bill-unavailable {
+    margin: 0 0 12px;
+    padding: 8px 12px;
+    border-inline-start: 3px solid #C49A62;
+    background: #FAF7F0;
+    color: #593D1B;
+}
+.role-vt02 .bill-detail button:disabled { opacity: .55; cursor: not-allowed; }
+.bill-items { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: inherit; }
+.bill-items :is(th,td) {
+    padding: 6px 4px;
+    border-bottom: 1px solid #D6DCE1;
+    text-align: right;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+}
+.bill-items :is(th,td):first-child { width: 40%; text-align: left; }
+.bill-items :is(th,td):nth-child(2) { width: 10%; }
+.bill-items td small { display: block; color: #526176; }
+.role-vt02 .modal-box:has(.bill-detail) { width: min(620px, 100%); }
+body.role-vt02 .modal-box:has(.staff-receipt) {
+    width: min(366px, 100%);
+    padding: 0;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    background: #fff;
+}
+.role-vt02 .modal-box:has(.staff-receipt) > .close { display: none; }
+.staff-receipt {
+    box-sizing: border-box;
+    padding: 18px 16px 16px;
+    background: #fff;
+    color: #000;
+    font: 14px/1.45 Arial, sans-serif;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+    text-align: left;
+}
+.staff-receipt .bill-brand,
+.staff-receipt .bill-heading,
+.staff-receipt .bill-footer { text-align: center; }
+.staff-receipt .bill-brand {
+    padding-bottom: 16px;
+    border-bottom: 1px solid #ccc;
+}
+.staff-receipt .bill-brand strong { display: block; margin-bottom: 7px; font-size: 24px; }
+.role-vt02 .staff-receipt #bill-title {
+    margin: 0 0 8px;
+    color: inherit;
+    font: 700 18px/1.3 Arial, sans-serif;
+}
+.staff-receipt .bill-heading { margin: 17px 0 9px; }
+.staff-receipt .bill-sample { margin-top: 5px; font-size: .86em; font-weight: 700; }
+.staff-receipt :is(.bill-metadata,.bill-payment) { display: grid; gap: 6px; }
+.staff-receipt .bill-items { margin: 15px 0 0; border-block: 1px solid; }
+.staff-receipt .bill-items :is(th,td) {
+    padding: 8px 0 8px 5px;
+    border-color: #e4e4e4;
+}
+.staff-receipt .bill-items :is(th,td):first-child { padding-left: 0; }
+.staff-receipt .bill-items tbody td { font-size: .88em; }
+.staff-receipt .bill-items tbody tr:last-child td { border-bottom: 0; }
+.staff-receipt .bill-summary { padding: 12px 0 7px; font-size: 1.07em; }
+.staff-receipt .bill-cost {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 4px 0;
+}
+.staff-receipt .bill-cost > :last-child { text-align: right; }
+.staff-receipt .bill-total {
+    margin-top: 9px;
+    padding-top: 12px;
+    border-top: 1px solid;
+    font-size: 1.13em;
+}
+.staff-receipt .bill-footer {
+    margin-top: 15px;
+    padding-top: 13px;
+    border-top: 1px solid #ccc;
+}
+.staff-receipt .bill-print-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 16px; }
+
+@media print {
+    body.role-vt02:has(.staff-receipt) {
+        display: block;
+        margin: 0;
+        overflow: visible !important;
+        background: #fff;
+    }
+    body.role-vt02:has(.staff-receipt) > :not(#modal),
+    .staff-receipt .bill-print-actions { display: none !important; }
+    body.role-vt02:has(.staff-receipt) :is(.modal-backdrop,.modal-box) {
+        display: block;
+        position: static;
+        width: auto;
+        max-width: none;
+        max-height: none;
+        padding: 0;
+        overflow: visible;
+        border: 0;
+        border-radius: 0;
+        background: #fff;
+        box-shadow: none;
+        backdrop-filter: none;
+    }
+    .staff-receipt {
+        width: 80mm;
+        max-width: 100%;
+        padding: 4mm;
+        font-size: 9pt;
+    }
+    .staff-receipt .bill-brand strong { font-size: 16pt; }
+    .role-vt02 .staff-receipt #bill-title { font-size: 12pt; }
+    .staff-receipt :is(.bill-brand,.bill-payment,.bill-total,.bill-footer,tr) { break-inside: avoid; }
+    .staff-receipt .bill-items :is(th,td) { padding-block: 4px; }
 }
 
 .role-vt02 .bill-table td:is(:nth-child(2),:nth-child(4),:nth-child(5)) small,

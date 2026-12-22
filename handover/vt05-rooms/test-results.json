@@ -1,0 +1,186 @@
+{
+  "environment": "local PHP 8.2 + Edge headless; fixture UI only; live API/ACL BLOCKED",
+  "results": [
+    {
+      "name": "Runtime unconnected, no fake zero",
+      "status": "PASS"
+    },
+    {
+      "name": "Demo scripts absent on VT05 room route",
+      "status": "PASS"
+    },
+    {
+      "name": "Unique physical room KPI",
+      "status": "PASS"
+    },
+    {
+      "name": "One image per type",
+      "status": "PASS"
+    },
+    {
+      "name": "Three KPI separators",
+      "status": "PASS"
+    },
+    {
+      "name": "No page overflow 1366",
+      "status": "PASS"
+    },
+    {
+      "name": "Five columns 1366",
+      "status": "PASS"
+    },
+    {
+      "name": "Gallery fits 1366",
+      "status": "PASS"
+    },
+    {
+      "name": "No page overflow 1440",
+      "status": "PASS"
+    },
+    {
+      "name": "Five columns 1440",
+      "status": "PASS"
+    },
+    {
+      "name": "Gallery fits 1440",
+      "status": "PASS"
+    },
+    {
+      "name": "No page overflow 390",
+      "status": "PASS"
+    },
+    {
+      "name": "KPI filter",
+      "status": "PASS"
+    },
+    {
+      "name": "KPIs stay global",
+      "status": "PASS"
+    },
+    {
+      "name": "Accent-insensitive combined search",
+      "status": "PASS"
+    },
+    {
+      "name": "No search results",
+      "status": "PASS"
+    },
+    {
+      "name": "Repeat KPI clears filter",
+      "status": "PASS"
+    },
+    {
+      "name": "Unavailable aggregate",
+      "status": "PASS"
+    },
+    {
+      "name": "Correct panel opens",
+      "status": "PASS"
+    },
+    {
+      "name": "Booking view",
+      "status": "PASS"
+    },
+    {
+      "name": "Diary empty is explicit",
+      "status": "PASS"
+    },
+    {
+      "name": "History empty is explicit",
+      "status": "PASS"
+    },
+    {
+      "name": "Escape closes panel",
+      "status": "PASS"
+    },
+    {
+      "name": "Repeat card closes",
+      "status": "PASS"
+    },
+    {
+      "name": "Switch room",
+      "status": "PASS"
+    },
+    {
+      "name": "State loading",
+      "status": "PASS"
+    },
+    {
+      "name": "State forbidden",
+      "status": "PASS"
+    },
+    {
+      "name": "State expired",
+      "status": "PASS"
+    },
+    {
+      "name": "State offline",
+      "status": "PASS"
+    },
+    {
+      "name": "State error",
+      "status": "PASS"
+    },
+    {
+      "name": "State incomplete",
+      "status": "PASS"
+    },
+    {
+      "name": "Duplicate IDs rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "Mixed branch snapshot rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "Unknown does not become ready/zero",
+      "status": "PASS"
+    },
+    {
+      "name": "Confirmed empty is zero",
+      "status": "PASS"
+    },
+    {
+      "name": "Ready card shows next intake",
+      "status": "PASS"
+    },
+    {
+      "name": "Diary uses stay AND pet identity",
+      "status": "PASS"
+    },
+    {
+      "name": "Actual room history rendered",
+      "status": "PASS"
+    },
+    {
+      "name": "No business mutation requests",
+      "status": "PASS"
+    },
+    {
+      "name": "No JS errors",
+      "status": "PASS"
+    },
+    {
+      "name": "Regression route branch-dashboard",
+      "status": "PASS"
+    },
+    {
+      "name": "Regression route branch-employees",
+      "status": "PASS"
+    },
+    {
+      "name": "Regression route branch-bookings",
+      "status": "PASS"
+    },
+    {
+      "name": "Regression route le-tan-lich-dat&tab=rooms",
+      "status": "PASS"
+    },
+    {
+      "name": "Regression route care-assignments",
+      "status": "PASS"
+    }
+  ],
+  "errors": []
+}

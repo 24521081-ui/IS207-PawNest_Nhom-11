@@ -1,0 +1,904 @@
+{
+  "base": "http://localhost:8012",
+  "results": [
+    {
+      "email": "test.vt02@pawnest.local",
+      "role": "VT02",
+      "login": {
+        "http": 200,
+        "sessionHttp": 200,
+        "id": "TKeb0785297ccf999ede",
+        "role": "VT02",
+        "branch": "CN01",
+        "url": "http://localhost:8012/index.php?trang=le-tan-tong-quan"
+      },
+      "sidebar": [
+        {
+          "label": "⌂Tổng quan",
+          "url": "http://localhost:8012/index.php?trang=le-tan-tong-quan&tab=overview",
+          "navigation": "HTTP",
+          "http": 200,
+          "active": [
+            "⌂Tổng quan"
+          ],
+          "shell": {
+            "header": 1,
+            "sidebar": 1,
+            "footer": 1,
+            "role": null
+          },
+          "pass": true
+        },
+        {
+          "label": "▦Lịch hẹn",
+          "url": "http://localhost:8012/index.php?trang=le-tan-lich-dat",
+          "navigation": "HTTP",
+          "http": 200,
+          "active": [
+            "▦Lịch hẹn"
+          ],
+          "shell": {
+            "header": 1,
+            "sidebar": 1,
+            "footer": 1,
+            "role": null
+          },
+          "pass": true
+        },
+        {
+          "label": "✦Dịch vụ",
+          "url": "http://localhost:8012/index.php?trang=le-tan-lich-dat&tab=services&status=%C4%90ang%20Th%E1%BB%B1c%20Hi%E1%BB%87n",
+          "navigation": "HTTP",
+          "http": 200,
+          "active": [
+            "✦Dịch vụ"
+          ],
+          "shell": {
+            "header": 1,
+            "sidebar": 1,
+            "footer": 1,
+            "role": null
+          },
+          "pass": true
+        },
+        {
+          "label": "☷Phân công",
+          "url": "http://localhost:8012/index.php?trang=le-tan-lich-dat&tab=assignments",
+          "navigation": "HTTP",
+          "http": 200,
+          "active": [
+            "☷Phân công"
+          ],
+          "shell": {
+            "header": 1,
+            "sidebar": 1,
+            "footer": 1,
+            "role": null
+          },
+          "pass": true
+        },
+        {
+          "label": "⌂Phòng lưu trú",
+          "url": "http://localhost:8012/index.php?trang=le-tan-lich-dat&tab=rooms",
+          "navigation": "HTTP",
+          "http": 200,
+          "active": [
+            "⌂Phòng lưu trú"
+          ],
+          "shell": {
+            "header": 1,
+            "sidebar": 1,
+            "footer": 1,
+            "role": null
+          },
+          "pass": true
+        },
+        {
+          "label": "▤Thanh toán",
+          "url": "http://localhost:8012/index.php?trang=le-tan-tong-quan",
+          "navigation": "HTTP",
+          "http": 200,
+          "active": [
+            "▤Thanh toán"
+          ],
+          "shell": {
+            "header": 1,
+            "sidebar": 1,
+            "footer": 1,
+            "role": null
+          },
+          "pass": true
+        },
+        {
+          "label": "＋Bán hàng tại quầy",
+          "url": "http://localhost:8012/index.php?trang=le-tan-pos",
+          "navigation": "HTTP",
+          "http": 200,
+          "active": [
+            "＋Bán hàng tại quầy"
+          ],
+          "shell": {
+            "header": 1,
+            "sidebar": 1,
+            "footer": 1,
+            "role": null
+          },
+          "pass": true
+        },
+        {
+          "label": "▧Đơn hàng",
+          "url": "http://localhost:8012/index.php?trang=le-tan-don-hang",
+          "navigation": "HTTP",
+          "http": 200,
+          "active": [
+            "▧Đơn hàng"
+          ],
+          "shell": {
+            "header": 1,
+            "sidebar": 1,
+            "footer": 1,
+            "role": null
+          },
+          "pass": true
+        },
+        {
+          "label": "♧Khách hàng & thú cưng",
+          "url": "http://localhost:8012/index.php?trang=le-tan-khach-hang",
+          "navigation": "HTTP",
+          "http": 200,
+          "active": [
+            "♧Khách hàng & thú cưng"
+          ],
+          "shell": {
+            "header": 1,
+            "sidebar": 1,
+            "footer": 1,
+            "role": null
+          },
+          "pass": true
+        }
+      ],
+      "errors": [],
+      "unexpectedWrites": [],
+      "refreshHttp": 200,
+      "sidebarUnique": true,
+      "finalRole": "VT02",
+      "wrongRoleHttp": 403,
+      "logoutHttp": 200,
+      "afterLogoutHttp": 401,
+      "pass": true
+    },
+    {
+      "email": "test.vt03@pawnest.local",
+      "role": "VT03",
+      "login": {
+        "http": 200,
+        "sessionHttp": 200,
+        "id": "TKc984743066f0668cf6",
+        "role": "VT03",
+        "branch": "CN01",
+        "url": "http://localhost:8012/index.php?trang=care-dashboard"
+      },
+      "sidebar": [
+        {
+          "label": "▦Lịch được phân công",
+          "url": "http://localhost:8012/index.php?trang=care-assignments",
+          "navigation": "HTTP",
+          "http": 200,
+          "active": [
+            "▦Lịch được phân công"
+          ],
+          "shell": {
+            "header": 1,
+            "sidebar": 1,
+            "footer": 1,
+            "role": null
+          },
+          "pass": true
+        },
+        {
+          "label": "✦Dịch vụ đang thực hiện",
+          "url": "http://localhost:8012/index.php?trang=care-services",
+          "navigation": "HTTP",
+          "http": 200,
+          "active": [
+            "✦Dịch vụ đang thực hiện"
+          ],
+          "shell": {
+            "header": 1,
+            "sidebar": 1,
+            "footer": 1,
+            "role": null
+          },
+          "pass": true
+        },
+        {
+          "label": "♧Hồ sơ thú cưng",
+          "url": "http://localhost:8012/index.php?trang=care-pets",
+          "navigation": "HTTP",
+          "http": 200,
+          "active": [
+            "♧Hồ sơ thú cưng"
+          ],
+          "shell": {
+            "header": 1,
+            "sidebar": 1,
+            "footer": 1,
+            "role": null
+          },
+          "pass": true
+        },
+        {
+          "label": "▤Nhật ký lưu trú",
+          "url": "http://localhost:8012/index.php?trang=care-stays",
+          "navigation": "HTTP",
+          "http": 200,
+          "active": [
+            "▤Nhật ký lưu trú"
+          ],
+          "shell": {
+            "header": 1,
+            "sidebar": 1,
+            "footer": 1,
+            "role": null
+          },
+          "pass": true
+        },
+        {
+          "label": "◌Vệ sinh phòng",
+          "url": "http://localhost:8012/index.php?trang=care-rooms",
+          "navigation": "HTTP",
+          "http": 200,
+          "active": [
+            "◌Vệ sinh phòng"
+          ],
+          "shell": {
+            "header": 1,
+            "sidebar": 1,
+            "footer": 1,
+            "role": null
+          },
+          "pass": true
+        },
+        {
+          "label": "◎Hồ sơ cá nhân",
+          "url": "http://localhost:8012/index.php?trang=care-profile",
+          "navigation": "HTTP",
+          "http": 200,
+          "active": [
+            "◎Hồ sơ cá nhân"
+          ],
+          "shell": {
+            "header": 1,
+            "sidebar": 1,
+            "footer": 1,
+            "role": null
+          },
+          "pass": true
+        }
+      ],
+      "errors": [],
+      "unexpectedWrites": [],
+      "refreshHttp": 200,
+      "sidebarUnique": true,
+      "finalRole": "VT03",
+      "wrongRoleHttp": 403,
+      "logoutHttp": 200,
+      "afterLogoutHttp": 401,
+      "pass": true
+    },
+    {
+      "email": "test.vt04@pawnest.local",
+      "role": "VT04",
+      "login": {
+        "http": 200,
+        "sessionHttp": 200,
+        "id": "TK2ffa00a343ebaa9c21",
+        "role": "VT04",
+        "branch": "CN01",
+        "url": "http://localhost:8012/index.php?trang=warehouse-dashboard"
+      },
+      "sidebar": [
+        {
+          "label": "⌂Tổng quan",
+          "url": "http://localhost:8012/index.php?trang=warehouse-dashboard",
+          "navigation": "same-document",
+          "http": null,
+          "active": [
+            "⌂Tổng quan"
+          ],
+          "shell": {
+            "header": 1,
+            "sidebar": 1,
+            "footer": 1,
+            "role": null
+          },
+          "pass": true
+        },
+        {
+          "label": "▤Tồn kho chi nhánh",
+          "url": "http://localhost:8012/index.php?trang=warehouse-inventory",
+          "navigation": "same-document",
+          "http": null,
+          "active": [
+            "▤Tồn kho chi nhánh"
+          ],
+          "shell": {
+            "header": 1,
+            "sidebar": 1,
+            "footer": 1,
+            "role": null
+          },
+          "pass": true
+        },
+        {
+          "label": "＋Phiếu nhập kho",
+          "url": "http://localhost:8012/index.php?trang=warehouse-inbound",
+          "navigation": "same-document",
+          "http": null,
+          "active": [
+            "＋Phiếu nhập kho"
+          ],
+          "shell": {
+            "header": 1,
+            "sidebar": 1,
+            "footer": 1,
+            "role": null
+          },
+          "pass": true
+        },
+        {
+          "label": "−Phiếu xuất kho",
+          "url": "http://localhost:8012/index.php?trang=warehouse-outbound",
+          "navigation": "HTTP",
+          "http": 200,
+          "active": [
+            "−Phiếu xuất kho"
+          ],
+          "shell": {
+            "header": 1,
+            "sidebar": 1,
+            "footer": 1,
+            "role": null
+          },
+          "pass": true
+        },
+        {
+          "label": "☷Kiểm kê",
+          "url": "http://localhost:8012/index.php?trang=warehouse-stocktake",
+          "navigation": "HTTP",
+          "http": 200,
+          "active": [
+            "☷Kiểm kê"
+          ],
+          "shell": {
+            "header": 1,
+            "sidebar": 1,
+            "footer": 1,
+            "role": null
+          },
+          "pass": true
+        },
+        {
+          "label": "↕Biến động kho",
+          "url": "http://localhost:8012/index.php?trang=warehouse-movements",
+          "navigation": "HTTP",
+          "http": 200,
+          "active": [
+            "↕Biến động kho"
+          ],
+          "shell": {
+            "header": 1,
+            "sidebar": 1,
+            "footer": 1,
+            "role": null
+          },
+          "pass": true
+        },
+        {
+          "label": "▧Xử lý đơn",
+          "url": "http://localhost:8012/index.php?trang=warehouse-orders",
+          "navigation": "HTTP",
+          "http": 200,
+          "active": [
+            "▧Xử lý đơn"
+          ],
+          "shell": {
+            "header": 1,
+            "sidebar": 1,
+            "footer": 1,
+            "role": null
+          },
+          "pass": true
+        },
+        {
+          "label": "◎Hồ sơ cá nhân",
+          "url": "http://localhost:8012/index.php?trang=warehouse-profile",
+          "navigation": "HTTP",
+          "http": 200,
+          "active": [
+            "◎Hồ sơ cá nhân"
+          ],
+          "shell": {
+            "header": 1,
+            "sidebar": 1,
+            "footer": 1,
+            "role": null
+          },
+          "pass": true
+        }
+      ],
+      "errors": [],
+      "unexpectedWrites": [],
+      "refreshHttp": 200,
+      "sidebarUnique": true,
+      "finalRole": "VT04",
+      "wrongRoleHttp": 403,
+      "logoutHttp": 200,
+      "afterLogoutHttp": 401,
+      "pass": true
+    },
+    {
+      "email": "test.vt05@pawnest.local",
+      "role": "VT05",
+      "login": {
+        "http": 200,
+        "sessionHttp": 200,
+        "id": "TK34b0bd10d99165d461",
+        "role": "VT05",
+        "branch": "CN01",
+        "url": "http://localhost:8012/index.php?trang=branch-dashboard"
+      },
+      "sidebar": [
+        {
+          "label": "⌂Tổng quan",
+          "url": "http://localhost:8012/index.php?trang=branch-dashboard",
+          "navigation": "HTTP",
+          "http": 200,
+          "active": [
+            "⌂Tổng quan"
+          ],
+          "shell": {
+            "header": 1,
+            "sidebar": 1,
+            "footer": 1,
+            "role": null
+          },
+          "pass": true
+        },
+        {
+          "label": "♙Nhân viên",
+          "url": "http://localhost:8012/index.php?trang=branch-employees",
+          "navigation": "HTTP",
+          "http": 200,
+          "active": [
+            "♙Nhân viên"
+          ],
+          "shell": {
+            "header": 1,
+            "sidebar": 1,
+            "footer": 1,
+            "role": null
+          },
+          "pass": true
+        },
+        {
+          "label": "◎Tài khoản nhân viên",
+          "url": "http://localhost:8012/index.php?trang=branch-accounts",
+          "navigation": "HTTP",
+          "http": 200,
+          "active": [
+            "◎Tài khoản nhân viên"
+          ],
+          "shell": {
+            "header": 1,
+            "sidebar": 1,
+            "footer": 1,
+            "role": null
+          },
+          "pass": true
+        },
+        {
+          "label": "▦Lịch hẹn",
+          "url": "http://localhost:8012/index.php?trang=branch-bookings",
+          "navigation": "HTTP",
+          "http": 200,
+          "active": [
+            "▦Lịch hẹn"
+          ],
+          "shell": {
+            "header": 1,
+            "sidebar": 1,
+            "footer": 1,
+            "role": null
+          },
+          "pass": true
+        },
+        {
+          "label": "✦Dịch vụ",
+          "url": "http://localhost:8012/index.php?trang=branch-dashboard&view=services",
+          "navigation": "HTTP",
+          "http": 200,
+          "active": [
+            "✦Dịch vụ"
+          ],
+          "shell": {
+            "header": 1,
+            "sidebar": 1,
+            "footer": 1,
+            "role": null
+          },
+          "pass": true
+        },
+        {
+          "label": "≡Định mức vật tư",
+          "url": "http://localhost:8012/index.php?trang=branch-dashboard&view=materials",
+          "navigation": "HTTP",
+          "http": 200,
+          "active": [
+            "≡Định mức vật tư"
+          ],
+          "shell": {
+            "header": 1,
+            "sidebar": 1,
+            "footer": 1,
+            "role": null
+          },
+          "pass": true
+        },
+        {
+          "label": "▦Phòng lưu trú",
+          "url": "http://localhost:8012/index.php?trang=branch-rooms",
+          "navigation": "HTTP",
+          "http": 200,
+          "active": [
+            "▦Phòng lưu trú"
+          ],
+          "shell": {
+            "header": 1,
+            "sidebar": 1,
+            "footer": 1,
+            "role": null
+          },
+          "pass": true
+        },
+        {
+          "label": "◈Hàng hóa",
+          "url": "http://localhost:8012/index.php?trang=branch-dashboard&view=products",
+          "navigation": "HTTP",
+          "http": 200,
+          "active": [
+            "◈Hàng hóa"
+          ],
+          "shell": {
+            "header": 1,
+            "sidebar": 1,
+            "footer": 1,
+            "role": null
+          },
+          "pass": true
+        },
+        {
+          "label": "▤Kho hàng",
+          "url": "http://localhost:8012/index.php?trang=branch-dashboard&view=inventory",
+          "navigation": "HTTP",
+          "http": 200,
+          "active": [
+            "▤Kho hàng"
+          ],
+          "shell": {
+            "header": 1,
+            "sidebar": 1,
+            "footer": 1,
+            "role": null
+          },
+          "pass": true
+        },
+        {
+          "label": "✓Phê duyệt phiếu kho",
+          "url": "http://localhost:8012/index.php?trang=branch-approvals",
+          "navigation": "HTTP",
+          "http": 200,
+          "active": [
+            "✓Phê duyệt phiếu kho"
+          ],
+          "shell": {
+            "header": 1,
+            "sidebar": 1,
+            "footer": 1,
+            "role": null
+          },
+          "pass": true
+        },
+        {
+          "label": "♡Quyên góp",
+          "url": "http://localhost:8012/index.php?trang=branch-dashboard&view=donations",
+          "navigation": "HTTP",
+          "http": 200,
+          "active": [
+            "♡Quyên góp"
+          ],
+          "shell": {
+            "header": 1,
+            "sidebar": 1,
+            "footer": 1,
+            "role": null
+          },
+          "pass": true
+        },
+        {
+          "label": "⌁Báo cáo thống kê",
+          "url": "http://localhost:8012/index.php?trang=branch-reports",
+          "navigation": "HTTP",
+          "http": 200,
+          "active": [
+            "⌁Báo cáo thống kê"
+          ],
+          "shell": {
+            "header": 1,
+            "sidebar": 1,
+            "footer": 1,
+            "role": null
+          },
+          "pass": true
+        },
+        {
+          "label": "⌂Thông tin chi nhánh",
+          "url": "http://localhost:8012/index.php?trang=branch-info",
+          "navigation": "HTTP",
+          "http": 200,
+          "active": [
+            "⌂Thông tin chi nhánh"
+          ],
+          "shell": {
+            "header": 1,
+            "sidebar": 1,
+            "footer": 1,
+            "role": null
+          },
+          "pass": true
+        },
+        {
+          "label": "▧Đơn hàng",
+          "url": "http://localhost:8012/index.php?trang=branch-orders",
+          "navigation": "HTTP",
+          "http": 200,
+          "active": [
+            "▧Đơn hàng"
+          ],
+          "shell": {
+            "header": 1,
+            "sidebar": 1,
+            "footer": 1,
+            "role": null
+          },
+          "pass": true
+        },
+        {
+          "label": "♧Khách hàng & thú cưng",
+          "url": "http://localhost:8012/index.php?trang=branch-customers",
+          "navigation": "HTTP",
+          "http": 200,
+          "active": [
+            "♧Khách hàng & thú cưng"
+          ],
+          "shell": {
+            "header": 1,
+            "sidebar": 1,
+            "footer": 1,
+            "role": null
+          },
+          "pass": true
+        },
+        {
+          "label": "◎Hồ sơ cá nhân",
+          "url": "http://localhost:8012/index.php?trang=branch-profile",
+          "navigation": "HTTP",
+          "http": 200,
+          "active": [
+            "◎Hồ sơ cá nhân"
+          ],
+          "shell": {
+            "header": 1,
+            "sidebar": 1,
+            "footer": 1,
+            "role": null
+          },
+          "pass": true
+        }
+      ],
+      "errors": [],
+      "unexpectedWrites": [],
+      "refreshHttp": 200,
+      "sidebarUnique": true,
+      "finalRole": "VT05",
+      "wrongRoleHttp": 403,
+      "logoutHttp": 200,
+      "afterLogoutHttp": 401,
+      "pass": true
+    },
+    {
+      "email": "test.vt06@pawnest.local",
+      "role": "VT06",
+      "login": {
+        "http": 200,
+        "sessionHttp": 200,
+        "id": "TK05d776a86813cf8d52",
+        "role": "VT06",
+        "branch": null,
+        "url": "http://localhost:8012/index.php?trang=system-dashboard"
+      },
+      "sidebar": [
+        {
+          "label": "⌂Tổng quan hệ thống",
+          "url": "http://localhost:8012/index.php?trang=system-dashboard",
+          "navigation": "HTTP",
+          "http": 200,
+          "active": [
+            "⌂Tổng quan hệ thống"
+          ],
+          "shell": {
+            "header": 1,
+            "sidebar": 1,
+            "footer": 1,
+            "role": null
+          },
+          "pass": true
+        },
+        {
+          "label": "◈Chi nhánh",
+          "url": "http://localhost:8012/index.php?trang=system-branches",
+          "navigation": "HTTP",
+          "http": 200,
+          "active": [
+            "◈Chi nhánh"
+          ],
+          "shell": {
+            "header": 1,
+            "sidebar": 1,
+            "footer": 1,
+            "role": null
+          },
+          "pass": true
+        },
+        {
+          "label": "♙Nhân sự",
+          "url": "http://localhost:8012/index.php?trang=system-employees",
+          "navigation": "HTTP",
+          "http": 200,
+          "active": [
+            "♙Nhân sự"
+          ],
+          "shell": {
+            "header": 1,
+            "sidebar": 1,
+            "footer": 1,
+            "role": null
+          },
+          "pass": true
+        },
+        {
+          "label": "◈Hàng hóa & cung ứng",
+          "url": "http://localhost:8012/index.php?trang=system-products",
+          "navigation": "HTTP",
+          "http": 200,
+          "active": [
+            "◈Hàng hóa & cung ứng"
+          ],
+          "shell": {
+            "header": 1,
+            "sidebar": 1,
+            "footer": 1,
+            "role": null
+          },
+          "pass": true
+        },
+        {
+          "label": "✦Dịch vụ grooming",
+          "url": "http://localhost:8012/index.php?trang=system-services",
+          "navigation": "HTTP",
+          "http": 200,
+          "active": [
+            "✦Dịch vụ grooming"
+          ],
+          "shell": {
+            "header": 1,
+            "sidebar": 1,
+            "footer": 1,
+            "role": null
+          },
+          "pass": true
+        },
+        {
+          "label": "▦Loại phòng",
+          "url": "http://localhost:8012/index.php?trang=system-room-types",
+          "navigation": "HTTP",
+          "http": 200,
+          "active": [
+            "▦Loại phòng"
+          ],
+          "shell": {
+            "header": 1,
+            "sidebar": 1,
+            "footer": 1,
+            "role": null
+          },
+          "pass": true
+        },
+        {
+          "label": "♧Khách hàng & thú cưng",
+          "url": "http://localhost:8012/index.php?trang=system-customers",
+          "navigation": "HTTP",
+          "http": 200,
+          "active": [
+            "♧Khách hàng & thú cưng"
+          ],
+          "shell": {
+            "header": 1,
+            "sidebar": 1,
+            "footer": 1,
+            "role": null
+          },
+          "pass": true
+        },
+        {
+          "label": "↩Trả hàng và hoàn tiền",
+          "url": "http://localhost:8012/index.php?trang=system-returns",
+          "navigation": "HTTP",
+          "http": 200,
+          "active": [
+            "↩Trả hàng và hoàn tiền"
+          ],
+          "shell": {
+            "header": 1,
+            "sidebar": 1,
+            "footer": 1,
+            "role": null
+          },
+          "pass": true
+        },
+        {
+          "label": "♡Quyên góp",
+          "url": "http://localhost:8012/index.php?trang=system-donations",
+          "navigation": "HTTP",
+          "http": 200,
+          "active": [
+            "♡Quyên góp"
+          ],
+          "shell": {
+            "header": 1,
+            "sidebar": 1,
+            "footer": 1,
+            "role": null
+          },
+          "pass": true
+        },
+        {
+          "label": "◎Hồ sơ cá nhân",
+          "url": "http://localhost:8012/index.php?trang=system-profile",
+          "navigation": "HTTP",
+          "http": 200,
+          "active": [
+            "◎Hồ sơ cá nhân"
+          ],
+          "shell": {
+            "header": 1,
+            "sidebar": 1,
+            "footer": 1,
+            "role": null
+          },
+          "pass": true
+        }
+      ],
+      "errors": [],
+      "unexpectedWrites": [],
+      "refreshHttp": 200,
+      "sidebarUnique": true,
+      "finalRole": "VT06",
+      "wrongRoleHttp": 403,
+      "logoutHttp": 200,
+      "afterLogoutHttp": 401,
+      "pass": true
+    }
+  ]
+}

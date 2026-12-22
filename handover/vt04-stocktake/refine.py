@@ -1,0 +1,4 @@
+﻿from pathlib import Path
+p=Path('public/js/WarehouseCount.js');s=p.read_text(encoding='utf-8').replace('function form(){leavePicker();host.querySelectorAll',"function form(){leavePicker();window.WarehouseWorkspace.navigate('warehouse-stocktake');host.querySelectorAll");s=s.replace("if(reason.disabled){l.reason='';reason.value='';}","if(d===0n)l.reason='';reason.value=reason.disabled?'':l.reason;")
+start=s.index(" $('form-rows').addEventListener('focusout'");end=s.index("$('note').oninput",start)
+s=s[:start]+" $('form-rows').addEventListener('focusout',e=>{const row=e.target.closest('tr');if(filter&&row)setTimeout(()=>{if(!row.contains(document.activeElement)&&!draft.view(filter).some(l=>l.item.sku===row.dataset.wcSku)){row.remove();$('empty').hidden=!!$('form-rows').children.length;}},0);});"+s[end:];p.write_text(s,encoding='utf-8')

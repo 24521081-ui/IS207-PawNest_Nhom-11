@@ -1,0 +1,78 @@
+[
+  {
+    "role": "VT02",
+    "status": "PASS",
+    "errors": [],
+    "details": {
+      "calendarGroups": 72,
+      "bookings": 78
+    }
+  },
+  {
+    "role": "VT03",
+    "status": "PASS",
+    "errors": [],
+    "details": {
+      "rows": 26
+    }
+  },
+  {
+    "role": "VT04",
+    "status": "PASS",
+    "errors": [],
+    "details": {
+      "rows": 8,
+      "sku": 84,
+      "receipts": 23,
+      "counts": 16
+    }
+  },
+  {
+    "role": "VT05",
+    "status": "PASS",
+    "errors": [],
+    "details": {
+      "revenue": "128,5 tr",
+      "donutSelected": true,
+      "periodRevenue": "39,8 tr",
+      "receipts": 12,
+      "employees": 8,
+      "staffPanel": true
+    }
+  },
+  {
+    "role": "VT06",
+    "status": "PASS",
+    "errors": [],
+    "details": {
+      "content": "Dữ liệu mẫu\nPhạm vi\nToàn hệ thống\nPawNest Thảo Điền\nPawNest Phú Nhuận\nPawNest Quận 7\nKỳ báo cáo\nNgày\nTuần\nTháng\nNăm\nTùy chọn\nNgày tham chiếu\n\n01/12/2026 – 31/12/2026\n\nDoanh số\n717.275.000 ₫\nĐơn hàng\n1503\nLịch đặt\n954\nDoanh số theo ngày\n01/12/2026\n32.375.000 ₫\n02/12/2026\n34.500.000 ₫\n03/12/2026\n36.625.000 ₫\n04/12/2026\n33.225.000 ₫\n05/12/2026\n35.350.000 ₫\n06/12/2026\n31.950.000 ₫\n07/12/2026\n34.075.000 ₫\n08/12/2026\n30.675.000 ₫\n09/12/2026\n38.325.000 ₫\n10/12/2026\n34.925.000 ₫\n11/12/2026\n37.050.000 ₫\n12/12/2026\n33.650.000 ₫\n13/12/2026\n35.775.000 ₫\n14/12/2026\n32.375.000 ₫\n15/12/2026\n34.500.000 ₫\n16/12/2026\n36.625.000 ₫\n17/12/2026\n33.225.000 ₫\n18/12/2026\n35.350.000 ₫\n19/12/2026\n31.950.000 ₫\n20/12/2026\n34.075.000 ₫\n21/12/2026\n30.675.000 ₫\nDoanh số theo chi nhánh\nPawNest Thảo Điền\n192.950.000 ₫\nPawNest Phú Nhuận\n242.775.000 ₫\nPawNest Quận 7\n281.550.000 ₫\nHiệu quả chi nhánh\nChi nhánh\tDoanh số\tĐơn hàng\tLịch đặt\tThao tác\nPawNest Thảo Điền\t192.950.000 ₫\t396\t255\tChi tiết\nPawNest Phú Nhuận\t242.775.000 ₫\t501\t318\tChi tiết\nPawNest Quận 7\t281.550.000 ₫\t606\t381\tChi tiết",
+      "cn03": "PawNest Quận 7\t281.550.000 ₫\t606\t381\tChi tiết"
+    }
+  },
+  {
+    "test": "POST API blocked",
+    "status": "PASS"
+  },
+  {
+    "test": "VT02 Overview sample",
+    "status": "PASS",
+    "revenue": "8.450.000",
+    "rooms": "18",
+    "activity": 6,
+    "bars": 4,
+    "errors": []
+  },
+  {
+    "test": "VT02 Overview -> Calendar -> Overview keeps sample",
+    "status": "PASS"
+  },
+  {
+    "test": "VT02 Rooms sample via Overview link",
+    "status": "PASS",
+    "cards": 18
+  },
+  {
+    "test": "Original VT05 has no sample loader",
+    "status": "PASS"
+  }
+]

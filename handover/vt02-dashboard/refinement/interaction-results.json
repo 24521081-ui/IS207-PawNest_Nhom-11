@@ -1,0 +1,38 @@
+﻿[
+    {
+        "pass":  true,
+        "name":  "Queue hover uses #EDF4F9"
+    },
+    {
+        "pass":  true,
+        "name":  "Hover preserves geometry, weight and font size"
+    },
+    {
+        "pass":  true,
+        "name":  "Room chart container has no hover background"
+    },
+    {
+        "pass":  true,
+        "name":  "Keyboard Tab reaches handover with visible focus"
+    },
+    {
+        "pass":  true,
+        "name":  "No uncaught JS error or unhandled promise rejection"
+    },
+    {
+        "pass":  true,
+        "name":  "VT03 does not load ReceptionOverview stylesheet or scope"
+    },
+    {
+        "pass":  true,
+        "name":  "VT04 does not load ReceptionOverview stylesheet or scope"
+    },
+    {
+        "pass":  true,
+        "name":  "VT05 does not load ReceptionOverview stylesheet or scope"
+    },
+    {
+        "pass":  true,
+        "name":  "VT06 does not load ReceptionOverview stylesheet or scope"
+    }
+]

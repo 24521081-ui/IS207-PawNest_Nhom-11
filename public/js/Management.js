@@ -3,9 +3,13 @@ window.renderManagement = function ({root, admin, db, esc, operations}) {
     const nav = document.querySelector('[data-management].is-active');
     const page = nav.dataset.management;
     const branch = admin.branchCode;
+    const branchView = admin.roleCode === 'VT06' && page === 'branches';
+    const selectedBranch = branchView ? new URLSearchParams(location.search).get('id') : null;
     const today = StaffDemo.today();
     const date = s => s?.slice(0,10).split('/').reverse().join('-');
     const money = n => n == null ? '—' : n.toLocaleString('vi-VN')+' ₫';
+    const stockPriority = row => row.qty<=0 || row.status==='Hết hàng' ? 0
+        : row.qty<=row.minimum || row.status==='Sắp hết' ? 1 : 2;
     const unique = xs => [...new Set(xs.filter(Boolean))];
     const options = (values, selected) => values.map(v =>
         `<option ${v===selected?'selected':''}>${esc(v)}</option>`).join('');
@@ -13,12 +17,16 @@ window.renderManagement = function ({root, admin, db, esc, operations}) {
     const cards = items => `<div class="mg-cards">${items.map(([title,value]) =>
         `<article>${esc(title)}<strong>${esc(value)}</strong></article>`).join('')}</div>`;
     const empty = '<p>Chưa có dữ liệu phù hợp.</p>';
-    function table(headers,rows,button) {
+    function table(headers,rows,action) {
         if (!rows.length) return empty;
         return `<div class="mg-scroll"><table><thead><tr>${headers.map(h=>`<th>${esc(h)}</th>`).join('')}
-            ${button?'<th>Chi tiết</th>':''}</tr></thead><tbody>${rows.map((row,i)=>
-            `<tr>${row.map(v=>`<td>${esc(v || (v===0?0:'—'))}</td>`).join('')}
-            ${button?`<td><button type="button" data-row="${i}">${button}</button></td>`:''}</tr>`).join('')}</tbody></table></div>`;
+            ${action?'<th>Thao tác</th>':''}</tr></thead><tbody>${rows.map((row,i)=>
+            `<tr>${row.map((v,j)=>{
+                const text = v || (v===0 ? 0 : '—');
+                const isCode = /^(Mã|SKU)/.test(headers[j]) || (page === 'materials' && headers[j] === 'Dịch vụ');
+                return `<td>${isCode ? StaffTable.code(text) : esc(text)}</td>`;
+            }).join('')}
+            ${action?`<td>${typeof action === 'function' ? action(i) : `<button type="button" data-row="${i}">${action}</button>`}</td>`:''}</tr>`).join('')}</tbody></table></div>`;
     }
     function chart(title, rows, format=String) {
         const max = Math.max(1,...rows.map(r=>r[1]));
@@ -26,9 +34,19 @@ window.renderManagement = function ({root, admin, db, esc, operations}) {
             `<div class="mg-bar"><span>${esc(name)}</span><meter min="0" max="${max}" value="${n}" aria-label="${esc(name)}"></meter><b>${esc(format(n))}</b></div>`).join(''):empty);
     }
     root.classList.add('mg');
+    if (selectedBranch !== null) {
+        const selected = db.branchRows.find(item => item.id === selectedBranch);
+        const summary = selected
+            ? branchDashboard()
+            : '<p role="alert">Không tìm thấy chi nhánh trong danh sách.</p>';
+        root.innerHTML = `<section><h2>${esc(selected?.title || 'Chi nhánh')} · ${esc(selectedBranch)}</h2>
+            <a href="${esc(nav.href)}">← Quay lại danh sách chi nhánh</a></section>${summary}`;
+        return;
+    }
     root.innerHTML = '<small>Dữ liệu mẫu</small><div id="mg-body"></div><dialog aria-labelledby="mg-title"></dialog>';
     const body = root.querySelector('#mg-body'), dialog = root.querySelector('dialog');
-    function show(title, content) {
+    function show(title, content, {drawer = false} = {}) {
+        dialog.classList.toggle('mg-service-drawer', drawer);
         dialog.innerHTML = `<button type="button" class="mg-close" aria-label="Đóng">×</button><h2 id="mg-title">${esc(title)}</h2>${content}<p role="alert"></p>`;
         dialog.querySelector('button').onclick=()=>dialog.close();
         dialog.showModal();
@@ -40,6 +58,21 @@ window.renderManagement = function ({root, admin, db, esc, operations}) {
     } catch (error) {
         console.error(error);
         body.innerHTML='<p role="alert">Không tải được dữ liệu. Vui lòng tải lại trang.</p>';
+    }
+
+    function branchDashboard({waiting, rooms, alerts, appointments, links = {}} = {}) {
+        const count = rows => rows?.length ?? '—';
+        const unavailable = '<p>Chưa có API cung cấp dữ liệu.</p>';
+        const section = (title, headers, rows, link) =>
+            panel(title, (rows ? table(headers, rows) : unavailable) + (link || ''));
+        return cards([['Phiếu chờ duyệt',count(waiting)],['Phòng cần xử lý',count(rooms)],
+            ['SKU sắp hết',count(alerts)],['Lịch hôm nay',appointments ?? '—']]) +
+            section('Phiếu kho chờ quyết định',['Mã phiếu','Loại','Ngày lập','Nội dung'],
+                waiting?.map(x=>[x.id,x.type,x.date,x.title]),links.approvals) +
+            section('Phòng cần xử lý',['Mã phòng','Phòng','Trạng thái'],
+                rooms?.map(x=>[x.id,x.title,x.status]),links.rooms) +
+            section('Cảnh báo tồn kho',['SKU','Tên hàng','Khả dụng','Trạng thái'],
+                alerts?.map(x=>[x.id,x.title,x.qty,x.status]),links.inventory);
     }
 
     // Cùng một danh sách SKU ở cả hai màn. Tồn quầy chỉ có số khả dụng.
@@ -88,11 +121,10 @@ window.renderManagement = function ({root, admin, db, esc, operations}) {
         const alerts = stock.filter(x=>['Sắp hết','Hết hàng'].includes(x.status));
         if (page==='dashboard') {
             const link = (id,label)=>`<a href="${esc(document.querySelector('[data-management="'+id+'"]').href)}">${esc(label)} →</a>`;
-            body.innerHTML=cards([['Phiếu chờ duyệt',waiting.length],['Phòng cần xử lý',tasks.length],
-                ['SKU sắp hết',alerts.length],['Lịch hôm nay',data.shared.appointments.filter(x=>x.date===today && !['Đã Hủy','Từ Chối'].includes(x.status)).length]])+
-                panel('Phiếu kho chờ quyết định',table(['Mã phiếu','Loại','Ngày lập','Nội dung'],waiting.map(x=>[x.id,x.type,x.date,x.title]))+link('approvals','Phê duyệt phiếu kho'))+
-                panel('Phòng cần xử lý',table(['Mã phòng','Phòng','Trạng thái'],tasks.map(x=>[x.id,x.title,x.status]))+link('rooms','Phòng lưu trú'))+
-                panel('Cảnh báo tồn kho',table(['SKU','Tên hàng','Khả dụng','Trạng thái'],alerts.map(x=>[x.id,x.title,x.qty,x.status]))+link('inventory','Kho hàng'));
+            body.innerHTML = branchDashboard({waiting, rooms:tasks, alerts,
+                appointments:data.shared.appointments.filter(x=>x.date===today && !['Đã Hủy','Từ Chối'].includes(x.status)).length,
+                links:{approvals:link('approvals','Phê duyệt phiếu kho'),rooms:link('rooms','Phòng lưu trú'),
+                    inventory:link('inventory','Kho hàng')}});
             return;
         }
         if (page==='reports') return reports(data.shared);
@@ -125,26 +157,50 @@ window.renderManagement = function ({root, admin, db, esc, operations}) {
         }[page];
         const filters=['role','type','category','status','Loai_TC'].filter(k=>rows.some(x=>x[k]));
         const available=employees.filter(x=>!accounts.has(x.id)&&x.status==='Đang Làm Việc');
-        const add={employees:'Thêm nhân viên',accounts:'Thêm tài khoản',rooms:'Thêm phòng'}[page];
+        const add={employees:'Thêm nhân viên',accounts:'Thêm tài khoản',rooms:'Thêm phòng',services:'Thêm dịch vụ'}[page];
         body.innerHTML=`<section><div class="mg-tools"><label>Tìm kiếm<input type="search" placeholder="Nhập từ khóa"></label>
             ${filters.map(k=>`<label>${labels[k]}<select name="${k}"><option value="">Tất cả</option>${options(unique(rows.map(x=>x[k])))}</select></label>`).join('')}
-            ${add?`<button class="primary">${add}</button>`:''}</div><div class="mg-list"></div></section>`;
+            ${add?`<button type="button" class="primary${page==='services'?' mg-add-service':''}">${add}</button>`:''}</div><div class="mg-list"></div></section>`;
         const list=body.querySelector('.mg-list');
         const value=(x,k)=>['price','total','So_Tien_Muc_Tieu'].includes(k)?money(x[k]):x[k];
+        const priority={
+            approvals:row=>Number(!row.pending),
+            rooms:row=>Number(!['Đang Vệ Sinh','Bảo Trì'].includes(row.status)),
+            inventory:stockPriority
+        }[page];
         function draw(){
             const term=body.querySelector('input').value.trim().toLowerCase();
             const visible=rows.filter(x=>[...body.querySelectorAll('select')].every(s=>!s.value||s.value===x[s.name])
                 && [...columns,...extra].some(k=>String(x[k]??'').toLowerCase().includes(term)));
-            list.innerHTML=table(columns.map(k=>labels[k]),visible.map(x=>columns.map(k=>value(x,k))),'Xem');
+            if(priority)visible.sort((a,b)=>priority(a)-priority(b));
+            list.innerHTML=table(columns.map(k=>labels[k]),visible.map(x=>columns.map(k=>value(x,k))),'Chi tiết');
             list.querySelectorAll('button').forEach(b=>b.onclick=()=>detail(visible[b.dataset.row]));
         }
         body.oninput=draw;
         draw();
-        if(add) body.querySelector('.primary').onclick=()=>edit();
+        if(add) body.querySelector('.primary').onclick=page==='services' ? addService : ()=>edit();
         if(page==='materials'&&!rows.length){
             list.innerHTML=panel('Định mức theo dịch vụ','<p>Chưa có định mức vật tư.</p>');
             body.querySelector('.mg-tools').remove();
             body.oninput=null;
+        }
+        function addService() {
+            show(add,`<form aria-describedby="mg-service-blocker">
+                <label>Tên dịch vụ<input name="title" maxlength="150" required autofocus></label>
+                <label>Loại dịch vụ<input name="category" maxlength="100" required></label>
+                <label>Giá (₫)<input type="number" name="price" min="0" step="0.01" required></label>
+                <label>Thời lượng (phút)<input type="number" name="duration" min="1" step="1" required></label>
+                <label>Đối tượng áp dụng<input name="petType" maxlength="30"></label>
+                <label>Mô tả<textarea name="description" rows="3"></textarea></label>
+                <p id="mg-service-blocker">Chưa có API tạo dịch vụ. Hiện chưa thể lưu.</p>
+                <div class="mg-service-actions">
+                    <button type="button" data-cancel-service>Hủy</button>
+                    <button type="submit" class="primary" disabled>Lưu</button>
+                </div>
+            </form>`,{drawer:true});
+            const form=dialog.querySelector('form');
+            form.onsubmit=e=>e.preventDefault();
+            form.querySelector('[data-cancel-service]').onclick=()=>dialog.close();
         }
         function detail(x) {
             show(x.title||x.Ma_DV,`<dl>${[...columns,...extra].map(k=>`<dt>${labels[k]}</dt><dd>${esc(value(x,k))}</dd>`).join('')}</dl>`);
@@ -298,7 +354,8 @@ window.renderManagement = function ({root, admin, db, esc, operations}) {
                 if(rows.some(r=>!r.status))counts.push(['Chưa phân loại',rows.filter(r=>!r.status).length]);
                 out.innerHTML+=cards([['Dòng tồn kho',rows.length],...counts])+
                     chart('SKU theo chi nhánh',group(rows,'branch').map(([id,rs])=>[name(id),rs.length]))+
-                    panel('Tồn kho hiện tại',table(['Chi nhánh','SKU','Mặt hàng','Khả dụng','Trạng thái'],rows.map(x=>[name(x.branch),x.id,x.title,x.qty,x.status])));
+                    panel('Tồn kho hiện tại',table(['Chi nhánh','SKU','Mặt hàng','Khả dụng','Trạng thái'],
+                        rows.sort((a,b)=>stockPriority(a)-stockPriority(b)).map(x=>[name(x.branch),x.id,x.title,x.qty,x.status])));
                 return;
             }
             if(page==='donations'){
@@ -310,12 +367,16 @@ window.renderManagement = function ({root, admin, db, esc, operations}) {
                 return;
             }
             const results=selected.map(b=>[b,sales.filter(x=>x.branch===b.id)]);
-            const directory=page==='branches';
             out.innerHTML+=metrics(sales)+
                 (page==='dashboard'?chart('Doanh số theo ngày',byDate(sales).map(([day,rs])=>[day,sum(rs,'revenue')]),money):'')+
                 chart('Doanh số theo chi nhánh',results.filter(([,rs])=>rs.length).map(([b,rs])=>[b.title,sum(rs,'revenue')]),money)+
-                panel(directory?'Danh sách chi nhánh':'Hiệu quả chi nhánh',table(directory?['Chi nhánh','Địa chỉ','Điện thoại','Trạng thái']:['Chi nhánh','Doanh số','Đơn hàng','Lịch đặt'],
-                    results.map(([b,rs])=>directory?[b.title,b.address,b.SDT,b.status]:[b.title,money(sum(rs,'revenue')),sum(rs,'orders'),sum(rs,'bookings')]),'Xem'));
+                (branchView ? panel('Danh sách chi nhánh',table(['Chi nhánh','Địa chỉ','Điện thoại','Trạng thái'],
+                    selected.map(b=>[b.title,b.address,b.SDT,b.status]), i=>{
+                        const b = selected[i];
+                        const href = P.staffUrl('system-branches',{id:b.id});
+                        return `<a class="mg-row-link" href="${esc(href)}" aria-label="Xem ${esc(b.title)}">Xem</a>`;
+                    })) : panel('Hiệu quả chi nhánh',table(['Chi nhánh','Doanh số','Đơn hàng','Lịch đặt'],
+                    results.map(([b,rs])=>[b.title,money(sum(rs,'revenue')),sum(rs,'orders'),sum(rs,'bookings')]),'Chi tiết')));
             out.querySelectorAll('[data-row]').forEach(button=>button.onclick=()=>{
                 const [b,rs]=results[button.dataset.row];
                 show(b.title,`<p>${esc([b.address,b.Phuong_Xa,b.Tinh_Thanh,b.SDT,b.status].filter(Boolean).join(' · '))}</p>`+

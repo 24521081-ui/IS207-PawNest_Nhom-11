@@ -138,12 +138,14 @@
 </path>
 </svg>
 </button>
+<?php if (empty($user)): ?>
 <button class="iconbtn" aria-label="Tài khoản" onclick="accountMenu()">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M20 21v-2a7 7 0 0 0-14 0v2 M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10">
 </path>
 </svg>
 </button>
+<?php else: require THU_MUC_VIEWS . '/Components/TaiKhoanHeader.php'; endif; ?>
 <a href="index.php?trang=gio-hang" class="iconbtn" aria-label="Giỏ hàng">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
 <path d="M3 3h2l3 13h11l2-9H6 M9 21h.01 M18 21h.01">

@@ -1,0 +1,17 @@
+[
+  {
+    "File": ".agents/skills/pawnest-fe/SKILL.md",
+    "Marker": "## VT02 Reception Calendar Refinement",
+    "Text": "\n\n## VT02 Reception Calendar Refinement\n\nThiết kế Reception đã được Minh khóa trong prompt ngày 20/12/2026. Dùng [reference Design System hiện hữu](../../../docs/frontend/reception-design-system.md#calendar-và-tổng-quan--reception-workspace-refinement) và [báo cáo/ảnh/test/Learn](../../../handover/vt02-calendar/REPORT.md) khi sửa Calendar. Giữ cột khi mở panel bằng viewport clipping; đếm booking ID thay số thú; bảo toàn services/fees/assignment và năm nhóm menu. Không dùng StaffDemo làm nguồn live, không giả read state/availability/giá hoặc thành công nghiệp vụ. Backend thiếu thì giữ unknown/unconnected và BLOCKED đúng phần phụ thuộc.\n"
+  },
+  {
+    "File": ".agents/skills/pawnest-integration/SKILL.md",
+    "Marker": "## VT02 Reception Calendar Refinement",
+    "Text": "\n\n## VT02 Reception Calendar Refinement\n\nXem [source mapping, freeze verification và dependency](../../../handover/vt02-calendar/REPORT.md). Calendar hiện chỉ có presentation; model mount không phải hợp đồng API. Không nối handler localStorage để giả tiếp nhận/đổi lịch/hủy. Kiểm shared availability của website, quyền/nhánh, mốc nhận khác mốc bắt đầu Grooming, hold/expiry, transaction atomic, recheck và idempotency trước mutation. Phương án/đơn giá phải từ nguồn đã duyệt; không suy từ grid hoặc phí fixture. Không sửa database/routine/seed, không tự xác nhận race-condition safety từ test UI.\n"
+  },
+  {
+    "File": ".agents/skills/pawnest-integration/references/vt02-schema-freeze-learn.md",
+    "Marker": "## Reception Workspace implementation, 20/12/2026",
+    "Text": "\n\n## Reception Workspace implementation, 20/12/2026\n\nSau prompt cho phép triển khai UI độc lập, Calendar Tuần/Ngày/Danh sách, panel clipping, search/filter/warning và preview alternatives đã có. Tổng quan không còn dùng số StaffDemo như live: thiếu API thì —/unconnected. Không thay schema/routine/SQL, không seed/reset/ghi nghiệp vụ. Source API vẫn chỉ Auth, nên tiếp nhận/đổi lịch/hold/phí/cancellation/read persistence/sync vẫn BLOCKED.\n\nBài học có đủ bối cảnh, nguyên nhân, quyết định, lựa chọn bị loại, cách làm/source, rủi ro, test và tái sử dụng ở [Learn của báo cáo hiện tại](../../../../handover/vt02-calendar/REPORT.md#j-skill--learn); các skill UI/kỹ thuật tại [Design System](../../../../docs/frontend/reception-design-system.md). Đã tìm và sửa helper SVG thiếu path, spacing editor và cập nhật expectation regression cho default Calendar. File hash bảo toàn chỉ chứng minh source/database files không đổi, không chứng nhận metadata live hay transaction. Kiểm font CDP/viewport/fixture không thay kiểm API/role/CSRF/rollback/concurrency thật.\n"
+  }
+]

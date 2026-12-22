@@ -1,0 +1,1274 @@
+[
+  {
+    "file": "app/Views/Components/ChanTrang.php",
+    "sha256": "4665498c66b43eacf53b88bab8ae11455b98a9d97d405e23699d785c2daab5a1"
+  },
+  {
+    "file": "app/Views/Components/DauTrang.php",
+    "sha256": "f56eb8a18e8ddd5b16b21f3da2b30dbee5438f36ce508de335566bdb9040ba7f"
+  },
+  {
+    "file": "app/Views/Components/LoiNhapLieu.php",
+    "sha256": "23cb794034e7c4be2181fd8d8142265d0af829558cbffb56f3c1944ca4316d64"
+  },
+  {
+    "file": "app/Views/Components/ManagementPages.php",
+    "sha256": "4f01c853d75bed7a9f6c428046cf9b22b22f28fabc74341b77093828b09dc61c"
+  },
+  {
+    "file": "app/Views/Components/MenuQuanTri.php",
+    "sha256": "4d3aebaea0618785863646079efa095863767772970a27aa2bb99ff17972d261"
+  },
+  {
+    "file": "app/Views/Components/MenuReceptionRefined.php",
+    "sha256": "d4ba25702da888b2b6c5dcd1037e562b5ec01d28829af381ef34c0d04c1b0a5f"
+  },
+  {
+    "file": "app/Views/Components/MenuTaiKhoan.php",
+    "sha256": "6c63ebb051518f0092bb527c2d9222edb162c76265df1cd38a3d96f1276d246f"
+  },
+  {
+    "file": "app/Views/Components/MenuVanHanh.php",
+    "sha256": "5110c689c4ca98e2a25c6ec9bc1902881c2a007569c35fc0bb9810a5506197cb"
+  },
+  {
+    "file": "app/Views/Components/NhanTrangThai.php",
+    "sha256": "c0bc4652b1e5aae6a28dc4f73917040b65f9743377af3379005b4c3980a61a51"
+  },
+  {
+    "file": "app/Views/Components/PhanTrang.php",
+    "sha256": "f9b6b977162fb578123bd44349b09bc2daf6a69d4fabd0df096df6d709da5f74"
+  },
+  {
+    "file": "app/Views/Components/RefinedManagementPages.php",
+    "sha256": "022bd5ec12b0c9f4fa450ce796c09de3fd5a0418a3c79833f3c7846e4fdae8da"
+  },
+  {
+    "file": "app/Views/Components/RefinedMenuKho.php",
+    "sha256": "0346c184ad796d509068f865197cced7d15edf8edd0431c12ed8d31462abbfba"
+  },
+  {
+    "file": "app/Views/Components/RefinedMenuQuanTri.php",
+    "sha256": "0e9d1d6a74b145f154115c55a2909bea71226af2d24e8ead46177169787d8152"
+  },
+  {
+    "file": "app/Views/Components/TaiKhoanHeader.php",
+    "sha256": "7a22d6a6cd44c2e2710352345b6edcb301547b688194ec6dc272c17207ffe541"
+  },
+  {
+    "file": "app/Views/Components/ThongBao.php",
+    "sha256": "4486af3e6d365dec3c42f30b9ae2be3139a3f48dc5b772e1c64e966d437f8926"
+  },
+  {
+    "file": "app/Views/Components/XacNhanThaoTac.php",
+    "sha256": "ac904b6440ed32787f17a2c763abc5a824c3d9c8c7489d697febac7a1b09105f"
+  },
+  {
+    "file": "app/Views/CuaHang/LocChiNhanh.php",
+    "sha256": "d128d98309ec7d10bb70d987a9be5ac0dcd07ec2edb18a05ae8be57f95960170"
+  },
+  {
+    "file": "app/Views/CuaHang/TrangChu.php",
+    "sha256": "1b2f8d51cd39bc10854fc2cd4bc9f626188e096c816365e144a119f5c8ce9e53"
+  },
+  {
+    "file": "app/Views/Errors/KhongCoQuyen.php",
+    "sha256": "285506923c257b21553a20a1a0bc79898f5cc65fb3261bc4c3e21790b58bc6d0"
+  },
+  {
+    "file": "app/Views/Errors/KhongTimThay.php",
+    "sha256": "569771c3de039523a264b8971ff2b27836ddbfaded5e1a3d3c2f5852871a9f3b"
+  },
+  {
+    "file": "app/Views/Errors/LoiServer.php",
+    "sha256": "8fc1d7a401ae8402bda5099da874d0e4af1f301a3dc026ef18a3684e4107e705"
+  },
+  {
+    "file": "app/Views/layouts/FrameLeTanMoi.php",
+    "sha256": "b3eb1ee86c04d75f981f66831ed756beab9687f9ed4f22d50c1d1dcc7e97ca41"
+  },
+  {
+    "file": "app/Views/layouts/KhungCuaHang.php",
+    "sha256": "b588f3c98580fb2e5a24337cc0716f1625198284f954b30bad7a4fa14234f34e"
+  },
+  {
+    "file": "app/Views/layouts/KhungLeTanRefined.php",
+    "sha256": "81d4f785012a481655ba61440c470308057e7f935d22e592fc588cbdf73d244d"
+  },
+  {
+    "file": "app/Views/layouts/KhungNoiBoMoi.php",
+    "sha256": "94f806ee0ad20ea296f11ef294f5cad5d03d326c4419537e55c28298d10805c5"
+  },
+  {
+    "file": "app/Views/layouts/KhungTaiKhoan.php",
+    "sha256": "d6c75d7a2cfdc8237fd7a81e4fbb1627009576a5673bb195b0b3972fc883acdb"
+  },
+  {
+    "file": "app/Views/layouts/KhungVanHanh.php",
+    "sha256": "8cd05fbdbc8b5907d4bdb46d267072e9c9352627bd8f0d522aa2575d86d74355"
+  },
+  {
+    "file": "app/Views/VanHanh/BangVaForm.php",
+    "sha256": "8eb97919c9ae6a315947c4d2b27e49fff5b44cb14b7d1bd912e8728424258100"
+  },
+  {
+    "file": "app/Views/VanHanh/DanhMucDichVuChiNhanh.php",
+    "sha256": "d3443300fda02a067dc8c80beddabc48de2f15e358d3c653d12935055c9ba744"
+  },
+  {
+    "file": "app/Views/VanHanh/DanhSach.php",
+    "sha256": "fa4aab54f7e608f76da46fba3e4f6b6470476587b8ec23d797edf102a8112110"
+  },
+  {
+    "file": "app/Views/VanHanh/DuLieuXemTruoc.php",
+    "sha256": "a47b1868048dc22429167cae196bd7b855c910a3cbc49e33aef42ad289c2d77d"
+  },
+  {
+    "file": "app/Views/VanHanh/PhanCong.php",
+    "sha256": "ed3b81256739cf8574cbc33ff9e94849e054176e698ed58a3755ec56d4c10dea"
+  },
+  {
+    "file": "app/Views/VanHanh/PhongLuuTru.php",
+    "sha256": "ce013c3d56dd21cf4e07ad2482b79e0d58213a77aed832bb349ee3b40b533761"
+  },
+  {
+    "file": "app/Views/VanHanh/Portal.php",
+    "sha256": "2f3b2db99dd2732347ff334510324a8e7755107c0584313521e705bdca06513c"
+  },
+  {
+    "file": "app/Views/VanHanh/QuanLyXemTruoc.php",
+    "sha256": "35e107b41604a4ea6e2493400af2bf9aa288ee2216aecbbdd381838f003361bc"
+  },
+  {
+    "file": "app/Views/VanHanh/TongQuan.php",
+    "sha256": "3c7234d43fa6e3e8350b1ded7c85ff3d7539729f92a49d7984622e8f3774f8d6"
+  },
+  {
+    "file": "app/Views/VanHanh/TongQuanChiNhanh.php",
+    "sha256": "5ec0ef4ab8db65a1f82becb2de4bbdcb75c5e9160dadc976be5081f6a89fdfdd"
+  },
+  {
+    "file": "app/Views/VanHanh/TongQuanNguon.php",
+    "sha256": "8c4e36b6d0d5fd00109fe62642a107b6c4a1623db424a4eb114ebe93731c7233"
+  },
+  {
+    "file": "app/Views/VanHanh/VongDoiDichVu.php",
+    "sha256": "0eca05fd52e94536840985e77a5d12776f9cb1864234090333a1cd9462a11852"
+  },
+  {
+    "file": "app/Views/XacThuc/DangKy.php",
+    "sha256": "007eefae68ea39d7caf27ee9c3b704212b3336ce78aa8f8837a90d17c25e0e9e"
+  },
+  {
+    "file": "app/Views/XacThuc/DangNhap.php",
+    "sha256": "d86923b14bc762e05cc05f2b6db1af37e11870d856fc4dae8f7886098f51f945"
+  },
+  {
+    "file": "app/Views/XacThuc/DoiMatKhau.php",
+    "sha256": "61b57f2ea638eb762aa8b29aef98f7f382736c3285042cb30aa40c7376a999cb"
+  },
+  {
+    "file": "app/Views/CuaHang/ChiNhanh/ChiTiet.php",
+    "sha256": "d73be9e5a4a0886b7510bb424cb711284f6c4b457da2f5d6bec06a205e2f630a"
+  },
+  {
+    "file": "app/Views/CuaHang/ChiNhanh/DanhSach.php",
+    "sha256": "a46e30e747e2b3231f0e15e172c545bbf6556ad876dfa5f53411864254f924cc"
+  },
+  {
+    "file": "app/Views/CuaHang/DatHang/Forms.php",
+    "sha256": "a7ab773f7e930d0d373e24bb6b957bb19458ff6b78cd30e41dd86e71e923e324"
+  },
+  {
+    "file": "app/Views/CuaHang/DatHang/KetQua.php",
+    "sha256": "c5106f58944415da3d54b13259c96949edd6a60cb76d5aaddf670d1199ee0995"
+  },
+  {
+    "file": "app/Views/CuaHang/DatLich/Forms.php",
+    "sha256": "d3e632c3d7ea3449d386909f9bde2d8b8c9debe18fe919211dfbcf88f9370383"
+  },
+  {
+    "file": "app/Views/CuaHang/DatLich/Forms_Informations.php",
+    "sha256": "f1802cdb614d83731554cdbf4697778d0189e83370e17b068004715f21d2cac5"
+  },
+  {
+    "file": "app/Views/CuaHang/DatLich/KetQua.php",
+    "sha256": "c5106f58944415da3d54b13259c96949edd6a60cb76d5aaddf670d1199ee0995"
+  },
+  {
+    "file": "app/Views/CuaHang/DichVu/ChiTietDV.php",
+    "sha256": "caa9fb59e1ca0f7c629971a33e725cd47ce39d09b14a3324f97104e942e3321b"
+  },
+  {
+    "file": "app/Views/CuaHang/DichVu/DanhSach.php",
+    "sha256": "5c9153049a913e23e47f75f23f61b4c5784b57b2ecb0352bd80adcfd248b334c"
+  },
+  {
+    "file": "app/Views/CuaHang/GioHang/DanhSach.php",
+    "sha256": "4ec2a35c5f2bf6cac901ccb4e36c3cbe6e090cf51b0356a8944512b7651b4aef"
+  },
+  {
+    "file": "app/Views/CuaHang/HoaDon/PhieuBanHang.php",
+    "sha256": "04d912cf5e3e201e05b7636da890aca15b5a325086a34c2e15e6f7d5d7fb4e18"
+  },
+  {
+    "file": "app/Views/CuaHang/LuuTru/ChiTietLT.php",
+    "sha256": "adca340355a53e27368e241b40b672604924417c05553422f6dba423fa5d6846"
+  },
+  {
+    "file": "app/Views/CuaHang/LuuTru/DanhSach.php",
+    "sha256": "e1728252699121b95a73896e971f1c2da1172a275a72f111ff79d7f2dff86b90"
+  },
+  {
+    "file": "app/Views/CuaHang/QuyenGop/Forms.php",
+    "sha256": "fc224d1ef8497d6fd67b1fa8eea3171d2a62ec60f7e50cb9b162e5913a8a4fd4"
+  },
+  {
+    "file": "app/Views/CuaHang/QuyenGop/KetQua.php",
+    "sha256": "c5106f58944415da3d54b13259c96949edd6a60cb76d5aaddf670d1199ee0995"
+  },
+  {
+    "file": "app/Views/CuaHang/QuyenGop/ThongTin.php",
+    "sha256": "682a20cb739f072c73221225438493f174f19ea64dbcbc8cd8b541bda93bf93c"
+  },
+  {
+    "file": "app/Views/CuaHang/SanPham/ChiTietDanhMuc.php",
+    "sha256": "e4f2d146ca8d35aee08537a239efda44b4806a797d109cd1c57c1fa58a9688ff"
+  },
+  {
+    "file": "app/Views/CuaHang/SanPham/ChiTietSP.php",
+    "sha256": "1d8f4fac495b954142bebb4e50b35abd9f6cfff39eb9daf78c74bacb13a7ddf5"
+  },
+  {
+    "file": "app/Views/CuaHang/SanPham/ChonMua.php",
+    "sha256": "2e0ef849d0233e2e89a1c911897d1006871b9d6461bee7d6ad72eb5c54b74771"
+  },
+  {
+    "file": "app/Views/CuaHang/SanPham/DanhSach.php",
+    "sha256": "5060741e32100dc30e58f71e5d7ec8229719d0740bba8ebd5e0aded0fa20dc5f"
+  },
+  {
+    "file": "app/Views/CuaHang/SanPham/PhanLoaiMau.php",
+    "sha256": "5b0676313fdda5d7c9452f2a18bd8a6c67f066e1572c7ef9ea294bb23f5834a8"
+  },
+  {
+    "file": "app/Views/CuaHang/ThanhToan/KetQua.php",
+    "sha256": "c5106f58944415da3d54b13259c96949edd6a60cb76d5aaddf670d1199ee0995"
+  },
+  {
+    "file": "app/Views/CuaHang/ThanhToan/ThongTin.php",
+    "sha256": "c97e7b4632190388658d684fd3e1ddaaf544ee92bf3f510acf92bcaa26ec33ac"
+  },
+  {
+    "file": "app/Views/CuaHang/DatLich/Components/ChonChiNhanh.php",
+    "sha256": "e483ebe0ce67580b58d75b08ed0c77ab849b83b104120deb0f4dcf93defac3a1"
+  },
+  {
+    "file": "app/Views/CuaHang/DatLich/Components/ChonDichVu.php",
+    "sha256": "b7f2914a384e3cb6b6fe131e3b49e44fa8b3c06b9704f5605045cd461ecf34b6"
+  },
+  {
+    "file": "app/Views/CuaHang/DatLich/Components/ChonGrooming.php",
+    "sha256": "466713b2759726a02bd4586d930cd0ee86648d4c91c9c54d41ea084a772e13bd"
+  },
+  {
+    "file": "app/Views/CuaHang/DatLich/Components/ChonLuuTru.php",
+    "sha256": "5040217e82f1b1cd1788324b114e8d22801ea5d3f1b89df5c1cc3ebe29b30211"
+  },
+  {
+    "file": "app/Views/CuaHang/DatLich/Components/ChonThuCungChiNhanh.php",
+    "sha256": "7417e76de19e9427620002523e123c916b907a6c8ebce6aecf5d8b4b62b16ea3"
+  },
+  {
+    "file": "app/Views/CuaHang/DatLich/Components/DatCocVaKetQua.php",
+    "sha256": "4e11e2a35cdfd708f2a0b33d4eb9b834d030b64a446a8b1ce4c2b9ba1558e398"
+  },
+  {
+    "file": "app/Views/CuaHang/DatLich/Components/TongHopChiPhi.php",
+    "sha256": "0880ed7fe4e17f62e028550de3c596fbab30174bee635201a386beb1cc69c7dd"
+  },
+  {
+    "file": "app/Views/TaiKhoan/DiaChi/DanhSach.php",
+    "sha256": "8c196182a69cea506ddde953407b78f37d8f67286cec705e65a627aee9ba3b24"
+  },
+  {
+    "file": "app/Views/TaiKhoan/DiaChi/Sua.php",
+    "sha256": "fd785e6cd0ac135ef606c509bb530c9cf49d0c0e4ef33f0bbdc51e7ab4b10129"
+  },
+  {
+    "file": "app/Views/TaiKhoan/DiaChi/Them.php",
+    "sha256": "6f3069761b7ed96e54efac262ef1850fdb02291d451b2a64cd9a4b8f845f12a4"
+  },
+  {
+    "file": "app/Views/TaiKhoan/DonHang/ChiTiet.php",
+    "sha256": "2e4a0710a5a86c9b5c827f6c77f46728d8c31d04f7d5781d5f4a050b6dba215e"
+  },
+  {
+    "file": "app/Views/TaiKhoan/DonHang/DanhSach.php",
+    "sha256": "2e4a0710a5a86c9b5c827f6c77f46728d8c31d04f7d5781d5f4a050b6dba215e"
+  },
+  {
+    "file": "app/Views/TaiKhoan/GiaoDich/ChiTiet.php",
+    "sha256": "d924853b11e138d7c7c48b73fe8406ece80db034a8b787291e088e9b6d8a4853"
+  },
+  {
+    "file": "app/Views/TaiKhoan/GiaoDich/DanhSach.php",
+    "sha256": "15cf3e443e0b00712b86f7ddb098e55a1af181ccae4d324aa66efa5460fef09c"
+  },
+  {
+    "file": "app/Views/TaiKhoan/GiaoDich/HoaDon.php",
+    "sha256": "950c5d698d69bf443825e84582b678bc65ec23c98b53791562be33b8b8c00014"
+  },
+  {
+    "file": "app/Views/TaiKhoan/HoSo/ChiTiet.php",
+    "sha256": "d6cd37e5a373e2d8a4be151d1f2bcd7949e79aadaae9efed5b14ea364236ac98"
+  },
+  {
+    "file": "app/Views/TaiKhoan/HoSo/Sua.php",
+    "sha256": "4bf3408a0ce4899892a2fcf076b216338b033fb23c6ec6d030c3500cacf06576"
+  },
+  {
+    "file": "app/Views/TaiKhoan/LichDat/ChiTiet.php",
+    "sha256": "5a228cba0f0d7a944d0228c7c45099be2a9f7d8e2c64c2dd75946bfb3d049357"
+  },
+  {
+    "file": "app/Views/TaiKhoan/LichDat/DanhSach.php",
+    "sha256": "de053403bf73f6d0567b10f7aeb7e3e7356bc9f503da54b0c248df44b5e6f5c6"
+  },
+  {
+    "file": "app/Views/TaiKhoan/LichDat/NhatKy.php",
+    "sha256": "fa732ce8fdc773be28934c65b8c7f03ecc64e3cd9d94d1a0674724d07d7519c9"
+  },
+  {
+    "file": "app/Views/TaiKhoan/QuyenGop/ChiTiet.php",
+    "sha256": "00c91236bf6b918aae8ac8249d65ed0c75a4ae642fdeea110d80da30dd4ba5d8"
+  },
+  {
+    "file": "app/Views/TaiKhoan/QuyenGop/DanhSach.php",
+    "sha256": "00c91236bf6b918aae8ac8249d65ed0c75a4ae642fdeea110d80da30dd4ba5d8"
+  },
+  {
+    "file": "app/Views/TaiKhoan/ThuCung/ChiTiet.php",
+    "sha256": "bd002badeb300c909be50794e2d5318fbea189058938ec15bda7ee12f903682b"
+  },
+  {
+    "file": "app/Views/TaiKhoan/ThuCung/DanhSach.php",
+    "sha256": "ccbf52778813ca9424038b8d2bb4bfef82388f0a7f371d7ab0332d22254348e5"
+  },
+  {
+    "file": "app/Views/TaiKhoan/ThuCung/Sua.php",
+    "sha256": "f230179ff079cc4ec7c98218b8127661e393a23c6515cb321b1b28459e84d3c2"
+  },
+  {
+    "file": "app/Views/TaiKhoan/ThuCung/Them.php",
+    "sha256": "f230179ff079cc4ec7c98218b8127661e393a23c6515cb321b1b28459e84d3c2"
+  },
+  {
+    "file": "app/Views/VanHanh/BaoCao/DatLich.php",
+    "sha256": "2252ae5d34c4885f83dec550a8fed704b5d4ae3791ca2b11c9fe209bef0e62a5"
+  },
+  {
+    "file": "app/Views/VanHanh/BaoCao/DonHang.php",
+    "sha256": "c3211903e388a922e8772de3d62df44794b59c5928eeb53f5a57d1147674ca0e"
+  },
+  {
+    "file": "app/Views/VanHanh/BaoCao/ThanhToan.php",
+    "sha256": "4283efbbef3c0210be3d1856316b1bd67241c08a7b541fe026fff5640d33034b"
+  },
+  {
+    "file": "app/Views/VanHanh/BaoCao/TonKho.php",
+    "sha256": "6626ce669dded7191b1dd2d002258f5c5ac4d95a07e80f64afdd464be7b0a023"
+  },
+  {
+    "file": "app/Views/VanHanh/ChiNhanh/ChiTiet.php",
+    "sha256": "817d104965356bf01caee78777b4d879385718f60f62e9e1123366bebee5f2ae"
+  },
+  {
+    "file": "app/Views/VanHanh/ChiNhanh/DanhSach.php",
+    "sha256": "a311c85ef20b6337b300d7ef0cdb431be7ad4f0c66731f8367ca715c9a3171d5"
+  },
+  {
+    "file": "app/Views/VanHanh/ChiNhanh/Sua.php",
+    "sha256": "d8a2aa05aa80c8965abbfff061f567bec072d35889421586f37dae47af521a53"
+  },
+  {
+    "file": "app/Views/VanHanh/ChiNhanh/Them.php",
+    "sha256": "39469cc7a4189252d43a7b5802a757763e1005b8be5d131324f8627bfc1a7c51"
+  },
+  {
+    "file": "app/Views/VanHanh/DichVu/ChiTiet.php",
+    "sha256": "420b4349f3c420afc9cbf10ef047c8ae6116639b1118047d45d8cc488f1e931c"
+  },
+  {
+    "file": "app/Views/VanHanh/DichVu/DanhSach.php",
+    "sha256": "888591d085ff521980e3f8cd8e3730f2346e0f7e7a594d0d66362912b8891044"
+  },
+  {
+    "file": "app/Views/VanHanh/DichVu/Sua.php",
+    "sha256": "d996d7ebc402c788d34c145a8cba424def76fb03f8eb589216b446b55bace8ff"
+  },
+  {
+    "file": "app/Views/VanHanh/DichVu/Them.php",
+    "sha256": "075ba85409c5a64ae3e5fb6921314613c76542928e6a70f4bb8e30baa67aaacc"
+  },
+  {
+    "file": "app/Views/VanHanh/DieuChuyenKho/ChiTiet.php",
+    "sha256": "16202d86df82c53ac57adeed424e1ad643a257fe6bb063691359af1a6f937aec"
+  },
+  {
+    "file": "app/Views/VanHanh/DieuChuyenKho/DanhSach.php",
+    "sha256": "14b51f4c19407611c9180bd26217fe9c5c31ecd90e64a0dc4f3f6a415ecccc23"
+  },
+  {
+    "file": "app/Views/VanHanh/DieuChuyenKho/Forms.php",
+    "sha256": "416b4da328b1d84bfc064adbca81ac6f5e1d30f810b80e922c2f51af28291bed"
+  },
+  {
+    "file": "app/Views/VanHanh/DonHang/ChiTiet.php",
+    "sha256": "924f782a54189d641b2037b4ff1cbf760486b8e87e47c897fbb89a7cf9a0517d"
+  },
+  {
+    "file": "app/Views/VanHanh/DonHang/DanhSach.php",
+    "sha256": "31d6aec2a5ea58b2b0212c6a8d927b844a8421ebd7d002935aa0140be92c32e7"
+  },
+  {
+    "file": "app/Views/VanHanh/DonHang/VanHanh.php",
+    "sha256": "b7524375f05b74c788b9d11575da724f76141300961d045b4601dd4ee937af7b"
+  },
+  {
+    "file": "app/Views/VanHanh/GiaoTra/VanHanh.php",
+    "sha256": "7916b1fda40895622bc61762060380997c49836a65670212a5caa21acf50ccbf"
+  },
+  {
+    "file": "app/Views/VanHanh/KhachHang/ChiTiet.php",
+    "sha256": "951eaae3c440300fadd5398b30f34a4910345fd1652ed5704cec82eccc9df076"
+  },
+  {
+    "file": "app/Views/VanHanh/KhachHang/DanhSach.php",
+    "sha256": "66ef20dd243c0c9bafe430930671ab243b0a8b8649faa984e9aa7a409c4cdb9d"
+  },
+  {
+    "file": "app/Views/VanHanh/Kho/CountWorkspace.php",
+    "sha256": "17f69cb1324a34e5b972a1e75ae896514240d10008bc783f9b15ea9fc3e20f51"
+  },
+  {
+    "file": "app/Views/VanHanh/Kho/Inventory.php",
+    "sha256": "89164eee22a73c389c5f212176309d68734e614ed846adbe5e657fe77838aa3d"
+  },
+  {
+    "file": "app/Views/VanHanh/Kho/LichSuBienDong.php",
+    "sha256": "cef67a7b33daad3195622cbc74cacb2b6c2d21614d3251459831dbed31066cd6"
+  },
+  {
+    "file": "app/Views/VanHanh/Kho/TongQuan.php",
+    "sha256": "948b14d29c1abccde6a2a5ef86cb25ad22fd4d64c9dac8fc5fd7efe39ecb185b"
+  },
+  {
+    "file": "app/Views/VanHanh/Kho/TonKho.php",
+    "sha256": "970702a7e462c4a5ce08a58127801840c158b3f814033c4298a3d06e34bfc9d0"
+  },
+  {
+    "file": "app/Views/VanHanh/Kho/VanHanh.php",
+    "sha256": "2e8b67836373288ccb87a482556c3c2a2a16d3c6c819ea66f009599fbc9c566e"
+  },
+  {
+    "file": "app/Views/VanHanh/Kho/Workspace.php",
+    "sha256": "965771e874e529a3b5bfc54350e71b00fd75bd8ead9b73f4862e1a4842ddd838"
+  },
+  {
+    "file": "app/Views/VanHanh/LichDat/Calendar.php",
+    "sha256": "e6a67082ef00bab9575e89945f4ead7631b917a21c56fc248d40f40343bf9f59"
+  },
+  {
+    "file": "app/Views/VanHanh/LichDat/ChiTiet.php",
+    "sha256": "85aad78377b5f7610b59c3f91cbb5fd8609be09191a356fa157f4618662f3701"
+  },
+  {
+    "file": "app/Views/VanHanh/LichDat/DanhSach.php",
+    "sha256": "06c78fe9b6032f500f01c59f9962a328f676a603979096b675335ef250016c88"
+  },
+  {
+    "file": "app/Views/VanHanh/LichDat/FormNhatKy.php",
+    "sha256": "066a549e5376eb91a750077180de12a45ab47efb2df6ed1e5afd325a9b92cce7"
+  },
+  {
+    "file": "app/Views/VanHanh/LuuTru/ChiTiet.php",
+    "sha256": "bab12e836968b77ec0c1735f91dd58f7869a958c9a1bd41c669798b9301981e5"
+  },
+  {
+    "file": "app/Views/VanHanh/LuuTru/DanhSach.php",
+    "sha256": "dc6fd9b85f9402f4cab73f587eb8fb57263ca1a961340d7fe7c0964148d7fc58"
+  },
+  {
+    "file": "app/Views/VanHanh/LuuTru/Sua.php",
+    "sha256": "0fb5d885d862ee8777d8d2e5b5224776119cfd1053e10d2327ed669121979fd5"
+  },
+  {
+    "file": "app/Views/VanHanh/LuuTru/Them.php",
+    "sha256": "fb66946eff10e6f14c4235d91784cb0f8028ba26b26beda60bce3f801f102073"
+  },
+  {
+    "file": "app/Views/VanHanh/POS/DanhSach.php",
+    "sha256": "14cbc74acd78e18982c4dd8baf3e98a45a921cd47ec810274263aabc855612f8"
+  },
+  {
+    "file": "app/Views/VanHanh/QuyenGop/ChiTiet.php",
+    "sha256": "9d1b3a833df622835c5e13cf979c08b3884647ef6f7bed99bceb133e4d1d7bae"
+  },
+  {
+    "file": "app/Views/VanHanh/QuyenGop/DanhSach.php",
+    "sha256": "dac4df30b65c8e992dda5b8ffe61e8912fb4c292e175198d1852aea8327c2ceb"
+  },
+  {
+    "file": "app/Views/VanHanh/SanPham/ChiTiet.php",
+    "sha256": "15aa85f52161eb8ea69363d9aed26ff2fe33d6955f9078622a75ac8f6198deb9"
+  },
+  {
+    "file": "app/Views/VanHanh/SanPham/DanhSach.php",
+    "sha256": "7fc6b11a35a65595c6009be817ffe4104ff02a3920ce7d27ca0e28c12244777a"
+  },
+  {
+    "file": "app/Views/VanHanh/SanPham/Sua.php",
+    "sha256": "2f64fc8ab813b5d656b3042bdf9b71982d8cbe7afbf8548e1042ea4b727e15c3"
+  },
+  {
+    "file": "app/Views/VanHanh/SanPham/Them.php",
+    "sha256": "018f025444e0d2fde9e5f94ef9d31fd99bc859c1d2915c47f52553adcffa6a27"
+  },
+  {
+    "file": "app/Views/VanHanh/TaiKhoanNhanVien/CauHinhGiaoDien.php",
+    "sha256": "72afb42f78f5e8069ebaf0208e45495be8db2e7646e25e16c9628d4e6b548db2"
+  },
+  {
+    "file": "app/Views/VanHanh/TaiKhoanNhanVien/ChiTiet.php",
+    "sha256": "07a09a2cabd439ee7f989ca5da3a661b7c8b75e9337b8386ce9c38302416c620"
+  },
+  {
+    "file": "app/Views/VanHanh/TaiKhoanNhanVien/DanhSach.php",
+    "sha256": "4f7cd723cf78f19d3a02d3d3e2be3087a4bcf1ebf2ccbbf2453eb89f174e89be"
+  },
+  {
+    "file": "app/Views/VanHanh/TaiKhoanNhanVien/PhanQuyen.php",
+    "sha256": "672961c3d99e34f97402578f55cee42a9dd4d805f86ae031016a1d6fb611328e"
+  },
+  {
+    "file": "app/Views/VanHanh/TaiKhoanNhanVien/Sua.php",
+    "sha256": "874a233bbd6627e6889db3287e69d4002589acf39a5ba49152e7682c3a895c77"
+  },
+  {
+    "file": "app/Views/VanHanh/TaiKhoanNhanVien/Them.php",
+    "sha256": "0aa878ff26f7435ab327fbd4b0ce7329a98142944e936829c4b944852a921588"
+  },
+  {
+    "file": "app/Views/VanHanh/ThanhToan/ChiTiet.php",
+    "sha256": "67c8baaaa5adbf7b229bcb85bc0d2520f05ff8bc517d06b3596f0cada21b9662"
+  },
+  {
+    "file": "app/Views/VanHanh/ThanhToan/DanhSach.php",
+    "sha256": "fc2b1d60be36d3ed3a16bd408db24bb00c38494c460c28b461f863a296ac4cb0"
+  },
+  {
+    "file": "app/Views/VanHanh/ThanhToan/HoaDon.php",
+    "sha256": "d7770a268ab0254121dc011fd0789d047494d7faa53859ba416dae4e07833f87"
+  },
+  {
+    "file": "app/Views/VanHanh/TongQuan/TrangChinh.php",
+    "sha256": "aa57a200324a8b782fd75894d1ad4a0d9fbc891babe987cc8701ddcc537546ba"
+  },
+  {
+    "file": "app/Views/VanHanh/Kho/NhapKho/ChiTiet.php",
+    "sha256": "50aa317c0f10b5ef30d611edb17b5699630af3ef9116b9f81b218f464579897c"
+  },
+  {
+    "file": "app/Views/VanHanh/Kho/NhapKho/DanhSach.php",
+    "sha256": "aff3690755bee5254002ae5bebebe45c8bb1e8566804a1c18cf3edaa3ce2f9e6"
+  },
+  {
+    "file": "app/Views/VanHanh/Kho/NhapKho/Forms.php",
+    "sha256": "73cae4c54fa329afb72af85c890b59c2e41170907ae57a1a9606d1a9f7328fef"
+  },
+  {
+    "file": "app/Views/VanHanh/Kho/NhapKho/Workspace.php",
+    "sha256": "55bbf2d0d1bdaa1c0254cc190e9fb073770f1d3a2a4fdd3831f5c0cd5209a684"
+  },
+  {
+    "file": "app/Views/VanHanh/Kho/XuatKho/ChiTiet.php",
+    "sha256": "19a1453672d576eb466d56a9baa2cc2615cc2906f91edc552e13f0ce5ddb14d6"
+  },
+  {
+    "file": "app/Views/VanHanh/Kho/XuatKho/DanhSach.php",
+    "sha256": "46b1bea33c939be56b9f19955e1150a3c6c41c06c190b28d2a932d5d6ada6fdf"
+  },
+  {
+    "file": "app/Views/VanHanh/Kho/XuatKho/Forms.php",
+    "sha256": "5768a4f05740a4cf255aef3a08ba81b6207d8c38029d2f7031a055891b84dad9"
+  },
+  {
+    "file": "public/js/AdminConsole.js",
+    "sha256": "11e8e7705161bc31dba145a13b4d969080db92fdb563583c16459814521bbbf7"
+  },
+  {
+    "file": "public/js/AnhVeSinh.js",
+    "sha256": "cb9f1e180c2e7d0bb220725c33f6a05a74e226eb37f52abeaeb5eab8c4fda579"
+  },
+  {
+    "file": "public/js/BangCuon.js",
+    "sha256": "98eb7b3b13932e3b476fe5681f8a75cadca8f5097efc1d2bdb3c4993f7de7055"
+  },
+  {
+    "file": "public/js/BaoCao.js",
+    "sha256": "4449671a57d74e1e6f1c17bf3231b7bf63deabec58ebd9d1ef370161e6942e8c"
+  },
+  {
+    "file": "public/js/BranchAnalytics.js",
+    "sha256": "db9cb4a713a557f08c574d8803e27c5925faa9b068bbbf9cddf0ca7bfb350374"
+  },
+  {
+    "file": "public/js/BranchOverview.js",
+    "sha256": "ebe3ad74174c7626cdbe818f9845aae6b05e5098430037f117f776f148f3019f"
+  },
+  {
+    "file": "public/js/ChiNhanh.js",
+    "sha256": "82f5b86c3d39cc3bcb0cbbe1163565e8b67dc83a361adea4bb5bcc1c4de13ca5"
+  },
+  {
+    "file": "public/js/ChiTiet.js",
+    "sha256": "537d911240e7b9b420ce4334cc077fe91f587019a7691742e5d55b3301d36440"
+  },
+  {
+    "file": "public/js/Chung.js",
+    "sha256": "28dff6c704ccaf2b5f51f791935e0a3c527e886a02a2511a6c0486018cefcc5b"
+  },
+  {
+    "file": "public/js/DatHang.js",
+    "sha256": "864f66ab93d61f3d61e997928fe8a95b939e865d29ba45d4602c219dbdeee4c7"
+  },
+  {
+    "file": "public/js/DatLich.js",
+    "sha256": "a96a3cbddea99e9c6a29c2de1ebe50e483f3cc34b28db16947031726f0088cb2"
+  },
+  {
+    "file": "public/js/DiaChi.js",
+    "sha256": "05d7f4d82a65121a0700047f9cb6032b97ad42d0bd3ca1ed4e1d8bbe704f284e"
+  },
+  {
+    "file": "public/js/DiaChiHanhChinh.js",
+    "sha256": "bc1d2ca8763a36157c2d7fa45f99a34f48256ab3e636cf3173f24ef2682b0b20"
+  },
+  {
+    "file": "public/js/DichVu.js",
+    "sha256": "9f28c02743bf0b573f8f1e8cc16960ec615060152725945dd451828b63047576"
+  },
+  {
+    "file": "public/js/DichVuChiNhanh.js",
+    "sha256": "60de12d66a64f57d154820b6a63467a315c79cde8484ebb5a4f874c45acbf950"
+  },
+  {
+    "file": "public/js/DongHoVanHanh.js",
+    "sha256": "65ccca65f7288260383a1b6fe518bd95935d4455dd95f7ccec910d00fd254927"
+  },
+  {
+    "file": "public/js/DonHang.js",
+    "sha256": "129fc4dad686a722894a420c422784a985cf31b57bf91de766f879fbb1c5d58e"
+  },
+  {
+    "file": "public/js/DonHangVanHanh.js",
+    "sha256": "7ee795def70501314204975ce0a258db53b5eefc70ba022e4521d8618ff7c8d1"
+  },
+  {
+    "file": "public/js/GioHang.js",
+    "sha256": "73168ddf49fe144fde1506e8a7c66ee148b083504c3b3cab68522e3742f1160b"
+  },
+  {
+    "file": "public/js/HoaDon.js",
+    "sha256": "18ab48cf95d1c2dd422b5ccf5bf09b351ef5abbcea120860551042c60d79531f"
+  },
+  {
+    "file": "public/js/HoaDonVanHanh.js",
+    "sha256": "7fd56bb49558f0cc5b0a87a35bb486f9c5c50554b8f28ac97bc78b3458966705"
+  },
+  {
+    "file": "public/js/IntegratedOverview.js",
+    "sha256": "16fc2c2d8daace68cf53a7b59f3f8e53a87931b85e68649583f273183c356c87"
+  },
+  {
+    "file": "public/js/Kho.js",
+    "sha256": "ec381558ff1836e3bdfbae740bbd237ff06908ad3a1d4cf956699d8d653c0c0c"
+  },
+  {
+    "file": "public/js/LeTan.js",
+    "sha256": "703cf2605d2494d29d37179510846929cb7371bafc906ce08f0709852364e0a1"
+  },
+  {
+    "file": "public/js/LichChamSoc.js",
+    "sha256": "88af5f83566a22d41057a7a750df4d65642c7a1e7a1ae6f19fc5b4b733eee377"
+  },
+  {
+    "file": "public/js/LichDat.js",
+    "sha256": "55df8dd23f7cfb0301a9ebeaca34b08961ded8a7d0fe66e12bb289ca247ceac1"
+  },
+  {
+    "file": "public/js/LuuTru.js",
+    "sha256": "224b868703230b07f14d55e70c0523309042d735cd09d71dc0a371a6e086190d"
+  },
+  {
+    "file": "public/js/Management.js",
+    "sha256": "daf1ec82c0f2a12757bb2fafef24aaa68007c700a9c8a1a57942090d5d906fea"
+  },
+  {
+    "file": "public/js/MenuVanHanh.js",
+    "sha256": "ea19210a377176a102ecddaf55053a7c706191c41f82b921f83f4b4b343bf61b"
+  },
+  {
+    "file": "public/js/PhongLeTan.js",
+    "sha256": "91dc9b95a51f4644cecd1e04b535f30c41372dd30de4afb8905ba0dae07dac40"
+  },
+  {
+    "file": "public/js/QuyenGop.js",
+    "sha256": "836a12265c38f887b269324ff05015be200c7c7d6c19462d961af43ec5f45ade"
+  },
+  {
+    "file": "public/js/ReceptionAssignment.js",
+    "sha256": "10ce3739378b0b7fd25755bbbb2d47f44ba3a5b7bc1692af76a8cda2f5bf9f2f"
+  },
+  {
+    "file": "public/js/ReceptionCalendar.js",
+    "sha256": "aa0a9e779cddad849bdad762fe19fc824f6f825f4bb769855658baa9210ea0f0"
+  },
+  {
+    "file": "public/js/ReceptionDashboard.js",
+    "sha256": "c31cced9df5c1787e888a50b0c6921f50f5504a7e1e4f534705997318bc4471e"
+  },
+  {
+    "file": "public/js/ReceptionLive.js",
+    "sha256": "918b02cc5265b7abb372653d77eeda24f407970ab6190a39b3c4f7c9ede470fc"
+  },
+  {
+    "file": "public/js/ReceptionPayment.js",
+    "sha256": "759b52a784a9e2febcd752f8fb100722d3e36b157f1d8cb1fc513b8de4bd449d"
+  },
+  {
+    "file": "public/js/ReceptionRoomData.js",
+    "sha256": "2ae49a784a757c37b48e461b116e4230ef99f4b641729b6c2db91f9a7a7ccba4"
+  },
+  {
+    "file": "public/js/ReceptionShell.js",
+    "sha256": "3efd00344b4c94e43704496a878e03162a3f88e5ac689e3dbd4ad116672a9d13"
+  },
+  {
+    "file": "public/js/ReceptionUnified.js",
+    "sha256": "be2ed21589b5073f0517023946aace54b6ab1e15f4137c4065004cb795db625c"
+  },
+  {
+    "file": "public/js/SanPham.js",
+    "sha256": "a6825d323b3bb7ba650a70aa4da2b53a981f18ece7a943bd8d516c02580fa1f7"
+  },
+  {
+    "file": "public/js/ServiceHeader.js",
+    "sha256": "719a4c779394d3aef0daa41f3a2b52d921f6265705fdffbde9e09ec7a49139d8"
+  },
+  {
+    "file": "public/js/StaffDemo.js",
+    "sha256": "9606b4d2c0bd895da43e2f8f91d27bd073d41a5af7a642ff3c72995530e84236"
+  },
+  {
+    "file": "public/js/StaffTable.js",
+    "sha256": "f1448ddf2fe951be1a124a84fb18760426abb43e920908f028c1ec87cfe632a4"
+  },
+  {
+    "file": "public/js/Stocktake.js",
+    "sha256": "50e096c6291eb0ecde80f97c39697ea36b2461880fb397f073e4946a76feaec2"
+  },
+  {
+    "file": "public/js/TaiKhoan.js",
+    "sha256": "32168f6b45731a9e1be239f71e0a79d53e8953df45cf9278abbc228f6990629d"
+  },
+  {
+    "file": "public/js/TaiKhoanNhanVien.js",
+    "sha256": "070c3173d4eefb836393f3fe716c4bdf9c35bac8c6fa8f93bf7279665da6bd98"
+  },
+  {
+    "file": "public/js/ThanhToan.js",
+    "sha256": "28efb28cd512d0d965cb9b4641a664784a12d6449e2744058ab21e776ecd671b"
+  },
+  {
+    "file": "public/js/ThuNgan.js",
+    "sha256": "12a44f97f1131c5b5c5f4ce4c5904214cb4bf639bc522853c78d5ffd383cfad9"
+  },
+  {
+    "file": "public/js/TongQuanKinhDoanh.js",
+    "sha256": "b512f77d45bece51e3a1d4ec1f126d6d6e251c50e68e7e524d4ad1e2ca494ba4"
+  },
+  {
+    "file": "public/js/TrangChu.js",
+    "sha256": "8f6bd6b185ff3a0dfacc4bb56aa198c3317530c3253b156e6e7951ae7acc5222"
+  },
+  {
+    "file": "public/js/VanHanh.js",
+    "sha256": "321925f531821ca8c4ddfb959843932cfe18d24b3211bc25d451593b59612730"
+  },
+  {
+    "file": "public/js/VanHanhLuong.js",
+    "sha256": "d61e38dd931cdca248d95d8a9b2d7154f21caf16a8abbdc3fa3f442cf5296899"
+  },
+  {
+    "file": "public/js/VongDoiDichVu.js",
+    "sha256": "b96be2d9edc6fdca1a27b69ed5f293150ac4d77d8fb62d0f36bda49beb78b2eb"
+  },
+  {
+    "file": "public/js/WarehouseCount.js",
+    "sha256": "f69cb27bc340c5bee029664a19419b3a42ecd7427576b32cbf0d927f1cafcb01"
+  },
+  {
+    "file": "public/js/WarehouseCountDraft.js",
+    "sha256": "7fdd20ddfd19435c5e7f37fd6ee30f983576293ffb836a91569818f4214c07ba"
+  },
+  {
+    "file": "public/js/WarehouseInventory.js",
+    "sha256": "2be97c36372fb78acca9c42356ad410bc9c2cd5e84e125711a91646adf5116c1"
+  },
+  {
+    "file": "public/js/WarehouseMovements.js",
+    "sha256": "2b09fb15f62898009e82464354c8e400899c670c28da9d51181ebdffe826e79c"
+  },
+  {
+    "file": "public/js/WarehouseOverview.js",
+    "sha256": "40bf644e987b9ae6a1f68961297e521fd525fcde03d7f2e28e024daa6b06f1a9"
+  },
+  {
+    "file": "public/js/WarehouseReceiptDraft.js",
+    "sha256": "de67d0b9fe369d4a3307379532523f9484f2d89605415998e0c225ca868164d9"
+  },
+  {
+    "file": "public/js/WarehouseReceipts.js",
+    "sha256": "7762eade8f552f8f301c80cdabc657fccc447290f82acb3b52b7b838478055ca"
+  },
+  {
+    "file": "public/js/WarehouseStatus.js",
+    "sha256": "f5f0184fdd47afcaf8de8a64e832a871fba5058415ca49e063a73c5e00e10c60"
+  },
+  {
+    "file": "public/js/XacThuc.js",
+    "sha256": "ce2c1af7e4cf8228ea5e2b6567a04e0f009ed5a16d7489033e98dc1126f658e8"
+  },
+  {
+    "file": "public/tainguyen/AdminConsole.css",
+    "sha256": "0cf24dfff248c0040e2bb880c98f733c617384935eafd45b1c8c97153323b41b"
+  },
+  {
+    "file": "public/tainguyen/BangCuon.css",
+    "sha256": "eac931128bab14db97d88b51cf7084d94a2e15e901bb722922cd912282bd9470"
+  },
+  {
+    "file": "public/tainguyen/BranchOverview.css",
+    "sha256": "ca9d7518ab18b7b881fb1ad06861ed2b837672236534c4bf7950ee54d32c7817"
+  },
+  {
+    "file": "public/tainguyen/ChamSoc.css",
+    "sha256": "8e8eb737784026b93c21da12a8fb6e6bdeba56ddec7b9df3e02b4267978652ef"
+  },
+  {
+    "file": "public/tainguyen/ChiTiet.css",
+    "sha256": "3609a74ffd4d5e677f6ec48d23e8fc00de6afa8399effd1c1cb513e93b7034ca"
+  },
+  {
+    "file": "public/tainguyen/Chung.css",
+    "sha256": "0f6ce73749862bdf7018ff06e38736702a7ca60af0cb71cddcaf9fb8d89f93a0"
+  },
+  {
+    "file": "public/tainguyen/CuaHang.css",
+    "sha256": "9927ade78bb957c4bd4a8f9781cdb308ba202612c18e9df49820c04f8e036eb9"
+  },
+  {
+    "file": "public/tainguyen/DatLich.css",
+    "sha256": "9277677150d85a6269882ac9c618ade879e3ff5a95e47c18f8cc780f1c819604"
+  },
+  {
+    "file": "public/tainguyen/DichVuChiNhanh.css",
+    "sha256": "99605bbb49bba2828c461045afdfeea18eb5efa174980b59089848b62aa1a23d"
+  },
+  {
+    "file": "public/tainguyen/HoaDon.css",
+    "sha256": "c8c607f9219bd1f788a4107ec35818901d8ad51b26ca65c7a86b759a695ae937"
+  },
+  {
+    "file": "public/tainguyen/KhachHang.css",
+    "sha256": "d9a1ee984b5e9d9a9658a948518a37e0ca60947512cdbe7d26a3e6def82c7834"
+  },
+  {
+    "file": "public/tainguyen/LichChamSoc.css",
+    "sha256": "8be2a4a88625812f9eac65d7c822fc5369e4cd169da67bf6e4b61dd904ae4107"
+  },
+  {
+    "file": "public/tainguyen/Management.css",
+    "sha256": "82f754266a249c922ba489dc979a52aaec9a3bfdd0d465bfaaf0df730cccdc63"
+  },
+  {
+    "file": "public/tainguyen/MenuTaiKhoan.css",
+    "sha256": "3c1b9f1b98f250285f46781c4741a2386cbdea3631814977e29f5c75c5e446b7"
+  },
+  {
+    "file": "public/tainguyen/NgayGio.css",
+    "sha256": "31c1fc3a0998d9d64e46d7abe551c145cc3b86f90f038091cceeaec9b001816f"
+  },
+  {
+    "file": "public/tainguyen/PhongLeTan.css",
+    "sha256": "7391815f9c81de93309331331b7083957687442b5fcb81892353fc7ec13c2b31"
+  },
+  {
+    "file": "public/tainguyen/ReceptionAssignment.css",
+    "sha256": "d358cdfa652ce3585749caf2f8756e1f6595a17e134f4f67c2e2fd266a7f0e9e"
+  },
+  {
+    "file": "public/tainguyen/ReceptionCalendar.css",
+    "sha256": "ad12411f692e1602aa6bf4d3af4e194b6778aca20b732ad9b98936aa053a32f0"
+  },
+  {
+    "file": "public/tainguyen/ReceptionDashboard.css",
+    "sha256": "54a2e64304023a1b1ff961dfcf7af30e8b6d82bf3411711c8109edf5086cfd3f"
+  },
+  {
+    "file": "public/tainguyen/ReceptionLive.css",
+    "sha256": "32a7327ff5a94f81b0e1791b149675b3a867681269b64722c247fe0142091d3c"
+  },
+  {
+    "file": "public/tainguyen/ReceptionOverview.css",
+    "sha256": "a7e39f6735b92e8c802286dcf78e7b38283a2c1f08318de1dd5560a864671d25"
+  },
+  {
+    "file": "public/tainguyen/ReceptionPayment.css",
+    "sha256": "a14890787491adfdf378bf8067c6ee06e7481889e49778021e6298fc889b70eb"
+  },
+  {
+    "file": "public/tainguyen/ReceptionUnified.css",
+    "sha256": "20613e1df01b636bebcc48e3fc0e1a15b6e3e27ae180d66c28bb3731444dca35"
+  },
+  {
+    "file": "public/tainguyen/ServiceWorkspace.css",
+    "sha256": "0ed80f8539a10c7b96eab2577dd6feaddc72fdfa5e5f8595571990b08f6683f6"
+  },
+  {
+    "file": "public/tainguyen/StaffOpsTheme.css",
+    "sha256": "6a84b562c2c19aad77c72e00a22afee9d4d9b0da3232d80fa89de5ee0b40000c"
+  },
+  {
+    "file": "public/tainguyen/StaffTable.css",
+    "sha256": "4764d0559edf47d21fa054d360a71aed87f0e64002aed68788fd79e47022f3ea"
+  },
+  {
+    "file": "public/tainguyen/Stocktake.css",
+    "sha256": "5b9653e524b356b4f352057cf791ca70f31465e9467fa2bcf2948132a31803e3"
+  },
+  {
+    "file": "public/tainguyen/TaiKhoan.css",
+    "sha256": "33921f7ba7ab4ad63f7d4932764508b3f4af921e169801ad71af437c0cf91163"
+  },
+  {
+    "file": "public/tainguyen/ThanhPhan.css",
+    "sha256": "ff2b8244110781cdc4ca3a437625b76992d19d40468d79d188e257505f89353b"
+  },
+  {
+    "file": "public/tainguyen/ThuNgan.css",
+    "sha256": "d765eb015c2ad0e045f666e958034d1ab15613ada7e37302e945b59eebdd39d0"
+  },
+  {
+    "file": "public/tainguyen/TongQuanKinhDoanh.css",
+    "sha256": "929a5f334ad12542b32f78bbdfc1193496a9f7d61d56a45f4917dc00e5fc0487"
+  },
+  {
+    "file": "public/tainguyen/VanHanh.css",
+    "sha256": "68cad794f9cb405b49606e92017963faae57ce8d8af538125d5740220b50f0b7"
+  },
+  {
+    "file": "public/tainguyen/VanHanhBase.css",
+    "sha256": "cf19e0a48ac8d143b1ba062c2720ec0e4c83b637baeabb3704cb8a3d756fe376"
+  },
+  {
+    "file": "public/tainguyen/VanHanhRefined.css",
+    "sha256": "50ff31bf036ab5d91b9bbb2b0e4c54e2fa5be8ca38d6cedba5bcb49022fc33f2"
+  },
+  {
+    "file": "public/tainguyen/WarehouseCount.css",
+    "sha256": "a5fcad3be69d4ffcc2c56baac59cc53246b664f40eaae01f8a06be89dd1db92e"
+  },
+  {
+    "file": "public/tainguyen/WarehouseInventory.css",
+    "sha256": "76c2f1fec4a08b2165168f6bc0333f365e91145df290a9b77b34be9d101f3808"
+  },
+  {
+    "file": "public/tainguyen/WarehouseMovements.css",
+    "sha256": "4621d823d91a599dc8cc0ed5e8d2b65b60db5ceea66ad73ec71f8394a0bf1df4"
+  },
+  {
+    "file": "public/tainguyen/WarehouseOverview.css",
+    "sha256": "ef002fbbe0ab04dab2b99a0afb97244ef61cfebe5f57e63f55e58dac2e415822"
+  },
+  {
+    "file": "public/tainguyen/WarehouseReceipts.css",
+    "sha256": "c9d97a29152153076249c46205d4ceed6905f89717c0b293f1e5a9b63ecb00a1"
+  },
+  {
+    "file": "public/tainguyen/staff-fonts/be-vietnam-pro-latin-400-normal.woff2",
+    "sha256": "cefd95a324be2eaf3e23aff008a33cb029872f266d785204fd2f2eaac2abb0d3"
+  },
+  {
+    "file": "public/tainguyen/staff-fonts/be-vietnam-pro-latin-500-normal.woff2",
+    "sha256": "b40e4c8545842cf1f409821bba82666eb9f98589e206082e7a94c61608be2e93"
+  },
+  {
+    "file": "public/tainguyen/staff-fonts/be-vietnam-pro-latin-600-normal.woff2",
+    "sha256": "136998431df364d059b40ec4ed821fd193437096011f88c8676b5a27274a34ed"
+  },
+  {
+    "file": "public/tainguyen/staff-fonts/be-vietnam-pro-latin-700-normal.woff2",
+    "sha256": "6ed20761ae0472f8f1ce186f64739c41787db04c881d5ba0530027dc4eddf4b6"
+  },
+  {
+    "file": "public/tainguyen/staff-fonts/be-vietnam-pro-latin-800-normal.woff2",
+    "sha256": "53dbcc9765b5ff89bf1cb25cd9a3b2bde34f040216f86a0857da7e0a1cd8d6ec"
+  },
+  {
+    "file": "public/tainguyen/staff-fonts/be-vietnam-pro-vietnamese-400-normal.woff2",
+    "sha256": "a1a7de622e4266ff7d5fdef40712c3aa9fa0a7b1213219b4b172b41c62e9fd5a"
+  },
+  {
+    "file": "public/tainguyen/staff-fonts/be-vietnam-pro-vietnamese-500-normal.woff2",
+    "sha256": "2ddb42e4f4368ac852f8b70f35ab0d07df9243f26112ced3e9baada0519adee3"
+  },
+  {
+    "file": "public/tainguyen/staff-fonts/be-vietnam-pro-vietnamese-600-normal.woff2",
+    "sha256": "86dbbb4b20a5ae31c479f1aff09532034340c87239ac2bb183b152c697755227"
+  },
+  {
+    "file": "public/tainguyen/staff-fonts/be-vietnam-pro-vietnamese-700-normal.woff2",
+    "sha256": "390d020c9aa37584d7b389dde664d6d8e202013d0d5b13ba6d2297d6f1865f6b"
+  },
+  {
+    "file": "public/tainguyen/staff-fonts/be-vietnam-pro-vietnamese-800-normal.woff2",
+    "sha256": "ed84470554601762a59f30586e64394a99f9b13408eceb5819094eef86f461f2"
+  },
+  {
+    "file": "public/tainguyen/staff-fonts/LICENSE",
+    "sha256": "1efbdc9cb2d98aaa844574b5123f8d5233532c214ba259e1536e1d5702d058a1"
+  },
+  {
+    "file": "public/tainguyen/fonts/inter/Inter-variable.ttf",
+    "sha256": "29160a80ff49ddcab2c97711247e08b1fab27a484a329ce8b813d820dc559031"
+  },
+  {
+    "file": "public/tainguyen/fonts/inter/OFL.txt",
+    "sha256": "5b9321a4298cfeb6b34354164a1c3afc3db114569984c502b9b35d988fd58c57"
+  },
+  {
+    "file": "public/tainguyen/images/banners/cat.jpg",
+    "sha256": "a4d3ecfe83d7069f456f2211d12d19953e320ba604416286d7e510527c01217b"
+  },
+  {
+    "file": "public/tainguyen/images/banners/cho-nam-tren-sofa.jpg",
+    "sha256": "73169beffd17ceb95252cffe0326c35dea68a152c789271b65f15911ae783cb9"
+  },
+  {
+    "file": "public/tainguyen/images/banners/dog.jpg",
+    "sha256": "73e1b3b9fc55f076f55ceba430014e539a468bcadb15a33cd559d39afefb27fa"
+  },
+  {
+    "file": "public/tainguyen/images/banners/pawnest-team.png",
+    "sha256": "0e6880e7da43022efccc5b910037a3961913287ed27256779587d3116286af94"
+  },
+  {
+    "file": "public/tainguyen/images/banners/rescue.jpg",
+    "sha256": "5128bbfb89a1abd862ea511839d210c8521f6d5b00f2d69259fda1b5026d0779"
+  },
+  {
+    "file": "public/tainguyen/images/logo/auth-glass-edge.svg",
+    "sha256": "ed4628c0d748d89e00626ee2e5b976ad10bcb65912512deddf7e5c1a3938e4a3"
+  },
+  {
+    "file": "public/tainguyen/images/logo/cat.svg",
+    "sha256": "9cfb50b6d5c8055441e2831a9c5c6382211f99d7194363d60440d1bd1c3fa44e"
+  },
+  {
+    "file": "public/tainguyen/images/logo/chan-trang-cho-meo.svg",
+    "sha256": "5353d9c30fedf507b318d64d7c26e9bff4d1a2a4fb62ec3458bcad5a85a8fb1f"
+  },
+  {
+    "file": "public/tainguyen/images/logo/dog.svg",
+    "sha256": "dcc78eb452bde0fac49a202c0594e2ccfddc9422f882c0001cb0eb84979d70c6"
+  },
+  {
+    "file": "public/tainguyen/images/logo/doodles.svg",
+    "sha256": "184e7e9d339ad354bceae60c6d58dd19a1157ee89037849f094e22643770c79f"
+  },
+  {
+    "file": "public/tainguyen/images/logo/pawnest-logo.svg",
+    "sha256": "964cf504be5d833f3da7ab777e93ac59abf09901da464e132abf1388429f172d"
+  },
+  {
+    "file": "public/tainguyen/images/products/banh-thuong-13382042.jpg",
+    "sha256": "5538b12736aec0e7c298007b84362bfe6445e33eba6b873adfd13951c877f5d2"
+  },
+  {
+    "file": "public/tainguyen/images/products/bed.jpg",
+    "sha256": "19c6ec585be87e76e0bd601b814518a8ef04711e0c25ea83bb1c8d22aa3b3e87"
+  },
+  {
+    "file": "public/tainguyen/images/products/bowl.jpg",
+    "sha256": "a2edf4c10f47bcbbb8285bce56778d0a98b986223ee222357f5b6ff9c893526b"
+  },
+  {
+    "file": "public/tainguyen/images/products/brush.jpg",
+    "sha256": "b4b6046dee76340c554f754e307fa1e428967b48dd1efcf57367e3b756102fda"
+  },
+  {
+    "file": "public/tainguyen/images/products/cat-toy.jpg",
+    "sha256": "be719c8a5c96be22b073dd8dea132c9baad5b25aa3ce26d1b3bd0cfeb63e31f1"
+  },
+  {
+    "file": "public/tainguyen/images/products/cat-ve-sinh-commons.jpg",
+    "sha256": "ebe6a41e64486aa398ee03fba376992bf009067a8f8dec904a138d8b8a9dd395"
+  },
+  {
+    "file": "public/tainguyen/images/products/collar.jpg",
+    "sha256": "7f5885e634d1a2bfcc1628ba5819706ff3a840cb7f8a932a6db1ac44c22fcb14"
+  },
+  {
+    "file": "public/tainguyen/images/products/food-cat.jpg",
+    "sha256": "e41b979853d5096522c3977373e760a137149a5fc8bc15b05de71a49eca60126"
+  },
+  {
+    "file": "public/tainguyen/images/products/food-dog.jpg",
+    "sha256": "2fdf5b6836aed7b0da305bcfb076795a964ccc4b81c6c88633511b8d5d2c183c"
+  },
+  {
+    "file": "public/tainguyen/images/products/gau-bong-1373908.jpg",
+    "sha256": "86117494de5fbf675e1ca154f242e7df003fed9a5706139db9d1bdc6eb910fe1"
+  },
+  {
+    "file": "public/tainguyen/images/products/hat-cho-6568950.jpg",
+    "sha256": "b87eef5e953b2e0d9769d04293e45a453e27538ca7acdf36a165b9a2e8398ad9"
+  },
+  {
+    "file": "public/tainguyen/images/products/hat-cho-minh-hoa-12928244.jpg",
+    "sha256": "2a76ca2c4be1f88158bb810039a539601fcffccbfc77efb09f12a5fef64943cf"
+  },
+  {
+    "file": "public/tainguyen/images/products/hat-meo-27130348.jpg",
+    "sha256": "49582debb0f99c8bfb659350a3fe178406478916872f57a55ad60cd74705da8c"
+  },
+  {
+    "file": "public/tainguyen/images/products/leash.jpg",
+    "sha256": "c5f827df333c0932a080df286fb82e65d9c4c380fc68d339f9e93f1ad6c5a3d2"
+  },
+  {
+    "file": "public/tainguyen/images/products/litter.jpg",
+    "sha256": "787c2defa616a78960c8cd0b3d3b35298cb48055b057992b0109cbf1fa15639d"
+  },
+  {
+    "file": "public/tainguyen/images/products/pate-dog.jpg",
+    "sha256": "aef7a6c3a0d7bd2e1436abab62aaa9828625346716ffbb4f5236d98773673a50"
+  },
+  {
+    "file": "public/tainguyen/images/products/pate.jpg",
+    "sha256": "aef7a6c3a0d7bd2e1436abab62aaa9828625346716ffbb4f5236d98773673a50"
+  },
+  {
+    "file": "public/tainguyen/images/products/snack-8434633.jpg",
+    "sha256": "e24c28e3947ae2d36ffa29b202eb5a2c822cfe23ee22c95e84d0568d606c4aee"
+  },
+  {
+    "file": "public/tainguyen/images/products/snack-meo-16258935.jpg",
+    "sha256": "da89a1f50ffe2c62fd2668a7a7c0f8f2de732fc8089192186ecdae08e3532eec"
+  },
+  {
+    "file": "public/tainguyen/images/products/tam-cho-4432261.jpg",
+    "sha256": "e9f8cb3b687f8c5506bc8b6fa58e59ac8700556e0d657a961abeb108ac3ee135"
+  },
+  {
+    "file": "public/tainguyen/images/products/toy.jpg",
+    "sha256": "08ee6b5188896d2853329f9920098dd5620728e27f8b7a6ff84ea554ba2071a2"
+  },
+  {
+    "file": "public/tainguyen/images/rooms/room.jpg",
+    "sha256": "c8a3300f88e7e3a0bd1adf84c48152bc37231f5a93e506967f33f4d1665b8bdb"
+  },
+  {
+    "file": "public/tainguyen/images/services/cham-soc-long.jpg",
+    "sha256": "83f1b6375586ba0e9a1f9303045471000e1177183e9a9a8c55b83ccc65cdb19e"
+  },
+  {
+    "file": "public/tainguyen/images/services/spa-thu-gian-toan-dien.png",
+    "sha256": "09309d40226e69bcafac2db155a2d1a17ed1ace2b1e2b42da683cf1b62f475c8"
+  },
+  {
+    "file": "public/tainguyen/images/services/spa.jpg",
+    "sha256": "e2862f2047c1c2c5a82057bb0adf3d9351d23a95c4d7ebb1a09343fdaca00fc0"
+  },
+  {
+    "file": "public/tainguyen/images/services/tam-cat-tia-tao-kieu.png",
+    "sha256": "67c7d80dd972ec803d13ed674761c906b1ac0a92067f50b3fb64b0cdf020ab6e"
+  },
+  {
+    "file": "public/tainguyen/images/trang-chu/cho-choi-bong-ngoai-troi-22806007.jpg",
+    "sha256": "d1b780b1a824712c76b8cb7f45590105f07e2edc7b201432ff023088a11bd12c"
+  },
+  {
+    "file": "public/tainguyen/images/trang-chu/danh-gia-bo.jpg",
+    "sha256": "5b69372df1c0fe3af9bdbc809ef390a103a958f9bfc98bca8a4f7e557ae4e128"
+  },
+  {
+    "file": "public/tainguyen/images/trang-chu/danh-gia-lu.jpg",
+    "sha256": "7c3c5a7d0c91bc42bff0bc4b848c41e2b4769598048306c55d3e67913357b173"
+  },
+  {
+    "file": "public/tainguyen/images/trang-chu/danh-gia-mi.jpg",
+    "sha256": "fae321b40770c30af0b67cfb3c39450cd947d8a30a6df1f4583ebca15d77c754"
+  },
+  {
+    "file": "public/tainguyen/images/trang-chu/danh-gia-mit.jpg",
+    "sha256": "1492db9bbf72591774a8367edf3e5a775cc336ba2649b7e43518a0b5d5b9c00e"
+  },
+  {
+    "file": "public/tainguyen/images/trang-chu/danh-gia-mun.jpg",
+    "sha256": "7514aac0bc43d96f085d86cdda9cb731d09bfbfa48624fea3c3bf265de68919a"
+  },
+  {
+    "file": "public/tainguyen/images/trang-chu/danh-gia-tit.jpg",
+    "sha256": "4f4b37df9e4c55356608a095133472d0a41d3392c1fcb59f819be35343f5346f"
+  },
+  {
+    "file": "public/tainguyen/images/trang-chu/meo-con-tren-tru-leo-7330190.webp",
+    "sha256": "33ec39a5776ee946f6a18c46d48de447602faf82ac2ce13c4193a3b6b4823025"
+  },
+  {
+    "file": "public/tainguyen/images/trang-chu/meo-ngu-tren-sofa-7179533.jpg",
+    "sha256": "e5a1bae4af3cb97262d93f2abc9ff7464c1e60c611b95ebd2058f331dd10fb57"
+  },
+  {
+    "file": "public/tainguyen/images/trang-chu/pawnest-dv1.webp",
+    "sha256": "0d62ef03874b8baa653d9e41f209b464a597660c236e68dd88207240aa4172cc"
+  },
+  {
+    "file": "public/tainguyen/images/trang-chu/pawnest-ga1.webp",
+    "sha256": "2aeb6a2e1df59dd4788c52ad81d50992cc392f78f5d93c4fc178c04963f1d26f"
+  },
+  {
+    "file": "public/tainguyen/images/trang-chu/pawnest-ga2.webp",
+    "sha256": "1d1bafdc1aebad8539e916c4f64982f5a2422454a30dd4c261c28654c1faeafa"
+  },
+  {
+    "file": "public/tainguyen/images/trang-chu/pawnest-ga3.webp",
+    "sha256": "9914e57cb02b169d706f563ea15c6eacb807e5e854709170cf2f900f59e132eb"
+  },
+  {
+    "file": "public/tainguyen/images/trang-chu/phong-luu-tru-meo-stock.webp",
+    "sha256": "4b4c917433f261a7f0c588382ef22bdbb535789e878e437a327631f9016cd425"
+  },
+  {
+    "file": "routes/web.php",
+    "sha256": "ffe7c31ec21704b034b019955ad90c490ef0709917d231afe7237c8403eb261c"
+  },
+  {
+    "file": "public/index.php",
+    "sha256": "28339c384cac6258e1567ae61d6726e437f4bf2a49b9267d1438d6fc79377c21"
+  }
+]

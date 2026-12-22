@@ -1,0 +1,17 @@
+[
+  {
+    "File": ".agents/skills/pawnest-fe/SKILL.md",
+    "Marker": "## VT02 Assignment Workspace",
+    "Text": "\n\n## VT02 Assignment Workspace\n\nKhi tinh chỉnh Phân công VT02, đọc [quy tắc áp dụng](../../../docs/frontend/assignment-principles.md) và [báo cáo/bằng chứng](../../../handover/vt02-assignment/REPORT.md). Tái sử dụng shell/Inter, giữ tab services cũ, tách presentation fixture khỏi runtime; preview không phải lưu nghiệp vụ. Các nguyên tắc có mục đích, quy tắc, ví dụ đúng/sai và tiêu chí kiểm. Backend thiếu thì giữ BLOCKED, không giả lập bằng storage.\n"
+  },
+  {
+    "File": ".agents/skills/pawnest-integration/SKILL.md",
+    "Marker": "## VT02 Assignment Workspace",
+    "Text": "\n\n## VT02 Assignment Workspace\n\nĐối chiếu [audit và blocker](../../../handover/vt02-assignment/REPORT.md) và [Learn](../../../docs/integration/vt02-assignment-learn.md) cho đổi người, swap task/ca và vệ sinh. Phải xác minh nguồn ca theo ngày, task vệ sinh độc lập, API atomic và quyền/chi nhánh trước khi nối ghi. Không coi presentation model là DTO đã duyệt; không bật confirm khi chỉ có preview. Không đổi schema/routine/seed hoặc dùng browser storage thay backend.\n"
+  },
+  {
+    "File": ".agents/skills/pawnest-integration/references/vt02-schema-freeze-learn.md",
+    "Marker": "## Assignment refinement, 20/12/2026",
+    "Text": "\n\n## Assignment refinement, 20/12/2026\n\nPhần UI độc lập đã được triển khai sau audit theo prompt Minh, không thay đổi kết luận BLOCKED của business API. Xem [Learn bổ sung](../../../../docs/integration/vt02-assignment-learn.md), [43 nguyên tắc áp dụng](../../../../docs/frontend/assignment-principles.md) và [báo cáo kiểm thử/ảnh fixture](../../../../handover/vt02-assignment/REPORT.md). Giữ riêng tab services, dùng KPI chưa biết khi thiếu nguồn, không giả lập ghi; ca theo ngày, vệ sinh độc lập và atomic swap vẫn BLOCKED.\n"
+  }
+]

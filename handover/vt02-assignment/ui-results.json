@@ -1,0 +1,521 @@
+{
+  "scope": "Presentation fixture; NOT live API/DB or authenticated E2E",
+  "results": [
+    {
+      "name": "Assignment bootstrap with all existing shared JS; sidebar toggle and preserved transaction links",
+      "status": "PASS"
+    },
+    {
+      "name": "PHP view isolation: services retains existing renderer; default appointments uses Calendar; assignment assets only on assignment",
+      "status": "PASS"
+    },
+    {
+      "name": "Production bootstrap: no fixture, unknown KPI, no fake records",
+      "status": "PASS"
+    },
+    {
+      "name": "KPI derived from day and effective shifts in Vietnam, independent of browser timezone",
+      "status": "PASS"
+    },
+    {
+      "name": "Closed 1920x1080",
+      "status": "PASS",
+      "width": 1920,
+      "height": 1080,
+      "pageWidth": 1920,
+      "pageHeight": 1080,
+      "timelineBottom": 1060,
+      "timelineHeight": 803,
+      "scrollWidth": 1665,
+      "clientWidth": 1665,
+      "employees": 4,
+      "panel": false,
+      "footer": 0
+    },
+    {
+      "name": "Task detail 1920x1080",
+      "status": "PASS",
+      "width": 1920,
+      "height": 1080,
+      "pageWidth": 1920,
+      "pageHeight": 1080,
+      "timelineBottom": 1060,
+      "timelineHeight": 803,
+      "scrollWidth": 1341,
+      "clientWidth": 1341,
+      "employees": 4,
+      "panel": true,
+      "footer": 393.5
+    },
+    {
+      "name": "Reassignment 1920x1080",
+      "status": "PASS",
+      "width": 1920,
+      "height": 1080,
+      "pageWidth": 1920,
+      "pageHeight": 1080,
+      "timelineBottom": 1060,
+      "timelineHeight": 803,
+      "scrollWidth": 1341,
+      "clientWidth": 1341,
+      "employees": 4,
+      "panel": true,
+      "footer": 1064
+    },
+    {
+      "name": "Swap 1920x1080",
+      "status": "PASS",
+      "width": 1920,
+      "height": 1080,
+      "pageWidth": 1920,
+      "pageHeight": 1080,
+      "timelineBottom": 1060,
+      "timelineHeight": 803,
+      "scrollWidth": 1341,
+      "clientWidth": 1341,
+      "employees": 4,
+      "panel": true,
+      "footer": 1064
+    },
+    {
+      "name": "Closed 1440x900",
+      "status": "PASS",
+      "width": 1440,
+      "height": 900,
+      "pageWidth": 1440,
+      "pageHeight": 900,
+      "timelineBottom": 880,
+      "timelineHeight": 623,
+      "scrollWidth": 1185,
+      "clientWidth": 1185,
+      "employees": 4,
+      "panel": false,
+      "footer": 0
+    },
+    {
+      "name": "Task detail 1440x900",
+      "status": "PASS",
+      "width": 1440,
+      "height": 900,
+      "pageWidth": 1440,
+      "pageHeight": 900,
+      "timelineBottom": 880,
+      "timelineHeight": 623,
+      "scrollWidth": 880,
+      "clientWidth": 861,
+      "employees": 4,
+      "panel": true,
+      "footer": 393.5
+    },
+    {
+      "name": "Reassignment 1440x900",
+      "status": "PASS",
+      "width": 1440,
+      "height": 900,
+      "pageWidth": 1440,
+      "pageHeight": 900,
+      "timelineBottom": 880,
+      "timelineHeight": 623,
+      "scrollWidth": 880,
+      "clientWidth": 861,
+      "employees": 4,
+      "panel": true,
+      "footer": 884
+    },
+    {
+      "name": "Swap 1440x900",
+      "status": "PASS",
+      "width": 1440,
+      "height": 900,
+      "pageWidth": 1440,
+      "pageHeight": 900,
+      "timelineBottom": 880,
+      "timelineHeight": 623,
+      "scrollWidth": 880,
+      "clientWidth": 861,
+      "employees": 4,
+      "panel": true,
+      "footer": 884
+    },
+    {
+      "name": "Closed 1366x768",
+      "status": "PASS",
+      "width": 1366,
+      "height": 768,
+      "pageWidth": 1366,
+      "pageHeight": 768,
+      "timelineBottom": 748,
+      "timelineHeight": 491,
+      "scrollWidth": 1111,
+      "clientWidth": 1111,
+      "employees": 4,
+      "panel": false,
+      "footer": 0
+    },
+    {
+      "name": "Task detail 1366x768",
+      "status": "PASS",
+      "width": 1366,
+      "height": 768,
+      "pageWidth": 1366,
+      "pageHeight": 768,
+      "timelineBottom": 748,
+      "timelineHeight": 491,
+      "scrollWidth": 880,
+      "clientWidth": 787,
+      "employees": 4,
+      "panel": true,
+      "footer": 393.5
+    },
+    {
+      "name": "Reassignment 1366x768",
+      "status": "PASS",
+      "width": 1366,
+      "height": 768,
+      "pageWidth": 1366,
+      "pageHeight": 768,
+      "timelineBottom": 748,
+      "timelineHeight": 491,
+      "scrollWidth": 880,
+      "clientWidth": 787,
+      "employees": 4,
+      "panel": true,
+      "footer": 752
+    },
+    {
+      "name": "Swap 1366x768",
+      "status": "PASS",
+      "width": 1366,
+      "height": 768,
+      "pageWidth": 1366,
+      "pageHeight": 768,
+      "timelineBottom": 748,
+      "timelineHeight": 491,
+      "scrollWidth": 880,
+      "clientWidth": 787,
+      "employees": 4,
+      "panel": true,
+      "footer": 752
+    },
+    {
+      "name": "Closed 1280x720",
+      "status": "PASS",
+      "width": 1280,
+      "height": 720,
+      "pageWidth": 1280,
+      "pageHeight": 720,
+      "timelineBottom": 700,
+      "timelineHeight": 443,
+      "scrollWidth": 1025,
+      "clientWidth": 1025,
+      "employees": 4,
+      "panel": false,
+      "footer": 0
+    },
+    {
+      "name": "Task detail 1280x720",
+      "status": "PASS",
+      "width": 1280,
+      "height": 720,
+      "pageWidth": 1280,
+      "pageHeight": 720,
+      "timelineBottom": 700,
+      "timelineHeight": 443,
+      "scrollWidth": 880,
+      "clientWidth": 701,
+      "employees": 4,
+      "panel": true,
+      "footer": 393.5
+    },
+    {
+      "name": "Reassignment 1280x720",
+      "status": "PASS",
+      "width": 1280,
+      "height": 720,
+      "pageWidth": 1280,
+      "pageHeight": 720,
+      "timelineBottom": 700,
+      "timelineHeight": 443,
+      "scrollWidth": 880,
+      "clientWidth": 701,
+      "employees": 4,
+      "panel": true,
+      "footer": 704
+    },
+    {
+      "name": "Swap 1280x720",
+      "status": "PASS",
+      "width": 1280,
+      "height": 720,
+      "pageWidth": 1280,
+      "pageHeight": 720,
+      "timelineBottom": 700,
+      "timelineHeight": 443,
+      "scrollWidth": 880,
+      "clientWidth": 701,
+      "employees": 4,
+      "panel": true,
+      "footer": 704
+    },
+    {
+      "name": "Closed 1024x768",
+      "status": "PASS",
+      "width": 1024,
+      "height": 768,
+      "pageWidth": 1024,
+      "pageHeight": 768,
+      "timelineBottom": 748,
+      "timelineHeight": 491,
+      "scrollWidth": 821,
+      "clientWidth": 821,
+      "employees": 4,
+      "panel": false,
+      "footer": 0
+    },
+    {
+      "name": "Task detail 1024x768",
+      "status": "PASS",
+      "width": 1024,
+      "height": 768,
+      "pageWidth": 1024,
+      "pageHeight": 768,
+      "timelineBottom": 748,
+      "timelineHeight": 491,
+      "scrollWidth": 880,
+      "clientWidth": 505,
+      "employees": 4,
+      "panel": true,
+      "footer": 393.5
+    },
+    {
+      "name": "Reassignment 1024x768",
+      "status": "PASS",
+      "width": 1024,
+      "height": 768,
+      "pageWidth": 1024,
+      "pageHeight": 768,
+      "timelineBottom": 748,
+      "timelineHeight": 491,
+      "scrollWidth": 880,
+      "clientWidth": 505,
+      "employees": 4,
+      "panel": true,
+      "footer": 752
+    },
+    {
+      "name": "Swap 1024x768",
+      "status": "PASS",
+      "width": 1024,
+      "height": 768,
+      "pageWidth": 1024,
+      "pageHeight": 768,
+      "timelineBottom": 748,
+      "timelineHeight": 491,
+      "scrollWidth": 880,
+      "clientWidth": 505,
+      "employees": 4,
+      "panel": true,
+      "footer": 752
+    },
+    {
+      "name": "Closed 1093x614",
+      "status": "PASS",
+      "width": 1093,
+      "height": 614,
+      "pageWidth": 1093,
+      "pageHeight": 614,
+      "timelineBottom": 594,
+      "timelineHeight": 337,
+      "scrollWidth": 890,
+      "clientWidth": 890,
+      "employees": 4,
+      "panel": false,
+      "footer": 0
+    },
+    {
+      "name": "Task detail 1093x614",
+      "status": "PASS",
+      "width": 1093,
+      "height": 614,
+      "pageWidth": 1093,
+      "pageHeight": 614,
+      "timelineBottom": 594,
+      "timelineHeight": 337,
+      "scrollWidth": 880,
+      "clientWidth": 574,
+      "employees": 4,
+      "panel": true,
+      "footer": 393.5
+    },
+    {
+      "name": "Reassignment 1093x614",
+      "status": "PASS",
+      "width": 1093,
+      "height": 614,
+      "pageWidth": 1093,
+      "pageHeight": 614,
+      "timelineBottom": 594,
+      "timelineHeight": 337,
+      "scrollWidth": 880,
+      "clientWidth": 574,
+      "employees": 4,
+      "panel": true,
+      "footer": 598
+    },
+    {
+      "name": "Swap 1093x614",
+      "status": "PASS",
+      "width": 1093,
+      "height": 614,
+      "pageWidth": 1093,
+      "pageHeight": 614,
+      "timelineBottom": 594,
+      "timelineHeight": 337,
+      "scrollWidth": 880,
+      "clientWidth": 574,
+      "employees": 4,
+      "panel": true,
+      "footer": 598
+    },
+    {
+      "name": "Closed 911x512",
+      "status": "PASS",
+      "width": 911,
+      "height": 512,
+      "pageWidth": 911,
+      "pageHeight": 512,
+      "timelineBottom": 492,
+      "timelineHeight": 235,
+      "scrollWidth": 760,
+      "clientWidth": 708,
+      "employees": 4,
+      "panel": false,
+      "footer": 0
+    },
+    {
+      "name": "Task detail 911x512",
+      "status": "PASS",
+      "width": 911,
+      "height": 512,
+      "pageWidth": 911,
+      "pageHeight": 512,
+      "timelineBottom": 492,
+      "timelineHeight": 149,
+      "scrollWidth": 880,
+      "clientWidth": 392,
+      "employees": 4,
+      "panel": true,
+      "footer": 393.5
+    },
+    {
+      "name": "Reassignment 911x512",
+      "status": "PASS",
+      "width": 911,
+      "height": 512,
+      "pageWidth": 911,
+      "pageHeight": 512,
+      "timelineBottom": 492,
+      "timelineHeight": 149,
+      "scrollWidth": 880,
+      "clientWidth": 392,
+      "employees": 4,
+      "panel": true,
+      "footer": 496
+    },
+    {
+      "name": "Swap 911x512",
+      "status": "PASS",
+      "width": 911,
+      "height": 512,
+      "pageWidth": 911,
+      "pageHeight": 512,
+      "timelineBottom": 492,
+      "timelineHeight": 149,
+      "scrollWidth": 880,
+      "clientWidth": 392,
+      "employees": 4,
+      "panel": true,
+      "footer": 496
+    },
+    {
+      "name": "Started/completed actions absent; shift action visible and disabled for unsupported persistence",
+      "status": "PASS"
+    },
+    {
+      "name": "Preview validates shift, capability, overlap, overdue work and both swap directions; commit stays disabled",
+      "status": "PASS"
+    },
+    {
+      "name": "Filtering preserves KPI; date navigation and today use Vietnam date; current line only on today",
+      "status": "PASS"
+    },
+    {
+      "name": "Delayed tooltip and stable hover typography/border/size",
+      "status": "PASS"
+    },
+    {
+      "name": "Cleaning icon/state/KPI rendering only, fixtures supplied externally; no lifecycle or room mutation",
+      "status": "PASS"
+    },
+    {
+      "name": "Long selection list",
+      "status": "PASS",
+      "width": 1366,
+      "height": 768,
+      "pageWidth": 1366,
+      "pageHeight": 768,
+      "timelineBottom": 748,
+      "timelineHeight": 491,
+      "scrollWidth": 880,
+      "clientWidth": 787,
+      "employees": 34,
+      "panel": true,
+      "footer": 752
+    },
+    {
+      "name": "Long candidate list scrolls separately with confirmation in viewport",
+      "status": "PASS"
+    },
+    {
+      "name": "Escaped model text does not inject HTML",
+      "status": "PASS"
+    },
+    {
+      "name": "Reduced motion disables panel animation",
+      "status": "PASS"
+    },
+    {
+      "name": "Preview excludes inactive, different branch/role, missing capability and out-of-shift employees",
+      "status": "PASS"
+    },
+    {
+      "name": "Swap preview rejects an invalid reverse transfer with unequal durations",
+      "status": "PASS"
+    },
+    {
+      "name": "Midnight/date boundary uses full Vietnam date, never browser local day or hours alone",
+      "status": "PASS"
+    },
+    {
+      "name": "Overallocated workload remains visible above 100%; conflicting tasks get separate lanes",
+      "status": "PASS"
+    },
+    {
+      "name": "Toggle same object, keyboard Enter/Escape and restore focus",
+      "status": "PASS"
+    },
+    {
+      "name": "Running/overdue/assigned border semantics match approved tokens",
+      "status": "PASS"
+    },
+    {
+      "name": "Local Inter font loaded for Vietnamese text (not a full glyph/accessibility audit)",
+      "status": "PASS"
+    },
+    {
+      "name": "No JavaScript page errors in isolated assignment shell",
+      "status": "PASS"
+    }
+  ],
+  "errors": []
+}

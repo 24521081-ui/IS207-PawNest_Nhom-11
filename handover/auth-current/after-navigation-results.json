@@ -1,0 +1,87 @@
+{
+    "businessTablesChecked": 44,
+    "businessDataUnchanged": true,
+    "tableChecks": {
+        "bien_dong_tk": true,
+        "chi_nhanh": true,
+        "chien_dich_qg": true,
+        "ct_dat_dv": true,
+        "ct_dat_phong": true,
+        "ct_don_hang": true,
+        "ct_gio_hang": true,
+        "ct_kiem_ke": true,
+        "ct_pnh": true,
+        "ct_tc_dat_phong": true,
+        "ct_tra_hang": true,
+        "cthd": true,
+        "danh_muc_dich_vu": true,
+        "danh_muc_san_pham": true,
+        "dat_lich": true,
+        "dia_chi_kh": true,
+        "dich_vu": true,
+        "dich_vu_chi_nhanh": true,
+        "dinh_muc_vat_tu_dv": true,
+        "don_hang": true,
+        "don_vi_nhan_qg": true,
+        "gio_hang": true,
+        "hao_hut_vat_tu": true,
+        "hoa_don": true,
+        "khach_hang": true,
+        "kho": true,
+        "loai_phong": true,
+        "nhan_vien": true,
+        "nhat_ky_luu_tru": true,
+        "pc_dv": true,
+        "phien_ban_sp": true,
+        "phieu_kiem_ke": true,
+        "phieu_nh": true,
+        "phong": true,
+        "phu_thu_dat_lich": true,
+        "phuong_thuc_giao": true,
+        "quyen_gop": true,
+        "san_pham": true,
+        "thanh_toan": true,
+        "thu_cung": true,
+        "ton_kho": true,
+        "tra_hang": true,
+        "vai_tro": true,
+        "voucher": true
+    },
+    "accounts": [
+        {
+            "Ma_TK": "TKeb0785297ccf999ede",
+            "Ma_VT": "VT02",
+            "Email": "test.vt02@pawnest.local",
+            "Trang_Thai": "Hoạt Động",
+            "Ma_CN": "CN01"
+        },
+        {
+            "Ma_TK": "TKc984743066f0668cf6",
+            "Ma_VT": "VT03",
+            "Email": "test.vt03@pawnest.local",
+            "Trang_Thai": "Hoạt Động",
+            "Ma_CN": "CN01"
+        },
+        {
+            "Ma_TK": "TK2ffa00a343ebaa9c21",
+            "Ma_VT": "VT04",
+            "Email": "test.vt04@pawnest.local",
+            "Trang_Thai": "Hoạt Động",
+            "Ma_CN": "CN01"
+        },
+        {
+            "Ma_TK": "TK34b0bd10d99165d461",
+            "Ma_VT": "VT05",
+            "Email": "test.vt05@pawnest.local",
+            "Trang_Thai": "Hoạt Động",
+            "Ma_CN": "CN01"
+        },
+        {
+            "Ma_TK": "TK05d776a86813cf8d52",
+            "Ma_VT": "VT06",
+            "Email": "test.vt06@pawnest.local",
+            "Trang_Thai": "Hoạt Động",
+            "Ma_CN": null
+        }
+    ]
+}

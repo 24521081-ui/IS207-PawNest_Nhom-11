@@ -1,0 +1,10 @@
+--- public/index.php.before
++++ public/index.php
+@@ -348,6 +348,7 @@
+ 'branch-customers'=>['role'=>'VT05','page'=>'customers','ten'=>'Khách hàng','moTa'=>'Tra cứu khách hàng và thú cưng tại chi nhánh.'],
+ 'branch-reports'=>['role'=>'VT05','page'=>'reports','ten'=>'Báo cáo chi nhánh','moTa'=>'Theo dõi doanh thu, đơn hàng và lịch đặt của chi nhánh.'],
+ 'branch-profile'=>['role'=>'VT05','page'=>'profile','ten'=>'Hồ sơ cá nhân','moTa'=>'Thông tin phiên đăng nhập.'],
++'branch-info'=>['role'=>'VT05','page'=>'branch-info','ten'=>'Thông tin chi nhánh','moTa'=>'Hồ sơ vận hành chi nhánh đang quản lý.'],
+ 'system-dashboard'=>['role'=>'VT06','page'=>'dashboard','ten'=>'Tổng quan hệ thống','moTa'=>'Tổng hợp hoạt động toàn hệ thống.'],
+ 'system-branches'=>['role'=>'VT06','page'=>'branches','ten'=>'Quản lý chi nhánh','moTa'=>'Theo dõi tình trạng hoạt động của từng chi nhánh.'],
+ 'system-customers'=>['role'=>'VT06','page'=>'customers','ten'=>'Quản lý khách hàng','moTa'=>'Tra cứu khách hàng và thú cưng theo chi nhánh.'],

@@ -1,0 +1,30 @@
+{
+  "Khach_Hang": {
+    "Ma_KH": "KH01"
+  },
+  "Thu_Cung": [
+    {
+      "Ma_TC": "TC21",
+      "Ten_TC": "Tôm",
+      "Loai": "Chó",
+      "Giong": "Poodle",
+      "Gioi_Tinh": null,
+      "Ngay_Sinh": null,
+      "Can_Nang_Kg": "5.05",
+      "Ghi_Chu_Suc_Khoe": null,
+      "Duong_Dan_Anh": null,
+      "Dang_Hoat_Dong": true
+    }
+  ],
+  "Hinh_Thuc": "spa",
+  "Chi_Nhanh": {
+    "Ma_CN": "CN01",
+    "Ten_CN": "PawNest Thảo Điền",
+    "Dia_Chi": "101 Đường Demo",
+    "Phuong_Xa": "An Khánh",
+    "Tinh_Thanh": "TP. Hồ Chí Minh",
+    "SDT": null,
+    "Email": null,
+    "Trang_Thai": "Hoạt Động"
+  }
+}

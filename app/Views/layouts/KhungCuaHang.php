@@ -15,6 +15,7 @@ $banner = $trang === 'dich-vu' ? 'spa.jpg' : ($meo ? 'cat.jpg' : 'dog.jpg');
     <link rel="stylesheet" href="tainguyen/Chung.css">
     <link rel="stylesheet" href="tainguyen/ThanhPhan.css">
     <link rel="stylesheet" href="tainguyen/CuaHang.css">
+    <?php if (!empty($user)): ?><link rel="stylesheet" href="tainguyen/MenuTaiKhoan.css"><?php endif; ?>
     <?php if ($laTaiKhoan): ?><link rel="stylesheet" href="tainguyen/TaiKhoan.css"><?php endif; ?>
 </head>
 <body>

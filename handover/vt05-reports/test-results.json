@@ -1,0 +1,474 @@
+{
+  "environment": "PHP 8.2 development preview / Edge headless; synthetic aggregate test only; live report data/ACL BLOCKED",
+  "results": [
+    {
+      "name": "Route/title/menu",
+      "status": "PASS"
+    },
+    {
+      "name": "No demo scripts",
+      "status": "PASS"
+    },
+    {
+      "name": "Runtime unknown values",
+      "status": "PASS"
+    },
+    {
+      "name": "Runtime export disabled",
+      "status": "PASS"
+    },
+    {
+      "name": "No fake runtime chart",
+      "status": "PASS"
+    },
+    {
+      "name": "Fixture accepted",
+      "status": "PASS"
+    },
+    {
+      "name": "Four tabs only",
+      "status": "PASS"
+    },
+    {
+      "name": "Month default",
+      "status": "PASS"
+    },
+    {
+      "name": "Four KPI separators",
+      "status": "PASS"
+    },
+    {
+      "name": "Revenue from activities",
+      "status": "PASS"
+    },
+    {
+      "name": "Three straight series",
+      "status": "PASS"
+    },
+    {
+      "name": "Data points present",
+      "status": "PASS"
+    },
+    {
+      "name": "Cost change neutral",
+      "status": "PASS"
+    },
+    {
+      "name": "Ratio uses percentage points",
+      "status": "PASS"
+    },
+    {
+      "name": "Keyboard tooltip visible",
+      "status": "PASS"
+    },
+    {
+      "name": "Tooltip within viewport",
+      "status": "PASS"
+    },
+    {
+      "name": "Escape hides tooltip",
+      "status": "PASS"
+    },
+    {
+      "name": "No document horizontal overflow business 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "Four KPIs visible business 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "No document horizontal overflow services 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "Four KPIs visible services 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "No document horizontal overflow goods 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "Four KPIs visible goods 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "No document horizontal overflow customers 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "Four KPIs visible customers 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "No document horizontal overflow business 1366",
+      "status": "PASS"
+    },
+    {
+      "name": "Four KPIs visible business 1366",
+      "status": "PASS"
+    },
+    {
+      "name": "No document horizontal overflow services 1366",
+      "status": "PASS"
+    },
+    {
+      "name": "Four KPIs visible services 1366",
+      "status": "PASS"
+    },
+    {
+      "name": "No document horizontal overflow goods 1366",
+      "status": "PASS"
+    },
+    {
+      "name": "Four KPIs visible goods 1366",
+      "status": "PASS"
+    },
+    {
+      "name": "No document horizontal overflow customers 1366",
+      "status": "PASS"
+    },
+    {
+      "name": "Four KPIs visible customers 1366",
+      "status": "PASS"
+    },
+    {
+      "name": "No document horizontal overflow business 1440",
+      "status": "PASS"
+    },
+    {
+      "name": "Four KPIs visible business 1440",
+      "status": "PASS"
+    },
+    {
+      "name": "No document horizontal overflow services 1440",
+      "status": "PASS"
+    },
+    {
+      "name": "Four KPIs visible services 1440",
+      "status": "PASS"
+    },
+    {
+      "name": "No document horizontal overflow goods 1440",
+      "status": "PASS"
+    },
+    {
+      "name": "Four KPIs visible goods 1440",
+      "status": "PASS"
+    },
+    {
+      "name": "No document horizontal overflow customers 1440",
+      "status": "PASS"
+    },
+    {
+      "name": "Four KPIs visible customers 1440",
+      "status": "PASS"
+    },
+    {
+      "name": "No document horizontal overflow business 1920",
+      "status": "PASS"
+    },
+    {
+      "name": "Four KPIs visible business 1920",
+      "status": "PASS"
+    },
+    {
+      "name": "No document horizontal overflow services 1920",
+      "status": "PASS"
+    },
+    {
+      "name": "Four KPIs visible services 1920",
+      "status": "PASS"
+    },
+    {
+      "name": "No document horizontal overflow goods 1920",
+      "status": "PASS"
+    },
+    {
+      "name": "Four KPIs visible goods 1920",
+      "status": "PASS"
+    },
+    {
+      "name": "No document horizontal overflow customers 1920",
+      "status": "PASS"
+    },
+    {
+      "name": "Four KPIs visible customers 1920",
+      "status": "PASS"
+    },
+    {
+      "name": "Heatmap 42 cells",
+      "status": "PASS"
+    },
+    {
+      "name": "Six heat slots",
+      "status": "PASS"
+    },
+    {
+      "name": "Donut not ellipse",
+      "status": "PASS"
+    },
+    {
+      "name": "Donut selection changes center",
+      "status": "PASS"
+    },
+    {
+      "name": "Donut dims others",
+      "status": "PASS"
+    },
+    {
+      "name": "Repeat donut resets total",
+      "status": "PASS"
+    },
+    {
+      "name": "Keyboard donut select",
+      "status": "PASS"
+    },
+    {
+      "name": "Period resets donut",
+      "status": "PASS"
+    },
+    {
+      "name": "Period preserved across tabs",
+      "status": "PASS"
+    },
+    {
+      "name": "Top maximum five",
+      "status": "PASS"
+    },
+    {
+      "name": "Quantity ranking updated",
+      "status": "PASS"
+    },
+    {
+      "name": "Revenue criterion reorders",
+      "status": "PASS"
+    },
+    {
+      "name": "Leader color",
+      "status": "PASS"
+    },
+    {
+      "name": "Stock state shared policy",
+      "status": "PASS"
+    },
+    {
+      "name": "Table paginated",
+      "status": "PASS"
+    },
+    {
+      "name": "CSV includes UTF8 BOM",
+      "status": "PASS"
+    },
+    {
+      "name": "CSV includes off-page rows",
+      "status": "PASS"
+    },
+    {
+      "name": "CSV spreadsheet formula escaped",
+      "status": "PASS"
+    },
+    {
+      "name": "CSV branch/tab/period metadata",
+      "status": "PASS"
+    },
+    {
+      "name": "CSV includes categories",
+      "status": "PASS"
+    },
+    {
+      "name": "Period resets pagination",
+      "status": "PASS"
+    },
+    {
+      "name": "Unapproved export disabled",
+      "status": "PASS"
+    },
+    {
+      "name": "Missing previous growth unknown",
+      "status": "PASS"
+    },
+    {
+      "name": "Previous zero never Infinity",
+      "status": "PASS"
+    },
+    {
+      "name": "Incomplete export disabled",
+      "status": "PASS"
+    },
+    {
+      "name": "Customer total 286",
+      "status": "PASS"
+    },
+    {
+      "name": "Frequency six bars",
+      "status": "PASS"
+    },
+    {
+      "name": "Frequency mismatch rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "Customer groups mismatch rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "Series KPI mismatch rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "Category total mismatch rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "Room total mismatch rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "Cross-branch row rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "Duplicate aggregate identity rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "Whole branch mismatch rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "Negative profits accepted",
+      "status": "PASS"
+    },
+    {
+      "name": "Negative data present",
+      "status": "PASS"
+    },
+    {
+      "name": "Signed stacked has negative shared tick",
+      "status": "PASS"
+    },
+    {
+      "name": "Line shows negative axis",
+      "status": "PASS"
+    },
+    {
+      "name": "Zero financial ratio unknown",
+      "status": "PASS"
+    },
+    {
+      "name": "Zero occupancy denominator unknown",
+      "status": "PASS"
+    },
+    {
+      "name": "Zero donut has no fake arc",
+      "status": "PASS"
+    },
+    {
+      "name": "Zero customer rate unknown",
+      "status": "PASS"
+    },
+    {
+      "name": "Source loading",
+      "status": "PASS"
+    },
+    {
+      "name": "Source blocked",
+      "status": "PASS"
+    },
+    {
+      "name": "Source error",
+      "status": "PASS"
+    },
+    {
+      "name": "Source offline",
+      "status": "PASS"
+    },
+    {
+      "name": "Source forbidden",
+      "status": "PASS"
+    },
+    {
+      "name": "Source expired",
+      "status": "PASS"
+    },
+    {
+      "name": "Source incomplete",
+      "status": "PASS"
+    },
+    {
+      "name": "Missing denominator unknown",
+      "status": "PASS"
+    },
+    {
+      "name": "Missing denominator blocks complete export",
+      "status": "PASS"
+    },
+    {
+      "name": "Retry uses supplied loader",
+      "status": "PASS"
+    },
+    {
+      "name": "Stale retry cannot overwrite update",
+      "status": "PASS"
+    },
+    {
+      "name": "Mobile no horizontal page overflow",
+      "status": "PASS"
+    },
+    {
+      "name": "No business writes",
+      "status": "PASS"
+    },
+    {
+      "name": "No mutation requests",
+      "status": "PASS"
+    },
+    {
+      "name": "No JS errors",
+      "status": "PASS"
+    },
+    {
+      "name": "Regression branch-dashboard",
+      "status": "PASS"
+    },
+    {
+      "name": "Regression branch-employees",
+      "status": "PASS"
+    },
+    {
+      "name": "Regression branch-bookings",
+      "status": "PASS"
+    },
+    {
+      "name": "Regression branch-rooms",
+      "status": "PASS"
+    },
+    {
+      "name": "Regression branch-dashboard&view=services",
+      "status": "PASS"
+    },
+    {
+      "name": "Regression branch-dashboard&view=products",
+      "status": "PASS"
+    },
+    {
+      "name": "Regression warehouse-inventory",
+      "status": "PASS"
+    },
+    {
+      "name": "Regression le-tan-lich-dat&tab=rooms",
+      "status": "PASS"
+    },
+    {
+      "name": "Regression care-assignments",
+      "status": "PASS"
+    },
+    {
+      "name": "Regression system-reports",
+      "status": "PASS"
+    }
+  ],
+  "errors": []
+}

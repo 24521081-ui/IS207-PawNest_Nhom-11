@@ -1,0 +1,924 @@
+﻿[
+    {
+        "width":  1920,
+        "height":  1080,
+        "passed":  21,
+        "total":  21,
+        "results":  [
+                        {
+                            "name":  "Inter local face loaded, Vietnamese sample available at 400 and 500",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Main KPI locked to 34px / 400",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Page title locked to 19px / 500",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Two work KPIs only",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Number/unit use baseline and gap 8px",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "No global horizontal overflow",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Donut diameter 123px, weight 400",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Stacked bar matches 4 / 12 / 2 proportions",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Serving legend follows the supplied image: three horizontal groups, value below label",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Event first with three text lines and time",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "No decorative navigation arrows",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Chart has accessible data table",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Header geometry and sidebar at desktop",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Pet value 0 stays within queue",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Pet value 8 stays within queue",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Pet value 31 stays within queue",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Pet value 125 stays within queue",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Revenue 0 stays in viewport",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Revenue 8.450.000 stays in viewport",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Revenue 125.450.000 stays in viewport",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Zero-room chart has no NaN/Infinity",
+                            "status":  "PASS"
+                        }
+                    ]
+    },
+    {
+        "width":  1440,
+        "height":  900,
+        "passed":  21,
+        "total":  21,
+        "results":  [
+                        {
+                            "name":  "Inter local face loaded, Vietnamese sample available at 400 and 500",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Main KPI locked to 34px / 400",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Page title locked to 19px / 500",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Two work KPIs only",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Number/unit use baseline and gap 8px",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "No global horizontal overflow",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Donut diameter 123px, weight 400",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Stacked bar matches 4 / 12 / 2 proportions",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Serving legend follows the supplied image: three horizontal groups, value below label",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Event first with three text lines and time",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "No decorative navigation arrows",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Chart has accessible data table",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Header geometry and sidebar at desktop",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Pet value 0 stays within queue",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Pet value 8 stays within queue",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Pet value 31 stays within queue",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Pet value 125 stays within queue",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Revenue 0 stays in viewport",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Revenue 8.450.000 stays in viewport",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Revenue 125.450.000 stays in viewport",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Zero-room chart has no NaN/Infinity",
+                            "status":  "PASS"
+                        }
+                    ]
+    },
+    {
+        "width":  1366,
+        "height":  768,
+        "passed":  21,
+        "total":  21,
+        "results":  [
+                        {
+                            "name":  "Inter local face loaded, Vietnamese sample available at 400 and 500",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Main KPI locked to 34px / 400",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Page title locked to 19px / 500",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Two work KPIs only",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Number/unit use baseline and gap 8px",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "No global horizontal overflow",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Donut diameter 123px, weight 400",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Stacked bar matches 4 / 12 / 2 proportions",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Serving legend follows the supplied image: three horizontal groups, value below label",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Event first with three text lines and time",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "No decorative navigation arrows",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Chart has accessible data table",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Header geometry and sidebar at desktop",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Pet value 0 stays within queue",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Pet value 8 stays within queue",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Pet value 31 stays within queue",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Pet value 125 stays within queue",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Revenue 0 stays in viewport",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Revenue 8.450.000 stays in viewport",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Revenue 125.450.000 stays in viewport",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Zero-room chart has no NaN/Infinity",
+                            "status":  "PASS"
+                        }
+                    ]
+    },
+    {
+        "width":  1280,
+        "height":  720,
+        "passed":  21,
+        "total":  21,
+        "results":  [
+                        {
+                            "name":  "Inter local face loaded, Vietnamese sample available at 400 and 500",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Main KPI locked to 34px / 400",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Page title locked to 19px / 500",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Two work KPIs only",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Number/unit use baseline and gap 8px",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "No global horizontal overflow",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Donut diameter 123px, weight 400",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Stacked bar matches 4 / 12 / 2 proportions",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Serving legend follows the supplied image: three horizontal groups, value below label",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Event first with three text lines and time",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "No decorative navigation arrows",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Chart has accessible data table",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Header geometry and sidebar at desktop",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Pet value 0 stays within queue",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Pet value 8 stays within queue",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Pet value 31 stays within queue",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Pet value 125 stays within queue",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Revenue 0 stays in viewport",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Revenue 8.450.000 stays in viewport",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Revenue 125.450.000 stays in viewport",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Zero-room chart has no NaN/Infinity",
+                            "status":  "PASS"
+                        }
+                    ]
+    },
+    {
+        "width":  1200,
+        "height":  680,
+        "passed":  21,
+        "total":  21,
+        "results":  [
+                        {
+                            "name":  "Inter local face loaded, Vietnamese sample available at 400 and 500",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Main KPI locked to 34px / 400",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Page title locked to 19px / 500",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Two work KPIs only",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Number/unit use baseline and gap 8px",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "No global horizontal overflow",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Donut diameter 123px, weight 400",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Stacked bar matches 4 / 12 / 2 proportions",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Serving legend follows the supplied image: three horizontal groups, value below label",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Event first with three text lines and time",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "No decorative navigation arrows",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Chart has accessible data table",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Header geometry and sidebar at desktop",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Pet value 0 stays within queue",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Pet value 8 stays within queue",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Pet value 31 stays within queue",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Pet value 125 stays within queue",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Revenue 0 stays in viewport",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Revenue 8.450.000 stays in viewport",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Revenue 125.450.000 stays in viewport",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Zero-room chart has no NaN/Infinity",
+                            "status":  "PASS"
+                        }
+                    ]
+    },
+    {
+        "width":  1024,
+        "height":  768,
+        "passed":  21,
+        "total":  21,
+        "results":  [
+                        {
+                            "name":  "Inter local face loaded, Vietnamese sample available at 400 and 500",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Main KPI locked to 34px / 400",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Page title locked to 19px / 500",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Two work KPIs only",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Number/unit use baseline and gap 8px",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "No global horizontal overflow",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Donut diameter 123px, weight 400",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Stacked bar matches 4 / 12 / 2 proportions",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Serving legend follows the supplied image: three horizontal groups, value below label",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Event first with three text lines and time",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "No decorative navigation arrows",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Chart has accessible data table",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Header geometry and sidebar at desktop",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Pet value 0 stays within queue",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Pet value 8 stays within queue",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Pet value 31 stays within queue",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Pet value 125 stays within queue",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Revenue 0 stays in viewport",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Revenue 8.450.000 stays in viewport",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Revenue 125.450.000 stays in viewport",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Zero-room chart has no NaN/Infinity",
+                            "status":  "PASS"
+                        }
+                    ]
+    },
+    {
+        "width":  390,
+        "height":  844,
+        "passed":  21,
+        "total":  21,
+        "results":  [
+                        {
+                            "name":  "Inter local face loaded, Vietnamese sample available at 400 and 500",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Main KPI locked to 34px / 400",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Page title locked to 19px / 500",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Two work KPIs only",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Number/unit use baseline and gap 8px",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "No global horizontal overflow",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Donut diameter 123px, weight 400",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Stacked bar matches 4 / 12 / 2 proportions",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Serving legend follows the supplied image: three horizontal groups, value below label",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Event first with three text lines and time",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "No decorative navigation arrows",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Chart has accessible data table",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Header geometry and sidebar at desktop",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Pet value 0 stays within queue",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Pet value 8 stays within queue",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Pet value 31 stays within queue",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Pet value 125 stays within queue",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Revenue 0 stays in viewport",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Revenue 8.450.000 stays in viewport",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Revenue 125.450.000 stays in viewport",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Zero-room chart has no NaN/Infinity",
+                            "status":  "PASS"
+                        }
+                    ]
+    },
+    {
+        "width":  320,
+        "height":  740,
+        "passed":  21,
+        "total":  21,
+        "results":  [
+                        {
+                            "name":  "Inter local face loaded, Vietnamese sample available at 400 and 500",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Main KPI locked to 34px / 400",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Page title locked to 19px / 500",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Two work KPIs only",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Number/unit use baseline and gap 8px",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "No global horizontal overflow",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Donut diameter 123px, weight 400",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Stacked bar matches 4 / 12 / 2 proportions",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Serving legend follows the supplied image: three horizontal groups, value below label",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Event first with three text lines and time",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "No decorative navigation arrows",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Chart has accessible data table",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Header geometry and sidebar at desktop",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Pet value 0 stays within queue",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Pet value 8 stays within queue",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Pet value 31 stays within queue",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Pet value 125 stays within queue",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Revenue 0 stays in viewport",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Revenue 8.450.000 stays in viewport",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Revenue 125.450.000 stays in viewport",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Zero-room chart has no NaN/Infinity",
+                            "status":  "PASS"
+                        }
+                    ]
+    },
+    {
+        "width":  1152,
+        "height":  720,
+        "passed":  21,
+        "total":  21,
+        "results":  [
+                        {
+                            "name":  "Inter local face loaded, Vietnamese sample available at 400 and 500",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Main KPI locked to 34px / 400",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Page title locked to 19px / 500",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Two work KPIs only",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Number/unit use baseline and gap 8px",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "No global horizontal overflow",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Donut diameter 123px, weight 400",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Stacked bar matches 4 / 12 / 2 proportions",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Serving legend follows the supplied image: three horizontal groups, value below label",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Event first with three text lines and time",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "No decorative navigation arrows",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Chart has accessible data table",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Header geometry and sidebar at desktop",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Pet value 0 stays within queue",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Pet value 8 stays within queue",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Pet value 31 stays within queue",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Pet value 125 stays within queue",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Revenue 0 stays in viewport",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Revenue 8.450.000 stays in viewport",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Revenue 125.450.000 stays in viewport",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Zero-room chart has no NaN/Infinity",
+                            "status":  "PASS"
+                        }
+                    ],
+        "zoomEquivalent":  1.25
+    },
+    {
+        "width":  960,
+        "height":  600,
+        "passed":  21,
+        "total":  21,
+        "results":  [
+                        {
+                            "name":  "Inter local face loaded, Vietnamese sample available at 400 and 500",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Main KPI locked to 34px / 400",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Page title locked to 19px / 500",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Two work KPIs only",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Number/unit use baseline and gap 8px",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "No global horizontal overflow",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Donut diameter 123px, weight 400",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Stacked bar matches 4 / 12 / 2 proportions",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Serving legend follows the supplied image: three horizontal groups, value below label",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Event first with three text lines and time",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "No decorative navigation arrows",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Chart has accessible data table",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Header geometry and sidebar at desktop",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Pet value 0 stays within queue",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Pet value 8 stays within queue",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Pet value 31 stays within queue",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Pet value 125 stays within queue",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Revenue 0 stays in viewport",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Revenue 8.450.000 stays in viewport",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Revenue 125.450.000 stays in viewport",
+                            "status":  "PASS"
+                        },
+                        {
+                            "name":  "Zero-room chart has no NaN/Infinity",
+                            "status":  "PASS"
+                        }
+                    ],
+        "zoomEquivalent":  1.5
+    }
+]

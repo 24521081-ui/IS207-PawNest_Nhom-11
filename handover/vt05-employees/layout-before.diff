@@ -1,0 +1,205 @@
+﻿diff --git a/app/Views/layouts/KhungVanHanh.php b/app/Views/layouts/KhungVanHanh.php
+index 2173a83..3ca283c 100644
+--- a/app/Views/layouts/KhungVanHanh.php
++++ b/app/Views/layouts/KhungVanHanh.php
+@@ -17,14 +17,33 @@ if ($roleCode === 'VT03' && $trang === 'care-dashboard') {
+     $tieuDeTrang = $tenTrang . ' | PawNest';
+ }
+ $roomMap = $roleCode === 'VT02' && $trang === 'le-tan-lich-dat' && thamSo('tab') === 'rooms';
+-$billingPage = $roleCode === 'VT02' && $trang === 'le-tan-tong-quan';
++$receptionOverview = $roleCode === 'VT02' && $trang === 'le-tan-tong-quan' && thamSo('tab') === 'overview';
++$billingPage = $roleCode === 'VT02' && $trang === 'le-tan-tong-quan' && !$receptionOverview;
++$paymentWorkspace = $roleCode === 'VT02' && (($billingPage && thamSo('tab') !== 'history') || $trang === 'le-tan-pos');
++$receptionServices = $roleCode === 'VT02' && $trang === 'le-tan-lich-dat' && thamSo('tab') === 'services';
++$receptionAssignment = $roleCode === 'VT02' && $trang === 'le-tan-lich-dat' && thamSo('tab') === 'assignments';
++$receptionCalendar = $roleCode === 'VT02' && $trang === 'le-tan-lich-dat' && !$roomMap && !$receptionServices && !$receptionAssignment && thamSo('queue') !== 'fees';
++$receptionLive = $roleCode === 'VT02' && empty($adminPreview)
++    && in_array($trang, ['le-tan-tong-quan','le-tan-lich-dat','le-tan-chi-tiet-lich-dat','le-tan-phan-cong','le-tan-thanh-toan'], true)
++    && is_file(dirname(__DIR__, 3) . '/public/api/dich-vu-dat-lich.php');
++$receptionServiceLive = $receptionLive && !$paymentWorkspace && !$receptionOverview && !$receptionCalendar && !$receptionAssignment && !$roomMap
++    && in_array($trang, ['le-tan-lich-dat','le-tan-chi-tiet-lich-dat','le-tan-phan-cong','le-tan-thanh-toan','le-tan-tong-quan'], true);
++if ($receptionOverview) $tenTrang = 'Tổng quan';
++if ($receptionServices) $tenTrang = 'Dịch vụ';
++if ($receptionAssignment) $tenTrang = 'Phân công';
++if ($receptionCalendar) $tenTrang = 'Lịch hẹn';
++if ($receptionOverview || $receptionServices || $receptionAssignment || $receptionCalendar) $tieuDeTrang = $tenTrang . ' | PawNest';
+ $billingHistory = $billingPage && thamSo('tab') === 'history';
+ if ($billingPage) {
+     $tenTrang = $billingHistory ? 'Lịch sử giao dịch' : 'Thanh toán';
+     $tieuDeTrang = $tenTrang . ' | PawNest';
+ }
++if ($paymentWorkspace) {
++    $tenTrang = 'Thanh toán';
++    $tieuDeTrang = $tenTrang . ' | PawNest';
++}
+ if ($roomMap) {
+-    $tenTrang = 'Trạng thái phòng';
++    $tenTrang = 'Phòng lưu trú';
+     $tieuDeTrang = $tenTrang . ' | PawNest';
+ }
+ $staffProfile = $duLieuBanDau['profile'] ?? [];
+@@ -53,12 +72,24 @@ $staffUrl = static function (string $route, array $params = []) use ($adminPrevi
+     if ($adminPreview) $query['previewRole'] = $roleCode;
+     return url($route, $query);
+ };
+-if ($roleCode === 'VT04' && in_array($trang, ['warehouse-dashboard', 'warehouse-products'], true)) {
++$warehouseMovements = $roleCode === 'VT04' && $trang === 'warehouse-movements';
++$warehouseReceipts = $roleCode === 'VT04' && $trang === 'warehouse-inbound';
++$warehouseWorkspace = $roleCode === 'VT04' && in_array($trang, ['warehouse-dashboard','warehouse-inventory','warehouse-inbound','warehouse-stocktake'], true);
++$warehouseInventory = $roleCode === 'VT04' && $trang === 'warehouse-inventory';
++$warehouseOverview = $roleCode === 'VT04' && $trang === 'warehouse-dashboard';
++if ($warehouseReceipts) { $tenTrang = 'Phiếu nhập kho'; $tieuDeTrang = $tenTrang . ' | PawNest'; }
++if ($warehouseInventory) { $tenTrang = 'Tồn kho'; $tieuDeTrang = $tenTrang . ' | PawNest'; }
++if ($warehouseOverview) { $tenTrang = 'Tổng quan'; $tieuDeTrang = $tenTrang . ' | PawNest'; }
++if ($roleCode === 'VT04' && $trang === 'warehouse-products') {
+     header('Location: ' . $staffUrl('warehouse-inventory'));
+     exit;
+ }
+-$stocktakePage = $roleCode === 'VT04' && $trang === 'warehouse-stocktake';
++$stocktakePage = false; // Legacy browser-storage demo is not loaded in the new VT04 workspace.
++if ($trang === 'warehouse-stocktake' && $warehouseWorkspace) { $tenTrang = 'Kiểm kê'; $tieuDeTrang = $tenTrang . ' | PawNest'; }
+ if (in_array($roleCode, ['VT05','VT06'], true)) require THU_MUC_VIEWS . '/Components/ManagementPages.php';
++$branchOverview = $roleCode === 'VT05' && $trang === 'branch-dashboard' && ($managementPage ?? '') === 'dashboard';
++// Auth currently provides Ma_CN, not Ten_CN. Do not present the demo name map as verified identity.
++if ($branchOverview) $branchName = (string) ($user['Ten_CN'] ?? ('Chi nhánh ' . $branchCode));
+ ?>
+ <!doctype html>
+ <html lang="vi">
+@@ -77,16 +108,30 @@ if (in_array($roleCode, ['VT05','VT06'], true)) require THU_MUC_VIEWS . '/Compon
+     <?php if (isset($managementPage)): ?><link rel="stylesheet" href="tainguyen/Management.css"><?php endif; ?>
+     <?php if ($roleCode === 'VT02'): ?><link rel="stylesheet" href="tainguyen/ThuNgan.css"><?php endif; ?>
+     <?php if ($roomMap): ?><link rel="stylesheet" href="tainguyen/PhongLeTan.css"><?php endif; ?>
++    <?php if ($roleCode === 'VT02'): ?><link rel="stylesheet" href="tainguyen/ReceptionDashboard.css"><?php endif; ?>
++    <?php if ($receptionOverview || $receptionAssignment || $receptionCalendar || $roomMap || $paymentWorkspace): ?><link rel="stylesheet" href="tainguyen/ReceptionOverview.css"><?php endif; ?>
++    <?php if ($paymentWorkspace): ?><link rel="stylesheet" href="tainguyen/ReceptionPayment.css"><?php endif; ?>
++    <?php if ($receptionCalendar): ?><link rel="stylesheet" href="tainguyen/ReceptionCalendar.css"><script src="js/ReceptionCalendar.js" defer></script><?php endif; ?>
++    <?php if ($receptionAssignment): ?><link rel="stylesheet" href="tainguyen/ReceptionAssignment.css"><script src="js/ReceptionAssignment.js" defer></script><?php endif; ?>
++    <?php if ($receptionLive): ?><link rel="stylesheet" href="tainguyen/ReceptionLive.css"><?php endif; ?>
++    <?php if ($receptionServiceLive): ?><link rel="stylesheet" href="tainguyen/ServiceWorkspace.css"><?php endif; ?>
+     <?php if ($stocktakePage): ?>
+         <link rel="stylesheet" href="tainguyen/Stocktake.css">
+         <script src="js/Stocktake.js" defer></script>
+     <?php endif; ?>
++    <?php if ($warehouseWorkspace): ?><script src="js/WarehouseStatus.js" defer></script><link rel="stylesheet" href="tainguyen/ReceptionOverview.css"><link rel="stylesheet" href="tainguyen/WarehouseOverview.css"><?php endif; ?>
++    <?php if ($warehouseWorkspace): ?><link rel="stylesheet" href="tainguyen/WarehouseInventory.css"><link rel="stylesheet" href="tainguyen/WarehouseReceipts.css"><link rel="stylesheet" href="tainguyen/WarehouseCount.css"><?php endif; ?>
++    <?php if ($warehouseMovements): ?><link rel="stylesheet" href="tainguyen/ReceptionOverview.css"><link rel="stylesheet" href="tainguyen/WarehouseOverview.css"><link rel="stylesheet" href="tainguyen/WarehouseInventory.css"><link rel="stylesheet" href="tainguyen/WarehouseMovements.css"><script src="js/WarehouseMovements.js" defer></script><script src="js/ReceptionShell.js" defer></script><?php endif; ?>
++    <link rel="stylesheet" href="tainguyen/StaffTable.css">
++    <?php if ($branchOverview): ?><link rel="stylesheet" href="tainguyen/BranchOverview.css"><?php endif; ?>
++    <script src="js/StaffTable.js" defer></script>
+ </head>
+-<body class="staff-body role-<?= h(strtolower($roleCode)) ?><?= in_array($roleCode, ['VT02', 'VT03', 'VT04'], true) ? ' staff-ops-theme' : '' ?><?= !empty($adminPreview) ? ' is-preview' : '' ?>">
++<body class="staff-body role-<?= h(strtolower($roleCode)) ?><?= in_array($roleCode, ['VT02', 'VT03', 'VT04'], true) ? ' staff-ops-theme' : '' ?><?= ($warehouseWorkspace || $warehouseMovements || $receptionOverview || $receptionAssignment || $receptionCalendar || $roomMap || $paymentWorkspace) ? ' reception-overview' : '' ?><?= $paymentWorkspace ? ' reception-payment' : '' ?><?= $receptionAssignment ? ' reception-assignment' : '' ?><?= $receptionCalendar ? ' reception-calendar' : '' ?><?= !empty($adminPreview) ? ' is-preview' : '' ?>">
++    <?php if ($branchOverview): ?><script>document.body.classList.add('vt05-overview-page');</script><?php endif; ?>
+     <a class="skip-link" href="#staff-main">Đến nội dung chính</a>
+     <div class="staff-shell">
+         <aside class="staff-sidebar" id="staff-sidebar" aria-label="Điều hướng vận hành">
+-            <?php require THU_MUC_VIEWS . '/Components/' . ($roleCode === 'VT02' ? 'MenuVanHanh.php' : 'MenuQuanTri.php'); ?>
++            <?php require THU_MUC_VIEWS . '/Components/' . ($roleCode === 'VT04' ? 'MenuKho.php' : ($roleCode === 'VT02' ? 'MenuVanHanh.php' : 'MenuQuanTri.php')); ?>
+         </aside>
+         <div class="staff-main-column">
+             <header class="staff-topbar">
+@@ -97,11 +142,7 @@ if (in_array($roleCode, ['VT05','VT06'], true)) require THU_MUC_VIEWS . '/Compon
+                     <?php if ($billingHistory): ?>
+                     <nav class="bill-breadcrumb" aria-label="Đường dẫn">
+                         <a href="<?= h($staffUrl('le-tan-tong-quan')) ?>">Thanh toán</a>
+-                        <span aria-hidden="true">/</span>
+-                        <span aria-current="page"><?= h($tenTrang) ?></span>
+                     </nav>
+-                    <?php else: ?>
+-                    <span class="staff-eyebrow">KHU VỰC VẬN HÀNH</span>
+                     <?php endif; ?>
+                     <h1><?= h($tenTrang) ?></h1>
+                 </div>
+@@ -113,23 +154,43 @@ if (in_array($roleCode, ['VT05','VT06'], true)) require THU_MUC_VIEWS . '/Compon
+                     Lịch sử giao dịch
+                 </a>
+                 <?php endif; ?>
++                <?php if ($roleCode === 'VT02' || $warehouseWorkspace || $warehouseMovements): ?>
++                <div class="reception-header-tools">
++                    <time id="reception-clock" aria-label="Ngày giờ Việt Nam"></time>
++                    <details class="reception-notifications">
++                        <summary aria-label="Thông báo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></summary>
++                        <div role="status">Chưa có nguồn thông báo được kết nối.</div>
++                    </details>
++                </div>
++                <?php else: ?>
+                 <div class="staff-account">
+-                    <div class="staff-branch"><span class="staff-live-dot"></span><?= h($branchName) ?></div>
+                     <?php require THU_MUC_VIEWS . '/Components/TaiKhoanHeader.php'; ?>
+                 </div>
++                <?php endif; ?>
+             </header>
+             <main id="staff-main" class="staff-content">
+                 <div class="staff-content-inner">
+-                    <?php if ($roomMap): ?>
+-                        <section id="reception-rooms" aria-label="Sơ đồ phòng lưu trú">Đang tải sơ đồ phòng…</section>
++                    <?php if ($branchOverview): ?>
++                        <?php require THU_MUC_VIEWS . '/VanHanh/TongQuanChiNhanh.php'; ?>
++                    <?php elseif ($warehouseMovements): ?>
++                        <?php require THU_MUC_VIEWS . '/VanHanh/Kho/Movements.php'; ?>
++                    <?php elseif ($warehouseWorkspace): ?>
++                        <?php require THU_MUC_VIEWS . '/VanHanh/Kho/Workspace.php'; ?>
++                    <?php elseif ($paymentWorkspace): ?>
++                        <?php require THU_MUC_VIEWS . '/VanHanh/ThanhToan/Workspace.php'; ?>
++                    <?php elseif ($receptionServiceLive): ?>
++                        <?php require THU_MUC_VIEWS . '/VanHanh/VongDoiDichVu.php'; ?>
++                    <?php elseif ($receptionAssignment): ?>
++                        <?php require THU_MUC_VIEWS . '/VanHanh/PhanCong.php'; ?>
++                    <?php elseif ($receptionCalendar): ?>
++                        <?php require THU_MUC_VIEWS . '/VanHanh/LichDat/Calendar.php'; ?>
++                    <?php elseif ($roomMap): ?>
++                        <?php require THU_MUC_VIEWS . '/VanHanh/PhongLuuTru.php'; ?>
+                     <?php else: ?>
+                         <?php require $fileNoiDung; ?>
+                     <?php endif; ?>
+                 </div>
+             </main>
+-            <footer class="staff-footer">
+-                <span>© PawNest · Hệ thống quản lý vận hành</span>
+-            </footer>
+         </div>
+     </div>
+     <div class="staff-sidebar-backdrop" id="staff-sidebar-backdrop" hidden></div>
+@@ -147,26 +208,37 @@ if (in_array($roleCode, ['VT05','VT06'], true)) require THU_MUC_VIEWS . '/Compon
+         'page' => $trang,
+         'accountId' => $user['Ma_TK'] ?? null,
+         'role' => $user['Ma_VT'] ?? null,
+-        'csrfToken' => $adminPreview ? null : csrfToken(),
++        'csrfToken' => !empty($adminPreview) ? null : (function_exists('layCsrfToken') ? layCsrfToken() : csrfToken()),
+         'admin' => ['roleCode'=>$roleCode, 'roleTitle'=>$roleTitle, 'page'=>$cauHinh['adminPage'] ?? 'dashboard', 'pageTitle'=>$tenTrang, 'description'=>$cauHinh['moTa'] ?? '', 'branchCode'=>$branchCode, 'branchName'=>$branchName, 'employeeId'=>$user['Ma_NV'] ?? null, 'preview'=>(bool)($adminPreview ?? false)],
+         'reception' => [
+             'branchCode' => $branchCode,
+             'branchName' => $branchName,
+             'staffName' => $staffName,
++            'serviceApi' => $receptionLive ? 'api/dich-vu-dat-lich.php' : null,
++            ...(($paymentWorkspace || $branchOverview) ? ['logoutApi' => 'api/auth.php?action=logout'] : []),
+         ],
+     ], JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?></script>
+     <script src="js/Chung.js" defer></script>
+-    <?php if (isset($managementPage)): ?>
++    <?php if (isset($managementPage) && !$branchOverview): ?>
+     <script src="js/StaffDemo.js" defer></script>
+     <script src="js/Management.js" defer></script>
+     <?php endif; ?>
+-    <?php if (in_array($roleCode, ['VT02','VT03','VT04'], true)): ?>
++    <?php if (!$warehouseWorkspace && !$warehouseMovements && !$receptionLive && !$paymentWorkspace && in_array($roleCode, ['VT02','VT03','VT04'], true)): ?>
+     <script src="js/StaffDemo.js" defer></script>
+     <?php endif; ?>
+-    <?php if ($roleCode === 'VT02'): ?><script src="js/ThuNgan.js" defer></script><script src="js/LeTan.js" defer></script><?php else: ?><script src="js/AdminConsole.js" defer></script><?php endif; ?>
++    <?php if ($branchOverview): ?>
++    <script src="js/ReceptionShell.js" defer></script><script src="js/BranchOverview.js" defer></script>
++    <?php elseif ($paymentWorkspace): ?>
++    <script src="js/ReceptionDashboard.js" defer></script><script src="js/ReceptionShell.js" defer></script><script src="js/ReceptionPayment.js" defer></script>
++    <?php elseif ($receptionLive): ?>
++    <script src="js/ReceptionDashboard.js" defer></script><script src="js/ReceptionShell.js" defer></script><script src="js/ReceptionLive.js" defer></script>
++    <?php if ($receptionServiceLive): ?><script src="js/VongDoiDichVu.js" defer></script><?php endif; ?>
++    <?php elseif ($roleCode === 'VT02'): ?><script src="js/ReceptionRoomData.js" defer></script><script src="js/ReceptionDashboard.js" defer></script><script src="js/ThuNgan.js" defer></script><script src="js/LeTan.js" defer></script><?php elseif (!$warehouseWorkspace && !$warehouseMovements): ?><script src="js/AdminConsole.js" defer></script><?php endif; ?>
++    <?php if ($receptionOverview && !$receptionLive): ?><script src="js/AdminConsole.js" defer></script><?php endif; ?>
+     <?php if ($roomMap): ?>
+-    <script src="js/AdminConsole.js" defer></script>
+     <script src="js/PhongLeTan.js" defer></script>
+     <?php endif; ?>
++<?php if ($warehouseWorkspace): ?><script src="js/WarehouseOverview.js" defer></script><?php endif; ?>
++<?php if ($warehouseWorkspace): ?><script src="js/WarehouseInventory.js" defer></script><script src="js/WarehouseReceiptDraft.js" defer></script><script src="js/WarehouseReceipts.js" defer></script><script src="js/WarehouseCountDraft.js" defer></script><script src="js/WarehouseCount.js" defer></script><?php endif; ?>
+ </body>
+ </html>

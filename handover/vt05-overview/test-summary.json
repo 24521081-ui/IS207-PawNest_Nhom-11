@@ -1,0 +1,11 @@
+{
+  "acceptance": {
+    "NOT_RUN": 47,
+    "PASS": 10,
+    "BLOCKED": 63
+  },
+  "total": 120,
+  "supplementalBrowser": 29,
+  "supplementalPeriod": 17,
+  "screenshots": 21
+}

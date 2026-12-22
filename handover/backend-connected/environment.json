@@ -1,0 +1,10 @@
+{
+  "branch": "BE/minhforFE",
+  "commit": "5874f0052fdb682acfcf6c2fad1672c98ae4cbc7",
+  "testRoot": "C:\\Users\\anhhi\\AppData\\Local\\Temp\\PawNest-backend-live-s1n29r38",
+  "originalHead": "acc30858afeb4c64d0457dd70137ee43ee288e88",
+  "webUrl": "http://127.0.0.1:60928/index.php?trang=dang-nhap&next=le-tan-lich-dat",
+  "mysqlDemoPort": 64559,
+  "state": "DEMO_CONNECTED",
+  "existingDatabasePort": 3307
+}

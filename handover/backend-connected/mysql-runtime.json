@@ -1,0 +1,8 @@
+{
+  "port": 64559,
+  "pid": 29008,
+  "datadir": "C:\\Users\\anhhi\\AppData\\Local\\Temp\\PawNest-backend-live-s1n29r38\\isolated-mysql\\data",
+  "schema": "paw_nest",
+  "isolated": true,
+  "baseImported": true
+}

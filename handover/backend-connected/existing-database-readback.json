@@ -1,0 +1,10 @@
+{
+  "port": 3307,
+  "counts": {
+    "Dat_Lich": 0,
+    "Phong": 0,
+    "Nhan_Vien": 6
+  },
+  "pc_luu_tru": false,
+  "operationsDuringTask": "SELECT ONLY"
+}

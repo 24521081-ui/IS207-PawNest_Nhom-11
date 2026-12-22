@@ -1,0 +1,153 @@
+﻿[
+    {
+        "viewport":  1440,
+        "failures":  [
+
+                     ],
+        "total":  21,
+        "passed":  21
+    },
+    {
+        "viewport":  1024,
+        "failures":  [
+
+                     ],
+        "total":  21,
+        "passed":  21
+    },
+    {
+        "viewport":  857,
+        "failures":  [
+
+                     ],
+        "total":  21,
+        "passed":  21
+    },
+    {
+        "viewport":  390,
+        "failures":  [
+
+                     ],
+        "total":  21,
+        "passed":  21
+    },
+    {
+        "viewport":  320,
+        "failures":  [
+
+                     ],
+        "total":  21,
+        "passed":  21
+    },
+    {
+        "referenceViewport":  1440,
+        "failures":  [
+
+                     ],
+        "total":  9,
+        "passed":  9
+    },
+    {
+        "referenceViewport":  857,
+        "failures":  [
+
+                     ],
+        "total":  9,
+        "passed":  9
+    },
+    {
+        "referenceViewport":  390,
+        "failures":  [
+
+                     ],
+        "total":  9,
+        "passed":  9
+    },
+    {
+        "data":  {
+                     "title":  "Thanh toán",
+                     "view":  "billing",
+                     "roomMap":  false,
+                     "error":  false,
+                     "content":  671,
+                     "overflow":  false
+                 },
+        "route":  "tab=billing"
+    },
+    {
+        "data":  {
+                     "title":  "Lịch sử giao dịch",
+                     "view":  "billing",
+                     "roomMap":  false,
+                     "error":  false,
+                     "content":  352,
+                     "overflow":  false
+                 },
+        "route":  "tab=history"
+    },
+    {
+        "data":  {
+                     "title":  "Tổng quan",
+                     "view":  "pos",
+                     "roomMap":  false,
+                     "error":  false,
+                     "content":  182,
+                     "overflow":  false
+                 },
+        "route":  "trang=le-tan-pos"
+    },
+    {
+        "data":  {
+                     "title":  "Tổng quan",
+                     "view":  "appointments",
+                     "roomMap":  false,
+                     "error":  false,
+                     "content":  1265,
+                     "overflow":  false
+                 },
+        "route":  "trang=le-tan-lich-dat"
+    },
+    {
+        "data":  {
+                     "title":  "Trạng thái phòng",
+                     "roomMap":  true,
+                     "error":  false,
+                     "content":  894,
+                     "overflow":  false
+                 },
+        "route":  "trang=le-tan-lich-dat\u0026tab=rooms"
+    },
+    {
+        "data":  {
+                     "title":  "Tổng quan",
+                     "view":  "customers",
+                     "roomMap":  false,
+                     "error":  false,
+                     "content":  476,
+                     "overflow":  false
+                 },
+        "route":  "trang=le-tan-khach-hang"
+    },
+    {
+        "data":  {
+                     "title":  "Tổng quan",
+                     "view":  "orders",
+                     "roomMap":  false,
+                     "error":  false,
+                     "content":  972,
+                     "overflow":  false
+                 },
+        "route":  "trang=le-tan-don-hang"
+    },
+    {
+        "data":  {
+                     "title":  "Tổng quan",
+                     "view":  "dashboard",
+                     "roomMap":  false,
+                     "error":  false,
+                     "content":  1639,
+                     "overflow":  false
+                 },
+        "route":  "tab=overview\u0026branch=CN02"
+    }
+]

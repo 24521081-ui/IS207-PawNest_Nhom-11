@@ -1,0 +1,14 @@
+{
+  "successful_http_writes": [
+    "[Mon Dec 21 08:47:50 2026] 127.0.0.1:55522 [200]: POST /api/dich-vu-dat-lich.php?action=xac-nhan-lich",
+    "[Mon Dec 21 08:49:42 2026] 127.0.0.1:55403 [200]: POST /api/dich-vu-dat-lich.php?action=ghi-nhat-ky"
+  ],
+  "confirmed_booking": {
+    "Ma_DL": "DLdeca00000000000001",
+    "Trang_Thai": "Đã Xác Nhận",
+    "Ma_NV_Duyet": "NV002",
+    "Ngay_Duyet": null
+  },
+  "care_api_entries": 1,
+  "target_port": 64559
+}

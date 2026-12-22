@@ -1,0 +1,158 @@
+[
+  {
+    "id": "M5-A0",
+    "expected": "NEED_REPLENISHMENT",
+    "actual": "NEED_REPLENISHMENT",
+    "status": "PASS"
+  },
+  {
+    "id": "M5-A1",
+    "expected": "NEED_REPLENISHMENT",
+    "actual": "NEED_REPLENISHMENT",
+    "status": "PASS"
+  },
+  {
+    "id": "M5-A4",
+    "expected": "NEED_REPLENISHMENT",
+    "actual": "NEED_REPLENISHMENT",
+    "status": "PASS"
+  },
+  {
+    "id": "M5-A5",
+    "expected": "NEED_REPLENISHMENT",
+    "actual": "NEED_REPLENISHMENT",
+    "status": "PASS"
+  },
+  {
+    "id": "M5-A6",
+    "expected": "WATCH",
+    "actual": "WATCH",
+    "status": "PASS"
+  },
+  {
+    "id": "M5-A7",
+    "expected": "WATCH",
+    "actual": "WATCH",
+    "status": "PASS"
+  },
+  {
+    "id": "M5-A8",
+    "expected": "SAFE",
+    "actual": "SAFE",
+    "status": "PASS"
+  },
+  {
+    "id": "M5-A20",
+    "expected": "SAFE",
+    "actual": "SAFE",
+    "status": "PASS"
+  },
+  {
+    "id": "M10-A0",
+    "expected": "NEED_REPLENISHMENT",
+    "actual": "NEED_REPLENISHMENT",
+    "status": "PASS"
+  },
+  {
+    "id": "M10-A10",
+    "expected": "NEED_REPLENISHMENT",
+    "actual": "NEED_REPLENISHMENT",
+    "status": "PASS"
+  },
+  {
+    "id": "M10-A11",
+    "expected": "WATCH",
+    "actual": "WATCH",
+    "status": "PASS"
+  },
+  {
+    "id": "M10-A14",
+    "expected": "WATCH",
+    "actual": "WATCH",
+    "status": "PASS"
+  },
+  {
+    "id": "M10-A15",
+    "expected": "SAFE",
+    "actual": "SAFE",
+    "status": "PASS"
+  },
+  {
+    "id": "zero-hold",
+    "expected": "NEED_REPLENISHMENT",
+    "actual": "NEED_REPLENISHMENT",
+    "status": "PASS"
+  },
+  {
+    "id": "M0-A0",
+    "expected": "NEED_REPLENISHMENT",
+    "actual": "NEED_REPLENISHMENT",
+    "status": "PASS"
+  },
+  {
+    "id": "M0-A1",
+    "expected": "SAFE",
+    "actual": "SAFE",
+    "status": "PASS"
+  },
+  {
+    "id": "invalid-{\"minimum\":null}",
+    "expected": null,
+    "actual": null,
+    "status": "PASS"
+  },
+  {
+    "id": "invalid-{\"minimum\":-1}",
+    "expected": null,
+    "actual": null,
+    "status": "PASS"
+  },
+  {
+    "id": "invalid-{\"actual\":-1}",
+    "expected": null,
+    "actual": null,
+    "status": "PASS"
+  },
+  {
+    "id": "invalid-{\"available\":-1}",
+    "expected": null,
+    "actual": null,
+    "status": "PASS"
+  },
+  {
+    "id": "invalid-{\"reserved\":-1}",
+    "expected": null,
+    "actual": null,
+    "status": "PASS"
+  },
+  {
+    "id": "invalid-{\"reserved\":21}",
+    "expected": null,
+    "actual": null,
+    "status": "PASS"
+  },
+  {
+    "id": "invalid-{\"unit\":null}",
+    "expected": null,
+    "actual": null,
+    "status": "PASS"
+  },
+  {
+    "id": "invalid-{\"available\":19}",
+    "expected": null,
+    "actual": null,
+    "status": "PASS"
+  },
+  {
+    "id": "decimal-boundary",
+    "expected": "WATCH",
+    "actual": "WATCH",
+    "status": "PASS"
+  },
+  {
+    "id": "decimal-over",
+    "expected": "SAFE",
+    "actual": "SAFE",
+    "status": "PASS"
+  }
+]

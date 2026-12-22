@@ -1,0 +1,10 @@
+﻿No syntax errors detected in app/Views/layouts/KhungVanHanh.php
+No syntax errors detected in app/Views/VanHanh/Kho/Workspace.php
+No syntax errors detected in app/Views/VanHanh/Kho/CountWorkspace.php
+JS syntax PASS: WarehouseCount.js
+JS syntax PASS: WarehouseCountDraft.js
+JS syntax PASS: WarehouseCountFixture.js
+JS syntax PASS: WarehouseInventory.js
+JS syntax PASS: WarehouseReceipts.js
+JS syntax PASS: WarehouseOverview.js
+git diff --check exit: 0

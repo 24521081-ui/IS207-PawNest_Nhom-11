@@ -1,0 +1,215 @@
+{
+  "environment": "PHP development preview; fixture mounted only by test; effective viewport tests are not native browser zoom",
+  "results": [
+    {
+      "name": "Runtime contains three tabs",
+      "status": "PASS"
+    },
+    {
+      "name": "Runtime no employee fixture",
+      "status": "PASS"
+    },
+    {
+      "name": "No legacy business demo scripts",
+      "status": "PASS"
+    },
+    {
+      "name": "Vietnamese normalized search",
+      "status": "PASS"
+    },
+    {
+      "name": "Role filter",
+      "status": "PASS"
+    },
+    {
+      "name": "Escape dropdown",
+      "status": "PASS"
+    },
+    {
+      "name": "Row opens profile",
+      "status": "PASS"
+    },
+    {
+      "name": "Full contact",
+      "status": "PASS"
+    },
+    {
+      "name": "Same row toggles closed",
+      "status": "PASS"
+    },
+    {
+      "name": "Seven dates",
+      "status": "PASS"
+    },
+    {
+      "name": "Coverage excludes off days",
+      "status": "PASS"
+    },
+    {
+      "name": "Shift panel morning",
+      "status": "PASS"
+    },
+    {
+      "name": "Shift panel middle",
+      "status": "PASS"
+    },
+    {
+      "name": "Shift panel afternoon",
+      "status": "PASS"
+    },
+    {
+      "name": "Shift panel off",
+      "status": "PASS"
+    },
+    {
+      "name": "Unknown week not marked rest",
+      "status": "PASS"
+    },
+    {
+      "name": "Schedule role filter",
+      "status": "PASS"
+    },
+    {
+      "name": "Care total reconciles",
+      "status": "PASS"
+    },
+    {
+      "name": "No individual revenue column",
+      "status": "PASS"
+    },
+    {
+      "name": "Heat toggle",
+      "status": "PASS"
+    },
+    {
+      "name": "Panel does not resize table",
+      "status": "PASS"
+    },
+    {
+      "name": "Breakdown is read only",
+      "status": "PASS"
+    },
+    {
+      "name": "Single panel",
+      "status": "PASS"
+    },
+    {
+      "name": "Nested employee collapses",
+      "status": "PASS"
+    },
+    {
+      "name": "Unknown metrics Lễ tân",
+      "status": "PASS"
+    },
+    {
+      "name": "Unknown metrics Nhân viên kho",
+      "status": "PASS"
+    },
+    {
+      "name": "Empty filtered list",
+      "status": "PASS"
+    },
+    {
+      "name": "Sidebar collapse",
+      "status": "PASS"
+    },
+    {
+      "name": "No page overflow 1366",
+      "status": "PASS"
+    },
+    {
+      "name": "No page overflow 1440",
+      "status": "PASS"
+    },
+    {
+      "name": "No page overflow 1920",
+      "status": "PASS"
+    },
+    {
+      "name": "No page overflow 1280",
+      "status": "PASS"
+    },
+    {
+      "name": "No page overflow 1024",
+      "status": "PASS"
+    },
+    {
+      "name": "No page overflow 853",
+      "status": "PASS"
+    },
+    {
+      "name": "No page overflow 390",
+      "status": "PASS"
+    },
+    {
+      "name": "Real pagination size",
+      "status": "PASS"
+    },
+    {
+      "name": "Next page",
+      "status": "PASS"
+    },
+    {
+      "name": "Search entire dataset and resets page",
+      "status": "PASS"
+    },
+    {
+      "name": "Đ normalization",
+      "status": "PASS"
+    },
+    {
+      "name": "Escaped untrusted identity",
+      "status": "PASS"
+    },
+    {
+      "name": "Directory state loading",
+      "status": "PASS"
+    },
+    {
+      "name": "Directory state error",
+      "status": "PASS"
+    },
+    {
+      "name": "Directory state offline",
+      "status": "PASS"
+    },
+    {
+      "name": "Directory state forbidden",
+      "status": "PASS"
+    },
+    {
+      "name": "Directory state blocked",
+      "status": "PASS"
+    },
+    {
+      "name": "Overview still mounts",
+      "status": "PASS"
+    },
+    {
+      "name": "Services unchanged legacy mount",
+      "status": "PASS"
+    },
+    {
+      "name": "No employee mount on VT02",
+      "status": "PASS"
+    },
+    {
+      "name": "No employee mount on VT03",
+      "status": "PASS"
+    },
+    {
+      "name": "No employee mount on VT04",
+      "status": "PASS"
+    },
+    {
+      "name": "No employee mount on VT06",
+      "status": "PASS"
+    },
+    {
+      "name": "No browser errors",
+      "status": "PASS"
+    }
+  ],
+  "errors": [],
+  "live": "BLOCKED: no employee API in checkout"
+}

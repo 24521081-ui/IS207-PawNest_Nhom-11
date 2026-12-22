@@ -1,0 +1,620 @@
+.role-vt02 .bill-history-link {
+    display: flex;
+    width: fit-content;
+    margin: 0 0 12px auto;
+    gap: 7px;
+    padding: 8px 12px;
+}
+
+.role-vt02 #bill-filter { display:flex; gap:10px; margin-bottom:18px; }
+.role-vt02 #bill-filter input {
+    min-width:0;
+    flex:1;
+    padding:12px;
+    border:1px solid #D6DCE1;
+    border-radius:12px;
+    font:inherit;
+}
+.role-vt02 .bill-table td, .role-vt02 .bill-detail { font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+.role-vt02 .bill-table small { display:block; margin-top:5px; color:#526176; }
+.role-vt02 .bill-table .staff-button, .role-vt02 .bill-detail .staff-button { margin:3px; }
+.role-vt02 .bill-detail output { color:#27364B; font-weight:700; }
+.role-vt02 .bill-detail [hidden] { display:none !important; }
+.role-vt02 .bill-detail form { margin-top:14px; }
+.role-vt02 .bill-table td:is(:nth-child(2),:nth-child(4),:nth-child(5)) small,
+.role-vt02 .bill-table td:is(:nth-child(4),:nth-child(5)) { white-space:nowrap; }
+.role-vt02 .bill-table td:last-child .staff-button { margin:2px 0; }
+.role-vt02 .staff-nav-link[href*="le-tan-thanh-toan"] {
+    --icon:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8'><path d='M5 3h14v18l-4-2-3 2-3-2-4 2zM8 8h8M8 12h8'/></svg>");
+}
+.role-vt02 .staff-nav-link[href*="tab=history"] {
+    --icon:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8'><circle cx='12' cy='12' r='9'/><path d='M12 6v6l4 2'/></svg>");
+}
+@media(min-width:641px) and (max-width:1100px) {
+    .role-vt02 .bill-table .staff-table :is(th,td) { padding:10px 6px; font-size:12px; white-space:normal; }
+    .role-vt02 .bill-table .staff-button { padding:8px; font-size:12px; }
+}
+
+@media(min-width:641px) and (max-width:900px) {
+    .role-vt02 .bill-table .staff-table { min-width:0; width:100%; }
+}
+
+@media(max-width:640px) {
+    .role-vt02 .bill-table .staff-table td:last-child .staff-button { width:100%; }
+    .role-vt02 .bill-table td small { margin-top:2px; }
+}
+
+
+.role-vt02 .bill-detail .staff-modal-actions { display:flex; flex-wrap:wrap; gap:10px; justify-content:flex-end; margin-top:18px; }
+
+/* VT02 · Bán hàng tại quầy */
+body.counter-page {
+    --ops-bg:#FAF7F0;
+    --sage:#27364B;
+    --pale:#E5EEF7;
+    --edge:#D6DCE1;
+    --ink:#27364B;
+}
+.counter-page .counter-bell {
+    display:grid; place-items:center; width:36px; height:36px;
+    background:white; color:var(--sage); border:1px solid var(--edge); border-radius:10px;
+}
+.counter-page .staff-nav-icon { display:grid; place-items:center }
+.counter-page .staff-shell .staff-nav-link.is-active { background:var(--pale); color:var(--ink) }
+.counter-page .staff-shell .is-active .staff-nav-icon { color:inherit }
+.counter-page .counter {
+    display:grid; grid-template-columns:minmax(0,1fr) clamp(360px,36%,456px);
+    align-items:start; gap:20px; color:var(--ink); font-size:14px; line-height:1.45;
+    font-variant-numeric:tabular-nums;
+}
+.counter-main,.counter-box,.counter-total,.counter-booking { display:grid; min-width:0; gap:16px }
+.counter-box {
+    padding:20px; border-radius:12px; border:1px solid var(--edge);
+    background:white; box-shadow:0 3px 10px #27364B06;
+}
+.counter h2,.counter h3 { display:flex; align-items:center; gap:9px; margin:0; color:var(--ink); font-size:18px }
+.counter h2 svg,.counter b { color:var(--sage) }
+.counter h2 small { margin-left:auto }
+.counter h3 { font-size:14px; padding-top:12px; border-top:1px solid var(--edge) }
+.counter small { display:block; font-size:12px; font-weight:400; color:#526176 }
+.counter-row,.counter-qty,.counter-tools label,.counter-switch label {
+    display:flex; align-items:center; justify-content:space-between; gap:8px; min-width:0;
+}
+.counter-page .counter :is(button,select,input:not([type=radio])) {
+    color:var(--ink); font:inherit; min-width:0; height:39px; border-radius:8px;
+    padding:0 10px; background:white; border:1px solid #D6DCE1; box-shadow:none;
+}
+.counter-page .counter button { color:var(--sage); cursor:pointer; font-weight:600 }
+.counter-page .counter button:disabled { opacity:.52; cursor:default }
+.counter-page .counter button:enabled:hover { background:var(--pale) }
+.counter-page .counter .counter-row :is(select,input) { width:60%; max-width:260px; font-size:13px }
+.counter-switch,.counter-tools,.counter-actions { display:grid; grid-template-columns:1fr 1fr; gap:8px }
+.counter-switch { background:#E5EEF7; padding:4px; border-radius:11px; gap:4px }
+.counter-switch label {
+    position:relative; justify-content:center; border-radius:8px; cursor:pointer; text-align:center;
+    min-height:38px; font-size:13px; font-weight:600; color:#526176;
+}
+.counter-switch input { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; margin:0 }
+.counter-switch label:has(:checked) { color:#FFF8EB; background:var(--sage) }
+.counter-switch label:has(:focus-visible) { outline:3px solid #93A9C1 }
+.counter-tools { grid-template-columns:1fr auto }
+.counter-tools label { position:relative }
+.counter-tools svg { position:absolute; left:12px; color:#526176 }
+.counter-page .counter-tools label input[type=search] { width:100%; padding-left:38px }
+.counter-page .counter-tools select { max-width:100%; font-size:13px }
+.counter-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(155px,100%),1fr)); gap:12px }
+.counter-grid article {
+    display:flex; flex-direction:column; gap:8px; border:1px solid var(--edge); padding:12px;
+    border-radius:12px; min-width:0; font-size:13px;
+}
+.counter-grid article:is(:hover,:focus-within) { border-color:var(--sage) }
+.counter-grid article strong { overflow-wrap:anywhere; flex:1; font-weight:600 }
+.counter-grid b { font-size:15px }
+.counter-art { display:grid; place-items:center; background:#FAF7F0; height:124px; border-radius:8px }
+.counter-art img { width:116px; height:116px; mix-blend-mode:multiply; object-fit:contain }
+.counter-art svg { width:44px; height:44px; color:#93A9C1; stroke-width:1 }
+.counter-page .counter-grid article button { width:32px; height:32px; padding:0; font-size:21px; border:none; background:var(--pale) }
+.counter-booking { background:#FAF7F0; padding:14px; border-radius:10px; gap:6px; margin-top:6px }
+.counter-booking button { flex:none }
+#counter-panel { position:sticky; top:16px; max-height:calc(100dvh - 32px); overflow:auto; gap:16px; border-top:4px solid var(--sage); scrollbar-width:thin }
+.counter-line { font-size:13px }
+.counter-line strong { white-space:nowrap }
+.counter-line > div:first-child { flex:1; overflow-wrap:anywhere }
+.counter-page .counter-line button { padding:0; width:26px; height:28px; flex:none; font-size:17px }
+.counter-page .counter-line [data-action=pos-remove] { border:0; color:#A12634 }
+.counter-total { border-top:1px dashed #D6DCE1; padding-top:12px; gap:6px; font-size:13px }
+.counter-total .counter-row:last-child { background:var(--pale); padding:10px 12px; margin-top:5px; border-radius:9px; font-size:15px }
+.counter-total b { font-size:21px; white-space:nowrap }
+.counter-actions { grid-template-columns:2fr 3fr }
+.counter-page .counter-actions button { height:44px }
+.counter-page .counter-actions button:last-child,.counter-page .counter button.counter-mobile {
+    background:var(--sage); color:#FFF8EB; border:none;
+}
+.counter-page .counter-actions button:last-child:enabled:hover,.counter-page .counter-grid button:enabled:hover {
+    background:#1C293B; color:#FFF8EB;
+}
+.counter-mobile,.counter-close { display:none }
+@media (max-width:1100px) {
+    .counter-page .counter { gap:12px; grid-template-columns:minmax(0,1fr) minmax(315px,42%) }
+    .counter-box { padding:12px }
+    .counter-tools { grid-template-columns:minmax(0,1fr) }
+    .counter-switch label { font-size:12px }
+    .counter-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px }
+    .counter-grid article { padding:8px }
+}
+@media (max-width:740px) {
+    .counter-page .counter { grid-template-columns:minmax(0,1fr) }
+    #counter-panel { display:none }
+    .counter-page .counter button.counter-mobile { display:block; position:sticky; bottom:10px; height:48px; z-index:2 }
+    .show-panel #counter-panel { display:grid; position:static; max-height:none }
+    .show-panel :is(.counter-main,.counter-mobile) { display:none!important }
+    .counter-close { display:block; margin-left:auto }
+    .counter-booking .counter-row { flex-wrap:wrap }
+    .counter-switch svg { display:none }
+    .counter-grid b { font-size:13px }
+    .counter-art { height:108px }
+    .counter-art img { width:100px; height:100px }
+}
+@media (max-width:365px) {
+    .counter-grid article .counter-row { flex-wrap:wrap }
+    .counter-line { flex-wrap:wrap }
+    .counter-line > div:first-child { flex-basis:100% }
+}
+
+
+/* VT02 · Điều hướng và lịch tiếp nhận */
+.staff-body.role-vt02.staff-ops-theme .staff-nav-link {
+    min-height: 36px;
+    padding: 6px 8px;
+    gap: 8px;
+    border-radius: 8px;
+}
+.role-vt02 .staff-nav-icon { flex-basis: 18px; height: 18px; }
+.role-vt02 .staff-nav-caption {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: normal;
+    text-transform: lowercase;
+    padding: 0 8px 4px;
+}
+.role-vt02 .staff-nav-caption::first-letter { text-transform: uppercase; }
+.staff-body.role-vt02 .staff-nav-link.is-active {
+    font-weight: 600;
+    box-shadow: inset 3px 0 var(--ops-info);
+}
+.role-vt02 .work-count { font-weight: 600; font-variant-numeric: tabular-nums; }
+.role-vt02 #service-workspace {
+    container-type: inline-size;
+    color: var(--ops-text);
+    font-variant-numeric: tabular-nums;
+}
+.role-vt02 #service-workspace .panel {
+    padding: 16px;
+    border-color: var(--ops-line);
+    border-radius: 12px;
+}
+.role-vt02 #service-workspace h2 { margin-bottom: 12px; font-weight: 600; }
+.role-vt02 #service-workspace .service-stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+}
+.role-vt02 #service-workspace .service-stats .stat {
+    min-height: 48px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    background: #f5f7fa;
+    padding: 8px 12px;
+    border: 1px solid var(--ops-line);
+    border-radius: 8px;
+    color: var(--ops-muted);
+    font-size: 13px;
+}
+.role-vt02 #service-workspace .stat b { min-width: 24px; font-size: 20px; font-weight: 600; color: var(--ops-text); }
+.role-vt02 #service-workspace .stat:hover { outline-color: var(--ops-info); background: var(--ops-selected); }
+.role-vt02 #service-workspace .service-tabs button {
+    min-height: 36px;
+    padding: 6px 12px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ops-muted);
+}
+.role-vt02 #service-workspace .service-tabs [aria-pressed=true] {
+    background: var(--ops-selected);
+    border-color: var(--ops-info);
+    color: var(--ops-dark);
+    font-weight: 600;
+}
+.role-vt02 #service-workspace .service-row:has([data-calendar-date]) {
+    gap: 8px;
+    margin-bottom: 12px;
+}
+.role-vt02 #service-workspace .service-row .service-tabs {
+    border: 1px solid var(--ops-line);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-right: 8px;
+}
+.role-vt02 #service-workspace .service-row [aria-pressed] { border: 0; }
+.role-vt02 #service-workspace [data-calendar-date] {
+    height: 36px;
+    font: inherit;
+    color: inherit;
+    border: 1px solid var(--ops-line);
+    border-radius: 8px;
+    padding: 4px 8px;
+}
+.role-vt02 #service-workspace .btn[data-calendar] {
+    width: 36px;
+    font-size: 20px;
+    line-height: 1;
+    padding: 0;
+}
+.role-vt02 #service-workspace nav.service-tabs:has([data-calendar]) {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    background: #f5f7fa;
+    border: 0;
+    border-radius: 8px;
+    margin-bottom: 12px;
+}
+.role-vt02 #service-workspace nav [data-calendar] {
+    padding: 8px 4px;
+    border-radius: 8px;
+    text-wrap: balance;
+}
+
+/* Bộ lọc lịch và thanh toán */
+.role-vt02 #service-workspace #service-filter {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr));
+    gap: 10px;
+}
+.role-vt02 #service-filter label { color: var(--ops-muted); font-size: 12px; font-weight: 500; }
+.role-vt02 #service-workspace #service-filter :is(input, select, .vn-date),
+.role-vt02 #service-workspace #assignment-form select[data-job] {
+    width: 100%;
+    min-width: 0;
+    border-radius: 8px;
+    border-color: var(--ops-line);
+    font-size: 13px;
+}
+.role-vt02 #service-workspace #service-filter .vn-date input:invalid { border-color: var(--ops-error); }
+
+/* Bảng lịch, phân công và thao tác */
+.role-vt02 .service-table-wrap { border-color: var(--ops-line); }
+.role-vt02 .service-table :is(th, td) { padding: 8px 12px; color: var(--ops-text); }
+.role-vt02 .service-table th { background: #f5f7fa; color: var(--ops-muted); height: 36px; }
+.role-vt02 .service-table td { height: 52px; }
+.role-vt02 .service-table td small { color: var(--ops-muted); line-height: 1.4; }
+.role-vt02 .service-table tbody tr:hover { background: #f5f7fa; }
+.role-vt02 .service-table tbody tr:focus-within { background: var(--ops-selected); }
+.role-vt02 .service-table td:has(.service-amount) { text-align: right; }
+.role-vt02 .service-table:has([data-service-id], [data-pick-reset]) :is(th, td):last-child { text-align: right; }
+.role-vt02 #assignment-form > small { display: block; color: var(--ops-muted); margin-bottom: 12px; }
+.role-vt02 #assignment-form td:has([data-job]) { width: 42%; min-width: 240px; padding-block: 12px; }
+.role-vt02 #service-workspace #assignment-form select[data-job] { max-width: none; margin-block: 4px; }
+.role-vt02 #assignment-form [data-why] { margin: 0; color: var(--ops-success); }
+.role-vt02 .service-badge { align-items: center; gap: 6px; padding: 4px 8px; font-weight: 500; }
+.role-vt02 .service-badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.role-vt02 .service-badge:is([data-status^="Chờ"], [data-status="Cần đối soát"]) { background: var(--ops-wait-bg); color: #765218; }
+.role-vt02 .service-badge:is([data-status^="Đang"], [data-status="Đã tiếp nhận"], [data-status="Lưu trú và Grooming"]) { background: var(--ops-info-bg); color: var(--ops-info); }
+.role-vt02 .service-badge:is([data-status="Từ Chối"], [data-status="Đã Hủy"], [data-status="Hết hạn giữ chỗ"]) { background: var(--ops-error-bg); color: var(--ops-error); }
+.role-vt02 #service-workspace .btn { min-height: 36px; border-radius: 8px; font-weight: 500; }
+.role-vt02 #service-workspace .service-table .btn { min-height: 32px; padding: 4px 12px; }
+.role-vt02 #service-workspace .link { color: var(--ops-info); font: inherit; text-underline-offset: 3px; }
+.role-vt02 #service-workspace .btn:not(.secondary):enabled:hover { background: var(--ops-dark); }
+.role-vt02 #service-workspace :is(.btn.secondary, .service-tabs button):enabled:hover { background: var(--ops-selected); color: var(--ops-dark); }
+.role-vt02 :is(.staff-nav-link, #service-workspace :is(a, button, input, select, textarea)):focus-visible {
+    outline: 2px solid var(--ops-info);
+    outline-offset: -2px;
+}
+@container (max-width: 719px) {
+    .role-vt02 #service-workspace .panel { padding: 12px; }
+    .role-vt02 #service-workspace .service-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .role-vt02 #service-workspace #service-filter input[name=q] { grid-column: 1 / -1; }
+    .role-vt02 #service-workspace nav.service-tabs:has([data-calendar]) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@container (max-width: 480px) {
+    .role-vt02 #service-workspace .service-row .service-tabs { flex-basis: 100%; margin: 0; }
+    .role-vt02 #service-workspace .service-row [aria-pressed] { flex: 1; }
+    .role-vt02 #service-workspace #service-filter { gap: 8px; }
+}
+
+/* Lịch ngày và tuần */
+.role-vt02 #service-workspace .service-tabs [data-calendar][aria-pressed=true] {
+    background: var(--ops-text);
+    color: white;
+    border-color: var(--ops-text);
+}
+.role-vt02 #service-workspace nav [data-calendar] { min-height: 44px; }
+@container (min-width: 800px) {
+    .role-vt02 #service-workspace .panel:has([data-calendar-date]) {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+    }
+    .role-vt02 #service-workspace .panel:has([data-calendar-date]) > :is(nav, .service-table-wrap, .service-empty) {
+        grid-column: 1 / -1;
+    }
+}
+
+/* Tổng quan lễ tân */
+.reception-calendar .calendar-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    margin-bottom: 12px;
+}
+.role-vt02 #service-workspace .calendar-heading h2 { margin: 0; font-size: 18px; }
+.calendar-links { font-size: 13px; color: var(--ops-info); }
+.calendar-links summary { cursor: pointer; padding-block: 4px; }
+.calendar-links[open] { flex-basis: 100%; }
+.calendar-links nav { display: grid; gap: 4px; margin-top: 4px; }
+.calendar-links a {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    color: var(--ops-text);
+    text-decoration: none;
+}
+.calendar-links a:hover { background: var(--ops-selected); }
+.reception-calendar :focus-visible { outline: 2px solid var(--ops-info); outline-offset: -2px; }
+.role-vt02 #service-workspace .reception-calendar .service-row { justify-content: flex-start; }
+.reception-calendar .service-table { table-layout: fixed; min-width: 736px; }
+.reception-calendar :is(th,td):nth-child(-n+2) { width: 12%; }
+.reception-calendar th:nth-child(4) { width: 19%; }
+.reception-calendar th:nth-child(5) { width: 21%; }
+.reception-calendar th:last-child { width: 108px; }
+.role-vt02 .reception-calendar .service-table td {
+    padding-block: 8px;
+    line-height: 20px;
+    overflow-wrap: anywhere;
+}
+.reception-calendar :is(time,strong) { font-weight: 600; }
+.reception-calendar time { font-size: 16px; }
+.role-vt02 .reception-calendar .service-table td small { font-size: 12px; line-height: 16px; }
+.role-vt02 .reception-calendar .service-badge { padding: 2px 8px; font-size: 12px; line-height: 16px; }
+.role-vt02 .reception-calendar .service-badge::before { content: none; }
+.role-vt02 .reception-calendar .service-badge[data-status="Cần phân công"] {
+    background: var(--ops-wait-bg);
+    color: #765218;
+}
+@media screen {
+    body .reception-calendar .service-table-wrap { max-height: max(240px, 100dvh - 196px); }
+    body .reception-calendar nav.service-tabs + .service-table-wrap { max-height: max(240px, 100dvh - 252px); }
+}
+
+/* Chi tiết và phân công */
+.role-vt02 #service-workspace #assignment-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    border-top: 4px solid var(--ops-info);
+}
+.role-vt02 #service-workspace #assignment-form > :is(h2, small) { margin: 0; }
+.role-vt02 #assignment-form > .btn { justify-self: end; }
+.role-vt02 #assignment-form td:has([data-job]) { background: #f5f8fb; }
+.role-vt02 #service-workspace .service-table td { vertical-align: middle; }
+
+
+/* Sơ đồ lưu trú */
+.role-vt02 #service-workspace #room-filter { gap: 8px; }
+.role-vt02 #service-workspace #room-filter :is(input, select) {
+    flex: 1 1 168px;
+    min-width: 0;
+    border-radius: 8px;
+    height: 40px;
+    font: inherit;
+}
+.role-vt02 #service-workspace .room-grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(208px, 100%), 1fr));
+    gap: 12px;
+}
+.role-vt02 #service-workspace .room-card {
+    min-height: 112px;
+    padding: 16px;
+    gap: 8px;
+    border: 1px solid var(--ops-line);
+    border-left: 4px solid currentColor;
+    border-radius: 12px;
+    background: white;
+    overflow-wrap: anywhere;
+}
+.role-vt02 .room-card b { flex-wrap: wrap; gap: 4px; font-weight: 600; }
+.role-vt02 .room-card span {
+    padding: 4px 8px;
+    background: var(--room-fill, #edf0f3);
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+}
+.role-vt02 .room-card.ready { --room-fill: #e2f5eb; color: #166747; }
+.role-vt02 .room-card.soon { --room-fill: #e5effc; color: #23599a; }
+.role-vt02 .room-card.occupied { --room-fill: #ffeadc; color: #9e410d; }
+.role-vt02 .room-card.clean { --room-fill: #fff4bc; color: #765400; }
+.role-vt02 #service-workspace .room-card:hover { outline-color: currentColor; }
+@container (340px <= width < 660px) {
+    .role-vt02 #service-workspace .room-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .role-vt02 #service-workspace .room-card { padding: 12px; }
+}
+
+/* Thu ngân: bốn cột tiền trong danh sách giao dịch */
+.role-vt02 #service-workspace #service-filter.service-payment-filter ~ .service-table-wrap .service-table:not([data-bang-the]) :is(th, td):nth-child(n+4):nth-child(-n+7) {
+    text-align: right;
+    white-space: nowrap;
+}
+.role-vt02 #service-workspace #service-filter.service-payment-filter ~ .service-table-wrap .service-table:not([data-bang-the]) td:nth-child(7) {
+    background: #f0f5fa;
+    font-weight: 600;
+}
+.role-vt02 #service-workspace .panel:has(+ nav.service-tabs) .service-money {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(168px, 100%), 1fr));
+    margin: 0;
+    padding: 0;
+    background: transparent;
+}
+.role-vt02 #service-workspace .panel:has(+ nav.service-tabs) .service-money > div {
+    padding: 12px;
+    border-radius: 8px;
+    background: #f5f7fa;
+    color: var(--ops-muted);
+}
+.role-vt02 #service-workspace .panel:has(+ nav.service-tabs) .service-money b { font-size: 18px; font-weight: 600; }
+.role-vt02 #service-workspace .panel:has(+ nav.service-tabs) .service-money > div:last-child {
+    color: #175d49;
+    background: #e6f4ef;
+}
+
+/* Danh bạ tại chi nhánh */
+.role-vt02 .staff-content-inner.van-hanh {
+    color: var(--ops-text);
+    font-variant-numeric: tabular-nums;
+}
+.role-vt02 .staff-content-inner.van-hanh .vh-card {
+    background: white;
+    padding: 16px;
+    border: 1px solid var(--ops-line);
+    border-radius: 12px;
+    box-shadow: none;
+    min-width: 0;
+}
+.role-vt02 .van-hanh .vh-table thead { background: #f5f7fa; color: var(--ops-muted); }
+.role-vt02 .van-hanh .vh-table tbody tr:is(:hover, :focus-within) { background: #f2f7fb; }
+.role-vt02 #chi-tiet-khach { margin-bottom: 16px; overflow-wrap: anywhere; }
+.role-vt02 #chi-tiet-khach :is(h2, h3) { margin: 0 0 8px; font-weight: 600; }
+.role-vt02 #chi-tiet-khach h3 { margin-top: 20px; font-size: 16px; }
+.role-vt02 #chi-tiet-khach ul {
+    display: grid;
+    gap: 8px;
+    padding: 0;
+    list-style: none;
+    margin: 0 0 16px;
+}
+.role-vt02 #chi-tiet-khach ul:has(strong) { grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); }
+.role-vt02 #chi-tiet-khach li { background: #f5f7fa; padding: 12px; border-radius: 8px; }
+.role-vt02 #chi-tiet-khach li strong { color: var(--ops-info); }
+.role-vt02 :is(.counter, .staff-content-inner.van-hanh) :focus-visible {
+    outline: 2px solid var(--ops-info);
+    outline-offset: 2px;
+}
+
+
+/* Danh sách lịch đặt của lễ tân */
+.role-vt02 .reception-bookings .service-table { min-width: 760px; font-variant-numeric: tabular-nums; }
+.role-vt02 .reception-bookings .service-table td { height: 44px; padding-block: 4px; line-height: 18px; }
+.role-vt02 .reception-bookings .service-table td :is(b, small) { line-height: 16px; }
+.role-vt02 .reception-bookings .service-table td small { font-size: 12px; }
+.role-vt02 .reception-bookings th:first-child { width: 16%; }
+.role-vt02 .reception-bookings th:nth-child(2) { width: 34%; }
+.role-vt02 .reception-bookings td:nth-child(2) { overflow-wrap: anywhere; }
+.role-vt02 .reception-bookings td:nth-child(3) { white-space: nowrap; }
+.role-vt02 .reception-bookings th:last-child { width: 120px; }
+.role-vt02 .reception-bookings [data-service-id] { width: 96px; }
+.role-vt02 .reception-bookings .service-badge { padding: 2px 8px; line-height: 16px; }
+.role-vt02 .reception-bookings .service-badge::before { content: none; }
+.role-vt02 .reception-bookings [data-status="Cần phân công"] { background: #ffeadb; color: #903e10; }
+.role-vt02 .reception-bookings [data-status="Đã phân công"] { background: #e8edff; color: #394d94; }
+.role-vt02 .reception-bookings [data-status="Chờ thanh toán"] { background: #f2eafa; color: #703c90; }
+
+
+/* Danh bạ khách hàng tại quầy lễ tân */
+.role-vt02 .reception-customers .vh-toolbar { justify-content: space-between; margin-bottom: 12px; }
+.role-vt02 .reception-customers .vh-toolbar .field:first-child { flex: 0 1 360px; min-width: 0; }
+.role-vt02 .reception-customers :is(#vh-search, #vh-live-add) { min-height: 36px; height: 36px; padding: 4px 12px; }
+.role-vt02 .reception-customers .vh-table :is(td, th) { padding: 6px 12px; vertical-align: middle; }
+.role-vt02 .reception-customers .vh-table th[scope="row"] { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.role-vt02 .reception-customers .vh-table thead th { height: 36px; font-weight: 600; }
+.role-vt02 .reception-customers .vh-table tr > :is(th:last-child, .vh-actions) { text-align: right; }
+.role-vt02 .reception-customers .vh-table .vh-actions {
+    width: 104px;
+    min-width: 104px;
+    white-space: nowrap;
+    line-height: 1;
+}
+.role-vt02 .reception-customers .vh-actions .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+    height: 32px;
+    min-height: 32px;
+    margin: 0;
+    padding: 0 12px;
+    font-size: 14px;
+    line-height: 1;
+}
+@media (max-width: 480px) {
+    .role-vt02 .reception-customers .vh-toolbar .field:first-child { flex: 1 1 144px; }
+}
+
+
+/* Hóa đơn dùng chung cho POS và thanh toán dịch vụ VT02. */
+.staff-receipt-dialog {
+    box-sizing: border-box;
+    width: min(366px, calc(100% - 24px));
+    max-height: calc(100dvh - 24px);
+    padding: 0;
+    border: 1px solid #d6dce1;
+    border-radius: 8px;
+    background: #fff;
+}
+.staff-receipt-dialog::backdrop { background: rgb(36 40 36 / 38%); }
+.staff-receipt-dialog .staff-receipt {
+    box-sizing: border-box;
+    padding: 16px;
+    color: #000;
+    font: 14px/1.4 Arial, sans-serif;
+    text-align: left;
+}
+.staff-receipt-dialog :is(.bill-brand,.bill-heading) { text-align: center; }
+.staff-receipt-dialog .bill-brand strong { display: block; font-size: 22px; }
+.staff-receipt-dialog .bill-heading { margin-block: 8px; }
+.staff-receipt-dialog .bill-sample { display: inline-block; margin-top: 3px; font-size: .82em; }
+.staff-receipt-dialog .bill-items {
+    width: 100%;
+    margin-block: 12px;
+    table-layout: fixed;
+    border-collapse: collapse;
+}
+.staff-receipt-dialog .bill-items :is(th,td) {
+    padding: 5px 2px;
+    border-bottom: 1px solid #d6dce1;
+    text-align: right;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+}
+.staff-receipt-dialog .bill-items :is(th,td):first-child { width: 38%; text-align: left; }
+.staff-receipt-dialog .bill-items :is(th,td):nth-child(2) { width: 10%; }
+.staff-receipt-dialog .bill-items td small { display: block; }
+.staff-receipt-dialog .bill-cost { display: flex; justify-content: space-between; gap: 8px; padding-block: 3px; }
+.staff-receipt-dialog .bill-cost strong { text-align: right; }
+.staff-receipt-dialog .bill-total { margin-top: 8px; padding-top: 8px; border-top: 1px solid; }
+.staff-receipt-dialog .bill-print-actions { margin-top: 8px; text-align: center; }
+
+@page pawnest-receipt { margin: 0; }
+@media print {
+    body.role-vt02:has(> .staff-receipt-dialog[open]) { background: #fff; margin: 0; }
+    body.role-vt02:has(> .staff-receipt-dialog[open]) > :not(.staff-receipt-dialog),
+    .staff-receipt-dialog .bill-print-actions,
+    .staff-receipt-dialog::backdrop { display: none !important; }
+    .staff-receipt-dialog[open] {
+        page: pawnest-receipt;
+        position: static;
+        width: 80mm;
+        max-width: 100%;
+        max-height: none;
+        margin: 0;
+        overflow: visible;
+        border: 0;
+        border-radius: 0;
+    }
+    .staff-receipt-dialog .staff-receipt { padding: 4mm; font-size: 9pt; }
+    .staff-receipt-dialog :is(.bill-brand,.bill-cost,tr) { break-inside: avoid; }
+}

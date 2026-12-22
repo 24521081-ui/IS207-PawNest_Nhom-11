@@ -1,0 +1,2 @@
+﻿from pathlib import Path
+p=Path('handover/vt04-receipts/check.cjs');s=p.read_text(encoding='utf-8').replace("const errors=[];page.on('pageerror'", "const writes=[];page.on('request',r=>{if(!['GET','HEAD'].includes(r.method()))writes.push(r.method()+' '+r.url());});const errors=[];page.on('pageerror'");s=s.replace("assert.deepEqual(errors,[]);fs.writeFileSync", "assert.deepEqual(errors,[]);assert.deepEqual(writes,[]);fs.writeFileSync");s=s.replace('{metrics,errors,assertions:', '{metrics,errors,writes,assertions:');p.write_text(s,encoding='utf-8')

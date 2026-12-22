@@ -1,0 +1,56 @@
+/* Original fe/my staff chrome, loaded last. Content workspace styles stay in their own files. */
+body.staff-body{--staff-navy:#27364B;--staff-navy-deep:#1C293B;--staff-bg:#FAF7F0;--staff-gold:#E5EEF7;--staff-line:#D6DCE1;background:var(--staff-bg)!important;color:#27364B;font-family:'Be Vietnam Pro',Arial,sans-serif}
+body.staff-body .staff-shell{display:flex!important;min-height:100vh!important}
+body.staff-body .staff-sidebar{width:258px!important;flex:0 0 258px!important;min-height:100vh!important;height:100vh!important;position:sticky!important;top:0!important;align-self:flex-start!important;overflow-y:auto;overscroll-behavior:contain;padding:26px 18px 20px!important;background:#1C293B!important;color:#FFF8EB!important;border:0!important;box-shadow:none!important;transform:none!important;display:flex!important;flex-direction:column!important;font-family:'Be Vietnam Pro',Arial,sans-serif!important}
+body.staff-body .staff-brand{display:flex!important;gap:12px!important;align-items:center!important;padding:2px 10px 28px!important;height:auto!important;min-height:0!important;color:inherit!important}
+body.staff-body .staff-brand-mark{width:42px!important;height:42px!important;flex:0 0 42px!important;border-radius:14px!important;display:grid!important;place-items:center!important;background:#E5EEF7!important;color:#27364B!important;font-size:23px!important;font-weight:800!important}
+body.staff-body .staff-brand strong{font-size:22px!important;font-weight:700!important;letter-spacing:-.8px!important;display:block!important}
+body.staff-body .staff-brand small{display:block!important;font-size:8px!important;letter-spacing:2.1px!important;color:#b9cbd7!important;margin-top:3px!important}
+body.staff-body .staff-role-card{display:flex!important;gap:11px!important;padding:13px 12px!important;border-radius:13px!important;background:#ffffff14!important;border:1px solid #ffffff14!important;margin:0 0 30px!important;align-items:center!important}
+body.staff-body .staff-role-icon{width:34px!important;height:34px!important;display:grid!important;place-items:center!important;background:#f7dba72b!important;border-radius:11px!important;color:#E5EEF7!important}
+body.staff-body .staff-role-card strong,body.staff-body .staff-role-card small{display:block!important;font-size:11px!important}
+body.staff-body .staff-role-card small{font-size:10px!important;color:#b9cbd7!important;margin-top:4px!important}
+body.staff-body .staff-nav{display:grid!important;gap:7px!important;padding:0!important;margin:0!important;overflow:visible!important}
+body.staff-body .staff-nav-caption{display:block!important;color:#9db4c4!important;font-size:9px!important;letter-spacing:1.8px!important;font-weight:700!important;padding:12px 12px 8px!important}
+body.staff-body .staff-nav-link{position:relative!important;display:flex!important;align-items:center!important;min-height:48px!important;padding:10px 12px!important;gap:12px!important;border:0!important;border-radius:11px!important;color:#d7e1e8!important;background:transparent!important;font-size:12px!important;font-weight:500!important;line-height:1.5!important;white-space:normal!important}
+body.staff-body .staff-nav-link:hover{background:#ffffff14!important;color:#FFF8EB!important}
+body.staff-body .staff-nav-link.is-active{background:#E5EEF7!important;color:#27364B!important;font-weight:700!important}
+body.staff-body .staff-nav-link:before{display:none!important}
+body.staff-body .staff-nav-icon{display:block!important;flex:0 0 23px!important;width:23px!important;text-align:center!important;font-size:20px!important;line-height:1!important}
+body.staff-body .staff-sidebar-bottom{margin-top:auto!important;padding:26px 8px 0!important;border:0!important}
+body.staff-body .staff-back-link{display:block!important;color:#c4d3dd!important;font-size:10px!important;margin:0!important}
+body.staff-body .staff-main-column{flex:1!important;min-width:0!important;display:flex!important;flex-direction:column!important;background:var(--staff-bg)!important}
+body.staff-body .staff-topbar{display:flex!important;align-items:center!important;justify-content:space-between!important;min-height:90px!important;height:auto!important;padding:16px 38px!important;gap:22px!important;background:white!important;border-bottom:1px solid #D6DCE1!important;box-shadow:none!important;font-family:'Be Vietnam Pro',Arial,sans-serif!important}
+body.staff-body .staff-heading{border:0!important;padding:0!important;min-width:0!important;flex:1!important}
+body.staff-body .staff-heading h1{font-size:19px!important;font-weight:700!important;line-height:1.3!important;letter-spacing:-.4px!important;margin:0!important;color:#27364B!important}
+body.staff-body .staff-eyebrow{display:block!important;color:#526176!important;font-size:9px!important;letter-spacing:1.7px!important;font-weight:700!important}
+body.staff-body .staff-account{display:flex!important;align-items:center!important;gap:23px!important}
+body.staff-body .staff-branch{display:flex!important;align-items:center!important;gap:8px!important;font-size:11px!important;color:#526176!important}
+body.staff-body .staff-account-info{display:flex!important;align-items:center!important;gap:10px!important;padding-left:20px!important;border-left:1px solid #D6DCE1!important}
+body.staff-body .staff-account-info strong{font-size:11px!important;color:#27364B!important}
+body.staff-body .staff-account-info small{font-size:10px!important;color:#526176!important}
+body.staff-body .staff-avatar{width:36px!important;height:36px!important;border-radius:50%!important;background:#E5EEF7!important;color:#27364B!important;display:grid!important;place-items:center!important}
+body.staff-body .staff-content{padding:34px 38px 42px!important;flex:1!important;background:var(--staff-bg)!important;min-width:0!important}
+body.staff-body .staff-content-inner{width:100%!important;max-width:1440px!important;margin:0 auto!important;min-width:0!important}
+body.staff-body .staff-footer{display:block!important;padding:18px 38px!important;background:white!important;border-top:1px solid #D6DCE1!important;color:#526176!important;font:10px 'Be Vietnam Pro',Arial,sans-serif!important}
+body.staff-body .staff-menu-toggle{display:none!important}
+body.staff-body .staff-sidebar-backdrop{display:none!important}
+/* Original VT02–VT04 light operations chrome. */
+body.staff-body.staff-ops-theme .staff-sidebar{width:240px!important;flex-basis:240px!important;background:white!important;color:#27364B!important;padding:20px 12px 16px!important}
+body.staff-body.staff-ops-theme .staff-brand{padding-bottom:18px!important}
+body.staff-body.staff-ops-theme .staff-brand-mark,body.staff-body.staff-ops-theme .staff-avatar{background:#27364B!important;color:#FFF8EB!important}
+body.staff-body.staff-ops-theme .staff-role-card{background:#FAF7F0!important;border-color:#D6DCE1!important;margin-bottom:20px!important;gap:8px!important}
+body.staff-body.staff-ops-theme .staff-role-icon{background:white!important;color:#27364B!important}
+body.staff-body.staff-ops-theme .staff-nav{gap:4px!important}
+body.staff-body.staff-ops-theme .staff-nav-link{min-height:43px!important;padding:8px 10px!important;gap:9px!important;font-size:13px!important;color:#27364B!important}
+body.staff-body.staff-ops-theme .staff-nav-link:hover,body.staff-body.staff-ops-theme .staff-nav-link.is-active{background:#E5EEF7!important;color:#1C293B!important}
+body.staff-body.staff-ops-theme :is(.staff-brand small,.staff-role-card small,.staff-nav-caption){color:#526176!important}
+body.staff-body.staff-ops-theme .staff-topbar{min-height:64px!important;padding:7px 24px!important;gap:12px!important}
+body.staff-body.staff-ops-theme .staff-heading h1{font-size:18px!important;margin:2px 0 0!important}
+body.staff-body.staff-ops-theme .staff-content{padding:24px!important}
+body.staff-body.staff-ops-theme .staff-footer{padding:14px 24px!important}
+body.staff-body.staff-ops-theme .staff-back-link{color:#27364B!important}
+@media(max-width:1150px){body.staff-body:not(.staff-ops-theme) .staff-sidebar{width:230px!important;flex-basis:230px!important}body.staff-body .staff-content{padding:28px 25px 35px!important}body.staff-body .staff-topbar{padding:15px 25px!important}}
+@media(max-width:900px){body.staff-body .staff-sidebar{position:fixed!important;inset:0 auto 0 0!important;width:min(270px,92vw)!important;z-index:120!important;transform:translateX(-105%)!important;transition:transform .22s ease!important}body.staff-body .staff-sidebar.is-open{transform:translateX(0)!important}body.staff-body .staff-sidebar-backdrop:not([hidden]){display:block!important;position:fixed!important;inset:0!important;z-index:110!important;background:#001c3066!important}body.staff-body .staff-menu-toggle{width:36px!important;height:36px!important;display:grid!important;align-content:center!important;justify-items:center!important;gap:4px!important;border:1px solid #D6DCE1!important;border-radius:9px!important;background:white!important;flex:none!important}body.staff-body .staff-menu-toggle span{width:15px!important;height:1.5px!important;background:#27364B!important}body.staff-body .staff-branch{display:none!important}body.staff-body .staff-account{margin-left:auto!important}body.staff-body .staff-content-inner{max-width:100%!important}}
+@media(max-width:640px){body.staff-body .staff-topbar{padding:12px 15px!important;gap:12px!important;min-height:75px!important}body.staff-body .staff-heading h1{font-size:15px!important}body.staff-body .staff-account-info{padding-left:10px!important}body.staff-body .staff-account-info .account-identity{display:none!important}body.staff-body .staff-content{padding:23px 14px 28px!important}body.staff-body .bill-history-link{display:none!important}}
+@media(prefers-reduced-motion:reduce){body.staff-body .staff-sidebar{transition:none!important}}

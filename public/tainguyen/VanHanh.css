@@ -40,8 +40,8 @@
 .staff-back-link:hover { color: var(--staff-gold); }
 .staff-main-column { min-width: 0; flex: 1; display: flex; flex-direction: column; }
 .staff-topbar { min-height: 90px; background: #fff; border-bottom: 1px solid var(--staff-line); display: flex; align-items: center; justify-content: space-between; gap: 22px; padding: 16px 38px; }
-.staff-heading h1 { font-size: 19px; line-height: 1.3; letter-spacing: -.4px; margin: 4px 0 0; }
-.staff-eyebrow,.staff-section-kicker { display: block; color: #27364B; font-size: 9px; letter-spacing: 1.7px; font-weight: 700; }
+.staff-heading h1 { font-size: 19px; line-height: 1.3; letter-spacing: -.4px; margin: 0; }
+.staff-section-kicker { display: block; color: #27364B; font-size: 9px; letter-spacing: 1.7px; font-weight: 700; }
 .staff-account { display: flex; align-items: center; gap: 23px; }
 .staff-branch { font-size: 11px; color: #526176; display: flex; align-items: center; gap: 8px; }
 .staff-live-dot { width: 7px; height: 7px; border-radius: 50%; background: #38a477; box-shadow: 0 0 0 4px #38a47718; }
@@ -52,13 +52,11 @@
 .staff-account-info small { color: var(--staff-muted); font-size: 10px; margin-top: 3px; }
 .staff-content { flex: 1; padding: 34px 38px 42px; }
 .staff-content-inner { width: 100%; max-width: 1440px; margin: 0 auto; }
-.staff-footer { display: flex; justify-content: space-between; gap: 15px; padding: 15px 38px; border-top: 1px solid var(--staff-line); background: #fff; color: #526176; font-size: 10px; }
 .staff-demo-label { color: #9a8057; }
 .staff-menu-toggle { display: none; }
 .staff-sidebar-backdrop { display: none; }
 .staff-page-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 25px; }
 .staff-page-heading h2 { font-size: 27px; letter-spacing: -.8px; margin: 7px 0 6px; }
-.staff-page-heading p { margin: 0; font-size: 12px; color: var(--staff-muted); }
 .staff-section-kicker { font-size: 8px; }
 .staff-button { min-height: 40px; display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 0 17px; border: 1px solid transparent; border-radius: 9px; font-size: 11px; font-weight: 700; cursor: pointer; transition: .18s ease; }
 .staff-button:disabled { opacity: .45; cursor: not-allowed; }
@@ -208,13 +206,6 @@
 .staff-qty-control .staff-remove-item { color: var(--staff-red); border-color: #f1d8d6; }
 .staff-pos-payment { margin-top: 15px; }
 .staff-pos-payment select { width: 100%; margin-top: 7px; }
-.staff-receipt { text-align: center; }
-.staff-receipt-mark { width: 48px; height: 48px; display: grid; place-items: center; margin: 0 auto 12px; border-radius: 15px; background: var(--staff-cream); color: var(--staff-navy); font-size: 24px; font-weight: 800; }
-.staff-receipt h2 { margin: 8px 0; font-size: 20px; }
-.staff-receipt>p { margin: 5px 0; font-size: 10px; }
-.staff-receipt-items { margin: 17px 0; padding: 10px 0; border-top: 1px dashed #D6DCE1; border-bottom: 1px dashed #D6DCE1; }
-.staff-receipt-items>div { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; font-size: 9px; text-align: left; }
-.staff-receipt-items strong { white-space: nowrap; }
 @media(max-width:1150px) {
     .staff-sidebar { width: 230px; flex-basis: 230px; }
     .staff-content { padding: 28px 25px 35px; }
@@ -236,7 +227,6 @@
 @media(max-width:640px) {
     .staff-topbar { min-height: 75px; padding: 12px 15px; gap: 12px; }
     .staff-heading h1 { font-size: 15px; }
-    .staff-eyebrow { font-size: 7px; }
     .staff-account-info { padding-left: 10px; }
     .staff-account-info strong { max-width: 105px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .staff-account-info small { font-size: 8px; }
@@ -244,7 +234,6 @@
     .staff-content { padding: 23px 14px 28px; }
     .staff-page-heading { align-items: flex-start; flex-direction: column; margin-bottom: 18px; }
     .staff-page-heading h2 { font-size: 22px; }
-    .staff-page-heading p { font-size: 10px; line-height: 1.6; }
     .staff-card { padding: 16px; border-radius: 12px; }
     .staff-stat-grid { gap: 9px; }
     .staff-stat-card { padding: 13px; }
@@ -259,8 +248,6 @@
     .staff-pet-grid,.staff-pos-product-grid { grid-template-columns: 1fr; }
     .staff-pos-product { align-items: flex-start; }
     .staff-add-product { margin-left: auto; }
-    .staff-footer { padding: 13px 15px; font-size: 8px; }
-    .staff-footer span:last-child { text-align: right; }
     .staff-demo-notice p { font-size: 9px; }
 }
 
@@ -309,9 +296,3 @@
     border-radius: 9px;
 }
 .role-vt02 .staff-billing-form [role=alert] { color: #A12634; }
-.role-vt02 .staff-receipt { overflow-wrap: anywhere; }
-.role-vt02 .staff-receipt :is(p, .staff-price-line, .staff-price-line strong, .staff-receipt-items > div) { font-size: 13px; }
-@media print {
-    body.role-vt02:has(.staff-receipt) { overflow: visible !important; }
-    .role-vt02 .staff-receipt-items > div { break-inside: avoid; }
-}

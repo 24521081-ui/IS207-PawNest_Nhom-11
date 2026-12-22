@@ -1,0 +1,43 @@
+﻿{
+  "width": 390,
+  "passed": 9,
+  "total": 9,
+  "checks": [
+    {
+      "name": "Reference task values are derived from fixture bookings",
+      "status": "PASS"
+    },
+    {
+      "name": "18 pets serving, grouped 4 / 12 / 2",
+      "status": "PASS"
+    },
+    {
+      "name": "Room donut has 20 rooms; legend is 6 / 12 / 2",
+      "status": "PASS"
+    },
+    {
+      "name": "Donut keeps a square chart rather than inheriting icon height",
+      "status": "PASS"
+    },
+    {
+      "name": "Sample revenue is 8,450,000",
+      "status": "PASS"
+    },
+    {
+      "name": "Reference chart has 3 paired slots with 6/2, 1/0, 2/1",
+      "status": "PASS"
+    },
+    {
+      "name": "Six activities show customer names and times",
+      "status": "PASS"
+    },
+    {
+      "name": "Desktop keeps sidebar and three operational columns",
+      "status": "PASS"
+    },
+    {
+      "name": "No horizontal overflow",
+      "status": "PASS"
+    }
+  ]
+}

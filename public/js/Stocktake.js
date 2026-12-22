@@ -15,12 +15,12 @@ window.renderStocktake = function ({root, esc, branch, branchName, employee, nam
     const author = doc => doc.creatorName || (doc.createdBy === 'PREVIEW-NV' ? name : doc.createdBy);
     function screen(html) {
         root.innerHTML = `<section class="stocktake">${html}<p class="notice">${warning}</p></section>`;
-        find('h2').tabIndex = -1;
-        find('h2').focus();
+        const heading = find('h2');
+        if (heading) heading.tabIndex = -1;
+        (heading || find('#new-count')).focus();
     }
     function list() {
-        screen(`<div class="bar"><h2>Danh sách phiếu kiểm kê</h2>
-            <button id="new-count">Lập phiếu kiểm kê</button></div>
+        screen(`<div class="bar"><button id="new-count">Lập phiếu kiểm kê</button></div>
             <div class="fields">
                 <label>Mã phiếu<input type="search" placeholder="Tìm mã phiếu"></label>
                 <label>Từ ngày<input type="date" id="since"></label>
@@ -31,7 +31,8 @@ window.renderStocktake = function ({root, esc, branch, branchName, employee, nam
             <table><thead><tr><th>Mã phiếu kiểm kê</th><th>Ngày lập</th><th>Nhân viên lập</th><th>Tổng SKU</th>
             <th>SKU chênh lệch</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody></tbody></table>
             <p id="empty">Không có phiếu kiểm kê.</p>`);
-        const sorted = [...docs].sort((a,b)=> Number(state(b)==='waiting') - Number(state(a)==='waiting')
+        const priority = doc => ({waiting:0,draft:1}[state(doc)] ?? 2);
+        const sorted = [...docs].sort((a,b)=> priority(a) - priority(b)
             || stamp(b).localeCompare(stamp(a)));
         function filter() {
             const q = find('input').value.trim().toUpperCase(), status = find('select').value;
@@ -39,10 +40,10 @@ window.renderStocktake = function ({root, esc, branch, branchName, employee, nam
             const rows = sorted.filter(doc => doc.id.toUpperCase().includes(q) && (!status || status===state(doc))
                 && (!start || stamp(doc)>=start) && (!end || stamp(doc).slice(0,10)<=end));
             find('tbody').innerHTML = rows.map((doc,i)=>`<tr>
-                <td data-label="Mã phiếu"><strong>${esc(doc.id)}</strong></td><td data-label="Ngày lập">${esc(doc.date)}</td>
+                <td data-label="Mã phiếu"><strong>${StaffTable.code(doc.id)}</strong></td><td data-label="Ngày lập">${esc(doc.date)}</td>
                 <td data-label="Người lập">${esc(author(doc))}</td><td data-label="Tổng SKU">${doc.lines.length}</td>
                 <td data-label="SKU lệch">${doc.lines.filter(l=>Number(l.variance)!==0).length}</td>
-                <td data-label="Trạng thái">${badge(doc)}</td><td><button class="light" data-index="${i}">Xem chi tiết</button></td></tr>`).join('');
+                <td data-label="Trạng thái">${badge(doc)}</td><td><button class="light" data-index="${i}">Chi tiết</button></td></tr>`).join('');
             find('#empty').hidden = !!rows.length;
             find('tbody').onclick = e => {
                 if (e.target.matches('button')) detail(rows[e.target.dataset.index]);

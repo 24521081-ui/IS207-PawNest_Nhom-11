@@ -1,0 +1,28 @@
+const fs=require('node:fs'),path=require('node:path'),{execFileSync}=require('node:child_process');
+const {chromium}=require('C:/Users/anhhi/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+const results=[];const check=(name,pass)=>results.push({name,status:pass?'PASS':'FAIL',scope:'Snapshot fixture only; no live DB/API certification'});
+(async()=>{const browser=await chromium.launch({channel:'msedge',headless:true});try{
+ const page=await browser.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.route('**/*',r=>/^http:\/\/127\.0\.0\.1:60940\/(js|tainguyen)\//.test(r.request().url())?r.continue():r.abort());
+ const html=execFileSync('C:/xampp/php/php.exe',[path.join(__dirname,'render-vt05.php')],{encoding:'utf8'}).replace('<head>','<head><base href="http://127.0.0.1:60940/">');
+ const ranges={current:['2026-12-01T00:00:00+07:00','2026-12-21T11:58:00+07:00'],previous:['2026-11-01T00:00:00+07:00','2026-11-21T11:58:00+07:00']};
+ const snapshot={state:'PARTIAL_DATA',timezone:'Asia/Ho_Chi_Minh',reference:'2026-12-21T11:58:00+07:00',stockCount:6,rooms:{total:18,occupied:14,ready:3,cleaning:1,unknown:0},periods:{}};
+ for(const [i,key] of ['month','today','last7','previousMonth'].entries())snapshot.periods[key]={ranges,orders:{current:10+i,previous:5,growth:[100,-20,0,null][i]}};
+ await page.setContent(html.replace('</head>','<script id="vt05-snapshot" type="application/json">'+JSON.stringify(snapshot)+'</script></head>'),{waitUntil:'load'});
+ const orders=page.locator('[data-kpi="orders"]');
+ check('Snapshot orders value',await orders.locator('.vt05-value').textContent()==='10');
+ check('Positive growth', (await orders.locator('.vt05-tip-anchor').textContent()).includes('↗ +100%'));
+ check('Missing revenue stays unknown',(await page.locator('[data-kpi="revenue"] .vt05-value').textContent()).trim()==='—');
+ check('Room occupancy',(await page.locator('.vt05-operations>div').nth(1).textContent()).includes('77,8%'));
+ check('Stock snapshot count',(await page.locator('.vt05-action[data-panel="stock"] .vt05-count').textContent())==='6');
+ await page.selectOption('#vt05-period','today');check('Period switches orders',await orders.locator('.vt05-value').textContent()==='11');check('Negative growth',(await orders.locator('.vt05-tip-anchor').textContent()).includes('↘ -20%'));
+ await page.selectOption('#vt05-period','last7');check('Neutral growth',(await orders.locator('.vt05-tip-anchor').textContent()).includes('→ 0%'));
+ await page.selectOption('#vt05-period','previousMonth');check('Undefined ratio distinct',(await orders.locator('.vt05-tip-anchor').textContent()).includes('Chưa có tỷ lệ đối chiếu'));
+ await page.evaluate(()=>{P.api=()=>new Promise((resolve,reject)=>{window.rejectStock=reject;});});
+ await page.locator('.vt05-action[data-panel="stock"]').click();await page.locator('.vt05-panel-groups [data-panel="counts"]').click();await page.evaluate(()=>window.rejectStock(new Error('fixture stale failure')));await page.waitForTimeout(50);
+ check('Stale stock failure cannot replace another panel',!(await page.locator('.vt05-panel-body').textContent()).includes('fixture stale failure'));
+ await page.keyboard.press('Escape');check('Escape closes panel',!await page.locator('#vt05-panel').isVisible());
+ check('No exceptions',errors.length===0);
+ fs.writeFileSync(path.join(__dirname,'vt05-v1.4/snapshot-ui-results.json'),JSON.stringify({results,errors},null,2));console.log(JSON.stringify(results));
+ }finally{await browser.close();}if(results.some(r=>r.status==='FAIL'))process.exitCode=1;
+})().catch(e=>{console.error(e);process.exitCode=1;});

@@ -1,0 +1,42 @@
+{
+  "results": [
+    {
+      "width": 1366,
+      "height": 768,
+      "scrollWidth": 1366,
+      "scrollHeight": 768
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scrollWidth": 1440,
+      "scrollHeight": 900
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scrollWidth": 1920,
+      "scrollHeight": 1080
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "scrollWidth": 1280,
+      "scrollHeight": 720
+    },
+    {
+      "width": 1093,
+      "height": 614,
+      "scrollWidth": 1093,
+      "scrollHeight": 684
+    },
+    {
+      "width": 911,
+      "height": 512,
+      "scrollWidth": 911,
+      "scrollHeight": 605
+    }
+  ],
+  "errors": [],
+  "assertions": "PASS: pagination, cross-page selection, panel Escape, filters, accentless search, popover Escape, chart counts and navigation"
+}

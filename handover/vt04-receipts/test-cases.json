@@ -1,0 +1,1202 @@
+[
+  {
+    "id": "UI-T01",
+    "requirement": "Sidebar hiển thị đúng Phiếu nhập kho",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Sidebar hiển thị đúng Phiếu nhập kho",
+    "actual": "Not individually executed",
+    "status": "NOT_RUN",
+    "evidence": null
+  },
+  {
+    "id": "UI-T02",
+    "requirement": "Header đúng tên trang",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Header đúng tên trang",
+    "actual": "Not individually executed",
+    "status": "NOT_RUN",
+    "evidence": null
+  },
+  {
+    "id": "UI-T03",
+    "requirement": "Không lặp tiêu đề không cần thiết",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Không lặp tiêu đề không cần thiết",
+    "actual": "Not individually executed",
+    "status": "NOT_RUN",
+    "evidence": null
+  },
+  {
+    "id": "UI-T04",
+    "requirement": "Toolbar đúng bố cục",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Toolbar đúng bố cục",
+    "actual": "Not individually executed",
+    "status": "NOT_RUN",
+    "evidence": null
+  },
+  {
+    "id": "UI-T05",
+    "requirement": "Search hỗ trợ tiếng Việt không dấu",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Search hỗ trợ tiếng Việt không dấu",
+    "actual": "Executed presentation/model assertion PASS",
+    "status": "PASS",
+    "evidence": "browser-results.json / check.cjs / screenshots"
+  },
+  {
+    "id": "UI-T06",
+    "requirement": "Search giữ focus",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Search giữ focus",
+    "actual": "Executed presentation/model assertion PASS",
+    "status": "PASS",
+    "evidence": "browser-results.json / check.cjs / screenshots"
+  },
+  {
+    "id": "UI-T07",
+    "requirement": "Nút xóa search hoạt động",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Nút xóa search hoạt động",
+    "actual": "Executed presentation/model assertion PASS",
+    "status": "PASS",
+    "evidence": "browser-results.json / check.cjs / screenshots"
+  },
+  {
+    "id": "UI-T08",
+    "requirement": "Bộ lọc viền xám 1px",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Bộ lọc viền xám 1px",
+    "actual": "Executed presentation/model assertion PASS",
+    "status": "PASS",
+    "evidence": "browser-results.json / check.cjs / screenshots"
+  },
+  {
+    "id": "UI-T09",
+    "requirement": "Bộ lọc không viền đậm khi click",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Bộ lọc không viền đậm khi click",
+    "actual": "Executed presentation/model assertion PASS",
+    "status": "PASS",
+    "evidence": "browser-results.json / check.cjs / screenshots"
+  },
+  {
+    "id": "UI-T10",
+    "requirement": "Hover bộ lọc đúng thiết kế",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Hover bộ lọc đúng thiết kế",
+    "actual": "Not individually executed",
+    "status": "NOT_RUN",
+    "evidence": null
+  },
+  {
+    "id": "UI-T11",
+    "requirement": "Keyboard focus đủ nhận diện",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Keyboard focus đủ nhận diện",
+    "actual": "Not individually executed",
+    "status": "NOT_RUN",
+    "evidence": null
+  },
+  {
+    "id": "UI-T12",
+    "requirement": "Popover đúng vị trí",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Popover đúng vị trí",
+    "actual": "Not individually executed",
+    "status": "NOT_RUN",
+    "evidence": null
+  },
+  {
+    "id": "UI-T13",
+    "requirement": "Escape đóng bộ lọc",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Escape đóng bộ lọc",
+    "actual": "Executed presentation/model assertion PASS",
+    "status": "PASS",
+    "evidence": "browser-results.json / check.cjs / screenshots"
+  },
+  {
+    "id": "UI-T14",
+    "requirement": "Click ngoài đóng bộ lọc",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Click ngoài đóng bộ lọc",
+    "actual": "Not individually executed",
+    "status": "NOT_RUN",
+    "evidence": null
+  },
+  {
+    "id": "UI-T15",
+    "requirement": "Đặt lại bộ lọc",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Đặt lại bộ lọc",
+    "actual": "Not individually executed",
+    "status": "NOT_RUN",
+    "evidence": null
+  },
+  {
+    "id": "UI-T16",
+    "requirement": "Tab active đúng underline",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Tab active đúng underline",
+    "actual": "Not individually executed",
+    "status": "NOT_RUN",
+    "evidence": null
+  },
+  {
+    "id": "UI-T17",
+    "requirement": "Bảng đúng cột",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Bảng đúng cột",
+    "actual": "Not individually executed",
+    "status": "NOT_RUN",
+    "evidence": null
+  },
+  {
+    "id": "UI-T18",
+    "requirement": "Metadata đúng phân cấp chữ",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Metadata đúng phân cấp chữ",
+    "actual": "Not individually executed",
+    "status": "NOT_RUN",
+    "evidence": null
+  },
+  {
+    "id": "UI-T19",
+    "requirement": "Status dot đúng màu",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Status dot đúng màu",
+    "actual": "Not individually executed",
+    "status": "NOT_RUN",
+    "evidence": null
+  },
+  {
+    "id": "UI-T20",
+    "requirement": "Hover toàn dòng",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Hover toàn dòng",
+    "actual": "Not individually executed",
+    "status": "NOT_RUN",
+    "evidence": null
+  },
+  {
+    "id": "UI-T21",
+    "requirement": "Chevron nhỏ",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Chevron nhỏ",
+    "actual": "Not individually executed",
+    "status": "NOT_RUN",
+    "evidence": null
+  },
+  {
+    "id": "UI-T22",
+    "requirement": "Pagination đúng",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Pagination đúng",
+    "actual": "Not individually executed",
+    "status": "NOT_RUN",
+    "evidence": null
+  },
+  {
+    "id": "UI-T23",
+    "requirement": "Panel không ép bảng co lại",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Panel không ép bảng co lại",
+    "actual": "Not individually executed",
+    "status": "NOT_RUN",
+    "evidence": null
+  },
+  {
+    "id": "UI-T24",
+    "requirement": "Panel cuộn độc lập",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Panel cuộn độc lập",
+    "actual": "Not individually executed",
+    "status": "NOT_RUN",
+    "evidence": null
+  },
+  {
+    "id": "UI-T25",
+    "requirement": "Đóng panel bằng X và Escape",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Đóng panel bằng X và Escape",
+    "actual": "Not individually executed",
+    "status": "NOT_RUN",
+    "evidence": null
+  },
+  {
+    "id": "UI-T26",
+    "requirement": "Form không có card thừa",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Form không có card thừa",
+    "actual": "Not individually executed",
+    "status": "NOT_RUN",
+    "evidence": null
+  },
+  {
+    "id": "UI-T27",
+    "requirement": "Tên nhà cung cấp không có dropdown",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Tên nhà cung cấp không có dropdown",
+    "actual": "Not individually executed",
+    "status": "NOT_RUN",
+    "evidence": null
+  },
+  {
+    "id": "UI-T28",
+    "requirement": "Chỉ một header bảng",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Chỉ một header bảng",
+    "actual": "Executed presentation/model assertion PASS",
+    "status": "PASS",
+    "evidence": "browser-results.json / check.cjs / screenshots"
+  },
+  {
+    "id": "UI-T29",
+    "requirement": "Header không che nội dung khi cuộn",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Header không che nội dung khi cuộn",
+    "actual": "Not individually executed",
+    "status": "NOT_RUN",
+    "evidence": null
+  },
+  {
+    "id": "UI-T30",
+    "requirement": "Footer không bị đẩy khỏi viewport",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Footer không bị đẩy khỏi viewport",
+    "actual": "Executed presentation/model assertion PASS",
+    "status": "PASS",
+    "evidence": "browser-results.json / check.cjs / screenshots"
+  },
+  {
+    "id": "UI-T31",
+    "requirement": "Input số lượng nhỏ gọn",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Input số lượng nhỏ gọn",
+    "actual": "Not individually executed",
+    "status": "NOT_RUN",
+    "evidence": null
+  },
+  {
+    "id": "UI-T32",
+    "requirement": "Không có cột Lần nhập gần nhất",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Không có cột Lần nhập gần nhất",
+    "actual": "Not individually executed",
+    "status": "NOT_RUN",
+    "evidence": null
+  },
+  {
+    "id": "UI-T33",
+    "requirement": "Ghi chú một dòng",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Ghi chú một dòng",
+    "actual": "Not individually executed",
+    "status": "NOT_RUN",
+    "evidence": null
+  },
+  {
+    "id": "UI-T34",
+    "requirement": "Xóa SKU đúng vị trí",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Xóa SKU đúng vị trí",
+    "actual": "Not individually executed",
+    "status": "NOT_RUN",
+    "evidence": null
+  },
+  {
+    "id": "UI-T35",
+    "requirement": "Xóa phiếu đúng vị trí",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Xóa phiếu đúng vị trí",
+    "actual": "Not individually executed",
+    "status": "NOT_RUN",
+    "evidence": null
+  },
+  {
+    "id": "UI-T36",
+    "requirement": "Giữ scroll khi chỉnh số lượng",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Giữ scroll khi chỉnh số lượng",
+    "actual": "Executed presentation/model assertion PASS",
+    "status": "PASS",
+    "evidence": "browser-results.json / check.cjs / screenshots"
+  },
+  {
+    "id": "UI-T37",
+    "requirement": "Layout 1366 × 768",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Layout 1366 × 768",
+    "actual": "Executed presentation/model assertion PASS",
+    "status": "PASS",
+    "evidence": "browser-results.json / check.cjs / screenshots"
+  },
+  {
+    "id": "UI-T38",
+    "requirement": "Layout 1440 × 900",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Layout 1440 × 900",
+    "actual": "Executed presentation/model assertion PASS",
+    "status": "PASS",
+    "evidence": "browser-results.json / check.cjs / screenshots"
+  },
+  {
+    "id": "UI-T39",
+    "requirement": "Layout 1920 × 1080",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Layout 1920 × 1080",
+    "actual": "Executed presentation/model assertion PASS",
+    "status": "PASS",
+    "evidence": "browser-results.json / check.cjs / screenshots"
+  },
+  {
+    "id": "UI-T40",
+    "requirement": "Viewport nhỏ và zoom lớn không mất chức năng",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Viewport nhỏ và zoom lớn không mất chức năng",
+    "actual": "Not individually executed",
+    "status": "NOT_RUN",
+    "evidence": null
+  },
+  {
+    "id": "BUS-T01",
+    "requirement": "Lập phiếu từ Tổng quan",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Lập phiếu từ Tổng quan",
+    "actual": "Executed presentation/model assertion PASS",
+    "status": "PASS",
+    "evidence": "browser-results.json / check.cjs / screenshots"
+  },
+  {
+    "id": "BUS-T02",
+    "requirement": "Lập phiếu từ Tồn kho",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Lập phiếu từ Tồn kho",
+    "actual": "Executed presentation/model assertion PASS",
+    "status": "PASS",
+    "evidence": "browser-results.json / check.cjs / screenshots"
+  },
+  {
+    "id": "BUS-T03",
+    "requirement": "Lập phiếu từ Phiếu nhập kho",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Lập phiếu từ Phiếu nhập kho",
+    "actual": "Executed presentation/model assertion PASS",
+    "status": "PASS",
+    "evidence": "browser-results.json / check.cjs / screenshots"
+  },
+  {
+    "id": "BUS-T04",
+    "requirement": "Ba điểm truy cập dùng chung workflow",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Ba điểm truy cập dùng chung workflow",
+    "actual": "Not individually executed",
+    "status": "NOT_RUN",
+    "evidence": null
+  },
+  {
+    "id": "BUS-T05",
+    "requirement": "Chưa chọn SKU thì action bị disabled",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Chưa chọn SKU thì action bị disabled",
+    "actual": "Executed presentation/model assertion PASS",
+    "status": "PASS",
+    "evidence": "browser-results.json / check.cjs / screenshots"
+  },
+  {
+    "id": "BUS-T06",
+    "requirement": "Chọn một SKU",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Chọn một SKU",
+    "actual": "Executed presentation/model assertion PASS",
+    "status": "PASS",
+    "evidence": "browser-results.json / check.cjs / screenshots"
+  },
+  {
+    "id": "BUS-T07",
+    "requirement": "Chọn nhiều SKU",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Chọn nhiều SKU",
+    "actual": "Executed presentation/model assertion PASS",
+    "status": "PASS",
+    "evidence": "browser-results.json / check.cjs / screenshots"
+  },
+  {
+    "id": "BUS-T08",
+    "requirement": "Chọn toàn bộ trang",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Chọn toàn bộ trang",
+    "actual": "Executed presentation/model assertion PASS",
+    "status": "PASS",
+    "evidence": "browser-results.json / check.cjs / screenshots"
+  },
+  {
+    "id": "BUS-T09",
+    "requirement": "Checkbox indeterminate",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Checkbox indeterminate",
+    "actual": "Not individually executed",
+    "status": "NOT_RUN",
+    "evidence": null
+  },
+  {
+    "id": "BUS-T10",
+    "requirement": "Selection qua nhiều trang",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Selection qua nhiều trang",
+    "actual": "Not individually executed",
+    "status": "NOT_RUN",
+    "evidence": null
+  },
+  {
+    "id": "BUS-T11",
+    "requirement": "Selection khi sắp xếp",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Selection khi sắp xếp",
+    "actual": "Not individually executed",
+    "status": "NOT_RUN",
+    "evidence": null
+  },
+  {
+    "id": "BUS-T12",
+    "requirement": "Không thêm SKU trùng",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Không thêm SKU trùng",
+    "actual": "Executed presentation/model assertion PASS",
+    "status": "PASS",
+    "evidence": "model-results.json / model.cjs"
+  },
+  {
+    "id": "BUS-T13",
+    "requirement": "Xác định đúng nhà cung cấp",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Xác định đúng nhà cung cấp",
+    "actual": "Executed presentation/model assertion PASS",
+    "status": "PASS",
+    "evidence": "browser-results.json / check.cjs / screenshots"
+  },
+  {
+    "id": "BUS-T14",
+    "requirement": "Một nhà cung cấp tạo một nhóm",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Một nhà cung cấp tạo một nhóm",
+    "actual": "Executed presentation/model assertion PASS",
+    "status": "PASS",
+    "evidence": "browser-results.json / check.cjs / screenshots"
+  },
+  {
+    "id": "BUS-T15",
+    "requirement": "Hai nhà cung cấp tạo hai nhóm",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Hai nhà cung cấp tạo hai nhóm",
+    "actual": "Executed presentation/model assertion PASS",
+    "status": "PASS",
+    "evidence": "model-results.json / model.cjs"
+  },
+  {
+    "id": "BUS-T16",
+    "requirement": "SKU thiếu nhà cung cấp bị chặn",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "SKU thiếu nhà cung cấp bị chặn",
+    "actual": "Executed presentation/model assertion PASS",
+    "status": "PASS",
+    "evidence": "model-results.json / model.cjs"
+  },
+  {
+    "id": "BUS-T17",
+    "requirement": "Nhà cung cấp không hợp lệ bị chặn",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Nhà cung cấp không hợp lệ bị chặn",
+    "actual": "Executed presentation/model assertion PASS",
+    "status": "PASS",
+    "evidence": "model-results.json / model.cjs"
+  },
+  {
+    "id": "BUS-T18",
+    "requirement": "VT04 không tự chọn nhà cung cấp",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "VT04 không tự chọn nhà cung cấp",
+    "actual": "Executed presentation/model assertion PASS",
+    "status": "PASS",
+    "evidence": "browser-results.json / check.cjs / screenshots"
+  },
+  {
+    "id": "BUS-T19",
+    "requirement": "Tự điền số lượng từ phiếu gần nhất",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Tự điền số lượng từ phiếu gần nhất",
+    "actual": "Executed presentation/model assertion PASS",
+    "status": "PASS",
+    "evidence": "model-results.json / model.cjs"
+  },
+  {
+    "id": "BUS-T20",
+    "requirement": "Chọn đúng bản ghi mới nhất",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Chọn đúng bản ghi mới nhất",
+    "actual": "Executed presentation/model assertion PASS",
+    "status": "PASS",
+    "evidence": "model-results.json / model.cjs"
+  },
+  {
+    "id": "BUS-T21",
+    "requirement": "Không lấy phiếu chờ duyệt",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Không lấy phiếu chờ duyệt",
+    "actual": "Executed presentation/model assertion PASS",
+    "status": "PASS",
+    "evidence": "model-results.json / model.cjs"
+  },
+  {
+    "id": "BUS-T22",
+    "requirement": "Không lấy phiếu từ chối",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Không lấy phiếu từ chối",
+    "actual": "Executed presentation/model assertion PASS",
+    "status": "PASS",
+    "evidence": "model-results.json / model.cjs"
+  },
+  {
+    "id": "BUS-T23",
+    "requirement": "Không lấy lịch sử chi nhánh khác",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Không lấy lịch sử chi nhánh khác",
+    "actual": "Executed presentation/model assertion PASS",
+    "status": "PASS",
+    "evidence": "model-results.json / model.cjs"
+  },
+  {
+    "id": "BUS-T24",
+    "requirement": "Không lấy lịch sử SKU khác",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Không lấy lịch sử SKU khác",
+    "actual": "Executed presentation/model assertion PASS",
+    "status": "PASS",
+    "evidence": "model-results.json / model.cjs"
+  },
+  {
+    "id": "BUS-T25",
+    "requirement": "Không lấy lịch sử nhà cung cấp không phù hợp",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Không lấy lịch sử nhà cung cấp không phù hợp",
+    "actual": "Executed presentation/model assertion PASS",
+    "status": "PASS",
+    "evidence": "model-results.json / model.cjs"
+  },
+  {
+    "id": "BUS-T26",
+    "requirement": "Chưa có lịch sử thì để trống",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Chưa có lịch sử thì để trống",
+    "actual": "Executed presentation/model assertion PASS",
+    "status": "PASS",
+    "evidence": "model-results.json / model.cjs"
+  },
+  {
+    "id": "BUS-T27",
+    "requirement": "Lỗi truy vấn khác với không có lịch sử",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Lỗi truy vấn khác với không có lịch sử",
+    "actual": "No verified backend contract/environment for this case",
+    "status": "BLOCKED",
+    "evidence": null
+  },
+  {
+    "id": "BUS-T28",
+    "requirement": "Chỉnh sửa số lượng tự điền",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Chỉnh sửa số lượng tự điền",
+    "actual": "Executed presentation/model assertion PASS",
+    "status": "PASS",
+    "evidence": "model-results.json / model.cjs"
+  },
+  {
+    "id": "BUS-T29",
+    "requirement": "Bổ sung SKU giữ số lượng đã nhập",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Bổ sung SKU giữ số lượng đã nhập",
+    "actual": "Executed presentation/model assertion PASS",
+    "status": "PASS",
+    "evidence": "model-results.json / model.cjs"
+  },
+  {
+    "id": "BUS-T30",
+    "requirement": "Bổ sung SKU giữ ghi chú",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Bổ sung SKU giữ ghi chú",
+    "actual": "Executed presentation/model assertion PASS",
+    "status": "PASS",
+    "evidence": "browser-results.json / check.cjs / screenshots"
+  },
+  {
+    "id": "BUS-T31",
+    "requirement": "Bổ sung SKU cùng nhà cung cấp",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Bổ sung SKU cùng nhà cung cấp",
+    "actual": "Executed presentation/model assertion PASS",
+    "status": "PASS",
+    "evidence": "browser-results.json / check.cjs / screenshots"
+  },
+  {
+    "id": "BUS-T32",
+    "requirement": "Bổ sung SKU khác nhà cung cấp",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Bổ sung SKU khác nhà cung cấp",
+    "actual": "Executed presentation/model assertion PASS",
+    "status": "PASS",
+    "evidence": "browser-results.json / check.cjs / screenshots"
+  },
+  {
+    "id": "BUS-T33",
+    "requirement": "Xóa một SKU",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Xóa một SKU",
+    "actual": "Executed presentation/model assertion PASS",
+    "status": "PASS",
+    "evidence": "model-results.json / model.cjs"
+  },
+  {
+    "id": "BUS-T34",
+    "requirement": "Xóa SKU cuối cùng của nhóm",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Xóa SKU cuối cùng của nhóm",
+    "actual": "Executed presentation/model assertion PASS",
+    "status": "PASS",
+    "evidence": "browser-results.json / check.cjs / screenshots"
+  },
+  {
+    "id": "BUS-T35",
+    "requirement": "Xóa toàn bộ một nhóm phiếu",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Xóa toàn bộ một nhóm phiếu",
+    "actual": "Executed presentation/model assertion PASS",
+    "status": "PASS",
+    "evidence": "browser-results.json / check.cjs / screenshots"
+  },
+  {
+    "id": "BUS-T36",
+    "requirement": "Xóa nhóm không ảnh hưởng nhóm khác",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Xóa nhóm không ảnh hưởng nhóm khác",
+    "actual": "Executed presentation/model assertion PASS",
+    "status": "PASS",
+    "evidence": "model-results.json / model.cjs"
+  },
+  {
+    "id": "BUS-T37",
+    "requirement": "Hủy toàn bộ draft",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Hủy toàn bộ draft",
+    "actual": "Executed presentation/model assertion PASS",
+    "status": "PASS",
+    "evidence": "model-results.json / model.cjs"
+  },
+  {
+    "id": "BUS-T38",
+    "requirement": "Giữ lại draft khi hủy hộp xác nhận",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Giữ lại draft khi hủy hộp xác nhận",
+    "actual": "Executed presentation/model assertion PASS",
+    "status": "PASS",
+    "evidence": "browser-results.json / check.cjs / screenshots"
+  },
+  {
+    "id": "BUS-T39",
+    "requirement": "Không gửi draft rỗng",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Không gửi draft rỗng",
+    "actual": "Executed presentation/model assertion PASS",
+    "status": "PASS",
+    "evidence": "model-results.json / model.cjs"
+  },
+  {
+    "id": "BUS-T40",
+    "requirement": "Không gửi số lượng trống hoặc 0",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Không gửi số lượng trống hoặc 0",
+    "actual": "Executed presentation/model assertion PASS",
+    "status": "PASS",
+    "evidence": "model-results.json / model.cjs"
+  },
+  {
+    "id": "BUS-T41",
+    "requirement": "Không gửi số lượng âm hoặc không hợp lệ",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Không gửi số lượng âm hoặc không hợp lệ",
+    "actual": "Executed presentation/model assertion PASS",
+    "status": "PASS",
+    "evidence": "model-results.json / model.cjs"
+  },
+  {
+    "id": "BUS-T42",
+    "requirement": "Kiểm tra giới hạn và precision",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Kiểm tra giới hạn và precision",
+    "actual": "Executed presentation/model assertion PASS",
+    "status": "PASS",
+    "evidence": "model-results.json / model.cjs"
+  },
+  {
+    "id": "BUS-T43",
+    "requirement": "Review đúng SKU và số lượng",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Review đúng SKU và số lượng",
+    "actual": "Executed presentation/model assertion PASS",
+    "status": "PASS",
+    "evidence": "browser-results.json / check.cjs / screenshots"
+  },
+  {
+    "id": "BUS-T44",
+    "requirement": "Gửi duyệt tạo đúng chứng từ",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Gửi duyệt tạo đúng chứng từ",
+    "actual": "No verified backend contract/environment for this case",
+    "status": "BLOCKED",
+    "evidence": null
+  },
+  {
+    "id": "BUS-T45",
+    "requirement": "Gửi duyệt không tăng tồn kho",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Gửi duyệt không tăng tồn kho",
+    "actual": "No verified backend contract/environment for this case",
+    "status": "BLOCKED",
+    "evidence": null
+  },
+  {
+    "id": "BUS-T46",
+    "requirement": "Duyệt qua quy trình hiện có cập nhật tồn đúng một lần",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Duyệt qua quy trình hiện có cập nhật tồn đúng một lần",
+    "actual": "No verified backend contract/environment for this case",
+    "status": "BLOCKED",
+    "evidence": null
+  },
+  {
+    "id": "BUS-T47",
+    "requirement": "Phiếu từ chối không cập nhật tồn",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Phiếu từ chối không cập nhật tồn",
+    "actual": "No verified backend contract/environment for this case",
+    "status": "BLOCKED",
+    "evidence": null
+  },
+  {
+    "id": "BUS-T48",
+    "requirement": "Gửi nhiều nhóm xử lý đúng khi thành công một phần hoặc rollback",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Gửi nhiều nhóm xử lý đúng khi thành công một phần hoặc rollback",
+    "actual": "No verified backend contract/environment for this case",
+    "status": "BLOCKED",
+    "evidence": null
+  },
+  {
+    "id": "SEC-T01",
+    "requirement": "Chưa đăng nhập",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Chưa đăng nhập",
+    "actual": "No verified backend contract/environment for this case",
+    "status": "BLOCKED",
+    "evidence": null
+  },
+  {
+    "id": "SEC-T02",
+    "requirement": "Session hết hạn",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Session hết hạn",
+    "actual": "No verified backend contract/environment for this case",
+    "status": "BLOCKED",
+    "evidence": null
+  },
+  {
+    "id": "SEC-T03",
+    "requirement": "Sai vai trò",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Sai vai trò",
+    "actual": "No verified backend contract/environment for this case",
+    "status": "BLOCKED",
+    "evidence": null
+  },
+  {
+    "id": "SEC-T04",
+    "requirement": "VT04 truy cập phiếu chi nhánh khác",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "VT04 truy cập phiếu chi nhánh khác",
+    "actual": "No verified backend contract/environment for this case",
+    "status": "BLOCKED",
+    "evidence": null
+  },
+  {
+    "id": "SEC-T05",
+    "requirement": "Thay đổi warehouse ID",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Thay đổi warehouse ID",
+    "actual": "No verified backend contract/environment for this case",
+    "status": "BLOCKED",
+    "evidence": null
+  },
+  {
+    "id": "SEC-T06",
+    "requirement": "Thay đổi branch ID",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Thay đổi branch ID",
+    "actual": "No verified backend contract/environment for this case",
+    "status": "BLOCKED",
+    "evidence": null
+  },
+  {
+    "id": "SEC-T07",
+    "requirement": "Thay đổi supplier ID",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Thay đổi supplier ID",
+    "actual": "No verified backend contract/environment for this case",
+    "status": "BLOCKED",
+    "evidence": null
+  },
+  {
+    "id": "SEC-T08",
+    "requirement": "Thay đổi SKU trái phép",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Thay đổi SKU trái phép",
+    "actual": "No verified backend contract/environment for this case",
+    "status": "BLOCKED",
+    "evidence": null
+  },
+  {
+    "id": "SEC-T09",
+    "requirement": "Giả mạo người lập",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Giả mạo người lập",
+    "actual": "No verified backend contract/environment for this case",
+    "status": "BLOCKED",
+    "evidence": null
+  },
+  {
+    "id": "SEC-T10",
+    "requirement": "Giả mạo trạng thái đã duyệt",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Giả mạo trạng thái đã duyệt",
+    "actual": "No verified backend contract/environment for this case",
+    "status": "BLOCKED",
+    "evidence": null
+  },
+  {
+    "id": "SEC-T11",
+    "requirement": "VT04 gọi thao tác duyệt trái phép",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "VT04 gọi thao tác duyệt trái phép",
+    "actual": "No verified backend contract/environment for this case",
+    "status": "BLOCKED",
+    "evidence": null
+  },
+  {
+    "id": "SEC-T12",
+    "requirement": "CSRF không hợp lệ",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "CSRF không hợp lệ",
+    "actual": "No verified backend contract/environment for this case",
+    "status": "BLOCKED",
+    "evidence": null
+  },
+  {
+    "id": "SEC-T13",
+    "requirement": "XSS qua ghi chú",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "XSS qua ghi chú",
+    "actual": "No verified backend contract/environment for this case",
+    "status": "BLOCKED",
+    "evidence": null
+  },
+  {
+    "id": "SEC-T14",
+    "requirement": "XSS qua tên nhà cung cấp",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "XSS qua tên nhà cung cấp",
+    "actual": "No verified backend contract/environment for this case",
+    "status": "BLOCKED",
+    "evidence": null
+  },
+  {
+    "id": "SEC-T15",
+    "requirement": "SQL injection qua search",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "SQL injection qua search",
+    "actual": "No verified backend contract/environment for this case",
+    "status": "BLOCKED",
+    "evidence": null
+  },
+  {
+    "id": "SEC-T16",
+    "requirement": "Double submit và retry không tạo chứng từ trùng ngoài kiểm soát",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Double submit và retry không tạo chứng từ trùng ngoài kiểm soát",
+    "actual": "No verified backend contract/environment for this case",
+    "status": "BLOCKED",
+    "evidence": null
+  },
+  {
+    "id": "REG-T01",
+    "requirement": "Tổng quan giữ nguyên layout đã duyệt",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Tổng quan giữ nguyên layout đã duyệt",
+    "actual": "Not individually executed",
+    "status": "NOT_RUN",
+    "evidence": null
+  },
+  {
+    "id": "REG-T02",
+    "requirement": "Tồn kho giữ nguyên layout đã duyệt",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Tồn kho giữ nguyên layout đã duyệt",
+    "actual": "Not individually executed",
+    "status": "NOT_RUN",
+    "evidence": null
+  },
+  {
+    "id": "REG-T03",
+    "requirement": "Ba trạng thái tồn kho không bị thay đổi",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Ba trạng thái tồn kho không bị thay đổi",
+    "actual": "Not individually executed",
+    "status": "NOT_RUN",
+    "evidence": null
+  },
+  {
+    "id": "REG-T04",
+    "requirement": "Tồn thực tế không đổi khi gửi duyệt",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Tồn thực tế không đổi khi gửi duyệt",
+    "actual": "No verified backend contract/environment for this case",
+    "status": "BLOCKED",
+    "evidence": null
+  },
+  {
+    "id": "REG-T05",
+    "requirement": "Tồn giữ chỗ không đổi khi gửi duyệt",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Tồn giữ chỗ không đổi khi gửi duyệt",
+    "actual": "No verified backend contract/environment for this case",
+    "status": "BLOCKED",
+    "evidence": null
+  },
+  {
+    "id": "REG-T06",
+    "requirement": "Tồn khả dụng không đổi khi gửi duyệt",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Tồn khả dụng không đổi khi gửi duyệt",
+    "actual": "No verified backend contract/environment for this case",
+    "status": "BLOCKED",
+    "evidence": null
+  },
+  {
+    "id": "REG-T07",
+    "requirement": "Chứng từ mới xuất hiện trong danh sách",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Chứng từ mới xuất hiện trong danh sách",
+    "actual": "No verified backend contract/environment for this case",
+    "status": "BLOCKED",
+    "evidence": null
+  },
+  {
+    "id": "REG-T08",
+    "requirement": "Tổng quan cập nhật số phiếu chờ duyệt",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Tổng quan cập nhật số phiếu chờ duyệt",
+    "actual": "No verified backend contract/environment for this case",
+    "status": "BLOCKED",
+    "evidence": null
+  },
+  {
+    "id": "REG-T09",
+    "requirement": "Điều hướng từ Tổng quan đúng bộ lọc",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Điều hướng từ Tổng quan đúng bộ lọc",
+    "actual": "Not individually executed",
+    "status": "NOT_RUN",
+    "evidence": null
+  },
+  {
+    "id": "REG-T10",
+    "requirement": "Lịch sử nhập kho hiển thị đúng SKU",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Lịch sử nhập kho hiển thị đúng SKU",
+    "actual": "No verified backend contract/environment for this case",
+    "status": "BLOCKED",
+    "evidence": null
+  },
+  {
+    "id": "REG-T11",
+    "requirement": "API lỗi không hiển thị thành công",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "API lỗi không hiển thị thành công",
+    "actual": "No verified backend contract/environment for this case",
+    "status": "BLOCKED",
+    "evidence": null
+  },
+  {
+    "id": "REG-T12",
+    "requirement": "Network timeout giữ dữ liệu chưa xác nhận",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Network timeout giữ dữ liệu chưa xác nhận",
+    "actual": "No verified backend contract/environment for this case",
+    "status": "BLOCKED",
+    "evidence": null
+  },
+  {
+    "id": "REG-T13",
+    "requirement": "Search/filter nhanh không hiển thị stale response",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Search/filter nhanh không hiển thị stale response",
+    "actual": "Not individually executed",
+    "status": "NOT_RUN",
+    "evidence": null
+  },
+  {
+    "id": "REG-T14",
+    "requirement": "Không ảnh hưởng giao diện VT02 và VT03",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Không ảnh hưởng giao diện VT02 và VT03",
+    "actual": "Not individually executed",
+    "status": "NOT_RUN",
+    "evidence": null
+  },
+  {
+    "id": "REG-T15",
+    "requirement": "Không ảnh hưởng quy trình duyệt hiện có của quản lý",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Không ảnh hưởng quy trình duyệt hiện có của quản lý",
+    "actual": "No verified backend contract/environment for this case",
+    "status": "BLOCKED",
+    "evidence": null
+  },
+  {
+    "id": "REG-T16",
+    "requirement": "Database Freeze và Git Safety được giữ nguyên",
+    "preconditions": "Chrome local server 8074, server-gated VT04 preview, isolated fixtures; no live stock API",
+    "steps": "Run model.cjs / check.cjs and inspect named assertions; unexecuted cases require the live branch-scoped contract or manual test",
+    "expected": "Database Freeze và Git Safety được giữ nguyên",
+    "actual": "Not individually executed",
+    "status": "NOT_RUN",
+    "evidence": null
+  }
+]

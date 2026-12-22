@@ -1,0 +1,48 @@
+{
+  "results": [
+    {
+      "width": 1366,
+      "height": 768,
+      "scrollHeight": 768,
+      "scrollWidth": 1366,
+      "rows": 6
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "scrollHeight": 900,
+      "scrollWidth": 1440,
+      "rows": 6
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "scrollHeight": 1080,
+      "scrollWidth": 1920,
+      "rows": 6
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "scrollHeight": 763,
+      "scrollWidth": 1280,
+      "rows": 6
+    },
+    {
+      "width": 1093,
+      "height": 614,
+      "scrollHeight": 736,
+      "scrollWidth": 1093,
+      "rows": 3
+    },
+    {
+      "width": 911,
+      "height": 512,
+      "scrollHeight": 724,
+      "scrollWidth": 911,
+      "rows": 3
+    }
+  ],
+  "errors": [],
+  "interactionAssertions": "passed"
+}

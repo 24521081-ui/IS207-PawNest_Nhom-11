@@ -1,0 +1,412 @@
+/* Chỉ áp dụng trong nội dung các trang dành cho khách hàng. */
+.customer-page,
+body:has(.customer-page) .modal-box:not(.auth-panel) {
+    --customer-paper: #faf7f0;
+    --customer-sky: #e5eef7;
+    --customer-ink: #27364b;
+    --customer-cream: #fff8eb;
+    --blue: var(--customer-ink);
+    --cream: var(--customer-paper);
+    --muted: #526176;
+    --line: #d6dce1;
+    color: var(--customer-ink);
+}
+
+.customer-page {
+    background: var(--customer-paper);
+    padding-bottom: 36px;
+}
+
+.customer-page h1 {
+    color: var(--customer-ink);
+    font-size: clamp(29px, 4vw, 52px);
+    line-height: 1.14;
+    letter-spacing: -.035em;
+    text-wrap: balance;
+    margin-bottom: 14px;
+}
+
+.customer-page h2 {
+    font-size: clamp(20px, 2vw, 28px);
+    line-height: 1.25;
+}
+
+.customer-page .customer-heading {
+    padding-top: 30px;
+}
+
+.customer-heading h1 {
+    margin-bottom: 0;
+}
+
+.customer-page .breadcrumb {
+    padding-block: 17px;
+}
+
+.customer-progress {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    margin: 0 0 12px;
+    padding: 0;
+    list-style: none;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.customer-progress li {
+    padding: 4px 0;
+}
+
+.customer-progress li[aria-current="step"] {
+    color: var(--customer-ink);
+    font-weight: 700;
+    border-bottom: 2px solid currentColor;
+}
+
+.customer-page .section {
+    padding-block: clamp(28px, 4vw, 54px);
+}
+
+.customer-page .layout,
+.customer-page .account-layout {
+    padding-bottom: 24px;
+}
+
+.customer-page :is(.panel, .filters, .summary, .stat, .empty),
+body:has(.customer-page) .modal-box:not(.auth-panel) :is(.panel, .summary, .empty) {
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: white;
+}
+
+.customer-page :is(.summary, .stat, .notice),
+.customer-page .account-nav a.active {
+    background: var(--customer-sky);
+    border-color: #c8d4e1;
+}
+
+.customer-page .account-layout > div,
+.customer-page .layout > *,
+.customer-page .catalog > *,
+.customer-page .detail > * {
+    min-width: 0;
+}
+
+.customer-page .catalog .filters {
+    align-self: start;
+    padding: 18px;
+}
+.customer-page .catalog-pages { margin-top: 20px; }
+
+.customer-page .filters summary {
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.customer-page .filters details[open] > summary {
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+}
+
+.customer-page .filters h3 {
+    margin: 16px 0 6px;
+}
+
+.customer-page .filters label {
+    display: flex;
+    margin: 8px 0;
+}
+
+.customer-page .account-nav {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 8px;
+}
+
+.customer-page .price {
+    color: var(--customer-ink);
+}
+
+.customer-page .product-image {
+    background: white;
+    border: 1px solid var(--line);
+}
+
+.customer-page .product-image-link {
+    display: block;
+    height: 100%;
+}
+
+.customer-page .product-image-link:focus-visible {
+    outline-offset: -3px;
+}
+
+.customer-page .detail-photo {
+    position: relative;
+}
+
+.customer-page .detail-without-photo {
+    display: block;
+    max-width: 720px;
+}
+
+.customer-page .product-image-empty {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 8px;
+    text-align: center;
+    padding: 12px;
+    color: var(--customer-ink);
+}
+
+.customer-page .product-image-empty svg {
+    width: 32px;
+    height: 32px;
+}
+
+.customer-page .catalog-detail {
+    gap: clamp(20px, 5vw, 64px);
+    align-items: start;
+}
+
+.customer-page .catalog-detail .detail-photo {
+    aspect-ratio: 4 / 3;
+}
+
+.customer-page .catalog-detail h1 {
+    font-size: clamp(1.7rem, 3.1vw, 2.7rem);
+}
+
+.catalog-purchase .price {
+    margin: 0 0 12px;
+    min-height: 1.5em;
+    font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+}
+
+.catalog-branches {
+    min-inline-size: 0;
+    margin: 14px 0;
+    padding: 0;
+    border: 0;
+}
+
+.catalog-branches legend {
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.catalog-branch {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+    padding: 8px 10px;
+    min-height: 44px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    font-size: .875rem;
+    background: #fff;
+    cursor: pointer;
+}
+
+.catalog-branch:has(input:checked) {
+    border-color: #27364B;
+    background: #E5EEF7;
+}
+
+.catalog-branch:has(input:disabled) {
+    color: #526075;
+    cursor: default;
+}
+
+.catalog-branch input[type="radio"] {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    accent-color: #27364B;
+}
+
+.catalog-quantity {
+    max-width: 120px;
+    margin-bottom: 10px;
+}
+
+.catalog-quick-dialog {
+    max-width: 520px;
+    max-height: calc(100dvh - 24px);
+    overflow-y: auto;
+}
+
+.customer-page :is(.pill, .booking-step, .choice.active, .slot.active, .swatch.active) {
+    background: var(--customer-sky);
+    color: var(--customer-ink);
+}
+
+.customer-page .booking-types {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.customer-page .booking-types label {
+    padding: 12px;
+}
+
+.customer-page .booking-types label:has(:checked) {
+    background: var(--customer-sky);
+    border-color: var(--customer-ink);
+}
+
+.customer-page .booking-types input {
+    accent-color: var(--customer-ink);
+    margin: 0;
+}
+
+.customer-page #booking-status:empty {
+    display: none;
+}
+
+.customer-page #stock-branches .choice[aria-pressed="true"] {
+    background: var(--customer-sky);
+    border-color: var(--customer-ink);
+}
+
+.customer-page :is(.form-decoration, .empty-cartoon, .service-hero .eyebrow) {
+    display: none;
+}
+
+.customer-page .btn:not(.outline):not(.gold),
+body:has(.customer-page) .modal-box:not(.auth-panel) .btn:not(.outline):not(.gold) {
+    color: var(--customer-cream);
+    background: var(--customer-ink);
+}
+
+.customer-page .btn:hover:not(:disabled),
+body:has(.customer-page) .modal-box:not(.auth-panel) .btn:hover:not(:disabled) {
+    transform: none;
+    box-shadow: inset 0 0 0 2px currentColor;
+}
+
+.customer-page :is(.field input, .field select, .field textarea),
+body:has(.customer-page) .modal-box:not(.auth-panel) :is(input:not([type="radio"]):not([type="checkbox"]), select, textarea) {
+    background: white;
+    color: var(--customer-ink);
+    border-color: #8795a3;
+}
+
+.customer-page :focus-visible,
+body:has(.customer-page) .modal-box:not(.auth-panel) :focus-visible {
+    outline: 2px solid var(--customer-ink);
+    outline-offset: 3px;
+}
+
+.customer-service-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(20px, 5vw, 65px);
+    padding: clamp(20px, 4vw, 48px);
+    background: var(--customer-sky);
+    border-radius: 20px;
+}
+
+.customer-service-intro p,
+.customer-branch-heading > p {
+    max-width: 52ch;
+    font-size: 16px;
+}
+
+.customer-service-intro img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border-radius: 14px;
+}
+
+.customer-room-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.customer-branch-heading {
+    margin-bottom: 24px;
+}
+
+.customer-branches .branch-grid {
+    gap: 16px;
+}
+
+.customer-branch-card {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: clamp(18px, 2vw, 25px);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.customer-page .customer-branch-card h2 {
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.customer-branch-card p {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0 0 10px;
+}
+
+.customer-branch-card p svg {
+    width: 17px;
+    height: 17px;
+    margin-top: 3px;
+}
+
+.customer-branch-card .btn {
+    margin-top: auto;
+}
+
+.customer-branches .contact-form {
+    margin-top: 0;
+}
+
+@media (max-width: 700px) {
+    .customer-service-intro,
+    .customer-room-list,
+    .customer-page .booking-types {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .customer-page {
+        padding-bottom: 20px;
+    }
+
+    .customer-page .customer-heading {
+        padding-top: 24px;
+    }
+
+    .customer-services-table th,
+    .customer-services-table td {
+        padding-inline: 8px;
+    }
+}
+
+@media (max-width: 360px) {
+    .header-inner {
+        padding-inline: 8px;
+        gap: 4px;
+    }
+
+    .header-inner .actions {
+        gap: 4px;
+    }
+}
