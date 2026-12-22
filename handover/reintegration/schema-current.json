@@ -1,0 +1,47 @@
+{
+    "identity": {
+        "version": "8.4.13",
+        "db": "paw_nest",
+        "port": 3307
+    },
+    "expected_table_count": 48,
+    "missing_tables": [
+        "Bang_Gia_Luu_Tru",
+        "CT_Goi_Gia_Dat_Phong",
+        "PC_Luu_Tru"
+    ],
+    "missing_columns": [
+        "Nhan_Vien.Luong_Co_Ban",
+        "Voucher.Pham_Vi_Ap_Dung",
+        "Dat_Lich.Ma_Voucher",
+        "Dat_Lich.Giam_Gia",
+        "CT_Dat_Phong.Ma_BG",
+        "CT_Dat_Phong.So_Gio_Goi_Khi_Dat",
+        "CT_Dat_Phong.So_Phut_Ngoai_Goi",
+        "CT_Dat_Phong.Tien_Ngoai_Goi",
+        "Phu_Thu_Dat_Lich.Ma_CT_DP",
+        "Phu_Thu_Dat_Lich.Ma_CT_DV",
+        "Phu_Thu_Dat_Lich.Loai_Phu_Thu",
+        "Danh_Muc_San_Pham.Bien_Loi_Nhuan_Muc_Tieu",
+        "CT_Don_Hang.Tien_Giam_Phan_Bo"
+    ],
+    "counts": {
+        "San_Pham": 0,
+        "Phien_Ban_SP": 0,
+        "Ton_Kho": 0,
+        "Dat_Lich": 0,
+        "Don_Hang": 0,
+        "Phieu_NH": 0,
+        "Phieu_Kiem_Ke": 0
+    },
+    "live_views": [
+        "vw_canh_bao_ton_kho",
+        "vw_doanh_thu_ban_hang",
+        "vw_thu_cung_dang_luu_tru",
+        "vw_tien_do_chien_dich_qg",
+        "vw_ton_kho_chi_nhanh",
+        "vw_tong_hop_hoa_don"
+    ],
+    "schema_file_sha256": "9908a26ef5511859809a49ed596184fd280643d9d96ae270c998eb820526cf74",
+    "changes_applied": false
+}

@@ -1,0 +1,9 @@
+/* Only the staff integration namespace. Keep wide business tables inside the content. */
+.reintegration-workflow{font-size:11px;white-space:nowrap;color:inherit;opacity:.8}
+.staff-main-column,.staff-content,.staff-content-inner{min-width:0;max-width:100%}
+.staff-footer{padding:12px 24px;border-top:1px solid var(--staff-line,#d6dce1);color:var(--staff-muted,#526176);font-size:11px;line-height:1.5}
+.reception-calendar .staff-content-inner{flex-direction:column}
+.reception-live-status{flex-shrink:0}
+.reception-live-status[hidden]{display:none}
+.staff-content-inner>section#service-workspace{min-width:0;max-width:100%;overflow-x:auto}
+@media(max-width:900px){.staff-content-inner{overflow-x:auto}.staff-heading h1{font-size:18px}.staff-topbar{gap:8px}.reception-header-tools{margin-left:auto}.reintegration-workflow{font-size:10px}}

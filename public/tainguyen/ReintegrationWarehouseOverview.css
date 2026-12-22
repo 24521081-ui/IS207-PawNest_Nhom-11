@@ -1,0 +1,44 @@
+/* VT04 overview only; typography and shell tokens inherit the reception baseline. */
+#warehouse-overview{font-size:14px;line-height:1.5;color:#000}
+.staff-body.role-vt04.reception-overview .staff-content{background:#fff;padding-block:16px}
+.role-vt04.reception-overview .staff-heading{margin-right:auto}
+.role-vt04.reception-overview .staff-topbar{justify-content:flex-start}
+.wo-grid{display:grid;grid-template-columns:minmax(0,61fr) minmax(0,39fr);gap:32px}
+.wo-grid>div{min-width:0}
+.wo-grid section+section{margin-top:24px}
+.wo-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative;border-bottom:1px solid #d6dce1;padding-bottom:10px;margin-bottom:12px;min-height:40px}
+.wo-heading:after{content:'';position:absolute;bottom:-1px;left:0;width:32px;height:3px;background:#003459}
+#warehouse-overview h2{font-size:19px;line-height:1.4;font-weight:500;margin:0;color:#000}
+#warehouse-overview button{font:inherit;color:inherit;background:transparent;border:0;cursor:pointer}
+#warehouse-overview a{color:#003459;text-decoration:none;font-size:12px}
+#warehouse-overview :is(button,a,input):focus-visible{outline:2px solid #003459;outline-offset:2px}
+#warehouse-overview small{display:block;font-size:12px;color:#737373;font-weight:400}
+.wo-preview{font-size:12px;color:#737373;margin:0 0 12px}
+.wo-stock-summary{display:grid;grid-template-columns:120px minmax(0,1fr);align-items:center;gap:16px;min-height:125px}
+.wo-total{font-size:52px;line-height:1.1;font-weight:400}.wo-total small{margin-top:8px}
+.wo-bar{display:grid;grid-template-columns:145px minmax(0,1fr) 24px;align-items:center;gap:12px;width:100%;padding:7px 0!important;text-align:left;font-size:12px!important}
+.wo-bar>span:last-child{text-align:right}.wo-track{height:9px;background:#f0f2f4}.wo-track i{display:block;height:100%}
+.wo-tone-0{background:#7895af}.wo-tone-1{background:#c6a66b}.wo-tone-2{background:#b5bdc5}.wo-tone-3{background:#b85c5c}
+.wo-bar:hover{background:#edf4f9!important}.wo-bar:hover i{filter:brightness(.9)}
+.wo-bar{padding-block:5px!important}
+.wo-stock-summary{min-height:112px}
+.wo-table{width:100%;border-collapse:collapse;table-layout:fixed}.wo-table th{background:#f7f8fa;color:#737373;font-weight:400;font-size:12px;padding:8px}.wo-table td{border-bottom:1px solid #e5e7eb;padding:8px;vertical-align:middle;height:54px}.wo-table :is(th,td):first-child{width:30px;text-align:center}.wo-table :is(th,td):last-child{width:28px;text-align:center}.wo-table :is(th,td):nth-child(2){text-align:left;width:48%}.wo-table :is(th,td):nth-child(3),.wo-table :is(th,td):nth-child(4){text-align:right}.wo-table td button{display:block;text-align:left;width:100%;padding:0;overflow-wrap:anywhere}.wo-table input{accent-color:#003459}.wo-table tr:hover,.wo-document-header:hover,.wo-document-list button:hover,.wo-timeline button:hover{background:#edf4f9}.wo-table tr.is-checked,#warehouse-overview .is-selected{background:#e5eef7}
+.wo-value-3{color:#a55252}.wo-value-2{color:#737373}.wo-value-1{color:#8c6e3a}
+#warehouse-overview #wo-create{border:1px solid #003459;border-radius:3px;color:#003459;font-size:12px;padding:5px 9px;white-space:nowrap}#warehouse-overview #wo-create:disabled{border-color:transparent;color:#a3a3a3;cursor:default}
+#wo-context{font-size:12px;color:#525252;margin:8px 0}#wo-context:empty{display:none}#wo-more{display:inline-block;margin-top:8px}
+.wo-document-group+.wo-document-group{margin-top:20px}.wo-document-header{display:flex;align-items:center;gap:12px;color:#000!important;padding:5px 4px;font-size:14px!important}.wo-document-header svg{width:22px;height:24px;color:#737373;flex:none}.wo-document-header strong{font-weight:500;font-size:16px}.wo-doc-count{margin-left:auto;font-size:28px}.wo-document-list{border-left:1px solid #d6dce1;margin:8px 0 0 14px;padding-left:16px}.wo-document-list button{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;width:100%;text-align:left;padding:7px 8px}.wo-document-list button>small{text-align:right;flex-shrink:0}.wo-document-list span small{margin-top:4px}
+.wo-date{margin-bottom:8px}.wo-timeline{border-left:1px solid #d6dce1;margin-left:5px}.wo-timeline button{position:relative;display:flex;gap:12px;width:100%;padding:8px 8px 8px 14px;text-align:left}.wo-timeline button:before{content:'';position:absolute;left:-3px;top:17px;width:5px;height:5px;border-radius:50%;background:#7895af}.wo-timeline time{font-size:12px;color:#737373}.wo-timeline small{margin-top:4px}
+.wo-document-group+.wo-document-group{margin-top:18px}
+.wo-grid section+section{margin-top:20px}
+.wo-document-list button{padding-block:5px}
+.wo-timeline button{padding-block:6px}
+.wo-panel{position:fixed;inset:58px 0 0 auto;width:clamp(350px,32vw,500px);max-width:100vw;background:#fff;border-left:1px solid #d6dce1;z-index:60;display:flex;flex-direction:column}.wo-panel[hidden]{display:none}.wo-panel header{display:flex;align-items:center;justify-content:space-between;padding:20px;border-bottom:1px solid #d6dce1;gap:16px}.wo-panel #wo-close{font-size:24px;min-width:32px;min-height:32px}.wo-panel>div{overflow:auto;min-height:0;padding:20px}.wo-panel dl{margin:0}.wo-panel dt{font-size:12px;color:#737373;margin-top:16px}.wo-panel dd{margin:4px 0;overflow-wrap:anywhere}.wo-sr{position:absolute;width:1px;height:1px;clip-path:inset(50%)}
+.role-vt04 .reception-identity{display:flex;align-items:center;gap:8px}.role-vt04 .reception-identity small{display:block;font-size:12px;color:#737373}.role-vt04 .staff-nav-icon svg{width:18px;height:18px}
+@media(max-width:1100px){.wo-grid{gap:24px}.wo-stock-summary{grid-template-columns:95px minmax(0,1fr);gap:8px}.wo-bar{grid-template-columns:115px minmax(30px,1fr) 20px;gap:8px}}
+@media(max-width:900px){.wo-grid{grid-template-columns:1fr}.wo-grid>div+div{margin-top:24px}.wo-stock-summary{grid-template-columns:120px minmax(0,1fr)}.wo-bar{grid-template-columns:145px minmax(0,1fr) 24px}.wo-table :is(th,td):nth-child(2){width:40%}}
+@media(prefers-reduced-motion:reduce){#warehouse-overview *{transition:none!important;animation:none!important}}
+
+/* V1.2 action status palette, synchronized with WarehouseStatus. */
+.wo-tone-0{background:#22c55e}.wo-tone-1{background:#eab308}.wo-tone-2{background:#ef4444}.wo-value-2{color:#dc2626}
+
+#warehouse-inventory{display:flex;flex-direction:column;min-height:0;height:calc(100dvh - 105px);color:#171717;font-size:14px;--safe:#22c55e;--watch:#eab308;--replenish:#ef4444}

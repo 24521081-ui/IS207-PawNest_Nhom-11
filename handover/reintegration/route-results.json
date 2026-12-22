@@ -1,0 +1,720 @@
+[
+  {
+    "query": {
+      "trang": "le-tan-tong-quan",
+      "previewRole": "VT02"
+    },
+    "http": false,
+    "fatal": null,
+    "stderr": "",
+    "missing": [],
+    "passed": true
+  },
+  {
+    "query": {
+      "trang": "le-tan-phan-cong",
+      "previewRole": "VT02"
+    },
+    "http": false,
+    "fatal": null,
+    "stderr": "",
+    "missing": [],
+    "passed": true
+  },
+  {
+    "query": {
+      "trang": "le-tan-thanh-toan",
+      "previewRole": "VT02"
+    },
+    "http": false,
+    "fatal": null,
+    "stderr": "",
+    "missing": [],
+    "passed": true
+  },
+  {
+    "query": {
+      "trang": "le-tan-lich-dat",
+      "previewRole": "VT02"
+    },
+    "http": false,
+    "fatal": null,
+    "stderr": "",
+    "missing": [],
+    "passed": true
+  },
+  {
+    "query": {
+      "trang": "le-tan-chi-tiet-lich-dat",
+      "previewRole": "VT02"
+    },
+    "http": false,
+    "fatal": null,
+    "stderr": "",
+    "missing": [],
+    "passed": true
+  },
+  {
+    "query": {
+      "trang": "le-tan-don-hang",
+      "previewRole": "VT02"
+    },
+    "http": false,
+    "fatal": null,
+    "stderr": "",
+    "missing": [],
+    "passed": true
+  },
+  {
+    "query": {
+      "trang": "le-tan-chi-tiet-don-hang",
+      "previewRole": "VT02"
+    },
+    "http": false,
+    "fatal": null,
+    "stderr": "",
+    "missing": [],
+    "passed": true
+  },
+  {
+    "query": {
+      "trang": "quan-ly-don-mua",
+      "previewRole": "VT05"
+    },
+    "http": false,
+    "fatal": null,
+    "stderr": "",
+    "missing": [],
+    "passed": true
+  },
+  {
+    "query": {
+      "trang": "quan-ly-chi-tiet-don-mua",
+      "previewRole": "VT05"
+    },
+    "http": false,
+    "fatal": null,
+    "stderr": "",
+    "missing": [],
+    "passed": true
+  },
+  {
+    "query": {
+      "trang": "le-tan-khach-hang",
+      "previewRole": "VT02"
+    },
+    "http": false,
+    "fatal": null,
+    "stderr": "",
+    "missing": [],
+    "passed": true
+  },
+  {
+    "query": {
+      "trang": "le-tan-chi-tiet-khach-hang",
+      "previewRole": "VT02"
+    },
+    "http": false,
+    "fatal": null,
+    "stderr": "",
+    "missing": [],
+    "passed": true
+  },
+  {
+    "query": {
+      "trang": "le-tan-pos",
+      "previewRole": "VT02"
+    },
+    "http": false,
+    "fatal": null,
+    "stderr": "",
+    "missing": [],
+    "passed": true
+  },
+  {
+    "query": {
+      "trang": "care-dashboard",
+      "previewRole": "VT03"
+    },
+    "http": false,
+    "fatal": null,
+    "stderr": "",
+    "missing": [],
+    "passed": true
+  },
+  {
+    "query": {
+      "trang": "care-assignments",
+      "previewRole": "VT03"
+    },
+    "http": false,
+    "fatal": null,
+    "stderr": "",
+    "missing": [],
+    "passed": true
+  },
+  {
+    "query": {
+      "trang": "care-services",
+      "previewRole": "VT03"
+    },
+    "http": false,
+    "fatal": null,
+    "stderr": "",
+    "missing": [],
+    "passed": true
+  },
+  {
+    "query": {
+      "trang": "care-pets",
+      "previewRole": "VT03"
+    },
+    "http": false,
+    "fatal": null,
+    "stderr": "",
+    "missing": [],
+    "passed": true
+  },
+  {
+    "query": {
+      "trang": "care-stays",
+      "previewRole": "VT03"
+    },
+    "http": false,
+    "fatal": null,
+    "stderr": "",
+    "missing": [],
+    "passed": true
+  },
+  {
+    "query": {
+      "trang": "care-rooms",
+      "previewRole": "VT03"
+    },
+    "http": false,
+    "fatal": null,
+    "stderr": "",
+    "missing": [],
+    "passed": true
+  },
+  {
+    "query": {
+      "trang": "care-profile",
+      "previewRole": "VT03"
+    },
+    "http": false,
+    "fatal": null,
+    "stderr": "",
+    "missing": [],
+    "passed": true
+  },
+  {
+    "query": {
+      "trang": "warehouse-dashboard",
+      "previewRole": "VT04"
+    },
+    "http": false,
+    "fatal": null,
+    "stderr": "",
+    "missing": [],
+    "passed": true
+  },
+  {
+    "query": {
+      "trang": "warehouse-inventory",
+      "previewRole": "VT04"
+    },
+    "http": false,
+    "fatal": null,
+    "stderr": "",
+    "missing": [],
+    "passed": true
+  },
+  {
+    "query": {
+      "trang": "warehouse-movements",
+      "previewRole": "VT04"
+    },
+    "http": false,
+    "fatal": null,
+    "stderr": "",
+    "missing": [],
+    "passed": true
+  },
+  {
+    "query": {
+      "trang": "warehouse-products",
+      "previewRole": "VT04"
+    },
+    "http": 302,
+    "fatal": null,
+    "stderr": "",
+    "missing": [],
+    "passed": true
+  },
+  {
+    "query": {
+      "trang": "warehouse-inbound",
+      "previewRole": "VT04"
+    },
+    "http": false,
+    "fatal": null,
+    "stderr": "",
+    "missing": [],
+    "passed": true
+  },
+  {
+    "query": {
+      "trang": "warehouse-outbound",
+      "previewRole": "VT04"
+    },
+    "http": false,
+    "fatal": null,
+    "stderr": "",
+    "missing": [],
+    "passed": true
+  },
+  {
+    "query": {
+      "trang": "warehouse-stocktake",
+      "previewRole": "VT04"
+    },
+    "http": false,
+    "fatal": null,
+    "stderr": "",
+    "missing": [],
+    "passed": true
+  },
+  {
+    "query": {
+      "trang": "warehouse-orders",
+      "previewRole": "VT04"
+    },
+    "http": false,
+    "fatal": null,
+    "stderr": "",
+    "missing": [],
+    "passed": true
+  },
+  {
+    "query": {
+      "trang": "warehouse-profile",
+      "previewRole": "VT04"
+    },
+    "http": false,
+    "fatal": null,
+    "stderr": "",
+    "missing": [],
+    "passed": true
+  },
+  {
+    "query": {
+      "trang": "branch-dashboard",
+      "previewRole": "VT05"
+    },
+    "http": false,
+    "fatal": null,
+    "stderr": "",
+    "missing": [],
+    "passed": true
+  },
+  {
+    "query": {
+      "trang": "branch-bookings",
+      "previewRole": "VT05"
+    },
+    "http": false,
+    "fatal": null,
+    "stderr": "",
+    "missing": [],
+    "passed": true
+  },
+  {
+    "query": {
+      "trang": "branch-rooms",
+      "previewRole": "VT05"
+    },
+    "http": false,
+    "fatal": null,
+    "stderr": "",
+    "missing": [],
+    "passed": true
+  },
+  {
+    "query": {
+      "trang": "branch-employees",
+      "previewRole": "VT05"
+    },
+    "http": false,
+    "fatal": null,
+    "stderr": "",
+    "missing": [],
+    "passed": true
+  },
+  {
+    "query": {
+      "trang": "branch-accounts",
+      "previewRole": "VT05"
+    },
+    "http": false,
+    "fatal": null,
+    "stderr": "",
+    "missing": [],
+    "passed": true
+  },
+  {
+    "query": {
+      "trang": "branch-approvals",
+      "previewRole": "VT05"
+    },
+    "http": false,
+    "fatal": null,
+    "stderr": "",
+    "missing": [],
+    "passed": true
+  },
+  {
+    "query": {
+      "trang": "branch-orders",
+      "previewRole": "VT05"
+    },
+    "http": false,
+    "fatal": null,
+    "stderr": "",
+    "missing": [],
+    "passed": true
+  },
+  {
+    "query": {
+      "trang": "branch-customers",
+      "previewRole": "VT05"
+    },
+    "http": false,
+    "fatal": null,
+    "stderr": "",
+    "missing": [],
+    "passed": true
+  },
+  {
+    "query": {
+      "trang": "branch-reports",
+      "previewRole": "VT05"
+    },
+    "http": false,
+    "fatal": null,
+    "stderr": "",
+    "missing": [],
+    "passed": true
+  },
+  {
+    "query": {
+      "trang": "branch-profile",
+      "previewRole": "VT05"
+    },
+    "http": false,
+    "fatal": null,
+    "stderr": "",
+    "missing": [],
+    "passed": true
+  },
+  {
+    "query": {
+      "trang": "system-dashboard",
+      "previewRole": "VT06"
+    },
+    "http": false,
+    "fatal": null,
+    "stderr": "",
+    "missing": [],
+    "passed": true
+  },
+  {
+    "query": {
+      "trang": "system-branches",
+      "previewRole": "VT06"
+    },
+    "http": false,
+    "fatal": null,
+    "stderr": "",
+    "missing": [],
+    "passed": true
+  },
+  {
+    "query": {
+      "trang": "system-rooms",
+      "previewRole": "VT06"
+    },
+    "http": false,
+    "fatal": null,
+    "stderr": "",
+    "missing": [],
+    "passed": true
+  },
+  {
+    "query": {
+      "trang": "system-orders",
+      "previewRole": "VT06"
+    },
+    "http": false,
+    "fatal": null,
+    "stderr": "",
+    "missing": [],
+    "passed": true
+  },
+  {
+    "query": {
+      "trang": "system-customers",
+      "previewRole": "VT06"
+    },
+    "http": false,
+    "fatal": null,
+    "stderr": "",
+    "missing": [],
+    "passed": true
+  },
+  {
+    "query": {
+      "trang": "system-products",
+      "previewRole": "VT06"
+    },
+    "http": false,
+    "fatal": null,
+    "stderr": "",
+    "missing": [],
+    "passed": true
+  },
+  {
+    "query": {
+      "trang": "system-services",
+      "previewRole": "VT06"
+    },
+    "http": false,
+    "fatal": null,
+    "stderr": "",
+    "missing": [],
+    "passed": true
+  },
+  {
+    "query": {
+      "trang": "system-room-types",
+      "previewRole": "VT06"
+    },
+    "http": false,
+    "fatal": null,
+    "stderr": "",
+    "missing": [],
+    "passed": true
+  },
+  {
+    "query": {
+      "trang": "system-donations",
+      "previewRole": "VT06"
+    },
+    "http": false,
+    "fatal": null,
+    "stderr": "",
+    "missing": [],
+    "passed": true
+  },
+  {
+    "query": {
+      "trang": "system-returns",
+      "previewRole": "VT06"
+    },
+    "http": false,
+    "fatal": null,
+    "stderr": "",
+    "missing": [],
+    "passed": true
+  },
+  {
+    "query": {
+      "trang": "system-reports",
+      "previewRole": "VT06"
+    },
+    "http": 302,
+    "fatal": null,
+    "stderr": "",
+    "missing": [],
+    "passed": true
+  },
+  {
+    "query": {
+      "trang": "system-profile",
+      "previewRole": "VT06"
+    },
+    "http": false,
+    "fatal": null,
+    "stderr": "",
+    "missing": [],
+    "passed": true
+  },
+  {
+    "query": {
+      "trang": "le-tan-tong-quan",
+      "tab": "overview",
+      "previewRole": "VT02"
+    },
+    "http": false,
+    "fatal": null,
+    "stderr": "",
+    "missing": [],
+    "passed": true
+  },
+  {
+    "query": {
+      "trang": "le-tan-tong-quan",
+      "tab": "history",
+      "previewRole": "VT02"
+    },
+    "http": false,
+    "fatal": null,
+    "stderr": "",
+    "missing": [],
+    "passed": true
+  },
+  {
+    "query": {
+      "trang": "le-tan-lich-dat",
+      "tab": "rooms",
+      "previewRole": "VT02"
+    },
+    "http": false,
+    "fatal": null,
+    "stderr": "",
+    "missing": [],
+    "passed": true
+  },
+  {
+    "query": {
+      "trang": "le-tan-lich-dat",
+      "tab": "services",
+      "previewRole": "VT02"
+    },
+    "http": false,
+    "fatal": null,
+    "stderr": "",
+    "missing": [],
+    "passed": true
+  },
+  {
+    "query": {
+      "trang": "le-tan-lich-dat",
+      "tab": "assignments",
+      "previewRole": "VT02"
+    },
+    "http": false,
+    "fatal": null,
+    "stderr": "",
+    "missing": [],
+    "passed": true
+  },
+  {
+    "query": {
+      "trang": "branch-dashboard",
+      "view": "services",
+      "previewRole": "VT05"
+    },
+    "http": false,
+    "fatal": null,
+    "stderr": "",
+    "missing": [],
+    "passed": true
+  },
+  {
+    "query": {
+      "trang": "branch-dashboard",
+      "view": "materials",
+      "previewRole": "VT05"
+    },
+    "http": false,
+    "fatal": null,
+    "stderr": "",
+    "missing": [],
+    "passed": true
+  },
+  {
+    "query": {
+      "trang": "branch-dashboard",
+      "view": "products",
+      "previewRole": "VT05"
+    },
+    "http": false,
+    "fatal": null,
+    "stderr": "",
+    "missing": [],
+    "passed": true
+  },
+  {
+    "query": {
+      "trang": "branch-dashboard",
+      "view": "inventory",
+      "previewRole": "VT05"
+    },
+    "http": false,
+    "fatal": null,
+    "stderr": "",
+    "missing": [],
+    "passed": true
+  },
+  {
+    "query": {
+      "trang": "branch-dashboard",
+      "view": "donations",
+      "previewRole": "VT05"
+    },
+    "http": false,
+    "fatal": null,
+    "stderr": "",
+    "missing": [],
+    "passed": true
+  },
+  {
+    "query": {
+      "trang": "le-tan-pos",
+      "backend": "1",
+      "previewRole": "VT02"
+    },
+    "http": false,
+    "fatal": null,
+    "stderr": "",
+    "missing": [],
+    "passed": true
+  },
+  {
+    "query": {
+      "trang": "warehouse-inbound",
+      "backend": "1",
+      "previewRole": "VT04"
+    },
+    "http": false,
+    "fatal": null,
+    "stderr": "",
+    "missing": [],
+    "passed": true
+  },
+  {
+    "query": {
+      "trang": "warehouse-stocktake",
+      "backend": "1",
+      "previewRole": "VT04"
+    },
+    "http": false,
+    "fatal": null,
+    "stderr": "",
+    "missing": [],
+    "passed": true
+  },
+  {
+    "query": {
+      "trang": "branch-bookings",
+      "backend": "1",
+      "previewRole": "VT05"
+    },
+    "http": false,
+    "fatal": null,
+    "stderr": "",
+    "missing": [],
+    "passed": true
+  }
+]

@@ -1,0 +1,9 @@
+<div id="warehouse-inventory" data-preview="<?= !empty($adminPreview) ? 'true' : 'false' ?>">
+<?php if (!empty($adminPreview)): ?><p class="wo-preview">Xem trước giao diện · Dữ liệu mẫu, không phải tồn kho thực tế.</p><?php endif; ?>
+<div class="wi-toolbar"><div class="wi-search"><span aria-hidden="true">⌕</span><input id="wi-search" placeholder="Tìm sản phẩm, mã SKU..." aria-label="Tìm sản phẩm, mã SKU"><button id="wi-clear" aria-label="Xóa tìm kiếm" hidden>×</button></div><div class="wi-filter"><button id="wi-filter" class="warehouse-filter-button" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Bộ lọc</button><div id="wi-popover" hidden><button id="wi-filter-close" aria-label="Đóng bộ lọc">×</button><label for="wi-category">Danh mục sản phẩm</label><select id="wi-category"><option value="">Tất cả danh mục</option></select><button id="wi-reset">Đặt lại bộ lọc</button></div></div><button id="wi-create" disabled>＋ Lập phiếu nhập</button></div>
+<nav id="wi-tabs" aria-label="Tình trạng tồn kho"></nav>
+<p id="wi-message" role="status">Dữ liệu chưa khả dụng. Chưa có API kho theo chi nhánh được kết nối.</p>
+<div class="wi-table-scroll"><table class="wi-table"><thead><tr><th><input id="wi-all" type="checkbox" aria-label="Chọn trang hiện tại" disabled></th><th>Mã SKU</th><th>Sản phẩm</th><th>Thực tế</th><th>Giữ chỗ</th><th><button id="wi-sort">Khả dụng ↕</button></th><th>Tối thiểu</th><th>Tình trạng</th><th><span class="wo-sr">Chi tiết</span></th></tr></thead><tbody id="wi-rows"></tbody></table></div>
+<footer class="wi-footer"><span id="wi-count"></span><nav id="wi-pages" aria-label="Phân trang"></nav></footer>
+<aside id="wi-panel" role="dialog" aria-modal="false" aria-labelledby="wi-title" hidden><header><h2 id="wi-title">Chi tiết tồn kho</h2><button id="wi-close" aria-label="Đóng chi tiết">×</button></header><div id="wi-detail"></div></aside>
+</div>

@@ -1,0 +1,432 @@
+[
+  {
+    "source": "app\\Views\\VanHanh\\NhanSuHeThong.php",
+    "target": "app\\Views\\Refined\\VanHanh\\NhanSuHeThong.php",
+    "sha256": "1cea590ab9d732a5ed03bb055e242226ac841f4fec2d510c6584e1361ebe2828"
+  },
+  {
+    "source": "app\\Views\\VanHanh\\TongQuanHeThong.php",
+    "target": "app\\Views\\Refined\\VanHanh\\TongQuanHeThong.php",
+    "sha256": "97ae67603173f97494b0aa46f75dd6921928b28b408ce7954142602e3efb472b"
+  },
+  {
+    "source": "app\\Views\\VanHanh\\TongQuanChiNhanh.php",
+    "target": "app\\Views\\Refined\\VanHanh\\TongQuanChiNhanh.php",
+    "sha256": "5ec0ef4ab8db65a1f82becb2de4bbdcb75c5e9160dadc976be5081f6a89fdfdd"
+  },
+  {
+    "source": "app\\Views\\VanHanh\\ThongTinChiNhanh.php",
+    "target": "app\\Views\\Refined\\VanHanh\\ThongTinChiNhanh.php",
+    "sha256": "76470c67d4a7bb70cde21fe9163f031e79d53995ab4b0ef40731092e57080bb8"
+  },
+  {
+    "source": "app\\Views\\VanHanh\\BaoCaoChiNhanh.php",
+    "target": "app\\Views\\Refined\\VanHanh\\BaoCaoChiNhanh.php",
+    "sha256": "6e0f8c1ac0e84abf10d0080014451273e7678c611b0e14e1798b6257a4053496"
+  },
+  {
+    "source": "app\\Views\\VanHanh\\HangHoaChiNhanh.php",
+    "target": "app\\Views\\Refined\\VanHanh\\HangHoaChiNhanh.php",
+    "sha256": "93a8fa2b557184edcc3f1f04a9281b21655828a6a6e242645051b26f465400b8"
+  },
+  {
+    "source": "app\\Views\\VanHanh\\DichVuChiNhanh.php",
+    "target": "app\\Views\\Refined\\VanHanh\\DichVuChiNhanh.php",
+    "sha256": "013a5bd4671e4e2222ee466d2a196167133e95b4e0c25398f2a91b13c425496e"
+  },
+  {
+    "source": "app\\Views\\VanHanh\\PhongLuuTruChiNhanh.php",
+    "target": "app\\Views\\Refined\\VanHanh\\PhongLuuTruChiNhanh.php",
+    "sha256": "79ec0a71d9d5ac9488e4b0e5292e7b96269ab6949b54667a15fb107510e5ea83"
+  },
+  {
+    "source": "app\\Views\\VanHanh\\LichHenChiNhanh.php",
+    "target": "app\\Views\\Refined\\VanHanh\\LichHenChiNhanh.php",
+    "sha256": "afd636e49f99cf0ab4b0f76d89733357ca3f04d20762f43232913e2df39a008e"
+  },
+  {
+    "source": "app\\Views\\VanHanh\\NhanVien.php",
+    "target": "app\\Views\\Refined\\VanHanh\\NhanVien.php",
+    "sha256": "25983c3e72a2f357a6a1318f444bf091696ffb87b4114bd9df16de4abff0c343"
+  },
+  {
+    "source": "app\\Views\\VanHanh\\PhanCong.php",
+    "target": "app\\Views\\Refined\\VanHanh\\PhanCong.php",
+    "sha256": "ed3b81256739cf8574cbc33ff9e94849e054176e698ed58a3755ec56d4c10dea"
+  },
+  {
+    "source": "app\\Views\\VanHanh\\LichDat\\Calendar.php",
+    "target": "app\\Views\\Refined\\VanHanh\\LichDat\\Calendar.php",
+    "sha256": "e6a67082ef00bab9575e89945f4ead7631b917a21c56fc248d40f40343bf9f59"
+  },
+  {
+    "source": "app\\Views\\VanHanh\\PhongLuuTru.php",
+    "target": "app\\Views\\Refined\\VanHanh\\PhongLuuTru.php",
+    "sha256": "ce013c3d56dd21cf4e07ad2482b79e0d58213a77aed832bb349ee3b40b533761"
+  },
+  {
+    "source": "app\\Views\\VanHanh\\TongQuanNguon.php",
+    "target": "app\\Views\\Refined\\VanHanh\\TongQuanNguon.php",
+    "sha256": "8c4e36b6d0d5fd00109fe62642a107b6c4a1623db424a4eb114ebe93731c7233"
+  },
+  {
+    "source": "app\\Views\\VanHanh\\ThanhToan\\Workspace.php",
+    "target": "app\\Views\\Refined\\VanHanh\\ThanhToan\\Workspace.php",
+    "sha256": "3e7e04caa989ad82f44972a4d1270b90b6858230f148bfb17b4e4c558c9a6904"
+  },
+  {
+    "source": "app\\Views\\VanHanh\\Kho\\Workspace.php",
+    "target": "app\\Views\\Refined\\VanHanh\\Kho\\Workspace.php",
+    "sha256": "79ee70c1e0a4c1b96e2bc28b47815bcfe57580c23530f16442d9a819e92f383d"
+  },
+  {
+    "source": "app\\Views\\VanHanh\\Kho\\TongQuan.php",
+    "target": "app\\Views\\Refined\\VanHanh\\Kho\\TongQuan.php",
+    "sha256": "39491188a4b9458ea43ad3c0756a70bb12d0673c105361dd8e5519bad123d050"
+  },
+  {
+    "source": "app\\Views\\VanHanh\\Kho\\Inventory.php",
+    "target": "app\\Views\\Refined\\VanHanh\\Kho\\Inventory.php",
+    "sha256": "89164eee22a73c389c5f212176309d68734e614ed846adbe5e657fe77838aa3d"
+  },
+  {
+    "source": "app\\Views\\VanHanh\\Kho\\NhapKho\\Workspace.php",
+    "target": "app\\Views\\Refined\\VanHanh\\Kho\\NhapKho\\Workspace.php",
+    "sha256": "55bbf2d0d1bdaa1c0254cc190e9fb073770f1d3a2a4fdd3831f5c0cd5209a684"
+  },
+  {
+    "source": "app\\Views\\VanHanh\\Kho\\CountWorkspace.php",
+    "target": "app\\Views\\Refined\\VanHanh\\Kho\\CountWorkspace.php",
+    "sha256": "17f69cb1324a34e5b972a1e75ae896514240d10008bc783f9b15ea9fc3e20f51"
+  },
+  {
+    "source": "app\\Views\\VanHanh\\Kho\\Movements.php",
+    "target": "app\\Views\\Refined\\VanHanh\\Kho\\Movements.php",
+    "sha256": "92cfbdb11b2a22353d965295c1267053dd49494aa2aac8a012fdff9f349e7f71"
+  },
+  {
+    "source": "app\\Views\\Components\\ManagementPages.php",
+    "target": "app\\Views\\Components\\ReintegrationManagementPages.php",
+    "sha256": "02268cac4ee8a8475d803ee4b0f1d03ee734066ef3d63523a01211f4bcfcf1f9"
+  },
+  {
+    "source": "app\\Views\\Components\\MenuHopNhat.php",
+    "target": "app\\Views\\Components\\ReintegrationMenu.php",
+    "sha256": "375a68c2d3aaa35c167c49bddeb639744a5942deac3ff258ca71e85a4bed2d0c"
+  },
+  {
+    "source": "public\\js\\BranchAnalytics.js",
+    "target": "public\\js\\ReintegrationBranchAnalytics.js",
+    "sha256": "db9cb4a713a557f08c574d8803e27c5925faa9b068bbbf9cddf0ca7bfb350374"
+  },
+  {
+    "source": "public\\js\\BranchBookings.js",
+    "target": "public\\js\\ReintegrationBranchBookings.js",
+    "sha256": "241a9c3a8e860dfd7d6361a008615e77288a4030be6d6496a6a165e64864e42f"
+  },
+  {
+    "source": "public\\js\\BranchEmployees.js",
+    "target": "public\\js\\ReintegrationBranchEmployees.js",
+    "sha256": "2e8a1ea95d948efab4e549358c46fd37c824b82400dee31b0761904440f30729"
+  },
+  {
+    "source": "public\\js\\BranchGoods.js",
+    "target": "public\\js\\ReintegrationBranchGoods.js",
+    "sha256": "0cd2da1029d0cc43b55f3e23ea546c64be97bf384bcd1d7c4276600d4468fc46"
+  },
+  {
+    "source": "public\\js\\BranchInfo.js",
+    "target": "public\\js\\ReintegrationBranchInfo.js",
+    "sha256": "ca5ba11d11639661359fd736404d00232e17b928dd07cb799f04969e43e64e05"
+  },
+  {
+    "source": "public\\js\\BranchOverview.js",
+    "target": "public\\js\\ReintegrationBranchOverview.js",
+    "sha256": "ebe3ad74174c7626cdbe818f9845aae6b05e5098430037f117f776f148f3019f"
+  },
+  {
+    "source": "public\\js\\BranchReportCharts.js",
+    "target": "public\\js\\ReintegrationBranchReportCharts.js",
+    "sha256": "6ea5c7eeca8790bb8d095b5b1a8b5ca64278b6d66e69ba17d0ecee406cc218aa"
+  },
+  {
+    "source": "public\\js\\BranchReports.js",
+    "target": "public\\js\\ReintegrationBranchReports.js",
+    "sha256": "ccb3c72042fb2b1eaec1d71df0115da19f2f546d76e988a3772ee18809323695"
+  },
+  {
+    "source": "public\\js\\BranchRooms.js",
+    "target": "public\\js\\ReintegrationBranchRooms.js",
+    "sha256": "d92c26a7bbcd14c5f24e5df0b464f6e609169abaf8405147c17bd6b35d5db232"
+  },
+  {
+    "source": "public\\js\\BranchServices.js",
+    "target": "public\\js\\ReintegrationBranchServices.js",
+    "sha256": "a21adc0852b3c203a70ff8bc9bb4ef97b1896efc4ec52eca0698b521ff004a73"
+  },
+  {
+    "source": "public\\js\\ExecutiveCharts.js",
+    "target": "public\\js\\ReintegrationExecutiveCharts.js",
+    "sha256": "42355e4479d8ddfcfb318ba316f369479b33377e6a47e80bf3256a9f28d8eedd"
+  },
+  {
+    "source": "public\\js\\ExecutiveDashboard.js",
+    "target": "public\\js\\ReintegrationExecutiveDashboard.js",
+    "sha256": "cea3944bd15ef391b369ff228c6ae6d0e6e45e578571f9c378ec95e64db7ac6c"
+  },
+  {
+    "source": "public\\js\\PhongLeTan.js",
+    "target": "public\\js\\ReintegrationPhongLeTan.js",
+    "sha256": "91dc9b95a51f4644cecd1e04b535f30c41372dd30de4afb8905ba0dae07dac40"
+  },
+  {
+    "source": "public\\js\\ReceptionAssignment.js",
+    "target": "public\\js\\ReintegrationReceptionAssignment.js",
+    "sha256": "10ce3739378b0b7fd25755bbbb2d47f44ba3a5b7bc1692af76a8cda2f5bf9f2f"
+  },
+  {
+    "source": "public\\js\\ReceptionCalendar.js",
+    "target": "public\\js\\ReintegrationReceptionCalendar.js",
+    "sha256": "aa0a9e779cddad849bdad762fe19fc824f6f825f4bb769855658baa9210ea0f0"
+  },
+  {
+    "source": "public\\js\\ReceptionDashboard.js",
+    "target": "public\\js\\ReintegrationReceptionDashboard.js",
+    "sha256": "c31cced9df5c1787e888a50b0c6921f50f5504a7e1e4f534705997318bc4471e"
+  },
+  {
+    "source": "public\\js\\ReceptionLive.js",
+    "target": "public\\js\\ReintegrationReceptionLive.js",
+    "sha256": "918b02cc5265b7abb372653d77eeda24f407970ab6190a39b3c4f7c9ede470fc"
+  },
+  {
+    "source": "public\\js\\ReceptionPayment.js",
+    "target": "public\\js\\ReintegrationReceptionPayment.js",
+    "sha256": "759b52a784a9e2febcd752f8fb100722d3e36b157f1d8cb1fc513b8de4bd449d"
+  },
+  {
+    "source": "public\\js\\ReceptionRoomData.js",
+    "target": "public\\js\\ReintegrationReceptionRoomData.js",
+    "sha256": "2ae49a784a757c37b48e461b116e4230ef99f4b641729b6c2db91f9a7a7ccba4"
+  },
+  {
+    "source": "public\\js\\ReceptionShell.js",
+    "target": "public\\js\\ReintegrationReceptionShell.js",
+    "sha256": "3efd00344b4c94e43704496a878e03162a3f88e5ac689e3dbd4ad116672a9d13"
+  },
+  {
+    "source": "public\\js\\StaffTable.js",
+    "target": "public\\js\\ReintegrationStaffTable.js",
+    "sha256": "f1448ddf2fe951be1a124a84fb18760426abb43e920908f028c1ec87cfe632a4"
+  },
+  {
+    "source": "public\\js\\WarehouseCount.js",
+    "target": "public\\js\\ReintegrationWarehouseCount.js",
+    "sha256": "f0e2b588f8e9891af295f5f9a92de10875ab550e13ec9784b7f8c144da0716ed"
+  },
+  {
+    "source": "public\\js\\WarehouseCountDraft.js",
+    "target": "public\\js\\ReintegrationWarehouseCountDraft.js",
+    "sha256": "7fdd20ddfd19435c5e7f37fd6ee30f983576293ffb836a91569818f4214c07ba"
+  },
+  {
+    "source": "public\\js\\WarehouseInventory.js",
+    "target": "public\\js\\ReintegrationWarehouseInventory.js",
+    "sha256": "a76e6119521a75c64636493ec569960fb1550198e98b44a91690c3f071f712e3"
+  },
+  {
+    "source": "public\\js\\WarehouseMovements.js",
+    "target": "public\\js\\ReintegrationWarehouseMovements.js",
+    "sha256": "2b09fb15f62898009e82464354c8e400899c670c28da9d51181ebdffe826e79c"
+  },
+  {
+    "source": "public\\js\\WarehouseOverview.js",
+    "target": "public\\js\\ReintegrationWarehouseOverview.js",
+    "sha256": "62b9e5ea9059b82fdec2315ba47cfb2ebcd8bae82e528d7dfc5345d7ddabea41"
+  },
+  {
+    "source": "public\\js\\WarehouseReceiptDraft.js",
+    "target": "public\\js\\ReintegrationWarehouseReceiptDraft.js",
+    "sha256": "de67d0b9fe369d4a3307379532523f9484f2d89605415998e0c225ca868164d9"
+  },
+  {
+    "source": "public\\js\\WarehouseReceipts.js",
+    "target": "public\\js\\ReintegrationWarehouseReceipts.js",
+    "sha256": "ca6712a542eb7a3f8eaf855bd575d527d840c43c631b2f72a8e45b7a5ac882eb"
+  },
+  {
+    "source": "public\\js\\WarehouseStatus.js",
+    "target": "public\\js\\ReintegrationWarehouseStatus.js",
+    "sha256": "f5f0184fdd47afcaf8de8a64e832a871fba5058415ca49e063a73c5e00e10c60"
+  },
+  {
+    "source": "public\\js\\WorkforceCharts.js",
+    "target": "public\\js\\ReintegrationWorkforceCharts.js",
+    "sha256": "821250de567ab941b2b03a65ea1641c75349457189b6cd62afc8006bf217b222"
+  },
+  {
+    "source": "public\\js\\WorkforceDashboard.js",
+    "target": "public\\js\\ReintegrationWorkforceDashboard.js",
+    "sha256": "88af1478c48ef54663e13660a8bf56cdcfcb1ee6535e974099c25cc2765d5bac"
+  },
+  {
+    "source": "public\\tainguyen\\AdminConsole.css",
+    "target": "public\\tainguyen\\ReintegrationAdminConsole.css",
+    "sha256": "c43d3f6828ae4594797aeeffb668d843109c624e27f904b9ab4f334d69d88b7f"
+  },
+  {
+    "source": "public\\tainguyen\\BranchBookings.css",
+    "target": "public\\tainguyen\\ReintegrationBranchBookings.css",
+    "sha256": "3fc646c2ecf541f48f702965c5dc1a41daae9b65fcdfc9c9a4e37ebff8f8873f"
+  },
+  {
+    "source": "public\\tainguyen\\BranchEmployees.css",
+    "target": "public\\tainguyen\\ReintegrationBranchEmployees.css",
+    "sha256": "6e4e92dfb11c99daf84b69dc62fc5147a21a62f3ab2959d52cf6d349916298b7"
+  },
+  {
+    "source": "public\\tainguyen\\BranchGoods.css",
+    "target": "public\\tainguyen\\ReintegrationBranchGoods.css",
+    "sha256": "9cffcce6852304bc827125d7fde33d3eefbe04914fe7826d2006f40ce319e385"
+  },
+  {
+    "source": "public\\tainguyen\\BranchInfo.css",
+    "target": "public\\tainguyen\\ReintegrationBranchInfo.css",
+    "sha256": "4236ce7bde7c182ddcf49171e528c6b8e03e8048b238a291457d722e6a83ca01"
+  },
+  {
+    "source": "public\\tainguyen\\BranchOverview.css",
+    "target": "public\\tainguyen\\ReintegrationBranchOverview.css",
+    "sha256": "ca9d7518ab18b7b881fb1ad06861ed2b837672236534c4bf7950ee54d32c7817"
+  },
+  {
+    "source": "public\\tainguyen\\BranchReports.css",
+    "target": "public\\tainguyen\\ReintegrationBranchReports.css",
+    "sha256": "93fc5929c857dc8091c0a3fbf9072c66d48fb916060401be9fbca15b40ab9db4"
+  },
+  {
+    "source": "public\\tainguyen\\BranchRooms.css",
+    "target": "public\\tainguyen\\ReintegrationBranchRooms.css",
+    "sha256": "d8b42b4d074c86eb1d4a91c10d95890ff47a302ce0acf3bcda5e9cb03fe119bd"
+  },
+  {
+    "source": "public\\tainguyen\\BranchServices.css",
+    "target": "public\\tainguyen\\ReintegrationBranchServices.css",
+    "sha256": "327428b1633f08c6380396f773ca3cd2f1c97dec770ade0ea9262c8e035d01c1"
+  },
+  {
+    "source": "public\\tainguyen\\ChamSoc.css",
+    "target": "public\\tainguyen\\ReintegrationChamSoc.css",
+    "sha256": "a59dce8c0fa32ff9f8a29e2db38d5ec890fa758ca9f519fa20db396a160cb0f4"
+  },
+  {
+    "source": "public\\tainguyen\\ExecutiveDashboard.css",
+    "target": "public\\tainguyen\\ReintegrationExecutiveDashboard.css",
+    "sha256": "16d2556701855ec9de40806138f0e2a048c6f85a7aae098fe7c554740e3885ab"
+  },
+  {
+    "source": "public\\tainguyen\\Management.css",
+    "target": "public\\tainguyen\\ReintegrationManagement.css",
+    "sha256": "1578cc624116434e5843a8d74b41de872aea9ed57ff77593f6105b62cf9ede9c"
+  },
+  {
+    "source": "public\\tainguyen\\MenuTaiKhoan.css",
+    "target": "public\\tainguyen\\ReintegrationMenuTaiKhoan.css",
+    "sha256": "3c1b9f1b98f250285f46781c4741a2386cbdea3631814977e29f5c75c5e446b7"
+  },
+  {
+    "source": "public\\tainguyen\\PhongLeTan.css",
+    "target": "public\\tainguyen\\ReintegrationPhongLeTan.css",
+    "sha256": "7391815f9c81de93309331331b7083957687442b5fcb81892353fc7ec13c2b31"
+  },
+  {
+    "source": "public\\tainguyen\\ReceptionAssignment.css",
+    "target": "public\\tainguyen\\ReintegrationReceptionAssignment.css",
+    "sha256": "d358cdfa652ce3585749caf2f8756e1f6595a17e134f4f67c2e2fd266a7f0e9e"
+  },
+  {
+    "source": "public\\tainguyen\\ReceptionCalendar.css",
+    "target": "public\\tainguyen\\ReintegrationReceptionCalendar.css",
+    "sha256": "ad12411f692e1602aa6bf4d3af4e194b6778aca20b732ad9b98936aa053a32f0"
+  },
+  {
+    "source": "public\\tainguyen\\ReceptionDashboard.css",
+    "target": "public\\tainguyen\\ReintegrationReceptionDashboard.css",
+    "sha256": "54a2e64304023a1b1ff961dfcf7af30e8b6d82bf3411711c8109edf5086cfd3f"
+  },
+  {
+    "source": "public\\tainguyen\\ReceptionLive.css",
+    "target": "public\\tainguyen\\ReintegrationReceptionLive.css",
+    "sha256": "32a7327ff5a94f81b0e1791b149675b3a867681269b64722c247fe0142091d3c"
+  },
+  {
+    "source": "public\\tainguyen\\ReceptionOverview.css",
+    "target": "public\\tainguyen\\ReintegrationReceptionOverview.css",
+    "sha256": "a7e39f6735b92e8c802286dcf78e7b38283a2c1f08318de1dd5560a864671d25"
+  },
+  {
+    "source": "public\\tainguyen\\ReceptionPayment.css",
+    "target": "public\\tainguyen\\ReintegrationReceptionPayment.css",
+    "sha256": "a14890787491adfdf378bf8067c6ee06e7481889e49778021e6298fc889b70eb"
+  },
+  {
+    "source": "public\\tainguyen\\StaffOpsTheme.css",
+    "target": "public\\tainguyen\\ReintegrationStaffOpsTheme.css",
+    "sha256": "a65e0e1a0e13a5533ce72f825048f7995ac94dd25297a719988eea3e87b08839"
+  },
+  {
+    "source": "public\\tainguyen\\StaffTable.css",
+    "target": "public\\tainguyen\\ReintegrationStaffTable.css",
+    "sha256": "4764d0559edf47d21fa054d360a71aed87f0e64002aed68788fd79e47022f3ea"
+  },
+  {
+    "source": "public\\tainguyen\\ThuNgan.css",
+    "target": "public\\tainguyen\\ReintegrationThuNgan.css",
+    "sha256": "421aa686d1f706048372354f2ef557be94ddd594429ac4fdd001d5e2ad139ed9"
+  },
+  {
+    "source": "public\\tainguyen\\VanHanh.css",
+    "target": "public\\tainguyen\\ReintegrationVanHanh.css",
+    "sha256": "50ff31bf036ab5d91b9bbb2b0e4c54e2fa5be8ca38d6cedba5bcb49022fc33f2"
+  },
+  {
+    "source": "public\\tainguyen\\VanHanhBase.css",
+    "target": "public\\tainguyen\\ReintegrationVanHanhBase.css",
+    "sha256": "cf19e0a48ac8d143b1ba062c2720ec0e4c83b637baeabb3704cb8a3d756fe376"
+  },
+  {
+    "source": "public\\tainguyen\\WarehouseCount.css",
+    "target": "public\\tainguyen\\ReintegrationWarehouseCount.css",
+    "sha256": "a5fcad3be69d4ffcc2c56baac59cc53246b664f40eaae01f8a06be89dd1db92e"
+  },
+  {
+    "source": "public\\tainguyen\\WarehouseInventory.css",
+    "target": "public\\tainguyen\\ReintegrationWarehouseInventory.css",
+    "sha256": "76c2f1fec4a08b2165168f6bc0333f365e91145df290a9b77b34be9d101f3808"
+  },
+  {
+    "source": "public\\tainguyen\\WarehouseMovements.css",
+    "target": "public\\tainguyen\\ReintegrationWarehouseMovements.css",
+    "sha256": "4621d823d91a599dc8cc0ed5e8d2b65b60db5ceea66ad73ec71f8394a0bf1df4"
+  },
+  {
+    "source": "public\\tainguyen\\WarehouseOverview.css",
+    "target": "public\\tainguyen\\ReintegrationWarehouseOverview.css",
+    "sha256": "ef002fbbe0ab04dab2b99a0afb97244ef61cfebe5f57e63f55e58dac2e415822"
+  },
+  {
+    "source": "public\\tainguyen\\WarehouseReceipts.css",
+    "target": "public\\tainguyen\\ReintegrationWarehouseReceipts.css",
+    "sha256": "c9d97a29152153076249c46205d4ceed6905f89717c0b293f1e5a9b63ecb00a1"
+  },
+  {
+    "source": "public\\tainguyen\\WorkforceDashboard.css",
+    "target": "public\\tainguyen\\ReintegrationWorkforceDashboard.css",
+    "sha256": "0a3b7dc219a7525e2dd5c756b752a3fb33647dc8d606843cbebcb32630738853"
+  },
+  {
+    "source": "handover\\fullstack-demo\\frontend-snapshot\\public\\tainguyen\\VanHanhRefined.css",
+    "target": "public\\tainguyen\\ReintegrationVanHanh.css",
+    "sha256": "50ff31bf036ab5d91b9bbb2b0e4c54e2fa5be8ca38d6cedba5bcb49022fc33f2"
+  }
+]

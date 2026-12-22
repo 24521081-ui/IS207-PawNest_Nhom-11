@@ -1,0 +1,32 @@
+[
+  {
+    "name": "VT02 API contracts",
+    "reads": [
+      {
+        "endpoint": "kho.php?phan_he=ton-kho&action=danh-sach",
+        "status": 200,
+        "rows": 0
+      },
+      {
+        "endpoint": "san-pham.php?action=danh-sach",
+        "status": 200,
+        "rows": 0
+      },
+      {
+        "endpoint": "dich-vu-dat-lich.php?action=danh-sach",
+        "status": 500,
+        "message": "Chưa tải được dữ liệu dịch vụ."
+      },
+      {
+        "endpoint": "nhan-vien.php?action=danh-sach",
+        "status": 403,
+        "message": "Bạn không có quyền sử dụng chức năng này."
+      }
+    ]
+  },
+  {
+    "name": "Cash POS",
+    "status": "BLOCKED",
+    "reason": "Sản phẩm\nLịch hẹn\nTất cả\nSản phẩm\tTồn kho\tĐơn giá\tThao tác\nKhông có sản phẩm.\n\nTồn kho khả dụng tại chi nhánh hiện tại.\n\nHóa đơn\nKhách vãng lai\n\nChọn sản phẩm hoặc lịch hẹn để lập hóa đơn.\n\nÁp dụng\nCần thanh toán\n0 đ\nPhương thức thanh toán\nTiền mặt\nChuyển khoản\nThanh toán\n\nChưa thể thanh toán. Vui lòng liên hệ quản lý để kết nối nguồn thanh toán."
+  }
+]

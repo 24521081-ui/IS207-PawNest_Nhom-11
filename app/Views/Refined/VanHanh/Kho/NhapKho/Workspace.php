@@ -1,0 +1,9 @@
+<section id="warehouse-receipts" aria-label="Danh sách phiếu nhập kho">
+<?php if (!empty($adminPreview)): ?><p class="wo-preview">Xem trước giao diện · Dữ liệu mẫu độc lập. Trạng thái theo schema hiện tại.</p><?php endif; ?>
+<div class="wi-toolbar"><div class="wi-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg><input id="wr-search" placeholder="Tìm mã phiếu, nhà cung cấp..." aria-label="Tìm mã phiếu, nhà cung cấp"><button id="wr-clear" aria-label="Xóa tìm kiếm" hidden>×</button></div><div class="wi-filter"><button id="wr-filter" class="warehouse-filter-button" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Bộ lọc</button><div id="wr-popover" class="warehouse-filter-popover" hidden><button id="wr-filter-close" aria-label="Đóng bộ lọc">×</button><label for="wr-supplier">Nhà cung cấp</label><select id="wr-supplier"><option value="">Tất cả</option></select><button id="wr-reset">Đặt lại</button></div></div><button id="wr-create" class="wr-outline">＋ Lập phiếu nhập</button></div>
+<nav id="wr-tabs" class="wr-tabs" aria-label="Trạng thái phiếu nhập"></nav>
+<p id="wr-list-message" role="status">Chưa kết nối API phiếu nhập theo chi nhánh.</p>
+<div class="wr-scroll"><table class="wr-list-table"><thead><tr><th>Mã phiếu</th><th>Nhà cung cấp</th><th>Thời gian lập</th><th>Người lập</th><th>Mặt hàng</th><th>Tình trạng</th><th><span class="wo-sr">Chi tiết</span></th></tr></thead><tbody id="wr-list-rows"></tbody></table></div>
+<footer class="wi-footer"><span id="wr-count"></span><nav id="wr-pages" aria-label="Phân trang phiếu nhập"></nav></footer>
+<aside id="wr-panel" role="dialog" aria-modal="false" aria-labelledby="wr-panel-title" hidden><header><h2 id="wr-panel-title">Chi tiết phiếu nhập</h2><button id="wr-panel-close" aria-label="Đóng chi tiết phiếu">×</button></header><div id="wr-panel-body"></div></aside>
+</section>

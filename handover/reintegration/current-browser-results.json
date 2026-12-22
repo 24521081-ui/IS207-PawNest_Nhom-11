@@ -1,0 +1,254 @@
+[
+  {
+    "role": "VT02",
+    "email": "letan.demo@pawnest.local",
+    "errors": [],
+    "httpErrors": [
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=danh-sach&page=1&page_size=100&ngay=dich-vu",
+        "status": 500
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=phong",
+        "status": 500
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=tong-quan",
+        "status": 500
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=danh-sach&page=1&page_size=1&ngay=giao-dich&tu_ngay=2026-12-22&den_ngay=2026-12-22",
+        "status": 500
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=danh-sach&page=1&page_size=100&ngay=dich-vu",
+        "status": 500
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=phong",
+        "status": 500
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=tong-quan",
+        "status": 500
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=danh-sach&ngay=dich-vu&page=1&page_size=100",
+        "status": 500
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=danh-sach&page=1&page_size=100&ngay=dich-vu",
+        "status": 500
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=phong",
+        "status": 500
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=tong-quan",
+        "status": 500
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=danh-sach&page=1&page_size=100&ngay=dich-vu",
+        "status": 500
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=phong",
+        "status": 500
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=tong-quan",
+        "status": 500
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=danh-sach&page=1&page_size=100&ngay=dich-vu",
+        "status": 500
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=phong",
+        "status": 500
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=tong-quan",
+        "status": 500
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=danh-sach&page=1&page_size=100&ngay=dich-vu",
+        "status": 500
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=phong",
+        "status": 500
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=tong-quan",
+        "status": 500
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=danh-sach&page=1&page_size=100&ngay=dich-vu",
+        "status": 500
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=phong",
+        "status": 500
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=tong-quan",
+        "status": 500
+      }
+    ],
+    "routes": [
+      {
+        "label": "⌂Tổng quan",
+        "url": "/index.php?trang=le-tan-tong-quan&tab=overview",
+        "status": 200,
+        "header": 1,
+        "sidebar": 1,
+        "footer": 1,
+        "active": [
+          "⌂Tổng quan"
+        ],
+        "text": " nối nguồn dữ liệu vận hành.\n\nCông việc trong ngày\nChờ tiếp nhận\n—thú cưng\nChờ bàn giao\n—thú cưng\nDoanh thu hôm nay\n—\n₫\nĐang phục vụ\n—\nthú cưng\n\nChưa có nguồn phân bố dịch vụ.\n\nPhòng lưu trú\n\nKhông tải được dữ liệu phòng.\n\nXem phòng lưu trú\nHoạt động gần đây\n\nChưa kết nối nguồn lịch sử.\n\nLịch hẹn sắp tới\nXem lịch hẹn\n\nChưa kết nối dữ liệu Calendar."
+      },
+      {
+        "label": "▦Lịch hẹn",
+        "url": "/index.php?trang=le-tan-lich-dat",
+        "status": 200,
+        "header": 1,
+        "sidebar": 1,
+        "footer": 1,
+        "active": [
+          "▦Lịch hẹn"
+        ],
+        "text": "Chưa tải được dữ liệu dịch vụ.\nThử lại\nHôm nay\n‹\n›\n20/12–26/12/2026\nBộ lọc\nTuần\nNgày\nDanh sách\nCN\n20\nT2\n21\nT3\n22\nT4\n23\nT5\n24\nT6\n25\nT7\n26\n08:00\n09:00\n10:00\n11:00\n12:00\n13:00\n14:00\n15:00\n16:00\n17:00\n18:00\n\nChưa tải được dữ liệu dịch vụ. Thử lại\n\nTiếp nhận\nBàn giao\nChưa xem\nCần kiểm tra"
+      },
+      {
+        "label": "✦Dịch vụ",
+        "url": "/index.php?trang=le-tan-lich-dat&tab=services&status=%C4%90ang%20Th%E1%BB%B1c%20Hi%E1%BB%87n",
+        "status": 200,
+        "header": 1,
+        "sidebar": 1,
+        "footer": 1,
+        "active": [
+          "✦Dịch vụ"
+        ],
+        "text": "Chưa tải được dữ liệu dịch vụ.\n\nThử lại\nXóa lọc"
+      },
+      {
+        "label": "☷Phân công",
+        "url": "/index.php?trang=le-tan-lich-dat&tab=assignments",
+        "status": 200,
+        "header": 1,
+        "sidebar": 1,
+        "footer": 1,
+        "active": [
+          "☷Phân công"
+        ],
+        "text": "Chưa tải được dữ liệu dịch vụ.\nThử lại\nNhân sự trong ca\n—\n/ — nhân viên\nTiến độ Grooming\n—\n/ — công việc\nTiến độ dọn phòng\n—\n/ — công việc\nHôm nay\n‹\n›\n22/12/2026\nTất cả công việc\nGrooming\nDọn phòng\nNhân viên\n08:00\n09:00\n10:00\n11:00\n12:00\n13:00\n14:00\n15:00\n16:00\n17:00\n18:00\n19:00\n20:00\n\nChưa kết nối nguồn phân công."
+      },
+      {
+        "label": "⌂Phòng lưu trú",
+        "url": "/index.php?trang=le-tan-lich-dat&tab=rooms",
+        "status": 200,
+        "header": 1,
+        "sidebar": 1,
+        "footer": 1,
+        "active": [
+          "⌂Phòng lưu trú"
+        ],
+        "text": "Chưa tải được dữ liệu dịch vụ.\nThử lại\nSẵn sàng\n—/ — phòng\nĐang lưu trú\n—/ — phòng\nCần vệ sinh\n—/ — phòng\nDanh sách phòng\n\nKhông tải được dữ liệu phòng."
+      },
+      {
+        "label": "▤Thanh toán",
+        "url": "/index.php?trang=le-tan-tong-quan",
+        "status": 200,
+        "header": 1,
+        "sidebar": 1,
+        "footer": 1,
+        "active": [
+          "▤Thanh toán"
+        ],
+        "text": "Sản phẩm\nLịch hẹn\nTất cả\nSản phẩm\tTồn kho\tĐơn giá\tThao tác\nKhông có sản phẩm.\n\nTồn kho khả dụng tại chi nhánh hiện tại.\n\nHóa đơn\nKhách vãng lai\n\nChọn sản phẩm hoặc lịch hẹn để lập hóa đơn.\n\nÁp dụng\nCần thanh toán\n0 đ\nPhương thức thanh toán\nTiền mặt\nChuyển khoản\nThanh toán\n\nChưa thể thanh toán. Vui lòng liên hệ quản lý để kết nối nguồn thanh toán."
+      },
+      {
+        "label": "＋Bán hàng tại quầy",
+        "url": "/index.php?trang=le-tan-pos",
+        "status": 200,
+        "header": 1,
+        "sidebar": 1,
+        "footer": 1,
+        "active": [
+          "＋Bán hàng tại quầy"
+        ],
+        "text": "Sản phẩm\nLịch hẹn\nTất cả\nSản phẩm\tTồn kho\tĐơn giá\tThao tác\nKhông có sản phẩm.\n\nTồn kho khả dụng tại chi nhánh hiện tại.\n\nHóa đơn\nKhách vãng lai\n\nChọn sản phẩm hoặc lịch hẹn để lập hóa đơn.\n\nÁp dụng\nCần thanh toán\n0 đ\nPhương thức thanh toán\nTiền mặt\nChuyển khoản\nThanh toán\n\nChưa thể thanh toán. Vui lòng liên hệ quản lý để kết nối nguồn thanh toán."
+      },
+      {
+        "label": "▧Đơn hàng",
+        "url": "/index.php?trang=le-tan-don-hang",
+        "status": 200,
+        "header": 1,
+        "sidebar": 1,
+        "footer": 1,
+        "active": [
+          "▧Đơn hàng"
+        ],
+        "text": "Trạng thái\nTất cả\nChờ Thanh Toán\nChờ Xử Lý\nĐang Chuẩn Bị\nĐang Giao\nHoàn Thành\nĐã Hủy\nNhóm đơn\nTất cả\nĐang xử lý\nTìm\nMã đơn\tNgười nhận\tNgày tạo\tTrạng thái\tTổng tiền\tThao tác\n\nChưa có đơn phù hợp.\n\nKhông có công việc trong nhóm này."
+      },
+      {
+        "label": "♧Khách hàng & thú cưng",
+        "url": "/index.php?trang=van-hanh-khach-hang",
+        "status": 200,
+        "header": 1,
+        "sidebar": 1,
+        "footer": 1,
+        "active": [],
+        "text": "Phạm vi: Chi nhánh CN01.\n\nSố điện thoại khách hàng\nTra cứu toàn hệ thống\n\nTìm trong danh sách\nTìm Thêm mới\nMã\tHọ tên\tThú từng đến chi nhánh\tThao tác\nKhông có mục phù hợp.\n0 mục · Trang 1/1 Trang trước Trang sau"
+      }
+    ],
+    "checks": [
+      {
+        "name": "guest-bootstrap",
+        "status": 401
+      },
+      {
+        "name": "missing-csrf",
+        "status": 403
+      },
+      {
+        "name": "incorrect-password",
+        "status": 401
+      },
+      {
+        "name": "responsive",
+        "width": 1440,
+        "overflow": false
+      },
+      {
+        "name": "responsive",
+        "width": 390,
+        "overflow": false
+      },
+      {
+        "name": "refresh",
+        "passed": true
+      },
+      {
+        "name": "wrong-role",
+        "status": 403
+      },
+      {
+        "name": "logout",
+        "status": 401
+      }
+    ],
+    "correctWorktree": true,
+    "login": {
+      "status": 200
+    },
+    "me": {
+      "role": "VT02",
+      "branch": "CN01"
+    },
+    "status": "PARTIAL"
+  }
+]
