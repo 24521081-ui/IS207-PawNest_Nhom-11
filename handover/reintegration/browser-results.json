@@ -1,0 +1,1347 @@
+[
+  {
+    "role": "VT02",
+    "email": "lt01@pawnest.test",
+    "login": true,
+    "refresh": true,
+    "logout": true,
+    "logoutProtected": true,
+    "links": 9,
+    "duplicateLinks": 0,
+    "navigations": [
+      {
+        "label": "⌂Tổng quan",
+        "route": "/index.php?trang=le-tan-tong-quan&tab=overview",
+        "shells": 1,
+        "text": "Công việc trong ngày\nChờ tiếp nhận\n3thú cưng\nChờ bàn giao\n4thú cưng\nThực thu dịch vụ hôm nay\n0\n₫\nĐang phục vụ\n3\nthú cưng\n\n2 lịch đang thực hiện\n\nPhòng lưu trú\n\n15 sẵn sàng · 2 đang lưu trú · 1 cần vệ sinh\n\nXem phòng lưu "
+      },
+      {
+        "label": "▦Lịch hẹn",
+        "route": "/index.php?trang=le-tan-lich-dat",
+        "shells": 1,
+        "text": "Hôm nay\n‹\n›\n20/12–26/12/2026\nBộ lọc\nTuần\nNgày\nDanh sách\nCN\n20\nT2\n21\nT3\n22\nT4\n23\nT5\n24\nT6\n25\nT7\n26\n06:00\n07:00\n08:00\n09:00\n10:00\n11:00\n12:00\n13:00\n14:00\n15:00\n16:00\n17:00\n18:00\n2 lịch hẹn\n0/2\n1 lịch hẹn\n1/1\n1 lịch hẹn\n1/1"
+      },
+      {
+        "label": "✦Dịch vụ",
+        "route": "/index.php?trang=le-tan-lich-dat&tab=services&status=%C4%90ang%20Th%E1%BB%B1c%20Hi%E1%BB%87n",
+        "shells": 1,
+        "text": "Nhóm lịch\nTất cả\nChờ xác nhận\nĐón hôm nay\nCần phân công\nĐã phân công\nĐã tiếp nhận\nTrả hôm nay\nLoại dịch vụ\nTất cả\nGrooming\nLưu trú\nKết hợp\nTrạng thái\nTất cả\nChờ duyệt\nĐã xác nhận\nĐã tiếp nhận\nĐã bàn giao\nĐã hủy\nTừ chối\nL"
+      },
+      {
+        "label": "☷Phân công",
+        "route": "/index.php?trang=le-tan-lich-dat&tab=assignments",
+        "shells": 1,
+        "text": "Nhân sự trong ca\n—\n/ 4 nhân viên\nTiến độ Grooming\n0\n/ 1 công việc\nTiến độ dọn phòng\n—\n/ — công việc\nHôm nay\n‹\n›\n22/12/2026\nTất cả công việc\nGrooming\nDọn phòng\nNhân viên\n08:00\n09:00\n10:00\n11:00\n12:00\n13:00\n14:00\n15:00\n16:"
+      },
+      {
+        "label": "⌂Phòng lưu trú",
+        "route": "/index.php?trang=le-tan-lich-dat&tab=rooms",
+        "shells": 1,
+        "text": "Sẵn sàng\n15/ 18 phòng\nĐang lưu trú\n2/ 18 phòng\nCần vệ sinh\n1/ 18 phòng\nDanh sách phòng\nCozy · 10 phòng\nChưa có ảnh loại phòng\nA001\nSẵn sàng\n09:00 · 28/12\nA002\nSẵn sàng\n09:00 · 28/12\nCozy 10\nSẵn sàng\nCozy 3\nSẵn sàng\n09:00"
+      },
+      {
+        "label": "▤Thanh toán",
+        "route": "/index.php?trang=le-tan-tong-quan",
+        "shells": 1,
+        "text": "Sản phẩm\nLịch hẹn\nTất cả\nSản phẩm\tTồn kho\tĐơn giá\tThao tác\nChưa kết nối nguồn sản phẩm và tồn kho.\n\nTồn kho khả dụng tại chi nhánh hiện tại.\n\nHóa đơn\nKhách vãng lai\n\nChọn sản phẩm hoặc lịch hẹn để lập hóa đơn.\n\nÁp dụng\nC"
+      },
+      {
+        "label": "＋Bán hàng tại quầy",
+        "route": "/index.php?trang=le-tan-pos",
+        "shells": 1,
+        "text": "Sản phẩm\nLịch hẹn\nTất cả\nSản phẩm\tTồn kho\tĐơn giá\tThao tác\nChưa kết nối nguồn sản phẩm và tồn kho.\n\nTồn kho khả dụng tại chi nhánh hiện tại.\n\nHóa đơn\nKhách vãng lai\n\nChọn sản phẩm hoặc lịch hẹn để lập hóa đơn.\n\nÁp dụng\nC"
+      },
+      {
+        "label": "▧Đơn hàng",
+        "route": "/index.php?trang=le-tan-don-hang",
+        "shells": 1,
+        "text": "Trạng thái\nTất cả\nChờ Thanh Toán\nChờ Xử Lý\nĐang Chuẩn Bị\nĐang Giao\nHoàn Thành\nĐã Hủy\nNhóm đơn\nTất cả\nĐang xử lý\nTìm\nMã đơn\tNgười nhận\tNgày tạo\tTrạng thái\tTổng tiền\tThao tác\nDH01\tMinh Anh\t08:3321/12/2026\tChờ Thanh Toán\t18"
+      },
+      {
+        "label": "♧Khách hàng & thú cưng",
+        "route": "/index.php?trang=van-hanh-khach-hang",
+        "shells": 1,
+        "text": "Phạm vi: Chi nhánh CN01.\n\nSố điện thoại khách hàng\nTra cứu toàn hệ thống\n\nTìm trong danh sách\nTìm Thêm mới\nMã\tHọ tên\tThú từng đến chi nhánh\tThao tác\nKH05\tBảo Ngọc\tNâu\tChi tiết\nKH…000001\tBooking demo A\tCún 1\tChi tiết\nKH…0"
+      }
+    ],
+    "responsive": [
+      {
+        "width": 1366,
+        "overflow": false
+      },
+      {
+        "width": 800,
+        "overflow": false
+      },
+      {
+        "width": 390,
+        "overflow": false
+      }
+    ],
+    "errors": [],
+    "failed": [],
+    "apis": [
+      {
+        "url": "/api/xac-thuc.php?action=dang-nhap",
+        "status": 200
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=danh-sach&page=1&page_size=100&ngay=dich-vu",
+        "status": 200
+      },
+      {
+        "url": "/api/phong.php?action=danh-sach",
+        "status": 200
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=phong",
+        "status": 200
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=tong-quan",
+        "status": 200
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=chi-tiet&id=DL02",
+        "status": 200
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=chi-tiet&id=DLdeca00000000000005",
+        "status": 200
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=danh-sach&page=1&page_size=100&ngay=dich-vu",
+        "status": 200
+      },
+      {
+        "url": "/api/phong.php?action=danh-sach",
+        "status": 200
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=phong",
+        "status": 200
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=tong-quan",
+        "status": 200
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=danh-sach&page=1&page_size=1&ngay=giao-dich&tu_ngay=2026-12-22&den_ngay=2026-12-22",
+        "status": 200
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=chi-tiet&id=DL02",
+        "status": 200
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=chi-tiet&id=DLdeca00000000000005",
+        "status": 200
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=danh-sach&page=1&page_size=100&ngay=dich-vu",
+        "status": 200
+      },
+      {
+        "url": "/api/phong.php?action=danh-sach",
+        "status": 200
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=phong",
+        "status": 200
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=tong-quan",
+        "status": 200
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=chi-tiet&id=DL02",
+        "status": 200
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=chi-tiet&id=DLdeca00000000000005",
+        "status": 200
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=danh-sach&ngay=dich-vu&page=1&page_size=100",
+        "status": 200
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=danh-sach&page=1&page_size=100&ngay=dich-vu",
+        "status": 200
+      },
+      {
+        "url": "/api/phong.php?action=danh-sach",
+        "status": 200
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=phong",
+        "status": 200
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=tong-quan",
+        "status": 200
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=chi-tiet&id=DL39ca19fd748bcc9ecf",
+        "status": 200
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=chi-tiet&id=DLdeca00000000000014",
+        "status": 200
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=chi-tiet&id=DLbf0000000000000320",
+        "status": 200
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=chi-tiet&id=DL04",
+        "status": 200
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=chi-tiet&id=DL02",
+        "status": 200
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=chi-tiet&id=DL01",
+        "status": 200
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=chi-tiet&id=DLdeca00000000000001",
+        "status": 200
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=chi-tiet&id=DLdeca00000000000008",
+        "status": 200
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=chi-tiet&id=DLdeca00000000000005",
+        "status": 200
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=chi-tiet&id=DLdeca00000000000015",
+        "status": 200
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=chi-tiet&id=DLdeca00000000000021",
+        "status": 200
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=chi-tiet&id=DL05",
+        "status": 200
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=chi-tiet&id=DLdeca00000000000017",
+        "status": 200
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=danh-sach&page=1&page_size=100&ngay=dich-vu",
+        "status": 200
+      },
+      {
+        "url": "/api/phong.php?action=danh-sach",
+        "status": 200
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=phong",
+        "status": 200
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=tong-quan",
+        "status": 200
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=chi-tiet&id=DL02",
+        "status": 200
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=chi-tiet&id=DLdeca00000000000005",
+        "status": 200
+      },
+      {
+        "url": "/api/don-hang.php?action=danh-sach-van-hanh&q=&trang_thai=&nhom=&page=1",
+        "status": 200
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=danh-sach&page=1&page_size=100&ngay=dich-vu",
+        "status": 200
+      },
+      {
+        "url": "/api/phong.php?action=danh-sach",
+        "status": 200
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=phong",
+        "status": 200
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=tong-quan",
+        "status": 200
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=chi-tiet&id=DL02",
+        "status": 200
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=chi-tiet&id=DLdeca00000000000005",
+        "status": 200
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=danh-sach&page=1&page_size=100&ngay=dich-vu",
+        "status": 200
+      },
+      {
+        "url": "/api/phong.php?action=danh-sach",
+        "status": 200
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=phong",
+        "status": 200
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=tong-quan",
+        "status": 200
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=chi-tiet&id=DL02",
+        "status": 200
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=chi-tiet&id=DLdeca00000000000005",
+        "status": 200
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=danh-sach&page=1&page_size=100&ngay=dich-vu",
+        "status": 200
+      },
+      {
+        "url": "/api/phong.php?action=danh-sach",
+        "status": 200
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=phong",
+        "status": 200
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=tong-quan",
+        "status": 200
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=chi-tiet&id=DL02",
+        "status": 200
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=chi-tiet&id=DLdeca00000000000005",
+        "status": 200
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=danh-sach&page=1&page_size=100&ngay=dich-vu",
+        "status": 200
+      },
+      {
+        "url": "/api/phong.php?action=danh-sach",
+        "status": 200
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=phong",
+        "status": 200
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=tong-quan",
+        "status": 200
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=danh-sach&page=1&page_size=100&ngay=dich-vu",
+        "status": 200
+      },
+      {
+        "url": "/api/phong.php?action=danh-sach",
+        "status": 200
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=phong",
+        "status": 200
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=tong-quan",
+        "status": 200
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=chi-tiet&id=DL02",
+        "status": 200
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=chi-tiet&id=DLdeca00000000000005",
+        "status": 200
+      },
+      {
+        "url": "/api/xac-thuc.php?action=dang-xuat",
+        "status": 200
+      }
+    ]
+  },
+  {
+    "role": "VT03",
+    "email": "cs01@pawnest.test",
+    "login": true,
+    "refresh": true,
+    "logout": true,
+    "logoutProtected": true,
+    "links": 6,
+    "duplicateLinks": 0,
+    "navigations": [
+      {
+        "label": "▦Lịch được phân công",
+        "route": "/index.php?trang=care-assignments",
+        "shells": 1,
+        "text": " Trạng thái công việc\nTất cả\nHôm nay\nSắp tới\nĐang làm\nĐã xong\nQuá hạn\n Loại dịch vụ\nTất cả\nGrooming\nLưu trú\n TìmXóa lọc\nThú cưng\tDịch vụ / phòng\tBắt đầu\tKết thúc\tTiến độ\tThao tác\nBơ\tCắt tỉa lông\t09:0022/12/2026\t10:3022/1"
+      },
+      {
+        "label": "✦Dịch vụ đang thực hiện",
+        "route": "/index.php?trang=care-services",
+        "shells": 1,
+        "text": " Trạng thái công việc\nTất cả\nHôm nay\nSắp tới\nĐang làm\nĐã xong\nQuá hạn\n Loại dịch vụ\nTất cả\nGrooming\nLưu trú\n TìmXóa lọc\nThú cưng\tDịch vụ / phòng\tBắt đầu\tKết thúc\tTiến độ\tThao tác\nBơ\tCắt tỉa lông\t09:0022/12/2026\t10:3022/1"
+      },
+      {
+        "label": "♧Hồ sơ thú cưng",
+        "route": "/index.php?trang=care-pets",
+        "shells": 1,
+        "text": " Trạng thái công việc\nTất cả\nHôm nay\nSắp tới\nĐang làm\nĐã xong\nQuá hạn\n Loại dịch vụ\nTất cả\nGrooming\nLưu trú\n TìmXóa lọc\nThú cưng\tDịch vụ / phòng\tBắt đầu\tKết thúc\tTiến độ\tThao tác\nBơ\tCắt tỉa lông\t09:0022/12/2026\t10:3022/1"
+      },
+      {
+        "label": "▤Nhật ký lưu trú",
+        "route": "/index.php?trang=care-stays",
+        "shells": 1,
+        "text": " Trạng thái công việc\nTất cả\nHôm nay\nSắp tới\nĐang làm\nĐã xong\nQuá hạn\n Loại dịch vụ\nTất cả\nGrooming\nLưu trú\n TìmXóa lọc\nThú cưng\tDịch vụ / phòng\tBắt đầu\tKết thúc\tTiến độ\tThao tác\nMèo 12, Mèo 13\tB002\t06:3621/12/2026\t06:36"
+      },
+      {
+        "label": "◌Vệ sinh phòng",
+        "route": "/index.php?trang=care-rooms",
+        "shells": 1,
+        "text": "Tất cả loại phòng\nTìm\n\nKhông có phòng được giao cần vệ sinh."
+      },
+      {
+        "label": "◎Hồ sơ cá nhân",
+        "route": "/index.php?trang=care-profile",
+        "shells": 1,
+        "text": "Họ tên\nChăm sóc Thảo Điền\nEmail\ncs01@pawnest.test\nĐiện thoại\n—\nVai trò\nNhân viên chăm sóc\nMã nhân viên\nNV003\nChi nhánh\nPawNest Thảo Điền\nChỉnh sửa hồ sơ Đổi mật khẩu"
+      }
+    ],
+    "responsive": [
+      {
+        "width": 1366,
+        "overflow": false
+      },
+      {
+        "width": 800,
+        "overflow": false
+      },
+      {
+        "width": 390,
+        "overflow": false
+      }
+    ],
+    "errors": [],
+    "failed": [],
+    "apis": [
+      {
+        "url": "/api/xac-thuc.php?action=dang-nhap",
+        "status": 200
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=danh-sach&page=1&page_size=100",
+        "status": 200
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=danh-sach&page=1&page_size=100",
+        "status": 200
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=danh-sach&page=1&page_size=100",
+        "status": 200
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=danh-sach&loai=spa&page=1&page_size=100",
+        "status": 200
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=danh-sach&page=1&page_size=100",
+        "status": 200
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=danh-sach&loai=luu-tru&page=1&page_size=100",
+        "status": 200
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=phong",
+        "status": 200
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=danh-sach&page=1&page_size=100",
+        "status": 200
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=danh-sach&page=1&page_size=100",
+        "status": 200
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=danh-sach&page=1&page_size=100",
+        "status": 200
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=danh-sach&page=1&page_size=100",
+        "status": 200
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=danh-sach&page=1&page_size=100",
+        "status": 200
+      },
+      {
+        "url": "/api/xac-thuc.php?action=dang-xuat",
+        "status": 200
+      }
+    ]
+  },
+  {
+    "role": "VT04",
+    "email": "k01@pawnest.test",
+    "login": true,
+    "refresh": true,
+    "logout": true,
+    "logoutProtected": true,
+    "links": 8,
+    "duplicateLinks": 0,
+    "navigations": [
+      {
+        "label": "⌂Tổng quan",
+        "route": "/index.php?trang=warehouse-dashboard",
+        "shells": 1,
+        "text": "Lập, sửa và xử lý chứng từNghiệp vụ kho\n\nDữ liệu kho từ API thật. Đơn vị tính, nhà cung cấp theo SKU chưa được API cung cấp; dùng nút nghiệp vụ để lập, sửa và xử lý chứng từ trên backend.\n\nTình hình kho\nXem tồn kho ›\n44\n"
+      },
+      {
+        "label": "▤Tồn kho chi nhánh",
+        "route": "/index.php?trang=warehouse-inventory",
+        "shells": 1,
+        "text": "Lập, sửa và xử lý chứng từNghiệp vụ kho\n\nDữ liệu kho từ API thật. Đơn vị tính, nhà cung cấp theo SKU chưa được API cung cấp; dùng nút nghiệp vụ để lập, sửa và xử lý chứng từ trên backend.\n\n⌕\nBộ lọc\n＋ Lập phiếu nhập\nTất c"
+      },
+      {
+        "label": "＋Phiếu nhập kho",
+        "route": "/index.php?trang=warehouse-inbound",
+        "shells": 1,
+        "text": "Lập, sửa và xử lý chứng từNghiệp vụ kho\n\nDữ liệu kho từ API thật. Đơn vị tính, nhà cung cấp theo SKU chưa được API cung cấp; dùng nút nghiệp vụ để lập, sửa và xử lý chứng từ trên backend.\n\nBộ lọc\n＋ Lập phiếu nhập\nTất cả\n"
+      },
+      {
+        "label": "−Phiếu xuất kho",
+        "route": "/index.php?trang=warehouse-outbound",
+        "shells": 1,
+        "text": "Tồn khoNhập khoKiểm kêHao hụtChuẩn bị và bàn giaoBiến động\nChuẩn bị và bàn giao\nChi nhánh\nPawNest Thảo Điền\nTìm tên hoặc mã\nTải dữ liệu\n\nMÃ\tCHI NHÁNH\tNGÀY LẬP\tTRẠNG THÁI\tTHAO TÁC\nDH10db4158af9665ecd2\tCN01\t2026-12-21 16:0"
+      },
+      {
+        "label": "☷Kiểm kê",
+        "route": "/index.php?trang=warehouse-stocktake",
+        "shells": 1,
+        "text": "Lập, sửa và xử lý chứng từNghiệp vụ kho\n\nDữ liệu kho từ API thật. Đơn vị tính, nhà cung cấp theo SKU chưa được API cung cấp; dùng nút nghiệp vụ để lập, sửa và xử lý chứng từ trên backend.\n\nBộ lọc\n＋ Lập phiếu kiểm kê\nTất "
+      },
+      {
+        "label": "↕Biến động kho",
+        "route": "/index.php?trang=warehouse-movements",
+        "shells": 1,
+        "text": "⌕\nHôm nay ▾\nNghiệp vụ ▾\n\nChưa kết nối dữ liệu biến động kho. Không thể xác định lịch sử và số lượng tồn sau.\n\nThời gian ↓\tSản phẩm\tNghiệp vụ\tBiến động\tTồn thực tế sau\tChứng từ\t\nChi tiết\nChưa có dữ liệu phân trang"
+      },
+      {
+        "label": "▧Xử lý đơn",
+        "route": "/index.php?trang=warehouse-orders",
+        "shells": 1,
+        "text": "Tồn khoNhập khoKiểm kêHao hụtChuẩn bị và bàn giaoBiến động\nChuẩn bị và bàn giao\nChi nhánh\nPawNest Thảo Điền\nTìm tên hoặc mã\nTải dữ liệu\n\nMÃ\tCHI NHÁNH\tNGÀY LẬP\tTRẠNG THÁI\tTHAO TÁC\nDH10db4158af9665ecd2\tCN01\t2026-12-21 16:0"
+      },
+      {
+        "label": "◎Hồ sơ cá nhân",
+        "route": "/index.php?trang=warehouse-profile",
+        "shells": 1,
+        "text": "Họ tên\nKho Thảo Điền\nEmail\nk01@pawnest.test\nĐiện thoại\n—\nVai trò\nNhân viên kho\nMã nhân viên\nNV004\nChi nhánh\nPawNest Thảo Điền\nChỉnh sửa hồ sơ Đổi mật khẩu"
+      }
+    ],
+    "responsive": [
+      {
+        "width": 1366,
+        "overflow": false
+      },
+      {
+        "width": 800,
+        "overflow": false
+      },
+      {
+        "width": 390,
+        "overflow": false
+      }
+    ],
+    "errors": [],
+    "failed": [
+      {
+        "url": "/api/kho.php?phan_he=ton-kho&action=danh-sach&page=3",
+        "status": 401
+      }
+    ],
+    "apis": [
+      {
+        "url": "/api/xac-thuc.php?action=dang-nhap",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=ton-kho&action=danh-sach&page=1",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=nhap-kho&action=danh-sach&page=1",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=kiem-ke&action=danh-sach&page=1",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=bien-dong&action=danh-sach",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=ton-kho&action=danh-sach&page=2",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=ton-kho&action=danh-sach&page=3",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=nhap-kho&action=chi-tiet&id=PNdemomxx1mfqr",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=nhap-kho&action=chi-tiet&id=PN05",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=nhap-kho&action=chi-tiet&id=PN01",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=ton-kho&action=danh-sach&page=1",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=nhap-kho&action=danh-sach&page=1",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=kiem-ke&action=danh-sach&page=1",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=bien-dong&action=danh-sach",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=ton-kho&action=danh-sach&page=2",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=ton-kho&action=danh-sach&page=3",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=nhap-kho&action=chi-tiet&id=PNdemomxx1mfqr",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=nhap-kho&action=chi-tiet&id=PN05",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=nhap-kho&action=chi-tiet&id=PN01",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=ton-kho&action=danh-sach&page=1",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=nhap-kho&action=danh-sach&page=1",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=kiem-ke&action=danh-sach&page=1",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=bien-dong&action=danh-sach",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=ton-kho&action=danh-sach&page=2",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=ton-kho&action=danh-sach&page=3",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=nhap-kho&action=chi-tiet&id=PNdemomxx1mfqr",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=nhap-kho&action=chi-tiet&id=PN05",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=nhap-kho&action=chi-tiet&id=PN01",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=ton-kho&action=danh-sach&page=1",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=nhap-kho&action=danh-sach&page=1",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=kiem-ke&action=danh-sach&page=1",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=bien-dong&action=danh-sach",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=ton-kho&action=danh-sach&page=2",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=ton-kho&action=danh-sach&page=3",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=nhap-kho&action=chi-tiet&id=PNdemomxx1mfqr",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=nhap-kho&action=chi-tiet&id=PN05",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=nhap-kho&action=chi-tiet&id=PN01",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=ton-kho&action=danh-sach&page=1",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=nhap-kho&action=danh-sach&page=1",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=kiem-ke&action=danh-sach&page=1",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=bien-dong&action=danh-sach",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=ton-kho&action=danh-sach&page=2",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=ton-kho&action=danh-sach&page=3",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=nhap-kho&action=chi-tiet&id=PNdemomxx1mfqr",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=nhap-kho&action=chi-tiet&id=PN05",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=nhap-kho&action=chi-tiet&id=PN01",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=ton-kho&action=kha-nang",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=xuat-hang&action=danh-sach&ma_cn=CN01&page=1",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=ton-kho&action=danh-sach&page=1",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=nhap-kho&action=danh-sach&page=1",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=kiem-ke&action=danh-sach&page=1",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=bien-dong&action=danh-sach",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=ton-kho&action=danh-sach&page=2",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=ton-kho&action=danh-sach&page=3",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=nhap-kho&action=chi-tiet&id=PNdemomxx1mfqr",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=nhap-kho&action=chi-tiet&id=PN05",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=nhap-kho&action=chi-tiet&id=PN01",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=ton-kho&action=kha-nang",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=xuat-hang&action=danh-sach&ma_cn=CN01&page=1",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=ton-kho&action=danh-sach&page=1",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=nhap-kho&action=danh-sach&page=1",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=kiem-ke&action=danh-sach&page=1",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=bien-dong&action=danh-sach",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=ton-kho&action=danh-sach&page=2",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=ton-kho&action=danh-sach&page=3",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=nhap-kho&action=chi-tiet&id=PNdemomxx1mfqr",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=nhap-kho&action=chi-tiet&id=PN05",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=nhap-kho&action=chi-tiet&id=PN01",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=ton-kho&action=danh-sach&page=1",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=nhap-kho&action=danh-sach&page=1",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=kiem-ke&action=danh-sach&page=1",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=bien-dong&action=danh-sach",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=ton-kho&action=danh-sach&page=2",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=ton-kho&action=danh-sach&page=3",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=nhap-kho&action=chi-tiet&id=PNdemomxx1mfqr",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=nhap-kho&action=chi-tiet&id=PN05",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=nhap-kho&action=chi-tiet&id=PN01",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=ton-kho&action=danh-sach&page=1",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=nhap-kho&action=danh-sach&page=1",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=kiem-ke&action=danh-sach&page=1",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=bien-dong&action=danh-sach",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=ton-kho&action=danh-sach&page=2",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=ton-kho&action=danh-sach&page=3",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=nhap-kho&action=chi-tiet&id=PNdemomxx1mfqr",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=nhap-kho&action=chi-tiet&id=PN05",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=nhap-kho&action=chi-tiet&id=PN01",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=ton-kho&action=danh-sach&page=1",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=nhap-kho&action=danh-sach&page=1",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=kiem-ke&action=danh-sach&page=1",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=bien-dong&action=danh-sach",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=ton-kho&action=danh-sach&page=2",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=ton-kho&action=danh-sach&page=1",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=nhap-kho&action=danh-sach&page=1",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=kiem-ke&action=danh-sach&page=1",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=bien-dong&action=danh-sach",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=ton-kho&action=danh-sach&page=2",
+        "status": 200
+      },
+      {
+        "url": "/api/xac-thuc.php?action=dang-xuat",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=ton-kho&action=danh-sach&page=3",
+        "status": 401
+      }
+    ]
+  },
+  {
+    "role": "VT05",
+    "email": "ql01@pawnest.test",
+    "login": true,
+    "refresh": true,
+    "logout": true,
+    "logoutProtected": true,
+    "links": 16,
+    "duplicateLinks": 0,
+    "navigations": [
+      {
+        "label": "⌂Tổng quan",
+        "route": "/index.php?trang=branch-dashboard",
+        "shells": 1,
+        "text": "Báo cáo và nghiệp vụ hiện có\nKết quả kinh doanh\nKỳ báo cáo\nHôm nay\n7 ngày gần nhất\nTháng này\nTháng trước\n\n01/12/2026 – 22/12/2026 · Báo cáo ngày theo contract hiện có; chưa đối chiếu MTD cùng giờ.\n\nDoanh thu\n—\nChưa có dữ"
+      },
+      {
+        "label": "♙Nhân viên",
+        "route": "/index.php?trang=van-hanh-nhan-vien",
+        "shells": 1,
+        "text": "Phạm vi: PawNest Thảo Điền.\n\nTìm trong danh sách\nVai trò \nTất cả\nNhân viên chăm sóc\nNhân viên kho\nNhân viên lễ tân\nChi nhánh \nTất cả\nPawNest Thảo Điền\nTài khoản \nTất cả\nHoạt Động\nCông việc \nTất cả\nĐang Làm Việc\nThêm mới\n"
+      },
+      {
+        "label": "◎Tài khoản nhân viên",
+        "route": "/index.php?trang=van-hanh-nhan-vien",
+        "shells": 1,
+        "text": "Phạm vi: PawNest Thảo Điền.\n\nTìm trong danh sách\nVai trò \nTất cả\nNhân viên chăm sóc\nNhân viên kho\nNhân viên lễ tân\nChi nhánh \nTất cả\nPawNest Thảo Điền\nTài khoản \nTất cả\nHoạt Động\nCông việc \nTất cả\nĐang Làm Việc\nThêm mới\n"
+      },
+      {
+        "label": "▦Lịch hẹn",
+        "route": "/index.php?trang=branch-bookings",
+        "shells": 1,
+        "text": "Tổng quan lịch hẹn\nHôm nay, 22/12\n⌄\nLịch hẹn\n—\nLượt thú cưng\n—\nHoàn thành\n—/—\nCần xử lý\n—\nDanh sách lịch hẹn\nBộ lọc\nTất cả —\nGrooming —\nLưu trú —\nKết hợp —\nMã lịch ↕\tKhách hàng\tThú cưng\tDịch vụ\tTiếp nhận\tTrạng thái\tCảnh "
+      },
+      {
+        "label": "✦Dịch vụ",
+        "route": "/index.php?trang=branch-dashboard&view=services",
+        "shells": 1,
+        "text": "Tổng quan dịch vụ\nKỳ thống kê\nHôm nay\nTuần này\nTháng này\nTháng trước\nDịch vụ đang cung cấp\n—/ — dịch vụ\nLượt sử dụng\n—lượt\n\n— Chưa có kỳ đối chiếu\n\nCơ cấu sử dụng\nChưa xác nhận đơn vị thống kê chung.\nGrooming\n—\n—\nLưu trú"
+      },
+      {
+        "label": "≡Định mức vật tư",
+        "route": "/index.php?trang=branch-dashboard&view=materials",
+        "shells": 1,
+        "text": "Dữ liệu mẫu\nDanh sách dịch vụĐịnh mức vật tư\nĐịnh mức theo dịch vụ\n\nChưa có định mức vật tư."
+      },
+      {
+        "label": "▦Phòng lưu trú",
+        "route": "/index.php?trang=branch-rooms",
+        "shells": 1,
+        "text": "Tổng số phòng\n—phòng\nĐang sử dụng\n—/ — phòng\nSẵn sàng\n—/ — phòng\nKhông khả dụng\n—/ — phòng\nDanh sách phòng\n\nChưa kết nối dữ liệu phòng.\n\n—/— phòng\nĐang sử dụng\nSẵn sàng\nĐang vệ sinh\nBảo trì\nNgừng hoạt động"
+      },
+      {
+        "label": "◈Hàng hóa",
+        "route": "/index.php?trang=branch-dashboard&view=products",
+        "shells": 1,
+        "text": "Đơn hàng\nTồn kho\nPhiếu kho —\nTổng quan đơn hàng\nHôm nay\nTuần này\nTháng này\nTổng đơn hàng\n—\nđơn\nĐang xử lý\n—\nđơn\nHoàn thành\n—\n/ —\nĐã hủy\n—\nđơn\nDanh sách đơn hàng\nMã đơn\tKhách hàng\tKênh bán\tTổng tiền\tTrạng thái\n\nChưa kết n"
+      },
+      {
+        "label": "▤Kho hàng",
+        "route": "/index.php?trang=branch-kho&view=inventory",
+        "shells": 1,
+        "text": "Tồn khoNhập khoKiểm kêHao hụtChuẩn bị và bàn giaoBiến độngPOS\nTồn kho\nChi nhánh\nPawNest Thảo Điền\nTìm tên hoặc mã\nDanh mục\nTất cả\nĐồ chơi\nPhụ kiện\nSnack\nThức ăn\nVật tư chăm sóc\nVệ sinh\nTình trạng tồn\nTất cả\nCòn hàng\nHết "
+      },
+      {
+        "label": "✓Phê duyệt phiếu kho",
+        "route": "/index.php?trang=branch-approvals",
+        "shells": 1,
+        "text": "Đơn hàng\nTồn kho\nPhiếu kho —\nTổng quan phiếu kho\nHôm nay\nTuần này\nTháng này\nTổng phiếu\n—\nphiếu\nChờ duyệt\n—\nphiếu\nĐã duyệt\n—\n/ —\nTừ chối\n—\nphiếu\nDanh sách phiếu kho\nMã phiếu\tLoại phiếu\tNgười lập\tNgày lập\tMặt hàng\tTrạng th"
+      },
+      {
+        "label": "♡Quyên góp",
+        "route": "/index.php?trang=branch-dashboard&view=donations",
+        "shells": 1,
+        "text": "Dữ liệu mẫu\nTìm kiếm\nMã\tTên\tĐơn vị nhận\tNgày\tSố tiền\tTrạng thái\tChi tiết\nQG-016\tChung tay cứu trợ thú cưng\tMái ấm PawNest\t01/12/2026\t4.500.000 ₫\tĐang diễn ra\tXem"
+      },
+      {
+        "label": "⌁Báo cáo thống kê",
+        "route": "/index.php?trang=branch-reports",
+        "shells": 1,
+        "text": "Kết quả kinh doanh\nDịch vụ & lưu trú\nHàng hóa\nKhách hàng\nKết quả kinh doanh\nTháng này\nTháng trước\nQuý này\nNăm nay\nXuất báo cáo\nDoanh thu\n—\ntr\n\n— Chưa có kỳ đối chiếu\n\nGiá vốn\n—\ntr\n\n— Chưa có kỳ đối chiếu\n\nLợi nhuận gộp\n—"
+      },
+      {
+        "label": "⌂Thông tin chi nhánh",
+        "route": "/index.php?trang=branch-info",
+        "shells": 0,
+        "text": "Đến nội dung chính\nPawNest\nCho chó\nCho mèo\nDịch vụ\nQuyên góp\nChi nhánh\n0\nKhu nhân viên\nKhông tìm thấy trang\nKhông tìm thấy trang hoặc dữ liệu bạn yêu cầu.\nVề trang chủ\nPawNest\n\nChăm sóc, lưu trú và đồ dùng cho chó mèo.\n\n"
+      },
+      {
+        "label": "▧Đơn hàng",
+        "route": "/index.php?trang=quan-ly-don-mua",
+        "shells": 1,
+        "text": "Đơn hàng sản phẩm\nMã đơn\nTrạng thái\nTất cả\nChờ Thanh Toán\nChờ Xử Lý\nĐang Chuẩn Bị\nĐang Giao\nHoàn Thành\nĐã Hủy\nLọc dữ liệu\nMÃ ĐƠN\tNGƯỜI NHẬN\tTRẠNG THÁI\tTỔNG TIỀN\nDH10db4158af9665ecd2\tMinh Anh\tHoàn Thành\t105.000 ₫\nDH06\tQua"
+      },
+      {
+        "label": "♧Khách hàng & thú cưng",
+        "route": "/index.php?trang=van-hanh-khach-hang",
+        "shells": 1,
+        "text": "Phạm vi: Chi nhánh CN01.\n\nSố điện thoại khách hàng\nTra cứu toàn hệ thống\n\nTìm trong danh sách\nTài khoản \nTất cả\nHoạt Động\nKhóa\nLiên kết \nTất cả\nĐã liên kết\nTại quầy\nTìm Thêm mới\nMã\tHọ tên\tEmail\tTài khoản\tLiên kết\tThú từn"
+      },
+      {
+        "label": "◎Hồ sơ cá nhân",
+        "route": "/index.php?trang=branch-profile",
+        "shells": 1,
+        "text": "Không thể tải nội dung. Vui lòng tải lại trang."
+      }
+    ],
+    "responsive": [
+      {
+        "width": 1366,
+        "overflow": false
+      },
+      {
+        "width": 800,
+        "overflow": false
+      },
+      {
+        "width": 390,
+        "overflow": false
+      }
+    ],
+    "errors": [
+      {
+        "url": "http://127.0.0.1:60972/index.php?trang=van-hanh-nhan-vien",
+        "stack": "ReferenceError: pageSize is not defined\n    at renderRows (http://127.0.0.1:60972/js/VanHanh.js:85:89)\n    at http://127.0.0.1:60972/js/VanHanh.js:256:5"
+      },
+      {
+        "url": "http://127.0.0.1:60972/index.php?trang=van-hanh-nhan-vien",
+        "stack": "ReferenceError: pageSize is not defined\n    at renderRows (http://127.0.0.1:60972/js/VanHanh.js:85:89)\n    at http://127.0.0.1:60972/js/VanHanh.js:256:5"
+      }
+    ],
+    "failed": [
+      {
+        "url": "/index.php?trang=branch-info",
+        "status": 404
+      }
+    ],
+    "apis": [
+      {
+        "url": "/api/xac-thuc.php?action=dang-nhap",
+        "status": 200
+      },
+      {
+        "url": "/api/bao-cao.php?action=tong-quan-chi-nhanh&tu_ngay=2026-12-01&den_ngay=2026-12-22",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=ton-kho&action=danh-sach&tinh_trang=ton-thap&page=1",
+        "status": 200
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=phong",
+        "status": 200
+      },
+      {
+        "url": "/api/bao-cao.php?action=tong-quan-chi-nhanh&tu_ngay=2026-12-01&den_ngay=2026-12-22",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=ton-kho&action=danh-sach&tinh_trang=ton-thap&page=1",
+        "status": 200
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=phong",
+        "status": 200
+      },
+      {
+        "url": "/api/bao-cao.php?action=tong-quan-chi-nhanh&tu_ngay=2026-12-01&den_ngay=2026-12-22",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=ton-kho&action=danh-sach&tinh_trang=ton-thap&page=1",
+        "status": 200
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=phong",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=ton-kho&action=kha-nang",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=ton-kho&action=danh-sach&ma_cn=CN01&page=1",
+        "status": 200
+      },
+      {
+        "url": "/api/don-hang.php?action=van-hanh-danh-sach&page=1&q=&status=&nhom=",
+        "status": 200
+      },
+      {
+        "url": "/api/bao-cao.php?action=tong-quan-chi-nhanh&tu_ngay=2026-12-01&den_ngay=2026-12-22",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=ton-kho&action=danh-sach&tinh_trang=ton-thap&page=1",
+        "status": 200
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=phong",
+        "status": 200
+      },
+      {
+        "url": "/api/bao-cao.php?action=tong-quan-chi-nhanh&tu_ngay=2026-12-01&den_ngay=2026-12-22",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=ton-kho&action=danh-sach&tinh_trang=ton-thap&page=1",
+        "status": 200
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=phong",
+        "status": 200
+      },
+      {
+        "url": "/api/bao-cao.php?action=tong-quan-chi-nhanh&tu_ngay=2026-12-01&den_ngay=2026-12-22",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=ton-kho&action=danh-sach&tinh_trang=ton-thap&page=1",
+        "status": 200
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=phong",
+        "status": 200
+      },
+      {
+        "url": "/api/bao-cao.php?action=tong-quan-chi-nhanh&tu_ngay=2026-12-01&den_ngay=2026-12-22",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=ton-kho&action=danh-sach&tinh_trang=ton-thap&page=1",
+        "status": 200
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=phong",
+        "status": 200
+      },
+      {
+        "url": "/api/bao-cao.php?action=tong-quan-chi-nhanh&tu_ngay=2026-12-01&den_ngay=2026-12-22",
+        "status": 200
+      },
+      {
+        "url": "/api/kho.php?phan_he=ton-kho&action=danh-sach&tinh_trang=ton-thap&page=1",
+        "status": 200
+      },
+      {
+        "url": "/api/dich-vu-dat-lich.php?action=phong",
+        "status": 200
+      },
+      {
+        "url": "/api/xac-thuc.php?action=dang-xuat",
+        "status": 200
+      }
+    ]
+  },
+  {
+    "role": "VT06",
+    "email": "admin@pawnest.test",
+    "login": true,
+    "refresh": true,
+    "logout": true,
+    "logoutProtected": true,
+    "links": 10,
+    "duplicateLinks": 0,
+    "navigations": [
+      {
+        "label": "⌂Tổng quan hệ thống",
+        "route": "/index.php?trang=system-dashboard",
+        "shells": 1,
+        "text": "Hiệu quả toàn hệ thống\nChi nhánh\nToàn hệ thống\nKỳ phân tích\nHôm nay\n7 ngày qua\nTháng này\nTháng trước\nQuý này\nNăm nay\n\n22/12/2026–22/12/2026 · So với tháng trước\n\nTổng hợp\nDịch vụ & lưu trú\nHàng hóa\nKhách hàng\nDoanh thu\n—"
+      },
+      {
+        "label": "◈Chi nhánh",
+        "route": "/index.php?trang=system-branches",
+        "shells": 1,
+        "text": "Danh sách chi nhánh\nChi nhánh\tĐịa chỉ\tĐiện thoại\tTrạng thái\tChi tiết\nPawNest Thảo Điền\t101 Đường Demo, An Khánh, TP. Hồ Chí Minh\t—\tHoạt Động\tXem\nPawNest Phú Nhuận\t102 Đường Demo, Phú Nhuận, TP. Hồ Chí Minh\t—\tHoạt Động\tXe"
+      },
+      {
+        "label": "♙Nhân sự",
+        "route": "/index.php?trang=system-employees",
+        "shells": 0,
+        "text": "Đến nội dung chính\nPawNest\nCho chó\nCho mèo\nDịch vụ\nQuyên góp\nChi nhánh\n0\nKhu nhân viên\nKhông tìm thấy trang\nKhông tìm thấy trang hoặc dữ liệu bạn yêu cầu.\nVề trang chủ\nPawNest\n\nChăm sóc, lưu trú và đồ dùng cho chó mèo.\n\n"
+      },
+      {
+        "label": "◈Hàng hóa & cung ứng",
+        "route": "/index.php?trang=van-hanh-san-pham",
+        "shells": 1,
+        "text": "Phạm vi: Toàn hệ thống.\n\nTìm trong danh sách\nDanh mục \nTất cả\nSnack\nPhụ kiện\nĐồ chơi\nVệ sinh\nVật tư chăm sóc\nThức ăn\nLoại \nTất cả\nBán Hàng\nVật Tư\nTrạng thái \nTất cả\nHoạt Động\nThêm mới\nDanh mục sản phẩm\nSKU và giá bán\nMã\t"
+      },
+      {
+        "label": "✦Dịch vụ grooming",
+        "route": "/index.php?trang=system-services",
+        "shells": 1,
+        "text": "Dữ liệu mẫu\nPhạm vi\nToàn hệ thống\nPawNest Thảo Điền\nPawNest Phú Nhuận\nPawNest Quận 7\nKỳ báo cáo\nNgày\nTuần\nTháng\nNăm\nTùy chọn\nNgày tham chiếu\n\n01/12/2026 – 31/12/2026\n\nDoanh số\n33.900.000 ₫\nĐơn hàng\n46\nLịch đặt\n31\nDoanh s"
+      },
+      {
+        "label": "▦Loại phòng",
+        "route": "/index.php?trang=system-room-types",
+        "shells": 1,
+        "text": "Dữ liệu mẫu\nPhạm vi\nToàn hệ thống\nPawNest Thảo Điền\nPawNest Phú Nhuận\nPawNest Quận 7\nKỳ báo cáo\nNgày\nTuần\nTháng\nNăm\nTùy chọn\nNgày tham chiếu\n\n01/12/2026 – 31/12/2026\n\nDoanh số\n33.900.000 ₫\nĐơn hàng\n46\nLịch đặt\n31\nDoanh s"
+      },
+      {
+        "label": "♧Khách hàng & thú cưng",
+        "route": "/index.php?trang=van-hanh-khach-hang",
+        "shells": 1,
+        "text": "Phạm vi: Toàn hệ thống.\n\nSố điện thoại khách hàng\nTra cứu toàn hệ thống\n\nTìm trong danh sách\nTài khoản \nTất cả\nHoạt Động\nKhóa\nLiên kết \nTất cả\nĐã liên kết\nTại quầy\nTìm Thêm mới\nMã\tHọ tên\tEmail\tTài khoản\tLiên kết\tThao tác"
+      },
+      {
+        "label": "↩Trả hàng và hoàn tiền",
+        "route": "/index.php?trang=system-returns",
+        "shells": 1,
+        "text": "Dữ liệu mẫu\nPhạm vi\nToàn hệ thống\nPawNest Thảo Điền\nPawNest Phú Nhuận\nPawNest Quận 7\nKỳ báo cáo\nNgày\nTuần\nTháng\nNăm\nTùy chọn\nNgày tham chiếu\n\n01/12/2026 – 31/12/2026\n\nDoanh số\n33.900.000 ₫\nĐơn hàng\n46\nLịch đặt\n31\nDoanh s"
+      },
+      {
+        "label": "♡Quyên góp",
+        "route": "/index.php?trang=system-donations",
+        "shells": 1,
+        "text": "Dữ liệu mẫu\nPhạm vi\nToàn hệ thống\nPawNest Thảo Điền\nPawNest Phú Nhuận\nPawNest Quận 7\nKỳ báo cáo\nNgày\nTuần\nTháng\nNăm\nTùy chọn\nNgày tham chiếu\n\n01/12/2026 – 31/12/2026\n\nDoanh số\n33.900.000 ₫\nĐơn hàng\n46\nLịch đặt\n31\nDoanh s"
+      },
+      {
+        "label": "◎Hồ sơ cá nhân",
+        "route": "/index.php?trang=system-profile",
+        "shells": 1,
+        "text": "Họ tên\nTổng quản lý Demo\nEmail\nadmin@pawnest.test\nĐiện thoại\n—\nVai trò\nTổng quản lý\nMã nhân viên\nNV001\nChi nhánh\nToàn hệ thống"
+      }
+    ],
+    "responsive": [
+      {
+        "width": 1366,
+        "overflow": false
+      },
+      {
+        "width": 800,
+        "overflow": false
+      },
+      {
+        "width": 390,
+        "overflow": false
+      }
+    ],
+    "errors": [
+      {
+        "url": "http://127.0.0.1:60972/index.php?trang=van-hanh-san-pham",
+        "stack": "ReferenceError: pageSize is not defined\n    at renderRows (http://127.0.0.1:60972/js/VanHanh.js:85:89)\n    at http://127.0.0.1:60972/js/VanHanh.js:256:5"
+      }
+    ],
+    "failed": [
+      {
+        "url": "/index.php?trang=system-employees",
+        "status": 404
+      }
+    ],
+    "apis": [
+      {
+        "url": "/api/xac-thuc.php?action=dang-nhap",
+        "status": 200
+      },
+      {
+        "url": "/api/chi-nhanh.php?action=danh-sach",
+        "status": 200
+      },
+      {
+        "url": "/api/xac-thuc.php?action=dang-xuat",
+        "status": 200
+      }
+    ]
+  }
+]

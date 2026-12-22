@@ -1,0 +1,161 @@
+/* VT02 only. Desktop dimensions scale with the supplied reference image. */
+.staff-body.role-vt02.staff-ops-theme { --ops-bg:#fff; --staff-bg:#fff; --r:clamp(.6px,.06944444vw,1px); --reception-line:#E2E5E8; background:#fff; }
+.role-vt02 .staff-shell:not(.is-collapsed) .staff-sidebar { width:calc(216 * var(--r)); flex-basis:calc(216 * var(--r)); padding:0; }
+.role-vt02 .staff-sidebar { border-right:1px solid var(--reception-line); height:100dvh; overflow-y:auto; box-shadow:none; }
+.role-vt02 .reception-brand { box-sizing:border-box; height:calc(68 * var(--r)); gap:calc(8 * var(--r)); padding:calc(12 * var(--r)) calc(20 * var(--r)); margin:0; border-bottom:1px solid var(--reception-line); }
+.role-vt02 .reception-brand img { flex:none; width:calc(38 * var(--r)); height:calc(38 * var(--r)); object-fit:contain; }
+.role-vt02 .reception-brand strong { font-size:calc(26 * var(--r)); font-weight:700; line-height:1.1; letter-spacing:-.7px; }
+.role-vt02 .reception-brand small { color:#68727D; font-size:calc(12 * var(--r)); line-height:1.4; letter-spacing:0; margin-top:calc(3 * var(--r)); }
+.role-vt02 .staff-nav { gap:0; padding-top:calc(20 * var(--r)); }
+.staff-body.role-vt02 .staff-nav-link { min-height:calc(40 * var(--r)); padding:calc(10 * var(--r)) calc(20 * var(--r)); gap:calc(12 * var(--r)); border-radius:0; font-size:calc(14 * var(--r)); font-weight:400; line-height:1.4; }
+.staff-body.role-vt02 .staff-nav-link.is-active { background:#E5EEF7; box-shadow:inset 2px 0 #27364B; font-weight:500; }
+.staff-body.role-vt02 .staff-nav-icon { background:none; mask:none; height:calc(18 * var(--r)); flex:0 0 calc(18 * var(--r)); }
+.role-vt02 .staff-nav-icon svg { display:block; width:100%; height:100%; }
+.role-vt02 .reception-service-links { display:grid; gap:10px; margin:24px 20px 0; border-top:1px solid var(--reception-line); padding-top:12px; font-size:11px; }
+.role-vt02 .reception-service-links a { color:#526176; }
+.role-vt02 .reception-service-links a:hover { text-decoration:underline; }
+.role-vt02 .reception-identity { padding:calc(14 * var(--r)) 0 calc(12 * var(--r)); margin: auto calc(20 * var(--r)) 0; border-top:1px solid var(--reception-line); }
+.role-vt02 .reception-profile { display:flex; align-items:center; gap:calc(10 * var(--r)); width:100%; padding:0; border:0; background:#fff; color:#27364B; font:inherit; text-align:left; cursor:pointer; }
+.role-vt02 .reception-profile strong { display:block; font-size:calc(13 * var(--r)); font-weight:500; line-height:1.6; }
+.role-vt02 .reception-profile small { display:block; font-size:calc(11 * var(--r)); color:#68727D; line-height:1.5; }
+.staff-body.role-vt02 .reception-profile .staff-avatar { width:calc(32 * var(--r)); height:calc(32 * var(--r)); min-width:calc(32 * var(--r)); font-size:calc(11 * var(--r)); border-radius:50%; background:#27364B; color:#fff; }
+.role-vt02 .reception-logout { margin:10px 0 0; padding:0; border:0; background:#fff; color:#526176; font:inherit; font-size:11px; cursor:pointer; }
+.staff-body.role-vt02 .reception-identity .staff-back-link { padding:8px 0 0; font-size:11px; }
+.role-vt02 .staff-topbar { box-sizing:border-box; min-height:calc(68 * var(--r)); padding:calc(12 * var(--r)) calc(24 * var(--r)); gap:calc(16 * var(--r)); border-bottom:1px solid var(--reception-line); background:#fff; }
+.role-vt02 .staff-menu-toggle { display:grid; place-content:center; width:calc(20 * var(--r)); height:calc(24 * var(--r)); padding:0; border:0; border-radius:0; background:#fff; color:#526176; gap:0; }
+.role-vt02 .staff-menu-toggle span { display:none; }
+.role-vt02 .staff-menu-toggle::before { content:''; display:block; width:calc(16 * var(--r)); height:calc(15 * var(--r)); border:1px solid currentColor; box-shadow:inset 4px 0 0 #fff,inset 5px 0 0 currentColor; }
+.role-vt02 .staff-heading { border-left:1px solid var(--reception-line); padding-left:calc(16 * var(--r)); }
+.role-vt02 .staff-heading h1 { font-size:calc(24 * var(--r)); font-weight:500; line-height:1.3; margin:0; }
+.role-vt02 .reception-header-tools { display:flex; align-items:center; gap:calc(20 * var(--r)); margin-left:auto; }
+.role-vt02 #reception-clock { font-size:calc(12 * var(--r)); color:#68727D; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.role-vt02 .reception-notifications { position:relative; }
+.role-vt02 .reception-notifications summary { display:grid; place-items:center; width:calc(28 * var(--r)); height:calc(28 * var(--r)); list-style:none; cursor:pointer; }
+.role-vt02 .reception-notifications summary::-webkit-details-marker { display:none; }
+.role-vt02 .reception-notifications svg { width:calc(20 * var(--r)); height:calc(20 * var(--r)); }
+.role-vt02 .reception-notifications>div { position:absolute; z-index:30; top:32px; right:0; width:min(270px,80vw); padding:16px; border:1px solid var(--reception-line); background:#fff; font-size:12px; }
+.staff-body.role-vt02 .staff-content { background:#fff; padding:calc(16 * var(--r)) calc(24 * var(--r)) 0; }
+.role-vt02 .staff-content-inner { max-width:none; width:100%; margin:0; }
+.role-vt02 .reception-dashboard { color:#27364B; font-size:calc(14 * var(--r)); }
+.role-vt02 .reception-dashboard h2 { margin:0 0 calc(12 * var(--r)); font-size:calc(15 * var(--r)); line-height:1.5; font-weight:500; }
+.role-vt02 .reception-dashboard p { margin:0; }
+.role-vt02 .reception-dashboard a { color:inherit; text-decoration:none; }
+.role-vt02 .reception-dashboard a:hover { color:#3F6287; }
+.role-vt02 .reception-sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+.role-vt02 .reception-priority { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.4fr); gap:calc(24 * var(--r)); padding-bottom:calc(10 * var(--r)); border-bottom:1px solid var(--reception-line); }
+.role-vt02 .reception-priority h2 { padding-bottom:calc(8 * var(--r)); margin-bottom:calc(12 * var(--r)); border-bottom:1px solid var(--reception-line); }
+.role-vt02 .reception-revenue h2 { border-bottom-color:transparent; }
+.role-vt02 .reception-tasks { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); }
+.role-vt02 .reception-task { position:relative; display:block; padding:0 calc(20 * var(--r)); border-left:1px solid var(--reception-line); }
+.role-vt02 .reception-task:first-child { padding-left:0; border-left:0; }
+.role-vt02 .reception-task>span:first-child { display:block; font-size:calc(14 * var(--r)); line-height:1.4; margin-bottom:calc(5 * var(--r)); }
+.role-vt02 .reception-task-arrow { position:absolute; right:calc(8 * var(--r)); top:0; color:#8A929A; font-size:calc(13 * var(--r)); }
+.role-vt02 .reception-task strong { font-size:calc(36 * var(--r)); line-height:1.15; font-weight:500; font-variant-numeric:tabular-nums; }
+.role-vt02 .reception-task small { margin-left:calc(4 * var(--r)); color:#81878E; font-size:calc(12 * var(--r)); white-space:nowrap; }
+.role-vt02 .reception-revenue { border-left:1px solid var(--reception-line); padding-left:calc(24 * var(--r)); }
+.role-vt02 .reception-revenue>div { padding-top:calc(12 * var(--r)); white-space:nowrap; }
+.role-vt02 .reception-revenue strong { font-size:calc(42 * var(--r)); line-height:1; font-weight:600; letter-spacing:-1px; font-variant-numeric:tabular-nums; }
+.role-vt02 .reception-revenue>div>span { margin-left:calc(4 * var(--r)); font-size:calc(18 * var(--r)); text-decoration:underline; }
+.role-vt02 .reception-operations { display:grid; grid-template-columns:minmax(0,.83fr) minmax(0,1.17fr) minmax(0,1.4fr); padding-top:calc(20 * var(--r)); }
+.role-vt02 .reception-serving { padding:0 calc(24 * var(--r)) calc(16 * var(--r)) 0; }
+.role-vt02 .reception-serving-total { display:flex; flex-direction:column; gap:calc(4 * var(--r)); margin-bottom:calc(8 * var(--r)); }
+.role-vt02 .reception-serving-total strong { font-size:calc(36 * var(--r)); font-weight:500; line-height:1.15; }
+.role-vt02 .reception-serving-total span { color:#81878E; font-size:calc(12 * var(--r)); }
+.role-vt02 .reception-dashboard dl { margin:0; }
+.role-vt02 .reception-dashboard dl>div { display:flex; justify-content:space-between; align-items:center; gap:calc(12 * var(--r)); padding:calc(5 * var(--r)) 0; }
+.role-vt02 .reception-dashboard dt { display:flex; align-items:center; gap:calc(8 * var(--r)); color:#526176; font-size:calc(14 * var(--r)); }
+.role-vt02 .reception-dashboard dd { margin:0; font-size:calc(14 * var(--r)); font-weight:400; font-variant-numeric:tabular-nums; }
+.role-vt02 .reception-rooms { padding:0 calc(24 * var(--r)) calc(20 * var(--r)); border-left:1px solid var(--reception-line); }
+.role-vt02 .reception-room-summary { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.3fr); align-items:center; gap:calc(14 * var(--r)); padding-top:calc(6 * var(--r)); }
+.role-vt02 .reception-room-ring { display:block; width:100%; max-width:calc(150 * var(--r)); }
+.role-vt02 .reception-room-ring svg { width:100%; height:auto; aspect-ratio:1; display:block; }
+.role-vt02 .reception-ring-total { fill:#27364B; font:500 29px 'Be Vietnam Pro',sans-serif; }
+.role-vt02 .reception-ring-unit { fill:#81878E; font:400 12px 'Be Vietnam Pro',sans-serif; }
+.role-vt02 .reception-room-summary dt { font-size:calc(12 * var(--r)); white-space:nowrap; }
+.role-vt02 .reception-room-summary dl>div { padding:calc(9 * var(--r)) 0; }
+.role-vt02 .reception-dot { display:inline-block; width:calc(8 * var(--r)); height:calc(8 * var(--r)); flex:none; background:#D6DCE1; }
+.role-vt02 .reception-dot.is-free { background:#376247; }
+.role-vt02 .reception-dot.is-stay { background:#3F6287; }
+.role-vt02 .reception-dot.is-closed { background:#A12634; }
+.role-vt02 .reception-activity { grid-column:3; grid-row:1 / span 2; padding:0 0 0 calc(24 * var(--r)); border-left:1px solid var(--reception-line); }
+.role-vt02 .reception-activity h2 { padding-bottom:calc(8 * var(--r)); margin-bottom:0; border-bottom:1px solid var(--reception-line); }
+.role-vt02 .reception-activity ol { margin:0; padding:0; list-style:none; }
+.role-vt02 .reception-activity li { border-bottom:1px solid var(--reception-line); }
+.role-vt02 .reception-activity li:last-child { border-bottom:0; }
+.role-vt02 .reception-activity li>a { display:grid; grid-template-columns:calc(44 * var(--r)) minmax(0,1fr) calc(12 * var(--r)); align-items:start; gap:calc(10 * var(--r)); padding:calc(10 * var(--r)) 0; }
+.role-vt02 .reception-activity time { color:#81878E; font-size:calc(11 * var(--r)); line-height:1.6; font-variant-numeric:tabular-nums; }
+.role-vt02 .reception-activity strong { display:block; font-size:calc(15 * var(--r)); font-weight:400; line-height:1.4; }
+.role-vt02 .reception-activity small { display:block; margin-top:calc(6 * var(--r)); color:#81878E; font-size:calc(11 * var(--r)); line-height:1.4; }
+.role-vt02 .reception-activity small.is-danger { color:#A12634; }
+.role-vt02 .reception-activity-arrow { align-self:center; color:#81878E; font-size:calc(22 * var(--r)); }
+.role-vt02 .reception-empty { color:#81878E; font-size:calc(12 * var(--r)); line-height:1.7; padding-top:calc(12 * var(--r)); }
+.role-vt02 .reception-schedule { grid-column:1 / span 2; border-top:1px solid var(--reception-line); padding:calc(12 * var(--r)) calc(24 * var(--r)) 0 0; }
+.role-vt02 .reception-section-heading { display:flex; justify-content:space-between; align-items:baseline; gap:calc(12 * var(--r)); }
+.role-vt02 .reception-section-heading>a { color:#7B8D9C; font-size:calc(11 * var(--r)); }
+.role-vt02 .reception-legend { display:flex; justify-content:flex-end; gap:calc(40 * var(--r)); padding:0 calc(50 * var(--r)) calc(16 * var(--r)) 0; color:#81878E; font-size:calc(11 * var(--r)); }
+.role-vt02 .reception-legend span { display:flex; align-items:center; gap:calc(8 * var(--r)); }
+.role-vt02 .reception-legend i { display:block; width:calc(8 * var(--r)); height:calc(8 * var(--r)); }
+.role-vt02 .reception-dashboard .is-receive { background:#27364B; }
+.role-vt02 .reception-dashboard .is-handover { background:#E5EEF2; border:1px solid #91A7B8; }
+.role-vt02 .reception-chart-area { display:flex; gap:calc(8 * var(--r)); }
+.role-vt02 .reception-chart-axis { flex:0 0 calc(20 * var(--r)); height:calc(120 * var(--r)); display:flex; flex-direction:column; justify-content:space-between; color:#81878E; font-size:calc(10 * var(--r)); text-align:center; }
+.role-vt02 .reception-chart { flex:1; display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); min-width:0; background-image:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%271%27 height=%2740%27%3E%3Cpath d=%27M0 .5H1%27 stroke=%27%23F0F2F4%27/%3E%3C/svg%3E"); background-size:100% calc(40 * var(--r)); }
+.role-vt02 .reception-chart-group { min-width:0; text-align:center; }
+.role-vt02 .reception-bars { display:flex; align-items:flex-end; justify-content:center; gap:calc(6 * var(--r)); height:calc(120 * var(--r)); border-bottom:1px solid #D6DCE1; }
+.role-vt02 .reception-bars>div { position:relative; width:calc(24 * var(--r)); height:100%; display:flex; flex-direction:column; justify-content:flex-end; }
+.role-vt02 .reception-bars span { position:absolute; width:100%; bottom:calc(100% + 3px); color:#81878E; font-size:calc(10 * var(--r)); }
+.role-vt02 .reception-bars i { position:relative; display:block; width:100%; height:100%; box-sizing:border-box; }
+.role-vt02 .reception-chart-group>small { display:block; padding-top:calc(8 * var(--r)); background:#fff; font-size:calc(11 * var(--r)); color:#81878E; }
+.role-vt02 .reception-schedule-data { margin-top:calc(14 * var(--r)); font-size:calc(11 * var(--r)); }
+.role-vt02 .reception-schedule-data summary { cursor:pointer; width:fit-content; color:#81878E; }
+.role-vt02 .reception-schedule-data table { width:100%; border-collapse:collapse; margin-top:10px; font-size:12px; }
+.role-vt02 .reception-schedule-data :is(th,td) { text-align:left; padding:6px; border-bottom:1px solid var(--reception-line); }
+@media(min-width:761px) {
+    .role-vt02 .staff-sidebar { position:sticky; top:0; inset:auto; transform:none; align-self:flex-start; }
+    .role-vt02 .staff-shell.is-collapsed .staff-sidebar { width:calc(68 * var(--r)); flex-basis:calc(68 * var(--r)); padding:0; }
+    .role-vt02 .staff-shell.is-collapsed .staff-nav-link { display:flex; justify-content:center; padding-inline:calc(12 * var(--r)); }
+    .role-vt02 .staff-shell.is-collapsed .staff-nav-link>span:last-child,
+    .role-vt02 .staff-shell.is-collapsed .reception-brand>span:last-child,
+    .role-vt02 .staff-shell.is-collapsed .reception-profile>span:last-child,
+    .role-vt02 .staff-shell.is-collapsed .reception-service-links,
+    .role-vt02 .staff-shell.is-collapsed .reception-logout,
+    .role-vt02 .staff-shell.is-collapsed .reception-identity .staff-back-link { display:none; }
+    .role-vt02 .staff-shell.is-collapsed .reception-brand { padding-inline:calc(15 * var(--r)); }
+    .role-vt02 .staff-shell.is-collapsed .reception-identity { margin-inline:calc(12 * var(--r)); }
+    .role-vt02 .staff-shell.is-collapsed .reception-profile { justify-content:center; }
+    .role-vt02 .staff-sidebar-backdrop { display:none !important; }
+}
+@media(max-width:760px) {
+    .staff-body.role-vt02.staff-ops-theme { --r:1px; }
+    .role-vt02 .staff-shell:not(.is-collapsed) .staff-sidebar { width:216px; flex-basis:216px; }
+    .role-vt02 .staff-topbar { min-height:60px; padding:10px 14px; gap:10px; flex-wrap:wrap; }
+    .role-vt02 .staff-heading { padding-left:10px; }
+    .role-vt02 .staff-heading h1 { font-size:18px; }
+    .role-vt02 .reception-header-tools { gap:8px; }
+    .role-vt02 #reception-clock { font-size:10px; }
+    .staff-body.role-vt02 .staff-content { padding:16px 14px; }
+    .role-vt02 .reception-priority { grid-template-columns:minmax(0,1fr); gap:20px; }
+    .role-vt02 .reception-task { padding-inline:9px; }
+    .role-vt02 .reception-task>span:first-child { font-size:11px; min-height:32px; }
+    .role-vt02 .reception-task strong { font-size:28px; }
+    .role-vt02 .reception-task small { display:block; margin:4px 0 0; font-size:10px; }
+    .role-vt02 .reception-task-arrow { right:4px; font-size:10px; }
+    .role-vt02 .reception-revenue { border-left:0; padding:0; }
+    .role-vt02 .reception-revenue>div { padding-top:0; }
+    .role-vt02 .reception-revenue strong { font-size:32px; }
+    .role-vt02 .reception-operations { grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); }
+    .role-vt02 .reception-serving { padding-right:14px; }
+    .role-vt02 .reception-rooms { padding-left:14px; padding-right:0; }
+    .role-vt02 .reception-room-summary { grid-template-columns:1fr; gap:0; }
+    .role-vt02 .reception-room-ring { width:96px; margin-inline:auto; }
+    .role-vt02 .reception-room-summary dt,.role-vt02 .reception-dashboard dt,.role-vt02 .reception-dashboard dd { font-size:11px; }
+    .role-vt02 .reception-activity { grid-column:1 / span 2; grid-row:3; border-left:0; border-top:1px solid var(--reception-line); margin-top:20px; padding:20px 0 0; }
+    .role-vt02 .reception-schedule { padding-right:0; }
+    .role-vt02 .reception-legend { padding-right:0; font-size:10px; }
+    .role-vt02 .reception-chart-group>small { font-size:9px; }
+    .role-vt02 .reception-schedule-data { overflow-x:auto; }
+}
+.role-vt02 .reception-brand-symbol { display:block; flex:none; width:calc(38 * var(--r)); height:calc(38 * var(--r)); }
+.role-vt02 .reception-brand-symbol svg { display:block; width:100%; height:100%; fill:currentColor; stroke:none; }
+
+.role-vt02 .reception-bars>div[style='height:0%'] i { border:0; }

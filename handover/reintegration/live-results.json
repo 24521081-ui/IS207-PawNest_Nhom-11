@@ -1,0 +1,40 @@
+{
+  "results": [
+    {
+      "name": "VT05 live branch-dashboard&workspace=employees",
+      "passed": true,
+      "count": 6,
+      "text": "01 2\tChăm sóc\tChưa có dữ liệu\tHoạt động\t›\nNV003\tChăm sóc Thảo Điền\tChăm sóc\tChưa có dữ liệu\tHoạt động\t›\nNV004\tKho Thảo Điền\tNhân viên kho\tChưa có dữ liệu\tHoạt động\t›\nNV002\tLễ tân Thảo Điền\tLễ tân\tChưa có dữ liệu\tHoạt động\t›\nHiển thị 1–6 / 6 nhân viên"
+    },
+    {
+      "name": "VT05 live branch-dashboard&workspace=info",
+      "passed": true,
+      "count": 1,
+      "text": "\nChưa có danh mục phòng.\n\nXem chi tiết\nGrooming\n— vị trí\nKhu vực phục vụ\nChưa có thông tin\nTrạng thái\nChưa có trạng thái\nKho hàng\n1 kho\nMã kho\nK01\nNhân viên kho\nChưa có nguồn phân công\nXem chi tiết\nHoạt động cung cấp\nChưa có nguồn cấu hình hoạt động."
+    },
+    {
+      "name": "VT05 live branch-rooms",
+      "passed": true,
+      "count": 18,
+      "text": " sử dụng\nMèo 12, Mèo 13 · 23/12\nNest 3\nSẵn sàng\n \nNest 4\nSẵn sàng\n \nNest 5\nSẵn sàng\n \nSuite · 3 phòng\nChưa có ảnh loại phòng\nC001\nSẵn sàng\n \nC002\nSẵn sàng\n \nSuite 3\nĐang vệ sinh\n \n18/18 phòng\nĐang sử dụng\nSẵn sàng\nĐang vệ sinh\nBảo trì\nNgừng hoạt động"
+    },
+    {
+      "name": "VT05 live branch-dashboard&view=services",
+      "passed": true,
+      "count": 6,
+      "text": "V01\tTắm cơ bản\t\n—\n\t—\tĐang cung cấp\nDV02\tCắt tỉa lông\t\n—\n\t—\tĐang cung cấp\nDV03\tSpa toàn diện\t\n—\n\t—\tĐang cung cấp\nDV04\tVệ sinh tai\t\n—\n\t—\tĐang cung cấp\nDV05\tCắt móng\t\n—\n\t—\tĐang cung cấp\nDV06\tChải lông\t\n—\n\t—\tĐang cung cấp\n6/6 dịch vụ\nChưa có kỳ đối chiếu"
+    },
+    {
+      "name": "VT05 live branch-dashboard&workspace=inventory",
+      "passed": true,
+      "count": 8,
+      "text": "\nAn toàn\nRoyal Canin Indoor\nSKU022\n\t26\t1\t25\t5\t\nAn toàn\nHạt chó SmartHeart\nSKU031\n\t28\t0\t28\t5\t\nAn toàn\nHạt chó SmartHeart\nSKU032\n\t41\t0\t41\t5\t\nAn toàn\nHạt mèo Me-O\nSKU041\n\t35\t0\t35\t5\t\nAn toàn\nHạt mèo Me-O\nSKU042\n\t38\t0\t38\t5\t\nAn toàn\n1–8 / 44 mặt hàng\n1\n2\n6"
+    },
+    {
+      "name": "Live test exception",
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert(await page.locator('#hr-directory-table tbody [data-employee-row]').count()>0)\n\n    at C:\\Users\\anhhi\\AppData\\Local\\Temp\\PawNest-my-reintegration\\handover\\reintegration\\live-check.cjs:29:416"
+    }
+  ],
+  "errors": []
+}

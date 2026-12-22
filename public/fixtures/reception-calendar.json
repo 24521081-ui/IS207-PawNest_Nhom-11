@@ -1,0 +1,1105 @@
+{
+  "branch": "CN01",
+  "bookings": [
+    {
+      "id": "B0",
+      "branch": "CN01",
+      "customer": {
+        "name": "Nguyễn Hoàng Anh",
+        "phone": "0901 234 567"
+      },
+      "kind": "Grooming",
+      "receiveAt": "2026-12-20T09:00:00+07:00",
+      "handoverAt": "2026-12-20T11:00:00+07:00",
+      "receivedAt": null,
+      "handedOverAt": null,
+      "status": "confirmed",
+      "unread": true,
+      "deposit": "240000",
+      "pets": [
+        {
+          "id": "P0",
+          "name": "Bông",
+          "service": "Tắm, sấy và vệ sinh tai",
+          "employeeName": "Trần Minh Tú",
+          "completed": false
+        },
+        {
+          "id": "P1",
+          "name": "Milo",
+          "service": "Tắm và cắt tỉa lông",
+          "employeeName": "Lê Thanh Hà",
+          "completed": false
+        },
+        {
+          "id": "P2",
+          "name": "Lucky",
+          "service": "Tắm và sấy lông",
+          "employeeName": "Phạm Hoàng Nam",
+          "completed": false
+        }
+      ]
+    },
+    {
+      "id": "B1",
+      "branch": "CN01",
+      "customer": {
+        "name": "Trần Minh Thư",
+        "phone": "0901 234 567"
+      },
+      "kind": "Lưu trú",
+      "receiveAt": "2026-12-20T09:00:00+07:00",
+      "handoverAt": "2026-12-21T10:00:00+07:00",
+      "receivedAt": "2026-12-20T09:00:00+07:00",
+      "handedOverAt": null,
+      "status": "confirmed",
+      "unread": false,
+      "deposit": "240000",
+      "pets": [
+        {
+          "id": "P11",
+          "name": "Milo",
+          "service": "Lưu trú",
+          "employeeName": "Trần Minh Tú",
+          "room": "P.101",
+          "completed": false
+        }
+      ]
+    },
+    {
+      "id": "B2",
+      "branch": "CN01",
+      "customer": {
+        "name": "Phạm Minh An",
+        "phone": "0901 234 567"
+      },
+      "kind": "Grooming",
+      "receiveAt": "2026-12-20T09:00:00+07:00",
+      "handoverAt": "2026-12-20T10:30:00+07:00",
+      "receivedAt": "2026-12-20T09:00:00+07:00",
+      "handedOverAt": null,
+      "status": "confirmed",
+      "unread": false,
+      "deposit": "240000",
+      "pets": [
+        {
+          "id": "P12",
+          "name": "Lucky",
+          "service": "Tắm, sấy",
+          "employeeName": "Trần Minh Tú",
+          "room": null,
+          "completed": true
+        }
+      ]
+    },
+    {
+      "id": "B3",
+      "branch": "CN01",
+      "customer": {
+        "name": "Lê Ngọc Mai",
+        "phone": "0901 234 567"
+      },
+      "kind": "Grooming",
+      "receiveAt": "2026-12-20T09:00:00+07:00",
+      "handoverAt": "2026-12-20T11:00:00+07:00",
+      "receivedAt": "2026-12-20T09:00:00+07:00",
+      "handedOverAt": null,
+      "status": "confirmed",
+      "unread": false,
+      "deposit": "240000",
+      "pets": [
+        {
+          "id": "P13",
+          "name": "Miu",
+          "service": "Tắm, sấy",
+          "employeeName": "Trần Minh Tú",
+          "room": null,
+          "completed": false
+        }
+      ]
+    },
+    {
+      "id": "B4",
+      "branch": "CN01",
+      "customer": {
+        "name": "Võ Minh Khang",
+        "phone": "0901 234 567"
+      },
+      "kind": "Kết hợp",
+      "receiveAt": "2026-12-20T09:00:00+07:00",
+      "handoverAt": "2026-12-20T11:00:00+07:00",
+      "receivedAt": "2026-12-20T09:00:00+07:00",
+      "handedOverAt": null,
+      "status": "confirmed",
+      "unread": true,
+      "deposit": "240000",
+      "pets": [
+        {
+          "id": "P14",
+          "name": "Mochi",
+          "service": "Tắm, sấy",
+          "employeeName": "Trần Minh Tú",
+          "room": null,
+          "completed": false
+        }
+      ]
+    },
+    {
+      "id": "B5",
+      "branch": "CN01",
+      "customer": {
+        "name": "Đặng Thanh Hà",
+        "phone": "0901 234 567"
+      },
+      "kind": "Grooming",
+      "receiveAt": "2026-12-20T09:00:00+07:00",
+      "handoverAt": "2026-12-20T11:00:00+07:00",
+      "receivedAt": null,
+      "handedOverAt": null,
+      "status": "confirmed",
+      "unread": false,
+      "deposit": "240000",
+      "pets": [
+        {
+          "id": "P15",
+          "name": "Đậu",
+          "service": "Tắm, sấy",
+          "employeeName": null,
+          "room": null,
+          "completed": false
+        }
+      ]
+    },
+    {
+      "id": "B20",
+      "branch": "CN01",
+      "customer": {
+        "name": "Khách lịch 21",
+        "phone": "0900 000 000"
+      },
+      "kind": "Grooming",
+      "receiveAt": "2026-12-20T10:00:00+07:00",
+      "handoverAt": "2026-12-20T12:00:00+07:00",
+      "receivedAt": "2026-12-20T10:00:00+07:00",
+      "handedOverAt": null,
+      "status": "confirmed",
+      "unread": true,
+      "pets": [
+        {
+          "id": "P21",
+          "name": "Kem",
+          "service": "Tắm, sấy",
+          "employeeName": "Lê Thanh Hà",
+          "completed": false
+        }
+      ]
+    },
+    {
+      "id": "B21",
+      "branch": "CN01",
+      "customer": {
+        "name": "Khách lịch 22",
+        "phone": "0900 000 000"
+      },
+      "kind": "Grooming",
+      "receiveAt": "2026-12-20T11:00:00+07:00",
+      "handoverAt": "2026-12-20T13:00:00+07:00",
+      "receivedAt": null,
+      "handedOverAt": null,
+      "status": "confirmed",
+      "unread": true,
+      "pets": [
+        {
+          "id": "P22",
+          "name": "Kem",
+          "service": "Tắm, sấy",
+          "employeeName": "Lê Thanh Hà",
+          "completed": false
+        }
+      ]
+    },
+    {
+      "id": "B22",
+      "branch": "CN01",
+      "customer": {
+        "name": "Khách lịch 23",
+        "phone": "0900 000 000"
+      },
+      "kind": "Grooming",
+      "receiveAt": "2026-12-20T13:00:00+07:00",
+      "handoverAt": "2026-12-20T15:00:00+07:00",
+      "receivedAt": null,
+      "handedOverAt": null,
+      "status": "confirmed",
+      "unread": true,
+      "pets": [
+        {
+          "id": "P23",
+          "name": "Kem",
+          "service": "Tắm, sấy",
+          "employeeName": "Lê Thanh Hà",
+          "completed": false
+        }
+      ]
+    },
+    {
+      "id": "B23",
+      "branch": "CN01",
+      "customer": {
+        "name": "Khách lịch 24",
+        "phone": "0900 000 000"
+      },
+      "kind": "Grooming",
+      "receiveAt": "2026-12-20T14:00:00+07:00",
+      "handoverAt": "2026-12-20T16:00:00+07:00",
+      "receivedAt": null,
+      "handedOverAt": null,
+      "status": "confirmed",
+      "unread": true,
+      "pets": [
+        {
+          "id": "P24",
+          "name": "Kem",
+          "service": "Tắm, sấy",
+          "employeeName": "Lê Thanh Hà",
+          "completed": false
+        }
+      ]
+    },
+    {
+      "id": "B24",
+      "branch": "CN01",
+      "customer": {
+        "name": "Khách lịch 25",
+        "phone": "0900 000 000"
+      },
+      "kind": "Grooming",
+      "receiveAt": "2026-12-20T17:00:00+07:00",
+      "handoverAt": "2026-12-20T19:00:00+07:00",
+      "receivedAt": null,
+      "handedOverAt": null,
+      "status": "confirmed",
+      "unread": true,
+      "pets": [
+        {
+          "id": "P25",
+          "name": "Kem",
+          "service": "Tắm, sấy",
+          "employeeName": "Lê Thanh Hà",
+          "completed": false
+        }
+      ]
+    },
+    {
+      "id": "B25",
+      "branch": "CN01",
+      "customer": {
+        "name": "Khách lịch 26",
+        "phone": "0900 000 000"
+      },
+      "kind": "Grooming",
+      "receiveAt": "2026-12-21T10:00:00+07:00",
+      "handoverAt": "2026-12-21T12:00:00+07:00",
+      "receivedAt": null,
+      "handedOverAt": null,
+      "status": "confirmed",
+      "unread": false,
+      "pets": [
+        {
+          "id": "P26",
+          "name": "Kem",
+          "service": "Tắm, sấy",
+          "employeeName": "Lê Thanh Hà",
+          "completed": false
+        }
+      ]
+    },
+    {
+      "id": "B26",
+      "branch": "CN01",
+      "customer": {
+        "name": "Khách lịch 27",
+        "phone": "0900 000 000"
+      },
+      "kind": "Grooming",
+      "receiveAt": "2026-12-21T12:00:00+07:00",
+      "handoverAt": "2026-12-21T14:00:00+07:00",
+      "receivedAt": null,
+      "handedOverAt": null,
+      "status": "confirmed",
+      "unread": false,
+      "pets": [
+        {
+          "id": "P27",
+          "name": "Kem",
+          "service": "Tắm, sấy",
+          "employeeName": "Lê Thanh Hà",
+          "completed": false
+        }
+      ]
+    },
+    {
+      "id": "B27",
+      "branch": "CN01",
+      "customer": {
+        "name": "Khách lịch 28",
+        "phone": "0900 000 000"
+      },
+      "kind": "Grooming",
+      "receiveAt": "2026-12-21T13:00:00+07:00",
+      "handoverAt": "2026-12-21T15:00:00+07:00",
+      "receivedAt": null,
+      "handedOverAt": null,
+      "status": "confirmed",
+      "unread": false,
+      "pets": [
+        {
+          "id": "P28",
+          "name": "Kem",
+          "service": "Tắm, sấy",
+          "employeeName": "Lê Thanh Hà",
+          "completed": false
+        }
+      ]
+    },
+    {
+      "id": "B28",
+      "branch": "CN01",
+      "customer": {
+        "name": "Khách lịch 29",
+        "phone": "0900 000 000"
+      },
+      "kind": "Grooming",
+      "receiveAt": "2026-12-21T15:00:00+07:00",
+      "handoverAt": "2026-12-21T17:00:00+07:00",
+      "receivedAt": null,
+      "handedOverAt": null,
+      "status": "confirmed",
+      "unread": false,
+      "pets": [
+        {
+          "id": "P29",
+          "name": "Kem",
+          "service": "Tắm, sấy",
+          "employeeName": "Lê Thanh Hà",
+          "completed": false
+        }
+      ]
+    },
+    {
+      "id": "B29",
+      "branch": "CN01",
+      "customer": {
+        "name": "Khách lịch 30",
+        "phone": "0900 000 000"
+      },
+      "kind": "Grooming",
+      "receiveAt": "2026-12-22T11:00:00+07:00",
+      "handoverAt": "2026-12-22T13:00:00+07:00",
+      "receivedAt": null,
+      "handedOverAt": null,
+      "status": "confirmed",
+      "unread": true,
+      "pets": [
+        {
+          "id": "P30",
+          "name": "Kem",
+          "service": "Tắm, sấy",
+          "employeeName": "Lê Thanh Hà",
+          "completed": false
+        }
+      ]
+    },
+    {
+      "id": "B30",
+      "branch": "CN01",
+      "customer": {
+        "name": "Khách lịch 31",
+        "phone": "0900 000 000"
+      },
+      "kind": "Grooming",
+      "receiveAt": "2026-12-22T12:00:00+07:00",
+      "handoverAt": "2026-12-22T14:00:00+07:00",
+      "receivedAt": null,
+      "handedOverAt": null,
+      "status": "confirmed",
+      "unread": true,
+      "pets": [
+        {
+          "id": "P31",
+          "name": "Kem",
+          "service": "Tắm, sấy",
+          "employeeName": "Lê Thanh Hà",
+          "completed": false
+        }
+      ]
+    },
+    {
+      "id": "B31",
+      "branch": "CN01",
+      "customer": {
+        "name": "Khách lịch 32",
+        "phone": "0900 000 000"
+      },
+      "kind": "Grooming",
+      "receiveAt": "2026-12-22T14:00:00+07:00",
+      "handoverAt": "2026-12-22T16:00:00+07:00",
+      "receivedAt": null,
+      "handedOverAt": null,
+      "status": "confirmed",
+      "unread": true,
+      "pets": [
+        {
+          "id": "P32",
+          "name": "Kem",
+          "service": "Tắm, sấy",
+          "employeeName": "Lê Thanh Hà",
+          "completed": false
+        }
+      ]
+    },
+    {
+      "id": "B32",
+      "branch": "CN01",
+      "customer": {
+        "name": "Khách lịch 33",
+        "phone": "0900 000 000"
+      },
+      "kind": "Grooming",
+      "receiveAt": "2026-12-22T15:00:00+07:00",
+      "handoverAt": "2026-12-22T17:00:00+07:00",
+      "receivedAt": null,
+      "handedOverAt": null,
+      "status": "confirmed",
+      "unread": true,
+      "pets": [
+        {
+          "id": "P33",
+          "name": "Kem",
+          "service": "Tắm, sấy",
+          "employeeName": "Lê Thanh Hà",
+          "completed": false
+        }
+      ]
+    },
+    {
+      "id": "B33",
+      "branch": "CN01",
+      "customer": {
+        "name": "Khách lịch 34",
+        "phone": "0900 000 000"
+      },
+      "kind": "Grooming",
+      "receiveAt": "2026-12-22T17:00:00+07:00",
+      "handoverAt": "2026-12-22T19:00:00+07:00",
+      "receivedAt": null,
+      "handedOverAt": null,
+      "status": "confirmed",
+      "unread": true,
+      "pets": [
+        {
+          "id": "P34",
+          "name": "Kem",
+          "service": "Tắm, sấy",
+          "employeeName": "Lê Thanh Hà",
+          "completed": false
+        }
+      ]
+    },
+    {
+      "id": "B34",
+      "branch": "CN01",
+      "customer": {
+        "name": "Khách lịch 35",
+        "phone": "0900 000 000"
+      },
+      "kind": "Grooming",
+      "receiveAt": "2026-12-23T10:00:00+07:00",
+      "handoverAt": "2026-12-23T12:00:00+07:00",
+      "receivedAt": null,
+      "handedOverAt": null,
+      "status": "confirmed",
+      "unread": false,
+      "pets": [
+        {
+          "id": "P35",
+          "name": "Kem",
+          "service": "Tắm, sấy",
+          "employeeName": "Lê Thanh Hà",
+          "completed": false
+        }
+      ]
+    },
+    {
+      "id": "B35",
+      "branch": "CN01",
+      "customer": {
+        "name": "Khách lịch 36",
+        "phone": "0900 000 000"
+      },
+      "kind": "Grooming",
+      "receiveAt": "2026-12-23T11:00:00+07:00",
+      "handoverAt": "2026-12-23T13:00:00+07:00",
+      "receivedAt": null,
+      "handedOverAt": null,
+      "status": "confirmed",
+      "unread": false,
+      "pets": [
+        {
+          "id": "P36",
+          "name": "Kem",
+          "service": "Tắm, sấy",
+          "employeeName": "Lê Thanh Hà",
+          "completed": false
+        }
+      ]
+    },
+    {
+      "id": "B36",
+      "branch": "CN01",
+      "customer": {
+        "name": "Khách lịch 37",
+        "phone": "0900 000 000"
+      },
+      "kind": "Grooming",
+      "receiveAt": "2026-12-23T13:00:00+07:00",
+      "handoverAt": "2026-12-23T15:00:00+07:00",
+      "receivedAt": null,
+      "handedOverAt": null,
+      "status": "confirmed",
+      "unread": false,
+      "pets": [
+        {
+          "id": "P37",
+          "name": "Kem",
+          "service": "Tắm, sấy",
+          "employeeName": "Lê Thanh Hà",
+          "completed": false
+        }
+      ]
+    },
+    {
+      "id": "B37",
+      "branch": "CN01",
+      "customer": {
+        "name": "Khách lịch 38",
+        "phone": "0900 000 000"
+      },
+      "kind": "Grooming",
+      "receiveAt": "2026-12-23T14:00:00+07:00",
+      "handoverAt": "2026-12-23T16:00:00+07:00",
+      "receivedAt": null,
+      "handedOverAt": null,
+      "status": "confirmed",
+      "unread": false,
+      "pets": [
+        {
+          "id": "P38",
+          "name": "Kem",
+          "service": "Tắm, sấy",
+          "employeeName": "Lê Thanh Hà",
+          "completed": false
+        }
+      ]
+    },
+    {
+      "id": "B38",
+      "branch": "CN01",
+      "customer": {
+        "name": "Khách lịch 39",
+        "phone": "0900 000 000"
+      },
+      "kind": "Grooming",
+      "receiveAt": "2026-12-23T17:00:00+07:00",
+      "handoverAt": "2026-12-23T19:00:00+07:00",
+      "receivedAt": null,
+      "handedOverAt": null,
+      "status": "confirmed",
+      "unread": false,
+      "pets": [
+        {
+          "id": "P39",
+          "name": "Kem",
+          "service": "Tắm, sấy",
+          "employeeName": "Lê Thanh Hà",
+          "completed": false
+        }
+      ]
+    },
+    {
+      "id": "B39",
+      "branch": "CN01",
+      "customer": {
+        "name": "Khách lịch 40",
+        "phone": "0900 000 000"
+      },
+      "kind": "Grooming",
+      "receiveAt": "2026-12-24T10:00:00+07:00",
+      "handoverAt": "2026-12-24T12:00:00+07:00",
+      "receivedAt": null,
+      "handedOverAt": null,
+      "status": "confirmed",
+      "unread": true,
+      "pets": [
+        {
+          "id": "P40",
+          "name": "Kem",
+          "service": "Tắm, sấy",
+          "employeeName": "Lê Thanh Hà",
+          "completed": false
+        }
+      ]
+    },
+    {
+      "id": "B40",
+      "branch": "CN01",
+      "customer": {
+        "name": "Khách lịch 41",
+        "phone": "0900 000 000"
+      },
+      "kind": "Grooming",
+      "receiveAt": "2026-12-24T12:00:00+07:00",
+      "handoverAt": "2026-12-24T14:00:00+07:00",
+      "receivedAt": null,
+      "handedOverAt": null,
+      "status": "confirmed",
+      "unread": true,
+      "pets": [
+        {
+          "id": "P41",
+          "name": "Kem",
+          "service": "Tắm, sấy",
+          "employeeName": "Lê Thanh Hà",
+          "completed": false
+        }
+      ]
+    },
+    {
+      "id": "B41",
+      "branch": "CN01",
+      "customer": {
+        "name": "Khách lịch 42",
+        "phone": "0900 000 000"
+      },
+      "kind": "Grooming",
+      "receiveAt": "2026-12-24T13:00:00+07:00",
+      "handoverAt": "2026-12-24T15:00:00+07:00",
+      "receivedAt": null,
+      "handedOverAt": null,
+      "status": "confirmed",
+      "unread": true,
+      "pets": [
+        {
+          "id": "P42",
+          "name": "Kem",
+          "service": "Tắm, sấy",
+          "employeeName": "Lê Thanh Hà",
+          "completed": false
+        }
+      ]
+    },
+    {
+      "id": "B42",
+      "branch": "CN01",
+      "customer": {
+        "name": "Khách lịch 43",
+        "phone": "0900 000 000"
+      },
+      "kind": "Grooming",
+      "receiveAt": "2026-12-24T15:00:00+07:00",
+      "handoverAt": "2026-12-24T17:00:00+07:00",
+      "receivedAt": null,
+      "handedOverAt": null,
+      "status": "confirmed",
+      "unread": true,
+      "pets": [
+        {
+          "id": "P43",
+          "name": "Kem",
+          "service": "Tắm, sấy",
+          "employeeName": "Lê Thanh Hà",
+          "completed": false
+        }
+      ]
+    },
+    {
+      "id": "B43",
+      "branch": "CN01",
+      "customer": {
+        "name": "Khách lịch 44",
+        "phone": "0900 000 000"
+      },
+      "kind": "Grooming",
+      "receiveAt": "2026-12-25T11:00:00+07:00",
+      "handoverAt": "2026-12-25T13:00:00+07:00",
+      "receivedAt": null,
+      "handedOverAt": null,
+      "status": "confirmed",
+      "unread": false,
+      "pets": [
+        {
+          "id": "P44",
+          "name": "Kem",
+          "service": "Tắm, sấy",
+          "employeeName": "Lê Thanh Hà",
+          "completed": false
+        }
+      ]
+    },
+    {
+      "id": "B44",
+      "branch": "CN01",
+      "customer": {
+        "name": "Khách lịch 45",
+        "phone": "0900 000 000"
+      },
+      "kind": "Grooming",
+      "receiveAt": "2026-12-25T12:00:00+07:00",
+      "handoverAt": "2026-12-25T14:00:00+07:00",
+      "receivedAt": null,
+      "handedOverAt": null,
+      "status": "confirmed",
+      "unread": false,
+      "pets": [
+        {
+          "id": "P45",
+          "name": "Kem",
+          "service": "Tắm, sấy",
+          "employeeName": "Lê Thanh Hà",
+          "completed": false
+        }
+      ]
+    },
+    {
+      "id": "B45",
+      "branch": "CN01",
+      "customer": {
+        "name": "Khách lịch 46",
+        "phone": "0900 000 000"
+      },
+      "kind": "Grooming",
+      "receiveAt": "2026-12-25T14:00:00+07:00",
+      "handoverAt": "2026-12-25T16:00:00+07:00",
+      "receivedAt": null,
+      "handedOverAt": null,
+      "status": "confirmed",
+      "unread": false,
+      "pets": [
+        {
+          "id": "P46",
+          "name": "Kem",
+          "service": "Tắm, sấy",
+          "employeeName": "Lê Thanh Hà",
+          "completed": false
+        }
+      ]
+    },
+    {
+      "id": "B46",
+      "branch": "CN01",
+      "customer": {
+        "name": "Khách lịch 47",
+        "phone": "0900 000 000"
+      },
+      "kind": "Grooming",
+      "receiveAt": "2026-12-25T15:00:00+07:00",
+      "handoverAt": "2026-12-25T17:00:00+07:00",
+      "receivedAt": null,
+      "handedOverAt": null,
+      "status": "confirmed",
+      "unread": false,
+      "pets": [
+        {
+          "id": "P47",
+          "name": "Kem",
+          "service": "Tắm, sấy",
+          "employeeName": "Lê Thanh Hà",
+          "completed": false
+        }
+      ]
+    },
+    {
+      "id": "B47",
+      "branch": "CN01",
+      "customer": {
+        "name": "Khách lịch 48",
+        "phone": "0900 000 000"
+      },
+      "kind": "Grooming",
+      "receiveAt": "2026-12-25T17:00:00+07:00",
+      "handoverAt": "2026-12-25T19:00:00+07:00",
+      "receivedAt": null,
+      "handedOverAt": null,
+      "status": "confirmed",
+      "unread": false,
+      "pets": [
+        {
+          "id": "P48",
+          "name": "Kem",
+          "service": "Tắm, sấy",
+          "employeeName": "Lê Thanh Hà",
+          "completed": false
+        }
+      ]
+    },
+    {
+      "id": "B48",
+      "branch": "CN01",
+      "customer": {
+        "name": "Khách lịch 49",
+        "phone": "0900 000 000"
+      },
+      "kind": "Grooming",
+      "receiveAt": "2026-12-26T10:00:00+07:00",
+      "handoverAt": "2026-12-26T12:00:00+07:00",
+      "receivedAt": null,
+      "handedOverAt": null,
+      "status": "confirmed",
+      "unread": true,
+      "pets": [
+        {
+          "id": "P49",
+          "name": "Kem",
+          "service": "Tắm, sấy",
+          "employeeName": "Lê Thanh Hà",
+          "completed": false
+        }
+      ]
+    },
+    {
+      "id": "B49",
+      "branch": "CN01",
+      "customer": {
+        "name": "Khách lịch 50",
+        "phone": "0900 000 000"
+      },
+      "kind": "Grooming",
+      "receiveAt": "2026-12-26T11:00:00+07:00",
+      "handoverAt": "2026-12-26T13:00:00+07:00",
+      "receivedAt": null,
+      "handedOverAt": null,
+      "status": "confirmed",
+      "unread": true,
+      "pets": [
+        {
+          "id": "P50",
+          "name": "Kem",
+          "service": "Tắm, sấy",
+          "employeeName": "Lê Thanh Hà",
+          "completed": false
+        }
+      ]
+    },
+    {
+      "id": "B50",
+      "branch": "CN01",
+      "customer": {
+        "name": "Khách lịch 51",
+        "phone": "0900 000 000"
+      },
+      "kind": "Grooming",
+      "receiveAt": "2026-12-26T13:00:00+07:00",
+      "handoverAt": "2026-12-26T15:00:00+07:00",
+      "receivedAt": null,
+      "handedOverAt": null,
+      "status": "confirmed",
+      "unread": true,
+      "pets": [
+        {
+          "id": "P51",
+          "name": "Kem",
+          "service": "Tắm, sấy",
+          "employeeName": "Lê Thanh Hà",
+          "completed": false
+        }
+      ]
+    },
+    {
+      "id": "B51",
+      "branch": "CN01",
+      "customer": {
+        "name": "Khách lịch 52",
+        "phone": "0900 000 000"
+      },
+      "kind": "Grooming",
+      "receiveAt": "2026-12-26T14:00:00+07:00",
+      "handoverAt": "2026-12-26T16:00:00+07:00",
+      "receivedAt": null,
+      "handedOverAt": null,
+      "status": "confirmed",
+      "unread": true,
+      "pets": [
+        {
+          "id": "P52",
+          "name": "Kem",
+          "service": "Tắm, sấy",
+          "employeeName": "Lê Thanh Hà",
+          "completed": false
+        }
+      ]
+    },
+    {
+      "id": "B52",
+      "branch": "CN01",
+      "customer": {
+        "name": "Khách lịch 53",
+        "phone": "0900 000 000"
+      },
+      "kind": "Grooming",
+      "receiveAt": "2026-12-26T17:00:00+07:00",
+      "handoverAt": "2026-12-26T19:00:00+07:00",
+      "receivedAt": null,
+      "handedOverAt": null,
+      "status": "confirmed",
+      "unread": true,
+      "pets": [
+        {
+          "id": "P53",
+          "name": "Kem",
+          "service": "Tắm, sấy",
+          "employeeName": "Lê Thanh Hà",
+          "completed": false
+        }
+      ]
+    },
+    {
+      "id": "minute-1105",
+      "branch": "CN01",
+      "customer": {
+        "name": "Khách 11:05"
+      },
+      "kind": "Grooming",
+      "receiveAt": "2026-12-20T11:05:00+07:00",
+      "handoverAt": "2026-12-20T12:35:00+07:00",
+      "receivedAt": null,
+      "handedOverAt": null,
+      "status": "confirmed",
+      "unread": false,
+      "pets": [
+        {
+          "id": "px",
+          "name": "Bắp",
+          "service": "Cắt tỉa",
+          "completed": false
+        }
+      ]
+    },
+    {
+      "id": "other-branch",
+      "branch": "CN02",
+      "customer": {
+        "name": "Khách chi nhánh khác"
+      },
+      "kind": "Grooming",
+      "receiveAt": "2026-12-20T09:00:00+07:00",
+      "handoverAt": "2026-12-20T11:00:00+07:00",
+      "receivedAt": null,
+      "handedOverAt": null,
+      "status": "confirmed",
+      "unread": true,
+      "deposit": "240000",
+      "pets": [
+        {
+          "id": "P0",
+          "name": "Bông",
+          "service": "Tắm, sấy và vệ sinh tai",
+          "employeeName": "Trần Minh Tú",
+          "completed": false
+        },
+        {
+          "id": "P1",
+          "name": "Milo",
+          "service": "Tắm và cắt tỉa lông",
+          "employeeName": "Lê Thanh Hà",
+          "completed": false
+        },
+        {
+          "id": "P2",
+          "name": "Lucky",
+          "service": "Tắm và sấy lông",
+          "employeeName": "Phạm Hoàng Nam",
+          "completed": false
+        }
+      ]
+    },
+    {
+      "id": "cancelled",
+      "branch": "CN01",
+      "customer": {
+        "name": "Lịch đã hủy"
+      },
+      "kind": "Grooming",
+      "receiveAt": "2026-12-22T16:00:00+07:00",
+      "handoverAt": "2026-12-22T17:00:00+07:00",
+      "receivedAt": null,
+      "handedOverAt": null,
+      "status": "cancelled",
+      "unread": false,
+      "deposit": "240000",
+      "pets": [
+        {
+          "id": "P0",
+          "name": "Bông",
+          "service": "Tắm, sấy và vệ sinh tai",
+          "employeeName": "Trần Minh Tú",
+          "completed": false
+        },
+        {
+          "id": "P1",
+          "name": "Milo",
+          "service": "Tắm và cắt tỉa lông",
+          "employeeName": "Lê Thanh Hà",
+          "completed": false
+        },
+        {
+          "id": "P2",
+          "name": "Lucky",
+          "service": "Tắm và sấy lông",
+          "employeeName": "Phạm Hoàng Nam",
+          "completed": false
+        }
+      ]
+    }
+  ],
+  "alternatives": {
+    "B0": [
+      {
+        "id": "slot-today-1230",
+        "startAt": "2026-12-20T12:30:00+07:00",
+        "endAt": "2026-12-20T14:30:00+07:00",
+        "canHold": true,
+        "fees": {
+          "return": "50000",
+          "stay": "90000"
+        }
+      },
+      {
+        "id": "slot-today-1430",
+        "startAt": "2026-12-20T14:30:00+07:00",
+        "endAt": "2026-12-20T16:45:00+07:00",
+        "canHold": false,
+        "fees": {
+          "return": "50000"
+        }
+      },
+      {
+        "id": "slot-monday",
+        "startAt": "2026-12-21T10:30:00+07:00",
+        "endAt": "2026-12-21T12:15:00+07:00",
+        "canHold": false,
+        "fees": {
+          "return": "50000"
+        }
+      },
+      {
+        "id": "slot-nextweek",
+        "startAt": "2026-12-29T09:15:00+07:00",
+        "endAt": "2026-12-29T11:45:00+07:00",
+        "canHold": false,
+        "fees": {
+          "return": "50000"
+        }
+      }
+    ]
+  }
+}

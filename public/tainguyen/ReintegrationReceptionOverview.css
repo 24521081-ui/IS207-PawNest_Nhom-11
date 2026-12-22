@@ -1,0 +1,233 @@
+﻿/* Approved reception baseline. Loaded only on VT02 overview, after legacy theme. */
+@font-face {
+    font-family:Inter;
+    src:url('fonts/inter/Inter-variable.ttf') format('truetype');
+    font-style:normal;
+    font-weight:100 900;
+    font-display:swap;
+}
+.staff-body.reception-overview {
+    --r:1px;
+    --reception-line:#D6DCE1;
+    --reception-subtle:#E5E7EB;
+    --reception-text:#000;
+    --reception-secondary:#525252;
+    --reception-brand:#003459;
+    --reception-hover:#EDF4F9;
+    --reception-active:#E5EEF7;
+    --reception-space-1:4px;
+    --reception-space-2:8px;
+    --reception-space-3:12px;
+    --reception-space-4:16px;
+    --reception-space-5:20px;
+    --reception-space-6:24px;
+    --reception-space-7:28px;
+    --reception-space-8:32px;
+    --reception-chart-navy:#365B7D;
+    --reception-chart-medium:#7895AF;
+    --reception-chart-light:#A8BCCE;
+    --reception-chart-soft:#C8D5E0;
+    --reception-chart-pale:#E0E8EF;
+    --reception-kpi-size:34px;
+    --reception-kpi-leading:42px;
+    font-family:Inter,'Be Vietnam Pro',system-ui,sans-serif;
+    font-synthesis:none;
+    color:var(--reception-text);
+    background:#fff;
+}
+.reception-overview :is(button,a) { font-family:inherit; }
+.reception-overview :is(a,button,summary):focus-visible { outline:2px solid var(--reception-brand); outline-offset:3px; }
+.reception-overview .staff-shell:not(.is-collapsed) .staff-sidebar { width:184px; flex-basis:184px; }
+.reception-overview .reception-brand { height:58px; padding:8px 12px; gap:8px; }
+.reception-overview .reception-brand-symbol { width:28px; height:28px; color:var(--reception-brand); }
+.reception-overview .reception-brand strong { font-size:20px; font-weight:500; letter-spacing:-.5px; }
+.reception-overview .reception-brand small { font-size:11px; color:var(--reception-secondary); }
+.reception-overview .staff-nav { padding:16px 8px; gap:4px; }
+.staff-body.reception-overview .staff-nav-link { position:relative; min-height:35px; padding:7px 10px; gap:8px; border-radius:4px; font-size:13px; line-height:20px; color:#000; transition:background-color 160ms,color 160ms; }
+.staff-body.reception-overview .staff-nav-link.is-active { background:var(--reception-active); box-shadow:none; font-weight:500; }
+.reception-overview .staff-nav-link.is-active::before { content:''; position:absolute; left:0; height:19px; width:2px; background:var(--reception-brand); }
+.staff-body.reception-overview .staff-nav-link:hover { background:var(--reception-hover); color:#000; transform:none; }
+.staff-body.reception-overview .staff-nav-icon { flex-basis:16px; height:16px; color:var(--reception-secondary); }
+.reception-overview .staff-nav-link:hover .staff-nav-icon { color:var(--reception-brand); }
+.reception-overview .reception-identity { margin-inline:12px; padding:12px 0; }
+.reception-overview .reception-profile { gap:8px; color:#000; border-radius:4px; }
+.reception-overview .reception-profile strong { font-size:12px; line-height:17px; font-weight:500; }
+.reception-overview .reception-profile small { font-size:11px; line-height:16px; color:var(--reception-secondary); }
+.staff-body.reception-overview .reception-profile .staff-avatar { width:34px; height:34px; min-width:34px; background:var(--reception-brand); }
+.reception-overview .staff-topbar { height:58px; min-height:58px; padding:10px 28px; gap:16px; }
+.staff-body.reception-overview .staff-heading h1 { font-size:19px; line-height:26px; font-weight:500; color:#000; }
+.reception-overview .staff-menu-toggle { width:24px; height:28px; }
+.reception-overview #reception-clock { font-size:11px; color:var(--reception-secondary); }
+.reception-overview .reception-header-tools { gap:16px; }
+.reception-overview .reception-notifications summary { width:28px; height:28px; }
+.staff-body.reception-overview .staff-content { padding:var(--reception-space-6) var(--reception-space-7); }
+.reception-overview .reception-dashboard { font-size:13px; line-height:20px; color:#000; }
+.reception-overview .reception-dashboard h2 { font-size:14px; line-height:20px; font-weight:500; margin-bottom:16px; }
+.reception-overview .reception-priority { grid-template-columns:minmax(0,2.4fr) minmax(0,1fr); gap:24px; padding-bottom:24px; }
+.reception-overview :is(.reception-work,.reception-revenue,.reception-activity) h2 { position:relative; padding-bottom:12px; border-bottom:1px solid var(--reception-subtle); }
+.reception-overview :is(.reception-work,.reception-revenue,.reception-activity) h2::after { content:''; position:absolute; bottom:-1px; left:0; width:28px; height:2px; background:var(--reception-brand); }
+.reception-overview .reception-tasks { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.reception-overview .reception-task { padding:0 20px; border-color:var(--reception-subtle); border-radius:4px; }
+.reception-overview .reception-task>span:first-child { display:flex; align-items:center; gap:8px; font-size:13px; line-height:20px; margin-bottom:8px; }
+.reception-overview .reception-task svg { width:18px; height:18px; flex:none; }
+.reception-overview [data-interaction='receive'] svg { color:#397453; }
+.reception-overview [data-interaction='handover'] svg { color:#B54B4B; }
+.reception-overview [data-interaction='receive']:hover svg { color:#254F38; }
+.reception-overview [data-interaction='handover']:hover svg { color:#913D3D; }
+.reception-overview :is(.reception-task>div,.reception-revenue>div,.reception-serving-total) { display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; }
+.reception-overview :is(.reception-task strong,.reception-revenue strong,.reception-serving-total strong) { font-size:var(--reception-kpi-size); line-height:var(--reception-kpi-leading); font-weight:400; letter-spacing:-.5px; font-variant-numeric:tabular-nums; }
+.reception-overview :is(.reception-task small,.reception-serving-total span) { font-size:12px; line-height:18px; color:var(--reception-secondary); margin:0; }
+.reception-overview .reception-revenue { padding-left:24px; border-color:var(--reception-subtle); }
+.reception-overview .reception-revenue h2 { margin-bottom:16px; }
+.reception-overview .reception-revenue>div { padding-top:0; white-space:normal; gap:8px; }
+.reception-overview .reception-revenue strong { overflow-wrap:anywhere; }
+.reception-overview .reception-revenue>div>span { margin:0; font-size:22px; font-weight:400; text-decoration:none; }
+.reception-overview .reception-operations { grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,1.35fr); grid-template-rows:min-content 1fr; padding-top:24px; }
+.reception-overview .reception-serving { padding:0 24px 24px 0; }
+.reception-overview .reception-serving-total { flex-direction:row; margin-bottom:12px; }
+.reception-overview .reception-stacked-bar { display:flex; height:12px; overflow:hidden; border-radius:2px; background:var(--reception-subtle); margin-bottom:16px; }
+.reception-overview .reception-series-0 { background:#7895AF; }
+.reception-overview .reception-series-1 { background:#365B7D; }
+.reception-overview .reception-series-2 { background:#C8D5E0; }
+.reception-overview .reception-dashboard dt { font-size:12px; color:var(--reception-secondary); }
+.reception-overview .reception-serving-legend { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+.reception-overview .reception-dashboard .reception-serving-legend>div { display:block; padding:0; min-width:0; }
+.reception-overview .reception-serving-legend dt { font-size:11.5px; gap:6px; flex-wrap:wrap; }
+.reception-overview .reception-serving-legend dd { font-size:22px; line-height:28px; }
+.reception-overview .reception-rooms { padding:0 24px 24px; border-color:var(--reception-subtle); }
+.reception-overview .reception-room-summary { display:flex; flex-wrap:wrap; gap:16px; padding:0; }
+.reception-overview .reception-room-ring { width:123px; max-width:123px; flex:none; }
+.reception-overview .reception-room-summary dl { flex:1; min-width:120px; }
+.reception-overview .reception-room-summary dl>div { padding:7px 0; }
+.reception-overview .reception-ring-total { fill:#000; font:400 28px Inter,system-ui,sans-serif; }
+.reception-overview .reception-ring-unit { fill:#525252; font:400 12px Inter,system-ui,sans-serif; }
+.reception-overview .reception-dot.is-free { background:#365B7D; }
+.reception-overview .reception-dot.is-stay { background:#7895AF; }
+.reception-overview .reception-dot.is-clean { background:#E0E8EF; }
+.reception-overview .reception-dot.is-closed { background:#C8D5E0; }
+.reception-overview .reception-dot { width:8px; height:8px; }
+.reception-overview .reception-activity { padding-left:24px; border-color:var(--reception-subtle); }
+.reception-overview .reception-activity li { border-color:var(--reception-subtle); }
+.reception-overview .reception-activity li>a { grid-template-columns:18px minmax(0,1fr) auto; gap:8px; padding:10px 0; border-radius:4px; }
+.reception-overview .reception-activity svg { width:18px; height:18px; color:var(--reception-secondary); }
+.reception-overview .reception-activity strong { font-size:13px; font-weight:500; line-height:18px; }
+.reception-overview .reception-customer { display:block; margin-top:3px; font-size:12px; line-height:17px; }
+.reception-overview .reception-event { min-width:0; overflow-wrap:anywhere; }
+.reception-overview .reception-activity small { margin-top:3px; font-size:11.5px; line-height:16px; color:var(--reception-secondary); }
+.reception-overview .reception-activity time { font-size:11px; line-height:16px; color:var(--reception-secondary); }
+.reception-overview .reception-dashboard :is(.reception-task,.reception-activity li>a):hover { background:var(--reception-hover); color:#000; }
+.reception-overview :is(.reception-task,.reception-activity li>a,.reception-profile) { transition:background-color 160ms,color 160ms; }
+.reception-overview .reception-profile:hover { background:var(--reception-hover); }
+.reception-overview .reception-schedule { padding-top:24px; border-color:var(--reception-subtle); display:flex; flex-direction:column; }
+.reception-overview .reception-section-heading>a { font-size:12px; color:var(--reception-brand); }
+.reception-overview .reception-section-heading>a:hover { text-decoration:underline; }
+.reception-overview .reception-legend { order:1; justify-content:center; padding:16px 0 0; gap:24px; font-size:12px; color:var(--reception-secondary); }
+.reception-overview .reception-chart-area { margin-top:16px; }
+.reception-overview .reception-chart-axis,.reception-overview .reception-bars { height:140px; }
+.reception-overview .reception-chart-axis { font-size:11.5px; color:var(--reception-secondary); }
+.reception-overview .reception-chart { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='40'%3E%3Cpath d='M0 .5H600' stroke='%23E5E7EB' stroke-dasharray='3 4'/%3E%3C/svg%3E"); background-size:100% calc(140px / 3); }
+.reception-overview .reception-bars { gap:7px; }
+.reception-overview .reception-bars>div { width:29px; }
+.reception-overview .reception-bars i { border-radius:2px 2px 0 0; }
+.reception-overview .reception-bars span { font-size:11.5px; color:var(--reception-secondary); }
+.reception-overview .reception-chart-group>small { font-size:11.5px; line-height:16px; color:var(--reception-secondary); }
+.reception-overview .reception-dashboard .is-receive { background:#365B7D; border:0; }
+.reception-overview .reception-dashboard .is-handover { background:#A8BCCE; border:0; }
+.reception-overview .reception-empty { color:var(--reception-secondary); font-size:12px; }
+/* Reflow content instead of scaling typography with the viewport. */
+@media (min-width:761px) {
+    .reception-overview .staff-shell.is-collapsed .staff-sidebar { width:58px; flex-basis:58px; }
+    .reception-overview .staff-shell.is-collapsed .reception-brand { padding-inline:15px; }
+}
+@media (max-width:760px) {
+    .reception-overview .staff-topbar { height:auto; padding:10px 16px; gap:8px; }
+    .reception-overview .staff-heading { padding-left:8px; }
+    .staff-body.reception-overview .staff-heading h1 { font-size:19px; }
+    .reception-overview .reception-header-tools { gap:8px; }
+    .reception-overview #reception-clock { font-size:11px; }
+    .staff-body.reception-overview .staff-content { padding:24px 16px; }
+    .reception-overview .reception-priority { grid-template-columns:1fr; }
+    .reception-overview .reception-task { padding-inline:12px; }
+    .reception-overview .reception-task>span:first-child { min-height:40px; }
+    .reception-overview .reception-revenue { border-left:0; padding:0; }
+    .reception-overview .reception-revenue h2 { margin-bottom:12px; }
+    .reception-overview .reception-operations { grid-template-columns:1fr; grid-template-rows:none; gap:24px; }
+    .reception-overview :is(.reception-serving,.reception-rooms,.reception-schedule,.reception-activity) { grid-column:1; grid-row:auto; padding:0; border:0; margin:0; }
+    .reception-overview .reception-activity { order:1; }
+    .reception-overview .reception-room-summary { flex-wrap:nowrap; }
+    .reception-overview .reception-bars>div { width:min(29px,6vw); }
+    .reception-overview .reception-legend { font-size:12px; }
+}
+/* Desktop density follows available height; content remains visible, never clipped. */
+@media (min-width:761px) {
+    .staff-body.reception-overview .staff-content { padding:16px 24px; }
+    .reception-overview .reception-priority { padding-bottom:16px; gap:20px; }
+    .reception-overview .reception-dashboard h2 { margin-bottom:12px; }
+    .reception-overview :is(.reception-work,.reception-revenue,.reception-activity) h2 { padding-bottom:8px; }
+    .reception-overview .reception-operations { padding-top:16px; }
+    .reception-overview .reception-serving { padding:0 16px 16px 0; }
+    .reception-overview .reception-rooms { padding:0 16px 16px; }
+    .reception-overview .reception-serving-total { margin-bottom:8px; }
+    .reception-overview .reception-stacked-bar { margin-bottom:12px; }
+    .reception-overview .reception-room-summary { display:grid; grid-template-columns:clamp(84px,10vw,123px) minmax(0,1fr); gap:12px; }
+    .reception-overview .reception-room-ring { width:100%; max-width:123px; }
+    .reception-overview .reception-room-summary dl { min-width:0; }
+    .reception-overview .reception-room-summary dl>div { gap:6px; }
+    .reception-overview .reception-room-summary dt { font-size:11.5px; gap:6px; white-space:normal; }
+    .reception-overview .reception-activity { padding-left:20px; }
+    .reception-overview .reception-activity li>a { padding:7px 0; }
+    .reception-overview .reception-activity strong { line-height:16px; }
+    .reception-overview .reception-customer { margin-top:2px; line-height:15px; }
+    .reception-overview .reception-activity small { margin-top:2px; line-height:14px; }
+    .reception-overview .reception-schedule { padding-top:16px; padding-right:20px; }
+    .reception-overview .reception-chart-area { margin-top:12px; }
+    .reception-overview .reception-chart-axis,.reception-overview .reception-bars { height:clamp(90px,calc(100dvh - 480px),140px); }
+    .reception-overview .reception-chart { background-size:100% calc(clamp(90px,calc(100dvh - 480px),140px) / 3); }
+    .reception-overview .reception-legend { padding-top:12px; }
+}
+@media (min-width:761px) and (max-width:1099px) {
+    .reception-overview .staff-shell:not(.is-collapsed) .staff-sidebar { width:132px; flex-basis:132px; }
+    .reception-overview .reception-brand { padding-inline:8px; gap:4px; }
+    .reception-overview .reception-brand-symbol { width:22px; height:22px; }
+    .reception-overview .reception-brand strong { font-size:17px; }
+    .reception-overview .staff-nav { padding-inline:4px; }
+    .staff-body.reception-overview .staff-nav-link { padding-inline:8px; gap:6px; font-size:12px; }
+    .reception-overview .reception-identity { margin-inline:8px; }
+    .reception-overview .reception-profile strong { font-size:11px; }
+    .staff-body.reception-overview .staff-content { padding-inline:16px; }
+    .reception-overview .reception-priority { gap:16px; }
+    .reception-overview .reception-revenue { padding-left:16px; }
+    .reception-overview .reception-serving-legend dt { font-size:10px; gap:4px; }
+    .reception-overview .reception-serving-legend { gap:4px; }
+    .reception-overview .reception-room-summary { gap:8px; }
+    .reception-overview .reception-activity { padding-left:16px; }
+}
+@media (min-width:761px) and (max-height:600px) {
+    .staff-body.reception-overview { --reception-kpi-size:28px; --reception-kpi-leading:34px; }
+    .reception-overview .staff-topbar,.reception-overview .reception-brand { height:46px; min-height:46px; }
+    .staff-body.reception-overview .staff-content { padding-block:8px; }
+    .reception-overview .reception-dashboard h2 { font-size:13px; line-height:18px; margin-bottom:8px; }
+    .reception-overview .reception-priority { padding-bottom:12px; }
+    .reception-overview .reception-operations { padding-top:12px; }
+    .reception-overview .reception-task>span:first-child { margin-bottom:4px; font-size:12px; }
+    .reception-overview .reception-stacked-bar { height:10px; margin-bottom:8px; }
+    .reception-overview .reception-serving-legend dd { font-size:20px; line-height:24px; }
+    .reception-overview .reception-serving-legend dt { font-size:9.5px; gap:3px; flex-wrap:nowrap; }
+    .reception-overview .reception-serving-legend .reception-dot { width:6px; height:6px; }
+    .reception-overview .reception-room-ring { max-width:100px; }
+    .reception-overview .reception-room-summary { grid-template-columns:minmax(0,100px) minmax(0,1fr); }
+    .reception-overview .reception-room-summary dl>div { padding:4px 0; }
+    .reception-overview .reception-activity li>a { grid-template-columns:16px minmax(0,1fr) auto; gap:6px; padding:3px 0; }
+    .reception-overview .reception-activity strong { font-size:11.5px; line-height:13px; }
+    .reception-overview .reception-customer { font-size:11px; line-height:12px; margin-top:1px; }
+    .reception-overview .reception-activity small { font-size:10px; line-height:11px; margin-top:1px; }
+    .reception-overview .reception-activity time { font-size:10px; line-height:14px; }
+    .reception-overview .reception-activity svg { width:16px; height:16px; }
+    .reception-overview .reception-schedule { padding-top:12px; }
+    .reception-overview .reception-chart-area { margin-top:8px; }
+    .reception-overview .reception-legend { padding-top:8px; font-size:11px; }
+}
+@media (prefers-reduced-motion:reduce) {
+    .reception-overview *, .reception-overview *::before, .reception-overview *::after { transition:none !important; animation:none !important; }
+}
+

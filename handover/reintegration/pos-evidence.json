@@ -1,0 +1,24 @@
+{
+  "results": [
+    {
+      "name": "New payment UI: quote, cash POS, repeat request, stock changes once",
+      "passed": true,
+      "sku": "SKU011",
+      "order": "DHfa6373ea2f0b5f29d4",
+      "before": "30.000",
+      "after": "29.000"
+    },
+    {
+      "name": "VT05 live branch-employees",
+      "passed": false,
+      "count": 0,
+      "text": "iết Thao tác\nNV004\tKho Thảo Điền\t—\tNhân viên kho\tPawNest Thảo Điền\tHoạt Động\tĐang Làm Việc\tChi tiết Thao tác\nNV002\tLễ tân Thảo Điền\t—\tNhân viên lễ tân\tPawNest Thảo Điền\tHoạt Động\tĐang Làm Việc\tChi tiết Thao tác\n6 mục · Trang 1/1 Trang trước Trang sau"
+    },
+    {
+      "name": "Live test exception",
+      "passed": false,
+      "error": "locator.innerText: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#staff-main')\u001b[22m\n\n    at C:\\Users\\anhhi\\AppData\\Local\\Temp\\PawNest-my-reintegration\\handover\\reintegration\\live-check.cjs:24:242"
+    }
+  ],
+  "errors": []
+}

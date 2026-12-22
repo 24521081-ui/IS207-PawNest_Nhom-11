@@ -26,3 +26,16 @@
 # File hệ điều hành
 .DS_Store
 Thumbs.db
+
+# Bàn giao fe/my-pushlai: chỉ giữ credential, session và log trên máy
+**/sessions/
+**/sess_*
+**/credentials-local.*
+**/*.local.cjs
+*.log.*
+# Báo cáo cũ có token phiên: giữ local, không đưa vào snapshot bàn giao
+/docs/testing/ActionNaming-*-results.json
+/docs/testing/F14-results.json
+/docs/testing/F16_F18-results.json
+/docs/testing/F17_F19-results.json
+/docs/testing/F17_F19_TestReport.md

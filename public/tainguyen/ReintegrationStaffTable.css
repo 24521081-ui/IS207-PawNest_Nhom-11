@@ -1,0 +1,102 @@
+.staff-body .staff-code {
+    display: inline-block;
+    max-width: min(15ch, 100%);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+.staff-body :is(.admin-table, .staff-table, .mg-scroll table, .stocktake table) tbody td {
+    vertical-align: middle;
+    padding-block: 10px;
+}
+
+.staff-body table:has(.staff-row-actions, td:last-child > .staff-table-link, .admin-table-link, [data-row], [data-index])
+    tr > :last-child {
+    text-align: right;
+}
+
+.staff-body .staff-row-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    white-space: nowrap;
+}
+
+.staff-body #staff-main table td:last-child :is(.staff-row-actions > button, .staff-table-link, .admin-table-link, button[data-row], button[data-index]) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    box-sizing: border-box;
+    width: 84px;
+    min-width: 0;
+    height: 34px;
+    min-height: 34px;
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--ops-line, #d6dce1);
+    border-radius: 8px;
+    background: white;
+    color: var(--ops-dark, #27364b);
+    line-height: 1;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.staff-body #staff-main table td:last-child .staff-row-actions > button.staff-more {
+    width: 34px;
+    letter-spacing: 1px;
+}
+
+.staff-body #staff-main table td:last-child :is(.staff-row-actions > button, .staff-table-link, .admin-table-link, button[data-row], button[data-index]):hover {
+    background: var(--ops-bg, #eef4fa);
+}
+
+.staff-options {
+    position: fixed;
+    inset: auto;
+    margin: 0;
+    padding: 5px;
+    border: 1px solid var(--ops-line, #d6dce1);
+    border-radius: 10px;
+    box-shadow: 0 6px 24px #17263826;
+}
+
+.staff-body #staff-main table .staff-options button {
+    display: block;
+    width: 100%;
+    margin: 0;
+    white-space: nowrap;
+}
+
+.staff-body :is(.staff-filter-form .staff-search-field, .admin-filters .admin-search, #bill-filter input) {
+    flex: 0 1 18rem;
+    min-width: 0;
+    max-width: 100%;
+}
+
+@media (min-width: 761px) {
+    .staff-body :is(.admin-table, .staff-table, .mg-scroll table) tbody tr {
+        height: 56px;
+    }
+}
+
+@media (max-width: 760px) {
+    .staff-body .admin-table tbody td:has(.staff-row-actions) {
+        grid-template-columns: 1fr auto;
+        align-items: center;
+    }
+    .staff-body .staff-table tbody td:last-child > .staff-table-link {
+        justify-self: end;
+    }
+    .staff-body .staff-table tbody td:last-child::before,
+    .staff-body .admin-table tbody td:has(.staff-row-actions)::before {
+        text-align: left;
+    }
+}

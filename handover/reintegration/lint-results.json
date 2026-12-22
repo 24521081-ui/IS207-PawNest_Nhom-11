@@ -1,0 +1,1172 @@
+[
+  {
+    "file": "app/Views/Components/ChanTrang.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/Components/DauTrang.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/Components/LoiNhapLieu.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/Components/ManagementPages.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/Components/MenuQuanTri.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/Components/MenuTaiKhoan.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/Components/MenuVanHanh.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/Components/NhanTrangThai.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/Components/PhanTrang.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/Components/ReintegrationManagementPages.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/Components/ReintegrationMenu.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/Components/TaiKhoanHeader.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/Components/ThongBao.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/Components/XacNhanThaoTac.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/CuaHang/LocChiNhanh.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/CuaHang/TrangChu.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/Errors/KhongCoQuyen.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/Errors/KhongTimThay.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/Errors/LoiServer.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/layouts/KhungCuaHang.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/layouts/KhungTaiKhoan.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/layouts/KhungVanHanh.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/VanHanh/BangVaForm.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/VanHanh/DanhMucDichVuChiNhanh.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/VanHanh/DanhSach.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/VanHanh/DuLieuXemTruoc.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/VanHanh/Portal.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/VanHanh/QuanLyXemTruoc.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/VanHanh/TongQuan.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/VanHanh/VongDoiDichVu.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/XacThuc/DangKy.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/XacThuc/DangNhap.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/XacThuc/DoiMatKhau.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/CuaHang/ChiNhanh/ChiTiet.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/CuaHang/ChiNhanh/DanhSach.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/CuaHang/DatHang/Forms.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/CuaHang/DatHang/KetQua.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/CuaHang/DatLich/Forms.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/CuaHang/DatLich/Forms_Informations.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/CuaHang/DatLich/KetQua.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/CuaHang/DichVu/ChiTietDV.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/CuaHang/DichVu/DanhSach.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/CuaHang/GioHang/DanhSach.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/CuaHang/HoaDon/PhieuBanHang.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/CuaHang/LuuTru/ChiTietLT.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/CuaHang/LuuTru/DanhSach.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/CuaHang/QuyenGop/Forms.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/CuaHang/QuyenGop/KetQua.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/CuaHang/QuyenGop/ThongTin.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/CuaHang/SanPham/ChiTietDanhMuc.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/CuaHang/SanPham/ChiTietSP.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/CuaHang/SanPham/ChonMua.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/CuaHang/SanPham/DanhSach.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/CuaHang/SanPham/PhanLoaiMau.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/CuaHang/ThanhToan/KetQua.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/CuaHang/ThanhToan/ThongTin.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/CuaHang/DatLich/Components/ChonChiNhanh.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/CuaHang/DatLich/Components/ChonDichVu.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/CuaHang/DatLich/Components/ChonGrooming.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/CuaHang/DatLich/Components/ChonLuuTru.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/CuaHang/DatLich/Components/ChonThuCungChiNhanh.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/CuaHang/DatLich/Components/DatCocVaKetQua.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/CuaHang/DatLich/Components/TongHopChiPhi.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/Refined/VanHanh/BaoCaoChiNhanh.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/Refined/VanHanh/DichVuChiNhanh.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/Refined/VanHanh/HangHoaChiNhanh.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/Refined/VanHanh/LichHenChiNhanh.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/Refined/VanHanh/NhanSuHeThong.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/Refined/VanHanh/NhanVien.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/Refined/VanHanh/PhanCong.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/Refined/VanHanh/PhongLuuTru.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/Refined/VanHanh/PhongLuuTruChiNhanh.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/Refined/VanHanh/ThongTinChiNhanh.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/Refined/VanHanh/TongQuanChiNhanh.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/Refined/VanHanh/TongQuanHeThong.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/Refined/VanHanh/TongQuanNguon.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/Refined/VanHanh/Kho/CountWorkspace.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/Refined/VanHanh/Kho/Inventory.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/Refined/VanHanh/Kho/Movements.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/Refined/VanHanh/Kho/TongQuan.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/Refined/VanHanh/Kho/Workspace.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/Refined/VanHanh/LichDat/Calendar.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/Refined/VanHanh/ThanhToan/Workspace.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/Refined/VanHanh/Kho/NhapKho/Workspace.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/TaiKhoan/DiaChi/DanhSach.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/TaiKhoan/DiaChi/Sua.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/TaiKhoan/DiaChi/Them.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/TaiKhoan/DonHang/ChiTiet.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/TaiKhoan/DonHang/DanhSach.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/TaiKhoan/GiaoDich/ChiTiet.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/TaiKhoan/GiaoDich/DanhSach.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/TaiKhoan/GiaoDich/HoaDon.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/TaiKhoan/HoSo/ChiTiet.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/TaiKhoan/HoSo/Sua.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/TaiKhoan/LichDat/ChiTiet.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/TaiKhoan/LichDat/DanhSach.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/TaiKhoan/LichDat/NhatKy.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/TaiKhoan/QuyenGop/ChiTiet.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/TaiKhoan/QuyenGop/DanhSach.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/TaiKhoan/ThuCung/ChiTiet.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/TaiKhoan/ThuCung/DanhSach.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/TaiKhoan/ThuCung/Sua.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/TaiKhoan/ThuCung/Them.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/VanHanh/BaoCao/DatLich.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/VanHanh/BaoCao/DonHang.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/VanHanh/BaoCao/ThanhToan.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/VanHanh/BaoCao/TonKho.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/VanHanh/ChiNhanh/ChiTiet.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/VanHanh/ChiNhanh/DanhSach.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/VanHanh/ChiNhanh/Sua.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/VanHanh/ChiNhanh/Them.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/VanHanh/DichVu/ChiTiet.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/VanHanh/DichVu/DanhSach.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/VanHanh/DichVu/Sua.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/VanHanh/DichVu/Them.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/VanHanh/DieuChuyenKho/ChiTiet.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/VanHanh/DieuChuyenKho/DanhSach.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/VanHanh/DieuChuyenKho/Forms.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/VanHanh/DonHang/ChiTiet.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/VanHanh/DonHang/DanhSach.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/VanHanh/DonHang/VanHanh.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/VanHanh/GiaoTra/VanHanh.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/VanHanh/KhachHang/ChiTiet.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/VanHanh/KhachHang/DanhSach.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/VanHanh/Kho/LichSuBienDong.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/VanHanh/Kho/TonKho.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/VanHanh/Kho/VanHanh.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/VanHanh/LichDat/ChiTiet.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/VanHanh/LichDat/DanhSach.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/VanHanh/LichDat/FormNhatKy.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/VanHanh/LuuTru/ChiTiet.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/VanHanh/LuuTru/DanhSach.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/VanHanh/LuuTru/Sua.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/VanHanh/LuuTru/Them.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/VanHanh/POS/DanhSach.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/VanHanh/QuyenGop/ChiTiet.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/VanHanh/QuyenGop/DanhSach.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/VanHanh/SanPham/ChiTiet.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/VanHanh/SanPham/DanhSach.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/VanHanh/SanPham/Sua.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/VanHanh/SanPham/Them.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/VanHanh/TaiKhoanNhanVien/CauHinhGiaoDien.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/VanHanh/TaiKhoanNhanVien/ChiTiet.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/VanHanh/TaiKhoanNhanVien/DanhSach.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/VanHanh/TaiKhoanNhanVien/PhanQuyen.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/VanHanh/TaiKhoanNhanVien/Sua.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/VanHanh/TaiKhoanNhanVien/Them.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/VanHanh/ThanhToan/ChiTiet.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/VanHanh/ThanhToan/DanhSach.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/VanHanh/ThanhToan/HoaDon.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/VanHanh/TongQuan/TrangChinh.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/VanHanh/Kho/NhapKho/ChiTiet.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/VanHanh/Kho/NhapKho/DanhSach.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/VanHanh/Kho/NhapKho/Forms.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/VanHanh/Kho/XuatKho/ChiTiet.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/VanHanh/Kho/XuatKho/DanhSach.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "app/Views/VanHanh/Kho/XuatKho/Forms.php",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "public/js/AdminConsole.js",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "public/js/AnhVeSinh.js",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "public/js/BangCuon.js",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "public/js/BaoCao.js",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "public/js/ChiNhanh.js",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "public/js/ChiTiet.js",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "public/js/Chung.js",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "public/js/DatHang.js",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "public/js/DatLich.js",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "public/js/DiaChi.js",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "public/js/DiaChiHanhChinh.js",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "public/js/DichVu.js",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "public/js/DichVuChiNhanh.js",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "public/js/DongHoVanHanh.js",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "public/js/DonHang.js",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "public/js/DonHangVanHanh.js",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "public/js/GioHang.js",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "public/js/HoaDon.js",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "public/js/HoaDonVanHanh.js",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "public/js/Kho.js",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "public/js/LeTan.js",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "public/js/LichChamSoc.js",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "public/js/LichDat.js",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "public/js/LuuTru.js",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "public/js/Management.js",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "public/js/MenuVanHanh.js",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "public/js/PhongLeTan.js",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "public/js/QuyenGop.js",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "public/js/ReintegrationBranchAnalytics.js",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "public/js/ReintegrationBranchBookings.js",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "public/js/ReintegrationBranchEmployees.js",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "public/js/ReintegrationBranchGoods.js",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "public/js/ReintegrationBranchInfo.js",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "public/js/ReintegrationBranchOverview.js",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "public/js/ReintegrationBranchReportCharts.js",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "public/js/ReintegrationBranchReports.js",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "public/js/ReintegrationBranchRooms.js",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "public/js/ReintegrationBranchServices.js",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "public/js/ReintegrationData.js",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "public/js/ReintegrationExecutiveCharts.js",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "public/js/ReintegrationExecutiveDashboard.js",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "public/js/ReintegrationOverviewLive.js",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "public/js/ReintegrationPhongLeTan.js",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "public/js/ReintegrationReceptionAssignment.js",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "public/js/ReintegrationReceptionCalendar.js",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "public/js/ReintegrationReceptionDashboard.js",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "public/js/ReintegrationReceptionLive.js",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "public/js/ReintegrationReceptionPayment.js",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "public/js/ReintegrationReceptionRoomData.js",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "public/js/ReintegrationReceptionShell.js",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "public/js/ReintegrationShell.js",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "public/js/ReintegrationStaffTable.js",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "public/js/ReintegrationTeamVanHanh.js",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "public/js/ReintegrationWarehouseCount.js",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "public/js/ReintegrationWarehouseCountDraft.js",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "public/js/ReintegrationWarehouseInventory.js",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "public/js/ReintegrationWarehouseMovements.js",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "public/js/ReintegrationWarehouseOverview.js",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "public/js/ReintegrationWarehouseReceiptDraft.js",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "public/js/ReintegrationWarehouseReceipts.js",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "public/js/ReintegrationWarehouseStatus.js",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "public/js/ReintegrationWorkforceCharts.js",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "public/js/ReintegrationWorkforceDashboard.js",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "public/js/SanPham.js",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "public/js/ServiceHeader.js",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "public/js/StaffDemo.js",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "public/js/Stocktake.js",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "public/js/TaiKhoan.js",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "public/js/TaiKhoanNhanVien.js",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "public/js/ThanhToan.js",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "public/js/ThuNgan.js",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "public/js/TongQuanKinhDoanh.js",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "public/js/TrangChu.js",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "public/js/VanHanh.js",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "public/js/VanHanhLuong.js",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "public/js/VongDoiDichVu.js",
+    "passed": true,
+    "error": ""
+  },
+  {
+    "file": "public/js/XacThuc.js",
+    "passed": true,
+    "error": ""
+  }
+]

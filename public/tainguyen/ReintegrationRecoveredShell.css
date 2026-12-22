@@ -1,0 +1,234 @@
+/* Original refined shell styles, scoped to recovered VT05 modules. */
+﻿/* Approved reception baseline. Loaded only on VT02 overview, after legacy theme. */
+@font-face {
+    font-family:Inter;
+    src:url('fonts/inter/Inter-variable.ttf') format('truetype');
+    font-style:normal;
+    font-weight:100 900;
+    font-display:swap;
+}
+.staff-body.recovered-role-shell {
+    --r:1px;
+    --reception-line:#D6DCE1;
+    --reception-subtle:#E5E7EB;
+    --reception-text:#000;
+    --reception-secondary:#525252;
+    --reception-brand:#003459;
+    --reception-hover:#EDF4F9;
+    --reception-active:#E5EEF7;
+    --reception-space-1:4px;
+    --reception-space-2:8px;
+    --reception-space-3:12px;
+    --reception-space-4:16px;
+    --reception-space-5:20px;
+    --reception-space-6:24px;
+    --reception-space-7:28px;
+    --reception-space-8:32px;
+    --reception-chart-navy:#365B7D;
+    --reception-chart-medium:#7895AF;
+    --reception-chart-light:#A8BCCE;
+    --reception-chart-soft:#C8D5E0;
+    --reception-chart-pale:#E0E8EF;
+    --reception-kpi-size:34px;
+    --reception-kpi-leading:42px;
+    font-family:Inter,'Be Vietnam Pro',system-ui,sans-serif;
+    font-synthesis:none;
+    color:var(--reception-text);
+    background:#fff;
+}
+.recovered-role-shell :is(button,a) { font-family:inherit; }
+.recovered-role-shell :is(a,button,summary):focus-visible { outline:2px solid var(--reception-brand); outline-offset:3px; }
+.recovered-role-shell .staff-shell:not(.is-collapsed) .staff-sidebar { width:184px; flex-basis:184px; }
+.recovered-role-shell .reception-brand { height:58px; padding:8px 12px; gap:8px; }
+.recovered-role-shell .reception-brand-symbol { width:28px; height:28px; color:var(--reception-brand); }
+.recovered-role-shell .reception-brand strong { font-size:20px; font-weight:500; letter-spacing:-.5px; }
+.recovered-role-shell .reception-brand small { font-size:11px; color:var(--reception-secondary); }
+.recovered-role-shell .staff-nav { padding:16px 8px; gap:4px; }
+.staff-body.recovered-role-shell .staff-nav-link { position:relative; min-height:35px; padding:7px 10px; gap:8px; border-radius:4px; font-size:13px; line-height:20px; color:#000; transition:background-color 160ms,color 160ms; }
+.staff-body.recovered-role-shell .staff-nav-link.is-active { background:var(--reception-active); box-shadow:none; font-weight:500; }
+.recovered-role-shell .staff-nav-link.is-active::before { content:''; position:absolute; left:0; height:19px; width:2px; background:var(--reception-brand); }
+.staff-body.recovered-role-shell .staff-nav-link:hover { background:var(--reception-hover); color:#000; transform:none; }
+.staff-body.recovered-role-shell .staff-nav-icon { flex-basis:16px; height:16px; color:var(--reception-secondary); }
+.recovered-role-shell .staff-nav-link:hover .staff-nav-icon { color:var(--reception-brand); }
+.recovered-role-shell .reception-identity { margin-inline:12px; padding:12px 0; }
+.recovered-role-shell .reception-profile { gap:8px; color:#000; border-radius:4px; }
+.recovered-role-shell .reception-profile strong { font-size:12px; line-height:17px; font-weight:500; }
+.recovered-role-shell .reception-profile small { font-size:11px; line-height:16px; color:var(--reception-secondary); }
+.staff-body.recovered-role-shell .reception-profile .staff-avatar { width:34px; height:34px; min-width:34px; background:var(--reception-brand); }
+.recovered-role-shell .staff-topbar { height:58px; min-height:58px; padding:10px 28px; gap:16px; }
+.staff-body.recovered-role-shell .staff-heading h1 { font-size:19px; line-height:26px; font-weight:500; color:#000; }
+.recovered-role-shell .staff-menu-toggle { width:24px; height:28px; }
+.recovered-role-shell #reception-clock { font-size:11px; color:var(--reception-secondary); }
+.recovered-role-shell .reception-header-tools { gap:16px; }
+.recovered-role-shell .reception-notifications summary { width:28px; height:28px; }
+.staff-body.recovered-role-shell .staff-content { padding:var(--reception-space-6) var(--reception-space-7); }
+.recovered-role-shell .reception-dashboard { font-size:13px; line-height:20px; color:#000; }
+.recovered-role-shell .reception-dashboard h2 { font-size:14px; line-height:20px; font-weight:500; margin-bottom:16px; }
+.recovered-role-shell .reception-priority { grid-template-columns:minmax(0,2.4fr) minmax(0,1fr); gap:24px; padding-bottom:24px; }
+.recovered-role-shell :is(.reception-work,.reception-revenue,.reception-activity) h2 { position:relative; padding-bottom:12px; border-bottom:1px solid var(--reception-subtle); }
+.recovered-role-shell :is(.reception-work,.reception-revenue,.reception-activity) h2::after { content:''; position:absolute; bottom:-1px; left:0; width:28px; height:2px; background:var(--reception-brand); }
+.recovered-role-shell .reception-tasks { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.recovered-role-shell .reception-task { padding:0 20px; border-color:var(--reception-subtle); border-radius:4px; }
+.recovered-role-shell .reception-task>span:first-child { display:flex; align-items:center; gap:8px; font-size:13px; line-height:20px; margin-bottom:8px; }
+.recovered-role-shell .reception-task svg { width:18px; height:18px; flex:none; }
+.recovered-role-shell [data-interaction='receive'] svg { color:#397453; }
+.recovered-role-shell [data-interaction='handover'] svg { color:#B54B4B; }
+.recovered-role-shell [data-interaction='receive']:hover svg { color:#254F38; }
+.recovered-role-shell [data-interaction='handover']:hover svg { color:#913D3D; }
+.recovered-role-shell :is(.reception-task>div,.reception-revenue>div,.reception-serving-total) { display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; }
+.recovered-role-shell :is(.reception-task strong,.reception-revenue strong,.reception-serving-total strong) { font-size:var(--reception-kpi-size); line-height:var(--reception-kpi-leading); font-weight:400; letter-spacing:-.5px; font-variant-numeric:tabular-nums; }
+.recovered-role-shell :is(.reception-task small,.reception-serving-total span) { font-size:12px; line-height:18px; color:var(--reception-secondary); margin:0; }
+.recovered-role-shell .reception-revenue { padding-left:24px; border-color:var(--reception-subtle); }
+.recovered-role-shell .reception-revenue h2 { margin-bottom:16px; }
+.recovered-role-shell .reception-revenue>div { padding-top:0; white-space:normal; gap:8px; }
+.recovered-role-shell .reception-revenue strong { overflow-wrap:anywhere; }
+.recovered-role-shell .reception-revenue>div>span { margin:0; font-size:22px; font-weight:400; text-decoration:none; }
+.recovered-role-shell .reception-operations { grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,1.35fr); grid-template-rows:min-content 1fr; padding-top:24px; }
+.recovered-role-shell .reception-serving { padding:0 24px 24px 0; }
+.recovered-role-shell .reception-serving-total { flex-direction:row; margin-bottom:12px; }
+.recovered-role-shell .reception-stacked-bar { display:flex; height:12px; overflow:hidden; border-radius:2px; background:var(--reception-subtle); margin-bottom:16px; }
+.recovered-role-shell .reception-series-0 { background:#7895AF; }
+.recovered-role-shell .reception-series-1 { background:#365B7D; }
+.recovered-role-shell .reception-series-2 { background:#C8D5E0; }
+.recovered-role-shell .reception-dashboard dt { font-size:12px; color:var(--reception-secondary); }
+.recovered-role-shell .reception-serving-legend { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+.recovered-role-shell .reception-dashboard .reception-serving-legend>div { display:block; padding:0; min-width:0; }
+.recovered-role-shell .reception-serving-legend dt { font-size:11.5px; gap:6px; flex-wrap:wrap; }
+.recovered-role-shell .reception-serving-legend dd { font-size:22px; line-height:28px; }
+.recovered-role-shell .reception-rooms { padding:0 24px 24px; border-color:var(--reception-subtle); }
+.recovered-role-shell .reception-room-summary { display:flex; flex-wrap:wrap; gap:16px; padding:0; }
+.recovered-role-shell .reception-room-ring { width:123px; max-width:123px; flex:none; }
+.recovered-role-shell .reception-room-summary dl { flex:1; min-width:120px; }
+.recovered-role-shell .reception-room-summary dl>div { padding:7px 0; }
+.recovered-role-shell .reception-ring-total { fill:#000; font:400 28px Inter,system-ui,sans-serif; }
+.recovered-role-shell .reception-ring-unit { fill:#525252; font:400 12px Inter,system-ui,sans-serif; }
+.recovered-role-shell .reception-dot.is-free { background:#365B7D; }
+.recovered-role-shell .reception-dot.is-stay { background:#7895AF; }
+.recovered-role-shell .reception-dot.is-clean { background:#E0E8EF; }
+.recovered-role-shell .reception-dot.is-closed { background:#C8D5E0; }
+.recovered-role-shell .reception-dot { width:8px; height:8px; }
+.recovered-role-shell .reception-activity { padding-left:24px; border-color:var(--reception-subtle); }
+.recovered-role-shell .reception-activity li { border-color:var(--reception-subtle); }
+.recovered-role-shell .reception-activity li>a { grid-template-columns:18px minmax(0,1fr) auto; gap:8px; padding:10px 0; border-radius:4px; }
+.recovered-role-shell .reception-activity svg { width:18px; height:18px; color:var(--reception-secondary); }
+.recovered-role-shell .reception-activity strong { font-size:13px; font-weight:500; line-height:18px; }
+.recovered-role-shell .reception-customer { display:block; margin-top:3px; font-size:12px; line-height:17px; }
+.recovered-role-shell .reception-event { min-width:0; overflow-wrap:anywhere; }
+.recovered-role-shell .reception-activity small { margin-top:3px; font-size:11.5px; line-height:16px; color:var(--reception-secondary); }
+.recovered-role-shell .reception-activity time { font-size:11px; line-height:16px; color:var(--reception-secondary); }
+.recovered-role-shell .reception-dashboard :is(.reception-task,.reception-activity li>a):hover { background:var(--reception-hover); color:#000; }
+.recovered-role-shell :is(.reception-task,.reception-activity li>a,.reception-profile) { transition:background-color 160ms,color 160ms; }
+.recovered-role-shell .reception-profile:hover { background:var(--reception-hover); }
+.recovered-role-shell .reception-schedule { padding-top:24px; border-color:var(--reception-subtle); display:flex; flex-direction:column; }
+.recovered-role-shell .reception-section-heading>a { font-size:12px; color:var(--reception-brand); }
+.recovered-role-shell .reception-section-heading>a:hover { text-decoration:underline; }
+.recovered-role-shell .reception-legend { order:1; justify-content:center; padding:16px 0 0; gap:24px; font-size:12px; color:var(--reception-secondary); }
+.recovered-role-shell .reception-chart-area { margin-top:16px; }
+.recovered-role-shell .reception-chart-axis,.recovered-role-shell .reception-bars { height:140px; }
+.recovered-role-shell .reception-chart-axis { font-size:11.5px; color:var(--reception-secondary); }
+.recovered-role-shell .reception-chart { background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='40'%3E%3Cpath d='M0 .5H600' stroke='%23E5E7EB' stroke-dasharray='3 4'/%3E%3C/svg%3E"); background-size:100% calc(140px / 3); }
+.recovered-role-shell .reception-bars { gap:7px; }
+.recovered-role-shell .reception-bars>div { width:29px; }
+.recovered-role-shell .reception-bars i { border-radius:2px 2px 0 0; }
+.recovered-role-shell .reception-bars span { font-size:11.5px; color:var(--reception-secondary); }
+.recovered-role-shell .reception-chart-group>small { font-size:11.5px; line-height:16px; color:var(--reception-secondary); }
+.recovered-role-shell .reception-dashboard .is-receive { background:#365B7D; border:0; }
+.recovered-role-shell .reception-dashboard .is-handover { background:#A8BCCE; border:0; }
+.recovered-role-shell .reception-empty { color:var(--reception-secondary); font-size:12px; }
+/* Reflow content instead of scaling typography with the viewport. */
+@media (min-width:761px) {
+    .recovered-role-shell .staff-shell.is-collapsed .staff-sidebar { width:58px; flex-basis:58px; }
+    .recovered-role-shell .staff-shell.is-collapsed .reception-brand { padding-inline:15px; }
+}
+@media (max-width:760px) {
+    .recovered-role-shell .staff-topbar { height:auto; padding:10px 16px; gap:8px; }
+    .recovered-role-shell .staff-heading { padding-left:8px; }
+    .staff-body.recovered-role-shell .staff-heading h1 { font-size:19px; }
+    .recovered-role-shell .reception-header-tools { gap:8px; }
+    .recovered-role-shell #reception-clock { font-size:11px; }
+    .staff-body.recovered-role-shell .staff-content { padding:24px 16px; }
+    .recovered-role-shell .reception-priority { grid-template-columns:1fr; }
+    .recovered-role-shell .reception-task { padding-inline:12px; }
+    .recovered-role-shell .reception-task>span:first-child { min-height:40px; }
+    .recovered-role-shell .reception-revenue { border-left:0; padding:0; }
+    .recovered-role-shell .reception-revenue h2 { margin-bottom:12px; }
+    .recovered-role-shell .reception-operations { grid-template-columns:1fr; grid-template-rows:none; gap:24px; }
+    .recovered-role-shell :is(.reception-serving,.reception-rooms,.reception-schedule,.reception-activity) { grid-column:1; grid-row:auto; padding:0; border:0; margin:0; }
+    .recovered-role-shell .reception-activity { order:1; }
+    .recovered-role-shell .reception-room-summary { flex-wrap:nowrap; }
+    .recovered-role-shell .reception-bars>div { width:min(29px,6vw); }
+    .recovered-role-shell .reception-legend { font-size:12px; }
+}
+/* Desktop density follows available height; content remains visible, never clipped. */
+@media (min-width:761px) {
+    .staff-body.recovered-role-shell .staff-content { padding:16px 24px; }
+    .recovered-role-shell .reception-priority { padding-bottom:16px; gap:20px; }
+    .recovered-role-shell .reception-dashboard h2 { margin-bottom:12px; }
+    .recovered-role-shell :is(.reception-work,.reception-revenue,.reception-activity) h2 { padding-bottom:8px; }
+    .recovered-role-shell .reception-operations { padding-top:16px; }
+    .recovered-role-shell .reception-serving { padding:0 16px 16px 0; }
+    .recovered-role-shell .reception-rooms { padding:0 16px 16px; }
+    .recovered-role-shell .reception-serving-total { margin-bottom:8px; }
+    .recovered-role-shell .reception-stacked-bar { margin-bottom:12px; }
+    .recovered-role-shell .reception-room-summary { display:grid; grid-template-columns:clamp(84px,10vw,123px) minmax(0,1fr); gap:12px; }
+    .recovered-role-shell .reception-room-ring { width:100%; max-width:123px; }
+    .recovered-role-shell .reception-room-summary dl { min-width:0; }
+    .recovered-role-shell .reception-room-summary dl>div { gap:6px; }
+    .recovered-role-shell .reception-room-summary dt { font-size:11.5px; gap:6px; white-space:normal; }
+    .recovered-role-shell .reception-activity { padding-left:20px; }
+    .recovered-role-shell .reception-activity li>a { padding:7px 0; }
+    .recovered-role-shell .reception-activity strong { line-height:16px; }
+    .recovered-role-shell .reception-customer { margin-top:2px; line-height:15px; }
+    .recovered-role-shell .reception-activity small { margin-top:2px; line-height:14px; }
+    .recovered-role-shell .reception-schedule { padding-top:16px; padding-right:20px; }
+    .recovered-role-shell .reception-chart-area { margin-top:12px; }
+    .recovered-role-shell .reception-chart-axis,.recovered-role-shell .reception-bars { height:clamp(90px,calc(100dvh - 480px),140px); }
+    .recovered-role-shell .reception-chart { background-size:100% calc(clamp(90px,calc(100dvh - 480px),140px) / 3); }
+    .recovered-role-shell .reception-legend { padding-top:12px; }
+}
+@media (min-width:761px) and (max-width:1099px) {
+    .recovered-role-shell .staff-shell:not(.is-collapsed) .staff-sidebar { width:132px; flex-basis:132px; }
+    .recovered-role-shell .reception-brand { padding-inline:8px; gap:4px; }
+    .recovered-role-shell .reception-brand-symbol { width:22px; height:22px; }
+    .recovered-role-shell .reception-brand strong { font-size:17px; }
+    .recovered-role-shell .staff-nav { padding-inline:4px; }
+    .staff-body.recovered-role-shell .staff-nav-link { padding-inline:8px; gap:6px; font-size:12px; }
+    .recovered-role-shell .reception-identity { margin-inline:8px; }
+    .recovered-role-shell .reception-profile strong { font-size:11px; }
+    .staff-body.recovered-role-shell .staff-content { padding-inline:16px; }
+    .recovered-role-shell .reception-priority { gap:16px; }
+    .recovered-role-shell .reception-revenue { padding-left:16px; }
+    .recovered-role-shell .reception-serving-legend dt { font-size:10px; gap:4px; }
+    .recovered-role-shell .reception-serving-legend { gap:4px; }
+    .recovered-role-shell .reception-room-summary { gap:8px; }
+    .recovered-role-shell .reception-activity { padding-left:16px; }
+}
+@media (min-width:761px) and (max-height:600px) {
+    .staff-body.recovered-role-shell { --reception-kpi-size:28px; --reception-kpi-leading:34px; }
+    .recovered-role-shell .staff-topbar,.recovered-role-shell .reception-brand { height:46px; min-height:46px; }
+    .staff-body.recovered-role-shell .staff-content { padding-block:8px; }
+    .recovered-role-shell .reception-dashboard h2 { font-size:13px; line-height:18px; margin-bottom:8px; }
+    .recovered-role-shell .reception-priority { padding-bottom:12px; }
+    .recovered-role-shell .reception-operations { padding-top:12px; }
+    .recovered-role-shell .reception-task>span:first-child { margin-bottom:4px; font-size:12px; }
+    .recovered-role-shell .reception-stacked-bar { height:10px; margin-bottom:8px; }
+    .recovered-role-shell .reception-serving-legend dd { font-size:20px; line-height:24px; }
+    .recovered-role-shell .reception-serving-legend dt { font-size:9.5px; gap:3px; flex-wrap:nowrap; }
+    .recovered-role-shell .reception-serving-legend .reception-dot { width:6px; height:6px; }
+    .recovered-role-shell .reception-room-ring { max-width:100px; }
+    .recovered-role-shell .reception-room-summary { grid-template-columns:minmax(0,100px) minmax(0,1fr); }
+    .recovered-role-shell .reception-room-summary dl>div { padding:4px 0; }
+    .recovered-role-shell .reception-activity li>a { grid-template-columns:16px minmax(0,1fr) auto; gap:6px; padding:3px 0; }
+    .recovered-role-shell .reception-activity strong { font-size:11.5px; line-height:13px; }
+    .recovered-role-shell .reception-customer { font-size:11px; line-height:12px; margin-top:1px; }
+    .recovered-role-shell .reception-activity small { font-size:10px; line-height:11px; margin-top:1px; }
+    .recovered-role-shell .reception-activity time { font-size:10px; line-height:14px; }
+    .recovered-role-shell .reception-activity svg { width:16px; height:16px; }
+    .recovered-role-shell .reception-schedule { padding-top:12px; }
+    .recovered-role-shell .reception-chart-area { margin-top:8px; }
+    .recovered-role-shell .reception-legend { padding-top:8px; font-size:11px; }
+}
+@media (prefers-reduced-motion:reduce) {
+    .recovered-role-shell *, .recovered-role-shell *::before, .recovered-role-shell *::after { transition:none !important; animation:none !important; }
+}
+

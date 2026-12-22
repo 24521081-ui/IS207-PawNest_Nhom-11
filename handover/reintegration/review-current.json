@@ -1,0 +1,666 @@
+{
+  "branch": "fe/my-reintegration",
+  "head": "191f124db9c3118491955fc1b81ba4ca3cc1875b",
+  "reviewed": [
+    {
+      "file": "app/Views/layouts/KhungVanHanh.php",
+      "sha256": "E5F27FDA18940952227B1C1CE1CF4326756D410866003BC6A149C20FE97B0B13",
+      "bytes": 43091,
+      "lines": 559,
+      "conflict_markers": false
+    },
+    {
+      "file": "app/Views/Components/ReintegrationManagementPages.php",
+      "sha256": "02268CAC4EE8A8475D803EE4B0F1D03EE734066EF3D63523A01211F4BCFCF1F9",
+      "bytes": 2803,
+      "lines": 52,
+      "conflict_markers": false
+    },
+    {
+      "file": "app/Views/Components/ReintegrationMenu.php",
+      "sha256": "A790E8195754B6CC316792C94C3EF4CFF5F56C87932D8D3A77D9E1C9D490AB58",
+      "bytes": 8758,
+      "lines": 77,
+      "conflict_markers": false
+    },
+    {
+      "file": "app/Views/Refined/VanHanh/BaoCaoChiNhanh.php",
+      "sha256": "B4D6BD9AA27BBFD35C100A376B281C20AE8CE7BC434C023CDEC15EA85B215D39",
+      "bytes": 354,
+      "lines": 3,
+      "conflict_markers": false
+    },
+    {
+      "file": "app/Views/Refined/VanHanh/DichVuChiNhanh.php",
+      "sha256": "D4B7279644938BBED75FCE59DD9B6D93C92F8494BE1B5777BECEB1BFF96CD01D",
+      "bytes": 330,
+      "lines": 3,
+      "conflict_markers": false
+    },
+    {
+      "file": "app/Views/Refined/VanHanh/HangHoaChiNhanh.php",
+      "sha256": "439834E72666A95F5E0EFF9012BBD87872E8F1149EA306A084779935EA11CFF7",
+      "bytes": 328,
+      "lines": 3,
+      "conflict_markers": false
+    },
+    {
+      "file": "app/Views/Refined/VanHanh/Kho/CountWorkspace.php",
+      "sha256": "48B902A6056B037662A27DC4632945EF4A2682AC668790953E0B7B096967255E",
+      "bytes": 3683,
+      "lines": 9,
+      "conflict_markers": false
+    },
+    {
+      "file": "app/Views/Refined/VanHanh/Kho/Inventory.php",
+      "sha256": "89164EEE22A73C389C5F212176309D68734E614ED846ADBE5E657FE77838AA3D",
+      "bytes": 2094,
+      "lines": 9,
+      "conflict_markers": false
+    },
+    {
+      "file": "app/Views/Refined/VanHanh/Kho/Movements.php",
+      "sha256": "8684BB32B7A04C1942279528431DB90A1348FEFE8EF07CF3D05255953A190D23",
+      "bytes": 2078,
+      "lines": 14,
+      "conflict_markers": false
+    },
+    {
+      "file": "app/Views/Refined/VanHanh/Kho/NhapKho/Workspace.php",
+      "sha256": "1A63BFC83D5BB991ED69AA8749D12B3979ECB8F982D570C7C3310C77BB756ADE",
+      "bytes": 2105,
+      "lines": 9,
+      "conflict_markers": false
+    },
+    {
+      "file": "app/Views/Refined/VanHanh/Kho/TongQuan.php",
+      "sha256": "948B14D29C1ABCCDE6A2A5EF86CB25AD22FD4D64C9DAC8FC5FD7EFE39ECB185B",
+      "bytes": 1890,
+      "lines": 15,
+      "conflict_markers": false
+    },
+    {
+      "file": "app/Views/Refined/VanHanh/Kho/Workspace.php",
+      "sha256": "965771E874E529A3B5BFC54350E71B00FD75BD8EAD9B73F4862E1A4842DDD838",
+      "bytes": 2313,
+      "lines": 14,
+      "conflict_markers": false
+    },
+    {
+      "file": "app/Views/Refined/VanHanh/LichDat/Calendar.php",
+      "sha256": "326CAF25C9F31538090EA2D77B7DB4702084C331C630148C0E526EF90FB1436D",
+      "bytes": 280,
+      "lines": 3,
+      "conflict_markers": false
+    },
+    {
+      "file": "app/Views/Refined/VanHanh/LichHenChiNhanh.php",
+      "sha256": "9F65EE45FC6C04DBB49160FA463B117817440DA6E3AC07EB392A2C89E1E1CF25",
+      "bytes": 347,
+      "lines": 5,
+      "conflict_markers": false
+    },
+    {
+      "file": "app/Views/Refined/VanHanh/NhanSuHeThong.php",
+      "sha256": "A10564E76C74960922BC591A5878B7301412BFCB39C36444C681C1FBC522D663",
+      "bytes": 4037,
+      "lines": 20,
+      "conflict_markers": false
+    },
+    {
+      "file": "app/Views/Refined/VanHanh/NhanVien.php",
+      "sha256": "33AF5B62C07060BD61B4566C8E380C804862C639E30D3C06E627FC79EC39D070",
+      "bytes": 337,
+      "lines": 5,
+      "conflict_markers": false
+    },
+    {
+      "file": "app/Views/Refined/VanHanh/PhanCong.php",
+      "sha256": "657CADD621AE8A4ACFE8FB1F8AB34AE2B82ED063FE5EB43D53A436C01AF51D19",
+      "bytes": 298,
+      "lines": 5,
+      "conflict_markers": false
+    },
+    {
+      "file": "app/Views/Refined/VanHanh/PhongLuuTru.php",
+      "sha256": "37B25E97E9A6C28D6696DD9CAE110647F3ED6BD681ED3B6D5E615069E6A39B29",
+      "bytes": 274,
+      "lines": 3,
+      "conflict_markers": false
+    },
+    {
+      "file": "app/Views/Refined/VanHanh/PhongLuuTruChiNhanh.php",
+      "sha256": "0E5C18DAFF435903BC9DBE8C7C7C0891E91086B258744DBD632F5D5F6AEEC767",
+      "bytes": 292,
+      "lines": 3,
+      "conflict_markers": false
+    },
+    {
+      "file": "app/Views/Refined/VanHanh/ThanhToan/Workspace.php",
+      "sha256": "0409D3A0F45101683AE6A594F9E96E7137890831C0F371FE591DA1209B285599",
+      "bytes": 399,
+      "lines": 9,
+      "conflict_markers": false
+    },
+    {
+      "file": "app/Views/Refined/VanHanh/ThongTinChiNhanh.php",
+      "sha256": "06BD17AA3D6271239C902C3E78F8EF653D18565767683D744C8CE0B3865D02EF",
+      "bytes": 339,
+      "lines": 3,
+      "conflict_markers": false
+    },
+    {
+      "file": "app/Views/Refined/VanHanh/TongQuanChiNhanh.php",
+      "sha256": "BC1C773EA632BA2B7B939610F378483F9266035BD21DDAE8625DAE18E57ECA3D",
+      "bytes": 6673,
+      "lines": 77,
+      "conflict_markers": false
+    },
+    {
+      "file": "app/Views/Refined/VanHanh/TongQuanHeThong.php",
+      "sha256": "E5E55895FE1165E72102E424CD03EF68DA99AEB55A3A3F0BBE45D310DB04D246",
+      "bytes": 4222,
+      "lines": 23,
+      "conflict_markers": false
+    },
+    {
+      "file": "app/Views/Refined/VanHanh/TongQuanNguon.php",
+      "sha256": "B117342D7B3BCC2A8E058CFD4C8FB09F4D46E650B4311B6F28EE31EB7AE618E1",
+      "bytes": 1965,
+      "lines": 19,
+      "conflict_markers": false
+    },
+    {
+      "file": "public/js/ReintegrationBranchAnalytics.js",
+      "sha256": "DB9CB4A713A557F08C574D8803E27C5925FAA9B068BBBF9CDDF0CA7BFB350374",
+      "bytes": 8276,
+      "lines": 45,
+      "conflict_markers": false
+    },
+    {
+      "file": "public/js/ReintegrationBranchBookings.js",
+      "sha256": "698FCDD7269340E5EBDCDFB6A3BC5E04F9E354D510DB58A56D013F89C76B84DC",
+      "bytes": 23545,
+      "lines": 206,
+      "conflict_markers": false
+    },
+    {
+      "file": "public/js/ReintegrationBranchEmployees.js",
+      "sha256": "93968ADA70CADC95E5018746155A6C1614DA4FB9FB39D2D01E34028271B2BB4F",
+      "bytes": 22578,
+      "lines": 158,
+      "conflict_markers": false
+    },
+    {
+      "file": "public/js/ReintegrationBranchGoods.js",
+      "sha256": "0CD2DA1029D0CC43B55F3E23EA546C64BE97BF384BCD1D7C4276600D4468FC46",
+      "bytes": 28899,
+      "lines": 199,
+      "conflict_markers": false
+    },
+    {
+      "file": "public/js/ReintegrationBranchInfo.js",
+      "sha256": "CA5BA11D11639661359FD736404D00232E17B928DD07CB799F04969E43E64E05",
+      "bytes": 13304,
+      "lines": 80,
+      "conflict_markers": false
+    },
+    {
+      "file": "public/js/ReintegrationBranchOverview.js",
+      "sha256": "EBE3AD74174C7626CDBE818F9845AAE6B05E5098430037F117F776F148F3019F",
+      "bytes": 9419,
+      "lines": 111,
+      "conflict_markers": false
+    },
+    {
+      "file": "public/js/ReintegrationBranchReportCharts.js",
+      "sha256": "6EA5C7EECA8790BB8D095B5B1A8B5CA64278B6D66E69BA17D0ECEE406CC218AA",
+      "bytes": 9342,
+      "lines": 76,
+      "conflict_markers": false
+    },
+    {
+      "file": "public/js/ReintegrationBranchReports.js",
+      "sha256": "CCB3C72042FB2B1EAEC1D71DF0115DA19F2F546D76E988A3772EE18809323695",
+      "bytes": 23248,
+      "lines": 183,
+      "conflict_markers": false
+    },
+    {
+      "file": "public/js/ReintegrationBranchRooms.js",
+      "sha256": "D92C26A7BBCD14C5F24E5DF0B464F6E609169ABAF8405147C17BD6B35D5DB232",
+      "bytes": 21826,
+      "lines": 189,
+      "conflict_markers": false
+    },
+    {
+      "file": "public/js/ReintegrationBranchServices.js",
+      "sha256": "A21ADC0852B3C203A70FF8BC9BB4EF97B1896EFC4EC52ECA0698B521FF004A73",
+      "bytes": 20965,
+      "lines": 186,
+      "conflict_markers": false
+    },
+    {
+      "file": "public/js/ReintegrationData.js",
+      "sha256": "7BD4B0C67BE68D0F210D159F3FD2037B7EEC3567E0C5FDD7CD241121605BE694",
+      "bytes": 7239,
+      "lines": 31,
+      "conflict_markers": false
+    },
+    {
+      "file": "public/js/ReintegrationExecutiveCharts.js",
+      "sha256": "42355E4479D8DDFCFB318BA316F369479B33377E6A47E80BF3256A9F28D8EEDD",
+      "bytes": 12159,
+      "lines": 64,
+      "conflict_markers": false
+    },
+    {
+      "file": "public/js/ReintegrationExecutiveDashboard.js",
+      "sha256": "CEA3944BD15EF391B369FF228C6AE6D0E6E45E578571F9C378EC95E64DB7AC6C",
+      "bytes": 17908,
+      "lines": 73,
+      "conflict_markers": false
+    },
+    {
+      "file": "public/js/ReintegrationOverviewLive.js",
+      "sha256": "4BAE2483EBCD449E08AA29D47C6D8003FACADA4CC6FF544EF4A5317442BE8186",
+      "bytes": 9519,
+      "lines": 52,
+      "conflict_markers": false
+    },
+    {
+      "file": "public/js/ReintegrationPhongLeTan.js",
+      "sha256": "91DC9B95A51F4644CECD1E04B535F30C41372DD30DE4AFB8905BA0DAE07DAC40",
+      "bytes": 18506,
+      "lines": 172,
+      "conflict_markers": false
+    },
+    {
+      "file": "public/js/ReintegrationReceptionAssignment.js",
+      "sha256": "10CE3739378B0B7FD25755BBBB2D47F44BA3A5B7BC1692AF76A8CDA2F5BF9F2F",
+      "bytes": 20255,
+      "lines": 234,
+      "conflict_markers": false
+    },
+    {
+      "file": "public/js/ReintegrationReceptionCalendar.js",
+      "sha256": "AA0A9E779CDDAD849BDAD762FE19FC824F6F825F4BB769855658BAA9210EA0F0",
+      "bytes": 32136,
+      "lines": 300,
+      "conflict_markers": false
+    },
+    {
+      "file": "public/js/ReintegrationReceptionDashboard.js",
+      "sha256": "C31CCED9DF5C1787E888A50B0C6921F50F5504A7E1E4F534705997318BC4471E",
+      "bytes": 14637,
+      "lines": 165,
+      "conflict_markers": false
+    },
+    {
+      "file": "public/js/ReintegrationReceptionLive.js",
+      "sha256": "918B02CC5265B7ABB372653D77EEDA24F407970AB6190A39B3C4F7C9EDE470FC",
+      "bytes": 20619,
+      "lines": 236,
+      "conflict_markers": false
+    },
+    {
+      "file": "public/js/ReintegrationReceptionPayment.js",
+      "sha256": "17A142CBFB961BF1A5CCF57569B23F3D6F9B520E369B7AA0C5559F090380767B",
+      "bytes": 33841,
+      "lines": 359,
+      "conflict_markers": false
+    },
+    {
+      "file": "public/js/ReintegrationReceptionRoomData.js",
+      "sha256": "2AE49A784A757C37B48E461B116E4230EF99F4B641729B6C2DB91F9A7A7CCBA4",
+      "bytes": 5730,
+      "lines": 89,
+      "conflict_markers": false
+    },
+    {
+      "file": "public/js/ReintegrationReceptionShell.js",
+      "sha256": "3EFD00344B4C94E43704496A878E03162A3F88E5AC689E3DBD4AD116672A9D13",
+      "bytes": 1958,
+      "lines": 24,
+      "conflict_markers": false
+    },
+    {
+      "file": "public/js/ReintegrationShell.js",
+      "sha256": "0EDA8A4D6AE7E3A0F13BD471E51872C7806F9145BB3C98444EFF24AC61446B12",
+      "bytes": 2198,
+      "lines": 12,
+      "conflict_markers": false
+    },
+    {
+      "file": "public/js/ReintegrationStaffTable.js",
+      "sha256": "F1448DDF2FE951BE1A124A84FB18760426ABB43E920908F028C1EC87CFE632A4",
+      "bytes": 2352,
+      "lines": 53,
+      "conflict_markers": false
+    },
+    {
+      "file": "public/js/ReintegrationTeamVanHanh.js",
+      "sha256": "F209ACE3FC174B6DEE756FE69925217E23F219C5D0627079D84F3CABC6442F4C",
+      "bytes": 16080,
+      "lines": 258,
+      "conflict_markers": false
+    },
+    {
+      "file": "public/js/ReintegrationWarehouseCount.js",
+      "sha256": "F69CB27BC340C5BEE029664A19419B3A42ECD7427576B32CBF0D927F1CAFCB01",
+      "bytes": 12341,
+      "lines": 35,
+      "conflict_markers": false
+    },
+    {
+      "file": "public/js/ReintegrationWarehouseCountDraft.js",
+      "sha256": "7FDD20DDFD19435C5E7F37FD6EE30F983576293FFB836A91569818F4214C07BA",
+      "bytes": 1881,
+      "lines": 13,
+      "conflict_markers": false
+    },
+    {
+      "file": "public/js/ReintegrationWarehouseInventory.js",
+      "sha256": "2BE97C36372FB78ACCA9C42356AD410BC9C2CD5E84E125711A91646ADF5116C1",
+      "bytes": 9536,
+      "lines": 46,
+      "conflict_markers": false
+    },
+    {
+      "file": "public/js/ReintegrationWarehouseMovements.js",
+      "sha256": "2B09FB15F62898009E82464354C8E400899C670C28DA9D51181EBDFFE826E79C",
+      "bytes": 9893,
+      "lines": 58,
+      "conflict_markers": false
+    },
+    {
+      "file": "public/js/ReintegrationWarehouseOverview.js",
+      "sha256": "40BF644E987B9AE6A1F68961297E521FD525FCDE03D7F2E28E024DAA6B06F1A9",
+      "bytes": 8952,
+      "lines": 73,
+      "conflict_markers": false
+    },
+    {
+      "file": "public/js/ReintegrationWarehouseReceiptDraft.js",
+      "sha256": "DE67D0B9FE369D4A3307379532523F9484F2D89605415998E0C225CA868164D9",
+      "bytes": 2627,
+      "lines": 18,
+      "conflict_markers": false
+    },
+    {
+      "file": "public/js/ReintegrationWarehouseReceipts.js",
+      "sha256": "7762EADE8F552F8F301C80CDABC657FCCC447290F82ACB3B52B7B838478055CA",
+      "bytes": 15610,
+      "lines": 74,
+      "conflict_markers": false
+    },
+    {
+      "file": "public/js/ReintegrationWarehouseStatus.js",
+      "sha256": "F5F0184FDD47AFCAF8DE8A64E832A871FBA5058415CA49E063A73C5E00E10C60",
+      "bytes": 1972,
+      "lines": 27,
+      "conflict_markers": false
+    },
+    {
+      "file": "public/js/ReintegrationWorkforceCharts.js",
+      "sha256": "821250DE567AB941B2B03A65EA1641C75349457189B6CD62AFC8006BF217B222",
+      "bytes": 8777,
+      "lines": 39,
+      "conflict_markers": false
+    },
+    {
+      "file": "public/js/ReintegrationWorkforceDashboard.js",
+      "sha256": "9CAC07559BC254426B72373C351F11DE131C79608768304ED591E4201B522258",
+      "bytes": 22406,
+      "lines": 66,
+      "conflict_markers": false
+    },
+    {
+      "file": "public/tainguyen/ReintegrationAdminConsole.css",
+      "sha256": "C43D3F6828AE4594797AEEFFB668D843109C624E27F904B9AB4F334D69D88B7F",
+      "bytes": 23655,
+      "lines": 126,
+      "conflict_markers": false
+    },
+    {
+      "file": "public/tainguyen/ReintegrationBranchBookings.css",
+      "sha256": "3FC646C2ECF541F48F702965C5DC1A41DAAE9B65FCDFC9C9A4E37EBFF8F8873F",
+      "bytes": 6704,
+      "lines": 25,
+      "conflict_markers": false
+    },
+    {
+      "file": "public/tainguyen/ReintegrationBranchEmployees.css",
+      "sha256": "6E4E92DFB11C99DAF84B69DC62FC5147A21A62F3AB2959D52CF6D349916298B7",
+      "bytes": 9535,
+      "lines": 14,
+      "conflict_markers": false
+    },
+    {
+      "file": "public/tainguyen/ReintegrationBranchGoods.css",
+      "sha256": "9CFFCCE6852304BC827125D7FDE33D3EEFBE04914FE7826D2006F40CE319E385",
+      "bytes": 9387,
+      "lines": 121,
+      "conflict_markers": false
+    },
+    {
+      "file": "public/tainguyen/ReintegrationBranchInfo.css",
+      "sha256": "4236CE7BDE7C182DDCF49171E528C6B8E03E8048B238A291457D722E6A83CA01",
+      "bytes": 6998,
+      "lines": 77,
+      "conflict_markers": false
+    },
+    {
+      "file": "public/tainguyen/ReintegrationBranchOverview.css",
+      "sha256": "CA9D7518AB18B7B881FB1AD06861ED2B837672236534C4BF7950EE54D32C7817",
+      "bytes": 11118,
+      "lines": 47,
+      "conflict_markers": false
+    },
+    {
+      "file": "public/tainguyen/ReintegrationBranchReports.css",
+      "sha256": "93FC5929C857DC8091C0A3FBF9072C66D48FB916060401BE9FBCA15B40AB9DB4",
+      "bytes": 9445,
+      "lines": 94,
+      "conflict_markers": false
+    },
+    {
+      "file": "public/tainguyen/ReintegrationBranchRooms.css",
+      "sha256": "D8B42B4D074C86EB1D4A91C10D95890FF47A302CE0ACF3BCDA5E9CB03FE119BD",
+      "bytes": 11768,
+      "lines": 122,
+      "conflict_markers": false
+    },
+    {
+      "file": "public/tainguyen/ReintegrationBranchServices.css",
+      "sha256": "327428B1633F08C6380396F773CA3CD2F1C97DEC770ADE0EA9262C8E035D01C1",
+      "bytes": 7251,
+      "lines": 94,
+      "conflict_markers": false
+    },
+    {
+      "file": "public/tainguyen/ReintegrationChamSoc.css",
+      "sha256": "A59DCE8C0FA32FF9F8A29E2DB38D5EC890FA758CA9F519FA20DB396A160CB0F4",
+      "bytes": 2704,
+      "lines": 78,
+      "conflict_markers": false
+    },
+    {
+      "file": "public/tainguyen/ReintegrationExecutiveDashboard.css",
+      "sha256": "16D2556701855EC9DE40806138F0E2A048C6F85A7AAE098FE7C554740E3885AB",
+      "bytes": 12884,
+      "lines": 27,
+      "conflict_markers": false
+    },
+    {
+      "file": "public/tainguyen/ReintegrationIntegration.css",
+      "sha256": "8F5DB6BB161E16F859A0AF909AD01B5ADC523A66438BA73EE94A61B48F5296D8",
+      "bytes": 837,
+      "lines": 9,
+      "conflict_markers": false
+    },
+    {
+      "file": "public/tainguyen/ReintegrationManagement.css",
+      "sha256": "1578CC624116434E5843A8D74B41DE872AEA9ED57FF77593F6105B62CF9EDE9C",
+      "bytes": 3454,
+      "lines": 67,
+      "conflict_markers": false
+    },
+    {
+      "file": "public/tainguyen/ReintegrationMenuTaiKhoan.css",
+      "sha256": "3C1B9F1B98F250285F46781C4741A2386CBDEA3631814977E29F5C75C5E446B7",
+      "bytes": 2013,
+      "lines": 72,
+      "conflict_markers": false
+    },
+    {
+      "file": "public/tainguyen/ReintegrationPhongLeTan.css",
+      "sha256": "7391815F9C81DE93309331331B7083957687442B5FCB81892353FC7EC13C2B31",
+      "bytes": 8408,
+      "lines": 73,
+      "conflict_markers": false
+    },
+    {
+      "file": "public/tainguyen/ReintegrationReceptionAssignment.css",
+      "sha256": "D358CDFA652CE3585749CAF2F8756E1F6595A17E134F4F67C2E2FD266A7F0E9E",
+      "bytes": 10581,
+      "lines": 104,
+      "conflict_markers": false
+    },
+    {
+      "file": "public/tainguyen/ReintegrationReceptionCalendar.css",
+      "sha256": "AD12411F692E1602AA6BF4D3AF4E194B6778ACA20B732AD9B98936AA053A32F0",
+      "bytes": 15095,
+      "lines": 157,
+      "conflict_markers": false
+    },
+    {
+      "file": "public/tainguyen/ReintegrationReceptionDashboard.css",
+      "sha256": "54A2E64304023A1B1FF961DFCF7AF30E8B6D82BF3411711C8109EDF5086CFD3F",
+      "bytes": 17531,
+      "lines": 161,
+      "conflict_markers": false
+    },
+    {
+      "file": "public/tainguyen/ReintegrationReceptionLive.css",
+      "sha256": "32A7327FF5A94F81B0E1791B149675B3A867681269B64722C247FE0142091D3C",
+      "bytes": 1240,
+      "lines": 10,
+      "conflict_markers": false
+    },
+    {
+      "file": "public/tainguyen/ReintegrationReceptionOverview.css",
+      "sha256": "A7E39F6735B92E8C802286DCF78E7B38283A2C1F08318DE1DD5560A864671D25",
+      "bytes": 18649,
+      "lines": 233,
+      "conflict_markers": false
+    },
+    {
+      "file": "public/tainguyen/ReintegrationReceptionPayment.css",
+      "sha256": "A14890787491ADFDF378BF8067C6EE06E7481889E49778021E6298FC889B70EB",
+      "bytes": 15348,
+      "lines": 157,
+      "conflict_markers": false
+    },
+    {
+      "file": "public/tainguyen/ReintegrationStaffOpsTheme.css",
+      "sha256": "A65E0E1A0E13A5533CE72F825048F7995AC94DD25297A719988EEA3E87B08839",
+      "bytes": 26425,
+      "lines": 300,
+      "conflict_markers": false
+    },
+    {
+      "file": "public/tainguyen/ReintegrationStaffTable.css",
+      "sha256": "4764D0559EDF47D21FA054D360A71AED87F0E64002AED68788FD79E47022F3EA",
+      "bytes": 2728,
+      "lines": 102,
+      "conflict_markers": false
+    },
+    {
+      "file": "public/tainguyen/ReintegrationThuNgan.css",
+      "sha256": "421AA686D1F706048372354F2EF557BE94DDD594429AC4FDD001D5E2AD139ED9",
+      "bytes": 13724,
+      "lines": 313,
+      "conflict_markers": false
+    },
+    {
+      "file": "public/tainguyen/ReintegrationVanHanh.css",
+      "sha256": "50FF31BF036AB5D91B9BBB2B0E4C54E2FA5BE8CA38D6CEDBA5BCB49022FC33F2",
+      "bytes": 24875,
+      "lines": 298,
+      "conflict_markers": false
+    },
+    {
+      "file": "public/tainguyen/ReintegrationVanHanhBase.css",
+      "sha256": "CF19E0A48AC8D143B1BA062C2720EC0E4C83B637BAEABB3704CB8A3D756FE376",
+      "bytes": 5192,
+      "lines": 331,
+      "conflict_markers": false
+    },
+    {
+      "file": "public/tainguyen/ReintegrationWarehouseCount.css",
+      "sha256": "A5FCAD3BE69D4FFCC2C56BAAC59CC53246B664F40EAAE01F8A06BE89DD1DB92E",
+      "bytes": 4854,
+      "lines": 6,
+      "conflict_markers": false
+    },
+    {
+      "file": "public/tainguyen/ReintegrationWarehouseInventory.css",
+      "sha256": "76C2F1FEC4A08B2165168F6BC0333F365E91145DF290A9B77B34BE9D101F3808",
+      "bytes": 4990,
+      "lines": 6,
+      "conflict_markers": false
+    },
+    {
+      "file": "public/tainguyen/ReintegrationWarehouseMovements.css",
+      "sha256": "4621D823D91A599DC8CC0ED5E8D2B65B60DB5CEEA66AD73EC71F8394A0BF1DF4",
+      "bytes": 3601,
+      "lines": 6,
+      "conflict_markers": false
+    },
+    {
+      "file": "public/tainguyen/ReintegrationWarehouseOverview.css",
+      "sha256": "EF002FBBE0AB04DAB2B99A0AFB97244EF61CFEBE5F57E63F55E58DAC2E415822",
+      "bytes": 6503,
+      "lines": 44,
+      "conflict_markers": false
+    },
+    {
+      "file": "public/tainguyen/ReintegrationWarehouseReceipts.css",
+      "sha256": "C9D97A29152153076249C46205D4CEED6905F89717C0B293F1E5A9B63ECB00A1",
+      "bytes": 7903,
+      "lines": 31,
+      "conflict_markers": false
+    },
+    {
+      "file": "public/tainguyen/ReintegrationWorkforceDashboard.css",
+      "sha256": "0A3B7DC219A7525E2DD5C756B752A3FB33647DC8D606843CBEBCB32630738853",
+      "bytes": 12839,
+      "lines": 25,
+      "conflict_markers": false
+    },
+    {
+      "file": "public/tainguyen/fonts/inter/Inter-variable.ttf",
+      "sha256": "29160A80FF49DDCAB2C97711247E08B1FAB27A484A329CE8B813D820DC559031",
+      "bytes": 876576,
+      "lines": null,
+      "conflict_markers": false
+    },
+    {
+      "file": "public/tainguyen/fonts/inter/OFL.txt",
+      "sha256": "5B9321A4298CFEB6B34354164A1C3AFC3DB114569984C502B9B35D988FD58C57",
+      "bytes": 4377,
+      "lines": 93,
+      "conflict_markers": false
+    }
+  ],
+  "protected_count": 170,
+  "protected_changed": [],
+  "excel_present": false,
+  "original_worktree": {
+    "head": "1200da8d7ecba5e4ad7c42c0b6ffe6db59ebd916",
+    "baseline_head": "1200da8d7ecba5e4ad7c42c0b6ffe6db59ebd916",
+    "files_checked": 1701,
+    "changed": []
+  }
+}
