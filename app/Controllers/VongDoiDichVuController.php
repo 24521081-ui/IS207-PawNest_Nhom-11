@@ -4,9 +4,52 @@ require_once __DIR__.'/../Models/VongDoiDichVu.php';
 require_once __DIR__.'/GiuChoDatLichController.php';
 require_once __DIR__.'/../Models/ThaoTacDichVu.php';
 require_once __DIR__.'/../Models/VoucherDichVu.php';
+require_once __DIR__.'/../Models/PhanCongLeTan.php';
+require_once __DIR__.'/../Models/DoiGioGrooming.php';
+
+function ngayPhanCongHopLe(mixed $value): string
+{
+    if (is_string($value) && preg_match('/\A(20\d\d)-(\d\d)-(\d\d)\z/', $value, $parts)
+        && checkdate((int)$parts[2],(int)$parts[3],(int)$parts[1])) return $value;
+    throw new LoiXacThuc('Ngày phân công không hợp lệ.',400);
+}
 
 function xuLyGhiVongDoiDichVu(string $action,array $body):array
 {
+    if ($action==='doi-gio-grooming') {
+        $actor=yeuCauVaiTroNhanVien(['VT02']);
+        if (empty($actor['Ma_CN'])) throw new LoiXacThuc('Thiếu chi nhánh.',403);
+        if (array_diff(array_keys($body),['ma_dl','bat_dau','ma_yeu_cau','gio_hen_hien_tai']) || !is_string($body['ma_dl']??null) || !preg_match('/\A[A-Za-z0-9]{1,20}\z/',$body['ma_dl'])
+            || !is_string($body['bat_dau']??null) || !preg_match('/\A(20\d\d-\d\d-\d\d) \d\d:\d\d:00\z/',$body['bat_dau'],$parts)
+            || !is_string($body['ma_yeu_cau']??null) || !preg_match('/\A[a-f0-9]{32}\z/',$body['ma_yeu_cau'])) {
+            throw new LoiXacThuc('Dữ liệu hoặc xác nhận đổi giờ không hợp lệ.',400);
+        }
+        if (array_key_exists('gio_hen_hien_tai',$body) && (!is_string($body['gio_hen_hien_tai'])
+            || !preg_match('/\A20\d\d-\d\d-\d\d \d\d:\d\d:\d\d\z/',$body['gio_hen_hien_tai']))) {
+            throw new LoiXacThuc('Giờ hẹn hiện hành không hợp lệ.',400);
+        }
+        ngayPhanCongHopLe($parts[1]);
+        try { return luuDoiGioGrooming(database(),$actor,$body); }
+        catch (LoiDatLich $e) { throw new LoiXacThuc($e->getMessage(),$e->getCode()); }
+    }
+    if ($action === 'hoan-doi-ca') {
+        $actor = yeuCauVaiTroNhanVien(['VT02']);
+        if (empty($actor['Ma_CN'])) throw new LoiXacThuc('Thiếu chi nhánh.',403);
+        $keys = ['ngay','ma_nv','ma_nv_doi','phien_ban','phien_ban_doi'];
+        if (count($body)!==count($keys) || array_diff($keys,array_keys($body))) throw new LoiXacThuc('Dữ liệu hoán đổi ca không hợp lệ.',400);
+        ngayPhanCongHopLe($body['ngay']);
+        foreach (['ma_nv','ma_nv_doi'] as $key) {
+            if (!is_string($body[$key]) || trim($body[$key])==='' || strlen($body[$key])>20) throw new LoiXacThuc('Mã nhân viên không hợp lệ.',400);
+        }
+        if ($body['ma_nv']===$body['ma_nv_doi'] || !is_int($body['phien_ban']) || !is_int($body['phien_ban_doi'])) {
+            throw new LoiXacThuc('Dữ liệu hoán đổi ca không hợp lệ.',400);
+        }
+        try {
+            return ketQuaPhanCongLeTan(hoanDoiCaLeTan(database(),$actor,$body));
+        } catch (LoiDatLich $failure) {
+            throw new LoiXacThuc($failure->getMessage(),$failure->getCode());
+        }
+    }
     if($action==='danh-dau-da-doc'){
         $actor=yeuCauVaiTro(['VT01','VT02','VT03','VT05','VT06']);
         if(array_keys($body)!==['ma_thong_bao']||!is_string($body['ma_thong_bao'])||!preg_match('/\A[a-f0-9]{64}\z/',$body['ma_thong_bao']))throw new LoiXacThuc('Mã thông báo không hợp lệ.',400);
@@ -24,10 +67,15 @@ function xuLyGhiVongDoiDichVu(string $action,array $body):array
         $pdo=database();return giaoDichBooking($actor['Ma_CN'],[],$pdo,function()use($pdo,$actor,$body){
             $p=truyVanDichVu($pdo,'SELECT Ma_Phong,Trang_Thai FROM Phong WHERE Ma_Phong=? AND Ma_CN=? FOR UPDATE',[$body['ma_phong'],$actor['Ma_CN']])->fetch(PDO::FETCH_ASSOC);
             if(!$p)throw new LoiXacThuc('Không tìm thấy phòng trong chi nhánh.',404);
-            if($actor['Ma_VT']==='VT03'&&truyVanDichVu($pdo,"SELECT pc.Ma_NV_Thuc_Hien FROM CT_Dat_Phong r LEFT JOIN PC_Luu_Tru pc USING(Ma_CT_DP) WHERE r.Ma_Phong=? AND r.Trang_Thai='Hoàn Thành' AND r.Tra_Phong_Thuc_Te IS NOT NULL ORDER BY r.Tra_Phong_Thuc_Te DESC,r.Ma_CT_DP DESC LIMIT 1",[$body['ma_phong']])->fetchColumn()!==$actor['Ma_NV'])throw new LoiXacThuc('Phòng không thuộc công việc được giao.',403);
+            $cleaning = viecVeSinhCuaPhong($pdo,$body['ma_phong']);
+            if ($actor['Ma_VT']==='VT03') {
+                $assigned = $cleaning ? $cleaning['Ma_NV'] : truyVanDichVu($pdo,"SELECT pc.Ma_NV_Thuc_Hien FROM CT_Dat_Phong r LEFT JOIN PC_Luu_Tru pc USING(Ma_CT_DP) WHERE r.Ma_Phong=? AND r.Trang_Thai='Hoàn Thành' AND r.Tra_Phong_Thuc_Te IS NOT NULL ORDER BY r.Tra_Phong_Thuc_Te DESC,r.Ma_CT_DP DESC LIMIT 1",[$body['ma_phong']])->fetchColumn();
+                if ($assigned!==$actor['Ma_NV']) throw new LoiXacThuc('Phòng không thuộc công việc được giao.',403);
+            }
             yeuCauTrangThaiDichVu(in_array($p['Trang_Thai'],['Đang Vệ Sinh','Sẵn Sàng'],true),'Phòng không trong trạng thái vệ sinh.');
             yeuCauTrangThaiDichVu(!truyVanDichVu($pdo,"SELECT 1 FROM CT_Dat_Phong WHERE Ma_Phong=? AND (Trang_Thai='Đang Lưu Trú' OR (Nhan_Phong_Thuc_Te IS NOT NULL AND Tra_Phong_Thuc_Te IS NULL))",[$body['ma_phong']])->fetchColumn(),'Phòng còn thú cưng lưu trú.');
             if($p['Trang_Thai']==='Đang Vệ Sinh')truyVanDichVu($pdo,"UPDATE Phong SET Trang_Thai='Sẵn Sàng' WHERE Ma_Phong=?",[$body['ma_phong']]);
+            if ($cleaning) truyVanDichVu($pdo,'UPDATE Cong_Viec_Ve_Sinh SET Ket_Thuc_Thuc_Te=NOW() WHERE Ma_CT_DP=?',[$cleaning['Ma_CT_DP']]);
             return ['Ma_Phong'=>$body['ma_phong'],'Trang_Thai'=>'Sẵn Sàng'];
         });
     }
@@ -48,8 +96,23 @@ function xuLyGhiVongDoiDichVu(string $action,array $body):array
         'phan-hoi-phu-thu'=>['ma_dl','ma_pt','dong_y'],default=>['ma_dl']
     };
     $optional=in_array($action,['phan-cong-grooming','phan-cong-luu-tru'],true)?['ma_nv_truoc']:[];
+    if ($action==='check-in') $optional=['ma_thu_cung','xac_nhan_huy'];
     if(array_diff(array_keys($body),array_merge($keys,$optional))||array_diff($keys,array_keys($body)))throw new LoiXacThuc('Dữ liệu thao tác không hợp lệ.',400);
     foreach($body as $key=>$v){
+        if ($key==='ma_thu_cung') {
+            if (!is_array($v) || !array_is_list($v) || !$v || count($v)>chinhSachGrooming()['max_pets']) {
+                throw new LoiXacThuc('Danh sách thú cưng tiếp nhận không hợp lệ.',400);
+            }
+            foreach ($v as $pet) {
+                if (!is_string($pet) || $pet==='' || strlen($pet)>20) throw new LoiXacThuc('Mã thú cưng không hợp lệ.',400);
+            }
+            if (count($v)!==count(array_unique($v))) throw new LoiXacThuc('Danh sách thú cưng bị trùng.',400);
+            continue;
+        }
+        if ($key==='xac_nhan_huy') {
+            if (!is_bool($v) || !isset($body['ma_thu_cung'])) throw new LoiXacThuc('Thiếu danh sách thú cưng đã xác nhận.',400);
+            continue;
+        }
         if($key==='phan_cong'){
             if(!is_array($v)||!array_is_list($v)||!$v)throw new LoiXacThuc('Thiếu danh sách phân công.',400);
             foreach($v as $i=>$job){
@@ -74,19 +137,44 @@ function xuLyGhiVongDoiDichVu(string $action,array $body):array
 function xuLyDocVongDoiDichVu(string $action,array $query):array
 {
     $actor=yeuCauVaiTro(['VT01','VT02','VT03','VT05','VT06']);$pdo=database();$pdo->exec("SET time_zone='+07:00'");
+    if ($action==='khung-gio-doi-grooming') {
+        $actor=yeuCauVaiTroNhanVien(['VT02']);
+        if (empty($actor['Ma_CN'])) throw new LoiXacThuc('Thiếu chi nhánh.',403);
+        if (count($query)!==2 || !is_string($query['ma_dl']??null) || !preg_match('/\A[A-Za-z0-9]{1,20}\z/',$query['ma_dl'])) {
+            throw new LoiXacThuc('Mã lịch điều chỉnh không hợp lệ.',400);
+        }
+        $quote=phuongAnDoiGioGrooming($pdo,$actor,$query['ma_dl'],ngayPhanCongHopLe($query['ngay']??null));
+        foreach ($quote['slots'] as &$slot) unset($slot['jobs']);
+        unset($slot);
+        return $quote;
+    }
+    if ($action === 'phan-cong-le-tan') {
+        $reception = yeuCauVaiTroNhanVien(['VT02']);
+        if (empty($reception['Ma_CN'])) throw new LoiXacThuc('Thiếu phạm vi chi nhánh.',403);
+        if (array_diff(array_keys($query),['ngay'])) throw new LoiXacThuc('Bộ lọc phân công không hợp lệ.',400);
+        return ketQuaPhanCongLeTan(duLieuPhanCongLeTan($pdo,$reception['Ma_CN'],ngayPhanCongHopLe($query['ngay']??null)));
+    }
+    if ($action === 'hoat-dong-le-tan') {
+        $reception = yeuCauVaiTroNhanVien(['VT02']);
+        if (empty($reception['Ma_CN'])) throw new LoiXacThuc('Thiếu phạm vi chi nhánh.',403);
+        if ($query) throw new LoiXacThuc('Không nhận bộ lọc hoạt động lễ tân.',400);
+        return hoatDongLeTan($pdo, $reception['Ma_CN']);
+    }
     if($action==='phong'){
         yeuCauVaiTro(['VT02','VT03','VT05','VT06']);if($query)throw new LoiXacThuc('Không nhận bộ lọc phòng.',400);
         $params=[];$scope='1=1';if($actor['Ma_VT']!=='VT06'){
             if(empty($actor['Ma_CN']))throw new LoiXacThuc('Thiếu phạm vi chi nhánh.',403);$scope='p.Ma_CN=?';$params[]=$actor['Ma_CN'];
         }
         if($actor['Ma_VT']==='VT03'){
-            $scope.=" AND (EXISTS(SELECT 1 FROM CT_Dat_Phong r JOIN PC_Luu_Tru pc USING(Ma_CT_DP) WHERE r.Ma_Phong=p.Ma_Phong AND pc.Ma_NV_Thuc_Hien=? AND r.Trang_Thai IN ('Đã Giữ Chỗ','Đang Lưu Trú')) OR (p.Trang_Thai='Đang Vệ Sinh' AND (SELECT pc.Ma_NV_Thuc_Hien FROM CT_Dat_Phong r LEFT JOIN PC_Luu_Tru pc USING(Ma_CT_DP) WHERE r.Ma_Phong=p.Ma_Phong AND r.Trang_Thai='Hoàn Thành' AND r.Tra_Phong_Thuc_Te IS NOT NULL ORDER BY r.Tra_Phong_Thuc_Te DESC,r.Ma_CT_DP DESC LIMIT 1)=?))";
+            $cleaningJoin = coNguonCaLam($pdo) ? 'LEFT JOIN Cong_Viec_Ve_Sinh vs USING(Ma_CT_DP)' : '';
+            $cleaner = $cleaningJoin ? 'IF(vs.Ma_CT_DP IS NULL,pc.Ma_NV_Thuc_Hien,vs.Ma_NV)' : 'pc.Ma_NV_Thuc_Hien';
+            $scope.=" AND (EXISTS(SELECT 1 FROM CT_Dat_Phong r JOIN PC_Luu_Tru pc USING(Ma_CT_DP) WHERE r.Ma_Phong=p.Ma_Phong AND pc.Ma_NV_Thuc_Hien=? AND r.Trang_Thai IN ('Đã Giữ Chỗ','Đang Lưu Trú')) OR (p.Trang_Thai='Đang Vệ Sinh' AND (SELECT $cleaner FROM CT_Dat_Phong r LEFT JOIN PC_Luu_Tru pc USING(Ma_CT_DP) $cleaningJoin WHERE r.Ma_Phong=p.Ma_Phong AND r.Trang_Thai='Hoàn Thành' AND r.Tra_Phong_Thuc_Te IS NOT NULL ORDER BY r.Tra_Phong_Thuc_Te DESC,r.Ma_CT_DP DESC LIMIT 1)=?))";
             array_push($params,$actor['Ma_NV'],$actor['Ma_NV']);
         }
-        $rooms=truyVanDichVu($pdo,"SELECT p.Ma_Phong,p.Ten_Phong,p.Ma_CN,n.Ten_CN,l.Ten_Loai_Phong,p.Trang_Thai FROM Phong p JOIN Chi_Nhanh n ON n.Ma_CN=p.Ma_CN JOIN Loai_Phong l ON l.Ma_Loai_Phong=p.Ma_Loai_Phong WHERE $scope ORDER BY p.Ma_CN,p.Ma_Phong",$params)->fetchAll(PDO::FETCH_ASSOC);
+        $rooms=truyVanDichVu($pdo,"SELECT p.Ma_Phong,p.Ten_Phong,p.Ma_CN,n.Ten_CN,p.Ma_Loai_Phong,l.Ten_Loai_Phong,p.Trang_Thai FROM Phong p JOIN Chi_Nhanh n ON n.Ma_CN=p.Ma_CN JOIN Loai_Phong l ON l.Ma_Loai_Phong=p.Ma_Loai_Phong WHERE $scope ORDER BY p.Ma_CN,p.Ma_Phong",$params)->fetchAll(PDO::FETCH_ASSOC);
         $onlyMine=$actor['Ma_VT']==='VT03'?' AND pc.Ma_NV_Thuc_Hien=?':'';
         if($onlyMine)$params[]=$actor['Ma_NV'];
-        $bookings=truyVanDichVu($pdo,"SELECT r.Ma_Phong,r.Ma_DL,r.Trang_Thai,r.Nhan_Phong_Du_Kien,r.Tra_Phong_Du_Kien,r.Nhan_Phong_Thuc_Te,r.Tra_Phong_Thuc_Te,t.Ho_Ten,
+        $bookings=truyVanDichVu($pdo,"SELECT r.Ma_Phong,r.Ma_CT_DP,r.Ma_DL,r.Trang_Thai,r.Nhan_Phong_Du_Kien,r.Tra_Phong_Du_Kien,r.Nhan_Phong_Thuc_Te,r.Tra_Phong_Thuc_Te,t.Ho_Ten,
             (SELECT GROUP_CONCAT(c.Ten_TC ORDER BY c.Ma_TC SEPARATOR ', ') FROM CT_TC_Dat_Phong x JOIN Thu_Cung c USING(Ma_TC) WHERE x.Ma_CT_DP=r.Ma_CT_DP) Thu_Cung,
             (r.Nhan_Phong_Du_Kien>NOW()) Sap_Toi
             FROM Phong p JOIN CT_Dat_Phong r USING(Ma_Phong) JOIN Dat_Lich d USING(Ma_DL)
@@ -95,7 +183,22 @@ function xuLyDocVongDoiDichVu(string $action,array $query):array
             AND NOT ".dieuKienNhomLichDichVu('da-huy')." ORDER BY r.Nhan_Phong_Du_Kien",$params)->fetchAll(PDO::FETCH_ASSOC);
         $byRoom=[];
         foreach($bookings as $row)$byRoom[$row['Ma_Phong']][]=$row;
-        foreach($rooms as &$room)$room['Lich']=$byRoom[$room['Ma_Phong']]??[];
+        $cleaning=[];
+        if ($actor['Ma_VT']==='VT02' && coNguonCaLam($pdo)) {
+            $jobs=truyVanDichVu($pdo,"SELECT r.Ma_Phong,v.Ma_CT_DP,v.Bat_Dau_Du_Kien,t.Ho_Ten
+                FROM Cong_Viec_Ve_Sinh v JOIN CT_Dat_Phong r USING(Ma_CT_DP)
+                JOIN Phong p USING(Ma_Phong) JOIN Dat_Lich d USING(Ma_DL)
+                LEFT JOIN Nhan_Vien nv ON nv.Ma_NV=v.Ma_NV AND nv.Ma_CN=p.Ma_CN
+                LEFT JOIN Tai_Khoan t ON t.Ma_TK=nv.Ma_TK
+                WHERE p.Ma_CN=? AND d.Ma_CN=p.Ma_CN AND p.Trang_Thai='Đang Vệ Sinh'
+                AND r.Trang_Thai='Hoàn Thành' AND r.Tra_Phong_Thuc_Te IS NOT NULL AND v.Ket_Thuc_Thuc_Te IS NULL
+                ORDER BY r.Tra_Phong_Thuc_Te DESC,r.Ma_CT_DP DESC",[$actor['Ma_CN']])->fetchAll();
+            foreach ($jobs as $job) $cleaning[$job['Ma_Phong']]??=$job;
+        }
+        foreach($rooms as &$room){
+            $room['Lich']=$byRoom[$room['Ma_Phong']]??[];
+            if (isset($cleaning[$room['Ma_Phong']])) $room['Ve_Sinh']=$cleaning[$room['Ma_Phong']];
+        }
         return $rooms;
     }
     if($action==='nhan-vien'){

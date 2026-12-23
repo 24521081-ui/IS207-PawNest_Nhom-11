@@ -1,0 +1,101 @@
+{
+  "checks": [
+    "Đăng nhập lễ tân mẫu bằng API",
+    "PA1 đọc chi tiết đúng mã, không đổi URL hay kích thước",
+    "PA1 khôi phục focus và scroll",
+    "Calendar 08:00–20:00 đủ ở 5 viewport, 0px tràn, card không bị cắt",
+    "Bàn giao tại 20:00 nằm ở khung cuối và giữ giờ thật",
+    "Mở tìm kiếm giữ chiều cao Calendar",
+    "Tìm theo mã",
+    "Tìm theo tên có dấu",
+    "Tìm theo tên không dấu",
+    "Tìm theo điện thoại",
+    "Tìm theo tên thú",
+    "Kết quả tìm kiếm mở cùng Detail Panel",
+    "Xóa từ khóa giữ bộ lọc dịch vụ",
+    "Chế độ Ngày vẫn dùng dữ liệu thật",
+    "Dependency ChiTiet.js nạp đúng một lần trước VongDoiDichVu",
+    "Smoke các tab Phân công, Phòng, Thanh toán, Đơn hàng và Khách hàng",
+    "Phiên CN02 không đọc phòng CN01",
+    "Panel đến trễ giữ bộ chọn ngày, giờ và xác nhận khóa khi chưa có backend",
+    "Quay lại đúng Group Panel"
+  ],
+  "viewports": [
+    {
+      "width": 1280,
+      "height": 720,
+      "from": "08:00",
+      "to": "20:00",
+      "vertical": 0,
+      "horizontal": 0,
+      "mainScroll": 0,
+      "legend": 720,
+      "shell": [
+        64,
+        216
+      ],
+      "cardFits": true
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "from": "08:00",
+      "to": "20:00",
+      "vertical": 0,
+      "horizontal": 0,
+      "mainScroll": 0,
+      "legend": 768,
+      "shell": [
+        64,
+        216
+      ],
+      "cardFits": true
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "from": "08:00",
+      "to": "20:00",
+      "vertical": 0,
+      "horizontal": 0,
+      "mainScroll": 0,
+      "legend": 900,
+      "shell": [
+        64,
+        216
+      ],
+      "cardFits": true
+    },
+    {
+      "width": 1536,
+      "height": 864,
+      "from": "08:00",
+      "to": "20:00",
+      "vertical": 0,
+      "horizontal": 0,
+      "mainScroll": 0,
+      "legend": 864,
+      "shell": [
+        64,
+        216
+      ],
+      "cardFits": true
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "from": "08:00",
+      "to": "20:00",
+      "vertical": 0,
+      "horizontal": 0,
+      "mainScroll": 0,
+      "legend": 1080,
+      "shell": [
+        64,
+        216
+      ],
+      "cardFits": true
+    }
+  ],
+  "consoleErrors": []
+}

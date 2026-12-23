@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__ . '/MaDinhDanh.php';
 require_once __DIR__ . '/../../Config/database.php';
 require_once __DIR__ . '/GiuChoDatLich.php';
 
@@ -76,7 +77,7 @@ function timChiNhanhDangHoatDong(string $maCN): ?string
 
 function themHoSoNhanVien(string $maTK, string $branch, array $profile): string
 {
-    $id = 'NV' . bin2hex(random_bytes(9));
+    $id = capMaDinhDanh(database(),'NV');
     $cauLenh = database()->prepare('INSERT INTO Nhan_Vien (Ma_NV, Ma_TK, Ma_CN, Ngay_Vao_Lam, Ngay_Sinh, Dia_Chi, Ghi_Chu, CCCD)
         VALUES (?, ?, ?, ?, ?, ?, ?, ?)');
     $cacGiaTri = array_map(static fn (string $field) => $profile[$field] ?? null, array_keys(TRUONG_HO_SO_NHAN_VIEN));

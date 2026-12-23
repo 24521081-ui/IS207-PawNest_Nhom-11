@@ -7,6 +7,10 @@ if (PHP_SAPI !== 'cli') {
     exit;
 }
 require_once __DIR__.'/../../app/Controllers/VongDoiDichVuController.php';
+require_once __DIR__.'/RECEPTION_DEMO_WEEK.php';
+require_once __DIR__.'/RECEPTION_ASSIGNMENT_SAMPLE_DATA.php';
+require_once __DIR__.'/RECEPTION_INTAKE_SAMPLE_DATA.php';
+require_once __DIR__.'/RECEPTION_VISITS_20261223.php';
 
 function kiemTraMau(bool $ok, string $message): void
 {
@@ -32,7 +36,7 @@ function lichMau(PDO $db, array $row, DateTimeImmutable $now): array
     $minute = $now->setTime((int)$now->format('H'), (int)$now->format('i'));
     $slot = $minute->setTime((int)$minute->format('H'), (int)$minute->format('i') < 30 ? 0 : 30);
     // Ngoài giờ, minh họa công việc cuối ca còn mở, không xếp Grooming ban đêm.
-    $start = match ($row['Buoc']) {
+    $start = !empty($row['Theo_Khung_Gio']) ? $minute->modify($row['Ngay'].' days')->setTime((int)$row['Gio'],0) : match ($row['Buoc']) {
         'sap_nhan' => $row['Gio'] === null ? $minute->modify('+30 minutes')
             : $minute->modify($row['Ngay'].' days')->setTime((int)$row['Gio'], 0),
         'da_nhan' => $minute->modify('-10 minutes'),
@@ -43,6 +47,14 @@ function lichMau(PDO $db, array $row, DateTimeImmutable $now): array
             : min($slot, $slot->setTime(18,0)),
         default => $minute->modify($row['Ngay'].' days')->setTime((int)$row['Gio'], 0),
     };
+    if ($row['LP'] && $row['Buoc']==='dang_o' && empty($row['Theo_Khung_Gio'])) {
+        $policy = chinhSachGrooming();
+        [$openHour,$openMinute] = array_map('intval',explode(':',$policy['gio_mo']));
+        [$closeHour,$closeMinute] = array_map('intval',explode(':',$policy['gio_dong']));
+        $open = $start->setTime($openHour,$openMinute);
+        $close = $start->setTime($closeHour,$closeMinute)->modify('-1 hour');
+        $start = $start<$open ? ($open<=$now ? $open : $close->modify('-1 day')) : min($start,$close);
+    }
     // Sau chiến dịch, giữ ví dụ lịch sử nằm trong đợt phát hành gốc.
     if ($row['Voucher']) {
         $until = truyVanDichVu($db, 'SELECT Ket_Thuc FROM Voucher WHERE Ma_Voucher=? FOR UPDATE',
@@ -50,11 +62,12 @@ function lichMau(PDO $db, array $row, DateTimeImmutable $now): array
         kiemTraMau((bool)$until, 'Thiếu voucher nền.');
         $start = min($start, (new DateTimeImmutable($until))->modify('-5 days')->setTime((int)$row['Gio'], 0));
     }
+    $leadMinutes = $row['Phut_Dat_Truoc'] ?? 0;
     $created = match ($row['Buoc']) {
         'giu_cho' => $now,
         'het_han', 'da_huy' => $now->modify('-20 minutes'),
         'cho_duyet' => $now->modify('-3 minutes'),
-        default => min($now->modify('-2 hours'), $start->modify('-3 hours')),
+        default => min($now->modify('-'.(120+$leadMinutes).' minutes'), $start->modify('-'.(180+$leadMinutes).' minutes')),
     };
     return [$created, $start, $start->modify('+'.$row['So_Gio'].' hours')];
 }
@@ -84,7 +97,7 @@ function baoGiaMau(PDO $db, array $row, array $pets, DateTimeImmutable $start, D
         ], true, false);
         khoaDuLieuLuuTru(['Input'=>$input, 'Quote'=>['Context'=>['Chi_Nhanh'=>['Ma_CN'=>$cn]]]], $db);
         $quote = baoGiaLuuTru($kh, $input, $db);
-        $room = taoPhuongAnLuuTru($kh, $input, $quote);
+        $room = taoPhuongAnLuuTru($kh, $input, $quote, $db);
         $roomCost = xuMau($quote['Bao_Gia']['Tong_Tien']);
     }
     if ($row['DV']) {
@@ -103,7 +116,7 @@ function baoGiaMau(PDO $db, array $row, array $pets, DateTimeImmutable $start, D
         $quote = baoGiaGrooming($kh, $input, $db);
         kiemTraMau($quote['Ket_Qua']==='FEASIBLE' && $quote['Gio_Giao_De_Xuat']===$input['gio_giao_mong_muon'],
             "Không còn công suất đúng giờ tại $cn. Kết quả: ".$quote['Ket_Qua'].'. '.$quote['Ly_Do']);
-        $spa = taoDuLieuPhuongAnGrooming($kh, $input, $quote);
+        $spa = taoDuLieuPhuongAnGrooming($kh, $input, $quote, $db);
         $spaCost = xuMau($quote['Tong_Tien']);
         if ($room) {
             $windows = cuaSoGroomingTrongLuuTru($start, $end);
@@ -144,7 +157,7 @@ function giuChoMau(PDO $db, array $row, ?array $room, ?array $spa, int $roomCost
     truyVanDichVu($db, "INSERT INTO Thanh_Toan
         (Ma_TT,Ma_DL,Loai_GD,Phuong_Thuc_TT,So_Tien,Cong_Thanh_Toan,Request_Key,Ghi_Chu)
         VALUES(?,?,'Đặt Cọc','Trực Tuyến',?,'PAWNEST_DEMO',?,'Dữ liệu mẫu, giao dịch thử')",
-        ['TT'.substr($id,2),$id,$deposit,'booking-demo:'.$id]);
+        [capMaDinhDanh($db,'TT'),$id,$deposit,'booking-demo:'.$id]);
 }
 
 function ghiChamSocMau(PDO $db, array $row, array $pets, ?array $room, ?array $spa, string $desk,
@@ -160,7 +173,12 @@ function ghiChamSocMau(PDO $db, array $row, array $pets, ?array $room, ?array $s
         $dp = $room['Chi_Tiet_Phong'][0]['Ma_CT_DP'];
         truyVanDichVu($db,'INSERT INTO PC_Luu_Tru(Ma_CT_DP,Ma_NV_Giao,Ma_NV_Thuc_Hien) VALUES(?,?,?)',
             [$dp,$desk,$care]);
-        foreach ([[15,'Nghỉ Ngơi','Đã làm quen với phòng và ổ nằm.'],[45,'Ăn Uống','Đã ăn hết phần ăn và uống nước.']] as [$minutes,$kind,$text]) {
+        $notes = [[15,'Nghỉ Ngơi','Đã làm quen với phòng và ổ nằm.'],[45,'Ăn Uống','Đã ăn hết phần ăn và uống nước.']];
+        if (str_starts_with($row['Nhan'],'SERVICE_LIFECYCLE_SAMPLE DLrw')) {
+            $notes[] = [60,'Vệ Sinh','Đã thay tấm lót và dọn khu vực nghỉ.'];
+            $notes[] = [75,'Sức Khỏe','Quan sát tỉnh táo, ăn uống bình thường.'];
+        }
+        foreach ($notes as [$minutes,$kind,$text]) {
             thoiDiemMau($db, $start->modify("+$minutes minutes"), $now);
             foreach ($pets as $pet) {
                 truyVanDichVu($db, 'INSERT INTO Nhat_Ky_Luu_Tru(Ma_CT_DP,Ma_TC,Ma_NV,Loai_Hoat_Dong,Noi_Dung)
@@ -174,6 +192,10 @@ function ghiChamSocMau(PDO $db, array $row, array $pets, ?array $room, ?array $s
             $from = $line['Bat_Dau_Du_Kien'];
             $to = $line['Ket_Thuc_Du_Kien'];
             $ct = $line['Ma_CT_DV'];
+            if (isset($row['Ma_Mau'])) {
+                $worker = nhanVienCaMau($db,$cn,$row['DV'],$from,$to);
+                kiemTraMau($worker!==null,'Không có ca mẫu phù hợp cho Grooming.');
+            }
             $busy = truyVanDichVu($db, "SELECT 1 FROM PC_DV pc JOIN CT_Dat_DV s USING(Ma_CT_DV)
                 WHERE pc.Ma_NV_Thuc_Hien=? AND pc.Trang_Thai<>'Đã Hủy'
                 AND ((s.Bat_Dau_Du_Kien<? AND s.Ket_Thuc_Du_Kien>?) OR
@@ -224,7 +246,7 @@ function ketToanMau(PDO $db, array $row, string $desk, DateTimeImmutable $finish
             WHERE Ma_DL=? AND Trang_Thai='Chờ Xác Nhận'", [$id]);
     }
     thoiDiemMau($db, $finish->modify('+1 minute'), $now);
-    truyVanDichVu($db, 'CALL sp_lap_hoa_don_dat_lich(?,?)', ['HD'.substr($id,2),$id])->closeCursor();
+    truyVanDichVu($db, 'CALL sp_lap_hoa_don_dat_lich(?,?)', [capMaDinhDanh($db,'HD'),$id])->closeCursor();
     $data = chiTietVongDoiDichVu($db,$actor,$id);
     $bill = $data['Hoa_Don'];
     $head = $data['Dat_Lich'];
@@ -242,6 +264,9 @@ function ketToanMau(PDO $db, array $row, string $desk, DateTimeImmutable $finish
     if ($row['Buoc']==='lich_su') {
         // Ảnh chụp sau bàn giao và vệ sinh. Không đổi trạng thái hiện tại của phòng nền.
         thoiDiemMau($db, $finish->modify('+5 minutes'), $now);
+        if (coNguonBanGiaoDatLich($db)) {
+            truyVanDichVu($db,'INSERT INTO Ban_Giao_Dat_Lich(Ma_DL,Ma_NV,Thoi_Diem) VALUES(?,?,NOW())',[$id,$desk]);
+        }
         truyVanDichVu($db, "UPDATE Dat_Lich SET Trang_Thai='Hoàn Thành' WHERE Ma_DL=?", [$id]);
     }
 }
@@ -293,6 +318,10 @@ function taoMauDichVu(PDO $db, array $row, DateTimeImmutable $now): void
     if ($stage!=='da_giao') {
         thoiDiemMau($db,$room ? $start : $start->modify('-5 minutes'),$now);
         truyVanDichVu($db, "UPDATE Dat_Lich SET Trang_Thai='Đang Thực Hiện' WHERE Ma_DL=?", [$id]);
+        if (coNguonTiepNhanDatLich($db)) {
+            truyVanDichVu($db,'INSERT INTO Tiep_Nhan_Dat_Lich(Ma_DL,Ma_NV,Gio_Hen,Thoi_Diem) VALUES(?,?,?,NOW())',
+                [$id,$desk,$start->format('Y-m-d H:i:s')]);
+        }
         truyVanDichVu($db, "UPDATE CT_Dat_Phong SET Trang_Thai='Đang Lưu Trú',Nhan_Phong_Thuc_Te=NOW()
             WHERE Ma_DL=?", [$id]);
         if ($stage==='da_nhan') {
@@ -328,28 +357,53 @@ function kiemTraTrungMau(PDO $db, string $id): void
     kiemTraMau(!truyVanDichVu($db,$sql,[$id])->fetchColumn(), "Trùng phòng hoặc thú cưng của $id.");
 }
 
-function napMauDichVu(PDO $db, array $rows, bool $extra, ?DateTimeImmutable $reference = null): array
+function nhanLichMau(array $row): string
+{
+    $key = $row['Ma_Mau'] ?? $row['Ma_DL'];
+    return 'SERVICE_LIFECYCLE_SAMPLE ' . (str_starts_with($key,'DLdeca') ? 'S'.sprintf('%02d',$row['So']) : $key);
+}
+
+function timMaLichMau(PDO $db, array $row): string|false
+{
+    $old = 'SERVICE_LIFECYCLE_SAMPLE ' . ($row['Ma_Mau'] ?? 'S'.sprintf('%02d',$row['So']));
+    return truyVanDichVu($db,'SELECT Ma_DL FROM Dat_Lich WHERE Ma_CN=? AND Ma_KH=?
+        AND (Ghi_Chu=? OR (Ma_DL=? AND Ghi_Chu=?)) ORDER BY Ma_DL LIMIT 1',
+        [$row['Ma_CN'],$row['Ma_KH'],nhanLichMau($row),$row['Ma_DL'],$old])->fetchColumn();
+}
+
+function napMauDichVu(PDO $db, array $rows, bool $extra, ?DateTimeImmutable $reference = null, ?array &$unavailable = null): array
 {
     $created = [];
     foreach ($rows as $row) {
+        $row['Nhan'] = nhanLichMau($row);
         $id = $row['Ma_DL'];
-        $row['Nhan'] = 'SERVICE_LIFECYCLE_SAMPLE S'.sprintf('%02d',$row['So']);
-        $old = truyVanDichVu($db, 'SELECT Ma_KH,Ma_CN,Ghi_Chu FROM Dat_Lich WHERE Ma_DL=? FOR UPDATE',[$id])->fetch();
-        if ($old) {
-            kiemTraMau($old['Ma_KH']===$row['Ma_KH'] && $old['Ma_CN']===$row['Ma_CN'] && $old['Ghi_Chu']===$row['Nhan'],
-                "Mã $id thuộc dữ liệu khác.");
-            continue;
-        }
+        if (timMaLichMau($db,$row)) continue;
         if ($extra && $row['Buoc']==='giu_cho') {
             $held = truyVanDichVu($db, "SELECT 1 FROM Dat_Lich WHERE Ma_KH=? AND Ghi_Chu=?
                 AND Trang_Thai='Chờ Duyệt' AND Han_Thanh_Toan>NOW() LIMIT 1",[$row['Ma_KH'],$row['Nhan']])->fetchColumn();
             kiemTraMau(!$held,'Đã có lượt S14 còn hạn. Kiểm tra lịch cũ trước khi tạo lượt khác.');
         }
         try {
+            if ($unavailable !== null) $db->exec('SAVEPOINT reception_sample_candidate');
+            $row['Ma_DL'] = capMaDinhDanh($db,'DL');
             $now = $reference ?? new DateTimeImmutable($db->query('SELECT NOW()')->fetchColumn());
             taoMauDichVu($db,$row,$now);
-            $created[] = $id;
+            if ($unavailable !== null) {
+                kiemTraTrungMau($db,$row['Ma_DL']);
+                $db->exec('RELEASE SAVEPOINT reception_sample_candidate');
+            }
+            $created[] = $row['Ma_DL'];
         } catch (Throwable $e) {
+            if ($unavailable !== null && (($e instanceof LoiLuuTru && $e->getCode()===409)
+                || ($e instanceof RuntimeException && (str_starts_with($e->getMessage(),'Trùng phòng hoặc thú cưng của ')
+                    || str_starts_with($e->getMessage(),'Không còn công suất đúng giờ tại ')
+                    || $e->getMessage()==='Không có ca mẫu phù hợp cho Grooming.'
+                    || $e->getMessage()==='Nhân viên đã có việc trùng giờ.')))) {
+                $db->exec('ROLLBACK TO SAVEPOINT reception_sample_candidate');
+                $db->exec('RELEASE SAVEPOINT reception_sample_candidate');
+                $unavailable[$id]=$e->getMessage();
+                continue;
+            }
             throw new RuntimeException($row['Nhan'].' / '.$e->getMessage(),0,$e);
         } finally {
             $db->exec('SET SESSION timestamp = 0');
@@ -364,9 +418,9 @@ function napMauDichVu(PDO $db, array $rows, bool $extra, ?DateTimeImmutable $ref
 try {
     date_default_timezone_set(chinhSachGrooming()['timezone']);
     $rowsFile = __DIR__.'/SERVICE_LIFECYCLE_SAMPLE_DATA.sql';
-    $options = getopt('', ['apply','port:','hold:','near:','overview','date:'], $index);
+    $options = getopt('', ['apply','port:','hold:','near:','overview','calendar','demo-week','phan-cong','phong-demo:','tiep-nhan-demo','luot-den-20261223','date:'], $index);
     kiemTraMau($index===$argc && isset($options['port']) && ctype_digit($options['port']),
-        'Cách dùng: php database/samples/SERVICE_LIFECYCLE_SAMPLE_DATA.php --port=3306 [--apply] [--hold=0001 | --near=0001 | --overview [--date=YYYY-MM-DD]]');
+        'Cách dùng: php database/samples/SERVICE_LIFECYCLE_SAMPLE_DATA.php --port=3306 [--apply] [--hold=0001 | --near=0001 | --overview | --calendar | --demo-week | --phan-cong | --phong-demo=YYYY-MM-DD | --tiep-nhan-demo | --luot-den-20261223] [--date=YYYY-MM-DD]');
     $config = __DIR__.'/../../Config/database.local.php';
     $local = is_file($config) ? require $config : [];
     $host = getenv('PAWNEST_DB_HOST') ?: ($local['host']??'127.0.0.1');
@@ -376,26 +430,97 @@ try {
     $info = $db->query('SELECT DATABASE() db,@@port port,@@foreign_key_checks fk,@@unique_checks ck')->fetch();
     kiemTraMau($info['db']==='paw_nest' && (string)$info['port']===$options['port'] && $info['fk'] && $info['ck'],
         'Sai DB, cổng hoặc ràng buộc.');
+    if (isset($options['luot-den-20261223'])) {
+        kiemTraMau(!array_diff(array_keys($options),['port','apply','luot-den-20261223']) && coNguonTiepNhanDatLich($db),
+            'Chọn riêng bộ sửa lượt mẫu 23/12 và áp dụng migration tiếp nhận.');
+        $apply=isset($options['apply']);
+        kiemTraMau(!$apply || getenv('APP_ENV')==='development' && getenv('PAWNEST_DEMO_PAYMENT')==='1',
+            'Cần APP_ENV=development và PAWNEST_DEMO_PAYMENT=1.');
+        if ($apply) {
+            $result=giaoDichBooking('CN02',['TC03','TC13','TC20','TC23'],$db,fn()=>chuanHoaLuotDenLeTan20261223($db));
+        } else {
+            $db->beginTransaction();
+            $result=chuanHoaLuotDenLeTan20261223($db);
+            $db->rollBack();
+        }
+        echo json_encode(['port'=>$info['port'],'apply'=>$apply]+$result,JSON_UNESCAPED_UNICODE|JSON_THROW_ON_ERROR).PHP_EOL;
+        exit;
+    }
+    if (isset($options['tiep-nhan-demo'])) {
+        kiemTraMau(!array_diff(array_keys($options),['port','apply','tiep-nhan-demo']) && coNguonTiepNhanDatLich($db)
+            && coNguonCaLam($db),'Chọn riêng seed tiếp nhận và áp dụng migration tiếp nhận, ca làm.');
+        $apply=isset($options['apply']);
+        kiemTraMau(!$apply || getenv('APP_ENV')==='development' && getenv('PAWNEST_DEMO_PAYMENT')==='1',
+            'Cần APP_ENV=development và PAWNEST_DEMO_PAYMENT=1.');
+        $now=new DateTimeImmutable($db->query('SELECT NOW()')->fetchColumn());
+        $work=function()use($db,$now){
+            $marker='SERVICE_LIFECYCLE_SAMPLE TIEP-NHAN-3-3-'.$now->format('Ymd');
+            $seeded=truyVanDichVu($db,'SELECT 1 FROM Dat_Lich WHERE Ma_CN=? AND Ma_KH=? AND Ghi_Chu=?',['CN02','KH00003',$marker])->fetchColumn();
+            return ['retired'=>$seeded?[]:giamLichMauLeTan($db,$now),'finished'=>hoanTatGroomingMauCu($db,$now),
+                'partial'=>napLichTiepNhanBaThu($db,$now,true),'full'=>napLichTiepNhanBaThu($db,$now,false)];
+        };
+        if ($apply) {
+            $result=giaoDichBooking('CN02',['TC03','TC13','TC23'],$db,$work);
+        } else {
+            $db->beginTransaction();
+            $result=$work();
+            $db->rollBack();
+        }
+        echo json_encode(['port'=>$info['port'],'apply'=>$apply]+$result,JSON_THROW_ON_ERROR).PHP_EOL;
+        exit;
+    }
+    if (isset($options['phong-demo'])) {
+        $day = $options['phong-demo'];
+        $date = is_string($day) ? DateTimeImmutable::createFromFormat('!Y-m-d',$day) : false;
+        $today = $db->query('SELECT CURDATE()')->fetchColumn();
+        kiemTraMau(!array_diff(array_keys($options),['port','apply','phong-demo']) && $date && $date->format('Y-m-d')===$day
+            && $day >= $today && $day <= (new DateTimeImmutable($today))->modify('+'.chinhSachGrooming()['dat_truoc_ngay'].' days')->format('Y-m-d'),
+            'Chọn ngày demo trong thời hạn đặt lịch, không kèm bộ dữ liệu khác.');
+        kiemTraMau(coNguonCaLam($db),'Cần chạy migration phân công lễ tân trước.');
+        $apply = isset($options['apply']);
+        kiemTraMau(!$apply || getenv('APP_ENV')==='development','Cần APP_ENV=development.');
+        if ($apply) {
+            $counts = giaoDichBooking('CN02',[],$db,fn()=>chuanHoaPhongMauLeTan($db,$day));
+        } else {
+            $db->beginTransaction();
+            $counts = chuanHoaPhongMauLeTan($db,$day);
+            $db->rollBack();
+        }
+        echo json_encode(['port'=>$info['port'],'branch'=>'CN02','apply'=>$apply,'date'=>$day]+$counts,JSON_THROW_ON_ERROR).PHP_EOL;
+        exit;
+    }
     $rows = $db->query(file_get_contents($rowsFile))->fetchAll();
     kiemTraMau(count($rows)===24 && count(array_unique(array_column($rows,'Ma_DL')))===24,'Danh sách mẫu không đủ.');
     kiemTraMau(!isset($options['hold'],$options['near']), 'Chỉ chọn một kịch bản bổ sung.');
     $extra = isset($options['hold']) || isset($options['near']);
     $overview = isset($options['overview']);
-    kiemTraMau((!$overview || !$extra) && (!isset($options['date']) || $overview),
+    $calendar = isset($options['calendar']);
+    $demoWeek = isset($options['demo-week']);
+    $assignment = isset($options['phan-cong']);
+    $reception = $overview || $calendar || $demoWeek || $assignment;
+    kiemTraMau((int)$overview+(int)$calendar+(int)$demoWeek+(int)$assignment<=1 && (!$reception || !$extra)
+        && (!isset($options['date']) || ($reception && !$assignment)),
         'Chọn một bộ dữ liệu mẫu.');
     $reference = null;
-    if ($overview) {
+    if ($reception) {
         $now = new DateTimeImmutable($db->query('SELECT NOW()')->fetchColumn());
         $day = $options['date'] ?? $now->format('Y-m-d');
         $reference = is_string($day) ? DateTimeImmutable::createFromFormat('!Y-m-d', $day) : false;
         kiemTraMau($reference && $reference->format('Y-m-d') === $day && $reference <= $now,
             'Ngày tham chiếu phải có định dạng YYYY-MM-DD và không được ở tương lai.');
         $reference = $day === $now->format('Y-m-d') ? $now : $reference->setTime(11, 0);
-        $rows = $db->query(file_get_contents(__DIR__.'/RECEPTION_OVERVIEW_SAMPLE_DATA.sql'))->fetchAll();
-        foreach ($rows as &$row) {
-            $row['Ma_DL'] = sprintf('DLdes%s%06d', $reference->format('Ymd'), $row['So']);
+        if ($assignment) {
+            $rows = lichMauPhanCong($reference);
+        } elseif ($demoWeek) {
+            $rows = kichBanTuanLeTan($reference);
+        } else {
+            $file = $calendar ? 'RECEPTION_CALENDAR_SAMPLE_DATA.sql' : 'RECEPTION_OVERVIEW_SAMPLE_DATA.sql';
+            $rows = $db->query(file_get_contents(__DIR__.'/'.$file))->fetchAll();
+            foreach ($rows as &$row) {
+                $row['Ma_DL'] = sprintf('%s%s%06d', $calendar?'DLcal':'DLdes', $reference->format('Ymd'), $row['So']);
+            }
+            unset($row);
         }
-        unset($row);
     }
     if ($extra) {
         $run = $options['hold'] ?? $options['near'];
@@ -407,6 +532,9 @@ try {
     }
     $apply = isset($options['apply']);
     $created = [];
+    $unavailable = $demoWeek || $assignment ? [] : null;
+    $renamed = 0;
+    $assignmentTotals = [];
     if ($apply) {
         kiemTraMau(getenv('APP_ENV')==='development' && getenv('PAWNEST_DEMO_PAYMENT')==='1',
             'Cần APP_ENV=development và PAWNEST_DEMO_PAYMENT=1.');
@@ -418,16 +546,26 @@ try {
             WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='PC_Luu_Tru'")->fetchColumn()===4,
             'Thiếu cấu trúc Booking Final hoặc PC_Luu_Tru.');
         $pets = array_unique(array_filter([...array_column($rows,'Thu_1'),...array_column($rows,'Thu_2')]));
-        $created = giaoDichBooking($overview?'CN02':'CN01',$pets,$db,fn()=>napMauDichVu($db,$rows,$extra,$reference));
+        $created = giaoDichBooking($reception?'CN02':'CN01',$pets,$db,function() use ($db,$rows,$extra,$reference,$demoWeek,$assignment,&$unavailable,&$renamed,&$assignmentTotals) {
+            if ($assignment) kiemTraMau(coNguonCaLam($db),'Cần chạy migration phân công lễ tân trước.');
+            if ($demoWeek || $assignment) $renamed=chuanHoaTenKhachBookingMau($db);
+            if ($assignment) $assignmentTotals = napMauPhanCongLeTan($db,$reference);
+            $created = napMauDichVu($db,$rows,$extra,$reference,$unavailable);
+            if ($assignment) foreach (napMauPhanCongLeTan($db,$reference) as $key=>$count) $assignmentTotals[$key] += $count;
+            return $created;
+        });
     }
     $states = [];
     foreach ($rows as $r) {
-        $receipt = layDatCocDatLich($r['Ma_DL'],$r['Ma_KH'],$db);
-        $states[$r['Ma_DL']] = [$r['Buoc'],$receipt['Dat_Lich']['Trang_Thai']??null,
+        $id = timMaLichMau($db,$r);
+        $receipt = $id ? layDatCocDatLich($id,$r['Ma_KH'],$db) : null;
+        $states[$id ?: ($r['Ma_Mau'] ?? $r['Ma_DL'])] = [$r['Buoc'],$receipt['Dat_Lich']['Trang_Thai']??null,
             $receipt['Trang_Thai_Giu']??null,$receipt['Dat_Lich']['Giay_Con_Lai']??null];
     }
     echo json_encode(['port'=>$info['port'],'apply'=>$apply,'created'=>count($created),
-        ...($overview ? ['reference'=>$reference->format(DATE_ATOM),'branch'=>'CN02'] : []),'states'=>$states],
+        ...($reception ? ['reference'=>$reference->format(DATE_ATOM),'branch'=>'CN02'] : []),
+        ...($demoWeek || $assignment ? ['renamed'=>$renamed,'unavailable'=>$unavailable] : []),
+        ...($assignment ? ['assignment'=>$assignmentTotals] : []),'states'=>$states],
         JSON_PRETTY_PRINT|JSON_UNESCAPED_UNICODE|JSON_THROW_ON_ERROR).PHP_EOL;
 } catch (Throwable $e) {
     fwrite(STDERR, $e->getMessage().PHP_EOL);

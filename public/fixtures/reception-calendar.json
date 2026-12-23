@@ -2,7 +2,7 @@
   "branch": "CN01",
   "bookings": [
     {
-      "id": "B0",
+      "id": "DL002000",
       "branch": "CN01",
       "customer": {
         "name": "Nguyễn Hoàng Anh",
@@ -41,7 +41,7 @@
       ]
     },
     {
-      "id": "B1",
+      "id": "DL002001",
       "branch": "CN01",
       "customer": {
         "name": "Trần Minh Thư",
@@ -67,7 +67,7 @@
       ]
     },
     {
-      "id": "B2",
+      "id": "DL002002",
       "branch": "CN01",
       "customer": {
         "name": "Phạm Minh An",
@@ -93,7 +93,7 @@
       ]
     },
     {
-      "id": "B3",
+      "id": "DL002003",
       "branch": "CN01",
       "customer": {
         "name": "Lê Ngọc Mai",
@@ -119,7 +119,7 @@
       ]
     },
     {
-      "id": "B4",
+      "id": "DL002004",
       "branch": "CN01",
       "customer": {
         "name": "Võ Minh Khang",
@@ -145,7 +145,7 @@
       ]
     },
     {
-      "id": "B5",
+      "id": "DL002005",
       "branch": "CN01",
       "customer": {
         "name": "Đặng Thanh Hà",
@@ -171,7 +171,7 @@
       ]
     },
     {
-      "id": "B20",
+      "id": "DL002020",
       "branch": "CN01",
       "customer": {
         "name": "Khách lịch 21",
@@ -195,7 +195,7 @@
       ]
     },
     {
-      "id": "B21",
+      "id": "DL002021",
       "branch": "CN01",
       "customer": {
         "name": "Khách lịch 22",
@@ -219,7 +219,7 @@
       ]
     },
     {
-      "id": "B22",
+      "id": "DL002022",
       "branch": "CN01",
       "customer": {
         "name": "Khách lịch 23",
@@ -243,7 +243,7 @@
       ]
     },
     {
-      "id": "B23",
+      "id": "DL002023",
       "branch": "CN01",
       "customer": {
         "name": "Khách lịch 24",
@@ -267,7 +267,7 @@
       ]
     },
     {
-      "id": "B24",
+      "id": "DL002024",
       "branch": "CN01",
       "customer": {
         "name": "Khách lịch 25",
@@ -291,7 +291,7 @@
       ]
     },
     {
-      "id": "B25",
+      "id": "DL002025",
       "branch": "CN01",
       "customer": {
         "name": "Khách lịch 26",
@@ -315,7 +315,7 @@
       ]
     },
     {
-      "id": "B26",
+      "id": "DL002026",
       "branch": "CN01",
       "customer": {
         "name": "Khách lịch 27",
@@ -339,7 +339,7 @@
       ]
     },
     {
-      "id": "B27",
+      "id": "DL002027",
       "branch": "CN01",
       "customer": {
         "name": "Khách lịch 28",
@@ -363,7 +363,7 @@
       ]
     },
     {
-      "id": "B28",
+      "id": "DL002028",
       "branch": "CN01",
       "customer": {
         "name": "Khách lịch 29",
@@ -387,7 +387,7 @@
       ]
     },
     {
-      "id": "B29",
+      "id": "DL002029",
       "branch": "CN01",
       "customer": {
         "name": "Khách lịch 30",
@@ -411,7 +411,7 @@
       ]
     },
     {
-      "id": "B30",
+      "id": "DL002030",
       "branch": "CN01",
       "customer": {
         "name": "Khách lịch 31",
@@ -435,7 +435,7 @@
       ]
     },
     {
-      "id": "B31",
+      "id": "DL002031",
       "branch": "CN01",
       "customer": {
         "name": "Khách lịch 32",
@@ -459,7 +459,7 @@
       ]
     },
     {
-      "id": "B32",
+      "id": "DL002032",
       "branch": "CN01",
       "customer": {
         "name": "Khách lịch 33",
@@ -483,7 +483,7 @@
       ]
     },
     {
-      "id": "B33",
+      "id": "DL002033",
       "branch": "CN01",
       "customer": {
         "name": "Khách lịch 34",
@@ -507,7 +507,7 @@
       ]
     },
     {
-      "id": "B34",
+      "id": "DL002034",
       "branch": "CN01",
       "customer": {
         "name": "Khách lịch 35",
@@ -531,7 +531,7 @@
       ]
     },
     {
-      "id": "B35",
+      "id": "DL002035",
       "branch": "CN01",
       "customer": {
         "name": "Khách lịch 36",
@@ -555,7 +555,7 @@
       ]
     },
     {
-      "id": "B36",
+      "id": "DL002036",
       "branch": "CN01",
       "customer": {
         "name": "Khách lịch 37",
@@ -579,7 +579,7 @@
       ]
     },
     {
-      "id": "B37",
+      "id": "DL002037",
       "branch": "CN01",
       "customer": {
         "name": "Khách lịch 38",
@@ -603,7 +603,7 @@
       ]
     },
     {
-      "id": "B38",
+      "id": "DL002038",
       "branch": "CN01",
       "customer": {
         "name": "Khách lịch 39",
@@ -627,7 +627,7 @@
       ]
     },
     {
-      "id": "B39",
+      "id": "DL002039",
       "branch": "CN01",
       "customer": {
         "name": "Khách lịch 40",
@@ -651,7 +651,7 @@
       ]
     },
     {
-      "id": "B40",
+      "id": "DL002040",
       "branch": "CN01",
       "customer": {
         "name": "Khách lịch 41",
@@ -675,7 +675,7 @@
       ]
     },
     {
-      "id": "B41",
+      "id": "DL002041",
       "branch": "CN01",
       "customer": {
         "name": "Khách lịch 42",
@@ -699,7 +699,7 @@
       ]
     },
     {
-      "id": "B42",
+      "id": "DL002042",
       "branch": "CN01",
       "customer": {
         "name": "Khách lịch 43",
@@ -723,7 +723,7 @@
       ]
     },
     {
-      "id": "B43",
+      "id": "DL002043",
       "branch": "CN01",
       "customer": {
         "name": "Khách lịch 44",
@@ -747,7 +747,7 @@
       ]
     },
     {
-      "id": "B44",
+      "id": "DL002044",
       "branch": "CN01",
       "customer": {
         "name": "Khách lịch 45",
@@ -771,7 +771,7 @@
       ]
     },
     {
-      "id": "B45",
+      "id": "DL002045",
       "branch": "CN01",
       "customer": {
         "name": "Khách lịch 46",
@@ -795,7 +795,7 @@
       ]
     },
     {
-      "id": "B46",
+      "id": "DL002046",
       "branch": "CN01",
       "customer": {
         "name": "Khách lịch 47",
@@ -819,7 +819,7 @@
       ]
     },
     {
-      "id": "B47",
+      "id": "DL002047",
       "branch": "CN01",
       "customer": {
         "name": "Khách lịch 48",
@@ -843,7 +843,7 @@
       ]
     },
     {
-      "id": "B48",
+      "id": "DL002048",
       "branch": "CN01",
       "customer": {
         "name": "Khách lịch 49",
@@ -867,7 +867,7 @@
       ]
     },
     {
-      "id": "B49",
+      "id": "DL002049",
       "branch": "CN01",
       "customer": {
         "name": "Khách lịch 50",
@@ -891,7 +891,7 @@
       ]
     },
     {
-      "id": "B50",
+      "id": "DL002050",
       "branch": "CN01",
       "customer": {
         "name": "Khách lịch 51",
@@ -915,7 +915,7 @@
       ]
     },
     {
-      "id": "B51",
+      "id": "DL002051",
       "branch": "CN01",
       "customer": {
         "name": "Khách lịch 52",
@@ -939,7 +939,7 @@
       ]
     },
     {
-      "id": "B52",
+      "id": "DL002052",
       "branch": "CN01",
       "customer": {
         "name": "Khách lịch 53",

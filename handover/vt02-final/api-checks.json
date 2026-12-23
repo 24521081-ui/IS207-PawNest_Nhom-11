@@ -1,0 +1,140 @@
+[
+  {
+    "case": "O02/O05/O06 empty, channel, status and sorting",
+    "status": "PASS",
+    "details": null
+  },
+  {
+    "case": "O03/O04 normalized order search",
+    "status": "PASS",
+    "details": null
+  },
+  {
+    "case": "O09/O11 independent payment state and historical price",
+    "status": "PASS",
+    "details": null
+  },
+  {
+    "case": "O08 unpaid POS draft excluded",
+    "status": "PASS",
+    "details": null
+  },
+  {
+    "case": "C02–C07 universal search and distinct customers",
+    "status": "PASS",
+    "details": null
+  },
+  {
+    "case": "C08/C11–C14 distinct upcoming bookings and pets",
+    "status": "PASS",
+    "details": null
+  },
+  {
+    "case": "C17–C20 pet histories, shared room and customer purchases",
+    "status": "PASS",
+    "details": null
+  },
+  {
+    "case": "Security session, role, branch, IDs, read-only and CSRF",
+    "status": "PASS",
+    "details": null
+  },
+  {
+    "case": "P01/P04 stock from branch, direct quantity and price rejected",
+    "status": "PASS",
+    "details": null
+  },
+  {
+    "case": "P15–P17 product voucher scope and revalidation",
+    "status": "PASS",
+    "details": {
+      "order": "DHf784210ebc0682a3b5",
+      "voucher": "42000.00"
+    }
+  },
+  {
+    "case": "P18/P19/P21/P23/P24/P26/I01/I02 cash, replay, stock and receipt",
+    "status": "PASS",
+    "details": {
+      "order": "DH2e5be0079c4351fac8",
+      "payment": "TT86b1ce11fac354f85b",
+      "change": "39000.00"
+    }
+  },
+  {
+    "case": "I03/I04/P13/P14 browser mixed checkout reflected across API",
+    "status": "PASS",
+    "details": {
+      "service_amount": "425000.00",
+      "order": "DH5f701aa775f97a84de"
+    }
+  },
+  {
+    "case": "P09/P10/P11/P12/P14/P20 service-only transfer and replay",
+    "status": "PASS",
+    "details": [
+      {
+        "booking": "DLVT02DEMOG",
+        "payment": "TT1252d00db49116ddd4"
+      },
+      {
+        "booking": "DLVT02DEMOL",
+        "payment": "TTce3adf0060c13908e2"
+      }
+    ]
+  },
+  {
+    "case": "O07 pagination, total and branch scope on 22 test rows",
+    "status": "PASS",
+    "details": {
+      "total": 22,
+      "page_sizes": [
+        20,
+        2
+      ]
+    }
+  },
+  {
+    "case": "P22 rollback after stock movement on a unique payment-key conflict",
+    "status": "PASS",
+    "details": {
+      "stock_before_after": 20,
+      "new_orders": 0,
+      "new_stock_movements": 0
+    }
+  },
+  {
+    "case": "P21 concurrent requests through two PHP workers",
+    "status": "PASS",
+    "details": {
+      "payment": "TT25a8a55d4d49a079cf",
+      "order": "DHa66dfa2cde59bd7d8e",
+      "deduplicated": true
+    }
+  },
+  {
+    "case": "P03/C10 demo out of stock, single-pet service and customer without pets",
+    "status": "PASS",
+    "details": {
+      "out_of_stock": "SKU011",
+      "one_pet": [
+        "DLVT02DEMOM",
+        "DLVT02DEMOP"
+      ]
+    }
+  },
+  {
+    "case": "I06/I07 appointment event deduplication and two distinct Grooming assignments",
+    "status": "PASS",
+    "details": {
+      "date": "2027-01-02",
+      "visits": 1,
+      "tasks": 2
+    }
+  },
+  {
+    "case": "Defensive handling of literal wildcard, apostrophe and markup in search",
+    "status": "PASS",
+    "details": null
+  }
+]

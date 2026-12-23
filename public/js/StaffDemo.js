@@ -10,50 +10,50 @@ const key = storagePrefix+branch;
 const assigned = 'PREVIEW-NV';
 const reception = {
     customers: [
-        { id: 'KH01', name: 'Minh Anh', phone: '0900000001', email: 'kh01@pawnest.test', address: '11 Đường Demo, TP. Hồ Chí Minh', pets: ['TC01', 'TC11', 'TC21'] },
-        { id: 'KH02', name: 'Linh Trần', phone: '0900000002', email: 'kh02@pawnest.test', address: '12 Đường Demo, TP. Hồ Chí Minh', pets: ['TC02', 'TC12', 'TC22'] },
-        { id: 'KH03', name: 'Hoàng Nam', phone: '0900000003', email: 'kh03@pawnest.test', address: '13 Đường Demo, TP. Hồ Chí Minh', pets: ['TC13'] },
-        { id: 'KH04', name: 'Thanh Trúc', phone: '0900000004', email: 'kh04@pawnest.test', address: '14 Đường Demo, TP. Hồ Chí Minh', pets: ['TC04', 'TC14'] },
-        { id: 'KH05', name: 'Bảo Ngọc', phone: '0900000005', email: 'kh05@pawnest.test', address: '15 Đường Demo, TP. Hồ Chí Minh', pets: ['TC05', 'TC15'] },
-        { id: 'KH06', name: 'Quang Huy', phone: '0900000006', email: 'kh06@pawnest.test', address: '16 Đường Demo, TP. Hồ Chí Minh', pets: ['TC06', 'TC16'] },
-        { id: 'KH07', name: 'Khánh Linh', phone: '0900000007', email: 'kh07@pawnest.test', address: '17 Đường Demo, TP. Hồ Chí Minh', pets: ['TC07', 'TC17'] },
-        { id: 'KH08', name: 'Tuấn Kiệt', phone: '0900000008', email: 'kh08@pawnest.test', address: '18 Đường Demo, TP. Hồ Chí Minh', pets: ['TC08', 'TC18'] },
+        { id: 'KH00001', name: 'Minh Anh', phone: '0900000001', email: 'kh01@pawnest.test', address: '11 Đường Demo, TP. Hồ Chí Minh', pets: ['TC01', 'TC11', 'TC21'] },
+        { id: 'KH00002', name: 'Linh Trần', phone: '0900000002', email: 'kh02@pawnest.test', address: '12 Đường Demo, TP. Hồ Chí Minh', pets: ['TC02', 'TC12', 'TC22'] },
+        { id: 'KH00003', name: 'Hoàng Nam', phone: '0900000003', email: 'kh03@pawnest.test', address: '13 Đường Demo, TP. Hồ Chí Minh', pets: ['TC13'] },
+        { id: 'KH00004', name: 'Thanh Trúc', phone: '0900000004', email: 'kh04@pawnest.test', address: '14 Đường Demo, TP. Hồ Chí Minh', pets: ['TC04', 'TC14'] },
+        { id: 'KH00005', name: 'Bảo Ngọc', phone: '0900000005', email: 'kh05@pawnest.test', address: '15 Đường Demo, TP. Hồ Chí Minh', pets: ['TC05', 'TC15'] },
+        { id: 'KH00006', name: 'Quang Huy', phone: '0900000006', email: 'kh06@pawnest.test', address: '16 Đường Demo, TP. Hồ Chí Minh', pets: ['TC06', 'TC16'] },
+        { id: 'KH00007', name: 'Khánh Linh', phone: '0900000007', email: 'kh07@pawnest.test', address: '17 Đường Demo, TP. Hồ Chí Minh', pets: ['TC07', 'TC17'] },
+        { id: 'KH00008', name: 'Tuấn Kiệt', phone: '0900000008', email: 'kh08@pawnest.test', address: '18 Đường Demo, TP. Hồ Chí Minh', pets: ['TC08', 'TC18'] },
     ],
     pets: [
-        { id: 'TC01', ownerId: 'KH01', name: 'Bông', species: 'Chó', breed: 'Poodle', weight: 3.25, note: 'Ăn hạt mềm, thân thiện.' },
-        { id: 'TC02', ownerId: 'KH02', name: 'Mây', species: 'Chó', breed: 'Corgi', weight: 12.4, note: 'Đang lưu trú tại phòng S-02 trong dữ liệu mẫu.' },
-        { id: 'TC03', ownerId: 'KH03', name: 'Miu', species: 'Mèo', breed: 'Anh lông ngắn', weight: 4.65, note: 'Thích không gian yên tĩnh.' },
-        { id: 'TC04', ownerId: 'KH04', name: 'Coco', species: 'Chó', breed: 'Poodle', weight: 3.15, note: 'Đã hoàn tất grooming.' },
-        { id: 'TC05', ownerId: 'KH05', name: 'Nâu', species: 'Chó', breed: 'Golden Retriever', weight: 28.5, note: 'Đã hoàn tất lưu trú.' },
-        { id: 'TC06', ownerId: 'KH06', name: 'Mochi', species: 'Mèo', breed: 'Ragdoll', weight: 5.35, note: 'Cần kiểm tra thông tin trước khi tiếp nhận.' },
-        { id: 'TC07', ownerId: 'KH07', name: 'Bơ', species: 'Chó', breed: 'Shiba Inu', weight: 9.6, note: '' },
-        { id: 'TC08', ownerId: 'KH08', name: 'Đậu', species: 'Chó', breed: 'Chihuahua', weight: 1.85, note: '' },
-        { id: 'TC11', ownerId: 'KH01', name: 'Kem', species: 'Chó', breed: 'Pomeranian', weight: 2.85, note: '' },
-        { id: 'TC12', ownerId: 'KH02', name: 'Mun', species: 'Mèo', breed: 'Ba Tư', weight: 4.2, note: '' },
-        { id: 'TC13', ownerId: 'KH03', name: 'Pudding', species: 'Chó', breed: 'Beagle', weight: 15.1, note: '' },
-        { id: 'TC14', ownerId: 'KH04', name: 'Sữa', species: 'Chó', breed: 'Pug', weight: 7.45, note: '' },
-        { id: 'TC15', ownerId: 'KH05', name: 'Teddy', species: 'Mèo', breed: 'Scottish Fold', weight: 4.95, note: '' },
-        { id: 'TC16', ownerId: 'KH06', name: 'Nấm', species: 'Mèo', breed: 'Anh lông dài', weight: 4.5, note: '' },
-        { id: 'TC17', ownerId: 'KH07', name: 'Leo', species: 'Mèo', breed: 'Maine Coon', weight: 8.75, note: '' },
-        { id: 'TC18', ownerId: 'KH08', name: 'Max', species: 'Chó', breed: 'Alaska', weight: 38.5, note: '' },
+        { id: 'TC01', ownerId: 'KH00001', name: 'Bông', species: 'Chó', breed: 'Poodle', weight: 3.25, note: 'Ăn hạt mềm, thân thiện.' },
+        { id: 'TC02', ownerId: 'KH00002', name: 'Mây', species: 'Chó', breed: 'Corgi', weight: 12.4, note: 'Đang lưu trú tại phòng S-02 trong dữ liệu mẫu.' },
+        { id: 'TC03', ownerId: 'KH00003', name: 'Miu', species: 'Mèo', breed: 'Anh lông ngắn', weight: 4.65, note: 'Thích không gian yên tĩnh.' },
+        { id: 'TC04', ownerId: 'KH00004', name: 'Coco', species: 'Chó', breed: 'Poodle', weight: 3.15, note: 'Đã hoàn tất grooming.' },
+        { id: 'TC05', ownerId: 'KH00005', name: 'Nâu', species: 'Chó', breed: 'Golden Retriever', weight: 28.5, note: 'Đã hoàn tất lưu trú.' },
+        { id: 'TC06', ownerId: 'KH00006', name: 'Mochi', species: 'Mèo', breed: 'Ragdoll', weight: 5.35, note: 'Cần kiểm tra thông tin trước khi tiếp nhận.' },
+        { id: 'TC07', ownerId: 'KH00007', name: 'Bơ', species: 'Chó', breed: 'Shiba Inu', weight: 9.6, note: '' },
+        { id: 'TC08', ownerId: 'KH00008', name: 'Đậu', species: 'Chó', breed: 'Chihuahua', weight: 1.85, note: '' },
+        { id: 'TC11', ownerId: 'KH00001', name: 'Kem', species: 'Chó', breed: 'Pomeranian', weight: 2.85, note: '' },
+        { id: 'TC12', ownerId: 'KH00002', name: 'Mun', species: 'Mèo', breed: 'Ba Tư', weight: 4.2, note: '' },
+        { id: 'TC13', ownerId: 'KH00003', name: 'Pudding', species: 'Chó', breed: 'Beagle', weight: 15.1, note: '' },
+        { id: 'TC14', ownerId: 'KH00004', name: 'Sữa', species: 'Chó', breed: 'Pug', weight: 7.45, note: '' },
+        { id: 'TC15', ownerId: 'KH00005', name: 'Teddy', species: 'Mèo', breed: 'Scottish Fold', weight: 4.95, note: '' },
+        { id: 'TC16', ownerId: 'KH00006', name: 'Nấm', species: 'Mèo', breed: 'Anh lông dài', weight: 4.5, note: '' },
+        { id: 'TC17', ownerId: 'KH00007', name: 'Leo', species: 'Mèo', breed: 'Maine Coon', weight: 8.75, note: '' },
+        { id: 'TC18', ownerId: 'KH00008', name: 'Max', species: 'Chó', breed: 'Alaska', weight: 38.5, note: '' },
     ],
     appointments: [
-        { id: 'DL01', branchCode: 'CN01', customerId: 'KH01', petId: 'TC01', kind: 'Grooming', service: 'Tắm & vệ sinh cơ bản', date: today(), time: '09:00', room: '', amount: 180000, depositRequired: 0, depositPaid: 0, status: 'Chờ Duyệt', serviceStatus: 'Chờ Xác Nhận', receptionStatus: 'Chưa tiếp nhận', available: true, note: 'Khách yêu cầu tắm nhẹ nhàng.' },
-        { id: 'DL02', branchCode: 'CN01', customerId: 'KH02', petId: 'TC02', kind: 'Lưu trú', service: 'Lưu trú phòng Suite', date: '2026-12-12', time: '08:00', room: 'S-02', amount: 320000, depositRequired: 160000, depositPaid: 160000, status: 'Đang Thực Hiện', serviceStatus: 'Đang Lưu Trú', receptionStatus: 'Đã tiếp nhận', available: true, checkIn: '2026-12-11 10:00', checkOut: '', note: 'Đã ghi nhận tiếp nhận thú cưng.' },
-        { id: 'DL04', branchCode: 'CN01', customerId: 'KH04', petId: 'TC04', kind: 'Grooming', service: 'Tắm & cắt tỉa tạo kiểu', date: '2026-12-08', time: '09:00', room: '', amount: 350000, depositRequired: 0, depositPaid: 0, status: 'Hoàn Thành', serviceStatus: 'Hoàn Thành', receptionStatus: 'Đã bàn giao', available: true, note: 'Đã bàn giao cho khách.' },
-        { id: 'DL05', branchCode: 'CN01', customerId: 'KH05', petId: 'TC05', kind: 'Lưu trú', service: 'Lưu trú phòng Suite', date: '2026-12-06', time: '09:00', room: 'C001', amount: 1771250, depositRequired: 860625, depositPaid: 860625, status: 'Hoàn Thành', serviceStatus: 'Hoàn Thành', receptionStatus: 'Đã bàn giao', available: true, checkIn: '2026-12-03 09:00', checkOut: '2026-12-06 18:20', note: 'Có phụ thu trả muộn trong dữ liệu mẫu.' },
-        { id: 'DL06', branchCode: 'CN01', customerId: 'KH06', petId: 'TC06', kind: 'Kết hợp', service: 'Spa và lưu trú Suite', date: today(), time: '14:00', room: 'S-01', amount: 700000, depositRequired: 100000, depositPaid: 100000, status: 'Đã Xác Nhận', serviceStatus: 'Đã Giữ Chỗ', receptionStatus: 'Chưa tiếp nhận', available: true, note: 'Đã xác nhận cọc trong dữ liệu demo.' },
-        { id: 'DL08', branchCode: 'CN01', customerId: 'KH07', petId: 'TC07', kind: 'Grooming', service: 'Tắm & cắt tỉa tạo kiểu', date: '2026-12-12', time: '11:30', room: '', amount: 350000, depositRequired: 0, depositPaid: 0, status: 'Đang Thực Hiện', serviceStatus: 'Hoàn Thành', receptionStatus: 'Đã tiếp nhận', available: true, note: 'Nhân viên chăm sóc đã hoàn thành; chờ lễ tân bàn giao thú cưng.' },
-        { id: 'DL07', branchCode: 'CN02', customerId: 'KH03', petId: 'TC03', kind: 'Grooming', service: 'Tắm & cắt tỉa tạo kiểu', date: '2026-12-14', time: '10:00', room: '', amount: 350000, depositRequired: 0, depositPaid: 0, status: 'Đã Xác Nhận', serviceStatus: 'Đã Giữ Chỗ', receptionStatus: 'Chưa tiếp nhận', available: true, note: 'Dữ liệu thuộc chi nhánh khác, không hiển thị cho CN01.' },
+        { id: 'DL000001', branchCode: 'CN01', customerId: 'KH00001', petId: 'TC01', kind: 'Grooming', service: 'Tắm & vệ sinh cơ bản', date: today(), time: '09:00', room: '', amount: 180000, depositRequired: 0, depositPaid: 0, status: 'Chờ Duyệt', serviceStatus: 'Chờ Xác Nhận', receptionStatus: 'Chưa tiếp nhận', available: true, note: 'Khách yêu cầu tắm nhẹ nhàng.' },
+        { id: 'DL000002', branchCode: 'CN01', customerId: 'KH00002', petId: 'TC02', kind: 'Lưu trú', service: 'Lưu trú phòng Suite', date: '2026-12-12', time: '08:00', room: 'S-02', amount: 320000, depositRequired: 160000, depositPaid: 160000, status: 'Đang Thực Hiện', serviceStatus: 'Đang Lưu Trú', receptionStatus: 'Đã tiếp nhận', available: true, checkIn: '2026-12-11 10:00', checkOut: '', note: 'Đã ghi nhận tiếp nhận thú cưng.' },
+        { id: 'DL000004', branchCode: 'CN01', customerId: 'KH00004', petId: 'TC04', kind: 'Grooming', service: 'Tắm & cắt tỉa tạo kiểu', date: '2026-12-08', time: '09:00', room: '', amount: 350000, depositRequired: 0, depositPaid: 0, status: 'Hoàn Thành', serviceStatus: 'Hoàn Thành', receptionStatus: 'Đã bàn giao', available: true, note: 'Đã bàn giao cho khách.' },
+        { id: 'DL000005', branchCode: 'CN01', customerId: 'KH00005', petId: 'TC05', kind: 'Lưu trú', service: 'Lưu trú phòng Suite', date: '2026-12-06', time: '09:00', room: 'C001', amount: 1771250, depositRequired: 860625, depositPaid: 860625, status: 'Hoàn Thành', serviceStatus: 'Hoàn Thành', receptionStatus: 'Đã bàn giao', available: true, checkIn: '2026-12-03 09:00', checkOut: '2026-12-06 18:20', note: 'Có phụ thu trả muộn trong dữ liệu mẫu.' },
+        { id: 'DL000006', branchCode: 'CN01', customerId: 'KH00006', petId: 'TC06', kind: 'Kết hợp', service: 'Spa và lưu trú Suite', date: today(), time: '14:00', room: 'S-01', amount: 700000, depositRequired: 100000, depositPaid: 100000, status: 'Đã Xác Nhận', serviceStatus: 'Đã Giữ Chỗ', receptionStatus: 'Chưa tiếp nhận', available: true, note: 'Đã xác nhận cọc trong dữ liệu demo.' },
+        { id: 'DL000008', branchCode: 'CN01', customerId: 'KH00007', petId: 'TC07', kind: 'Grooming', service: 'Tắm & cắt tỉa tạo kiểu', date: '2026-12-12', time: '11:30', room: '', amount: 350000, depositRequired: 0, depositPaid: 0, status: 'Đang Thực Hiện', serviceStatus: 'Hoàn Thành', receptionStatus: 'Đã tiếp nhận', available: true, note: 'Nhân viên chăm sóc đã hoàn thành; chờ lễ tân bàn giao thú cưng.' },
+        { id: 'DL000007', branchCode: 'CN02', customerId: 'KH00003', petId: 'TC03', kind: 'Grooming', service: 'Tắm & cắt tỉa tạo kiểu', date: '2026-12-14', time: '10:00', room: '', amount: 350000, depositRequired: 0, depositPaid: 0, status: 'Đã Xác Nhận', serviceStatus: 'Đã Giữ Chỗ', receptionStatus: 'Chưa tiếp nhận', available: true, note: 'Dữ liệu thuộc chi nhánh khác, không hiển thị cho CN01.' },
     ],
     orders: [
-        { id: 'DH01', branchCode: 'CN01', customerId: 'KH01', customerName: 'Minh Anh', phone: '0900000001', channel: 'Trực Tuyến', payment: 'Trực Tuyến', paymentStatus: 'Chờ Xác Nhận', status: 'Chờ Thanh Toán', date: '2026-12-12 08:30', items: [{ name: 'Royal Canin Mini Adult - 2kg', sku: 'SKU012', qty: 1, price: 155000 }], subtotal: 155000, shipping: 25000, total: 180000, cancelReason: '' },
-        { id: 'DH02', branchCode: 'CN01', customerId: 'KH02', customerName: 'Linh Trần', phone: '0900000002', channel: 'Trực Tuyến', payment: 'COD', paymentStatus: 'Chưa thanh toán', status: 'Chờ Xử Lý', date: '2026-12-12 09:15', items: [{ name: 'Royal Canin Indoor - 800g', sku: 'SKU021', qty: 1, price: 110000 }], subtotal: 110000, shipping: 25000, total: 135000, cancelReason: '' },
-        { id: 'DH03', branchCode: 'CN01', customerId: 'KH03', customerName: 'Hoàng Nam', phone: '0900000003', channel: 'Trực Tuyến', payment: 'COD', paymentStatus: 'Chưa thanh toán', status: 'Đang Chuẩn Bị', date: '2026-12-11 15:10', items: [{ name: 'Royal Canin Indoor - 2kg', sku: 'SKU022', qty: 1, price: 160000 }], subtotal: 160000, shipping: 25000, total: 185000, cancelReason: '' },
-        { id: 'DH04', branchCode: 'CN01', customerId: 'KH04', customerName: 'Thanh Trúc', phone: '0900000004', channel: 'Trực Tuyến', payment: 'COD', paymentStatus: 'Chưa thanh toán', status: 'Đang Giao', date: '2026-12-10 13:40', items: [{ name: 'Hạt chó SmartHeart - 800g', sku: 'SKU031', qty: 1, price: 115000 }], subtotal: 115000, shipping: 25000, total: 140000, cancelReason: '' },
-        { id: 'DH05', branchCode: 'CN01', customerId: 'KH05', customerName: 'Bảo Ngọc', phone: '0900000005', channel: 'Trực Tuyến', payment: 'COD', paymentStatus: 'Thành Công', status: 'Hoàn Thành', date: '2026-12-08 16:00', items: [{ name: 'Hạt chó SmartHeart - 2kg', sku: 'SKU032', qty: 1, price: 165000 }], subtotal: 165000, shipping: 25000, total: 190000, cancelReason: '' },
-        { id: 'DH06', branchCode: 'CN01', customerId: 'KH06', customerName: 'Quang Huy', phone: '0900000006', channel: 'Trực Tuyến', payment: 'COD', paymentStatus: 'Đã hủy', status: 'Đã Hủy', date: '2026-12-07 10:20', items: [{ name: 'Hạt mèo Me-O - 800g', sku: 'SKU041', qty: 1, price: 120000 }], subtotal: 120000, shipping: 25000, total: 145000, cancelReason: 'Khách đổi nhu cầu.' },
-        { id: 'DH07', branchCode: 'CN01', customerId: 'KH07', customerName: 'Khánh Linh', phone: '0900000007', channel: 'POS', payment: 'Tiền Mặt', paymentStatus: 'Thành Công', status: 'Hoàn Thành', date: '2026-12-09 10:00', items: [{ name: 'Royal Canin Mini Adult - 2kg', sku: 'SKU012', qty: 2, price: 155000 }], subtotal: 310000, shipping: 0, discount: 31000, total: 279000, cancelReason: '' },
+        { id: 'DH000001', branchCode: 'CN01', customerId: 'KH00001', customerName: 'Minh Anh', phone: '0900000001', channel: 'Trực Tuyến', payment: 'Trực Tuyến', paymentStatus: 'Chờ Xác Nhận', status: 'Chờ Thanh Toán', date: '2026-12-12 08:30', items: [{ name: 'Royal Canin Mini Adult - 2kg', sku: 'SKU012', qty: 1, price: 155000 }], subtotal: 155000, shipping: 25000, total: 180000, cancelReason: '' },
+        { id: 'DH000002', branchCode: 'CN01', customerId: 'KH00002', customerName: 'Linh Trần', phone: '0900000002', channel: 'Trực Tuyến', payment: 'COD', paymentStatus: 'Chưa thanh toán', status: 'Chờ Xử Lý', date: '2026-12-12 09:15', items: [{ name: 'Royal Canin Indoor - 800g', sku: 'SKU021', qty: 1, price: 110000 }], subtotal: 110000, shipping: 25000, total: 135000, cancelReason: '' },
+        { id: 'DH000003', branchCode: 'CN01', customerId: 'KH00003', customerName: 'Hoàng Nam', phone: '0900000003', channel: 'Trực Tuyến', payment: 'COD', paymentStatus: 'Chưa thanh toán', status: 'Đang Chuẩn Bị', date: '2026-12-11 15:10', items: [{ name: 'Royal Canin Indoor - 2kg', sku: 'SKU022', qty: 1, price: 160000 }], subtotal: 160000, shipping: 25000, total: 185000, cancelReason: '' },
+        { id: 'DH000004', branchCode: 'CN01', customerId: 'KH00004', customerName: 'Thanh Trúc', phone: '0900000004', channel: 'Trực Tuyến', payment: 'COD', paymentStatus: 'Chưa thanh toán', status: 'Đang Giao', date: '2026-12-10 13:40', items: [{ name: 'Hạt chó SmartHeart - 800g', sku: 'SKU031', qty: 1, price: 115000 }], subtotal: 115000, shipping: 25000, total: 140000, cancelReason: '' },
+        { id: 'DH000005', branchCode: 'CN01', customerId: 'KH00005', customerName: 'Bảo Ngọc', phone: '0900000005', channel: 'Trực Tuyến', payment: 'COD', paymentStatus: 'Thành Công', status: 'Hoàn Thành', date: '2026-12-08 16:00', items: [{ name: 'Hạt chó SmartHeart - 2kg', sku: 'SKU032', qty: 1, price: 165000 }], subtotal: 165000, shipping: 25000, total: 190000, cancelReason: '' },
+        { id: 'DH000006', branchCode: 'CN01', customerId: 'KH00006', customerName: 'Quang Huy', phone: '0900000006', channel: 'Trực Tuyến', payment: 'COD', paymentStatus: 'Đã hủy', status: 'Đã Hủy', date: '2026-12-07 10:20', items: [{ name: 'Hạt mèo Me-O - 800g', sku: 'SKU041', qty: 1, price: 120000 }], subtotal: 120000, shipping: 25000, total: 145000, cancelReason: 'Khách đổi nhu cầu.' },
+        { id: 'DH000007', branchCode: 'CN01', customerId: 'KH00007', customerName: 'Khánh Linh', phone: '0900000007', channel: 'POS', payment: 'Tiền Mặt', paymentStatus: 'Thành Công', status: 'Hoàn Thành', date: '2026-12-09 10:00', items: [{ name: 'Royal Canin Mini Adult - 2kg', sku: 'SKU012', qty: 2, price: 155000 }], subtotal: 310000, shipping: 0, discount: 31000, total: 279000, cancelReason: '' },
     ],
     posProducts: [
         { sku: 'SKU012', name: 'Royal Canin Mini Adult - 2kg', category: 'Thức ăn', price: 155000, stock: 12 },
@@ -70,7 +70,7 @@ const reception = {
 for (const x of reception.appointments) {
     const finished = x.serviceStatus === 'Hoàn Thành';
     const combined = x.kind === 'Kết hợp';
-    x.end = x.date+' '+(x.room ? '22:00' : x.id==='DL01'?'10:00':'18:00');
+    x.end = x.date+' '+(x.room ? '22:00' : x.id==='DL000001'?'10:00':'18:00');
     x.details = [];
     const line = (name,price,room=false) => ({
         id:x.id+'-'+(room?'P':'DV'),name,price,qty:1,room,
@@ -78,7 +78,7 @@ for (const x of reception.appointments) {
     });
     if (x.kind !== 'Lưu trú') x.details.push(line(combined?'Spa thư giãn':x.service,combined?450000:x.amount));
     if (x.room) x.details.push(line(combined?'Lưu trú Suite':x.service,combined?250000:x.amount,true));
-    if (x.id==='DL02') {
+    if (x.id==='DL000002') {
         x.date=day(-1);
         x.checkIn=x.date+' 08:00';
         x.end=day(1)+' 18:00';
@@ -87,8 +87,8 @@ for (const x of reception.appointments) {
         x.roomStatus='Đang sử dụng';
         x.fees=[{type:'Vật tư',note:'Khăn',reason:'Bổ sung theo yêu cầu',amount:20000,date:today(),author:'VT02',detail:x.id+'-P',status:'Đồng ý'}];
     }
-    if (x.id==='DL08') x.prepaid=x.amount;
-    if(x.id==='DL06') x.end=day(1)+' 14:00';
+    if (x.id==='DL000008') x.prepaid=x.amount;
+    if(x.id==='DL000006') x.end=day(1)+' 14:00';
     if (x.status==='Hoàn Thành') x.prepaid=x.amount-x.depositPaid;
 }
 for (const x of reception.orders) {

@@ -1,0 +1,142 @@
+[
+  {
+    "case": "80 mm PDF and QR decoded from Edge and PDF: dich-vu",
+    "status": "PASS",
+    "details": {
+      "pages": 1,
+      "qr": "TT000019",
+      "alignment": {
+        "ids": true,
+        "money": 0,
+        "equal": true,
+        "footer": true,
+        "overflow": 0
+      }
+    }
+  },
+  {
+    "case": "80 mm PDF and QR decoded from Edge and PDF: san-pham",
+    "status": "PASS",
+    "details": {
+      "pages": 1,
+      "qr": "TT000020",
+      "alignment": {
+        "ids": true,
+        "money": 0,
+        "equal": true,
+        "footer": true,
+        "overflow": 0
+      }
+    }
+  },
+  {
+    "case": "80 mm PDF and QR decoded from Edge and PDF: ket-hop",
+    "status": "PASS",
+    "details": {
+      "pages": 2,
+      "qr": "TT000022",
+      "alignment": {
+        "ids": true,
+        "money": 0,
+        "equal": true,
+        "footer": true,
+        "overflow": 0
+      }
+    }
+  },
+  {
+    "case": "80 mm PDF and QR decoded from Edge and PDF: nhieu-dong",
+    "status": "PASS",
+    "details": {
+      "pages": 2,
+      "qr": "TT000023",
+      "alignment": {
+        "ids": true,
+        "money": 0,
+        "equal": true,
+        "footer": true,
+        "overflow": 0
+      }
+    }
+  },
+  {
+    "case": "Customer table and upcoming appointment panel at laptop/desktop sizes",
+    "status": "PASS",
+    "details": [
+      {
+        "date": [
+          44,
+          44,
+          1094
+        ],
+        "arr": [
+          16,
+          16,
+          1342
+        ],
+        "amount": [
+          71,
+          38.5,
+          1318
+        ],
+        "ids": "DL001388"
+      },
+      {
+        "date": [
+          44,
+          44,
+          1094
+        ],
+        "arr": [
+          16,
+          16,
+          1342
+        ],
+        "amount": [
+          70.609375,
+          38.5,
+          1318
+        ],
+        "ids": "DL001392"
+      }
+    ]
+  },
+  {
+    "case": "Appointment filter top layer, viewport alignment, instant filter and Escape",
+    "status": "PASS",
+    "details": [
+      [
+        1024,
+        720,
+        {
+          "inside": true,
+          "anchored": true,
+          "select": true
+        }
+      ],
+      [
+        1280,
+        720,
+        {
+          "inside": true,
+          "anchored": true,
+          "select": true
+        }
+      ],
+      [
+        1440,
+        900,
+        {
+          "inside": true,
+          "anchored": true,
+          "select": true
+        }
+      ]
+    ]
+  },
+  {
+    "case": "No uncaught browser JavaScript errors",
+    "status": "PASS",
+    "details": null
+  }
+]

@@ -68,7 +68,7 @@ function loadOperations(fallback=false,key=storageKey){
     data.orders=shared.orders.filter(x=>x.channel==='Trực Tuyến' && (stages[x.status]||['Đang Giao','Hoàn Thành'].includes(x.status)))
         .map(x=>({id:x.id,branch,title:'Đơn trực tuyến',customer:x.customerName,date:dateVN(x.date),createdAt:x.date,total:x.total,
             address:x.address,status:x.status,lines:x.items,history:x.history}));
-    const original=shared.orders.find(x=>x.id==='DH05'&&x.status==='Hoàn Thành');
+    const original=shared.orders.find(x=>x.id==='DH000005'&&x.status==='Hoàn Thành');
     data.returns=snapshot.returns||(original?[{id:'TH-010',branch,order:original.id,customer:original.customerName,
         reason:'Bao bì hỏng',amount:original.subtotal,lines:original.items,approved:true,status:'Đã duyệt',refund:'Chờ xử lý'}]:[]);
     if(!snapshot.docs){

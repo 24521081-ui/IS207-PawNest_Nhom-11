@@ -7,6 +7,29 @@ require_once __DIR__ . '/HoaDonController.php';
 
 function xuLyDonHang(string $hanhDong, array $query, array $body): array
 {
+    if (in_array($hanhDong, ['danh-sach-le-tan', 'chi-tiet-le-tan'], true)) {
+        $actor = yeuCauVaiTroNhanVien(['VT02']);
+        $branch = $actor['Ma_CN'] ?? throw new LoiXacThuc('Thiếu chi nhánh.', 403);
+        $pdo = database();
+        if ($hanhDong === 'chi-tiet-le-tan') {
+            $don = docDonLeTan($pdo, $branch, docMaDanhMucHoacSanPham($query['id'] ?? null, 'id'));
+            return duLieuChiTietDonHang($pdo, $don);
+        }
+        $page = filter_var($query['page'] ?? 1, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1, 'max_range' => 10000]]);
+        $q = $query['q'] ?? '';
+        $kenh = $query['kenh'] ?? '';
+        $trangThai = $query['trang_thai'] ?? '';
+        $sapXep = $query['sap_xep'] ?? 'moi-truoc';
+        $nhom = $query['nhom'] ?? '';
+        if (!$page || !is_string($q) || !mb_check_encoding($q, 'UTF-8') || mb_strlen($q) > 100
+            || !in_array($kenh, ['', 'POS', 'Trực Tuyến'], true)
+            || !in_array($trangThai, ['', 'da-thanh-toan-pos', ...TRANG_THAI_DON_HANG], true)
+            || !in_array($sapXep, ['moi-truoc', 'cu-truoc'], true)
+            || !in_array($nhom,['','dang-xu-ly'],true)) {
+            throw new LoiXacThuc('Bộ lọc không hợp lệ.', 400);
+        }
+        return danhSachDonLeTan($pdo,$branch,$page,trim($q),$kenh,$trangThai,$sapXep === 'cu-truoc',dangXuLy:$nhom === 'dang-xu-ly');
+    }
     if (in_array($hanhDong, ['danh-sach-phieu-ban-hang','chi-tiet-phieu-ban-hang','dieu-kien-phieu-ban-hang'], true)) {
         return xuLyPhieuBanHang($hanhDong, $query);
     }

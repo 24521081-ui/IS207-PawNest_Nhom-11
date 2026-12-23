@@ -1,10 +1,12 @@
 /* PAYMENT V1.4: all rules scoped to the existing VT02 payment workspace. */
 .staff-body.reception-payment { --pay-navy:#003459; --pay-border:#D6DCE1; --pay-subtle:#E5E7EB; --pay-text:#171717; color:var(--pay-text); }
 .reception-payment *, .reception-payment *::before, .reception-payment *::after { box-sizing:border-box; }
-.staff-body.reception-payment .staff-content { padding:20px 24px; }
-.reception-payment .staff-content-inner { max-width:none; }
-.reception-payment .reception-service-links a.is-active { color:var(--pay-navy); background:#E5EEF7; }
-.reception-payment .pay-workspace { display:grid; grid-template-columns:minmax(0,61fr) minmax(340px,39fr); height:calc(100dvh - 98px); min-height:530px; border:1px solid var(--pay-border); background:#fff; font-size:13px; line-height:1.5; }
+.reception-payment .desktop-app #staff-main > .staff-content-inner, #reception-payment { height:100%; }
+.reception-payment .pay-workspace {
+    --pay-navy:var(--desktop-primary); --pay-border:var(--desktop-border); --pay-subtle:var(--desktop-border-subtle);
+    display:grid; grid-template-columns:minmax(0,60fr) minmax(340px,40fr); height:100%; min-height:0;
+    background:var(--desktop-surface); font-size:13px; line-height:1.5;
+}
 .reception-payment :is(button,input) { font:inherit; color:inherit; }
 .reception-payment :is(button,input,a):focus-visible { outline:2px solid var(--pay-navy); outline-offset:2px; }
 .reception-payment button { cursor:pointer; font-weight:400; transition:background-color 150ms,color 150ms; }
@@ -18,7 +20,9 @@
 .reception-payment .pay-search { display:flex; align-items:center; gap:8px; border:1px solid var(--pay-border); border-radius:4px; padding:0 10px; margin:18px 0 12px; min-height:38px; }
 .reception-payment .pay-search>svg { color:#737373; width:16px; }
 .reception-payment .pay-search input { min-width:0; flex:1; border:0; background:transparent; height:36px; outline-offset:4px; }
-body.reception-payment :is(.pay-search,.pay-voucher) input { border:0; border-radius:0; box-shadow:none; background:transparent; padding:0; }
+body.reception-payment #reception-payment :is(.pay-search,.pay-voucher) input { border:0; border-radius:0; box-shadow:none; background:transparent; min-height:0; padding:0; }
+.reception-payment :is(.pay-search,.pay-voucher):focus-within { outline:2px solid var(--pay-navy); outline-offset:1px; }
+body.reception-payment #reception-payment :is(.pay-search,.pay-voucher) input:focus-visible { outline:none; }
 .reception-payment input[type="search"]::-webkit-search-cancel-button { display:none; }
 .reception-payment .pay-icon { display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; padding:5px; border:0; border-radius:3px; background:transparent; color:#525252; flex:none; }
 .reception-payment .pay-icon svg { width:16px; height:16px; }
@@ -45,7 +49,7 @@ body.reception-payment :is(.pay-search,.pay-voucher) input { border:0; border-ra
 .reception-payment .pay-bill-header { display:flex; justify-content:space-between; align-items:center; flex:none; min-height:54px; padding:10px 18px; border-bottom:1px solid var(--pay-subtle); }
 .reception-payment .pay-bill-header h2 { margin:0; font-size:17px; font-weight:500; }
 .reception-payment .pay-bill-header>div { display:flex; gap:4px; }
-.reception-payment .pay-bill-body { flex:1; min-height:100px; overflow-y:auto; overflow-x:hidden; padding:16px 18px; overscroll-behavior:contain; }
+.reception-payment .pay-bill-body { flex:1; min-height:0; overflow-y:auto; overflow-x:hidden; padding:16px 18px; overscroll-behavior:contain; }
 .reception-payment .pay-customer { display:flex; align-items:center; gap:8px; margin-bottom:18px; }
 .reception-payment .pay-draft-empty { color:#737373; margin:30px 0; text-align:center; font-size:12px; }
 .reception-payment .pay-section { position:relative; padding-top:12px; margin-top:14px; border-top:1px solid var(--pay-subtle); }
@@ -85,10 +89,9 @@ body.reception-payment :is(.pay-search,.pay-voucher) input { border:0; border-ra
 .reception-payment .pay-summary:not(:empty) { margin-top:12px; }
 .reception-payment .pay-total { display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px; margin-top:12px; padding-top:12px; border-top:1px solid var(--pay-subtle); }
 .reception-payment .pay-total output { font-size:26px; line-height:34px; font-weight:400; color:var(--pay-navy); font-variant-numeric:tabular-nums; }
-.reception-payment .pay-method { display:flex; flex-wrap:wrap; gap:12px; border:0; padding:0; margin:12px 0; }
-.reception-payment .pay-method legend { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
-.reception-payment .pay-method label { display:flex; align-items:center; gap:5px; font-size:12px; cursor:pointer; }
-.reception-payment .pay-method input { accent-color:var(--pay-navy); margin:0 3px 0 0; }
+.reception-payment .pay-method { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:12px 0; }
+.reception-payment .pay-method button { display:flex; justify-content:center; align-items:center; gap:7px; min-height:36px; border:1px solid var(--pay-border); border-radius:4px; background:#fff; }
+.reception-payment .pay-method button[aria-pressed="true"] { color:var(--pay-navy); background:var(--desktop-active); }
 .reception-payment .pay-method svg { width:16px; height:16px; }
 .reception-payment .pay-primary { background:var(--pay-navy); color:#fff; border:1px solid var(--pay-navy); border-radius:4px; padding:9px 14px; font-weight:500; }
 .reception-payment .pay-primary:not(:disabled):hover { background:#16496B; }
@@ -97,6 +100,11 @@ body.reception-payment :is(.pay-search,.pay-voucher) input { border:0; border-ra
 .reception-payment .pay-blocker { margin:8px 0 0; color:#737373; font-size:11px; line-height:16px; }
 .reception-payment .pay-dialog { width:min(440px,calc(100vw - 32px)); max-height:calc(100dvh - 40px); overflow:auto; padding:20px; border:1px solid var(--pay-border); border-radius:4px; color:var(--pay-text); font:13px/1.5 Inter,'Be Vietnam Pro',sans-serif; }
 .reception-payment .pay-dialog::backdrop { background:rgb(0 0 0 / 30%); }
+.reception-payment .pay-dialog { font-family:'PawNest Inter',Arial,sans-serif; }
+.reception-payment .pay-receipt-dialog[open] { display:flex; flex-direction:column; width:min(368px,calc(100vw - 32px)); overflow:hidden; }
+.reception-payment .pay-receipt-dialog .pay-dialog-actions { display:grid; grid-template-columns:1fr 1fr; }
+.reception-payment .pay-receipt-dialog .pay-receipt { flex:1 1 auto; min-height:0; overflow:auto; width:100%; max-width:80mm; scrollbar-gutter:stable both-edges; }
+.reception-payment .pay-receipt-dialog :is(.pay-dialog-heading,.pay-dialog-actions) { flex:none; }
 .reception-payment .pay-dialog-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; }
 .reception-payment .pay-dialog-heading h2 { margin:0; font-size:17px; font-weight:500; }
 .reception-payment .pay-dialog-actions { display:flex; justify-content:flex-end; gap:8px; margin-top:20px; }
@@ -111,9 +119,21 @@ body.reception-payment :is(.pay-search,.pay-voucher) input { border:0; border-ra
 .reception-payment .pay-quick-cash button { background:#fff; border:1px solid var(--pay-border); border-radius:3px; padding:5px 8px; }
 .reception-payment .pay-receipt { color:#000; background:#fff; max-width:72mm; margin:20px auto 0; font-size:12px; font-variant-numeric:tabular-nums; }
 .reception-payment .pay-receipt header, .reception-payment .pay-receipt footer { text-align:center; }
-.reception-payment .pay-receipt-brand>div { display:flex; justify-content:center; align-items:center; gap:8px; color:#000; }
-.reception-payment .pay-receipt-brand .reception-brand-symbol { width:26px; height:26px; color:#000; }
-.reception-payment .pay-receipt-brand strong { font-size:24px; font-weight:500; }
+.reception-payment .pay-receipt-logo { display:block; width:36px; height:36px; margin:0 auto 6px; object-fit:contain; }
+.reception-payment .pay-receipt-final { padding-inline:4px; font-size:12px; line-height:1.42; }
+.reception-payment .pay-receipt-final .pay-receipt-branch { font-weight:600; }
+.reception-payment .pay-receipt-final header h3 { font-size:16px; letter-spacing:.02em; }
+.reception-payment .pay-receipt-meta { margin:0; }
+.reception-payment .pay-receipt-meta > div,
+.reception-payment .pay-receipt-line { display:grid; grid-template-columns:minmax(0,1fr) max-content; gap:8px; padding-block:2px; }
+.reception-payment .pay-receipt-meta > div { grid-template-columns:minmax(100px,1fr) minmax(0,1.35fr); }
+.reception-payment .pay-receipt-meta dd { margin:0; text-align:end; overflow-wrap:anywhere; }
+.reception-payment .pay-receipt-id, .reception-payment .pay-receipt-money { white-space:nowrap; }
+.reception-payment .pay-receipt-line small { display:block; font-size:.9em; }
+.reception-payment .pay-receipt-pet { margin-top:4px; }
+.reception-payment .pay-receipt-paid { margin:5px 0; font-size:1.22em; font-weight:650; }
+.reception-payment .pay-receipt-qr img { display:block; margin:0 auto; }
+.reception-payment .pay-receipt-final footer { padding-bottom:3px; }
 .reception-payment .pay-receipt h3 { font-size:12px; margin:8px 0; font-weight:500; }
 .reception-payment .pay-receipt header h3 { font-size:16px; }
 .reception-payment .pay-receipt p { margin:4px 0; overflow-wrap:anywhere; }
@@ -126,7 +146,7 @@ body.reception-payment :is(.pay-search,.pay-voucher) input { border:0; border-ra
 .reception-payment .pay-receipt :is(p,small,strong,h3,span) { color:#000; }
 @media (max-width:1000px) {
     .staff-body.reception-payment .staff-content { padding:16px; }
-    .reception-payment .pay-workspace { grid-template-columns:minmax(0,1fr) minmax(330px,0.8fr); height:calc(100dvh - 90px); }
+    .reception-payment .pay-workspace { grid-template-columns:minmax(0,1fr) minmax(300px,0.8fr); }
     .reception-payment .pay-catalog { padding-inline:12px; }
 }
 @media (max-width:760px) {
@@ -136,22 +156,22 @@ body.reception-payment :is(.pay-search,.pay-voucher) input { border:0; border-ra
     .reception-payment .pay-bill { border-left:0; border-top:1px solid var(--pay-border); }
     .reception-payment .pay-bill-body { max-height:440px; }
 }
-@media (max-height:660px) and (min-width:761px) {
-    .reception-payment .pay-workspace { height:auto; min-height:600px; }
-    .reception-payment .pay-catalog, .reception-payment .pay-bill { max-height:800px; }
-}
+
 @media (prefers-reduced-motion:reduce) {
     .reception-payment * { transition:none !important; animation:none !important; scroll-behavior:auto !important; }
 }
 @media print {
-    @page { size:80mm auto; margin:4mm; }
+    @page { size:auto; margin:4mm; }
     body.reception-payment { display:block !important; background:#fff; }
-    body.reception-payment .staff-shell, body.reception-payment #toast, body.reception-payment #modal, body.reception-payment .staff-sidebar-backdrop, body.reception-payment>.skip-link { display:none !important; }
+    body.reception-payment:has(.pay-receipt-dialog[open]) > :not(.pay-receipt-dialog[open]) { display:none !important; }
     /* Native modal dialogs occupy the top layer, independent of the hidden shell. */
     body.reception-payment .pay-dialog[open] { display:block; position:static; inset:auto; margin:0; padding:0; width:72mm; max-width:100%; max-height:none; overflow:visible; border:0; box-shadow:none; }
     body.reception-payment .pay-dialog::backdrop { background:transparent; }
-    body.reception-payment .pay-dialog-heading, body.reception-payment .pay-dialog-actions { display:none; }
-    body.reception-payment .pay-receipt { margin:0; width:72mm; max-width:100%; font-size:10pt; }
+    body.reception-payment .pay-receipt-dialog[open] > :is(.pay-dialog-heading,.pay-dialog-actions) { display:none; }
+    body.reception-payment .pay-dialog .pay-receipt { margin:0; width:72mm; max-width:100%; font-size:9pt; padding:0; overflow:visible; scrollbar-gutter:auto; }
     body.reception-payment .pay-receipt section { break-inside:auto; }
-    body.reception-payment .pay-receipt :is(header,footer,.pay-cost,.pay-pet-title) { break-inside:avoid; }
+    body.reception-payment .pay-receipt :is(header,footer,.pay-cost,.pay-pet-title,.pay-receipt-meta > div,.pay-receipt-line) { break-inside:avoid; }
+    body.reception-payment .pay-receipt h3 { break-after:avoid; }
+    body.reception-payment .pay-receipt-final section { padding-top:6px; margin-top:6px; }
+    body.reception-payment .pay-receipt-final footer { margin-top:8px; }
 }

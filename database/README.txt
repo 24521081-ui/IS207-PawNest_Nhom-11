@@ -1,6 +1,6 @@
 PAWNEST V3 - MySQL 8.4 / Workbench 8.0.47
 CẢNH BÁO: 00 xóa toàn bộ paw_nest. Backup trước. Chỉ chạy môi trường demo.
-Chạy từng file theo thứ tự 00,01,02,03,04,05,06,08,09. Nếu lỗi dừng, rollback sample; không tiếp tục commit. Chưa chạy trên MySQL thật trong môi trường tạo file.
+Cài mới: chạy 01,02,03,04,05,06 và nhập 08 cho bản demo trống. Nếu dùng Booking Final, nhập trước migration 20261223_BO_DEM_DINH_DANH.sql. Chạy migration bộ đếm trước khi bật code ghi mới, sau đó mới chạy sample PHP. Chỉ dùng 00 để reset có chủ đích trên bản phát triển riêng. Nếu nạp fixture tĩnh bổ sung, dừng writer trong lúc nhập và chạy lại migration để nâng mốc bộ đếm.
 Giữ 44 SKU và giá bán v2 để không phá FE; giá vốn tham chiếu theo nhóm 25/35/30/40/45/30%, giá nhập thay đổi theo kho. 8 phiếu nhập, 4 voucher, 12 gói phòng. Giữ 17 nhân viên, lương cơ bản 158 triệu/tháng toàn hệ thống (chưa bảo hiểm). Mã NV001...NV017; email không đổi.
 BE: mọi cập nhật kho trong transaction, rollback khi lỗi; khóa phiếu và kho, kiểm tra quyền, chống lặp. sp_bien_dong_ton tự tính vốn RECEIPT; RETURN_IN cần BE cập nhật bình quân theo giá vốn xuất bán trước khi gọi; AUDIT cần chính sách định giá. Chốt giá vốn lúc xuất, không lúc giữ chỗ.
 BE: gọi sp_kiem_tra_voucher trong transaction tạo mới, trước INSERT; truyền subtotal đúng phạm vi, phi giao thực tế, kiểm tra mã khách, phân bổ giảm giá theo dòng, xử lý retry. Không gọi để sửa giao dịch đã dùng voucher. GROOM30/STAY50 chỉ giảm phần tương ứng, không giảm phụ thu. Khách vãng lai không dùng voucher giới hạn theo khách.

@@ -1,8 +1,8 @@
 -- MySQL 8.4, paw_nest. Chỉ SELECT, dành cho 24 mã gốc, tách lượt S14 bổ sung.
 -- 1. Đối chiếu liên bảng. Kỳ vọng 0 dòng. Tách tổng từng bảng để tránh nhân dòng tiền.
 WITH mau AS (
-    SELECT * FROM Dat_Lich WHERE Ma_DL REGEXP '^DLdeca0{12}(0[1-9]|1[0-9]|2[0-4])$'
-      AND Ghi_Chu LIKE 'SERVICE!_LIFECYCLE!_SAMPLE S%' ESCAPE '!'
+    SELECT * FROM Dat_Lich WHERE Ghi_Chu REGEXP '^SERVICE_LIFECYCLE_SAMPLE S(0[1-9]|1[0-9]|2[0-4])$'
+      AND Ma_DL REGEXP '^DL([0-9]{6}|deca0{12}[0-9]{2})$'
 ), dv AS (
     SELECT s.Ma_DL, SUM(s.Don_Gia_Khi_Dat) gia, COUNT(*) so_dv,
         SUM(s.Trang_Thai='Hoàn Thành' AND pc.Trang_Thai='Hoàn Thành'
@@ -40,8 +40,8 @@ WHERE COALESCE(t.so_coc,0)<>1 OR t.sai_cong>0 OR TIMESTAMPDIFF(SECOND,m.Ngay_Tao
 
 -- 2. Trạng thái lưu trên header. Mốc ban đầu tổng 24 lịch, 10 đã bàn giao.
 SELECT Ma_CN, Trang_Thai, COUNT(*) So_Lich
-FROM Dat_Lich WHERE Ma_DL BETWEEN 'DLdeca00000000000001' AND 'DLdeca00000000000024'
-    AND Ghi_Chu LIKE 'SERVICE!_LIFECYCLE!_SAMPLE S%' ESCAPE '!'
+FROM Dat_Lich WHERE Ma_DL REGEXP '^DL([0-9]{6}|deca0{12}[0-9]{2})$'
+    AND Ghi_Chu REGEXP '^SERVICE_LIFECYCLE_SAMPLE S(0[1-9]|1[0-9]|2[0-4])$'
 GROUP BY Ma_CN, Trang_Thai ORDER BY Ma_CN, Trang_Thai;
 
 -- 3. Giá trị hóa đơn phát hành theo kỳ. Giảm đúng một lần cho mỗi hóa đơn.
@@ -51,8 +51,8 @@ WITH hd AS (
         SUM(IF(c.Loai_Khoan_Thu='Lưu Trú',c.Thanh_Tien,0)) luu_tru,
         SUM(IF(c.Loai_Khoan_Thu='Phụ Thu',c.Thanh_Tien,0)) phu_thu
     FROM Hoa_Don h JOIN Dat_Lich d USING(Ma_DL) JOIN CTHD c USING(Ma_HD)
-    WHERE h.Trang_Thai='Đã Phát Hành' AND d.Ma_DL BETWEEN 'DLdeca00000000000001' AND 'DLdeca00000000000024'
-      AND d.Ghi_Chu LIKE 'SERVICE!_LIFECYCLE!_SAMPLE S%' ESCAPE '!'
+    WHERE h.Trang_Thai='Đã Phát Hành' AND d.Ma_DL REGEXP '^DL([0-9]{6}|deca0{12}[0-9]{2})$'
+      AND d.Ghi_Chu REGEXP '^SERVICE_LIFECYCLE_SAMPLE S(0[1-9]|1[0-9]|2[0-4])$'
     GROUP BY d.Ma_CN,h.Ma_HD,h.Ngay_Lap,h.Tong_Tien,h.Giam_Gia
 ), ky AS (
     SELECT 'Ngày' nhom,DATE_FORMAT(Ngay_Lap,'%Y-%m-%d') moc,hd.* FROM hd
@@ -68,8 +68,8 @@ SELECT p.Ma_CN,COUNT(DISTINCT r.Ma_Phong) Phong_Dang_O,COUNT(DISTINCT p.Ma_Phong
     ROUND(100*COUNT(DISTINCT r.Ma_Phong)/NULLIF(COUNT(DISTINCT p.Ma_Phong),0),2) Ty_Le_Phan_Tram
 FROM Phong p LEFT JOIN CT_Dat_Phong r ON r.Ma_Phong=p.Ma_Phong AND r.Trang_Thai='Đang Lưu Trú'
     AND r.Nhan_Phong_Thuc_Te IS NOT NULL AND r.Tra_Phong_Thuc_Te IS NULL
-    AND r.Ma_DL IN (SELECT Ma_DL FROM Dat_Lich WHERE Ma_DL BETWEEN 'DLdeca00000000000001' AND 'DLdeca00000000000024'
-        AND Ghi_Chu LIKE 'SERVICE!_LIFECYCLE!_SAMPLE S%' ESCAPE '!')
+    AND r.Ma_DL IN (SELECT Ma_DL FROM Dat_Lich WHERE Ma_DL REGEXP '^DL([0-9]{6}|deca0{12}[0-9]{2})$'
+        AND Ghi_Chu REGEXP '^SERVICE_LIFECYCLE_SAMPLE S(0[1-9]|1[0-9]|2[0-4])$')
 WHERE p.Trang_Thai NOT IN ('Bảo Trì','Ngừng Hoạt Động') GROUP BY p.Ma_CN ORDER BY p.Ma_CN;
 
 -- 5. Khối lượng tích lũy theo nhân viên, mỗi chi tiết phòng tính một lần dù ở chung.
@@ -79,6 +79,6 @@ WITH viec AS (
 )
 SELECT d.Ma_CN,v.nv,t.Email,SUM(v.spa) So_Grooming,SUM(v.phong) So_Phong
 FROM viec v JOIN Dat_Lich d USING(Ma_DL) JOIN Nhan_Vien n ON n.Ma_NV=v.nv JOIN Tai_Khoan t USING(Ma_TK)
-WHERE d.Ma_DL BETWEEN 'DLdeca00000000000001' AND 'DLdeca00000000000024'
-    AND d.Ghi_Chu LIKE 'SERVICE!_LIFECYCLE!_SAMPLE S%' ESCAPE '!'
+WHERE d.Ma_DL REGEXP '^DL([0-9]{6}|deca0{12}[0-9]{2})$'
+    AND d.Ghi_Chu REGEXP '^SERVICE_LIFECYCLE_SAMPLE S(0[1-9]|1[0-9]|2[0-4])$'
 GROUP BY d.Ma_CN,v.nv,t.Email ORDER BY d.Ma_CN,v.nv;

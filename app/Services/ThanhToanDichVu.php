@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__ . '/../Models/MaDinhDanh.php';
 
 /** Shared development adapter. Real providers must supply their own verified adapter. */
 function yeuCauCongThanhToanDichVuThu():void
@@ -22,5 +23,5 @@ function ghiThanhToanConLaiThu(PDO $pdo,string $booking,string $amount):void
     $event=['Ma_DL'=>$booking,'Muc_Dich'=>'Thanh Toán','So_Tien'=>$amount];
     $reference='FINAL-'.substr(kyKetQuaThanhToanDichVuThu($event),0,64);
     $q=$pdo->prepare("INSERT INTO Thanh_Toan(Ma_TT,Ma_DL,Loai_GD,Phuong_Thuc_TT,So_Tien,Cong_Thanh_Toan,Ma_Tham_Chieu_GD,Request_Key,Trang_Thai,Thoi_Diem_TT) VALUES(?,?,'Thanh Toán','Trực Tuyến',?,'PAWNEST_DEMO',?,?,'Thành Công',NOW())");
-    $q->execute(['TT'.bin2hex(random_bytes(9)),$booking,$amount,$reference,'service-final-'.$booking]);
+    $q->execute([capMaDinhDanh($pdo,'TT'),$booking,$amount,$reference,'service-final-'.$booking]);
 }

@@ -667,9 +667,13 @@ if ($user !== null && empty($adminPreview) && $user['Ma_VT'] === 'VT05') {
         exit;
     }
 }
+if ($trang === 'van-hanh-khach-hang' && ($user['Ma_VT'] ?? null) === 'VT02') {
+    $maKhach = thamSo('khach');
+    header('Location: ' . url('le-tan-khach-hang', $maKhach === '' ? [] : ['id' => $maKhach]));
+    exit;
+}
 $trangQuanLyThat = [
-    'le-tan-khach-hang' => 'van-hanh-khach-hang',
-    'le-tan-chi-tiet-khach-hang' => 'van-hanh-khach-hang',
+
     'branch-employees' => 'van-hanh-nhan-vien',
     'branch-accounts' => 'van-hanh-nhan-vien',
     'branch-customers' => 'van-hanh-khach-hang',

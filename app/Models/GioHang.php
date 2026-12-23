@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__ . '/MaDinhDanh.php';
 require_once __DIR__ . '/DiaChiKhachHang.php';
 
 function khoaGioHang(PDO $pdo, string $maKH, bool $taoMoi): ?string
@@ -16,7 +17,7 @@ function khoaGioHang(PDO $pdo, string $maKH, bool $taoMoi): ?string
     if (!$taoMoi) {
         return null;
     }
-    $maGH = 'GH' . bin2hex(random_bytes(9));
+    $maGH = capMaDinhDanh($pdo,'GH');
     $pdo->prepare('INSERT INTO Gio_Hang (Ma_GH, Ma_KH) VALUES (?, ?)')->execute([$maGH, $maKH]);
     return $maGH;
 }

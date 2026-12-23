@@ -245,7 +245,8 @@ const P = {
     },
     shortCode(id) {
         const text=String(id||'');
-        return text.length>12 ? text.slice(0,2)+'…'+text.slice(-6) : text;
+        return text.length>12 && !/^(KH|TC|DL|DH|HD|TT)[A-Za-z0-9]{1,18}$/.test(text)
+            ? text.slice(0,2)+'…'+text.slice(-6) : text;
     },
     serviceCode(id) {
         return `<span class="service-code" title="${esc(id)}">${esc(this.shortCode(id))}</span>`;

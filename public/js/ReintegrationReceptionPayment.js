@@ -1,8 +1,5 @@
 'use strict';
-/* V1.4 presentation workspace. This model is NOT a confirmed HTTP contract.
- * Runtime intentionally mounts without a data provider while APIs are absent.
- * No storage, mutation requests, voucher calculation or fabricated receipts.
- */
+
 (() => {
     const escape = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     const normalize = value => String(value ?? '').normalize('NFD').replace(/\p{M}/gu,'').replace(/[đĐ]/g,'d').toLowerCase().trim().replace(/\s+/g,' ');
@@ -76,7 +73,19 @@
     function mount(root, options = {}) {
         instances.get(root)?.destroy();
         let snapshot = null, sourceError = '', tab = 'products', category = '', query = {products:'',appointments:''};
-        let cart = new Map(), selected = null, collapsed = false, method = 'cash', voucherError = '';
+        const cart = new Map();
+        const listScroll = {products:0,appointments:0};
+        let selected = null, collapsed = false, method = 'cash', voucherError = '';
+        let activeVoucher = '', discount = 0n, quoted = null, quoteRevision = 0;
+        const live = options.snapshot === undefined && !source.admin?.preview;
+        let loading = live, quoting = false, submitting = false, pending = null, receipt = null;
+        const storageKey = 'pawnest-checkout-pending-' + source.accountId + '-' + options.branchCode;
+        if (live) {
+            try {pending = JSON.parse(sessionStorage.getItem(storageKey));} catch {}
+        }
+        const checkout = async (action, body) =>
+            (await P.api('api/kho.php?phan_he=thanh-toan-le-tan&action=' + action,
+                body === undefined ? {} : {method:'POST',body})).data;
         const branchCode = options.branchCode || '';
         try {
             if (options.snapshot) {
@@ -84,11 +93,12 @@
                 if (!branchCode || snapshot.branchCode !== branchCode) throw Error('Nguồn dữ liệu không thuộc chi nhánh hiện tại.');
             }
         } catch (error) { sourceError = error.message; }
+        if (!live && !snapshot && !sourceError) sourceError = 'Mở phiên lễ tân để tải dữ liệu chi nhánh.';
         const products = () => snapshot?.products || [];
         const bookings = () => (snapshot?.appointments || []).filter(booking=>booking.eligible && cents(booking.due)>0n);
         const booking = () => bookings().find(row=>row.id === selected);
         const productTotal = () => sum([...cart].map(([id, qty]) => cents(products().find(product=>product.id===id).price) * BigInt(qty)));
-        const total = () => productTotal() + (booking() ? cents(booking().due) : 0n);
+        const total = () => productTotal() + (booking() ? cents(booking().due) : 0n) - discount;
         const hasDraft = () => cart.size || selected;
         let dialog = null, returnFocus = null;
         root.innerHTML = `<div class="pay-workspace">
@@ -100,7 +110,7 @@
                 <div class="pay-search">${icon('search')}<input id="pay-search" type="search" autocomplete="off" aria-label="Tìm sản phẩm" placeholder="Tìm tên, mã sản phẩm, quy cách..." title="Tìm kiếm (F2)">${button('clear-search','Xóa từ khóa','close')}</div>
                 <div class="pay-categories" aria-label="Danh mục sản phẩm"></div>
                 <div id="pay-results" role="tabpanel" aria-labelledby="pay-tab-products" tabindex="0"></div>
-                <p class="pay-stock-note">Tồn kho khả dụng tại chi nhánh hiện tại.</p>
+                <p class="pay-stock-note" role="status" hidden></p>
             </section>
             <aside class="pay-bill" aria-label="Hóa đơn nháp">
                 <header class="pay-bill-header"><h2>Hóa đơn</h2><div>${button('preview','Xem trước bill','print')}${button('reset','Xóa hóa đơn nháp','close')}</div></header>
@@ -110,9 +120,12 @@
                     <p class="pay-error" id="pay-voucher-error" role="status"></p>
                     <div class="pay-summary"></div>
                     <div class="pay-total"><span>Cần thanh toán</span><output aria-live="polite" aria-atomic="true">${amount(0n)}</output></div>
-                    <fieldset class="pay-method"><legend>Phương thức thanh toán</legend><label><input type="radio" name="pay-method" value="cash" checked>${icon('cash')} Tiền mặt</label><label><input type="radio" name="pay-method" value="transfer">${icon('bank')} Chuyển khoản</label></fieldset>
-                    <button type="button" class="pay-primary pay-submit" disabled aria-describedby="pay-blocker" title="Thanh toán (F8)">Thanh toán</button>
-                    <p id="pay-blocker" class="pay-blocker">Chưa thể thanh toán. Vui lòng liên hệ quản lý để kết nối nguồn thanh toán.</p>
+                    <div class="pay-method" role="group" aria-label="Phương thức thanh toán">
+                        <button type="button" data-pay="method" data-method="cash" aria-pressed="true">${icon('cash')} Tiền mặt</button>
+                        <button type="button" data-pay="method" data-method="transfer" aria-pressed="false">${icon('bank')} Chuyển khoản</button>
+                    </div>
+                    <button type="button" class="pay-primary pay-submit" disabled title="Thanh toán (F8)">Thanh toán</button>
+                    <p class="pay-error pay-submit-error" role="alert"></p>
                 </footer>
             </aside>
         </div>`;
@@ -139,9 +152,11 @@
             const results = find('#pay-results');
             results.setAttribute('aria-labelledby',`pay-tab-${tab}`);
             const rows = isProducts ? ranked(products().filter(row=>!category || row.category===category), row=>[row.id,row.name,row.variant], row=>[row.id,row.name]) : ranked(bookings(),row=>[row.id,row.customer,row.phone,...row.pets.map(pet=>pet.name)],row=>[row.id,row.phone]);
-            const empty = sourceError || (!snapshot ? 'Chưa kết nối nguồn ' + (isProducts?'sản phẩm và tồn kho.':'lịch hẹn đủ điều kiện thanh toán.') : query[tab] ? 'Không tìm thấy ' + (isProducts?'sản phẩm.':'lịch hẹn.') : 'Không có ' + (isProducts?'sản phẩm.':'lịch hẹn cần thanh toán.'));
-            results.innerHTML = `<table class="pay-table"><thead><tr>${(isProducts?['Sản phẩm','Tồn kho','Đơn giá','Thao tác']:['Lịch hẹn','Cần thu','Thao tác']).map(label=>`<th scope="col">${label}</th>`).join('')}</tr></thead><tbody>${rows.length ? rows.map(row=>isProducts ? `<tr><td>${highlight(row.name,query[tab])}<small>${highlight(row.variant,query[tab])} · ${highlight(row.id,query[tab])}</small></td><td class="${row.available===0?'pay-out':''}">${row.available}</td><td>${amount(cents(row.price))}</td><td>${button('add','Thêm '+row.name,'plus',`data-id="${escape(row.id)}" ${(cart.get(row.id)||0)>=row.available?'disabled':''}`)}</td></tr>` : `<tr><td>${highlight(row.id,query[tab])} · ${highlight(row.customer,query[tab])}<small>${highlight(row.phone,query[tab])}</small><small>${row.pets.map(pet=>highlight(pet.name,query[tab])).join(', ')} · ${row.pets.length} thú cưng</small><small>${escape(row.serviceLabel || '')} · Đủ điều kiện thanh toán</small></td><td>${amount(cents(row.due))}</td><td><button type="button" class="pay-select" data-pay="select" data-id="${escape(row.id)}" ${selected===row.id?'disabled':''}>${selected===row.id?'Đã chọn':'Chọn'}</button></td></tr>`).join('') : `<tr><td colspan="${isProducts?4:3}" class="pay-empty" role="status">${escape(empty)}</td></tr>`}</tbody></table>`;
-            find('.pay-stock-note').hidden = !isProducts;
+            const empty = loading ? 'Đang tải…' : sourceError || (query[tab] ? 'Không tìm thấy ' + (isProducts?'sản phẩm.':'lịch hẹn.') : 'Không có ' + (isProducts?'sản phẩm.':'lịch hẹn cần thanh toán.'));
+            results.innerHTML = `<table class="pay-table"><thead><tr>${(isProducts?['Sản phẩm','Tồn kho','Đơn giá','']:['Lịch hẹn','Cần thu','']).map(label=>`<th scope="col">${label}</th>`).join('')}</tr></thead><tbody>${rows.length ? rows.map(row=>isProducts ? `<tr><td>${highlight(row.name,query[tab])}<small>${highlight(row.variant,query[tab])}</small></td><td class="${row.available===0?'pay-out':''}">${row.available}</td><td>${amount(cents(row.price))}</td><td>${button('add','Thêm '+row.name,'plus',`data-id="${escape(row.id)}" ${(cart.get(row.id)||0)>=row.available?'disabled':''}`)}</td></tr>` : `<tr><td>${highlight(row.id,query[tab])} · ${highlight(row.customer,query[tab])}<small>${highlight(row.phone,query[tab])}</small><small>${row.pets.map(pet=>highlight(pet.name,query[tab])).join(', ')} · ${row.pets.length} thú cưng</small><small>${escape(row.serviceLabel || '')}${cents(row.prepaid) ? ' · ' + escape(row.prepaidLabel) + ' ' + amount(cents(row.prepaid)) : ''}</small></td><td>${amount(cents(row.due))}</td><td><button type="button" class="pay-select" data-pay="select" data-id="${escape(row.id)}" ${selected===row.id?'disabled':''}>${selected===row.id?'Đã chọn':'Chọn'}</button></td></tr>`).join('') : `<tr><td colspan="${isProducts?4:3}" class="pay-empty" role="status">${escape(empty)}</td></tr>`}</tbody></table>`;
+            const alert = find('.pay-stock-note');
+            alert.textContent = !isProducts ? (snapshot?.issues || []).join(' ') : '';
+            alert.hidden = !alert.textContent;
         }
         const cost = (label, value) => `<div class="pay-cost"><span>${escape(label)}</span><span>${amount(value)}</span></div>`;
         function serviceLines(appointment, print = false) {
@@ -155,7 +170,8 @@
         }
         function summary() {
             const b = booking(), charges = b?.charges || [];
-            return (productTotal()?cost('Tiền sản phẩm',productTotal()):'') + ['grooming','lodging','fee'].map((kind,i)=>{
+            return (productTotal()?cost('Tiền sản phẩm',productTotal()):'')
+                + (discount?cost('Giảm giá sản phẩm',-discount):'') + ['grooming','lodging','fee'].map((kind,i)=>{
                 const value = sum(charges.filter(charge=>charge.kind===kind).map(charge=>cents(charge.amount)));
                 return value ? cost(['Tiền grooming','Tiền lưu trú','Phụ phí'][i],value) : '';
             }).join('') + (b && cents(b.discount)?cost('Giảm giá',-cents(b.discount)):'') + (b && cents(b.prepaid)?cost(b.prepaidLabel || 'Đã thanh toán trước',-cents(b.prepaid)):'');
@@ -169,18 +185,89 @@
             }).join('')}</section>`:'') + (b?.charges.some(charge=>charge.kind==='fee')?`<section class="pay-section"><h3>Phụ phí</h3>${b.charges.filter(charge=>charge.kind==='fee').map(charge=>cost(charge.label,cents(charge.amount))).join('')}</section>`:'');
             find('.pay-summary').innerHTML = summary();
             find('.pay-total output').textContent = amount(total());
-            find('[data-pay="preview"]').disabled = !hasDraft();
-            find('[data-pay="reset"]').disabled = !hasDraft();
-            // Opening confirmation is presentation only; its submit stays disabled.
-            find('.pay-submit').disabled = !hasDraft() || total()<=0n;
+            find('[data-pay="preview"]').disabled = !hasDraft() && !receipt;
+            find('[data-pay="preview"]').setAttribute('aria-label',receipt && !hasDraft() ? 'In phiếu thanh toán' : 'Xem trước bill');
+            find('[data-pay="reset"]').disabled = !hasDraft() || !!pending;
+            find('.pay-submit').disabled = !live || (!pending && (loading || !hasDraft() || total()<=0n || quoting || !!sourceError));
+            find('.pay-submit').textContent = pending ? 'Kiểm tra giao dịch' : 'Thanh toán';
+            for (const button of root.querySelectorAll('[data-method]')) {
+                button.setAttribute('aria-pressed', String(button.dataset.method === method));
+                button.disabled = !!pending;
+            }
+            find('.pay-voucher button').disabled = !live || !cart.size || quoting || !!pending;
             find('#pay-voucher-error').textContent = voucherError;
             find('.pay-voucher input').setAttribute('aria-invalid',String(!!voucherError));
         }
-        function invalidateVoucher() {
-            if (find('.pay-voucher input').value.trim()) voucherError = 'Chưa thể xác minh voucher cho hóa đơn này.';
+        const requestBody = () => ({ma_dl:selected, items:[...cart].map(([id,qty])=>({ma_sku:id,so_luong:qty})),
+            ma_voucher:activeVoucher || null, phuong_thuc:method === 'cash' ? 'Tiền Mặt' : 'Chuyển Khoản'});
+        async function quote() {
+            const current = ++quoteRevision;
+            quoted = null;
+            discount = 0n;
+            voucherError = '';
+            quoting = !!activeVoucher && !!hasDraft();
+            renderBill();
+            if (!quoting) return;
+            try {
+                const response = await checkout('bao-gia',requestBody());
+                if (current !== quoteRevision) return;
+                quoted = response;
+                discount = cents(response.giam_san_pham);
+            } catch (error) {
+                if (current !== quoteRevision) return;
+                activeVoucher = '';
+                voucherError = error.message;
+            } finally {
+                if (current === quoteRevision) {quoting=false;renderBill();}
+            }
         }
-        function changeTab(value) { tab=value;search.value=query[tab];renderCatalog(); }
-        function closeDialog() { dialog?.close();dialog?.remove();dialog=null;returnFocus?.focus(); }
+        function invalidateVoucher() {
+            void quote();
+        }
+        async function reloadCatalog() {
+            loading = true;
+            sourceError = '';
+            renderCatalog();
+            renderBill();
+            try {
+                const data = validate(await checkout('danh-muc'));
+                if (data.branchCode !== branchCode) throw Error('Dữ liệu không thuộc chi nhánh hiện tại.');
+                snapshot = data;
+                for (const [id, qty] of cart) {
+                    const product = products().find(row=>row.id===id);
+                    if (!product) cart.delete(id);
+                    else if (qty > product.available) {
+                        if (product.available) cart.set(id, product.available);
+                        else cart.delete(id);
+                    }
+                }
+                if (!booking()) selected = null;
+                const url = new URLSearchParams(location.search);
+                const initial = url.get('ma_dl') || url.get('id');
+                if (!catalogLoaded && initial && bookings().some(row=>row.id===initial)) {
+                    selected = initial;
+                    changeTab('appointments');
+                }
+                catalogLoaded = true;
+            } catch (error) {sourceError=error.message;}
+            finally {loading=false;renderCatalog();renderBill();}
+        }
+        let catalogLoaded = false;
+        function changeTab(value) {
+            const list = find('#pay-results');
+            listScroll[tab] = list.scrollTop;
+            tab = value;
+            search.value = query[tab];
+            renderCatalog();
+            list.scrollTop = listScroll[tab];
+        }
+        function closeDialog(force = false) {
+            if (submitting && !force) return;
+            dialog?.close();
+            dialog?.remove();
+            dialog=null;
+            returnFocus?.focus();
+        }
         function showDialog(title, html, receipt = false) {
             returnFocus = document.activeElement;
             dialog = document.createElement('dialog');dialog.className='pay-dialog';
@@ -206,7 +293,7 @@
             if (!hasDraft()) return;
             const b=booking();
             showDialog('Xem trước phiếu thanh toán',`<article class="pay-receipt">
-                <header><div class="pay-receipt-brand"></div><p>${escape(options.branchName || '')}</p><h3>PHIẾU THANH TOÁN</h3><p>Chưa thanh toán</p></header>
+                <header><img class="pay-receipt-logo" src="tainguyen/images/logo/pawnest-logo.svg" alt="PawNest"><p>${escape(options.branchName || '')}</p><h3>PHIẾU THANH TOÁN</h3><p>Chưa thanh toán</p></header>
                 <section><p>Thu ngân: ${escape(options.staffName || '—')}</p><p>Khách hàng: ${escape(b?.customer || 'Khách vãng lai')}</p>${b?`<p>Lịch hẹn: ${escape(b.id)}</p>`:''}</section>
                 ${b?`<section><h3>DỊCH VỤ</h3>${serviceLines(b,true)}</section>`:''}
                 ${cart.size?`<section><h3>SẢN PHẨM</h3>${[...cart].map(([id,qty])=>{const p=products().find(product=>product.id===id);return `<p>${escape(p.name)} · ${escape(p.variant)}</p>${cost(`${qty} × ${amount(cents(p.price))}`,cents(p.price)*BigInt(qty))}`;}).join('')}</section>`:''}
@@ -214,88 +301,232 @@
                 <section>${summary()}<div class="pay-receipt-total">${cost('CẦN THANH TOÁN',total())}</div></section>
                 <footer>Cảm ơn quý khách!<br>Hẹn gặp lại tại PawNest.</footer>
                 </article><div class="pay-dialog-actions"><button type="button" data-pay="close-dialog">Đóng</button><button type="button" class="pay-primary" data-pay="print">In bản xem trước</button></div>`,true);
-            const brand=document.querySelector('.reception-brand');
-            if (brand) {
-                const copy=brand.cloneNode(true);
-                copy.querySelectorAll('small').forEach(el=>el.remove());
-                copy.removeAttribute('class');
-                dialog.querySelector('.pay-receipt-brand').append(copy);
-            } else dialog.querySelector('.pay-receipt-brand').textContent='PawNest';
+
         }
         function commitSelection(id) {
             selected=id;collapsed=false;invalidateVoucher();renderCatalog();renderBill();
         }
-        function paymentConfirmation() {
-            if (!hasDraft() || total()<=0n) return;
-            const due=total();
-            const exactWhole=((due+99n)/100n)*100n;
-            const suggestions=[exactWhole,((due+4999999n)/5000000n)*5000000n,((due+9999999n)/10000000n)*10000000n];
-            const unique=[...new Set(suggestions.map(String))].slice(0,3);
-            showDialog('Xác nhận thanh toán',`<div class="pay-confirm-total">${cost('Cần thanh toán',due)}</div>${method==='cash'?`<label class="pay-tender-label" for="pay-tender">Tiền khách đưa</label><input id="pay-tender" type="text" inputmode="numeric" autocomplete="off" aria-describedby="pay-tender-state"><div class="pay-quick-cash">${unique.map((value,index)=>`<button type="button" data-tender="${value}">${index===0 && exactWhole===due?'Vừa đủ':amount(BigInt(value))}</button>`).join('')}</div><p id="pay-tender-state" role="status">Nhập số tiền khách đưa.</p>`:'<p>Chuyển khoản</p><p>Chưa kết nối nguồn xác nhận chuyển khoản.</p>'}<p class="pay-blocker">Chưa thể ghi nhận thanh toán. Vui lòng liên hệ quản lý.</p><div class="pay-dialog-actions"><button type="button" data-pay="close-dialog">Quay lại</button><button type="button" class="pay-primary" disabled>Xác nhận thanh toán</button></div>`);
-            if (options.checkout && !booking() && method==='cash') {
-                const target=dialog,button=target.querySelector('.pay-dialog-actions .pay-primary'),notice=target.querySelector('.pay-blocker');
-                let payload=null,requestKey=null,quotedTender=null;
-                notice.textContent='Thanh toán tiền mặt cho sản phẩm. Báo giá được kiểm tra trước khi xác nhận.';
-                button.disabled=false;button.textContent='Kiểm tra thanh toán';
-                const quoteBody=()=>({ma_cn:branchCode,phuong_thuc:'Tiền Mặt',items:[...cart].map(([id,qty])=>({ma_sku:id,so_luong:qty})),tien_khach_dua:target.querySelector('#pay-tender').value.replace(/[.\s]/g,'')});
-                target.querySelector('#pay-tender').addEventListener('input',()=>{payload=null;requestKey=null;button.textContent='Kiểm tra thanh toán';});
-                button.onclick=async()=>{
-                    button.disabled=true;
-                    try {
-                        const body=quoteBody();
-                        if (!payload || quotedTender!==body.tien_khach_dua) {
-                            const {data}=await P.api('api/kho.php?phan_he=pos&action=bao-gia',{method:'POST',body});
-                            if (!data.co_the_hoan_tat || !data.quote_key) throw Error('Báo giá chưa đủ điều kiện thanh toán.');
-                            requestKey=crypto.randomUUID();quotedTender=body.tien_khach_dua;payload={...body,quote_key:data.quote_key,request_key:requestKey,xac_nhan:true};
-                            notice.textContent='Cần thu '+amount(cents(data.Can_Thu))+' · Tiền thừa '+amount(cents(data.Tien_Thua||'0'))+'. Xác nhận để ghi nhận giao dịch.';
-                            button.textContent='Xác nhận thanh toán';
-                        } else {
-                            const {data}=await P.api('api/kho.php?phan_he=pos&action=hoan-tat',{method:'POST',body:payload});
-                            cart.clear();closeDialog();renderCatalog();renderBill();
-                            showDialog('Thanh toán thành công','<p>Mã đơn: '+escape(data.Ma_DH)+'</p><p>Đã thu '+amount(cents(data.Tong_Tien))+'</p><a href="'+escape(P.url('le-tan-chi-tiet-don-hang',{id:data.Ma_DH}))+'">Xem đơn hàng</a>');
-                        }
-                    } catch(error) { if(target.isConnected)notice.textContent=error.message; }
-                    finally { if(button.isConnected)button.disabled=false; }
-                };
-            }
-            if (method==='cash') {
-                const input=dialog.querySelector('#pay-tender'),status=dialog.querySelector('#pay-tender-state');
-                const update=()=>{
-                    const value=input.value.replace(/[.\s]/g,'');
-                    if (!/^\d{1,13}$/.test(value)) {status.textContent='Nhập số tiền nguyên hợp lệ, tối đa 13 chữ số.';input.setAttribute('aria-invalid','true');return;}
-                    const tender=cents(value);input.setAttribute('aria-invalid',String(tender<due));
-                    status.textContent=(tender<due?'Còn thiếu ':'Tiền thừa ')+amount(tender<due?due-tender:tender-due);
-                };
-                input.addEventListener('input',()=>{
-                    const raw=input.value;
-                    if (/^[\d.\s]*$/.test(raw)) {
-                        const before=input.selectionStart, digitsBefore=raw.slice(0,before).replace(/\D/g,'').length;
-                        const digits=raw.replace(/\D/g,'');
-                        if (digits.length<=13) {
-                            input.value=digits?new Intl.NumberFormat('vi-VN').format(BigInt(digits)):'';
-                            let seen=0,position=0;
-                            for (;position<input.value.length && seen<digitsBefore;position++) if (/\d/.test(input.value[position]))seen++;
-                            input.setSelectionRange(position,position);
-                        }
+        const receiptLogo = '<img class="pay-receipt-logo" src="tainguyen/images/logo/pawnest-logo.svg" alt="PawNest">';
+        const receiptField = (label,value,isId = false) => value ? `<div><dt>${escape(label)}</dt>
+            <dd${isId ? ' class="pay-receipt-id"' : ''}>${escape(value)}</dd></div>` : '';
+        const receiptLine = (label,value,info = '',deduct = false) => `<div class="pay-receipt-line">
+            <span>${escape(label)}${info ? `<small>${escape(info)}</small>` : ''}</span>
+            <span class="pay-receipt-money">${amount(deduct ? -cents(value) : cents(value))}</span></div>`;
+        const receiptSection = (title,body) => body ? `<section><h3>${escape(title)}</h3>${body}</section>` : '';
+        const readReceipt = async id =>
+            (await P.api('api/kho.php?' + new URLSearchParams({phan_he:'thanh-toan-le-tan',action:'phieu-thanh-toan',id}))).data;
+        const validReceiptQr = value => typeof value === 'string' && /^data:image\/svg\+xml;base64,[A-Za-z0-9+/=]+$/.test(value);
+        const receiptUrl = new URL(location.href);
+        function showReceipt(data, justPaid = false) {
+            const booking = data.booking;
+            const charges = booking?.charges || [];
+            const items = data.items || [];
+            const groom = (booking?.pets || []).map(pet => {
+                const lines = charges.filter(line => line.kind === 'grooming' && line.petIds.includes(pet.id));
+                return lines.length ? `<div class="pay-receipt-pet"><strong>${escape(pet.name)}</strong>
+                    ${lines.map(line => receiptLine(line.label,line.amount)).join('')}</div>` : '';
+            }).join('');
+            const lodging = charges.filter(line => line.kind === 'lodging').map(line => {
+                const names = line.petIds.map(id => booking.pets.find(pet => pet.id === id)?.name).filter(Boolean).join(', ');
+                return receiptLine(line.label,line.amount,names);
+            }).join('');
+            const fees = charges.filter(line => line.kind === 'fee').map(line => receiptLine(line.label,line.amount)).join('');
+            const products = items.map(item => receiptLine(item.Ten_SP,item.Thanh_Tien,
+                [item.Ten_Phan_Loai,`${item.So_Luong} × ${amount(cents(item.Gia_Ban))}`].filter(Boolean).join(' · '))).join('');
+            const transDate = data.gio_thanh_toan?.match(/^(\d{4})-(\d\d)-(\d\d)[ T](\d\d:\d\d)/);
+            const stamp = transDate ? `${transDate[4]} · ${transDate[3]}/${transDate[2]}/${transDate[1]}` : data.gio_thanh_toan;
+            const invoices = data.ma_hoa_don && booking?.invoiceId
+                ? receiptField('Hóa đơn sản phẩm',data.ma_hoa_don,true) + receiptField('Hóa đơn dịch vụ',booking.invoiceId,true)
+                : receiptField('Mã hóa đơn',data.ma_hoa_don || booking?.invoiceId,true);
+            const qrReady = validReceiptQr(data.qr);
+            showDialog(justPaid ? 'Thanh toán thành công' : 'Phiếu thanh toán',`<article class="pay-receipt pay-receipt-final">
+                <header>${receiptLogo}<p class="pay-receipt-branch">${escape(data.ten_chi_nhanh)}</p>
+                    <h3>PHIẾU THANH TOÁN</h3><p>${escape(stamp)}</p>${data.demo ? '<p>Giao dịch demo</p>' : ''}</header>
+                <section><dl class="pay-receipt-meta">${receiptField('Khách hàng',booking?.customer || 'Khách vãng lai')}
+                    ${receiptField('Mã giao dịch',data.ma_thanh_toan,true)}
+                    ${receiptField('Mã lịch hẹn',booking?.id,true)}${receiptField('Mã đơn hàng',data.ma_don,true)}
+                    ${invoices}</dl></section>
+                ${receiptSection('Grooming',groom)}${receiptSection('Lưu trú',lodging)}
+                ${receiptSection('Phụ thu',fees)}${receiptSection('Sản phẩm',products)}
+                <section class="pay-receipt-totals">
+                    ${receiptLine('Tổng cộng',data.tong_cong)}
+                    ${cents(data.giam_gia) ? receiptLine('Giảm giá',data.giam_gia,'',true) : ''}
+                    ${cents(data.da_thanh_toan_truoc) ? receiptLine(booking?.prepaidLabel || 'Đã thanh toán trước',data.da_thanh_toan_truoc,'',true) : ''}
+                    <div class="pay-receipt-paid">${receiptLine('Đã thu',data.can_thu)}</div>
+                    <dl class="pay-receipt-meta">${receiptField('Phương thức',data.phuong_thuc)}</dl>
+                    ${data.tien_khach_dua !== null ? receiptLine('Tiền khách đưa',data.tien_khach_dua)
+                        + receiptLine('Tiền thừa',data.tien_thua) : ''}
+                </section>
+                <footer>
+                    <div class="pay-receipt-qr" ${qrReady ? '' : 'hidden'}>
+                        <img ${qrReady ? `src="${escape(data.qr)}"` : ''} alt="QR mã giao dịch" width="104" height="104">
+                        <p>Quét để nhận diện giao dịch.</p>
+                    </div>
+                    <p class="pay-error" role="status"></p><p>Cảm ơn quý khách!</p>
+                </footer>
+                </article><div class="pay-dialog-actions"><button type="button" data-pay="close-dialog">Đóng</button>
+                <button type="button" class="pay-primary" data-pay="print" ${qrReady ? '' : 'disabled'}>In phiếu</button></div>`,true);
+            if (!qrReady) {
+                const target = dialog;
+                void readReceipt(data.ma_thanh_toan).then(confirmed => {
+                    if (!validReceiptQr(confirmed.qr)) throw Error('Không tải được QR nhận diện giao dịch.');
+                    receipt = confirmed;
+                    if (dialog !== target) return;
+                    const qr = target.querySelector('.pay-receipt-qr');
+                    qr.querySelector('img').src = confirmed.qr;
+                    qr.hidden = false;
+                    target.querySelector('[data-pay="print"]').disabled = false;
+                }).catch(error => {
+                    if (dialog === target) {
+                        target.querySelector('.pay-receipt .pay-error').textContent = error.message;
                     }
-                    update();
                 });
-                dialog.querySelectorAll('[data-tender]').forEach(el=>el.onclick=()=>{input.value=new Intl.NumberFormat('vi-VN').format(BigInt(el.dataset.tender)/100n);update();input.focus();});
+            }
+        }
+        async function restoreReceipt() {
+            const id = receiptUrl.searchParams.get('phieu');
+            if (!id) return;
+            try {receipt = await readReceipt(id);}
+            catch (error) {
+                find('.pay-submit-error').textContent = error.message;
+            }
+            renderBill();
+        }
+        function storePending(payload) {
+            pending = payload;
+            try {
+                if (payload) sessionStorage.setItem(storageKey,JSON.stringify(payload));
+                else sessionStorage.removeItem(storageKey);
+            } catch {}
+        }
+        async function submitCheckout(payload, target) {
+            if (submitting || !target.isConnected) return;
+            submitting = true;
+            storePending(payload);
+            const confirm = target.querySelector('[data-commit]');
+            const errorLine = target.querySelector('[role="alert"]');
+            target.querySelectorAll('button,input').forEach(el=>el.disabled=true);
+            errorLine.textContent = '';
+            try {
+                receipt = await checkout('hoan-tat',payload);
+                receiptUrl.searchParams.set('phieu',receipt.ma_thanh_toan);
+                history.replaceState(history.state,'',receiptUrl);
+                storePending(null);
+                cart.clear();
+                selected = null;
+                activeVoucher = '';
+                discount = 0n;
+                quoted = null;
+                find('.pay-voucher input').value = '';
+                closeDialog(true);
+                showReceipt(receipt,true);
+                void reloadCatalog();
+            } catch (error) {
+                const knownFailure = [400,403,404,409,503].includes(error.status);
+                if (knownFailure) {
+                    storePending(null);
+                    closeDialog(true);
+                    find('.pay-submit-error').textContent = error.message;
+                    if (activeVoucher) void quote();
+                } else {
+                    errorLine.textContent = error.message || 'Chưa xác định được kết quả. Kiểm tra lại giao dịch.';
+                    confirm.textContent = 'Kiểm tra giao dịch';
+                    confirm.onclick = () => submitCheckout(payload,target);
+                    target.querySelectorAll('[data-pay="close-dialog"]').forEach(el=>el.disabled=false);
+                    confirm.disabled=false;
+                }
+            } finally {
+                submitting = false;
+                renderBill();
+            }
+        }
+        function decimal(value) {
+            return `${value / 100n}.${String(value % 100n).padStart(2,'0')}`;
+        }
+        async function paymentConfirmation() {
+            if (dialog || submitting) return;
+            find('.pay-submit-error').textContent = '';
+            const footer = label => `<p class="pay-error" role="alert"></p><div class="pay-dialog-actions">
+                <button type="button" data-pay="close-dialog">Quay lại</button>
+                <button type="button" class="pay-primary" data-commit disabled>${label}</button></div>`;
+            if (pending) {
+                showDialog('Kiểm tra giao dịch',footer('Kiểm tra giao dịch'));
+                const current = dialog;
+                const check = current.querySelector('[data-commit]');
+                check.disabled = false;
+                check.onclick = () => submitCheckout(pending,current);
+                return;
+            }
+            if (!hasDraft() || total()<=0n || quoting) return;
+            if (find('.pay-voucher input').value.trim() && !activeVoucher) {
+                voucherError = 'Hãy áp dụng hoặc xóa mã voucher trước khi thanh toán.';
+                renderBill();
+                return;
+            }
+            const body = requestBody();
+            showDialog('Xác nhận thanh toán','<p role="status">Đang kiểm tra hóa đơn…</p>');
+            const target = dialog;
+            try {
+                const q = quoted || await checkout('bao-gia',body);
+                if (dialog !== target) return;
+                const due = cents(q.can_thu);
+                const cash = method === 'cash';
+                const exact = amount(due).replace(/ đ$/,'');
+                const rounded = String((due / 5000000n + 1n) * 5000000n);
+                const next = String(BigInt(rounded) + 5000000n);
+                target.querySelector('[role="status"]').outerHTML =
+                    `<div class="pay-cost"><span>Khách hàng</span><span>${escape(q.booking?.customer || 'Khách vãng lai')}</span></div>`
+                    + `<div class="pay-cost"><span>Phương thức</span><span>${cash?'Tiền mặt':'Chuyển khoản'}</span></div>
+                    <div class="pay-confirm-total">${cost('Cần thu',due)}</div>
+                    ${cash ? `<label class="pay-tender-label" for="pay-tender">Tiền khách đưa</label>
+                        <input id="pay-tender" type="text" inputmode="decimal" autocomplete="off" aria-describedby="pay-tender-state">
+                        <div class="pay-quick-cash">${[String(due),rounded,next].map((value,i)=>
+                            `<button type="button" data-tender="${value}">${i===0?'Vừa đủ':amount(BigInt(value))}</button>`).join('')}</div>
+                        <p id="pay-tender-state" role="status">Tiền thừa —</p>` : '<p>Chỉ xác nhận sau khi đã nhận được tiền chuyển khoản.</p>'}
+                    ${footer('Xác nhận thanh toán')}`;
+                const confirm = target.querySelector('[data-commit]');
+                const tender = target.querySelector('#pay-tender');
+                let paid = null;
+                function update() {
+                    const raw = tender.value.trim().replace(/[.\s]/g,'').replace(',','.');
+                    paid = /^\d{1,13}(\.\d{1,2})?$/.test(raw) ? cents(raw) : null;
+                    target.querySelector('#pay-tender-state').textContent = paid === null ? 'Tiền thừa —' : paid < due
+                        ? 'Còn thiếu ' + amount(due-paid) : 'Tiền thừa ' + amount(paid-due);
+                    tender.setAttribute('aria-invalid',String(paid === null || paid < due));
+                    confirm.disabled = paid === null || paid < due;
+                }
+                if (cash) {
+                    tender.addEventListener('input',update);
+                    target.querySelectorAll('[data-tender]').forEach(el => {
+                        el.onclick = () => {
+                            tender.value = el.dataset.tender === String(due) ? exact : amount(BigInt(el.dataset.tender)).replace(/ đ$/,'');
+                            update();
+                            tender.focus();
+                        };
+                    });
+                    tender.focus();
+                } else confirm.disabled = false;
+                confirm.onclick = () => submitCheckout({...body,...(cash ? {tien_khach_dua:decimal(paid)} : {}),
+                    quote_key:q.quote_key,request_key:crypto.randomUUID(),xac_nhan:true},target);
+            } catch (error) {
+                if (dialog === target) target.querySelector('[role="status"]').textContent = error.message;
             }
         }
         const click = event => {
             const el = event.target.closest('button');
             if (!el || (!root.contains(el) && !dialog?.contains(el)) || el.disabled) return;
             if (el.dataset.tab) return changeTab(el.dataset.tab);
-            if ('category' in el.dataset) {category=el.dataset.category;renderCatalog();find(`[data-category="${CSS.escape(category)}"]`)?.focus();return;}
+            if ('category' in el.dataset) {category=el.dataset.category;renderCatalog();find('#pay-results').scrollTop=0;find(`[data-category="${CSS.escape(category)}"]`)?.focus();return;}
             const id=el.dataset.id, action=el.dataset.pay;
             if (action==='close-dialog') return closeDialog();
             if (action==='print') return window.print();
-            if (action==='clear-search') {query[tab]='';search.value='';renderCatalog();search.focus();return;}
-            if (action==='preview') return preview();
+            if (action==='clear-search') {query[tab]='';search.value='';renderCatalog();find('#pay-results').scrollTop=0;search.focus();return;}
+            if (action==='preview') return receipt && !hasDraft() ? showReceipt(receipt) : preview();
+            if (pending && !el.classList.contains('pay-submit') && !dialog?.contains(el)) return;
+            if (action==='method') {method=el.dataset.method;invalidateVoucher();return;}
             if (el.classList.contains('pay-submit')) return paymentConfirmation();
             if (action==='reset') return confirm('Xóa hóa đơn nháp?','Thao tác này không hủy lịch hẹn.','Xóa hóa đơn',()=>{
-                cart.clear();selected=null;collapsed=false;voucherError='';method='cash';find('.pay-voucher input').value='';find('[value="cash"]').checked=true;renderCatalog();renderBill();search.focus();
+                cart.clear();selected=null;collapsed=false;activeVoucher='';method='cash';find('.pay-voucher input').value='';invalidateVoucher();renderCatalog();renderBill();search.focus();
             });
             if (action==='select') {
                 if (!bookings().some(row=>row.id===id) || selected===id) return;
@@ -341,12 +572,42 @@
             }
         };
         root.addEventListener('click',click);
-        root.addEventListener('change',event=>{if(event.target.name==='pay-method')method=event.target.value;});
-        search.addEventListener('input',()=>{query[tab]=search.value;renderCatalog();});
-        find('.pay-voucher').addEventListener('submit',event=>{event.preventDefault();voucherError=find('.pay-voucher input').value.trim()?'Chưa kết nối chức năng xác minh voucher.':'';renderBill();});
+
+        search.addEventListener('input',()=>{
+            query[tab]=search.value;
+            renderCatalog();
+            find('#pay-results').scrollTop=0;
+        });
+        const voucherInput = find('.pay-voucher input');
+        voucherInput.addEventListener('input',() => {
+            if (activeVoucher !== voucherInput.value.trim()) {activeVoucher='';invalidateVoucher();}
+        });
+        find('.pay-voucher').addEventListener('submit',event=>{
+            event.preventDefault();
+            if (!live || pending) return;
+            activeVoucher=voucherInput.value.trim();
+            void quote();
+        });
         document.addEventListener('keydown',keydown);
         renderCatalog();renderBill();
-        const controller={destroy(){document.removeEventListener('keydown',keydown);root.removeEventListener('click',click);closeDialog();root.replaceChildren();instances.delete(root);}};
+        const restore = async event => {
+            if (!event.persisted || !live) return;
+            await reloadCatalog();
+            await quote();
+        };
+        if (live) {
+            void reloadCatalog();
+            void restoreReceipt();
+            window.addEventListener('pageshow',restore);
+        }
+        const controller = {destroy() {
+            document.removeEventListener('keydown',keydown);
+            window.removeEventListener('pageshow',restore);
+            root.removeEventListener('click',click);
+            closeDialog();
+            root.replaceChildren();
+            instances.delete(root);
+        }};
         instances.set(root,controller);
         return controller;
     }

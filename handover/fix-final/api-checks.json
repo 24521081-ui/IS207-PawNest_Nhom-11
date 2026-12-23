@@ -1,0 +1,107 @@
+[
+  {
+    "case": "Fresh demo codes, relationships and ledger references",
+    "status": "PASS",
+    "details": {
+      "ids": {
+        "KH": 17,
+        "DL": 16,
+        "DH": 12,
+        "HD": 13,
+        "TT": 23
+      },
+      "foreign_key_columns": 19
+    }
+  },
+  {
+    "case": "Concurrent customer registrations across two PHP workers",
+    "status": "PASS",
+    "details": [
+      "KH00107",
+      "KH00106"
+    ]
+  },
+  {
+    "case": "Concurrent lodging quotes, confirmation and replay with actual receipts",
+    "status": "PASS",
+    "details": [
+      {
+        "booking": "DL001393",
+        "deposit": "TT000018"
+      },
+      {
+        "booking": "DL001392",
+        "deposit": "TT000017"
+      }
+    ]
+  },
+  {
+    "case": "Four confirmed receipt types, canonical totals, transaction replay and branch authorization",
+    "status": "PASS",
+    "details": {
+      "dich-vu": {
+        "payment": "TT000019",
+        "order": null,
+        "invoice": null,
+        "total": "265000.00",
+        "items": 0
+      },
+      "san-pham": {
+        "payment": "TT000020",
+        "order": "DH000010",
+        "invoice": "HD000011",
+        "total": "380000.00",
+        "items": 1
+      },
+      "ket-hop": {
+        "payment": "TT000022",
+        "order": "DH000011",
+        "invoice": "HD000012",
+        "total": "853000.00",
+        "items": 1
+      },
+      "nhieu-dong": {
+        "payment": "TT000023",
+        "order": "DH000012",
+        "invoice": "HD000013",
+        "total": "3620000.00",
+        "items": 18
+      }
+    }
+  },
+  {
+    "case": "All identifiers and relationships after writes",
+    "status": "PASS",
+    "details": {
+      "ids": {
+        "KH": 17,
+        "DL": 16,
+        "DH": 13,
+        "HD": 14,
+        "TT": 24
+      },
+      "foreign_key_columns": 19
+    }
+  },
+  {
+    "case": "Concurrent POS retry preserves one new order, payment, invoice and stock movement",
+    "status": "PASS",
+    "details": {
+      "payment": "TT000024",
+      "order": "DH000013",
+      "invoice": "HD000014",
+      "stock_delta": -1
+    }
+  },
+  {
+    "case": "Repeat migration preserves deployed sequence high-water marks",
+    "status": "PASS",
+    "details": {
+      "DH": "13",
+      "DL": "1393",
+      "HD": "14",
+      "KH": "107",
+      "TT": "24"
+    }
+  }
+]

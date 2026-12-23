@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__ . '/MaDinhDanh.php';
 require_once __DIR__ . '/../../Config/database.php';
 
 // Cả hai nhóm dùng phiên bản đơn điệu để phiên cũ không sống lại sau khi mở khóa.
@@ -105,7 +106,7 @@ function capNhatHoSoKhachHang(
 
 function themTaiKhoan(string $role, string $name, string $email, string $phone, string $hash): string
 {
-    $id = 'TK' . bin2hex(random_bytes(9));
+    $id = capMaDinhDanh(database(),'TK');
     $cauLenh = database()->prepare('INSERT INTO Tai_Khoan (Ma_TK, Ma_VT, Ho_Ten, Email, SDT, Mat_Khau_Bam)
         VALUES (?, ?, ?, ?, ?, ?)');
     $cauLenh->execute([$id, $role, $name, $email, $phone, $hash]);
@@ -163,7 +164,6 @@ function timUngVienLienKet(PDO $db, string $email, string $sdt, bool $khoa): arr
 function taoTaiKhoanKhachHang(string $name, string $email, string $phone, string $hash): array
 {
     $db = database();
-    $khachHang = 'KH' . bin2hex(random_bytes(9));
     $db->beginTransaction();
     try {
         $trung = $db->prepare('SELECT Ma_TK FROM Tai_Khoan WHERE Email = ? OR SDT = ? LIMIT 1');
@@ -176,6 +176,7 @@ function taoTaiKhoanKhachHang(string $name, string $email, string $phone, string
             $db->commit();
             return ['cho_xac_minh' => $hoSo];
         }
+        $khachHang = capMaDinhDanh($db,'KH');
         $account = themTaiKhoan('VT01', $name, $email, $phone, $hash);
         $cauLenh = $db->prepare('INSERT INTO Khach_Hang (Ma_KH, Ma_TK, Ho_Ten, Email, SDT)
             VALUES (?, ?, ?, ?, ?)');

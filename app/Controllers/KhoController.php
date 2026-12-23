@@ -10,6 +10,14 @@ function xuLyKho(string $phanHe, string $hanhDong, array $query, array $duLieu):
     $dieuPhoi->chiNhanh($query['ma_cn'] ?? null);
     if ($hanhDong === 'kha-nang') return $dieuPhoi->khaNang();
     if ($hanhDong === 'tra-cuu-sku') return $dieuPhoi->traCuuSKU($query);
+    if ($phanHe === 'thanh-toan-le-tan') {
+        return match ($hanhDong) {
+            'danh-muc' => $dieuPhoi->danhMucThanhToanLeTan(),
+            'phieu-thanh-toan' => $dieuPhoi->docPhieuThanhToanLeTan(maTonKho($query['id'] ?? null)),
+            'bao-gia' => $dieuPhoi->baoGiaThanhToanLeTan($duLieu),
+            'hoan-tat' => $dieuPhoi->hoanTatThanhToanLeTan($duLieu),
+        };
+    }
     if ($phanHe === 'pos') {
         if ($hanhDong === 'bao-gia') return $dieuPhoi->baoGiaPOS($duLieu);
         if (!in_array($nguoiDung['Ma_VT'],['VT02','VT05','VT06'],true)) throw new LoiXacThuc('Không có quyền POS.',403);

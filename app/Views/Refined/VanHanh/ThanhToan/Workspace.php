@@ -1,7 +1,5 @@
 <?php
-/** PAYMENT V1.4. Presentation only until the payment API contract is supplied.
- * Replaces billing/POS rendering on existing VT02 routes; never seeds a draft.
- */
+/** Quầy thu tiền VT02, dữ liệu danh mục theo phiên lễ tân. */
 ?>
 <section id="reception-payment" aria-label="Quầy thanh toán">
     <p role="status">Đang tải quầy thanh toán…</p>

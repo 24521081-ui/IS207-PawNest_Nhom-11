@@ -1,0 +1,30 @@
+{
+  "dich-vu": {
+    "payment": "TT000019",
+    "order": null,
+    "invoice": null,
+    "total": "265000.00",
+    "items": 0
+  },
+  "san-pham": {
+    "payment": "TT000020",
+    "order": "DH000010",
+    "invoice": "HD000011",
+    "total": "380000.00",
+    "items": 1
+  },
+  "ket-hop": {
+    "payment": "TT000022",
+    "order": "DH000011",
+    "invoice": "HD000012",
+    "total": "853000.00",
+    "items": 1
+  },
+  "nhieu-dong": {
+    "payment": "TT000023",
+    "order": "DH000012",
+    "invoice": "HD000013",
+    "total": "3620000.00",
+    "items": 18
+  }
+}

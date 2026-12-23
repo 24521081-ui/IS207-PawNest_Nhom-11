@@ -47,8 +47,13 @@ function duLieuDemoChoPhep(?string $maKH): bool
 
 function taoQrDemo(string $maDH): string
 {
+    return taoQrDoiSoat('PAWNEST DEMO - KHONG CHUYEN TIEN - ' . $maDH);
+}
+
+function taoQrDoiSoat(string $noiDung): string
+{
     require_once dirname(__DIR__, 2) . '/vendor/autoload.php';
     $renderer = new \BaconQrCode\Renderer\ImageRenderer(new \BaconQrCode\Renderer\RendererStyle\RendererStyle(240),
         new \BaconQrCode\Renderer\Image\SvgImageBackEnd());
-    return 'data:image/svg+xml;base64,' . base64_encode((new \BaconQrCode\Writer($renderer))->writeString('PAWNEST DEMO - KHONG CHUYEN TIEN - ' . $maDH));
+    return 'data:image/svg+xml;base64,' . base64_encode((new \BaconQrCode\Writer($renderer))->writeString($noiDung));
 }

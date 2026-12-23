@@ -16,6 +16,12 @@ try {
     $cacTuyen = [
         'tra-cuu-sdt' => ['GET', 'Đã tra cứu số điện thoại.'],
         'danh-sach' => ['GET', 'Đã tải danh sách khách hàng.'],
+        'danh-ba-le-tan' => ['GET', 'Đã tải danh bạ chi nhánh.'],
+        'ho-so-le-tan' => ['GET', 'Đã tải hồ sơ.'],
+        'lich-su-thu-cung-le-tan' => ['GET', 'Đã tải lịch sử thú cưng.'],
+        'lich-su-mua-le-tan' => ['GET', 'Đã tải lịch sử mua hàng.'],
+        'lich-hen-le-tan' => ['GET', 'Đã tải lịch hẹn của khách hàng.'],
+        'don-hang-le-tan' => ['GET', 'Đã tải đơn hàng của khách hàng.'],
         'chi-tiet' => ['GET', 'Đã tải thông tin khách hàng.'],
         'them' => ['POST', 'Đã tạo hồ sơ khách hàng.'],
         'cap-nhat' => ['POST', 'Đã cập nhật hồ sơ khách hàng.'],

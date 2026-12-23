@@ -13,6 +13,8 @@ try {
         'chi-tiet-phieu-ban-hang' => ['GET', 'Đã tải phiếu bán hàng nội bộ.'],
         'dieu-kien-phieu-ban-hang' => ['GET', 'Đã kiểm tra điều kiện xem phiếu.'],
         'danh-sach' => ['GET', 'Đã tải danh sách đơn.'],
+        'danh-sach-le-tan' => ['GET', 'Đã tải đơn hàng của chi nhánh.'],
+        'chi-tiet-le-tan' => ['GET', 'Đã tải chi tiết đơn hàng của chi nhánh.'],
         'chi-tiet' => ['GET', 'Đã tải đơn hàng.'],
         'phuong-thuc-giao' => ['GET', 'Đã tải phương thức giao hàng.'],
         'bao-gia' => ['POST', 'Đã tính báo giá theo từng chi nhánh.'],

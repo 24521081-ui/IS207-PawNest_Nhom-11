@@ -1,0 +1,82 @@
+{
+  "checks": [
+    "TC31",
+    "TC14 fixture",
+    "TC18",
+    "TC19 fixture",
+    "TC17 fixture",
+    "TC30 CN02",
+    "TC01",
+    "TC02 and TC32",
+    "TC34",
+    "TC03",
+    "TC04",
+    "TC05",
+    "unread cleared",
+    "TC06",
+    "TC07",
+    "TC28 interface",
+    "TC08",
+    "TC09",
+    "TC33",
+    "TC35 six other tabs"
+  ],
+  "viewports": [
+    {
+      "width": 1280,
+      "height": 720,
+      "header": 64,
+      "sidebar": 216,
+      "legend": 720,
+      "viewport": 1016,
+      "bodyOverflow": 0,
+      "gridOverflow": 0,
+      "pageScroll": 0
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "header": 64,
+      "sidebar": 216,
+      "legend": 768,
+      "viewport": 1102,
+      "bodyOverflow": 0,
+      "gridOverflow": 0,
+      "pageScroll": 0
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "header": 64,
+      "sidebar": 216,
+      "legend": 900,
+      "viewport": 1176,
+      "bodyOverflow": 0,
+      "gridOverflow": 0,
+      "pageScroll": 0
+    },
+    {
+      "width": 1536,
+      "height": 864,
+      "header": 64,
+      "sidebar": 216,
+      "legend": 864,
+      "viewport": 1272,
+      "bodyOverflow": 0,
+      "gridOverflow": 0,
+      "pageScroll": 0
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "header": 64,
+      "sidebar": 216,
+      "legend": 1080,
+      "viewport": 1656,
+      "bodyOverflow": 0,
+      "gridOverflow": 0,
+      "pageScroll": 0
+    }
+  ],
+  "errors": []
+}
