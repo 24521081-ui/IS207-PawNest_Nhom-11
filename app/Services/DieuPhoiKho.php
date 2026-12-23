@@ -134,7 +134,7 @@ final class DieuPhoiKho
         $thamSo = [];
         if ($phanHe === 'ton-kho') {
             $sql = 'SELECT t.Ma_Kho, k.Ma_CN, cn.Ten_CN, t.Ma_SKU, s.Ma_SP, p.Ten_SP, s.Ten_Phan_Loai,
-                p.Ma_DM_SP, p.Trang_Thai AS Trang_Thai_SP, s.Trang_Thai AS Trang_Thai_SKU,
+                p.Ma_DM_SP, p.Don_Vi_Tinh, p.Trang_Thai AS Trang_Thai_SP, s.Trang_Thai AS Trang_Thai_SKU,
                 t.SL_Ton_Thuc_Te, t.SL_Giu_Cho, t.SL_Kha_Dung, t.Dinh_Muc_Ton_Toi_Thieu,
                 (t.SL_Kha_Dung<=t.Dinh_Muc_Ton_Toi_Thieu) AS Canh_Bao, s.Gia_Ban
                 FROM Ton_Kho t JOIN Kho k ON k.Ma_Kho=t.Ma_Kho JOIN Chi_Nhanh cn ON cn.Ma_CN=k.Ma_CN

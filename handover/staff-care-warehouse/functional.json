@@ -1,0 +1,79 @@
+{
+  "results": [
+    {
+      "case": "live overview",
+      "status": "PASS",
+      "summary": {
+        "total": 30,
+        "summary": {
+          "total": 30,
+          "counts": {
+            "SAFE": 22,
+            "WATCH": 0,
+            "NEED_REPLENISHMENT": 8
+          },
+          "invalid": 0
+        },
+        "widths": [
+          "73.3333%",
+          "0%",
+          "26.6667%"
+        ]
+      }
+    },
+    {
+      "case": "overview -> inventory filter",
+      "status": "PASS"
+    },
+    {
+      "case": "all 30 rows, descending sort",
+      "status": "PASS"
+    },
+    {
+      "case": "search, first click after blur, detail",
+      "status": "PASS"
+    },
+    {
+      "case": "15 receipts, supplier capability gate",
+      "status": "PASS"
+    },
+    {
+      "case": "create snapshot + save counts using real API, no shell reload",
+      "status": "PASS",
+      "id": "Kiểm kê · KK1a84cb400e8b46c595",
+      "inventoryUnchanged": true
+    },
+    {
+      "case": "branch, approval, csrf guards",
+      "status": "PASS",
+      "guards": {
+        "branch": 403,
+        "approval": 403,
+        "csrf": 403
+      }
+    },
+    {
+      "case": "all 50 ledger entries, reservation neutral",
+      "status": "PASS"
+    }
+  ],
+  "regress": [
+    {
+      "role": "VT02",
+      "status": "PASS"
+    },
+    {
+      "role": "VT05",
+      "status": "PASS"
+    },
+    {
+      "role": "VT06",
+      "status": "PASS"
+    },
+    {
+      "role": "website",
+      "status": "PASS"
+    }
+  ],
+  "errors": []
+}

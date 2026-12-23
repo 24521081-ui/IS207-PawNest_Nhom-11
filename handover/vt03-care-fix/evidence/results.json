@@ -1,0 +1,162 @@
+{
+  "base": "http://localhost:8020/",
+  "database": "pawnest_fullstack_demo_20261223_v2",
+  "day": "2026-12-23",
+  "checks": [
+    {
+      "case": "API tasks match existing pet/room/employee/branch",
+      "pass": true
+    },
+    {
+      "case": "finish before start",
+      "status": 409,
+      "pass": true
+    },
+    {
+      "case": "task in wrong booking",
+      "status": 404,
+      "pass": true
+    },
+    {
+      "case": "unknown task",
+      "status": 404,
+      "pass": true
+    },
+    {
+      "case": "reject spoofed employee",
+      "status": 400,
+      "pass": true
+    },
+    {
+      "case": "reject oversized ID",
+      "status": 400,
+      "pass": true
+    },
+    {
+      "case": "tomorrow task",
+      "status": 409,
+      "pass": true
+    },
+    {
+      "case": "CSRF required",
+      "status": 403,
+      "pass": true
+    },
+    {
+      "case": "Guest denied",
+      "status": 401,
+      "pass": true
+    },
+    {
+      "case": "Unassigned worker denied read/start/confirm",
+      "branch": "CN01",
+      "pass": true
+    },
+    {
+      "case": "Other branch denied read/start/confirm",
+      "branch": "CN02",
+      "pass": true
+    },
+    {
+      "case": "UI start -> confirm -> 1/3 -> reload; duplicate click and replay; real timestamps",
+      "task": "NVLTf300bcc9935a76d2bf3546bf9f69ede2",
+      "actual": "2026-12-23 14:03:38",
+      "pass": true
+    },
+    {
+      "case": "UI start -> confirm -> 2/3 -> reload; duplicate click and replay; real timestamps",
+      "task": "NVLT4198f5b74bc9802caf4a53464c99da6b",
+      "actual": "2026-12-23 14:03:42",
+      "pass": true
+    },
+    {
+      "case": "UI start -> confirm -> 3/3 -> reload; duplicate click and replay; real timestamps",
+      "task": "NVLTafe6aa1fb672be40e4e9ea48d7126369",
+      "actual": "2026-12-23 14:03:46",
+      "pass": true
+    },
+    {
+      "case": "Timeline synchronized: 30 stay tasks + 8 existing service jobs",
+      "pass": true
+    },
+    {
+      "case": "care-stays sidebar/header pixels unchanged",
+      "pass": true
+    },
+    {
+      "case": "care-stays drawer geometry",
+      "w": 1440,
+      "h": 900,
+      "pass": true
+    },
+    {
+      "case": "care-stays drawer geometry",
+      "w": 1280,
+      "h": 720,
+      "pass": true
+    },
+    {
+      "case": "care-stays drawer geometry",
+      "w": 1024,
+      "h": 600,
+      "pass": true
+    },
+    {
+      "case": "care-assignments sidebar/header pixels unchanged",
+      "pass": true
+    },
+    {
+      "case": "care-assignments drawer geometry",
+      "w": 1440,
+      "h": 900,
+      "pass": true
+    },
+    {
+      "case": "care-assignments drawer geometry",
+      "w": 1280,
+      "h": 720,
+      "pass": true
+    },
+    {
+      "case": "care-assignments drawer geometry",
+      "w": 1024,
+      "h": 600,
+      "pass": true
+    },
+    {
+      "case": "Tomorrow read only, date survives tab and reload",
+      "pass": true
+    },
+    {
+      "case": "VT04 cannot execute stay tasks",
+      "status": 403,
+      "pass": true
+    },
+    {
+      "case": "warehouse-dashboard actual login; unchanged pixels",
+      "pass": true
+    },
+    {
+      "case": "warehouse-inventory actual login; unchanged pixels",
+      "pass": true
+    },
+    {
+      "case": "warehouse-inbound actual login; unchanged pixels",
+      "pass": true
+    },
+    {
+      "case": "warehouse-stocktake actual login; unchanged pixels",
+      "pass": true
+    },
+    {
+      "case": "warehouse-movements actual login; unchanged pixels",
+      "pass": true
+    },
+    {
+      "case": "Repeat seed adds zero; original rows retained; UI IDs verified in explicit MySQL DB",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "serverErrors": []
+}

@@ -1,5 +1,13 @@
 # API PawNest
 
+## Nhiệm vụ chăm sóc lưu trú VT03 — 23/12/2026
+
+`GET /api/dich-vu-dat-lich.php?action=chi-tiet&id=...` bổ sung `Ho_Tro_Nhiem_Vu_Luu_Tru` và `Nhiem_Vu_Luu_Tru` riêng cho VT03. Hai POST mới `bat-dau-nhiem-vu-luu-tru` và `xac-nhan-nhiem-vu-luu-tru` nhận `{ma_dl, ma_nvlt}`, dùng Session/CSRF và phân công phòng/chi nhánh hiện có. Hoàn thành liên kết duy nhất với nhật ký, không đếm nhật ký thành nhiệm vụ. [Schema, DTO, trạng thái và hướng dẫn chạy](integration/vt03-care-tasks.md).
+
+## Bổ sung đơn vị tính cho màn kho — 22/12/2026
+
+`GET /api/kho.php?phan_he=ton-kho&action=danh-sach` bổ sung trường `Don_Vi_Tinh` (chuỗi từ `San_Pham`) trong mỗi `items[]`. Giữ nguyên các trường, phân trang, Session, quyền và scope chi nhánh hiện có. VT04 dùng trường này để hiển thị tồn, dòng nhập và kiểm kê theo đúng đơn vị; không suy đơn vị từ tên SKU. [Bàn giao demo VT04](../handover/VT04-FULLSTACK-DEMO.md).
+
 ## Hợp đồng hiện hành POS, nhận trả, hoàn demo và báo cáo
 
 Áp dụng các quyết định ngày 18/12/2026. Mục này thay thế trạng thái BLOCKED/PENDING cũ về POS tiền mặt, POS QR demo, nhận hàng trả, xác nhận hoàn demo và phân công đích danh VT04 trong các mục bên dưới. Các POST dùng session, JSON object và `X-CSRF-Token` như hợp đồng chung.

@@ -1,0 +1,15 @@
+{
+  "base": "http://localhost:8020",
+  "data": "original demo unchanged, GET only after login",
+  "results": [
+    {
+      "route": "care-assignments",
+      "pixelIdenticalExceptClockMarker": true
+    },
+    {
+      "route": "care-stays",
+      "pixelIdenticalExceptClockMarker": true
+    }
+  ],
+  "errors": []
+}

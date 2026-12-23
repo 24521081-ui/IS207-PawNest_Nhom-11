@@ -1,0 +1,225 @@
+{
+  "database": "pawnest_fullstack_demo_vt03_final2_20261223",
+  "base": "http://localhost:8023/",
+  "tests": [
+    {
+      "case": "Not checked in: UI hides action and server rejects start",
+      "ok": false,
+      "status": 409,
+      "message": "Cần check-in trước khi chăm sóc."
+    },
+    {
+      "case": "Future job: UI explains and server rejects early start",
+      "ok": false,
+      "status": 409,
+      "message": "Chưa đến giờ thực hiện Grooming."
+    },
+    {
+      "case": "Service outside booking assignment rejected",
+      "ok": false,
+      "status": 403,
+      "message": "Bạn không được phân công dịch vụ này."
+    },
+    {
+      "case": "Real UI start -> reload -> complete -> reload; server timestamps differ from planned; repeat calls preserve actual timestamps; no duplicate log",
+      "pass": true,
+      "before": {
+        "Ma_PC_DV": "FS-PC4",
+        "Ma_CT_DV": "FS-DV04",
+        "Ma_NV_Thuc_Hien": "NV003",
+        "Ho_Ten": "Chăm sóc Thảo Điền",
+        "Trang_Thai": "Đã Phân Công",
+        "Bat_Dau_Thuc_Te": null,
+        "Ket_Thuc_Thuc_Te": null,
+        "Thoi_Diem_Giao": "2026-12-22 08:00:00",
+        "Can_Phan_Cong_Lai": 0
+      },
+      "running": {
+        "Ma_PC_DV": "FS-PC4",
+        "Ma_CT_DV": "FS-DV04",
+        "Ma_NV_Thuc_Hien": "NV003",
+        "Ho_Ten": "Chăm sóc Thảo Điền",
+        "Trang_Thai": "Đang Thực Hiện",
+        "Bat_Dau_Thuc_Te": "2026-12-23 12:30:00",
+        "Ket_Thuc_Thuc_Te": null,
+        "Thoi_Diem_Giao": "2026-12-22 08:00:00",
+        "Can_Phan_Cong_Lai": 0
+      },
+      "completed": {
+        "Ma_PC_DV": "FS-PC4",
+        "Ma_CT_DV": "FS-DV04",
+        "Ma_NV_Thuc_Hien": "NV003",
+        "Ho_Ten": "Chăm sóc Thảo Điền",
+        "Trang_Thai": "Hoàn Thành",
+        "Bat_Dau_Thuc_Te": "2026-12-23 12:30:00",
+        "Ket_Thuc_Thuc_Te": "2026-12-23 12:30:02",
+        "Thoi_Diem_Giao": "2026-12-22 08:00:00",
+        "Can_Phan_Cong_Lai": 0
+      },
+      "restartDenied": 409,
+      "logCount": 80,
+      "measurements": [
+        {
+          "dialog": {
+            "top": 64,
+            "bottom": 900,
+            "right": 1440,
+            "left": 1100
+          },
+          "footer": {
+            "top": 837,
+            "bottom": 900,
+            "right": 1440,
+            "left": 1101
+          },
+          "body": {
+            "top": 115,
+            "bottom": 837,
+            "right": 1440,
+            "left": 1101
+          },
+          "button": {
+            "top": 850,
+            "bottom": 888,
+            "right": 1424,
+            "left": 1288.890625
+          },
+          "viewport": {
+            "w": 1440,
+            "h": 900
+          },
+          "horizontal": false,
+          "bodyOverflow": "auto"
+        },
+        {
+          "dialog": {
+            "top": 64,
+            "bottom": 720,
+            "right": 1280,
+            "left": 940
+          },
+          "footer": {
+            "top": 657,
+            "bottom": 720,
+            "right": 1280,
+            "left": 941
+          },
+          "body": {
+            "top": 115,
+            "bottom": 657,
+            "right": 1280,
+            "left": 941
+          },
+          "button": {
+            "top": 670,
+            "bottom": 708,
+            "right": 1264,
+            "left": 1128.890625
+          },
+          "viewport": {
+            "w": 1280,
+            "h": 720
+          },
+          "horizontal": false,
+          "bodyOverflow": "auto"
+        },
+        {
+          "dialog": {
+            "top": 64,
+            "bottom": 600,
+            "right": 1024,
+            "left": 684
+          },
+          "footer": {
+            "top": 537,
+            "bottom": 600,
+            "right": 1024,
+            "left": 685
+          },
+          "body": {
+            "top": 115,
+            "bottom": 537,
+            "right": 1024,
+            "left": 685
+          },
+          "button": {
+            "top": 550,
+            "bottom": 588,
+            "right": 1008,
+            "left": 872.890625
+          },
+          "viewport": {
+            "w": 1024,
+            "h": 600
+          },
+          "horizontal": false,
+          "bodyOverflow": "auto"
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "after": {
+    "database": "pawnest_fullstack_demo_vt03_final2_20261223",
+    "serverTime": "2026-12-23 12:30:04",
+    "jobs": [
+      {
+        "Ma_CT_DV": "FS-DV03",
+        "Bat_Dau_Du_Kien": "2026-12-23 12:23:50",
+        "Ket_Thuc_Du_Kien": "2026-12-23 14:23:50",
+        "Trang_Thai": "Hoàn Thành",
+        "PC_Trang_Thai": "Hoàn Thành",
+        "Bat_Dau_Thuc_Te": "2026-12-23 12:23:50",
+        "Ket_Thuc_Thuc_Te": "2026-12-23 12:29:58",
+        "Ma_NV_Thuc_Hien": "NV003"
+      },
+      {
+        "Ma_CT_DV": "FS-DV04",
+        "Bat_Dau_Du_Kien": "2026-12-23 12:27:48",
+        "Ket_Thuc_Du_Kien": "2026-12-23 12:59:48",
+        "Trang_Thai": "Hoàn Thành",
+        "PC_Trang_Thai": "Hoàn Thành",
+        "Bat_Dau_Thuc_Te": "2026-12-23 12:30:00",
+        "Ket_Thuc_Thuc_Te": "2026-12-23 12:30:02",
+        "Ma_NV_Thuc_Hien": "NV003"
+      },
+      {
+        "Ma_CT_DV": "FS-DV05",
+        "Bat_Dau_Du_Kien": "2026-12-23 15:03:50",
+        "Ket_Thuc_Du_Kien": "2026-12-23 15:23:50",
+        "Trang_Thai": "Đã Giữ Chỗ",
+        "PC_Trang_Thai": "Đã Phân Công",
+        "Bat_Dau_Thuc_Te": null,
+        "Ket_Thuc_Thuc_Te": null,
+        "Ma_NV_Thuc_Hien": "NV003"
+      },
+      {
+        "Ma_CT_DV": "FS-DV06",
+        "Bat_Dau_Du_Kien": "2026-12-23 15:33:50",
+        "Ket_Thuc_Du_Kien": "2026-12-23 16:03:50",
+        "Trang_Thai": "Đã Giữ Chỗ",
+        "PC_Trang_Thai": "Đã Phân Công",
+        "Bat_Dau_Thuc_Te": null,
+        "Ket_Thuc_Thuc_Te": null,
+        "Ma_NV_Thuc_Hien": "NV003"
+      }
+    ],
+    "logs": 80
+  },
+  "limitations": [
+    "No timed stay task entity/API",
+    "Grooming result-note API absent; existing completion accepts only ma_dl/ma_ct"
+  ],
+  "writes": [
+    "hoan-thanh-grooming",
+    "bat-dau-grooming",
+    "bat-dau-grooming",
+    "bat-dau-grooming",
+    "bat-dau-grooming",
+    "bat-dau-grooming",
+    "hoan-thanh-grooming",
+    "hoan-thanh-grooming",
+    "hoan-thanh-grooming",
+    "bat-dau-grooming"
+  ]
+}

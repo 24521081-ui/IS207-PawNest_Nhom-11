@@ -1,8 +1,5 @@
 <?php
-if (($user['Ma_VT'] ?? '') === 'VT03' && isset($cauHinh['role']) && thamSo('backend') !== '1') {
-    require __DIR__ . '/KhungChamSoc.php';
-    return;
-}
+// VT03 dùng khung đầy đủ bên dưới; KhungChamSoc chưa có bộ CSS/JS tương ứng.
 if (!isset($cauHinh['role'])) {
 /**
  * Mục đích: Ghép menu, thanh đầu và vùng nội dung công việc nội bộ.
@@ -358,11 +355,18 @@ if ($khoTrucTiep || $donQuanLyTrucTiep) {
 }
 
 }
+$desktopStaff = in_array($roleCode, ['VT03', 'VT04'], true);
+$careWorkspace = $roleCode === 'VT03' && in_array($trang, ['care-assignments', 'care-stays'], true) && thamSo('backend') !== '1';
+if ($careWorkspace) {
+    $tenTrang = $trang === 'care-stays' ? 'Chăm sóc lưu trú' : 'Lịch làm việc';
+    $tieuDeTrang = $tenTrang . ' | PawNest';
+}
+$desktopApp = $desktopApp || $desktopStaff;
 $sharedDesktopChrome = in_array($roleCode, ['VT05', 'VT06'], true);
 $useDesktopChrome = $desktopApp || $sharedDesktopChrome;
 if ($desktopApp) {
     require_once THU_MUC_VIEWS . '/Components/DesktopIcons.php';
-    require THU_MUC_VIEWS . '/Components/DesktopReceptionNavigation.php';
+    require THU_MUC_VIEWS . '/Components/' . ($desktopStaff ? 'DesktopStaffNavigation.php' : 'DesktopReceptionNavigation.php');
     if (empty($adminPreview) && $branchCode !== '') {
         require_once THU_MUC_GOC . '/app/Models/ChiNhanh.php';
         try {
@@ -373,7 +377,7 @@ if ($desktopApp) {
     }
     $branchName = preg_replace('/^PawNest\s+/ui', '', $branchName);
     foreach ($desktopMenu as $item) {
-        if ($item['active'] && !str_contains($trang, '-chi-tiet-') && !$receptionServices && !$billingHistory) {
+        if (!$desktopStaff && $item['active'] && !str_contains($trang, '-chi-tiet-') && !$receptionServices && !$billingHistory) {
             $tenTrang = $item['label'];
             $tieuDeTrang = $tenTrang . ' | PawNest';
             break;
@@ -457,6 +461,7 @@ if ($desktopApp) {
         <link rel="stylesheet" href="<?= h($staffAsset("tainguyen/$sheet.css")) ?>">
     <?php endforeach; ?>
     <?php if ($receptionOverview): ?><link rel="stylesheet" href="<?= h($staffAsset('tainguyen/ReceptionOverview.css')) ?>"><?php endif; ?>
+    <?php if ($desktopStaff): ?><link rel="stylesheet" href="<?= h($staffAsset('tainguyen/DesktopStaffContent.css')) ?>"><?php endif; ?>
 <?php endif; ?>
 </head>
 <body class="staff-body role-<?= h(strtolower($roleCode)) ?><?= in_array($roleCode, ['VT02', 'VT03', 'VT04'], true) ? ' staff-ops-theme' : '' ?><?= ($roleCode === 'VT02' || $warehouseWorkspace || $warehouseMovements || $receptionOverview || $receptionAssignment || $receptionCalendar || $roomMap || $paymentWorkspace) ? ' reception-overview' : '' ?><?= $paymentWorkspace ? ' reception-payment' : '' ?><?= $receptionAssignment ? ' reception-assignment' : '' ?><?= $receptionCalendar ? ' reception-calendar' : '' ?><?= !empty($adminPreview) ? ' is-preview' : '' ?>">
@@ -526,7 +531,9 @@ if ($desktopApp) {
                         </nav>
                     <?php endif; ?>
 
-                    <?php if ($receptionOverview): ?>
+                    <?php if ($careWorkspace): ?>
+                        <section id="care-workspace" aria-live="polite"><p role="status">Đang tải công việc…</p></section>
+                    <?php elseif ($receptionOverview): ?>
                         <?php require THU_MUC_VIEWS . '/Refined/VanHanh/TongQuanNguon.php'; ?>
                     <?php elseif (!$refinedContent): ?>
                         <?php require $fileNoiDung; ?>
@@ -615,6 +622,8 @@ if ($desktopApp) {
         ],
     ], JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?></script>
     <script src="js/Chung.js" defer></script>
+    <?php if ($careWorkspace): ?><script src="js/ChiTiet.js" defer></script><script src="<?= h($staffAsset('js/CareWorkspace.js')) ?>" defer></script><?php endif; ?>
+    <?php if ($warehouseWorkspace && empty($adminPreview)): ?><script src="<?= h($staffAsset('js/WarehouseOperations.js')) ?>" defer></script><?php endif; ?>
     <?php if ($restorationFixture): ?><script src="fixtures/restored-original.js" defer></script><script src="js/ReintegrationOriginalPreview.js" defer></script><script src="js/ReintegrationRoleSampleData.js" defer></script><?php endif; ?>
     <?php if (!empty($adminPreview) && $roleCode === 'VT02' && !$receptionCalendar): ?><script src="js/StaffDemo.js" defer></script><?php endif; ?>
 <?php if (!$refinedContent): ?>
@@ -719,6 +728,7 @@ if ($desktopApp) {
 <?php if (!$useDesktopChrome): ?><script src="js/ReintegrationShell.js" defer></script><?php endif; ?>
 <?php if ($useDesktopChrome): ?>
     <script src="<?= h($staffAsset('js/DesktopAppShell.js')) ?>" defer></script>
+    <?php if ($desktopStaff): ?><script src="<?= h($staffAsset('js/DesktopStaffContent.js')) ?>" defer></script><?php endif; ?>
     <?php if ($receptionOverview): ?><script src="<?= h($staffAsset('js/ReceptionOverview.js')) ?>" defer></script><?php endif; ?>
 <?php endif; ?>
 </body>
