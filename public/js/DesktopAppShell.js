@@ -13,6 +13,7 @@ window.DesktopApp = (() => {
     let pendingSummary;
     let summaryTime = 0;
     async function readSummary(refresh = false) {
+        if (!notificationApi) throw Error('Chưa có nguồn thông báo được kết nối.');
         if (pendingSummary) return pendingSummary;
         if (summary && !refresh && Date.now() - summaryTime < 60000) return summary;
         pendingSummary = P.api(notificationApi + '?action=tong-quan').then(({data}) => {

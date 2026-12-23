@@ -96,6 +96,40 @@ final class BaoCaoBanHang
         return $this->tongHop($nguon, $thamSo, $chiSo, $loc['ma_cn']);
     }
 
+    public function hangHoa(array $loc): array
+    {
+        [$dieuKien, $thamSo] = $this->boLoc($loc, 'dh.Ma_CN', 'dh.Ngay_Hoan_Thanh');
+        $nguon = "SELECT dh.Ma_CN, DATE(dh.Ngay_Hoan_Thanh) AS Ngay, sp.Ma_SP, sp.Ten_SP,
+                sp.Ma_DM_SP, dm.Ten_DM_SP, ct.So_Luong,
+                (ct.Thanh_Tien - ct.Tien_Giam_Phan_Bo) AS Tien_Hang_Rong
+            FROM Don_Hang dh
+            JOIN CT_Don_Hang ct ON ct.Ma_DH=dh.Ma_DH
+            JOIN Phien_Ban_SP sku ON sku.Ma_SKU=ct.Ma_SKU
+            JOIN San_Pham sp ON sp.Ma_SP=sku.Ma_SP
+            JOIN Danh_Muc_San_Pham dm ON dm.Ma_DM_SP=sp.Ma_DM_SP
+            WHERE dh.Trang_Thai='Hoàn Thành' AND $dieuKien";
+        $chiSo = 'CAST(COALESCE(SUM(d.So_Luong),0) AS UNSIGNED) AS so_san_pham_ban,
+            CAST(COALESCE(SUM(d.Tien_Hang_Rong),0) AS DECIMAL(30,2)) AS doanh_so_hang_hoa';
+        $ketQua = $this->tongHop($nguon, $thamSo, $chiSo, $loc['ma_cn'], false);
+        $ketQua['theo_san_pham'] = $this->doc("SELECT d.Ma_SP, d.Ten_SP,
+                CAST(COALESCE(SUM(d.So_Luong),0) AS UNSIGNED) AS so_luong_ban,
+                CAST(COALESCE(SUM(d.Tien_Hang_Rong),0) AS DECIMAL(30,2)) AS doanh_so_hang_hoa
+            FROM ($nguon) d
+            GROUP BY d.Ma_SP, d.Ten_SP
+            ORDER BY doanh_so_hang_hoa DESC, so_luong_ban DESC, d.Ma_SP", $thamSo);
+        $ketQua['danh_muc'] = $this->doc("SELECT Ma_DM_SP, Ten_DM_SP FROM Danh_Muc_San_Pham
+            WHERE EXISTS (SELECT 1 FROM San_Pham sp WHERE sp.Ma_DM_SP=Danh_Muc_San_Pham.Ma_DM_SP
+                AND sp.Loai_SP IN ('Bán Hàng','Cả Hai'))
+            ORDER BY Ma_DM_SP");
+        $ketQua['theo_chi_nhanh_va_danh_muc'] = $this->doc("SELECT d.Ma_CN, d.Ma_DM_SP, d.Ten_DM_SP,
+                CAST(COALESCE(SUM(d.So_Luong),0) AS UNSIGNED) AS so_luong_ban,
+                CAST(COALESCE(SUM(d.Tien_Hang_Rong),0) AS DECIMAL(30,2)) AS doanh_so_hang_hoa
+            FROM ($nguon) d
+            GROUP BY d.Ma_CN, d.Ma_DM_SP, d.Ten_DM_SP
+            ORDER BY d.Ma_CN, d.Ma_DM_SP", $thamSo);
+        return $ketQua;
+    }
+
     public function donHang(array $loc): array
     {
         [$dieuKien, $thamSo] = $this->boLoc($loc, 'Ma_CN', 'Ngay_Tao');

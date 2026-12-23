@@ -4,9 +4,18 @@ function desktopIcon(string $name): string
 {
     static $paths = [
         'overview' => 'M3 3h7v7H3zM14 3h7v4h-7zM14 11h7v10h-7zM3 14h7v7H3z',
+        'grid' => 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
         'calendar' => 'M3 5h18v16H3zM3 10h18M8 3v4m8-4v4M8 14h2m4 0h2m-8 3h2',
         'assignment' => 'M3 6h4m4 0h10M3 12h10m4 0h4M3 18h4m4 0h10M7 3v6m10 0v6M7 15v6',
         'rooms' => 'M3 18V6m18 12v-5a3 3 0 0 0-3-3H9v5m-6 0h18M3 10h6',
+        'door' => 'M4 21h16M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M14 12h.01',
+        'scissors' => 'M6 6m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0M6 18m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0M8.12 8.12 12 12m8-8L8.12 15.88m6.76-1.06L20 20',
+        'bag' => 'M6 8h12l1 12H5L6 8zm3 0V6a3 3 0 0 1 6 0v2',
+        'cube' => 'M12 3 3 8v8l9 5 9-5V8zM3 8l9 5 9-5m-9 5v8',
+        'chart' => 'M4 4v16h16M8 16v-4m4 4V9m4 7V6',
+        'store' => 'M3 9l2-5h14l2 5M3 9a2 2 0 0 0 4 0 2 2 0 0 0 4 0 2 2 0 0 0 4 0 2 2 0 0 0 4 0M5 11v9h14v-9M9 20v-5h6v5',
+        'house' => 'M3 10.5 12 3l9 7.5M5 9.5V20h14V9.5M9.5 20v-6h5v6',
+        'doc' => 'M5 3h14a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm3 6h8M8 13h8M8 17h5',
         'orders' => 'M12 3 3 8v8l9 5 9-5V8zM3 8l9 5 9-5m-9 5v8M7.5 5.5l9 5',
         'payment' => 'M5 5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM3 10h18M7 15h3',
         'users' => 'M15 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2m18 0v-2a4 4 0 0 0-3-4M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0zm3-4a4 4 0 0 1 0 8',

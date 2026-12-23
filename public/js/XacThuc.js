@@ -220,7 +220,7 @@ function accountMenu() {
     const links = source.role === 'VT01'
         ? `<a href="${P.url('tai-khoan')}">${icon('user')} Tài khoản của tôi</a><a href="${P.url('tai-khoan-lich-dat')}">Lịch đặt của tôi</a><a id="customer-notice-link" href="${P.url('tai-khoan')}#overview-notifications">Thông báo <span>…</span></a>`
         : ['VT02', 'VT03', 'VT04', 'VT05', 'VT06'].includes(source.role)
-            ? `<a href="${P.url('khu-nhan-vien')}">${icon('user')} Khu nhân viên</a>` : '';
+            ? `<a href="${P.url(({VT02:'le-tan-tong-quan',VT03:'care-dashboard',VT04:'warehouse-dashboard',VT05:'branch-dashboard',VT06:'system-dashboard'})[source.role] || 'khu-nhan-vien')}">${icon('user')} ${source.role === 'VT06' ? 'Tổng quan' : 'Khu nhân viên'}</a>` : '';
     div.innerHTML = links + '<button type="button" onclick="logout()">Đăng xuất</button>';
     $('#header').appendChild(div);
     const noticeLink=div.querySelector('#customer-notice-link span');

@@ -213,7 +213,7 @@ function preparePanel(id) {
     $('#vh-cancel').textContent = id ? 'Hủy' : 'Đóng';
     $('#vh-dialog-title').hidden = !!id;
     if (!id) return;
-    const names = {'khach-hang':'khách hàng','nhan-vien':'nhân viên','san-pham':'sản phẩm',
+    const names = {'chi-nhanh':'chi nhánh','khach-hang':'khách hàng','nhan-vien':'nhân viên','san-pham':'sản phẩm',
         'danh-muc-san-pham':'danh mục sản phẩm',sku:'SKU'};
     const title = 'Thông tin ' + names[managementScreen];
     $('#vh-dialog-title').textContent = title;

@@ -170,7 +170,7 @@ final class DieuPhoiKho
             $sapXep = 'd.Ngay_Tao DESC,d.Ma_DH';
         } elseif ($phanHe === 'bien-dong') {
             $sql = 'SELECT b.Ma_BD_TK, b.Ma_Kho, k.Ma_CN, b.Ma_SKU, b.Loai_Bien_Dong, b.Ma_NV_Ghi_Nhan,
-                b.SL_Bien_Dong_Thuc_Te, b.SL_Bien_Dong_Giu_Cho, b.Thoi_Diem_Phat_Sinh, b.Ma_Chung_Tu_Tham_Chieu
+                b.SL_Bien_Dong_Thuc_Te, b.SL_Bien_Dong_Giu_Cho, b.Thoi_Diem_Phat_Sinh, b.Ma_Chung_Tu_Tham_Chieu, b.Ly_Do
                 FROM Bien_Dong_TK b JOIN Kho k ON k.Ma_Kho=b.Ma_Kho WHERE 1=1';
             foreach (['ma_sku' => 'b.Ma_SKU','chung_tu' => 'b.Ma_Chung_Tu_Tham_Chieu','loai' => 'b.Loai_Bien_Dong'] as $truong => $cot) {
                 if (($loc[$truong] ?? '') !== '') { $sql .= " AND $cot=?"; $thamSo[] = $this->chuoi($loc[$truong], 40); }

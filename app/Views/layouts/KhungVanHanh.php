@@ -97,11 +97,31 @@ $branchCode = (string) ($user['Ma_CN'] ?? '');
 $branchName = $branchCode === '' ? 'Toàn hệ thống' : ($branchNames[$branchCode] ?? 'Chi nhánh chưa được gán');
 $roleCode = (string) ($user['Ma_VT'] ?? '');
 $serviceLive=$staffOrderLive=$branchServiceCatalog=$khoTrucTiep=$giaoTraTrucTiep=$donQuanLyTrucTiep=false;
-$staffAsset=static fn(string $path):string=>$path;
+$staffAsset=static fn(string $path):string=>is_file(THU_MUC_GOC.'/public/'.$path)?$path.'?v='.filemtime(THU_MUC_GOC.'/public/'.$path):$path;
 $workspace=thamSo('workspace');
-$executiveOverview = $roleCode === 'VT06' && $trang === 'system-dashboard' && $workspace !== 'workforce';
-$workforcePage = $roleCode === 'VT06' && ($trang === 'system-employees' || ($trang === 'system-dashboard' && $workspace === 'workforce'));
-$executiveShell = $executiveOverview || $workforcePage;
+$executiveOverview = $roleCode === 'VT06' && $trang === 'system-dashboard' && $workspace !== 'workforce' && thamSo('backend') !== '1';
+$workforcePage = $roleCode === 'VT06' && ($trang === 'system-employees' || ($trang === 'system-dashboard' && $workspace === 'workforce')) && thamSo('backend') !== '1';
+$executiveBranches = $roleCode === 'VT06' && in_array($trang, ['van-hanh-chi-nhanh', 'system-branches'], true) && thamSo('backend') !== '1';
+$executiveCatalogRoutes = [
+    'van-hanh-grooming' => 'services',
+    'system-services' => 'services',
+    'van-hanh-loai-phong' => 'room-types',
+    'system-room-types' => 'room-types',
+    'van-hanh-san-pham' => 'products',
+    'van-hanh-danh-muc' => 'products',
+    'van-hanh-sku' => 'products',
+    'system-products' => 'products',
+    'van-hanh-chinh-sach' => 'policies',
+];
+$executiveCatalog = $roleCode === 'VT06' && isset($executiveCatalogRoutes[$trang]) && thamSo('backend') !== '1';
+$executiveCatalogTab = $executiveCatalog
+    ? (in_array(thamSo('tab'), ['services', 'room-types', 'products', 'policies'], true) ? thamSo('tab') : $executiveCatalogRoutes[$trang])
+    : 'services';
+$executiveSupply = $roleCode === 'VT06' && $trang === 'system-kho' && thamSo('backend') !== '1';
+$executiveSupplyTab = $executiveSupply && thamSo('tab') === 'suppliers' ? 'suppliers' : 'inventory';
+$executiveRooms = $roleCode === 'VT06' && $trang === 'van-hanh-phong' && thamSo('backend') !== '1';
+$executiveRoomPrices = $roleCode === 'VT06' && $trang === 'van-hanh-gia-phong' && thamSo('backend') !== '1';
+$executiveShell = $roleCode === 'VT06' && thamSo('backend') !== '1';
 $restorationFixture = !empty($adminPreview) && in_array($roleCode, ['VT02','VT03','VT04','VT05','VT06'], true) && (thamSo('restoreSource') === 'fixture' || thamSo('sampleData') === '1');
 if ($workforcePage) {
     $workforceData = ['version'=>'1.3','preview'=>(bool)($adminPreview ?? false),'api'=>empty($adminPreview)?'existing-team-staff-contract':null,'roles'=>[['id'=>'VT05','name'=>'Quản lý chi nhánh','short'=>'Quản lý','color'=>'#334D73'],['id'=>'VT02','name'=>'Lễ tân','short'=>'Lễ tân','color'=>'#6589B5'],['id'=>'VT03','name'=>'Chăm sóc','short'=>'Chăm sóc','color'=>'#80B7BE'],['id'=>'VT04','name'=>'Nhân viên kho','short'=>'Kho','color'=>'#A9AECF']], 'overview'=>['status'=>'unconnected','branches'=>[],'totals'=>null], 'message'=>'Chưa kết nối nguồn nhân sự hệ thống.'];
@@ -114,8 +134,19 @@ $executiveData = null;
 if ($executiveOverview) {
     $period = thamSo('executivePeriod') ?: 'month';
     if (!in_array($period,['today','last7','month','previousMonth','quarter','year'],true)) $period='month';
+    $execBranch = preg_match('/\A[A-Za-z0-9_-]{1,20}\z/', thamSo('executiveBranch')) ? thamSo('executiveBranch') : '';
+    $execBranches = [];
+    if (empty($adminPreview)) {
+        try {
+            $rowsCN = database()->query('SELECT Ma_CN, Ten_CN FROM Chi_Nhanh ORDER BY Ma_CN')->fetchAll(PDO::FETCH_ASSOC);
+            $execBranches = array_map(static fn(array $r): array => ['id' => (string) $r['Ma_CN'], 'name' => (string) $r['Ten_CN']], $rowsCN);
+            if ($execBranch !== '' && !in_array($execBranch, array_column($execBranches, 'id'), true)) $execBranch = '';
+        } catch (Throwable) {
+            $execBranches = [];
+        }
+    }
     $now=(new DateTimeImmutable('now',new DateTimeZone('Asia/Ho_Chi_Minh')))->format(DateTimeInterface::ATOM);
-    $executiveData=['version'=>'2.4','status'=>'unconnected','directoryStatus'=>'unconnected','branches'=>[], 'branch'=>'','period'=>$period,'ranges'=>['current'=>[$now,$now],'previous'=>[$now,$now]], 'granularity'=>'day','reference'=>$now,'preview'=>(bool)($adminPreview ?? false),'tabs'=>[], 'message'=>'Chưa kết nối nguồn thống kê đã đối soát.'];
+    $executiveData=['version'=>'2.4','status'=>empty($adminPreview)?'loading':'unconnected','directoryStatus'=>$execBranches?'ready':'unconnected','branches'=>$execBranches, 'branch'=>$execBranch,'period'=>$period,'ranges'=>['current'=>[$now,$now],'previous'=>[$now,$now]], 'granularity'=>'day','reference'=>$now,'preview'=>(bool)($adminPreview ?? false),'tabs'=>[], 'message'=>empty($adminPreview)?'Đang tải dữ liệu thống kê hệ thống…':'Chưa kết nối nguồn thống kê đã đối soát.'];
 }
 // Đường dẫn tổng quan cũ vẫn mở lịch chăm sóc trong cùng phiên.
 if ($roleCode === 'VT03' && $trang === 'care-dashboard') {
@@ -209,26 +240,35 @@ if (in_array($roleCode, ['VT05','VT06'], true)) require THU_MUC_VIEWS . '/Compon
 $branchOverview = $roleCode === 'VT05' && $trang === 'branch-dashboard' && ($managementPage ?? '') === 'dashboard' && $workspace === '';
 if ($executiveOverview) { $tenTrang = 'Tổng quan'; $tieuDeTrang = 'Tổng quan | PawNest'; }
 if ($workforcePage) { $tenTrang = 'Nhân sự'; $tieuDeTrang = 'Nhân sự | PawNest'; }
+if ($executiveBranches) { $tenTrang = 'Mạng lưới chi nhánh'; $tieuDeTrang = 'Mạng lưới chi nhánh | PawNest'; }
+if ($executiveCatalog) { $tenTrang = 'Danh mục & chính sách'; $tieuDeTrang = 'Danh mục & chính sách | PawNest'; }
+if ($executiveSupply) { $tenTrang = 'Hàng hóa & cung ứng'; $tieuDeTrang = 'Hàng hóa & cung ứng | PawNest'; }
+if ($executiveRooms) { $tenTrang = 'Quản lý phòng'; $tieuDeTrang = 'Quản lý phòng | PawNest'; }
+if ($executiveRoomPrices) { $tenTrang = 'Giá lưu trú theo gói'; $tieuDeTrang = 'Giá lưu trú theo gói | PawNest'; }
 $branchEmployees = $roleCode === 'VT05' && ($trang === 'branch-employees' || ($trang === 'branch-dashboard' && $workspace === 'employees'));
 $branchBookings = $roleCode === 'VT05' && $trang === 'branch-bookings' && ($managementPage ?? '') === 'bookings';
 $branchRooms = $roleCode === 'VT05' && $trang === 'branch-rooms' && ($managementPage ?? '') === 'rooms';
 $branchServices = $roleCode === 'VT05' && $trang === 'branch-dashboard' && ($managementPage ?? '') === 'services';
 $branchReports = $roleCode === 'VT05' && $trang === 'branch-reports' && ($managementPage ?? '') === 'reports';
 $branchInfo = $roleCode === 'VT05' && ($trang === 'branch-info' || ($trang === 'branch-dashboard' && $workspace === 'info'));
+$branchOrders = $roleCode === 'VT05' && in_array($trang, ['quan-ly-don-mua', 'quan-ly-chi-tiet-don-mua', 'branch-orders'], true) && thamSo('backend') !== '1';
+$branchWarehouse = $roleCode === 'VT05' && in_array($trang, ['branch-kho', 'branch-approvals'], true) && thamSo('backend') !== '1';
 if ($roleCode === 'VT05' && $trang === 'branch-dashboard' && $workspace === 'inventory') $managementPage='inventory';
-$branchGoods = $roleCode === 'VT05' && in_array($managementPage ?? '', ['products','inventory','approvals'], true);
+$branchGoods = !$branchWarehouse && $roleCode === 'VT05' && in_array($managementPage ?? '', ['products','inventory','approvals'], true);
 $goodsTab = $branchGoods ? (['inventory'=>'inventory','approvals'=>'documents'][$managementPage] ?? 'orders') : 'orders';
 if ($branchGoods) { $managementPage = 'products'; $tenTrang = 'Hàng hóa'; $tieuDeTrang = $tenTrang . ' | PawNest'; }
+if ($branchOrders) { $tenTrang = 'Đơn hàng'; $tieuDeTrang = $tenTrang . ' | PawNest'; }
+if ($branchWarehouse) { $tenTrang = 'Kho hàng'; $tieuDeTrang = $tenTrang . ' | PawNest'; }
 // Auth currently provides Ma_CN, not Ten_CN. Do not present the demo name map as verified identity.
-if ($branchOverview || $branchEmployees || $branchBookings || $branchRooms || $branchServices) $branchName = (string) ($user['Ten_CN'] ?? ('Chi nhánh ' . $branchCode));
+if ($branchOverview || $branchEmployees || $branchBookings || $branchRooms || $branchServices || $branchOrders || $branchWarehouse) $branchName = (string) ($user['Ten_CN'] ?? ('Chi nhánh ' . $branchCode));
 if ($branchGoods) $branchName = (string) ($user['Ten_CN'] ?? ('Chi nhánh ' . $branchCode));
 if ($branchReports) $branchName = (string) ($user['Ten_CN'] ?? ('Chi nhánh ' . $branchCode));
 if ($branchEmployees) { $tenTrang='Nhân viên'; $tieuDeTrang=$tenTrang.' | PawNest'; }
 if ($branchInfo) { $tenTrang='Thông tin chi nhánh'; $tieuDeTrang=$tenTrang.' | PawNest'; }
 if ($branchInfo) $branchName = (string) ($user['Ten_CN'] ?? ('Chi nhánh ' . $branchCode));
 
-$refinedContent = thamSo('backend') !== '1' && empty($sharedDirectory) && (
- $executiveShell || $branchOverview || $branchEmployees || $branchBookings || $branchRooms || $branchServices || $branchGoods || $branchReports || $branchInfo || $warehouseWorkspace || $warehouseMovements || $receptionOverview || $receptionAssignment || $receptionCalendar || $roomMap || $paymentWorkspace);
+$refinedContent = thamSo('backend') !== '1' && ($executiveBranches || $executiveCatalog || $executiveSupply || $executiveRooms || $executiveRoomPrices || $branchOrders || $branchWarehouse || (empty($sharedDirectory) && (
+ $executiveOverview || $workforcePage || $branchOverview || $branchEmployees || $branchBookings || $branchRooms || $branchServices || $branchGoods || $branchReports || $branchInfo || $warehouseWorkspace || $warehouseMovements || $receptionOverview || $receptionAssignment || $receptionCalendar || $roomMap || $paymentWorkspace)));
 if (!$refinedContent) { $tenTrang=$cauHinh['ten']; $tieuDeTrang=$tenTrang.' | PawNest'; }
 
 if (!$refinedContent) {
@@ -322,6 +362,8 @@ if ($careWorkspace) {
     $tieuDeTrang = $tenTrang . ' | PawNest';
 }
 $desktopApp = $desktopApp || $desktopStaff;
+$sharedDesktopChrome = in_array($roleCode, ['VT05', 'VT06'], true);
+$useDesktopChrome = $desktopApp || $sharedDesktopChrome;
 if ($desktopApp) {
     require_once THU_MUC_VIEWS . '/Components/DesktopIcons.php';
     require THU_MUC_VIEWS . '/Components/' . ($desktopStaff ? 'DesktopStaffNavigation.php' : 'DesktopReceptionNavigation.php');
@@ -340,6 +382,25 @@ if ($desktopApp) {
             $tieuDeTrang = $tenTrang . ' | PawNest';
             break;
         }
+    }
+} elseif ($sharedDesktopChrome) {
+    require_once THU_MUC_VIEWS . '/Components/DesktopIcons.php';
+    $desktopConfig = [
+        'notificationApi' => null,
+        'notificationRoutes' => [],
+        'logoutApi' => 'api/xac-thuc.php?action=dang-xuat',
+    ];
+    if ($roleCode === 'VT06') {
+        $branchName = 'Toàn hệ thống';
+    } elseif (empty($adminPreview) && $branchCode !== '') {
+        require_once THU_MUC_GOC . '/app/Models/ChiNhanh.php';
+        try {
+            $branchName = chiTietChiNhanh($branchCode)['Ten_CN'] ?? ($user['Ten_CN'] ?? $branchCode);
+        } catch (PDOException $e) {
+            $branchName = (string) ($user['Ten_CN'] ?? $branchCode);
+        }
+    } else {
+        $branchName = (string) ($user['Ten_CN'] ?? $branchName);
     }
 }
 ?>
@@ -384,15 +445,18 @@ if ($desktopApp) {
     <?php if ($branchGoods): ?><link rel="stylesheet" href="tainguyen/ReintegrationBranchOverview.css"><link rel="stylesheet" href="tainguyen/ReintegrationBranchEmployees.css"><link rel="stylesheet" href="tainguyen/ReintegrationBranchGoods.css"><?php endif; ?>
     <?php if ($branchReports): ?><link rel="stylesheet" href="tainguyen/ReintegrationBranchOverview.css"><link rel="stylesheet" href="tainguyen/ReintegrationBranchEmployees.css"><link rel="stylesheet" href="tainguyen/ReintegrationBranchReports.css"><?php endif; ?>
     <?php if ($branchInfo): ?><link rel="stylesheet" href="tainguyen/ReintegrationBranchOverview.css"><link rel="stylesheet" href="tainguyen/ReintegrationBranchEmployees.css"><link rel="stylesheet" href="tainguyen/ReintegrationBranchInfo.css"><?php endif; ?>
+    <?php if ($branchOrders || $branchWarehouse): ?><link rel="stylesheet" href="tainguyen/ReintegrationBranchOverview.css"><link rel="stylesheet" href="<?= h($staffAsset('tainguyen/ReintegrationExecutiveSubpages.css')) ?>"><link rel="stylesheet" href="<?= h($staffAsset('tainguyen/ReintegrationBranchOps.css')) ?>"><?php endif; ?>
     <script src="js/ReintegrationStaffTable.js" defer></script>
     <?php if ($executiveShell): ?><link rel="stylesheet" href="tainguyen/ReintegrationExecutiveDashboard.css"><?php endif; ?>
+    <?php if ($executiveBranches || $executiveCatalog || $executiveSupply || $executiveRooms || $executiveRoomPrices): ?><link rel="stylesheet" href="<?= h($staffAsset('tainguyen/ReintegrationExecutiveSubpages.css')) ?>"><?php endif; ?>
     <?php if ($workforcePage): ?><link rel="stylesheet" href="tainguyen/ReintegrationWorkforceDashboard.css"><?php endif; ?>
 <?php if ($roleCode === 'VT05' && $refinedContent): ?><link rel="stylesheet" href="tainguyen/ReintegrationRecoveredShell.css"><?php endif; ?>
 <link rel="stylesheet" href="tainguyen/ReintegrationIntegration.css">
 <script src="js/ReintegrationData.js" defer></script>
 <link rel="stylesheet" href="tainguyen/ServiceWorkspace.css"><link rel="stylesheet" href="tainguyen/ChiTiet.css"><link rel="stylesheet" href="tainguyen/BangCuon.css">
+<script src="js/ChiTiet.js" defer></script>
 <?php if ($branchRooms): ?><script src="js/ReintegrationReceptionLive.js" defer></script><?php endif; ?>
-<?php if ($desktopApp): ?>
+<?php if ($useDesktopChrome): ?>
     <?php foreach (['DesktopAppShell','DesktopSidebar','DesktopHeadbar','DesktopComponents'] as $sheet): ?>
         <link rel="stylesheet" href="<?= h($staffAsset("tainguyen/$sheet.css")) ?>">
     <?php endforeach; ?>
@@ -409,12 +473,14 @@ if ($desktopApp) {
     <?php if ($branchGoods): ?><script>document.body.classList.add('vt05-overview-page','vt05-goods-page');</script><?php endif; ?>
     <?php if ($branchReports): ?><script>document.body.classList.add('vt05-overview-page','vt05-reports-page');</script><?php endif; ?>
     <?php if ($branchInfo): ?><script>document.body.classList.add('vt05-overview-page','vt05-info-page');</script><?php endif; ?>
-    <div class="staff-shell<?= $desktopApp ? ' desktop-app' : '' ?>">
+    <?php if ($branchOrders): ?><script>document.body.classList.add('vt05-overview-page','vt05-orders-page');</script><?php endif; ?>
+    <?php if ($branchWarehouse): ?><script>document.body.classList.add('vt05-overview-page','vt05-warehouse-page');</script><?php endif; ?>
+    <div class="staff-shell<?= $useDesktopChrome ? ' desktop-app' : '' ?>">
         <aside class="staff-sidebar" id="staff-sidebar" aria-label="Điều hướng vận hành">
-            <?php require THU_MUC_VIEWS . '/Components/' . ($desktopApp ? 'DesktopSidebar.php' : ($warehouseWorkspace || $warehouseMovements ? 'ReintegrationWarehouseMenu.php' : ($executiveShell ? 'ReintegrationExecutiveMenu.php' : ($roleCode === 'VT05' && $refinedContent ? 'ReintegrationBranchMenu.php' : 'ReintegrationMenu.php')))); ?>
+            <?php require THU_MUC_VIEWS . '/Components/' . ($desktopApp ? 'DesktopSidebar.php' : ($warehouseWorkspace || $warehouseMovements ? 'ReintegrationWarehouseMenu.php' : ($roleCode === 'VT06' ? 'ReintegrationExecutiveMenu.php' : ($roleCode === 'VT05' ? 'ReintegrationBranchMenu.php' : 'ReintegrationMenu.php')))); ?>
         </aside>
         <div class="staff-main-column">
-            <?php if ($desktopApp): require THU_MUC_VIEWS . '/Components/DesktopHeadbar.php'; else: ?>
+            <?php if ($useDesktopChrome): require THU_MUC_VIEWS . '/Components/DesktopHeadbar.php'; else: ?>
             <header class="staff-topbar">
                 <button class="staff-menu-toggle" id="staff-menu-toggle" type="button" aria-label="Mở menu" aria-expanded="false">
                     <span></span><span></span><span></span>
@@ -426,7 +492,7 @@ if ($desktopApp) {
                     </nav>
                     <?php endif; ?>
                     <h1><?= h($tenTrang) ?></h1>
-                    <?php if ($refinedContent && empty($adminPreview) && !$receptionCalendar): ?><a class="reintegration-workflow" href="<?= h($staffUrl($workforcePage?'van-hanh-nhan-vien':($branchEmployees?'branch-employees':($branchInfo?'branch-dashboard':$trang)),['backend'=>'1'])) ?>">Thao tác nghiệp vụ</a><?php endif; ?>
+                    <?php if ($workforcePage && empty($adminPreview)): ?><a class="reintegration-workflow" href="<?= h($staffUrl('van-hanh-nhan-vien')) ?>">Thao tác nghiệp vụ</a><?php elseif ($executiveShell && empty($adminPreview) && in_array($trang, ['van-hanh-nhan-vien', 'van-hanh-tai-khoan'], true)): ?><a class="reintegration-workflow" href="<?= h($staffUrl('system-dashboard', ['workspace'=>'workforce'])) ?>">← Tổng quan nhân sự</a><?php elseif ($refinedContent && !$executiveOverview && empty($adminPreview) && !$receptionCalendar): ?><a class="reintegration-workflow" href="<?= h($staffUrl($branchEmployees?'branch-employees':($branchInfo?'branch-dashboard':$trang),['backend'=>'1'])) ?>">Thao tác nghiệp vụ</a><?php endif; ?>
                 </div>
                 <?php if ($billingPage && !$billingHistory): ?>
                 <a class="staff-button staff-button-light bill-history-link" href="<?= h($staffUrl('le-tan-tong-quan', ['tab'=>'history'])) ?>">
@@ -473,6 +539,16 @@ if ($desktopApp) {
                         <?php require $fileNoiDung; ?>
                     <?php elseif ($workforcePage): ?>
                         <?php require THU_MUC_VIEWS . '/Refined/VanHanh/NhanSuHeThong.php'; ?>
+                    <?php elseif ($executiveBranches): ?>
+                        <?php require THU_MUC_VIEWS . '/Refined/VanHanh/ChiNhanhHeThong.php'; ?>
+                    <?php elseif ($executiveCatalog): ?>
+                        <?php require THU_MUC_VIEWS . '/Refined/VanHanh/DanhMucChinhSachHeThong.php'; ?>
+                    <?php elseif ($executiveSupply): ?>
+                        <?php require THU_MUC_VIEWS . '/Refined/VanHanh/HangHoaCungUngHeThong.php'; ?>
+                    <?php elseif ($executiveRooms): ?>
+                        <?php require THU_MUC_VIEWS . '/Refined/VanHanh/PhongHeThong.php'; ?>
+                    <?php elseif ($executiveRoomPrices): ?>
+                        <?php require THU_MUC_VIEWS . '/Refined/VanHanh/GiaPhongHeThong.php'; ?>
                     <?php elseif ($executiveOverview): ?>
                         <?php require THU_MUC_VIEWS . '/Refined/VanHanh/TongQuanHeThong.php'; ?>
                     <?php elseif ($branchOverview): ?>
@@ -483,6 +559,10 @@ if ($desktopApp) {
                         <?php require THU_MUC_VIEWS . '/Refined/VanHanh/BaoCaoChiNhanh.php'; ?>
                     <?php elseif ($branchGoods): ?>
                         <?php require THU_MUC_VIEWS . '/Refined/VanHanh/HangHoaChiNhanh.php'; ?>
+                    <?php elseif ($branchOrders): ?>
+                        <?php require THU_MUC_VIEWS . '/Refined/VanHanh/DonHangChiNhanh.php'; ?>
+                    <?php elseif ($branchWarehouse): ?>
+                        <?php require THU_MUC_VIEWS . '/Refined/VanHanh/KhoChiNhanh.php'; ?>
                     <?php elseif ($branchServices): ?>
                         <?php require THU_MUC_VIEWS . '/Refined/VanHanh/DichVuChiNhanh.php'; ?>
                     <?php elseif ($warehouseMovements): ?>
@@ -510,9 +590,9 @@ if ($desktopApp) {
                     <?php endif; ?>
                 </div>
             </main>
-            <?php if (!$desktopApp && !$receptionCalendar): ?><footer class="staff-footer"><span>© PawNest · Hệ thống quản lý vận hành</span></footer><?php endif; ?>
+            <?php if (!$useDesktopChrome && !$receptionCalendar): ?><footer class="staff-footer"><span>© PawNest · Hệ thống quản lý vận hành</span></footer><?php endif; ?>
         </div>
-        <?php if ($desktopApp) require THU_MUC_VIEWS . '/Components/DesktopOverlays.php'; ?>
+        <?php if ($useDesktopChrome) require THU_MUC_VIEWS . '/Components/DesktopOverlays.php'; ?>
     </div>
     <div class="staff-sidebar-backdrop" id="staff-sidebar-backdrop" hidden></div>
     <div id="modal"></div>
@@ -529,16 +609,16 @@ if ($desktopApp) {
         'page' => $trang,
         'accountId' => $user['Ma_TK'] ?? null,
         'role' => $user['Ma_VT'] ?? null,
-        ...($desktopApp ? ['desktop' => $desktopConfig] : []),
+        ...($useDesktopChrome ? ['desktop' => $desktopConfig] : []),
         'managementPage'=>$managementPage ?? null, 'managementTabs'=>$managementTabs ?? [], 'managementUrls'=>array_map(static fn($item)=>$item['url'],$managementPages ?? []),
-        'csrfToken' => !empty($adminPreview) ? null : (function_exists('layCsrfToken') ? layCsrfToken() : csrfToken()),
+        'csrfToken' => !empty($adminPreview) ? null : (function_exists('layCsrfToken') ? layCsrfToken() : null),
         'admin' => ['roleCode'=>$roleCode, 'roleTitle'=>$roleTitle, 'page'=>$cauHinh['adminPage'] ?? 'dashboard', 'pageTitle'=>$tenTrang, 'description'=>$cauHinh['moTa'] ?? '', 'branchCode'=>$branchCode, 'branchName'=>$branchName, 'employeeId'=>$user['Ma_NV'] ?? null, 'preview'=>(bool)($adminPreview ?? false)],
         'reception' => [
             'branchCode' => $branchCode,
             'branchName' => $branchName,
             'staffName' => $staffName,
             'serviceApi' => ($receptionLive || ($serviceLive ?? false)) ? 'api/dich-vu-dat-lich.php' : null,
-            ...(($executiveShell || $paymentWorkspace || $branchOverview || $branchEmployees || $branchBookings || $branchRooms || $branchServices || $branchGoods || $branchReports || $branchInfo) ? ['logoutApi' => 'api/xac-thuc.php?action=dang-xuat'] : []),
+            ...(($executiveShell || $paymentWorkspace || $branchOverview || $branchEmployees || $branchBookings || $branchRooms || $branchServices || $branchGoods || $branchOrders || $branchWarehouse || $branchReports || $branchInfo) ? ['logoutApi' => 'api/xac-thuc.php?action=dang-xuat'] : []),
         ],
     ], JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?></script>
     <script src="js/Chung.js" defer></script>
@@ -590,13 +670,23 @@ if ($desktopApp) {
 <?php else: ?>
 
     <?php if (in_array($roleCode,['VT05','VT06'],true) && str_ends_with($trang,'-profile')): ?><?php endif; ?>
-    <?php if (isset($managementPage) && !$executiveShell && !$branchOverview && !$branchEmployees && !$branchBookings && !$branchRooms && !$branchServices && !$branchGoods && !$branchReports && !$branchInfo): ?>
+    <?php if (isset($managementPage) && !$executiveShell && !$branchOverview && !$branchEmployees && !$branchBookings && !$branchRooms && !$branchServices && !$branchGoods && !$branchOrders && !$branchWarehouse && !$branchReports && !$branchInfo): ?>
     <script src="js/Management.js" defer></script>
     <?php endif; ?>
     <?php if (!$warehouseWorkspace && !$warehouseMovements && !$receptionLive && !$paymentWorkspace && in_array($roleCode, ['VT02','VT03','VT04'], true)): ?>
     <?php endif; ?>
     <?php if ($workforcePage): ?>
     <script src="js/ReintegrationReceptionShell.js" defer></script><script src="js/ReintegrationWorkforceCharts.js" defer></script><script src="js/ReintegrationWorkforceDashboard.js" defer></script>
+    <?php elseif ($executiveBranches): ?>
+    <script src="js/ReintegrationReceptionShell.js" defer></script><script src="<?= h($staffAsset('js/ReintegrationExecutiveShared.js')) ?>" defer></script><script src="<?= h($staffAsset('js/ReintegrationExecutiveBranches.js')) ?>" defer></script>
+    <?php elseif ($executiveCatalog): ?>
+    <script src="js/ReintegrationReceptionShell.js" defer></script><script src="<?= h($staffAsset('js/ReintegrationExecutiveShared.js')) ?>" defer></script><script src="<?= h($staffAsset('js/ReintegrationExecutiveCatalog.js')) ?>" defer></script>
+    <?php elseif ($executiveSupply): ?>
+    <script src="js/ReintegrationReceptionShell.js" defer></script><script src="<?= h($staffAsset('js/ReintegrationExecutiveShared.js')) ?>" defer></script><script src="<?= h($staffAsset('js/ReintegrationExecutiveSupply.js')) ?>" defer></script>
+    <?php elseif ($executiveRooms): ?>
+    <script src="js/ReintegrationReceptionShell.js" defer></script><script src="<?= h($staffAsset('js/ReintegrationExecutiveShared.js')) ?>" defer></script><script src="<?= h($staffAsset('js/ReintegrationExecutiveRooms.js')) ?>" defer></script>
+    <?php elseif ($executiveRoomPrices): ?>
+    <script src="js/ReintegrationReceptionShell.js" defer></script><script src="<?= h($staffAsset('js/ReintegrationExecutiveShared.js')) ?>" defer></script><script src="<?= h($staffAsset('js/ReintegrationExecutiveRoomPrices.js')) ?>" defer></script>
     <?php elseif ($executiveOverview): ?>
     <script src="js/ReintegrationReceptionShell.js" defer></script><script src="js/ReintegrationExecutiveCharts.js" defer></script><script src="js/ReintegrationExecutiveDashboard.js" defer></script>
     <?php elseif ($branchOverview): ?>
@@ -607,6 +697,10 @@ if ($desktopApp) {
     <script src="js/ReintegrationWarehouseStatus.js" defer></script><script src="js/ReintegrationReceptionShell.js" defer></script><script src="js/ReintegrationBranchReportCharts.js" defer></script><script src="js/ReintegrationBranchReports.js" defer></script>
     <?php elseif ($branchGoods): ?>
     <script src="js/ReintegrationWarehouseStatus.js" defer></script><script src="js/ReintegrationReceptionShell.js" defer></script><script src="js/ReintegrationBranchGoods.js" defer></script>
+    <?php elseif ($branchOrders): ?>
+    <script src="js/ReintegrationReceptionShell.js" defer></script><script src="<?= h($staffAsset('js/ReintegrationBranchOrders.js')) ?>" defer></script>
+    <?php elseif ($branchWarehouse): ?>
+    <script src="js/ReintegrationWarehouseStatus.js" defer></script><script src="js/ReintegrationReceptionShell.js" defer></script><script src="<?= h($staffAsset('js/ReintegrationBranchWarehouse.js')) ?>" defer></script>
     <?php elseif ($branchServices): ?>
     <script src="js/ReintegrationReceptionShell.js" defer></script><script src="js/ReintegrationBranchServices.js" defer></script>
     <?php elseif ($branchRooms): ?>
@@ -631,8 +725,8 @@ if ($desktopApp) {
 
 <?php if ($warehouseWorkspace || (empty($adminPreview) && $branchOverview)): ?><script src="js/ReintegrationOverviewLive.js" defer></script><?php endif; ?>
 <?php endif; ?>
-<?php if (!$desktopApp): ?><script src="js/ReintegrationShell.js" defer></script><?php endif; ?>
-<?php if ($desktopApp): ?>
+<?php if (!$useDesktopChrome): ?><script src="js/ReintegrationShell.js" defer></script><?php endif; ?>
+<?php if ($useDesktopChrome): ?>
     <script src="<?= h($staffAsset('js/DesktopAppShell.js')) ?>" defer></script>
     <?php if ($desktopStaff): ?><script src="<?= h($staffAsset('js/DesktopStaffContent.js')) ?>" defer></script><?php endif; ?>
     <?php if ($receptionOverview): ?><script src="<?= h($staffAsset('js/ReceptionOverview.js')) ?>" defer></script><?php endif; ?>
