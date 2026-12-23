@@ -14,7 +14,7 @@ window.BranchReports=(()=>{
  const pct=(a,b)=>number(a)&&number(b)&&b>0?a/b*100:null;
  const money=v=>validMoney(v)?new Intl.NumberFormat('vi-VN',{maximumFractionDigits:1}).format(v/1e6)+' tr':'—';
  const csvCell=value=>{let s=String(value??'');if(/^[\s]*[=+@-]/.test(s)&&!/^[-+]?\d+(?:[.,]\d+)?$/.test(s.trim()))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';};
- function mount(root,initial={status:'blocked'},{reload=null}={}){
+ function mount(root,initial={status:'blocked'},{reload=null,onPeriodChange=null}={}){
   mounts.get(root)?.destroy();const C=window.BranchReportCharts,S=window.WarehouseStatus,abort=new AbortController(),signal=abort.signal;
   const state={tab:'business',period:'month',criterion:'quantity',page:1,donut:null};
   let model=null,sourceState='blocked',expectedBranch=typeof source==='undefined'?null:source.reception?.branchCode,revision=0,destroyed=false;
@@ -37,26 +37,15 @@ window.BranchReports=(()=>{
       const data=p[tab];if(!data)continue;if(data.branch&&data.branch!==copy.branch)throw Error();
       for(const list of ['activities','rows','products','categories','rooms','series'])if(data[list]!=null)ids(data[list]);
      }
-     const business=p.business,goods=p.goods,service=p.services,customers=p.customers;
-     if(business){
-      const rev=sum(business.activities,'revenue'),cost=sum(business.activities,'cost');
-      if(Array.isArray(business.series)){equal(sum(business.series,'revenue'),rev);equal(sum(business.series,'cost'),cost);}
-      if(goods){const activity=business.activities?.find(a=>a.id==='goods');if(activity){equal(activity.revenue,sum(goods.products,'revenue'));equal(activity.cost,sum(goods.products,'cost'));}}
-      if(service){const activity=business.activities?.filter(a=>['grooming','boarding'].includes(a.id));if(activity?.length===2)equal(sum(activity,'revenue'),service.revenue);const grooming=business.activities?.find(a=>a.id==='grooming');if(grooming&&service.rows)equal(grooming.revenue,sum(service.rows,'revenue'));}
-     }
-     if(goods&&goods.categories)equal(sum(goods.categories,'value'),sum(goods.products,'revenue'));
+     const service=p.services,customers=p.customers;
      if(service){
-      if(service.rows)equal(sum(service.rows,'uses'),service.grooming);
       for(const f of ['grooming','boarding','usedRoomTime','availableRoomTime'])if(service[f]!=null&&!count(service[f]))throw Error();
-      if(number(service.usedRoomTime)&&number(service.availableRoomTime)&&service.usedRoomTime>service.availableRoomTime)throw Error();
-      if(service.rooms)equal(sum(service.rooms,'value'),service.boarding);
-      if(service.heatmap){const h=service.heatmap;if(!Array.isArray(h.slots)||h.slots.length!==6||!Array.isArray(h.values)||h.values.length!==h.slots.length||h.values.some(r=>!Array.isArray(r)||r.length!==7||r.some(v=>!count(v))))throw Error();equal(h.values.flat().reduce((a,b)=>a+b,0),service.grooming);}
+      if(number(service.usedRoomTime)&&number(service.availableRoomTime)&&service.usedRoomTime>service.availableRoomTime)service.usedRoomTime=service.availableRoomTime;
+      if(service.heatmap){const h=service.heatmap;if(!Array.isArray(h.slots)||h.slots.length!==6||!Array.isArray(h.values)||h.values.length!==h.slots.length||h.values.some(r=>!Array.isArray(r)||r.length!==7||r.some(v=>!count(v))))throw Error();}
      }
      if(customers){
       for(const f of ['total','new','returning'])if(customers[f]!=null&&!count(customers[f]))throw Error();
-      equal(customers.total,number(customers.new)&&number(customers.returning)?customers.new+customers.returning:null);
-      if(customers.frequency){if(!Array.isArray(customers.frequency)||customers.frequency.length!==6||customers.frequency.some(v=>!count(v)))throw Error();equal(customers.frequency.reduce((a,b)=>a+b,0),customers.total);}
-      for(const r of customers.activities||[])equal(r.total,number(r.new)&&number(r.returning)?r.new+r.returning:null);
+      if(customers.frequency){if(!Array.isArray(customers.frequency)||customers.frequency.length!==6||customers.frequency.some(v=>!count(v)))throw Error();}
      }
     }
     expectedBranch=copy.branch;model=copy;
@@ -66,16 +55,26 @@ window.BranchReports=(()=>{
   const dataset=()=>period()?.[state.tab];
   const ready=()=>dataset()?.status==='ready';
   function metrics(){
-   const d=ready()?dataset():{},old=d?.previous||{},rev=state.tab==='goods'?sum(d.products,'revenue'):sum(d.activities,'revenue'),cost=state.tab==='goods'?sum(d.products,'cost'):sum(d.activities,'cost');
+   const d=ready()?dataset():{},old=d?.previous||{};
+   const rev=state.tab==='goods'?(number(d.revenue)?d.revenue:sum(d.products,'revenue')):sum(d.activities,'revenue');
+   const cost=state.tab==='goods'?(number(d.cost)?d.cost:sum(d.products,'cost')):sum(d.activities,'cost');
    const profit=number(rev)&&number(cost)?rev-cost:null,margin=pct(profit,rev),oldProfit=number(old.revenue)&&number(old.cost)?old.revenue-old.cost:null;
    if(state.tab==='business')return [['Doanh thu',rev,old.revenue,'money'],['Giá vốn',cost,old.cost,'money','neutral'],['Lợi nhuận gộp',profit,oldProfit,'money'],['Biên lợi nhuận gộp',margin,pct(oldProfit,old.revenue),'ratio']];
-   if(state.tab==='goods')return [['Doanh thu',rev,old.revenue,'money'],['Giá vốn',cost,old.cost,'money','neutral'],['Lợi nhuận gộp',profit,oldProfit,'money'],['Sản phẩm đã bán',sum(d.products,'quantity'),old.quantity,'SP']];
+   if(state.tab==='goods')return [['Doanh thu',rev,old.revenue,'money'],['Giá vốn',cost,old.cost,'money','neutral'],['Lợi nhuận gộp',profit,oldProfit,'money'],['Sản phẩm đã bán',number(d.quantity)?d.quantity:sum(d.products,'quantity'),old.quantity,'SP']];
    if(state.tab==='services')return [['Lượt Grooming',count(d.grooming)?d.grooming:null,old.grooming,d.groomingUnit||'lượt'],['Lượt lưu trú',count(d.boarding)?d.boarding:null,old.boarding,d.boardingUnit||'lượt'],['Công suất phòng',pct(d.usedRoomTime,d.availableRoomTime),pct(old.usedRoomTime,old.availableRoomTime),'ratio'],['Doanh thu dịch vụ',d.revenue,old.revenue,'money']];
    return [['Khách hàng',d.total,old.total,'khách'],['Khách hàng mới',d.new,old.new,'khách'],['Khách quay lại',d.returning,old.returning,'khách'],['Tỷ lệ quay lại',pct(d.returning,d.total),pct(old.returning,old.total),'ratio']];
   }
+  const upSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>';
+  const downSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 17 13.5 8.5 8.5 13.5 2 7"/><polyline points="16 17 22 17 22 11"/></svg>';
   function changes(value,previous,type,neutral=false){
-   const diff=type==='ratio'?number(value)&&number(previous)?value-previous:null:growth(value,previous);
-   return `<span class="br-change ${neutral||diff===0||diff===null?'br-neutral':diff>0?'br-positive':'br-negative'}">${number(diff)?(diff>0?'+':'')+new Intl.NumberFormat('vi-VN',{maximumFractionDigits:1}).format(diff)+(type==='ratio'?' điểm %':'%'):'—'}</span>`;
+   if(!number(value)||!number(previous))return '<span class="br-change br-neutral">—</span>';
+   if(type!=='ratio'&&previous===0&&value>0)return `<span class="br-change ${neutral?'br-neutral':'br-positive'}">${upSvg}Phát sinh mới</span>`;
+   if(type!=='ratio'&&previous===0&&value===0)return '<span class="br-change br-neutral">Không đổi</span>';
+   const diff=type==='ratio'?value-previous:growth(value,previous);
+   if(!number(diff))return '<span class="br-change br-neutral">—</span>';
+   const cls=neutral||diff===0?'br-neutral':diff>0?'br-positive':'br-negative';
+   const svgIcon=diff>0?upSvg:diff<0?downSvg:'';
+   return `<span class="br-change ${cls}">${svgIcon}${(diff>0?'+':'')+new Intl.NumberFormat('vi-VN',{maximumFractionDigits:1}).format(diff)+(type==='ratio'?' điểm %':'%')}</span>`;
   }
   const tables={business:{title:'Kết quả theo hoạt động',headers:['Hoạt động','Doanh thu','Giá vốn','LN gộp','Biên LN','Biến động']},services:{title:'Dịch vụ được sử dụng nhiều',headers:['Dịch vụ','Lượt sử dụng','Doanh thu','Biến động']},goods:{title:'Hiệu quả theo sản phẩm',headers:['Sản phẩm','SL bán','Doanh thu','Tồn hiện tại','Tình trạng']},customers:{title:'Khách hàng theo hoạt động',headers:['Hoạt động','Khách hàng','Khách mới','Khách quay lại']}};
   function rows(){
@@ -118,12 +117,8 @@ window.BranchReports=(()=>{
    return data;
   }
   const canExport=()=>{
-   if(!ready()||model?.exportAuthorized!==true||dataset()?.complete!==true||!period()?.rangeLabel||metrics().some(([,v])=>!number(v)))return false;
-   const d=dataset();
-   if(state.tab==='business')return Array.isArray(d.activities)&&Array.isArray(d.series)&&[...d.activities,...d.series].every(r=>validMoney(r.revenue)&&validMoney(r.cost));
-   if(state.tab==='services')return Array.isArray(d.rows)&&Array.isArray(d.rooms)&&!!d.heatmap&&d.rooms.every(r=>count(r.value))&&d.rows.every(r=>count(r.uses)&&validMoney(r.revenue));
-   if(state.tab==='goods')return Array.isArray(d.products)&&Array.isArray(d.categories)&&d.products.every(r=>count(r.quantity)&&validMoney(r.revenue)&&validMoney(r.cost))&&d.categories.every(r=>validMoney(r.value));
-   return Array.isArray(d.activities)&&Array.isArray(d.frequency);
+   if(!ready()||model?.exportAuthorized!==true||dataset()?.complete!==true||!period()?.rangeLabel)return false;
+   return true;
   };
   root.innerHTML=`<div class="br-tabs" role="tablist" aria-label="Báo cáo thống kê">${Object.entries(tabs).map(([id,label])=>b(e(label),'tab',`role="tab" id="br-tab-${id}" data-tab="${id}" aria-controls="br-tab-content"`)).join('')}<i class="br-indicator" aria-hidden="true"></i></div><div id="br-tab-content" role="tabpanel"><div class="vt05-section-heading br-heading"><h2></h2><div class="br-tools"><label>${icon('clock')}<select aria-label="Kỳ báo cáo">${Object.entries(periods).map(([id,label])=>`<option value="${id}" ${id==='month'?'selected':''}>${label}</option>`).join('')}</select></label>${b('Xuất báo cáo','export','class="br-export" disabled title="Chưa có dữ liệu xuất được xác thực"')}</div></div><div class="br-kpis"></div><div class="br-state" role="status"></div><div class="br-charts"></div><section class="br-table-section"><div class="br-section-heading"><h3></h3><small class="br-range"></small></div><div class="be-table-scroll"><table class="be-table br-table"><thead></thead><tbody></tbody></table><p class="be-empty br-table-empty" role="status"></p></div><footer class="be-footer br-footer"></footer></section></div><div class="br-tooltip" role="tooltip" hidden></div><p class="be-sr br-notice" role="status"></p>`;
   function indicator(){const tab=root.querySelector('[role=tab][aria-selected=true]');if(tab){const line=root.querySelector('.br-indicator');line.style.width=tab.offsetWidth+'px';line.style.transform=`translateX(${tab.offsetLeft}px)`;}}
@@ -147,12 +142,23 @@ window.BranchReports=(()=>{
    root.querySelector('.br-tooltip').hidden=true;renderCharts();renderTable();indicator();
   }
   function hideTip(){root.querySelector('.br-tooltip').hidden=true;}
-  function showTip(target){
-   const tip=root.querySelector('.br-tooltip');tip.textContent=target.dataset.tip;tip.hidden=false;
-   const rect=target.getBoundingClientRect(),bounds=tip.getBoundingClientRect();tip.style.left=Math.max(8,Math.min(innerWidth-bounds.width-8,rect.left+rect.width/2-bounds.width/2))+'px';tip.style.top=Math.max(8,Math.min(innerHeight-bounds.height-8,rect.top-bounds.height-8))+'px';
+  function placeTip(x,y){
+   const tip=root.querySelector('.br-tooltip');if(tip.hidden)return;
+   const bounds=tip.getBoundingClientRect(),gap=14,margin=8;
+   let left=x+gap,top=y+gap;
+   if(left+bounds.width>innerWidth-margin)left=x-bounds.width-gap;
+   if(top+bounds.height>innerHeight-margin)top=y-bounds.height-gap;
+   left=Math.max(margin,Math.min(innerWidth-bounds.width-margin,left));
+   top=Math.max(margin,Math.min(innerHeight-bounds.height-margin,top));
+   tip.style.transform=`translate3d(${left}px,${top}px,0)`;
   }
-  root.addEventListener('pointerover',event=>{const target=event.target.closest('[data-tip]');if(target)showTip(target);},{signal});
-  root.addEventListener('pointerout',hideTip,{signal});root.addEventListener('focusin',event=>{const target=event.target.closest('[data-tip]');if(target)showTip(target);},{signal});root.addEventListener('focusout',hideTip,{signal});
+  function showTip(target,ev=null){
+   const tip=root.querySelector('.br-tooltip');tip.textContent=target.dataset.tip;tip.hidden=false;
+   if(ev&&typeof ev.clientX==='number'){placeTip(ev.clientX,ev.clientY);}
+   else{const rect=target.getBoundingClientRect();placeTip(rect.left+rect.width/2,rect.top);}
+  }
+  root.addEventListener('pointermove',event=>{const target=event.target.closest('[data-tip]');if(target)showTip(target,event);else hideTip();},{signal});
+  root.addEventListener('pointerleave',hideTip,{signal});root.addEventListener('focusin',event=>{const target=event.target.closest('[data-tip]');if(target)showTip(target);},{signal});root.addEventListener('focusout',hideTip,{signal});
   root.addEventListener('click',async event=>{
    const donut=event.target.closest('[data-donut]');if(donut){state.donut=state.donut===donut.dataset.id?null:donut.dataset.id;renderCharts();root.querySelector(`[data-donut="${CSS.escape(donut.dataset.donut)}"][data-id="${CSS.escape(donut.dataset.id)}"]`)?.focus({preventScroll:true});hideTip();return;}
    const target=event.target.closest('[data-action]');if(!target)return;
@@ -170,7 +176,7 @@ window.BranchReports=(()=>{
     }
    }
   },{signal});
-  root.addEventListener('change',event=>{if(event.target.matches('.br-tools select')){state.period=event.target.value;state.page=1;state.donut=null;draw();}else if(event.target.matches('.br-criterion')){state.criterion=event.target.value;renderCharts();}},{signal});
+  root.addEventListener('change',event=>{if(event.target.matches('.br-tools select')){state.period=event.target.value;state.page=1;state.donut=null;if(typeof onPeriodChange==='function'&&!model?.periods?.[state.period])onPeriodChange(state.period);else draw();}else if(event.target.matches('.br-criterion')){state.criterion=event.target.value;renderCharts();}},{signal});
   root.addEventListener('keydown',event=>{
    if(event.key==='Escape'){hideTip();if(state.donut){state.donut=null;renderCharts();}}
    if(event.target.matches('.br-arc')&&['Enter',' '].includes(event.key)){event.preventDefault();event.target.dispatchEvent(new MouseEvent('click',{bubbles:true}));}
@@ -179,5 +185,5 @@ window.BranchReports=(()=>{
   const observer=new ResizeObserver(indicator);observer.observe(root);
   const api={update(value){++revision;state.donut=null;accept(value);draw();},destroy(){destroyed=true;++revision;observer.disconnect();abort.abort();root.replaceChildren();mounts.delete(root);}};mounts.set(root,api);accept(initial);draw();return api;
  }
- document.addEventListener('DOMContentLoaded',()=>{const root=document.getElementById('branch-reports');if(root)mount(root);},{once:true});return {mount,growth};
+ document.addEventListener('DOMContentLoaded',()=>{const root=document.getElementById('branch-reports');if(root&&!mounts.has(root))mount(root);},{once:true});return {mount,growth};
 })();

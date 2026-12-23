@@ -13,6 +13,7 @@ window.DesktopApp = (() => {
     let pendingSummary;
     let summaryTime = 0;
     async function readSummary(refresh = false) {
+        if (!notificationApi) throw Error('Chưa có nguồn thông báo được kết nối.');
         if (pendingSummary) return pendingSummary;
         if (summary && !refresh && Date.now() - summaryTime < 60000) return summary;
         pendingSummary = P.api(notificationApi + '?action=tong-quan').then(({data}) => {
@@ -262,6 +263,11 @@ window.DesktopApp = (() => {
     }
     async function loadNotifications(refresh = false) {
         if (loading || writing) return;
+        if (!notificationApi) {
+            notificationError = 'Chưa có nguồn thông báo được kết nối.';
+            renderNotifications();
+            return;
+        }
         if (source.admin.preview) {
             notificationError = 'Thông báo khả dụng trong phiên làm việc của lễ tân.';
             renderNotifications();

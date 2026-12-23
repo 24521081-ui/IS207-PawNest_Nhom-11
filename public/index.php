@@ -398,6 +398,7 @@ $adminRouteConfig = [
 'branch-profile'=>['role'=>'VT05','page'=>'profile','ten'=>'Hồ sơ cá nhân','moTa'=>'Thông tin phiên đăng nhập.'],
 'system-dashboard'=>['role'=>'VT06','page'=>'dashboard','ten'=>'Tổng quan hệ thống','moTa'=>'Tổng hợp hoạt động toàn hệ thống.'],
 'system-branches'=>['role'=>'VT06','page'=>'branches','ten'=>'Quản lý chi nhánh','moTa'=>'Theo dõi tình trạng hoạt động của từng chi nhánh.'],
+'system-employees'=>['role'=>'VT06','page'=>'employees','ten'=>'Nhân sự hệ thống','moTa'=>'Cơ cấu và danh sách nhân sự toàn hệ thống.'],
 'system-rooms'=>['role'=>'VT06','page'=>'rooms','ten'=>'Phòng lưu trú toàn hệ thống','moTa'=>'Trạng thái phòng tại các chi nhánh.'],
 'system-orders'=>['role'=>'VT06','page'=>'orders','ten'=>'Đơn hàng trực tuyến','moTa'=>'Đơn hàng trong hệ thống.'],
 'system-customers'=>['role'=>'VT06','page'=>'customers','ten'=>'Quản lý khách hàng','moTa'=>'Tra cứu khách hàng và thú cưng theo chi nhánh.'],
@@ -546,6 +547,12 @@ try {
         $user = nguoiDungHienTai();
     }
 
+    if ($user && in_array($user['Ma_VT'] ?? null, ['VT05', 'VT06'], true)
+        && ($trang === 'khu-nhan-vien' || !isset($_GET['trang']) || $requestedRoute === 'trang-chu')) {
+        header('Location: ' . url($user['Ma_VT'] === 'VT05' ? 'branch-dashboard' : 'system-dashboard'));
+        exit;
+    }
+
     if ($user && $user['Ma_VT'] !== 'VT01' && $trang === 'dang-nhap') {
         $role = $user['Ma_VT'];
         $next = thamSo('next');
@@ -673,8 +680,12 @@ $trangQuanLyThat = [
     'branch-employees' => 'van-hanh-nhan-vien',
     'branch-accounts' => 'van-hanh-nhan-vien',
     'branch-customers' => 'van-hanh-khach-hang',
+    'system-branches' => 'van-hanh-chi-nhanh',
     'system-customers' => 'van-hanh-khach-hang',
     'system-products' => 'van-hanh-san-pham',
+    'system-services' => 'van-hanh-grooming',
+    'system-room-types' => 'van-hanh-loai-phong',
+    'system-returns' => 'tong-quan-ly-tra-hang',
 ];
 if ($user !== null && empty($adminPreview) && isset($trangQuanLyThat[$trang])
     && ($cauHinh['role'] ?? null) === $user['Ma_VT']) {

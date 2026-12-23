@@ -24,7 +24,7 @@
     function positionTooltip(x,y){position={x,y};if(frame)return;frame=requestAnimationFrame(()=>{frame=0;const {width,height}=tooltip.getBoundingClientRect(),gap=15,margin=8;let left=position.x+gap,top=position.y+gap;if(left+width>innerWidth-margin)left=position.x-width-gap;if(top+height>innerHeight-margin)top=position.y-height-gap;left=Math.max(margin,Math.min(left,innerWidth-width-margin));top=Math.max(margin,Math.min(top,innerHeight-height-margin));tooltip.style.transform=`translate3d(${left}px,${top}px,0)`;});}
     function showTooltip(target,event){const plot=target.closest('.exec-plot');if(!plot)return;const side=plot.id==='exec-left'?'left':'right',item=charts[side]?.tips[Number(target.dataset.tip)];if(!item)return;const key=side+':'+target.dataset.tip;if(tipKey!==key){tipTarget?.removeAttribute('aria-describedby');tooltip.innerHTML=`<strong>${esc(item.title)}</strong><dl>${item.rows.map(([name,value])=>`<div><dt>${esc(name)}</dt><dd>${esc(value)}</dd></div>`).join('')}</dl>`;tipKey=key;tipTarget=target;target.setAttribute('aria-describedby',tooltip.id);}tooltip.hidden=false;const rect=target.getBoundingClientRect();positionTooltip(event?.clientX??rect.x+rect.width/2,event?.clientY??rect.y+rect.height/2);if(target.dataset.point!==undefined)charts[side].highlight?.(plot.querySelector('svg'),Number(target.dataset.point));}
     function control(side,options){select(`#exec-${side}-control`).innerHTML=options?`<select data-mode="${side}" aria-label="${esc(configurations[state.tab][side])}">${Object.entries(options).map(([key,name])=>`<option value="${key}" ${state.modes[state.tab][side]===key?'selected':''}>${esc(name)}</option>`).join('')}</select>`:'';}
-    function renderCharts(){hideTooltip();const tab=state.tab,data=values().charts||{},modes=state.modes[tab],missing=model.status==='error'?'Không thể tải dữ liệu thống kê':model.status==='unconnected'?'Chưa kết nối nguồn thống kê':'Không có dữ liệu trong kỳ';
+    function renderCharts(){hideTooltip();const tab=state.tab,data=values().charts||{},modes=state.modes[tab],missing=model.status==='error'?'Không thể tải dữ liệu thống kê':model.status==='loading'?'Đang tải dữ liệu thống kê…':model.status==='unconnected'?'Chưa kết nối nguồn thống kê':'Không có dữ liệu trong kỳ';
         if(tab==='summary'){charts.left=D.line(data.trend,state.hidden);charts.right=D.bars(data.comparison?.[modes.right],{unit:['revenue','profit'].includes(modes.right)?' tr.':''});}
         if(tab==='services'){charts.left=D.heatmap(data.heatmap?.[modes.left]);charts.right=D.bars(data.rooms?.[modes.right],{room:true,percent:modes.right==='share',unit:modes.right==='share'?'%':' lượt'});}
         if(tab==='goods'){charts.left=D.grouped(data.products?.[modes.left],{unit:modes.left==='revenue'?' tr.':'',total:data.productTotals?.[modes.left]});charts.right=D.stacked(data.composition,{percent:modes.right==='share',categories:data.categories});}
@@ -45,7 +45,8 @@
     function closePanel(){panel.hidden=true;state.selected=null;renderTable();if(state.focus?.isConnected)state.focus.focus();else if(state.focus)select(`[data-tab="${state.tab}"]`)?.focus();state.focus=null;}
     function togglePanel(id,opener){hideTooltip();if(state.selected===id){closePanel();return;}if(!rawRows().some(row=>row.id===id))return;state.selected=id;state.focus=opener;panel.hidden=false;renderPanel();renderTable();document.getElementById('exec-close').focus();}
     function render(){const config=configurations[state.tab];select('#exec-panel').setAttribute('aria-labelledby',`exec-tab-${state.tab}`);root.querySelectorAll('[data-tab]').forEach(button=>{const active=button.dataset.tab===state.tab;button.setAttribute('aria-selected',String(active));button.tabIndex=active?0:-1;});
-        select('#exec-kpis').innerHTML=config.kpis.map(([key,name,unit])=>{const value=metric(values().kpis,key),delta=D.valid(value.current)&&D.valid(value.previous)?value.current-value.previous:null;return `<article><h3>${esc(name)}</h3><div class="exec-value">${format(value.current,unit)}${unit!=='%'?`<small>${esc(unit)}</small>`:''}</div><span class="exec-change ${D.valid(delta)&&delta!==0?'exec-'+(delta>0?'positive':'negative'):''}">${esc(D.change(value.current,value.previous,isRatio(unit)))}</span></article>`;}).join('');
+        const trendIcon=delta=>!D.valid(delta)||delta===0?'':delta>0?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 17 13.5 8.5 8.5 13.5 2 7"/><polyline points="16 17 22 17 22 11"/></svg>';
+        select('#exec-kpis').innerHTML=config.kpis.map(([key,name,unit])=>{const value=metric(values().kpis,key),delta=D.valid(value.current)&&D.valid(value.previous)?value.current-value.previous:null;return `<article><h3>${esc(name)}</h3><div class="exec-value">${format(value.current,unit)}${unit!=='%'?`<small>${esc(unit)}</small>`:''}</div><span class="exec-change ${D.valid(delta)&&delta!==0?'exec-'+(delta>0?'positive':'negative'):''}">${trendIcon(delta)}${esc(D.change(value.current,value.previous,isRatio(unit)))}</span></article>`;}).join('');
         for(const side of ['left','right']){select(`#exec-${side}-title`).textContent=config[side];control(side,config[side+'Options']);}renderCharts();renderTable();renderPanel();
     }
     function exportCsv(){if(select('#exec-export').disabled)return;const config=configurations[state.tab],name=model.branches.find(b=>b.id===model.branch)?.name||'Toàn hệ thống';const cell=value=>{let text=String(value??'');if(/^[\s]*[=+\-@]/.test(text))text="'"+text;return '"'+text.replace(/"/g,'""')+'"';};const value=(row,key)=>D.valid(metric(row,key).current)?metric(row,key).current:'Chưa có dữ liệu';
@@ -63,11 +64,65 @@
     document.addEventListener('keydown',event=>{if(event.key==='Escape'){hideTooltip();if(!panel.hidden)closePanel();}});
     document.getElementById('exec-close').addEventListener('click',closePanel);
     document.getElementById('exec-isolate').addEventListener('click',()=>{const branch=state.selected;closePanel();select('[name=executiveBranch]').value=branch;submitFilters();});
-    function submitFilters(){hideTooltip();panel.hidden=true;const form=select('.exec-filters');let tab=form.querySelector('[name=executiveTab]');if(!tab){tab=document.createElement('input');tab.type='hidden';tab.name='executiveTab';form.append(tab);}tab.value=state.tab;root.setAttribute('aria-busy','true');select('#exec-export').disabled=true;select('#exec-status').textContent='Đang cập nhật phạm vi phân tích…';form.requestSubmit();}
+    let loadEpoch=0;
+    function syncBranchOptions(){
+        const branchSelect=select('[name=executiveBranch]');
+        if(!branchSelect||!Array.isArray(model.branches))return;
+        branchSelect.innerHTML='<option value="">Toàn hệ thống</option>'+model.branches.map(b=>`<option value="${esc(b.id)}" ${b.id===model.branch?'selected':''}>${esc(b.name)}</option>`).join('');
+        branchSelect.value=model.branch||'';
+    }
+    function syncUrl(){
+        const url=new URL(location.href);
+        if(model.branch)url.searchParams.set('executiveBranch',model.branch);else url.searchParams.delete('executiveBranch');
+        if(model.period&&model.period!=='month')url.searchParams.set('executivePeriod',model.period);else url.searchParams.delete('executivePeriod');
+        if(state.tab&&state.tab!=='summary')url.searchParams.set('executiveTab',state.tab);else url.searchParams.delete('executiveTab');
+        history.replaceState(null,'',url);
+    }
+    async function loadLive(nextBranch=model.branch,nextPeriod=model.period){
+        if(model.preview||model.fixture||typeof window.ReintegrationData?.executive!=='function')return;
+        const epoch=++loadEpoch;
+        model.branch=nextBranch;model.period=nextPeriod;model.status='loading';
+        root.setAttribute('aria-busy','true');
+        select('#exec-export').disabled=true;
+        select('#exec-status').textContent='Đang tải dữ liệu thống kê hệ thống…';
+        render();
+        try{
+            const live=await window.ReintegrationData.executive({branch:nextBranch,period:nextPeriod});
+            if(epoch!==loadEpoch)return;
+            Object.assign(model,live);
+            state.page=0;
+            syncBranchOptions();
+            syncUrl();
+            rangeLabel();
+            render();
+            select('#exec-status').textContent=model.message||'';
+        }catch(error){
+            if(epoch!==loadEpoch)return;
+            model.status='error';
+            if(!model.branches?.length)model.directoryStatus='error';
+            if(error?.status===401&&typeof P?.profileError==='function')P.profileError(error);
+            render();
+            select('#exec-status').textContent=error?.message||'Không thể tải dữ liệu thống kê hệ thống.';
+        }finally{
+            if(epoch===loadEpoch)root.removeAttribute('aria-busy');
+        }
+    }
+    function submitFilters(event){
+        if(event)event.preventDefault();
+        hideTooltip();panel.hidden=true;state.selected=null;
+        const form=select('.exec-filters');
+        if(!model.preview&&!model.fixture&&typeof window.ReintegrationData?.executive==='function'){
+            void loadLive(select('[name=executiveBranch]')?.value||'',select('[name=executivePeriod]')?.value||'month');
+            return;
+        }
+        let tab=form.querySelector('[name=executiveTab]');if(!tab){tab=document.createElement('input');tab.type='hidden';tab.name='executiveTab';form.append(tab);}tab.value=state.tab;root.setAttribute('aria-busy','true');select('#exec-export').disabled=true;select('#exec-status').textContent='Đang cập nhật phạm vi phân tích…';form.requestSubmit();
+    }
     select('.exec-filters').addEventListener('change',submitFilters);
+    select('.exec-filters').addEventListener('submit',submitFilters);
     const params=new URLSearchParams(location.search),requested=params.get('executiveTab');if(Object.hasOwn(configurations,requested))state.tab=requested;
     function rangeLabel(){const labels={today:'hôm qua',last7:'7 ngày liền trước',month:'tháng trước',previousMonth:'tháng liền trước',quarter:'quý trước',year:'năm trước'},date=value=>new Date(value).toLocaleDateString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',day:'2-digit',month:'2-digit',year:'numeric'});const range=model.ranges.current,prev=model.ranges.previous,displayEnd=model.period==='previousMonth'?new Date(new Date(range[1]).getTime()-1).toISOString():range[1];select('#exec-range').textContent=`${date(range[0])}–${date(displayEnd)} · So với ${labels[model.period]}`;select('#exec-range').title=`Kỳ hiện tại: ${range.join(' → ')}\nKỳ đối chiếu: ${prev.join(' → ')}\nLịch hiển thị theo giờ Việt Nam; chính sách cutoff báo cáo đang chờ xác nhận.`;}
     const clock=document.getElementById('reception-clock'),tick=()=>{if(clock){clock.dateTime=new Date().toISOString();clock.textContent=new Intl.DateTimeFormat('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit',year:'numeric'}).format(new Date());}};tick();const clockTimer=setInterval(tick,30000);
     document.addEventListener('scroll',hideTooltip,true);window.addEventListener('resize',hideTooltip);window.addEventListener('pagehide',()=>{hideTooltip();clearInterval(clockTimer);if(lastDownload)URL.revokeObjectURL(lastDownload);});
     select('#exec-status').textContent=model.fixture?'FIXTURE KIỂM THỬ — không phải dữ liệu vận hành.':model.message||'';rangeLabel();render();
+    if(!model.preview&&!model.fixture)void loadLive(model.branch||'',model.period||'month');
 })();

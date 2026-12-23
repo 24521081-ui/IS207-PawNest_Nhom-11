@@ -39,6 +39,7 @@ final class ThongKeBanHang
                 'demo'=>moiTruongDemo(),
                 'chi_nhanh'=>$chiNhanh,
                 'ban_hang'=>$model->banHang($loc),
+                'hang_hoa'=>$model->hangHoa($loc),
                 'don_hang'=>$model->donHang($loc),
                 'tra_hang'=>$model->traHang($loc),
                 'nhan_tra'=>$model->nhanTra($loc),
