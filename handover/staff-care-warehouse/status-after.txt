@@ -1,0 +1,25 @@
+﻿ M .gitignore
+ M Config/database.php
+ M app/Services/DieuPhoiKho.php
+ M app/Views/Components/DesktopSidebar.php
+ M app/Views/layouts/KhungVanHanh.php
+ M docs/API.md
+ M public/js/DesktopAppShell.js
+ M public/js/ReintegrationAdminConsole.js
+ M public/js/ReintegrationOverviewLive.js
+ M public/js/ReintegrationWarehouseCount.js
+ M public/js/ReintegrationWarehouseInventory.js
+ M public/js/ReintegrationWarehouseMovements.js
+ M public/js/ReintegrationWarehouseOverview.js
+ M public/js/ReintegrationWarehouseReceipts.js
+ M public/js/ReintegrationWarehouseStatus.js
+?? app/Views/Components/DesktopStaffNavigation.php
+?? handover/UI-8015-CHECK.md
+?? handover/VT04-FULLSTACK-DEMO.md
+?? handover/staff-care-warehouse/
+?? public/js/CareWorkspace.js
+?? public/js/DesktopStaffContent.js
+?? public/js/WarehouseOperations.js
+?? public/tainguyen/DesktopStaffContent.css
+?? scripts/chay-demo-kho.ps1
+?? scripts/tao-demo-kho.php

@@ -1,0 +1,168 @@
+{
+  "results": [
+    {
+      "w": 1280,
+      "h": 720,
+      "route": "care-assignments",
+      "menu": [
+        "Lịch làm việc",
+        "Chăm sóc lưu trú"
+      ],
+      "width": 1280,
+      "height": 720,
+      "mainHeight": 656,
+      "mainScroll": 656,
+      "horizontal": []
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "route": "care-stays",
+      "menu": [
+        "Lịch làm việc",
+        "Chăm sóc lưu trú"
+      ],
+      "width": 1280,
+      "height": 720,
+      "mainHeight": 656,
+      "mainScroll": 656,
+      "horizontal": []
+    },
+    {
+      "w": 1366,
+      "h": 768,
+      "route": "care-assignments",
+      "menu": [
+        "Lịch làm việc",
+        "Chăm sóc lưu trú"
+      ],
+      "width": 1366,
+      "height": 768,
+      "mainHeight": 704,
+      "mainScroll": 704,
+      "horizontal": []
+    },
+    {
+      "w": 1366,
+      "h": 768,
+      "route": "care-stays",
+      "menu": [
+        "Lịch làm việc",
+        "Chăm sóc lưu trú"
+      ],
+      "width": 1366,
+      "height": 768,
+      "mainHeight": 704,
+      "mainScroll": 704,
+      "horizontal": []
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "route": "care-assignments",
+      "menu": [
+        "Lịch làm việc",
+        "Chăm sóc lưu trú"
+      ],
+      "width": 1440,
+      "height": 900,
+      "mainHeight": 836,
+      "mainScroll": 836,
+      "horizontal": []
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "route": "care-stays",
+      "menu": [
+        "Lịch làm việc",
+        "Chăm sóc lưu trú"
+      ],
+      "width": 1440,
+      "height": 900,
+      "mainHeight": 836,
+      "mainScroll": 836,
+      "horizontal": []
+    },
+    {
+      "w": 1536,
+      "h": 864,
+      "route": "care-assignments",
+      "menu": [
+        "Lịch làm việc",
+        "Chăm sóc lưu trú"
+      ],
+      "width": 1536,
+      "height": 864,
+      "mainHeight": 800,
+      "mainScroll": 800,
+      "horizontal": []
+    },
+    {
+      "w": 1536,
+      "h": 864,
+      "route": "care-stays",
+      "menu": [
+        "Lịch làm việc",
+        "Chăm sóc lưu trú"
+      ],
+      "width": 1536,
+      "height": 864,
+      "mainHeight": 800,
+      "mainScroll": 800,
+      "horizontal": []
+    },
+    {
+      "w": 1920,
+      "h": 1080,
+      "route": "care-assignments",
+      "menu": [
+        "Lịch làm việc",
+        "Chăm sóc lưu trú"
+      ],
+      "width": 1920,
+      "height": 1080,
+      "mainHeight": 1016,
+      "mainScroll": 1016,
+      "horizontal": []
+    },
+    {
+      "w": 1920,
+      "h": 1080,
+      "route": "care-stays",
+      "menu": [
+        "Lịch làm việc",
+        "Chăm sóc lưu trú"
+      ],
+      "width": 1920,
+      "height": 1080,
+      "mainHeight": 1016,
+      "mainScroll": 1016,
+      "horizontal": []
+    }
+  ],
+  "marker": {
+    "ratio": 0.7223540372670806,
+    "hidden": false
+  },
+  "writes": [
+    {
+      "action": "hoan-thanh-grooming",
+      "body": {
+        "ma_dl": "DL_TEST",
+        "ma_ct": "J2"
+      }
+    },
+    {
+      "action": "ghi-nhat-ky",
+      "body": {
+        "ma_dl": "DL_TEST",
+        "ma_ct": "R1",
+        "ma_tc": "TC1",
+        "loai_hoat_dong": "Ăn Uống",
+        "noi_dung": "Đã thay nước."
+      }
+    }
+  ],
+  "errors": []
+}

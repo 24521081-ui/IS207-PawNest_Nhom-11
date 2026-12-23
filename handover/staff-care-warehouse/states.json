@@ -1,0 +1,29 @@
+{
+  "cases": [
+    {
+      "case": "live ledger AUDIT -> stocktake detail",
+      "status": "PASS"
+    },
+    {
+      "case": "receipt document deep link",
+      "status": "PASS"
+    },
+    {
+      "case": "count form footer within 720px, Escape close",
+      "status": "PASS"
+    },
+    {
+      "case": "warehouse loading -> empty, browser fixture",
+      "status": "PASS"
+    },
+    {
+      "case": "warehouse error/retry, browser fixture",
+      "status": "PASS"
+    },
+    {
+      "case": "care empty/error/retry, browser fixture",
+      "status": "PASS"
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,312 @@
+{
+  "environment": {
+    "base": "http://localhost:8020/",
+    "database": "pawnest_fullstack_demo_20261223_v2",
+    "today": "2026-12-23",
+    "data": "real PHP API/MySQL, no response fixtures or database writes"
+  },
+  "results": [
+    {
+      "case": "Sidebar and Headbar pixel hashes unchanged",
+      "pass": true
+    },
+    {
+      "case": "Real assigned timeline, ordered and without stay rows",
+      "before": 18,
+      "after": 8,
+      "pass": true
+    },
+    {
+      "case": "10 real assigned stays, five columns, no invented progress, separate task/journal regions",
+      "pass": true
+    },
+    {
+      "case": "Day retained across tabs, reload and browser Back; no current logs or writer on future day",
+      "pass": true
+    },
+    {
+      "case": "Two tabs at four desktop viewports: no horizontal overflow or App Shell scroll",
+      "pass": true
+    }
+  ],
+  "live": {
+    "jobs": [
+      {
+        "id": "FS-DV01",
+        "time": "05:52 – 06:52",
+        "title": "Kem — Tắm cơ bản",
+        "state": "Đã xong"
+      },
+      {
+        "id": "FS-DV02",
+        "time": "07:02 – 08:32",
+        "title": "Mun — Cắt tỉa lông",
+        "state": "Đã xong"
+      },
+      {
+        "id": "FS-DV03",
+        "time": "08:57 – 10:57",
+        "title": "Pudding — Spa toàn diện",
+        "state": "Đã xong"
+      },
+      {
+        "id": "FS-DV04",
+        "time": "11:07 – 11:27",
+        "title": "Sữa — Vệ sinh tai",
+        "state": "Chưa thực hiện"
+      },
+      {
+        "id": "FS-DV05",
+        "time": "11:37 – 11:57",
+        "title": "Teddy — Cắt móng",
+        "state": "Chưa thực hiện"
+      },
+      {
+        "id": "FS-DV06",
+        "time": "12:07 – 12:37",
+        "title": "Nấm — Chải lông",
+        "state": "Chờ tiếp nhận"
+      },
+      {
+        "id": "FS-DV07",
+        "time": "12:47 – 13:07",
+        "title": "Leo — Tắm dưỡng da",
+        "state": "Chờ tiếp nhận"
+      },
+      {
+        "id": "FS-DV08",
+        "time": "13:17 – 13:37",
+        "title": "Max — Sấy lông nhẹ",
+        "state": "Chờ tiếp nhận"
+      }
+    ],
+    "markerHidden": false
+  },
+  "cells": [
+    [
+      "LuckyLabrador · 31.20 kg",
+      "Suite 10",
+      "25/12/2026 · 09:00",
+      "Chưa có lịch chăm sóc",
+      "Chưa có lịch"
+    ],
+    [
+      "MâyMèo ta · 3.80 kg",
+      "Suite 09",
+      "25/12/2026 · 09:00",
+      "Chưa có lịch chăm sóc",
+      "Chưa có lịch"
+    ],
+    [
+      "ĐậuChihuahua · 1.85 kg",
+      "Suite 08",
+      "25/12/2026 · 09:00",
+      "Chưa có lịch chăm sóc",
+      "Chưa có lịch"
+    ],
+    [
+      "BơShiba Inu · 9.60 kg",
+      "Suite 07",
+      "25/12/2026 · 09:00",
+      "Chưa có lịch chăm sóc",
+      "Chưa có lịch"
+    ],
+    [
+      "MochiRagdoll · 5.35 kg",
+      "Suite 06",
+      "25/12/2026 · 09:00",
+      "Chưa có lịch chăm sóc",
+      "Chưa có lịch"
+    ],
+    [
+      "NâuGolden Retriever · 28.50 kg",
+      "Suite 05",
+      "25/12/2026 · 09:00",
+      "Chưa có lịch chăm sóc",
+      "Chưa có lịch"
+    ],
+    [
+      "CocoPoodle · 3.15 kg",
+      "Suite 04",
+      "25/12/2026 · 09:00",
+      "Chưa có lịch chăm sóc",
+      "Chưa có lịch"
+    ],
+    [
+      "MiuAnh lông ngắn · 4.65 kg",
+      "Suite 03",
+      "25/12/2026 · 09:00",
+      "Chưa có lịch chăm sóc",
+      "Chưa có lịch"
+    ],
+    [
+      "MiloCorgi · 12.40 kg",
+      "Suite 02",
+      "25/12/2026 · 09:00",
+      "Chưa có lịch chăm sóc",
+      "Chưa có lịch"
+    ],
+    [
+      "BôngPoodle · 3.25 kg",
+      "Suite 01",
+      "25/12/2026 · 09:00",
+      "Chưa có lịch chăm sóc",
+      "Chưa có lịch"
+    ]
+  ],
+  "viewports": [
+    {
+      "width": 1280,
+      "height": 720,
+      "route": "care-assignments",
+      "document": [
+        1280,
+        1280,
+        720,
+        720
+      ],
+      "main": [
+        656,
+        656
+      ],
+      "overflow": []
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "route": "care-stays",
+      "document": [
+        1280,
+        1280,
+        720,
+        720
+      ],
+      "main": [
+        656,
+        656
+      ],
+      "overflow": []
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "route": "care-assignments",
+      "document": [
+        1366,
+        1366,
+        768,
+        768
+      ],
+      "main": [
+        704,
+        704
+      ],
+      "overflow": []
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "route": "care-stays",
+      "document": [
+        1366,
+        1366,
+        768,
+        768
+      ],
+      "main": [
+        704,
+        704
+      ],
+      "overflow": []
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "route": "care-assignments",
+      "document": [
+        1440,
+        1440,
+        900,
+        900
+      ],
+      "main": [
+        836,
+        836
+      ],
+      "overflow": []
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "route": "care-stays",
+      "document": [
+        1440,
+        1440,
+        900,
+        900
+      ],
+      "main": [
+        836,
+        836
+      ],
+      "overflow": []
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "route": "care-assignments",
+      "document": [
+        1920,
+        1920,
+        1080,
+        1080
+      ],
+      "main": [
+        1016,
+        1016
+      ],
+      "overflow": []
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "route": "care-stays",
+      "document": [
+        1920,
+        1920,
+        1080,
+        1080
+      ],
+      "main": [
+        1016,
+        1016
+      ],
+      "overflow": []
+    }
+  ],
+  "regression": [
+    {
+      "role": "VT02",
+      "pixelIdentical": true,
+      "errors": []
+    },
+    {
+      "role": "VT04",
+      "pixelIdentical": true,
+      "errors": []
+    },
+    {
+      "role": "VT05",
+      "pixelIdentical": true,
+      "errors": []
+    },
+    {
+      "role": "VT06",
+      "pixelIdentical": true,
+      "errors": []
+    }
+  ],
+  "errors": [],
+  "requestCount": 266,
+  "writes": 0
+}

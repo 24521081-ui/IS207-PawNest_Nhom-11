@@ -262,8 +262,13 @@ window.DesktopApp = (() => {
     }
     async function loadNotifications(refresh = false) {
         if (loading || writing) return;
+        if (!notificationApi) {
+            notificationError = source.desktop.notificationUnavailable || 'Chưa có nguồn thông báo được kết nối.';
+            renderNotifications();
+            return;
+        }
         if (source.admin.preview) {
-            notificationError = 'Thông báo khả dụng trong phiên làm việc của lễ tân.';
+            notificationError = source.desktop.previewNotificationMessage || 'Thông báo khả dụng trong phiên làm việc của lễ tân.';
             renderNotifications();
             return;
         }

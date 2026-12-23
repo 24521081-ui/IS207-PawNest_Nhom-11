@@ -33,6 +33,8 @@ Thumbs.db
 **/credentials-local.*
 **/*.local.cjs
 *.log.*
+/var/vt04-demo/
+/var/fullstack-demo/
 # Báo cáo cũ có token phiên: giữ local, không đưa vào snapshot bàn giao
 /docs/testing/ActionNaming-*-results.json
 /docs/testing/F14-results.json

@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 require_once __DIR__.'/LuuTruDatLich.php';
+require_once __DIR__.'/NhiemVuLuuTru.php';
 
 function phamViVongDoiDichVu(array $actor,array &$params,string $alias='d'):string
 {
@@ -178,6 +179,8 @@ function chiTietVongDoiDichVu(PDO $pdo,array $actor,string $id):array
     $extras=0;foreach($data['Phu_Thu'] as $extra)if($extra['Trang_Thai']==='Đã Xác Nhận')$extras+=(int)str_replace('.','',$extra['So_Tien']);$data['Chi_Phi']=tongHopTienDichVu($header,tienBookingTuDonVi($extras),tienBookingTuDonVi($paid),$invoice);
     $q=$pdo->prepare("SELECT pc.Ma_CT_DP,pc.Ma_NV_Thuc_Hien,pc.Thoi_Diem_Giao,t.Ho_Ten,IF(n.Ma_CN<=>?,0,1) OR n.Trang_Thai<>'Đang Làm Việc' OR t.Ma_VT<>'VT03' OR t.Trang_Thai<>'Hoạt Động' Can_Phan_Cong_Lai FROM PC_Luu_Tru pc JOIN CT_Dat_Phong r ON r.Ma_CT_DP=pc.Ma_CT_DP JOIN Nhan_Vien n ON n.Ma_NV=pc.Ma_NV_Thuc_Hien JOIN Tai_Khoan t ON t.Ma_TK=n.Ma_TK WHERE r.Ma_DL=?");$q->execute([$header['Ma_CN'],$id]);$data['Phan_Cong_Luu_Tru']=$q->fetchAll(PDO::FETCH_ASSOC);
     if($actor['Ma_VT']==='VT03'){
+        $data['Ho_Tro_Nhiem_Vu_Luu_Tru']=hoTroNhiemVuLuuTru($pdo);
+        $data['Nhiem_Vu_Luu_Tru']=$data['Ho_Tro_Nhiem_Vu_Luu_Tru']?docNhiemVuLuuTru($pdo,$actor,$id):[];
         $owned=array_column(array_filter($data['Phan_Cong'],static fn($p)=>$p['Ma_NV_Thuc_Hien']===$actor['Ma_NV']),'Ma_CT_DV');
         $data['Chi_Tiet']=array_values(array_filter($data['Chi_Tiet'],static fn($s)=>in_array($s['Ma_CT_DV'],$owned,true)));
         foreach($data['Chi_Tiet'] as &$s)unset($s['Don_Gia_Khi_Dat']);unset($s);
