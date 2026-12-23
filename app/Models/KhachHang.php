@@ -7,6 +7,10 @@ const NGUON_DOC_KHACH_HANG = "FROM Khach_Hang k LEFT JOIN Tai_Khoan t ON t.Ma_TK
 const DIEU_KIEN_LIEN_KET_KHACH_HANG = '(k.Ma_TK IS NULL OR t.Ma_TK IS NOT NULL)';
 const PHAM_VI_KHACH_HANG_THEO_CHI_NHANH = '(EXISTS (SELECT 1 FROM Don_Hang dh WHERE dh.Ma_KH = k.Ma_KH AND dh.Ma_CN = ?)
     OR EXISTS (SELECT 1 FROM Dat_Lich dl WHERE dl.Ma_KH = k.Ma_KH AND dl.Ma_CN = ?))';
+const PHAM_VI_THU_CUNG_THEO_CHI_NHANH = "(EXISTS (
+    SELECT 1 FROM CT_Dat_DV s JOIN Dat_Lich d USING(Ma_DL) WHERE s.Ma_TC=c.Ma_TC AND d.Ma_KH=c.Ma_KH AND d.Ma_CN=?)
+    OR EXISTS (SELECT 1 FROM CT_TC_Dat_Phong x JOIN CT_Dat_Phong r USING(Ma_CT_DP) JOIN Dat_Lich d USING(Ma_DL)
+        WHERE x.Ma_TC=c.Ma_TC AND d.Ma_KH=c.Ma_KH AND d.Ma_CN=?))";
 const SAP_XEP_DANH_SACH_KHACH_HANG = [
     'name_asc' => 'Ho_Ten ASC, Ma_KH ASC',
     'name_desc' => 'Ho_Ten DESC, Ma_KH ASC',

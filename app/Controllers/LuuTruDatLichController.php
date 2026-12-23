@@ -80,15 +80,15 @@ function chuKyBaoGiaLuuTru(array $data):string
     return hash('sha256',json_encode([$pets,$data['Context']['Chi_Nhanh']['Ma_CN'],$data['Nhan_Phong'],$data['Tra_Phong'],$data['Phan_Bo'],$data['Bao_Gia']],JSON_UNESCAPED_UNICODE|JSON_THROW_ON_ERROR));
 }
 
-function taoPhuongAnLuuTru(string $maKH,array $input,array $quote):array
+function taoPhuongAnLuuTru(string $maKH,array $input,array $quote, ?PDO $pdo = null):array
 {
-    $rows=[];foreach($input['nhom_phong'] as $group)$rows[]=['Ma_CT_DP'=>'DP'.bin2hex(random_bytes(9)),...$group];
+    $rows=[];foreach($input['nhom_phong'] as $group)$rows[]=['Ma_CT_DP'=>capMaDinhDanh($pdo ?? database(),'DP'),...$group];
     return ['Ma_KH'=>$maKH,'Input'=>$input,'Quote'=>$quote,'Chi_Tiet_Phong'=>$rows,'Het_Han'=>time()+1800];
 }
 
 function xacNhanYeuCauLuuTru(string $maKH,array $body,PDO $pdo):array
 {
-    if(!is_string($body['ma_dl']??null)||!preg_match('/\ADL[a-f0-9]{18}\z/',$body['ma_dl'])||($body['xac_nhan']??null)!==true)throw new LoiLuuTru('Cần mã đề xuất và xác nhận lưu trú.',400);
+    if(!maDatLichHopLe($body['ma_dl'] ?? null)||($body['xac_nhan']??null)!==true)throw new LoiLuuTru('Cần mã đề xuất và xác nhận lưu trú.',400);
     $id=$body['ma_dl'];unset($body['ma_dl'],$body['xac_nhan']);$input=kiemTraInputLuuTru($body,true,false);
     if(!luuTruSanSangGhi($pdo))throw new LoiDatLich('Chưa mở gửi yêu cầu lưu trú trên môi trường này. Bạn vẫn có thể xem phòng và chi phí.',409);
     $plan=$_SESSION['phuong_an_luu_tru'][$id]??null;

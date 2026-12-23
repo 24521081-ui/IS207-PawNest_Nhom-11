@@ -1,0 +1,177 @@
+[
+  {
+    "case": "Browser orders interaction",
+    "status": "PASS",
+    "details": null
+  },
+  {
+    "case": "Browser customer panel navigation",
+    "status": "PASS",
+    "details": null
+  },
+  {
+    "case": "Viewport orders 1280x720",
+    "status": "PASS",
+    "details": {
+      "horizontal": 0,
+      "vertical": 0,
+      "footer": true,
+      "active": 1
+    }
+  },
+  {
+    "case": "Viewport payment 1280x720",
+    "status": "PASS",
+    "details": {
+      "horizontal": 0,
+      "vertical": 0,
+      "footer": true,
+      "active": 1
+    }
+  },
+  {
+    "case": "Viewport customers 1280x720",
+    "status": "PASS",
+    "details": {
+      "horizontal": 0,
+      "vertical": 0,
+      "footer": true,
+      "active": 1
+    }
+  },
+  {
+    "case": "Viewport orders 1366x768",
+    "status": "PASS",
+    "details": {
+      "horizontal": 0,
+      "vertical": 0,
+      "footer": true,
+      "active": 1
+    }
+  },
+  {
+    "case": "Viewport payment 1366x768",
+    "status": "PASS",
+    "details": {
+      "horizontal": 0,
+      "vertical": 0,
+      "footer": true,
+      "active": 1
+    }
+  },
+  {
+    "case": "Viewport customers 1366x768",
+    "status": "PASS",
+    "details": {
+      "horizontal": 0,
+      "vertical": 0,
+      "footer": true,
+      "active": 1
+    }
+  },
+  {
+    "case": "Viewport orders 1440x900",
+    "status": "PASS",
+    "details": {
+      "horizontal": 0,
+      "vertical": 0,
+      "footer": true,
+      "active": 1
+    }
+  },
+  {
+    "case": "Viewport payment 1440x900",
+    "status": "PASS",
+    "details": {
+      "horizontal": 0,
+      "vertical": 0,
+      "footer": true,
+      "active": 1
+    }
+  },
+  {
+    "case": "Viewport customers 1440x900",
+    "status": "PASS",
+    "details": {
+      "horizontal": 0,
+      "vertical": 0,
+      "footer": true,
+      "active": 1
+    }
+  },
+  {
+    "case": "Viewport orders 1920x1080",
+    "status": "PASS",
+    "details": {
+      "horizontal": 0,
+      "vertical": 0,
+      "footer": true,
+      "active": 1
+    }
+  },
+  {
+    "case": "Viewport payment 1920x1080",
+    "status": "PASS",
+    "details": {
+      "horizontal": 0,
+      "vertical": 0,
+      "footer": true,
+      "active": 1
+    }
+  },
+  {
+    "case": "Viewport customers 1920x1080",
+    "status": "PASS",
+    "details": {
+      "horizontal": 0,
+      "vertical": 0,
+      "footer": true,
+      "active": 1
+    }
+  },
+  {
+    "case": "Browser payment interaction and mixed bank transfer",
+    "status": "PASS",
+    "details": null
+  },
+  {
+    "case": "Browser regression shell and four other routes",
+    "status": "PASS",
+    "details": null
+  },
+  {
+    "case": "Browser uncaught JavaScript errors",
+    "status": "PASS",
+    "details": null
+  },
+  {
+    "case": "Current build mixed checkout with voucher, fee, cash, receipt and one data provider",
+    "status": "PASS",
+    "details": "PawNest\n\nPawNest Phú Nhuận\n\nPHIẾU THANH TOÁN\n\nTT30cd6f7763237d677c · 2026-12-23 18:49:35\n\nGiao dịch demo"
+  },
+  {
+    "case": "Current build customer drawer bounds, race, Escape and keyboard focus",
+    "status": "PASS",
+    "details": {
+      "width": 1176,
+      "panel_top": 64
+    }
+  },
+  {
+    "case": "Current build stock zero and checkout tab scroll restoration",
+    "status": "PASS",
+    "details": {
+      "disabled_sku": "SKU011",
+      "saved_scroll_px": 150
+    }
+  },
+  {
+    "case": "Current build JavaScript syntax and runtime errors",
+    "status": "PASS",
+    "details": [
+      "js/DanhBaVanHanhLeTan.js",
+      "js/ReintegrationReceptionPayment.js",
+      "js/ReintegrationData.js"
+    ]
+  }
+]

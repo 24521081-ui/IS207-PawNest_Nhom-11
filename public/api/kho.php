@@ -18,6 +18,7 @@ try {
         'hao-hut' => ['danh-sach'=>'GET','chi-tiet'=>'GET','tao'=>'POST','cap-nhat'=>'POST','duyet'=>'POST','tu-choi'=>'POST','huy'=>'POST'],
         'xuat-hang' => ['danh-sach'=>'GET','chi-tiet'=>'GET','ban-giao'=>'POST'],
         'pos' => ['bao-gia'=>'POST','hoan-tat'=>'POST','tao-payos'=>'POST','tao-qr-demo'=>'POST'],
+        'thanh-toan-le-tan' => ['danh-muc'=>'GET','phieu-thanh-toan'=>'GET','bao-gia'=>'POST','hoan-tat'=>'POST'],
     ];
     if (!is_string($phanHe) || !is_string($hanhDong) || !isset($cacTuyen[$phanHe][$hanhDong])) throw new LoiXacThuc('Không tìm thấy API.',404);
     $phuongThuc = $cacTuyen[$phanHe][$hanhDong];

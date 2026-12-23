@@ -5,6 +5,7 @@ require_once __DIR__ . '/../Core/XacThuc.php';
 require_once __DIR__ . '/../Models/VanHanhKho.php';
 require_once __DIR__ . '/../Models/DonHang.php';
 require_once __DIR__ . '/../Models/ThanhToanDonHang.php';
+require_once __DIR__ . '/../Models/ThanhToanLeTan.php';
 
 /** Caller sở hữu một transaction ngắn READ COMMITTED; Model/routine không commit. */
 final class DieuPhoiKho
@@ -298,7 +299,7 @@ final class DieuPhoiKho
     {
         foreach ($cacDong as $maSKU => [$soLuong,$gia]) {
             $this->kho->ghi('INSERT INTO CT_PNH (Ma_CT_PNH,Ma_PNH,Ma_SKU,So_Luong,Don_Gia_Nhap) VALUES (?,?,?,?,?)',
-                ['DN' . bin2hex(random_bytes(9)),$ma,$maSKU,$soLuong,$gia]);
+                [capMaDinhDanh($this->pdo,'DN'),$ma,$maSKU,$soLuong,$gia]);
         }
     }
 
@@ -432,6 +433,168 @@ final class DieuPhoiKho
         });
     }
 
+    public function danhMucThanhToanLeTan(): array
+    {
+        $this->vaiTro(['VT02']);
+        $cn = $this->chiNhanh(null,true);
+        $kho = khoBanHangTonKho($cn,$this->pdo);
+        $products = $this->kho->doc("SELECT s.Ma_SKU AS id,p.Ten_SP AS name,s.Ten_Phan_Loai AS variant,s.Gia_Ban AS price,
+            dm.Ten_DM_SP AS category,FLOOR(t.SL_Kha_Dung) AS available
+            FROM Ton_Kho t JOIN Phien_Ban_SP s USING(Ma_SKU) JOIN San_Pham p USING(Ma_SP)
+            JOIN Danh_Muc_San_Pham dm USING(Ma_DM_SP)
+            WHERE t.Ma_Kho=? AND s.Trang_Thai='Hoạt Động' AND p.Trang_Thai='Hoạt Động' AND p.Loai_SP IN ('Bán Hàng','Cả Hai')
+            ORDER BY p.Ten_SP,s.Ten_Phan_Loai,s.Ma_SKU",[$kho['Ma_Kho']]);
+        foreach ($products as &$product) {
+            $product['available'] = max(0,(int)$product['available']);
+            $product['branchCode'] = $cn;
+        }
+        unset($product);
+        $appointments = [];
+        $issues = [];
+        $this->pdo->exec("SET time_zone='+07:00'");
+        $scope = dieuKienNhomLichDichVu('cho-thanh-toan');
+        foreach ($this->kho->doc("SELECT d.Ma_DL FROM Dat_Lich d WHERE d.Ma_CN=? AND $scope ORDER BY d.Ngay_Tao DESC,d.Ma_DL",[$cn]) as $row) {
+            try {
+                $booking = docKhoanThuLichLeTan($this->pdo,$this->nguoiDung,$row['Ma_DL']);
+                if ($booking['eligible']) $appointments[] = $booking;
+                else $issues[] = $row['Ma_DL'] . ' đang chờ đối soát.';
+            } catch (LoiXacThuc $e) {
+                if ($e->getCode() !== 404) $issues[] = $row['Ma_DL'] . ' · ' . $e->getMessage();
+            }
+        }
+        return ['branchCode'=>$cn,'products'=>$products,'appointments'=>$appointments,'issues'=>$issues];
+    }
+
+    public function baoGiaThanhToanLeTan(array $body): array
+    {
+        $this->vaiTro(['VT02']);
+        $this->truong($body,['ma_dl','items','ma_voucher','phuong_thuc']);
+        return $this->giaoDich(function () use ($body): array {
+            $q = $this->tinhThanhToanLeTan($body,false);
+            unset($q['pos']);
+            return $q;
+        });
+    }
+
+    private function tinhThanhToanLeTan(array $body, bool $khoa): array
+    {
+        $pt = $body['phuong_thuc'] ?? null;
+        if (!in_array($pt,['Tiền Mặt','Chuyển Khoản'],true)) throw new LoiXacThuc('Phương thức thanh toán không hợp lệ.',400);
+        if (getenv('PAWNEST_DEMO') === '1' && !moiTruongDemo()) throw new LoiXacThuc('Cấu hình demo không hợp lệ.',503);
+        if (!moiTruongDemo() && $this->kho->doc("SELECT 1 FROM Thanh_Toan WHERE Cong_Thanh_Toan='PAWNEST_DEMO' LIMIT 1")) {
+            throw new LoiXacThuc('Database chứa giao dịch demo, cần tách môi trường bán hàng.',409);
+        }
+        $rows = $body['items'] ?? [];
+        if (!is_array($rows) || !array_is_list($rows)) throw new LoiXacThuc('Danh sách sản phẩm không hợp lệ.',400);
+        $voucher = $body['ma_voucher'] ?? null;
+        if ($voucher !== null && !$rows) throw new LoiXacThuc('Mã voucher áp dụng cho sản phẩm. Giảm giá của lịch lấy từ hóa đơn đã phát hành.',409);
+        $id = isset($body['ma_dl']) ? maTonKho($body['ma_dl']) : null;
+        $booking = $id === null ? null : docKhoanThuLichLeTan($this->pdo,$this->nguoiDung,$id,$khoa);
+        if (!$booking && !$rows) throw new LoiXacThuc('Chọn sản phẩm hoặc lịch hẹn để thanh toán.',400);
+        if ($booking && !$booking['eligible']) throw new LoiXacThuc('Lịch có giao dịch cần đối soát.',409);
+        if ($booking && moiTruongDemo() && !duLieuDemoChoPhep($booking['customerId'])) {
+            throw new LoiXacThuc('Khách hàng chưa được cấp cho môi trường demo.',409);
+        }
+        $pos = $rows ? $this->tinhPOS(['ma_kh'=>$booking['customerId'] ?? null,'ma_voucher'=>$voucher,
+            'phuong_thuc'=>$pt,'items'=>$rows],$khoa,true) : null;
+        $total = (int)str_replace('.','',$pos['Can_Thu'] ?? '0.00') + (int)str_replace('.','',$booking['due'] ?? '0.00');
+        $giam = $pos['Giam_Gia'] ?? '0.00';
+        $gia = $pos['Tien_Hang'] ?? '0.00';
+        $quoteKey = hash('sha256',json_encode([$this->nguoiDung['Ma_CN'],$pt,$pos['quote_key'] ?? null,$booking],JSON_THROW_ON_ERROR));
+        return ['pos'=>$pos,'booking'=>$booking,'tien_hang'=>$gia,'giam_san_pham'=>$giam,
+            'can_thu'=>tienBookingTuDonVi($total),'phuong_thuc'=>$pt,'quote_key'=>$quoteKey];
+    }
+
+    public function hoanTatThanhToanLeTan(array $body): array
+    {
+        $this->vaiTro(['VT02']);
+        $this->truong($body,['ma_dl','items','ma_voucher','phuong_thuc','tien_khach_dua','request_key','quote_key','xac_nhan']);
+        $key = $body['request_key'] ?? null;
+        if (!is_string($key) || !preg_match('/\A[a-zA-Z0-9_-]{16,64}\z/',$key)
+            || !is_string($body['quote_key'] ?? null) || ($body['xac_nhan'] ?? false) !== true) {
+            throw new LoiXacThuc('Thiếu báo giá, mã yêu cầu hoặc xác nhận thanh toán.',400);
+        }
+        ksort($body);
+        $cn = $this->chiNhanh(null,true);
+        $khoaThu = hash('sha256','thanh-toan-le-tan:'.$cn.':'.$key);
+        $finger = hash('sha256',json_encode($body,JSON_THROW_ON_ERROR));
+        $this->pdo->exec("SET time_zone='+07:00'");
+        return $this->giaoDich(function () use ($body,$cn,$khoaThu,$finger): array {
+            $branch = chiTietChiNhanh($cn,$this->pdo,true);
+            if (($branch['Trang_Thai'] ?? null) !== 'Hoạt Động') throw new LoiXacThuc('Chi nhánh không hoạt động.',409);
+            $old = $this->kho->doc("SELECT t.Ghi_Chu FROM Thanh_Toan t
+                LEFT JOIN Don_Hang h ON h.Ma_DH=t.Ma_DH LEFT JOIN Dat_Lich d ON d.Ma_DL=t.Ma_DL
+                WHERE t.Request_Key=? AND COALESCE(h.Ma_CN,d.Ma_CN)=?",[$khoaThu,$cn])[0] ?? null;
+            if ($old) {
+                $meta = json_decode($old['Ghi_Chu'],true,32,JSON_THROW_ON_ERROR);
+                if ($meta['finger'] !== $finger) throw new LoiXacThuc('Mã yêu cầu đã dùng cho dữ liệu khác.',409);
+                return chuanHoaPhieuLeTan($meta['receipt']) + ['co_lap_lai'=>true];
+            }
+            $q = $this->tinhThanhToanLeTan($body,true);
+            if ($q['quote_key'] !== $body['quote_key']) throw new LoiXacThuc('Báo giá đã thay đổi. Kiểm tra lại trước khi xác nhận.',409);
+            $cash = $q['phuong_thuc'] === 'Tiền Mặt';
+            $dua = $cash ? self::soThapPhan($body['tien_khach_dua'] ?? null,2) : null;
+            $thua = $cash ? (int)str_replace('.','',$dua) - (int)str_replace('.','',$q['can_thu']) : null;
+            if ($thua !== null && $thua < 0) throw new LoiXacThuc('Số tiền khách đưa chưa đủ.',400);
+            if (!$cash && isset($body['tien_khach_dua'])) throw new LoiXacThuc('Chuyển khoản không nhận tiền khách đưa.',400);
+
+            $booking = $q['booking'];
+            $order = null;
+            $maHoaDon = null;
+            if ($q['pos']) {
+                $kho = khoBanHangTonKho($cn,$this->pdo);
+                $pos = $q['pos'];
+                if ($cash) {
+                    // Với hóa đơn kết hợp, khoản cấn cho dịch vụ nằm ở chứng từ riêng.
+                    $pos['tien_khach_dua'] = $booking
+                        ? tienBookingTuDonVi((int)str_replace('.','',$dua)-(int)str_replace('.','',$booking['due'])) : $dua;
+                    $pos['Tien_Thua'] = tienBookingTuDonVi($thua);
+                }
+                $order = $this->ghiPOS($pos,$kho,hash('sha256','don:'.$khoaThu),$booking ? null : $khoaThu);
+                $lenh = $this->pdo->prepare('CALL sp_lap_hoa_don_don_hang(?,?)');
+                $maHoaDon = capMaDinhDanh($this->pdo,'HD');
+                $lenh->execute([$maHoaDon,$order['Ma_DH']]);
+                $lenh->closeCursor();
+            }
+            if ($booking) {
+                $this->kho->ghi("INSERT INTO Thanh_Toan(Ma_TT,Ma_DL,Loai_GD,Phuong_Thuc_TT,So_Tien,Cong_Thanh_Toan,
+                    Ma_Tham_Chieu_GD,Ma_NV_Duyet,Trang_Thai,Thoi_Diem_TT,Request_Key)
+                    VALUES(?,?,'Thanh Toán',?,?,?,?,?,'Thành Công',NOW(),?)",
+                    [capMaDinhDanh($this->pdo,'TT'),$booking['id'],$q['phuong_thuc'],$booking['due'],
+                        moiTruongDemo() ? 'PAWNEST_DEMO' : 'QUAY_DICH_VU',$khoaThu,$this->nguoiDung['Ma_NV'],$khoaThu]);
+            }
+            $payment = $this->kho->doc('SELECT Ma_TT, Thoi_Diem_TT, Ghi_Chu FROM Thanh_Toan WHERE Request_Key=?',[$khoaThu])[0];
+            $receipt = chuanHoaPhieuLeTan(['ma_thanh_toan'=>$payment['Ma_TT'],'ma_don'=>$order['Ma_DH'] ?? null,
+                'ma_hoa_don'=>$maHoaDon,
+                'gio_thanh_toan'=>$payment['Thoi_Diem_TT'],'booking'=>$booking,'items'=>$order['items'] ?? [],
+                'giam_san_pham'=>$q['giam_san_pham'],'tien_hang'=>$q['tien_hang'],'can_thu'=>$q['can_thu'],
+                'phuong_thuc'=>$q['phuong_thuc'],'tien_khach_dua'=>$dua,'tien_thua'=>$cash ? tienBookingTuDonVi($thua) : null,
+                'ma_chi_nhanh'=>$cn,'ten_chi_nhanh'=>$branch['Ten_CN'],'demo'=>moiTruongDemo()]);
+            $meta = (json_decode($payment['Ghi_Chu'] ?? '{}',true) ?: []) + ['finger'=>$finger,'receipt'=>$receipt];
+            $this->kho->ghi('UPDATE Thanh_Toan SET Ghi_Chu=? WHERE Ma_TT=?', [json_encode($meta,JSON_THROW_ON_ERROR),$payment['Ma_TT']]);
+            return $receipt + ['co_lap_lai'=>false];
+        });
+    }
+
+    public function docPhieuThanhToanLeTan(string $maThanhToan): array
+    {
+        $this->vaiTro(['VT02']);
+        $cn = $this->chiNhanh(null,true);
+        $row = $this->kho->doc("SELECT t.Ghi_Chu,h.Ma_HD FROM Thanh_Toan t
+            LEFT JOIN Don_Hang d ON d.Ma_DH=t.Ma_DH LEFT JOIN Dat_Lich l ON l.Ma_DL=t.Ma_DL
+            LEFT JOIN Hoa_Don h ON h.Ma_DH=d.Ma_DH AND h.Trang_Thai='Đã Phát Hành'
+            WHERE t.Ma_TT=? AND COALESCE(d.Ma_CN,l.Ma_CN)=?
+              AND t.Loai_GD='Thanh Toán' AND t.Trang_Thai='Thành Công'",[$maThanhToan,$cn])[0] ?? null;
+        $meta = json_decode($row['Ghi_Chu'] ?? '{}',true);
+        $receipt = is_array($meta) ? ($meta['receipt'] ?? null) : null;
+        if (!is_array($receipt) || ($receipt['ma_chi_nhanh'] ?? null) !== $cn
+            || ($receipt['ma_thanh_toan'] ?? null) !== $maThanhToan) {
+            throw new LoiXacThuc('Không tìm thấy phiếu thanh toán trong chi nhánh.',404);
+        }
+        return chuanHoaPhieuLeTan($receipt + ['ma_hoa_don'=>$row['Ma_HD']])
+            + ['qr'=>taoQrDoiSoat($maThanhToan)];
+    }
+
     public function baoGiaPOS(array $duLieu): array
     {
         $this->vaiTro(['VT02','VT05','VT06']);
@@ -439,7 +602,7 @@ final class DieuPhoiKho
         return $this->giaoDich(fn(): array => $this->tinhPOS($duLieu,false));
     }
 
-    private function tinhPOS(array $duLieu, bool $khoa): array
+    private function tinhPOS(array $duLieu, bool $khoa, bool $taiQuay = false): array
     {
         $cn = $this->chiNhanh($duLieu['ma_cn'] ?? null,true);
         $kho = khoBanHangTonKho($cn,$this->pdo);
@@ -453,7 +616,10 @@ final class DieuPhoiKho
         if (!in_array($pt,['Tiền Mặt','Chuyển Khoản'],true)) throw new LoiXacThuc('Phương thức POS không hợp lệ.',400);
         if (getenv('PAWNEST_DEMO') === '1' && !moiTruongDemo()) throw new LoiXacThuc('Cấu hình demo không hợp lệ.',503);
         if (!moiTruongDemo() && $this->kho->doc("SELECT 1 FROM Thanh_Toan WHERE Cong_Thanh_Toan='PAWNEST_DEMO' LIMIT 1")) throw new LoiXacThuc('Database chứa giao dịch demo, cần tách môi trường bán hàng.',409);
-        if (($pt === 'Chuyển Khoản' || moiTruongDemo()) && (!moiTruongDemo() || ($maKH !== null && !duLieuDemoChoPhep($maKH)))) throw new LoiXacThuc('QR chỉ dành cho dữ liệu demo đã cấu hình.',409);
+        if (((!$taiQuay && $pt === 'Chuyển Khoản') || moiTruongDemo())
+            && (!moiTruongDemo() || ($maKH !== null && !duLieuDemoChoPhep($maKH)))) {
+            throw new LoiXacThuc('Dữ liệu demo hoặc phương thức POS chưa được cấp.',409);
+        }
         $rows = $duLieu['items'] ?? null;
         if (!is_array($rows) || !array_is_list($rows) || !$rows || count($rows)>50) throw new LoiXacThuc('Giỏ POS cần 1–50 dòng.',400);
         $gio = [];
@@ -482,7 +648,14 @@ final class DieuPhoiKho
         if ($voucher !== null && $voucher !== '') {
             $voucher=$this->chuoi($voucher,30);
             $lenh=$this->pdo->prepare("CALL sp_kiem_tra_voucher(?,?,'Sản Phẩm','POS',?,0,@giam_pos)");
-            $lenh->execute([$voucher,$maKH,$tien($tong)]); $lenh->closeCursor();
+            try {
+                $lenh->execute([$voucher,$maKH,$tien($tong)]);
+            } catch (PDOException $e) {
+                if ($e->getCode() !== '45000') throw $e;
+                throw new LoiXacThuc('Voucher hết hạn, hết lượt hoặc không đủ điều kiện cho sản phẩm đã chọn.',409);
+            } finally {
+                $lenh->closeCursor();
+            }
             $giam=(string)$this->pdo->query('SELECT @giam_pos')->fetchColumn();
         } else $voucher=null;
         $can=$tong-(int)str_replace('.','',$giam);
@@ -520,7 +693,15 @@ final class DieuPhoiKho
             $q=$this->tinhPOS($duLieu,true);
             if ($q['quote_key']!==$duLieu['quote_key']) throw new LoiXacThuc('Báo giá thay đổi, xác nhận lại.',409);
             if ($q['Phuong_Thuc_TT']==='Tiền Mặt' && $q['tien_khach_dua']===null) throw new LoiXacThuc('Cần số tiền khách đưa.',400);
-            $id='DH'.bin2hex(random_bytes(9));
+            return $this->ghiPOS($q,$kho,$requestKey);
+        });
+    }
+
+    /** Caller đã khóa chi nhánh, SKU và kiểm báo giá trong transaction. */
+    private function ghiPOS(array $q, array $kho, string $requestKey, ?string $khoaThu = null): array
+    {
+            $cn = $q['Ma_CN'];
+            $id=capMaDinhDanh($this->pdo,'DH');
             $this->kho->ghi("INSERT INTO Don_Hang(Ma_DH,Ma_KH,Ma_CN,Ma_NV_Ho_Tro,Ma_Voucher,Kenh_Ban,Phuong_Thuc_TT,Trang_Thai,Tien_Hang,Giam_Tien_Hang,Request_Key) VALUES (?,?,?,?,?,'POS',?,'Chờ Xử Lý',?,?,?)",[$id,$q['Ma_KH'],$cn,$this->nguoiDung['Ma_NV'],$q['Ma_Voucher'],$q['Phuong_Thuc_TT'],$q['Tien_Hang'],$q['Giam_Gia'],$requestKey]);
             $tong = (int)str_replace('.','',$q['Tien_Hang']);
             $giam = (int)str_replace('.','',$q['Giam_Gia']);
@@ -534,10 +715,10 @@ final class DieuPhoiKho
                 $lenh=$this->pdo->prepare("CALL sp_bien_dong_ton(?,?,?,0,'POS_OUT',?,?)");$lenh->execute([$kho['Ma_Kho'],$row['Ma_SKU'],-$row['So_Luong'],$id,$this->nguoiDung['Ma_NV']]);$lenh->closeCursor();
             }
             $meta=json_encode(['demo'=>$q['demo'],'tien_khach_dua'=>$q['tien_khach_dua'],'tien_thua'=>$q['Tien_Thua']],JSON_THROW_ON_ERROR);
-            $this->kho->ghi("INSERT INTO Thanh_Toan(Ma_TT,Ma_DH,Loai_GD,Phuong_Thuc_TT,So_Tien,Cong_Thanh_Toan,Ma_Tham_Chieu_GD,Ma_NV_Duyet,Trang_Thai,Thoi_Diem_TT,Request_Key,Ghi_Chu) VALUES (?,?,'Thanh Toán',?,?,?,?,?,'Thành Công',NOW(),?,?)",['TT'.bin2hex(random_bytes(9)),$id,$q['Phuong_Thuc_TT'],$q['Can_Thu'],$q['demo']?'PAWNEST_DEMO':'POS_CASH',$id,$this->nguoiDung['Ma_NV'],hash('sha256','pos-thu:'.$id),$meta]);
+            $cong = $q['demo'] ? 'PAWNEST_DEMO' : ($q['Phuong_Thuc_TT'] === 'Chuyển Khoản' ? 'POS_TRANSFER' : 'POS_CASH');
+            $this->kho->ghi("INSERT INTO Thanh_Toan(Ma_TT,Ma_DH,Loai_GD,Phuong_Thuc_TT,So_Tien,Cong_Thanh_Toan,Ma_Tham_Chieu_GD,Ma_NV_Duyet,Trang_Thai,Thoi_Diem_TT,Request_Key,Ghi_Chu) VALUES (?,?,'Thanh Toán',?,?,?,?,?,'Thành Công',NOW(),?,?)",[capMaDinhDanh($this->pdo,'TT'),$id,$q['Phuong_Thuc_TT'],$q['Can_Thu'],$cong,$id,$this->nguoiDung['Ma_NV'],$khoaThu ?? hash('sha256','pos-thu:'.$id),$meta]);
             ghiHoanThanhGiaoHang($this->pdo,$id);
             foreach ($q['items'] as &$row) unset($row['Gia_Von']); unset($row);
             return ['Ma_DH'=>$id,'Trang_Thai'=>'Hoàn Thành','co_lap_lai'=>false,'Tong_Tien'=>$q['Can_Thu']]+$q;
-        });
     }
 }

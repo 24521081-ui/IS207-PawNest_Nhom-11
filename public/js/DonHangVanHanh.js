@@ -75,7 +75,9 @@ async function ganThaoTacDon(actions, feedback, don, refresh) {
             }
         });
     }
-    await hienNutPhieuBanHang(actions, don.Ma_DH, 'staff-button staff-button-primary');
+    if (source.role !== 'VT02') {
+        await hienNutPhieuBanHang(actions, don.Ma_DH, 'staff-button staff-button-primary');
+    }
 }
 
 async function hienDonVanHanh() {

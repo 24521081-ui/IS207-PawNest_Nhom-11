@@ -2,6 +2,7 @@
 // Adapter for BE/minhforFE service-lifecycle contract. Uses P.api and the real session.
 window.ReceptionLive = (() => {
     const zone='Asia/Ho_Chi_Minh';
+    const clock=new Intl.DateTimeFormat('en-GB',{timeZone:zone,hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
     const day=value=>new Intl.DateTimeFormat('sv-SE',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(value));
     function instant(value){
         if(!value)return null;
@@ -15,138 +16,190 @@ window.ReceptionLive = (() => {
     const cancelled=row=>['Đã Hủy','Từ Chối'].includes(row.Trang_Thai);
     const bool=value=>value===true||value===1||value==='1';
     const pet=(row,profiles=[])=>{const profile=profiles.find(p=>p.Ma_TC===row.Ma_TC);return {id:row.Ma_TC,name:row.Ten_TC,species:row.Loai,breed:profile?.Giong};};
-    function calendarModel(branch,rows,details){
+    async function readService(action, query = {}) {
+        return (await P.api(source.reception.serviceApi+'?'+new URLSearchParams({action,...query}))).data;
+    }
+    async function loadDetail(id) {
+        const detail = await readService('chi-tiet', {id});
+        if (detail?.Dat_Lich?.Ma_DL !== id || detail.Dat_Lich.Ma_CN !== source.reception.branchCode) {
+            throw Error('Chi tiết lịch đặt không đúng phạm vi.');
+        }
+        return detail;
+    }
+    async function writeAction(action,id,fields = {}) {
+        const messages={'check-in':'Đã tiếp nhận.','xac-nhan-lich':'Đã xác nhận lịch.','ban-giao':'Đã bàn giao.'};
+        if (!Object.hasOwn(messages,action)) throw Error('Thao tác không được hỗ trợ.');
+        await P.api(source.reception.serviceApi+'?'+new URLSearchParams({action}),{method:'POST',body:{ma_dl:id,...fields}});
+        return messages[action];
+    }
+    const groomingOptions=(id,day)=>readService('khung-gio-doi-grooming',{ma_dl:id,ngay:day});
+    async function rescheduleGrooming(id,slot,requestId,currentTime) {
+        return (await P.api(source.reception.serviceApi+'?action=doi-gio-grooming',
+            {method:'POST',body:{ma_dl:id,bat_dau:slot,ma_yeu_cau:requestId,gio_hen_hien_tai:currentTime}})).data;
+    }
+    function detailBooking(detail, fallback) {
+        const {Dat_Lich: header} = detail;
+        const services=detail.Chi_Tiet.filter(line=>line.Trang_Thai!=='Đã Hủy');
+        const rooms=detail.Phong.filter(line=>line.Trang_Thai!=='Đã Hủy');
+        const petIds=new Set([...services.map(line=>line.Ma_TC),...rooms.flatMap(room=>room.Thu_Cung.map(pet=>pet.Ma_TC))]);
+        const row = {
+            ...header,
+            Gio_Giao: detail.Gio_Giao,
+            Gio_Tiep_Nhan_Thuc_Te: detail.Tiep_Nhan?.Thoi_Diem,
+            Gio_Ban_Giao_Thuc_Te: detail.Ban_Giao?.Thoi_Diem,
+            Gio_Nhan: detail.Gio_Nhan,
+            Su_Kien_Le_Tan: detail.Su_Kien_Le_Tan,
+            Khach_Hang: detail.Khach_Hang ?? fallback?.Khach_Hang,
+            Thu_Cung: (detail.Ho_So_Thu_Cung ?? fallback?.Thu_Cung ?? []).filter(pet=>petIds.has(pet.Ma_TC)),
+            Hinh_Thuc: rooms.length ? (services.length ? 'ket-hop' : 'luu-tru') : 'spa',
+            Da_Xong: [...services,...rooms].every(line=>['Hoàn Thành','Đã Hủy'].includes(line.Trang_Thai)),
+            Dang_Grooming: services.some(line=>line.Trang_Thai==='Đang Thực Hiện'),
+            Dang_Luu_Tru: rooms.some(line=>line.Trang_Thai==='Đang Lưu Trú'),
+            Hoa_Don: detail.Hoa_Don,
+            Chi_Phi: detail.Chi_Phi,
+            Da_Coc: (detail.Thanh_Toan ?? []).filter(payment=>payment.Loai_GD==='Đặt Cọc' && payment.Trang_Thai==='Thành Công')
+                .reduce((total,payment)=>total+Number(payment.So_Tien),0),
+            Trang_Thai_Giu: detail.Trang_Thai_Giu,
+            Han_Grooming: services.filter(line=>['Đã Giữ Chỗ','Đang Thực Hiện'].includes(line.Trang_Thai)).map(line=>line.Ket_Thuc_Du_Kien).filter(Boolean).sort()[0],
+            Han_Tra_Phong: rooms.filter(line=>line.Trang_Thai==='Đang Lưu Trú'&&!line.Tra_Phong_Thuc_Te).map(line=>line.Tra_Phong_Du_Kien).filter(Boolean).sort()[0],
+        };
+        const booking = calendarModel(header.Ma_CN,[row],new Map([[header.Ma_DL,detail]]),true).bookings[0];
+        return booking;
+    }
+    function calendarModel(branch,rows,details,allowUnscheduled=false){
         const bookings=[];let unscheduled=0;
         for(const row of rows){
-            const receiveAt=instant(row.Gio_Giao),handoverAt=instant(row.Gio_Nhan);
-            if(!receiveAt||!handoverAt){unscheduled++;continue;}
+            const appointments=(row.Su_Kien_Le_Tan||[]).map(event=>({
+                id:event.Ma_Su_Kien,type:event.Loai,at:instant(event.Du_Kien),actualAt:instant(event.Thuc_Te),
+            }));
+            const receiveAt=appointments.find(event=>event.type==='receive')?.at;
+            const handoverAt=appointments.find(event=>event.type==='handover')?.at;
+            if(cancelled(row)&&!allowUnscheduled)continue;
+            if(!receiveAt||!handoverAt){unscheduled++;if(!allowUnscheduled)continue;}
             const detail=details.get(row.Ma_DL),profiles=detail?.Ho_So_Thu_Cung || [];
             bookings.push({id:row.Ma_DL,branch:row.Ma_CN,kind:kind(row),status:cancelled(row)?'cancelled':row.Trang_Thai,statusLabel:row.Trang_Thai,
-                customer:{name:row.Khach_Hang?.Ho_Ten,phone:row.Khach_Hang?.SDT},receiveAt,handoverAt,
+                customer:{name:row.Khach_Hang?.Ho_Ten,phone:row.Khach_Hang?.SDT},receiveAt,handoverAt,appointments,
+                groomingDue:instant(row.Han_Grooming),roomDue:instant(row.Han_Tra_Phong),
                 received:received(row),handedOver:row.Trang_Thai==='Hoàn Thành',deposit:row.Da_Coc,
+                rescheduleFees:detail?.Phi_Doi_Gio_Grooming,
+                receivedAt:appointments.find(event=>event.type==='receive')?.actualAt,handedOverAt:appointments.find(event=>event.type==='handover')?.actualAt,
+                unread:!received(row)&&!cancelled(row),
+                groomingAt:instant((detail?.Chi_Tiet || []).filter(line=>line.Trang_Thai==='Đã Giữ Chỗ')
+                    .map(line=>line.Bat_Dau_Du_Kien).filter(Boolean).sort()[0]),
                 readyForHandover:window.DesktopApp?.readyForHandover(row),
                 active:bool(row.Dang_Grooming)||bool(row.Dang_Luu_Tru),
                 servingGroups:detail&&window.DesktopApp?DesktopApp.servingPets([detail]).map(p=>p.group):[],
-                canConfirm:row.Trang_Thai==='Chờ Duyệt'&&row.Trang_Thai_Giu==='DA_DAT_COC',canCheckIn:row.Trang_Thai==='Đã Xác Nhận',
-                serviceUrl:P.url('le-tan-chi-tiet-lich-dat',{id:row.Ma_DL}),
+                canConfirm:row.Trang_Thai==='Chờ Duyệt'&&row.Trang_Thai_Giu==='DA_DAT_COC',canCheckIn:row.Trang_Thai==='Đã Xác Nhận'&&!row.Gio_Tiep_Nhan_Thuc_Te,
                 pets:(row.Thu_Cung || []).map(p=>{
-                    const grooming=detail?.Chi_Tiet?.filter(s=>s.Ma_TC===p.Ma_TC) || [];
-                    const rooms=detail?.Phong?.filter(r=>r.Thu_Cung?.some(x=>x.Ma_TC===p.Ma_TC)) || [];
+                    const grooming=detail?.Chi_Tiet?.filter(s=>s.Ma_TC===p.Ma_TC&&s.Trang_Thai!=='Đã Hủy') || [];
+                    const rooms=detail?.Phong?.filter(r=>r.Trang_Thai!=='Đã Hủy'&&r.Thu_Cung?.some(x=>x.Ma_TC===p.Ma_TC)) || [];
                     const staff=[...(detail?.Phan_Cong || []).filter(pc=>grooming.some(s=>s.Ma_CT_DV===pc.Ma_CT_DV)),...(detail?.Phan_Cong_Luu_Tru || []).filter(pc=>rooms.some(r=>r.Ma_CT_DP===pc.Ma_CT_DP))];
-                    return {...pet(p,profiles),service:detail?[...grooming.map(s=>s.Ten_DV),...rooms.map(r=>r.Ten_Loai_Phong)].join(' · '):kind(row),room:rooms.map(r=>r.Ten_Phong).join(', '),employeeName:detail?[...new Set(staff.map(s=>s.Ho_Ten).filter(Boolean))].join(', '):'Đang tải phân công…',completed:detail?[...grooming,...rooms].every(s=>s.Trang_Thai==='Hoàn Thành'):bool(row.Da_Xong)};
+                    const starts=grooming.map(line=>instant(line.Bat_Dau_Du_Kien)).filter(Boolean).sort();
+                    const ends=grooming.map(line=>instant(line.Ket_Thuc_Du_Kien)).filter(Boolean).sort();
+                    const time=starts.length && ends.length ? clock.format(new Date(starts[0]))+'–'+clock.format(new Date(ends.at(-1))) : '';
+                    return {...pet(p,profiles),time,service:detail?[...grooming.map(s=>s.Ten_DV),...rooms.map(r=>r.Ten_Loai_Phong)].join(' · '):kind(row),room:rooms.map(r=>r.Ten_Phong).join(', '),employeeName:detail?[...new Set(staff.map(s=>s.Ho_Ten).filter(Boolean))].join(', '):'Đang tải phân công…',completed:detail?[...grooming,...rooms].every(s=>s.Trang_Thai==='Hoàn Thành'):bool(row.Da_Xong)};
                 })});
         }
         return {branch,bookings,unscheduled};
     }
-    function roomModel(branch,catalog,physical,rows,details,failures){
-        const types=[...new Map(catalog.map(r=>[r.Ma_Loai_Phong,{id:r.Ma_Loai_Phong,name:r.Ten_Loai_Phong}])).values()];
+    function roomModel(branch,physical,details,failures){
+        const types=[...new Map(physical.map(r=>[r.Ma_Loai_Phong,{id:r.Ma_Loai_Phong,name:r.Ten_Loai_Phong}])).values()];
         const now=Date.now();
-        const rooms=catalog.map(r=>{
-            const schedule=physical.find(p=>p.Ma_Phong===r.Ma_Phong)?.Lich || [],current=[],next=[],history=[];
-            let historyReady=true;
-            for(const visit of schedule){
-                const header=rows.find(b=>b.Ma_DL===visit.Ma_DL);
-                if(!header||cancelled(header))continue;
+        const rooms=physical.map(r=>{
+            const current=[],next=[],history=[];
+            let historyReady=true,historyError=false,diaryError=false;
+            for(const visit of r.Lich||[]){
                 const detail=details.get(visit.Ma_DL);
-                if(!detail){
-                    if(visit.Tra_Phong_Thuc_Te)historyReady=false;
-                    const b={id:visit.Ma_DL,branch,expectedStart:instant(visit.Nhan_Phong_Du_Kien),expectedEnd:instant(visit.Tra_Phong_Du_Kien),actualStart:instant(visit.Nhan_Phong_Thuc_Te),endedAt:instant(visit.Tra_Phong_Thuc_Te),service:kind(header),status:header.Trang_Thai};
-                    if(visit.Trang_Thai==='Đang Lưu Trú'||visit.Nhan_Phong_Thuc_Te&&!visit.Tra_Phong_Thuc_Te)current.push(b);
-                    else if(visit.Trang_Thai==='Đã Giữ Chỗ'&&Date.parse(b.expectedEnd)>now)next.push(b);
-                    continue;
+                const stay=detail?.Phong.find(line=>line.Ma_CT_DP===visit.Ma_CT_DP);
+                const actualStart=instant(visit.Nhan_Phong_Thuc_Te), endedAt=instant(visit.Tra_Phong_Thuc_Te);
+                const b={id:visit.Ma_DL,stayId:visit.Ma_CT_DP,branch,actualStart,endedAt,
+                    expectedStart:instant(visit.Nhan_Phong_Du_Kien),expectedEnd:instant(visit.Tra_Phong_Du_Kien),
+                    customer:{name:detail?.Khach_Hang?.Ho_Ten,phone:detail?.Khach_Hang?.SDT},
+                    pets:(stay?.Thu_Cung||[]).map(item=>pet(item,detail.Ho_So_Thu_Cung)),
+                    staff:(detail?.Phan_Cong_Luu_Tru||[]).filter(pc=>pc.Ma_CT_DP===visit.Ma_CT_DP).map(pc=>pc.Ho_Ten),
+                    diary:(detail?.Nhat_Ky||[]).filter(j=>j.Ma_CT_DP===visit.Ma_CT_DP).map(j=>({
+                        stayId:j.Ma_CT_DP,petId:j.Ma_TC,at:instant(j.Thoi_Diem),content:j.Loai_Hoat_Dong,note:j.Noi_Dung,staff:j.Ho_Ten_Nhan_Vien,
+                    }))};
+                if(visit.Trang_Thai==='Đang Lưu Trú'&&actualStart&&!endedAt) {
+                    b.loading=!stay&&!failures.has(visit.Ma_DL);
+                    diaryError ||= failures.has(visit.Ma_DL);
+                    current.push(b);
                 }
-                for(const stay of detail.Phong || []){
-                    if(stay.Ma_Phong!==r.Ma_Phong||stay.Trang_Thai==='Đã Hủy')continue;
-                    const b={id:visit.Ma_DL,stayId:stay.Ma_CT_DP,branch,customer:{name:header.Khach_Hang?.Ho_Ten,phone:header.Khach_Hang?.SDT},
-                        pets:(stay.Thu_Cung || []).map(p=>pet(p,detail.Ho_So_Thu_Cung)),service:kind(header),status:header.Trang_Thai,
-                        expectedStart:instant(stay.Nhan_Phong_Du_Kien),expectedEnd:instant(stay.Tra_Phong_Du_Kien),actualStart:instant(stay.Nhan_Phong_Thuc_Te),endedAt:instant(stay.Tra_Phong_Thuc_Te),
-                        staff:(detail.Phan_Cong_Luu_Tru || []).filter(pc=>pc.Ma_CT_DP===stay.Ma_CT_DP).map(pc=>pc.Ho_Ten+(bool(pc.Can_Phan_Cong_Lai)?' · Cần phân công lại':'')),
-                        diary:(detail.Nhat_Ky || []).filter(j=>j.Ma_CT_DP===stay.Ma_CT_DP).map(j=>({stayId:j.Ma_CT_DP,petId:j.Ma_TC,at:instant(j.Thoi_Diem),content:j.Loai_Hoat_Dong,note:j.Noi_Dung}))};
-                    if(stay.Trang_Thai==='Đang Lưu Trú'||stay.Nhan_Phong_Thuc_Te&&!stay.Tra_Phong_Thuc_Te)current.push(b);
-                    else if(stay.Trang_Thai==='Đã Giữ Chỗ'&&Date.parse(b.expectedEnd)>now)next.push(b);
-                    else if(stay.Nhan_Phong_Thuc_Te&&stay.Tra_Phong_Thuc_Te)for(const p of b.pets)history.push({stayId:b.stayId,pet:p,actualStart:b.actualStart,actualEnd:b.endedAt});
+                else if(visit.Trang_Thai==='Đã Giữ Chỗ'&&Date.parse(b.expectedStart)>=now) next.push(b);
+                else if(visit.Trang_Thai==='Hoàn Thành'&&actualStart&&endedAt) {
+                    if(!stay) historyReady=false;
+                    else history.push({...b,actualEnd:endedAt,status:visit.Trang_Thai});
+                    historyError ||= failures.has(visit.Ma_DL);
                 }
             }
-            // The aggregate can contain multiple room-detail rows of one parent booking.
-            const unique=list=>[...new Map(list.map(b=>[b.stayId || b.id,b])).values()];
-            const ordered=unique(next).sort((a,b)=>Date.parse(a.expectedStart)-Date.parse(b.expectedStart));
-            const earliest=ordered.length?ordered.filter(b=>b.expectedStart===ordered[0].expectedStart):[];
+            next.sort((a,b)=>Date.parse(a.expectedStart)-Date.parse(b.expectedStart));
             const state=current.length?'occupied':r.Trang_Thai==='Đang Vệ Sinh'?'cleaning':r.Trang_Thai==='Sẵn Sàng'?'ready':'unknown';
-            const failed=schedule.some(v=>failures.has(v.Ma_DL));
-            const result={id:r.Ma_Phong,name:r.Ten_Phong,typeId:r.Ma_Loai_Phong,branch,state,current:unique(current),next:earliest,
-                history:historyReady?[...new Map(history.map(h=>[`${h.stayId}:${h.pet.id}:${h.actualStart}:${h.actualEnd}`,h])).values()]:undefined,
-                errors:failed?['diary','booking','history']:[]};
-            if(state==='unknown')result.stateLabel=r.Trang_Thai;
-            return result;
+            const cleaning=r.Ve_Sinh && {staff:r.Ve_Sinh.Ho_Ten?[r.Ve_Sinh.Ho_Ten]:[],planned:instant(r.Ve_Sinh.Bat_Dau_Du_Kien)};
+            return {id:r.Ma_Phong,name:r.Ten_Phong,typeId:r.Ma_Loai_Phong,branch,state,current,next,cleaning,
+                stateLabel:state==='unknown'?r.Trang_Thai:null,history:historyReady?history:undefined,
+                errors:[...(historyError?['history']:[]),...(diaryError?['diary']:[])]};
         });
         return {branch,types,rooms};
     }
-    function assignmentModel(branch,summary,details){
-        const employees=(summary.Nhan_Su || []).map(e=>({id:e.Ma_NV,name:e.Ho_Ten,branch,role:'VT03',active:true,shifts:{}}));
-        const tasks=[];
-        for(const detail of details.values()){
-            const h=detail.Dat_Lich;if(h.Ma_CN!==branch||cancelled(h))continue;
-            for(const [key,links,idKey,startKey,endKey,type] of [
-                ['Chi_Tiet','Phan_Cong','Ma_CT_DV','Bat_Dau_Du_Kien','Ket_Thuc_Du_Kien','grooming'],
-                ['Phong','Phan_Cong_Luu_Tru','Ma_CT_DP','Nhan_Phong_Du_Kien','Tra_Phong_Du_Kien','stay']]){
-                for(const line of detail[key] || []){
-                    const assigned=detail[links]?.find(pc=>pc[idKey]===line[idKey]);if(!assigned||line.Trang_Thai==='Đã Hủy')continue;
-                    const start=instant(line[startKey]),end=instant(line[endKey]);if(!start||!end)continue;
-                    // Preserve each actual service interval, with a row for each day it intersects.
-                    const first=day(start),last=day(end);
-                    for(let date=first;date<=last;date=day(new Date(Date.parse(date+'T12:00:00+07:00')+86400000))){
-                        const status=line.Trang_Thai==='Hoàn Thành'?'completed':['Đang Thực Hiện','Đang Lưu Trú'].includes(line.Trang_Thai)?'running':'assigned';
-                        const clock=v=>new Intl.DateTimeFormat('en-GB',{timeZone:zone,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(v));
-                        tasks.push({id:line[idKey]+':'+date,bookingId:h.Ma_DL,employee:assigned.Ma_NV_Thuc_Hien,branch,date,kind:type,skill:type,
-                            start:date===first?clock(start):'00:00',end:date===last?clock(end):'23:59',status,
-                            title:type==='grooming'?line.Ten_TC:(line.Thu_Cung || []).map(p=>p.Ten_TC).join(', '),service:line.Ten_DV || line.Ten_Phong});
-                    }
-                }
-            }
-        }
-        return {branch,employees,tasks,shiftSourceAvailable:false,cleaningSourceAvailable:false};
-    }
+
     async function start(){
         if(typeof source==='undefined'||source.role!=='VT02'||!source.reception?.serviceApi)return;
-        const calendar=document.getElementById('reception-calendar'),rooms=document.getElementById('reception-rooms'),assignment=document.getElementById('reception-assignment');
-        if(!calendar&&!rooms&&!assignment)return;
-        const branch=source.reception.branchCode,endpoint=source.reception.serviceApi;
+        const calendar=document.getElementById('reception-calendar'),rooms=document.getElementById('reception-rooms');
+        if(!calendar&&!rooms)return;
+        if(rooms&&source.admin?.preview)return;
+        const branch=source.reception.branchCode;
         const serving=calendar&&new URLSearchParams(location.search).get('serving')==='1';
-        let rows=[],catalog=[],physical=[],summary={},details=new Map(),pending=new Map(),failures=new Set(),epoch=0,inFlight=null,selectedRoom=null,selectedBooking=null;
-        const host=calendar || rooms || assignment,status=document.createElement('div');
+        let rows=[],physical=[],details=new Map(),pending=new Map(),failures=new Set(),epoch=0,inFlight=null,selectedRoom=null,selectedBooking=null;
+        const host=calendar || rooms,status=document.createElement('div');
         status.className='reception-live-status';status.setAttribute('role','status');host.before(status);
-        const read=async(action,query={})=>(await P.api(endpoint+'?'+new URLSearchParams({action,...query}))).data;
+        const read=readService;
         const scope=list=>{if(list.some(r=>r.Ma_CN!==branch))throw Error('Dữ liệu nằm ngoài chi nhánh đăng nhập.');return list;};
         const ensureDetail=(id,version=epoch)=>{
             if(details.has(id))return Promise.resolve(details.get(id));
             if(pending.has(id))return pending.get(id);
-            const promise=read('chi-tiet',{id}).then(result=>{
+            const promise=loadDetail(id).then(result=>{
                 if(version!==epoch)return null;
-                if(result.Dat_Lich?.Ma_DL!==id||result.Dat_Lich?.Ma_CN!==branch)throw Error('Chi tiết lịch đặt không đúng phạm vi.');
                 details.set(id,result);failures.delete(id);return result;
             }).catch(error=>{if(version===epoch)failures.add(id);throw error;}).finally(()=>{if(version===epoch)pending.delete(id);});
             pending.set(id,promise);return promise;
         };
-        const selectBooking=async id=>{selectedBooking=id;await ensureDetail(id);render();};
+        const selectBooking=async id=>{
+            selectedBooking=id;
+            const detail=await loadDetail(id);
+            details.set(id,detail);
+            return detailBooking(detail, rows.find(row=>row.Ma_DL===id));
+        };
         const selectRoom=async id=>{
-            selectedRoom=id;const ids=[...new Set((physical.find(r=>r.Ma_Phong===id)?.Lich || []).map(v=>v.Ma_DL))];
-            await Promise.allSettled(ids.map(id=>ensureDetail(id)));render();
+            selectedRoom=id;
+            const visits=physical.find(r=>r.Ma_Phong===id)?.Lich||[];
+            const ids=[...new Set(visits.filter(visit=>visit.Trang_Thai==='Đang Lưu Trú'
+                || visit.Trang_Thai==='Hoàn Thành'&&visit.Tra_Phong_Thuc_Te).map(visit=>visit.Ma_DL))];
+            for(let i=0;i<ids.length&&selectedRoom===id;i+=4)await Promise.allSettled(ids.slice(i,i+4).map(bookingId=>ensureDetail(bookingId)));
+            if(selectedRoom===id)render();
         };
-        const action=async(name,id)=>{
-            if(!['check-in','xac-nhan-lich'].includes(name))throw Error('Thao tác không được hỗ trợ.');
-            await P.api(endpoint+'?'+new URLSearchParams({action:name}),{method:'POST',body:{ma_dl:id}});
-            notify(name==='check-in'?'Đã tiếp nhận theo kết quả backend.':'Đã xác nhận lịch.');
+        const action=async(name,id,fields)=>{
+            const message=await writeAction(name,id,fields);
             if(inFlight)await inFlight;await refresh();
+            return message;
         };
-        const calendarView=calendar?ReceptionCalendar.mount(calendar,{loadState:'loading',onAction:action,onSelectBooking:selectBooking}):null;
-        const roomView=rooms?ReceptionRoomMonitor.mount(rooms,{loadState:'loading',onSelectRoom:selectRoom}):null;
-        const assignmentView=assignment?ReceptionAssignment.mount(assignment):null;
+        const calendarView=calendar?ReceptionCalendar.mount(calendar,{
+            loadState:'loading',onAction:action,onSelectBooking:selectBooking,
+            onOptions:groomingOptions,
+            onReschedule:async (id,slot,requestId,currentTime)=>{
+                const saved=await rescheduleGrooming(id,slot,requestId,currentTime);
+                if(inFlight)await inFlight;
+                await refresh();
+                return {message:'Đã đổi giờ Grooming.',booking:detailBooking(details.get(id)??saved,rows.find(row=>row.Ma_DL===id))};
+            },
+        }):null;
+        const roomView=rooms?ReceptionRoomMonitor.mount(rooms,{loadState:'loading',onSelectRoom:selectRoom,
+            bookingOptions:{onSelectBooking:selectBooking,onAction:action},
+        }):null;
         function render(){
             const calendarData=calendarModel(branch,rows,details);
             calendarView?.update(calendarData);
-            const roomData=roomModel(branch,catalog,physical,rows,details,failures);
+            const roomData=roomModel(branch,physical,details,failures);
             roomView?.update(roomData);
-            assignmentView?.update(assignmentModel(branch,summary,details));
             status.hidden=calendarData.unscheduled===0&&!failures.size;
             status.textContent=calendarData.unscheduled?`${calendarData.unscheduled} lịch chưa đủ thời gian để hiển thị trên Calendar.`:failures.size?'Một số chi tiết chưa tải được. Vui lòng thử lại.':'';
         }
@@ -157,7 +210,7 @@ window.ReceptionLive = (() => {
                 if(!Array.isArray(result.items)||!Number.isInteger(result.pagination?.total_pages)||result.pagination.total_pages>100000)throw Error('Phản hồi phân trang lịch hẹn không hợp lệ.');
                 all.push(...scope(result.items));pages=result.pagination.total_pages;page++;
             }while(page<=pages);
-            return [...new Map(all.map(r=>[r.Ma_DL,r])).values()];
+            return all;
         }
         function refresh(){
             if(inFlight)return inFlight;
@@ -165,13 +218,11 @@ window.ReceptionLive = (() => {
             inFlight=(async()=>{
                 try{
                     // Calendar depends on bookings, not the room catalogue or dashboard endpoints.
-                    const values=calendar
-                        ? [await list(),[],[],{}]
-                        : await Promise.all([list(),P.api('api/phong.php?action=danh-sach').then(r=>r.data),read('phong'),assignment?DesktopApp.readSummary(version>1):{}]);
+                    const values=calendar ? [await list(),[]] : [[],await read('phong')];
                     if(version!==epoch)return;
-                    [rows,catalog,physical,summary]=values;scope(catalog);scope(physical);
+                    [rows,physical]=values;scope(physical);
                     const needed=new Set();
-                    if(assignment||serving)rows.forEach(r=>needed.add(r.Ma_DL));
+                    if(serving)rows.forEach(r=>needed.add(r.Ma_DL));
                     for(const r of physical)for(const v of r.Lich || [])if(v.Trang_Thai==='Đang Lưu Trú'||v.Nhan_Phong_Thuc_Te&&!v.Tra_Phong_Thuc_Te||r.Ma_Phong===selectedRoom)needed.add(v.Ma_DL);
                     if(selectedBooking)needed.add(selectedBooking);
                     // Bounded concurrency; details are shared across every room of the same booking.
@@ -180,7 +231,7 @@ window.ReceptionLive = (() => {
                     render();
                 }catch(error){
                     calendarView?.update(null,{state:'error',error:error.message});roomView?.update(null,{state:'error'});
-                    assignmentView?.update(null);
+                    if(calendar)return;
                     status.hidden=false;status.replaceChildren(document.createTextNode(error.message+' '));
                     const retry=document.createElement('button');retry.type='button';retry.textContent='Thử lại';retry.onclick=()=>refresh();status.append(retry);
                     if(error.status===401){const link=document.createElement('a');link.textContent='Đăng nhập';link.href=P.url('dang-nhap',{next:source.page});status.append(link);}
@@ -197,5 +248,5 @@ window.ReceptionLive = (() => {
         window.addEventListener('pageshow',event=>{if(event.persisted){refresh();timer=polling();}});
     }
     document.addEventListener('DOMContentLoaded',()=>setTimeout(start,0),{once:true});
-    return {instant,calendarModel,roomModel,assignmentModel};
+    return {instant,calendarModel,roomModel,loadDetail,detailBooking,writeAction,groomingOptions,rescheduleGrooming};
 })();

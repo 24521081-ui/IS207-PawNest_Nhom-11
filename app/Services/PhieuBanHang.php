@@ -35,7 +35,7 @@ function duLieuPhieuBanHang(PDO $pdo, array $don, bool $chiDieuKien = false): ar
     try {
         if ($don['Kenh_Ban']==='POS') {
             $thuPOS=array_values(array_filter($giaoDichGoc,static fn($t)=>$t['Loai_GD']==='Thanh Toán' && $t['Trang_Thai']==='Thành Công'));
-            if (count($thuPOS)!==1 || count($giaoDichGoc)!==1 || $thuPOS[0]['So_Tien']!==$don['Tong_Tien'] || $thuPOS[0]['Phuong_Thuc_TT']!==$don['Phuong_Thuc_TT'] || !in_array($thuPOS[0]['Cong_Thanh_Toan'],['POS_CASH','PAWNEST_DEMO'],true)) return $tuChoi('POS thiếu chứng từ thanh toán hợp lệ.');
+            if (count($thuPOS)!==1 || count($giaoDichGoc)!==1 || $thuPOS[0]['So_Tien']!==$don['Tong_Tien'] || $thuPOS[0]['Phuong_Thuc_TT']!==$don['Phuong_Thuc_TT'] || !in_array($thuPOS[0]['Cong_Thanh_Toan'],['POS_CASH','POS_TRANSFER','PAWNEST_DEMO'],true)) return $tuChoi('POS thiếu chứng từ thanh toán hợp lệ.');
             if ($thuPOS[0]['Cong_Thanh_Toan']==='PAWNEST_DEMO' && (!moiTruongDemo() || ($don['Ma_KH']!==null && !duLieuDemoChoPhep($don['Ma_KH'])))) return $tuChoi('POS demo ngoài môi trường demo.');
             $taiChinh=['du_dieu_kien'=>true,'thong_bao'=>'Đơn POS đã thu và thực xuất.','tien_thua'=>'0.00'];
         } else $taiChinh = danhGiaTaiChinhDon($don, $giaoDichGoc, true);
@@ -69,7 +69,8 @@ function duLieuPhieuBanHang(PDO $pdo, array $don, bool $chiDieuKien = false): ar
         'items'=>docDongPhieuBanHang($pdo, $don['Ma_DH']),
         'thanh_toan'=>['Ma_TT'=>$thu['Ma_TT'],'Phuong_Thuc_TT'=>$thu['Phuong_Thuc_TT'],
             'Trang_Thai'=>$thu['Trang_Thai'],'Thoi_Diem_TT'=>$thu['Thoi_Diem_TT'],
-            'tien_thanh_toan_goc'=>$thu['So_Tien'],'tien_thuc_nhan'=>isset($doiSoat['da_nhan']) ? $doiSoat['da_nhan'] . '.00' : $thu['So_Tien'],
+            'tien_thanh_toan_goc'=>$thu['So_Tien'],'tien_thuc_nhan'=>$doiSoat['tien_khach_dua']
+                ?? (isset($doiSoat['da_nhan']) ? $doiSoat['da_nhan'] . '.00' : $thu['So_Tien']),
             'tien_thua'=>$doiSoat['tien_thua'] ?? $taiChinh['tien_thua'],'da_hoan'=>$tongHoan['Da_Hoan'],'cho_hoan'=>$tongHoan['Cho_Hoan']],
         'tra_hang'=>cacYeuCauCuaDon($pdo, $don['Ma_DH']),'hoan_tien'=>$hoanTien,
         'ghi_chu'=>['Phiếu nội bộ, không phải hóa đơn điện tử. Tổng bán gốc giữ nguyên; hoàn trả trình bày riêng.',

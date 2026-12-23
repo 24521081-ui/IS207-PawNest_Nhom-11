@@ -1,0 +1,35 @@
+CREATE TABLE IF NOT EXISTS Ky_Nang_Ca_Lam (
+    Ma_NV VARCHAR(20) NOT NULL,
+    Ky_Nang VARCHAR(20) NOT NULL,
+    PRIMARY KEY (Ma_NV, Ky_Nang),
+    FOREIGN KEY (Ma_NV) REFERENCES Nhan_Vien(Ma_NV)
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS Ca_Lam (
+    Ma_Ca BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    Ma_CN VARCHAR(20) NOT NULL,
+    Ma_NV VARCHAR(20) NOT NULL,
+    Ngay DATE NOT NULL,
+    Bat_Dau TIME NOT NULL,
+    Ket_Thuc TIME NOT NULL,
+    Phien_Ban INT UNSIGNED NOT NULL DEFAULT 0,
+    UNIQUE (Ma_NV, Ngay),
+    INDEX (Ma_CN, Ngay),
+    FOREIGN KEY (Ma_CN) REFERENCES Chi_Nhanh(Ma_CN),
+    FOREIGN KEY (Ma_NV) REFERENCES Nhan_Vien(Ma_NV),
+    CHECK (Bat_Dau >= '08:00:00' AND Ket_Thuc <= '20:00:00' AND Bat_Dau < Ket_Thuc)
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS Cong_Viec_Ve_Sinh (
+    Ma_CT_DP VARCHAR(20) PRIMARY KEY,
+    Ma_NV VARCHAR(20),
+    Bat_Dau_Du_Kien DATETIME,
+    Ket_Thuc_Du_Kien DATETIME,
+    Bat_Dau_Thuc_Te DATETIME,
+    Ket_Thuc_Thuc_Te DATETIME,
+    Ngay_Tao DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (Ma_CT_DP) REFERENCES CT_Dat_Phong(Ma_CT_DP),
+    FOREIGN KEY (Ma_NV) REFERENCES Nhan_Vien(Ma_NV),
+    CHECK ((Bat_Dau_Du_Kien IS NULL AND Ket_Thuc_Du_Kien IS NULL)
+        OR (Bat_Dau_Du_Kien IS NOT NULL AND Ket_Thuc_Du_Kien > Bat_Dau_Du_Kien))
+) ENGINE=InnoDB;

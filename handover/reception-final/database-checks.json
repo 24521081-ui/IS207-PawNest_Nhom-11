@@ -1,0 +1,266 @@
+﻿{
+    "totals": {
+        "after_total": 75,
+        "before_total": "28",
+        "cohort": "47"
+    },
+    "week": {
+        "after_total": 56,
+        "before_total": "19",
+        "cohort": "37"
+    },
+    "daily": [
+        {
+            "ngay": "2026-11-15",
+            "total": 1,
+            "before_total": "1",
+            "cohort": "0"
+        },
+        {
+            "ngay": "2026-12-11",
+            "total": 1,
+            "before_total": "1",
+            "cohort": "0"
+        },
+        {
+            "ngay": "2026-12-12",
+            "total": 1,
+            "before_total": "1",
+            "cohort": "0"
+        },
+        {
+            "ngay": "2026-12-13",
+            "total": 1,
+            "before_total": "1",
+            "cohort": "0"
+        },
+        {
+            "ngay": "2026-12-14",
+            "total": 1,
+            "before_total": "0",
+            "cohort": "1"
+        },
+        {
+            "ngay": "2026-12-15",
+            "total": 1,
+            "before_total": "0",
+            "cohort": "1"
+        },
+        {
+            "ngay": "2026-12-17",
+            "total": 1,
+            "before_total": "1",
+            "cohort": "0"
+        },
+        {
+            "ngay": "2026-12-18",
+            "total": 4,
+            "before_total": "2",
+            "cohort": "2"
+        },
+        {
+            "ngay": "2026-12-19",
+            "total": 1,
+            "before_total": "1",
+            "cohort": "0"
+        },
+        {
+            "ngay": "2026-12-20",
+            "total": 6,
+            "before_total": "1",
+            "cohort": "5"
+        },
+        {
+            "ngay": "2026-12-21",
+            "total": 5,
+            "before_total": "1",
+            "cohort": "4"
+        },
+        {
+            "ngay": "2026-12-22",
+            "total": 8,
+            "before_total": "5",
+            "cohort": "3"
+        },
+        {
+            "ngay": "2026-12-23",
+            "total": 11,
+            "before_total": "6",
+            "cohort": "5"
+        },
+        {
+            "ngay": "2026-12-24",
+            "total": 11,
+            "before_total": "6",
+            "cohort": "5"
+        },
+        {
+            "ngay": "2026-12-25",
+            "total": 6,
+            "before_total": "0",
+            "cohort": "6"
+        },
+        {
+            "ngay": "2026-12-26",
+            "total": 9,
+            "before_total": "0",
+            "cohort": "9"
+        },
+        {
+            "ngay": "2026-12-28",
+            "total": 2,
+            "before_total": "0",
+            "cohort": "2"
+        },
+        {
+            "ngay": "2026-12-31",
+            "total": 1,
+            "before_total": "0",
+            "cohort": "1"
+        },
+        {
+            "ngay": "2027-01-01",
+            "total": 1,
+            "before_total": "1",
+            "cohort": "0"
+        },
+        {
+            "ngay": "2027-01-02",
+            "total": 3,
+            "before_total": "0",
+            "cohort": "3"
+        }
+    ],
+    "mix": [
+        {
+            "Ma_CN": "CN02",
+            "loai": "Grooming",
+            "Trang_Thai": "Đã Xác Nhận",
+            "total": 4,
+            "before_total": "4",
+            "cohort": "0"
+        },
+        {
+            "Ma_CN": "CN02",
+            "loai": "Grooming",
+            "Trang_Thai": "Đang Thực Hiện",
+            "total": 3,
+            "before_total": "3",
+            "cohort": "0"
+        },
+        {
+            "Ma_CN": "CN02",
+            "loai": "Grooming",
+            "Trang_Thai": "Hoàn Thành",
+            "total": 2,
+            "before_total": "2",
+            "cohort": "0"
+        },
+        {
+            "Ma_CN": "CN02",
+            "loai": "Grooming",
+            "Trang_Thai": "Đã Hủy",
+            "total": 2,
+            "before_total": "2",
+            "cohort": "0"
+        },
+        {
+            "Ma_CN": "CN02",
+            "loai": "Kết hợp",
+            "Trang_Thai": "Chờ Duyệt",
+            "total": 1,
+            "before_total": "1",
+            "cohort": "0"
+        },
+        {
+            "Ma_CN": "CN02",
+            "loai": "Kết hợp",
+            "Trang_Thai": "Đã Xác Nhận",
+            "total": 2,
+            "before_total": "2",
+            "cohort": "0"
+        },
+        {
+            "Ma_CN": "CN02",
+            "loai": "Kết hợp",
+            "Trang_Thai": "Đang Thực Hiện",
+            "total": 2,
+            "before_total": "2",
+            "cohort": "0"
+        },
+        {
+            "Ma_CN": "CN02",
+            "loai": "Kết hợp",
+            "Trang_Thai": "Hoàn Thành",
+            "total": 1,
+            "before_total": "1",
+            "cohort": "0"
+        },
+        {
+            "Ma_CN": "CN02",
+            "loai": "Lưu trú",
+            "Trang_Thai": "Đã Xác Nhận",
+            "total": 37,
+            "before_total": "6",
+            "cohort": "31"
+        },
+        {
+            "Ma_CN": "CN02",
+            "loai": "Lưu trú",
+            "Trang_Thai": "Đang Thực Hiện",
+            "total": 3,
+            "before_total": "3",
+            "cohort": "0"
+        },
+        {
+            "Ma_CN": "CN02",
+            "loai": "Lưu trú",
+            "Trang_Thai": "Hoàn Thành",
+            "total": 18,
+            "before_total": "2",
+            "cohort": "16"
+        }
+    ],
+    "care": [
+        {
+            "Loai_Hoat_Dong": "Ăn Uống",
+            "total": 19
+        },
+        {
+            "Loai_Hoat_Dong": "Vệ Sinh",
+            "total": 1
+        },
+        {
+            "Loai_Hoat_Dong": "Nghỉ Ngơi",
+            "total": 19
+        },
+        {
+            "Loai_Hoat_Dong": "Sức Khỏe",
+            "total": 1
+        }
+    ],
+    "payments": [
+        {
+            "Loai_GD": "Thanh Toán",
+            "total": 16
+        },
+        {
+            "Loai_GD": "Đặt Cọc",
+            "total": 47
+        }
+    ],
+    "badAppointments": 0,
+    "boundaryAt20": 2,
+    "oldSyntheticNames": 0,
+    "multiplePets": 9,
+    "groomingBoundary": {
+        "19:00": [
+            "FEASIBLE",
+            "2026-12-23T20:00:00+07:00"
+        ],
+        "19:30": [
+            "INFEASIBLE",
+            null
+        ]
+    }
+}

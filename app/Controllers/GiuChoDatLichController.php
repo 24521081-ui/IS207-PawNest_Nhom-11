@@ -25,9 +25,10 @@ function xuLyKhungGioGrooming(array $body):array
     $actor=yeuCauVaiTro(['VT01']);if(!$actor['Ma_KH'])throw new LoiDatLich('Chưa có hồ sơ khách hàng.',403);
     $date=$body['ngay']??null;unset($body['ngay']);
     if(!is_string($date)||!preg_match('/\A\d{4}-\d\d-\d\d\z/',$date))throw new LoiDatLich('Ngày Grooming không hợp lệ.',400);
-    $body['gio_giao_mong_muon']=$date.'T08:00:00+07:00';$checked=kiemTraYeuCauGrooming($body,false,false);$p=database();
+    $policy=chinhSachGrooming();
+    $body['gio_giao_mong_muon']=$date.'T'.$policy['gio_mo'].':00'.$policy['iso_offset'];$checked=kiemTraYeuCauGrooming($body,false,false);$p=database();
     $quoted=baoGiaLuaChonGrooming($actor['Ma_KH'],$checked['ma_thu_cung'],$checked['ma_cn'],$checked['lua_chon'],$p);
-    $start=new DateTimeImmutable($checked['gio_giao_mong_muon']);$end=$start->setTime(20,0);$now=new DateTimeImmutable('now',$start->getTimezone());$cap=congSuatDanhNghiaGrooming($checked['ma_cn'],$p);
+    $start=new DateTimeImmutable($checked['gio_giao_mong_muon']);$end=new DateTimeImmutable($date.'T'.$policy['gio_dong'].':00'.$policy['iso_offset']);$now=new DateTimeImmutable('now',$start->getTimezone());$cap=congSuatDanhNghiaGrooming($checked['ma_cn'],$p);
     $busy=lichDaChiemGrooming($checked['ma_cn'],$checked['ma_thu_cung'],$start->format('Y-m-d H:i:s'),$end->format('Y-m-d H:i:s'),$p);$slots=[];$unknown=false;
     for($t=$start;$t<$end;$t=$t->modify('+30 minutes')){
         if($t->getTimestamp()<$now->getTimestamp()+3600||$t>$now->modify('+30 days'))continue;
@@ -54,18 +55,18 @@ function chuKyPhuongAnKetHop(array $quote):string
         $quote['Cong_Suat']['Cong_Suat_Danh_Nghia'],$quote['Tong_Tien']],JSON_UNESCAPED_UNICODE|JSON_THROW_ON_ERROR));
 }
 
-function taoPhuongAnKetHop(string $maKH,array $input,array $quote):array
+function taoPhuongAnKetHop(string $maKH,array $input,array $quote, ?PDO $pdo = null):array
 {
     $stay=$input;unset($stay['lua_chon'],$stay['ngay_grooming'],$stay['gio_grooming']);$stay['hinh_thuc']='luu-tru';
     $gq=[...$quote['Grooming'],'Context'=>$quote['Context'],'Lich_De_Xuat'=>$quote['Lich_De_Xuat']];
-    return ['Ma_KH'=>$maKH,'Input'=>$input,'Quote'=>$quote,'Phong'=>taoPhuongAnLuuTru($maKH,$stay,$quote['Luu_Tru']),
-        'Grooming'=>taoDuLieuPhuongAnGrooming($maKH,['ma_thu_cung'=>$input['ma_thu_cung']],$gq),'Het_Han'=>time()+1800];
+    return ['Ma_KH'=>$maKH,'Input'=>$input,'Quote'=>$quote,'Phong'=>taoPhuongAnLuuTru($maKH,$stay,$quote['Luu_Tru'],$pdo),
+        'Grooming'=>taoDuLieuPhuongAnGrooming($maKH,['ma_thu_cung'=>$input['ma_thu_cung']],$gq,$pdo),'Het_Han'=>time()+1800];
 }
 
 function docPhuongAnGiuCho(string $maKH,array $body):array
 {
     $id=$body['ma_dl']??null;$mode=$body['hinh_thuc']??null;
-    if(!is_string($id)||!preg_match('/\ADL[a-f0-9]{18}\z/',$id)||($body['xac_nhan']??null)!==true)throw new LoiDatLich('Cần mã phương án và xác nhận đặt cọc.',400);
+    if(!maDatLichHopLe($id)||($body['xac_nhan']??null)!==true)throw new LoiDatLich('Cần mã phương án và xác nhận đặt cọc.',400);
     unset($body['ma_dl'],$body['xac_nhan']);
     if($mode==='spa'){
         $accepted=$body['gio_giao_da_chap_nhan']??null;unset($body['gio_giao_da_chap_nhan']);
@@ -152,7 +153,7 @@ function ghiBookingGiuCho(string $maKH,array $plan,PDO $pdo):array
         $description=match($plan['Loai']){'spa'=>'Đặt lịch Grooming','luu-tru'=>'Đặt phòng lưu trú','ket-hop'=>'Đặt lịch Grooming kết hợp lưu trú'};
         $q=$pdo->prepare('UPDATE Dat_Lich SET Han_Thanh_Toan=DATE_ADD(NOW(),INTERVAL 300 SECOND),Tien_Coc_Yeu_Cau=?,Ghi_Chu=? WHERE Ma_DL=?');$q->execute([$deposit,($plan['Ghi_Chu']??'')!==''?$plan['Ghi_Chu']:$description,$id]);
         foreach(['CT_Dat_Phong','CT_Dat_DV'] as $table){$q=$pdo->prepare("UPDATE $table SET Trang_Thai='Đã Giữ Chỗ' WHERE Ma_DL=?");$q->execute([$id]);}
-        $q=$pdo->prepare("INSERT INTO Thanh_Toan(Ma_TT,Ma_DL,Loai_GD,Phuong_Thuc_TT,So_Tien,Cong_Thanh_Toan,Request_Key,Ghi_Chu) VALUES(?,?,'Đặt Cọc','Trực Tuyến',?,'PAWNEST_DEMO',?,'Thanh toán thử nghiệm; không có giao dịch tài chính thật')");$q->execute(['TT'.bin2hex(random_bytes(9)),$id,$deposit,'booking-demo:'.$id]);
+        $q=$pdo->prepare("INSERT INTO Thanh_Toan(Ma_TT,Ma_DL,Loai_GD,Phuong_Thuc_TT,So_Tien,Cong_Thanh_Toan,Request_Key,Ghi_Chu) VALUES(?,?,'Đặt Cọc','Trực Tuyến',?,'PAWNEST_DEMO',?,'Thanh toán thử nghiệm; không có giao dịch tài chính thật')");$q->execute([capMaDinhDanh($pdo,'TT'),$id,$deposit,'booking-demo:'.$id]);
         return kiemTraBookingGiuCho($maKH,$plan,$pdo,false);
     });
 }
@@ -186,7 +187,7 @@ function xuLyGiuChoDatLich(string $action,array $query,array $body):array
         return ghiBookingGiuCho($maKH,docPhuongAnGiuCho($maKH,$body)+['Ghi_Chu'=>trim($note)],$p);
     }
     $id=$body['ma_dl']??null;
-    if(!is_string($id)||!preg_match('/\ADL[a-f0-9]{18}\z/',$id))throw new LoiDatLich('Mã đặt lịch không hợp lệ.',400);
+    if(!maDatLichHopLe($id))throw new LoiDatLich('Mã đặt lịch không hợp lệ.',400);
     $keys=$action==='mo-phong-dat-coc'?['ma_dl','kich_ban']:['ma_dl'];if(array_diff(array_keys($body),$keys)||array_diff($keys,array_keys($body)))throw new LoiDatLich('Dữ liệu đặt cọc không hợp lệ.',400);
     $h=layDatCocDatLich($id,$maKH,$p);if(!$h)throw new LoiDatLich('Không tìm thấy lịch của bạn.',404);
     if($action==='mo-phong-dat-coc')return moPhongDatCoc($maKH,$id,$body['kich_ban'],$p);

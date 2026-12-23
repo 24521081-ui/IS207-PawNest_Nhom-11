@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__ . '/MaDinhDanh.php';
 
 const TRUONG_DON_HANG_KHACH = 'Ma_DH, Ma_CN, Ma_PTG, Ma_Voucher, Phuong_Thuc_TT, Trang_Thai, Ten_Nguoi_Nhan,
     SDT_Nguoi_Nhan, Dia_Chi_Giao_Hang, Tien_Hang, Phi_Giao, Giam_Tien_Hang, Giam_Phi_Giao, Tong_Tien,
@@ -31,6 +32,88 @@ function docCacDongDonHang(PDO $pdo, string $maDH): array
 }
 
 const TRANG_THAI_DON_HANG = ['Chờ Thanh Toán','Chờ Xử Lý','Đang Chuẩn Bị','Đang Giao','Hoàn Thành','Đã Hủy'];
+
+const DON_POS_DA_BAN = "d.Trang_Thai='Hoàn Thành' AND EXISTS (
+    SELECT 1 FROM Thanh_Toan t WHERE t.Ma_DH=d.Ma_DH AND t.Loai_GD='Thanh Toán'
+    AND t.Trang_Thai='Thành Công' AND t.So_Tien=d.Tong_Tien)";
+
+const NGUON_DON_LE_TAN = "FROM Don_Hang d LEFT JOIN Khach_Hang k ON k.Ma_KH=d.Ma_KH";
+const TRANG_THAI_THU_DON_LE_TAN = "CASE
+    WHEN EXISTS (SELECT 1 FROM Thanh_Toan t WHERE t.Ma_DH=d.Ma_DH AND t.Loai_GD='Hoàn Tiền'
+        AND t.Trang_Thai='Cần Hoàn Tiền') THEN 'Cần hoàn tiền'
+    WHEN COALESCE((SELECT SUM(t.So_Tien) FROM Thanh_Toan t WHERE t.Ma_DH=d.Ma_DH
+        AND t.Loai_GD='Hoàn Tiền' AND t.Trang_Thai IN ('Thành Công','Đã Hoàn Tiền')),0) >= d.Tong_Tien
+        AND d.Tong_Tien>0 THEN 'Đã hoàn tiền'
+    WHEN EXISTS (SELECT 1 FROM Thanh_Toan t WHERE t.Ma_DH=d.Ma_DH AND t.Loai_GD='Hoàn Tiền'
+        AND t.Trang_Thai IN ('Thành Công','Đã Hoàn Tiền')) THEN 'Đã hoàn tiền một phần'
+    WHEN EXISTS (SELECT 1 FROM Thanh_Toan t WHERE t.Ma_DH=d.Ma_DH AND t.Loai_GD='Thanh Toán'
+        AND t.Trang_Thai IN ('Thành Công','Cần Hoàn Tiền') AND t.So_Tien>=d.Tong_Tien) THEN 'Đã thanh toán'
+    ELSE 'Chưa thanh toán' END";
+
+function danhSachDonLeTan(PDO $pdo, string $chiNhanh, int $trang, string $tuKhoa = '',
+    string $kenh = '', string $trangThai = '', bool $cuTruoc = false, ?string $maKhach = null, bool $dangXuLy = false): array
+{
+    $dieuKien = "d.Ma_CN=? AND (d.Kenh_Ban='Trực Tuyến' OR (d.Kenh_Ban='POS' AND " . DON_POS_DA_BAN . '))';
+    $thamSo = [$chiNhanh];
+    if ($dangXuLy) {
+        $dieuKien .= " AND d.Kenh_Ban='Trực Tuyến' AND d.Trang_Thai IN ('Chờ Thanh Toán','Chờ Xử Lý','Đang Chuẩn Bị','Đang Giao')";
+    }
+    if ($maKhach !== null) {
+        $dieuKien .= ' AND d.Ma_KH=?';
+        $thamSo[] = $maKhach;
+    }
+    if ($kenh !== '') {
+        $dieuKien .= ' AND d.Kenh_Ban=?';
+        $thamSo[] = $kenh;
+        if ($kenh === 'Trực Tuyến') $dieuKien .= " AND (d.Ma_PTG IS NULL OR d.Ma_PTG<>'" . MA_PHUONG_THUC_NHAN_TAI_CUA_HANG . "')";
+    }
+    if ($trangThai === 'da-thanh-toan-pos') {
+        $dieuKien .= " AND d.Kenh_Ban='POS'";
+    } elseif ($trangThai !== '') {
+        $dieuKien .= " AND d.Kenh_Ban='Trực Tuyến' AND d.Trang_Thai=?";
+        $thamSo[] = $trangThai;
+    }
+    if ($tuKhoa !== '') {
+        $needle = '%' . strtr($tuKhoa, ['!' => '!!', '%' => '!%', '_' => '!_']) . '%';
+        $dieuKien .= " AND (d.Ma_DH LIKE ? ESCAPE '!'
+            OR REPLACE(LOWER(k.Ho_Ten),'đ','d') COLLATE utf8mb4_0900_ai_ci LIKE REPLACE(LOWER(?),'đ','d') ESCAPE '!'
+            OR REPLACE(LOWER(d.Ten_Nguoi_Nhan),'đ','d') COLLATE utf8mb4_0900_ai_ci LIKE REPLACE(LOWER(?),'đ','d') ESCAPE '!'";
+        array_push($thamSo, $needle, $needle, $needle);
+        if (preg_match('/^[+0-9\s.()\-]+$/u', $tuKhoa)) {
+            $so = preg_replace('/\D/', '', $tuKhoa);
+            if ($so !== '') {
+                $so = '%' . preg_replace('/^84(?=\d{9}$)/', '0', $so) . '%';
+                $dieuKien .= " OR REGEXP_REPLACE(k.SDT,'[^0-9]','') LIKE ? OR REGEXP_REPLACE(d.SDT_Nguoi_Nhan,'[^0-9]','') LIKE ?";
+                array_push($thamSo, $so, $so);
+            }
+        }
+        $dieuKien .= ')';
+    }
+    $lenh = $pdo->prepare('SELECT COUNT(*) ' . NGUON_DON_LE_TAN . ' WHERE ' . $dieuKien);
+    $lenh->execute($thamSo);
+    $tong = (int)$lenh->fetchColumn();
+    $soTrang = (int)ceil($tong / 20);
+    $trang = min($trang, max(1, $soTrang));
+    $offset = ($trang - 1) * 20;
+    $thuTu = $cuTruoc ? 'ASC' : 'DESC';
+    $tomTat = $maKhach === null ? '' : ", (SELECT GROUP_CONCAT(ct.Ten_Hang_Khi_Dat ORDER BY ct.Ma_SKU SEPARATOR ' · ')
+        FROM CT_Don_Hang ct WHERE ct.Ma_DH=d.Ma_DH) AS Tom_Tat";
+    $lenh = $pdo->prepare("SELECT d.Ma_DH,d.Kenh_Ban,d.Ma_PTG,d.Ngay_Tao,d.Trang_Thai,d.Tong_Tien,
+        COALESCE(k.Ho_Ten,d.Ten_Nguoi_Nhan) AS Ho_Ten, " . TRANG_THAI_THU_DON_LE_TAN . " AS Trang_Thai_Thu $tomTat "
+        . NGUON_DON_LE_TAN . " WHERE $dieuKien ORDER BY d.Ngay_Tao $thuTu,d.Ma_DH $thuTu LIMIT 20 OFFSET $offset");
+    $lenh->execute($thamSo);
+    return ['items' => $lenh->fetchAll(), 'pagination' => ['page' => $trang, 'total' => $tong, 'total_pages' => $soTrang]];
+}
+
+function docDonLeTan(PDO $pdo, string $chiNhanh, string $maDon): array
+{
+    $cot = implode(',',array_map(static fn(string $ten): string => 'd.' . trim($ten), explode(',',TRUONG_DON_HANG_KHACH)));
+    $lenh = $pdo->prepare("SELECT $cot, d.Ma_KH, d.Kenh_Ban, COALESCE(k.Ho_Ten,d.Ten_Nguoi_Nhan) AS Ho_Ten, "
+        . TRANG_THAI_THU_DON_LE_TAN . ' AS Trang_Thai_Thu ' . NGUON_DON_LE_TAN
+        . " WHERE d.Ma_DH=? AND d.Ma_CN=? AND (d.Kenh_Ban='Trực Tuyến' OR (d.Kenh_Ban='POS' AND " . DON_POS_DA_BAN . '))');
+    $lenh->execute([$maDon,$chiNhanh]);
+    return $lenh->fetch() ?: throw new LoiXacThuc('Không tìm thấy đơn trong phạm vi chi nhánh.',404);
+}
 
 function danhSachDonMuaHang(PDO $pdo, ?string $maKH, int $trang, array $loc = [], ?string $maCN = null, ?string $maNV = null): array
 {
@@ -188,7 +271,7 @@ function kiemTraThanhToanTruocKhiHuy(PDO $pdo, string $maDH): bool
 
 function ghiDonMuaHang(PDO $pdo, array $thamSo, array $cacDong, string $phuongThuc = 'COD'): string
 {
-    $maDH = 'DH' . bin2hex(random_bytes(9));
+    $maDH = capMaDinhDanh($pdo,'DH');
     $pdo->prepare("INSERT INTO Don_Hang (Ma_DH, Ma_KH, Ma_CN, Ma_PTG, Ma_Voucher, Kenh_Ban, Phuong_Thuc_TT,
         Trang_Thai, Ten_Nguoi_Nhan, SDT_Nguoi_Nhan, Dia_Chi_Giao_Hang, Tien_Hang, Phi_Giao, Giam_Tien_Hang,
         Giam_Phi_Giao, Khoang_Cach_Giao, Loi_Nhan, Request_Key, Han_Thanh_Toan)
@@ -300,7 +383,7 @@ function ghiYeuCauTraToanDon(PDO $pdo, string $maDH, string $lyDo): string
     if ($cauLenh->fetchColumn() !== false) {
         throw new LoiXacThuc('Đơn hàng đã có yêu cầu trả.', 409);
     }
-    $maTH = 'TH' . bin2hex(random_bytes(9));
+    $maTH = capMaDinhDanh($pdo,'TH');
     $pdo->prepare('INSERT INTO Tra_Hang (Ma_TH, Ma_DH, Ly_Do) VALUES (?, ?, ?)')->execute([$maTH, $maDH, $lyDo]);
     $cauLenh = $pdo->prepare('INSERT INTO CT_Tra_Hang (Ma_TH, Ma_DH, Ma_CT_DH, SL_Yeu_Cau)
         SELECT ?, Ma_DH, Ma_CT_DH, So_Luong FROM CT_Don_Hang WHERE Ma_DH = ?');

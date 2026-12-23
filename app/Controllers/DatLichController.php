@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__ . '/../Models/MaDinhDanh.php';
 require_once __DIR__ . '/ThuCungController.php';
 require_once __DIR__ . '/ChiNhanhController.php';
 require_once __DIR__ . '/../Models/DatLich.php';
@@ -61,7 +62,7 @@ function kiemTraYeuCauGrooming(array $body, bool $ghi = false, bool $kiemTraThoi
         throw new LoiXacThuc('Giờ giao ngoài giờ hoạt động, bước chọn giờ hoặc thời hạn đặt trước.', 400);
     }
     if ($ghi) {
-        if (!is_string($body['ma_dl'] ?? null) || !preg_match('/\ADL[a-f0-9]{18}\z/', $body['ma_dl'])
+        if (!maDatLichHopLe($body['ma_dl'] ?? null)
             || ($body['xac_nhan'] ?? null) !== true || !is_string($body['gio_giao_da_chap_nhan'] ?? null)
             || strlen($body['gio_giao_da_chap_nhan']) > 35) throw new LoiXacThuc('Cần mã đề xuất hợp lệ và xác nhận lịch của bạn.', 400);
     }
@@ -114,14 +115,7 @@ function xuLyYeuCauGrooming(string $action, array $query, array $body): array
 
 function capMaDatLich(PDO $pdo):string
 {
-    $q=$pdo->prepare('SELECT 1 FROM Dat_Lich WHERE Ma_DL=?');
-    for($attempt=0;$attempt<5;$attempt++){
-        $id='DL'.bin2hex(random_bytes(9));$q->execute([$id]);
-        if(!$q->fetchColumn() && !isset($_SESSION['phuong_an_grooming'][$id]) && !isset($_SESSION['phuong_an_luu_tru'][$id]) && !isset($_SESSION['phuong_an_ket_hop'][$id]))break;
-        $id=null;
-    }
-    if($id===null)throw new RuntimeException('Không cấp được mã đặt lịch.');
-    return $id;
+    return capMaDinhDanh($pdo,'DL');
 }
 
 function noiDungYeuCauGrooming(array $body): array
@@ -141,11 +135,11 @@ function chuKyPhuongAnGrooming(array $quote): string
         $quote['Gio_Giao_De_Xuat'],$quote['Gio_Nhan_Du_Kien'],$quote['Cong_Suat']['Cong_Suat_Danh_Nghia']],JSON_UNESCAPED_UNICODE|JSON_THROW_ON_ERROR));
 }
 
-function taoDuLieuPhuongAnGrooming(string $maKH, array $input, array $quote): array
+function taoDuLieuPhuongAnGrooming(string $maKH, array $input, array $quote, ?PDO $pdo = null): array
 {
     $details=[];$tz=new DateTimeZone(chinhSachGrooming()['timezone']);
     foreach($quote['Lich_De_Xuat'] as $pet)foreach($pet['Dich_Vu'] as $service){
-        $details[]=['Ma_CT_DV'=>'DV'.bin2hex(random_bytes(9)),'Ma_TC'=>$pet['Ma_TC'],'Ma_DV'=>$service['Ma_DV'],
+        $details[]=['Ma_CT_DV'=>capMaDinhDanh($pdo ?? database(),'DV'),'Ma_TC'=>$pet['Ma_TC'],'Ma_DV'=>$service['Ma_DV'],
             'Bat_Dau_Du_Kien'=>(new DateTimeImmutable($service['Bat_Dau']))->setTimezone($tz)->format('Y-m-d H:i:s'),
             'Ket_Thuc_Du_Kien'=>(new DateTimeImmutable($service['Ket_Thuc']))->setTimezone($tz)->format('Y-m-d H:i:s'),
             'Don_Gia_Khi_Dat'=>$service['Don_Gia_Khi_Dat'],'Trang_Thai'=>'Chờ Xác Nhận'];

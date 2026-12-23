@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__ . '/MaDinhDanh.php';
 require_once __DIR__ . '/../Services/ThanhToanDemo.php';
 
 function ghiYeuCauThanhToanDemo(PDO $pdo, string $maDH, string $tien, ?string $maGH, array $cacDong, string $phuongThuc = 'Trực Tuyến'): void
@@ -12,7 +13,7 @@ function ghiYeuCauThanhToanDemo(PDO $pdo, string $maDH, string $tien, ?string $m
     $lenh = $pdo->prepare("INSERT INTO Thanh_Toan (Ma_TT,Ma_DH,Loai_GD,Phuong_Thuc_TT,So_Tien,
         Cong_Thanh_Toan,Ma_Tham_Chieu_GD,Request_Key,Ghi_Chu)
         VALUES (?,?,'Thanh Toán',?,?,'PAWNEST_DEMO',?,?,?)");
-    $lenh->execute(['TT' . bin2hex(random_bytes(9)), $maDH, $phuongThuc, $tien, $maDH,
+    $lenh->execute([capMaDinhDanh($pdo,'TT'), $maDH, $phuongThuc, $tien, $maDH,
         hash('sha256', 'thu-demo:' . $maDH), json_encode($duLieu, JSON_THROW_ON_ERROR)]);
 }
 
@@ -56,7 +57,7 @@ function ghiCanHoanTienDon(PDO $pdo, array $goc, string $soTien, string $mucDich
                 AND (?='huy-don' OR Thanh_Toan.Ghi_Chu=moi.Ghi_Chu), moi.Ghi_Chu, Thanh_Toan.Ghi_Chu),
             So_Tien=IF(Thanh_Toan.Trang_Thai='Cần Hoàn Tiền',
                 GREATEST(Thanh_Toan.So_Tien,moi.So_Tien),Thanh_Toan.So_Tien)");
-    $lenh->execute(['TT' . bin2hex(random_bytes(9)), $goc['Ma_DH'], $goc['Phuong_Thuc_TT'], $soTien, $goc['Ma_TT'], $khoa, $ghiChu, $mucDich]);
+    $lenh->execute([capMaDinhDanh($pdo,'TT'), $goc['Ma_DH'], $goc['Phuong_Thuc_TT'], $soTien, $goc['Ma_TT'], $khoa, $ghiChu, $mucDich]);
 }
 
 function batDauGiaoDichDonHang(PDO $pdo): void
@@ -99,7 +100,7 @@ function danhGiaTaiChinhDon(array $don, array $giaoDich, bool $banGiao = false):
         $thu = $cacKhoanThu[0] ?? null;
         if (count($cacKhoanThu) !== 1 || $thu['Loai_GD'] !== 'Thanh Toán' || $thu['Trang_Thai'] !== 'Thành Công'
             || $thu['So_Tien'] !== $don['Tong_Tien'] || $thu['Phuong_Thuc_TT'] !== $don['Phuong_Thuc_TT']
-            || !in_array($thu['Cong_Thanh_Toan'] ?? null,['POS_CASH','PAWNEST_DEMO'],true)) return $ketQua;
+            || !in_array($thu['Cong_Thanh_Toan'] ?? null,['POS_CASH','POS_TRANSFER','PAWNEST_DEMO'],true)) return $ketQua;
         if ($thu['Cong_Thanh_Toan']==='PAWNEST_DEMO' && (!moiTruongDemo() || ($don['Ma_KH']!==null && !duLieuDemoChoPhep($don['Ma_KH'])))) return $ketQua;
         return array_replace($ketQua,['du_dieu_kien'=>true,'thong_bao'=>'Đơn POS đã xác nhận thu.']);
     }

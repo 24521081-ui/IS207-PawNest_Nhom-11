@@ -1,6 +1,10 @@
 <?php
 declare(strict_types=1);
+
+const NOI_DUNG_PHI_DOI_GIO_GROOMING = 'Phụ phí đổi lịch Grooming';
 require_once __DIR__.'/LuuTruDatLich.php';
+require_once __DIR__.'/PhanCongLeTan.php';
+require_once __DIR__.'/TiepNhanDatLich.php';
 require_once __DIR__.'/NhiemVuLuuTru.php';
 
 function phamViVongDoiDichVu(array $actor,array &$params,string $alias='d'):string
@@ -66,6 +70,19 @@ function dieuKienCongViecChamSoc(string $group): string
     };
 }
 
+function mocLichHenLeTan(PDO $pdo, string $id, ?array $arrival, ?string $handover): array
+{
+    $times=truyVanDichVu($pdo,"SELECT MIN(Tu) Gio_Giao,MAX(Den) Gio_Nhan FROM (
+        SELECT Bat_Dau_Du_Kien Tu,Ket_Thuc_Du_Kien Den FROM CT_Dat_DV WHERE Ma_DL=? AND Trang_Thai<>'Đã Hủy'
+        UNION ALL SELECT Nhan_Phong_Du_Kien,Tra_Phong_Du_Kien FROM CT_Dat_Phong WHERE Ma_DL=? AND Trang_Thai<>'Đã Hủy') lich",[$id,$id])->fetch();
+    $times['Gio_Giao']=$arrival['Gio_Hen']??$times['Gio_Giao'];
+    $times['Su_Kien_Le_Tan']=[];
+    foreach (['receive'=>[$times['Gio_Giao'],$arrival['Thoi_Diem']??null],'handover'=>[$times['Gio_Nhan'],$handover]] as $type=>[$planned,$actual]) {
+        if ($planned) $times['Su_Kien_Le_Tan'][]=['Ma_Su_Kien'=>$id.':'.$type,'Loai'=>$type,'Du_Kien'=>$planned,'Thuc_Te'=>$actual];
+    }
+    return $times;
+}
+
 function danhSachVongDoiDichVu(PDO $pdo,array $actor,array $filter):array
 {
     $params=[];$where=[phamViVongDoiDichVu($actor,$params)];
@@ -118,13 +135,41 @@ function danhSachVongDoiDichVu(PDO $pdo,array $actor,array $filter):array
         EXISTS(SELECT 1 FROM Thanh_Toan t WHERE t.Ma_DL=d.Ma_DL AND t.Trang_Thai IN ('Chưa Rõ','Thanh Toán Muộn')) Can_Doi_Soat,
         EXISTS(SELECT 1 FROM CT_Dat_DV s WHERE s.Ma_DL=d.Ma_DL AND s.Trang_Thai='Đang Thực Hiện') Dang_Grooming,
         EXISTS(SELECT 1 FROM CT_Dat_Phong r WHERE r.Ma_DL=d.Ma_DL AND r.Trang_Thai='Đang Lưu Trú') Dang_Luu_Tru,
-        (SELECT COUNT(*) FROM CT_Dat_DV s WHERE s.Ma_DL=d.Ma_DL) So_Dich_Vu,(SELECT COUNT(*) FROM CT_Dat_Phong r WHERE r.Ma_DL=d.Ma_DL) So_Phong,
-        COALESCE((SELECT SUM(IF(t.Loai_GD='Hoàn Tiền',-t.So_Tien,t.So_Tien)) FROM Thanh_Toan t WHERE t.Ma_DL=d.Ma_DL AND t.Trang_Thai='Thành Công' AND t.Loai_GD IN ('Đặt Cọc','Thanh Toán','Hoàn Tiền')),0) Da_Thanh_Toan,
+        (SELECT COUNT(*) FROM CT_Dat_DV s WHERE s.Ma_DL=d.Ma_DL AND s.Trang_Thai<>'Đã Hủy') So_Dich_Vu,(SELECT COUNT(*) FROM CT_Dat_Phong r WHERE r.Ma_DL=d.Ma_DL AND r.Trang_Thai<>'Đã Hủy') So_Phong,
+        (SELECT MIN(Ket_Thuc_Du_Kien) FROM CT_Dat_DV s WHERE s.Ma_DL=d.Ma_DL AND s.Trang_Thai IN ('Đã Giữ Chỗ','Đang Thực Hiện')) Han_Grooming,
+        (SELECT MIN(Tra_Phong_Du_Kien) FROM CT_Dat_Phong r WHERE r.Ma_DL=d.Ma_DL AND r.Trang_Thai='Đang Lưu Trú' AND r.Tra_Phong_Thuc_Te IS NULL) Han_Tra_Phong,
+        COALESCE((SELECT SUM(IF(t.Loai_GD='Hoàn Tiền',-t.So_Tien,t.So_Tien)) FROM Thanh_Toan t WHERE t.Ma_DL=d.Ma_DL
+          AND ((t.Loai_GD='Hoàn Tiền' AND t.Trang_Thai IN ('Thành Công','Đã Hoàn Tiền'))
+              OR (t.Loai_GD IN ('Đặt Cọc','Thanh Toán') AND t.Trang_Thai='Thành Công'))),0) Da_Thanh_Toan,
         COALESCE((SELECT SUM(p.So_Tien) FROM Phu_Thu_Dat_Lich p WHERE p.Ma_DL=d.Ma_DL AND p.Trang_Thai='Đã Xác Nhận'),0) Phu_Thu
         FROM Dat_Lich d JOIN Chi_Nhanh n ON n.Ma_CN=d.Ma_CN WHERE $condition ORDER BY d.Ngay_Tao DESC,d.Ma_DL DESC LIMIT $limit OFFSET $offset");$q->execute($params);$items=$q->fetchAll(PDO::FETCH_ASSOC);
+    $hasReception=coNguonTiepNhanDatLich($pdo);
+    $hasHandover=$actor['Ma_VT']==='VT02' && coNguonBanGiaoDatLich($pdo);
     foreach($items as &$row){$rooms=(int)$row['So_Phong'];$groom=(int)$row['So_Dich_Vu'];$row['Hinh_Thuc']=$rooms&&$groom?'ket-hop':($rooms?'luu-tru':($groom?'spa':'chua-xac-dinh'));
-        $q=$pdo->prepare('SELECT DISTINCT t.Ma_TC,t.Ten_TC,t.Loai FROM Thu_Cung t WHERE EXISTS(SELECT 1 FROM CT_Dat_DV s WHERE s.Ma_DL=? AND s.Ma_TC=t.Ma_TC) OR EXISTS(SELECT 1 FROM CT_Dat_Phong r JOIN CT_TC_Dat_Phong x ON x.Ma_CT_DP=r.Ma_CT_DP WHERE r.Ma_DL=? AND x.Ma_TC=t.Ma_TC) ORDER BY t.Ma_TC');$q->execute([$row['Ma_DL'],$row['Ma_DL']]);$row['Thu_Cung']=$q->fetchAll(PDO::FETCH_ASSOC);
-        $q=$pdo->prepare('SELECT MIN(a) Gio_Giao,MAX(b) Gio_Nhan FROM(SELECT Bat_Dau_Du_Kien a,Ket_Thuc_Du_Kien b FROM CT_Dat_DV WHERE Ma_DL=? UNION ALL SELECT Nhan_Phong_Du_Kien,Tra_Phong_Du_Kien FROM CT_Dat_Phong WHERE Ma_DL=?) x');$q->execute([$row['Ma_DL'],$row['Ma_DL']]);$row+=$q->fetch(PDO::FETCH_ASSOC);
+        $history=(int)in_array($row['Trang_Thai'],['Đã Hủy','Từ Chối'],true);
+        $q=$pdo->prepare("SELECT t.Ma_TC,t.Ten_TC,t.Loai FROM Thu_Cung t
+            WHERE EXISTS(SELECT 1 FROM CT_Dat_DV s WHERE s.Ma_DL=? AND s.Ma_TC=t.Ma_TC AND (? OR s.Trang_Thai<>'Đã Hủy'))
+            OR EXISTS(SELECT 1 FROM CT_Dat_Phong r JOIN CT_TC_Dat_Phong x ON x.Ma_CT_DP=r.Ma_CT_DP
+                WHERE r.Ma_DL=? AND x.Ma_TC=t.Ma_TC AND (? OR r.Trang_Thai<>'Đã Hủy')) ORDER BY t.Ma_TC");
+        $q->execute([$row['Ma_DL'],$history,$row['Ma_DL'],$history]);$row['Thu_Cung']=$q->fetchAll(PDO::FETCH_ASSOC);
+        if ($actor['Ma_VT']!=='VT02' || $history) {
+            $q=$pdo->prepare("SELECT MIN(a) Gio_Giao,COALESCE(MAX(IF(la_phong,b,NULL)),MAX(b)) Gio_Nhan FROM(
+                SELECT Bat_Dau_Du_Kien a,Ket_Thuc_Du_Kien b,0 la_phong FROM CT_Dat_DV WHERE Ma_DL=? AND (? OR Trang_Thai<>'Đã Hủy')
+                UNION ALL SELECT Nhan_Phong_Du_Kien,Tra_Phong_Du_Kien,1 FROM CT_Dat_Phong WHERE Ma_DL=? AND (? OR Trang_Thai<>'Đã Hủy')) x");
+            $q->execute([$row['Ma_DL'],$history,$row['Ma_DL'],$history]);$row+=$q->fetch(PDO::FETCH_ASSOC);
+        }
+        $arrival=$hasReception ? (truyVanDichVu($pdo,'SELECT Gio_Hen,Thoi_Diem FROM Tiep_Nhan_Dat_Lich WHERE Ma_DL=?',[$row['Ma_DL']])->fetch()?:null) : null;
+        if ($arrival) {
+            $row['Gio_Giao']=$arrival['Gio_Hen'];
+            $row['Gio_Tiep_Nhan_Thuc_Te']=$arrival['Thoi_Diem'];
+        }
+        if ($hasHandover && $row['Trang_Thai']==='Hoàn Thành') {
+            $row['Gio_Ban_Giao_Thuc_Te']=truyVanDichVu($pdo,'SELECT Thoi_Diem FROM Ban_Giao_Dat_Lich WHERE Ma_DL=?',[$row['Ma_DL']])->fetchColumn() ?: null;
+        }
+        if ($actor['Ma_VT']==='VT02') {
+            if ($history) $row['Su_Kien_Le_Tan']=[];
+            else $row=array_replace($row,mocLichHenLeTan($pdo,$row['Ma_DL'],$arrival,$row['Gio_Ban_Giao_Thuc_Te']??null));
+        }
         $q=$pdo->prepare('SELECT Ma_HD,Tong_Tien,Giam_Gia,Trang_Thai FROM Hoa_Don WHERE Ma_DL=?');$q->execute([$row['Ma_DL']]);$invoice=$q->fetch(PDO::FETCH_ASSOC)?:null;$row['Hoa_Don']=$invoice;$row['Chi_Phi']=tongHopTienDichVu($row,$row['Phu_Thu'],$row['Da_Thanh_Toan'],$invoice);
         $receipt=layDatCocDatLich($row['Ma_DL'],$row['Ma_KH'],$pdo);
         $row['Da_Coc']=$receipt['Da_Thanh_Toan'];
@@ -158,10 +203,48 @@ function danhSachVongDoiDichVu(PDO $pdo,array $actor,array $filter):array
     $totals=null;
     if($dateType==='giao-dich'&&in_array($actor['Ma_VT'],['VT02','VT05','VT06'],true)){
         $period=$range?' AND '.$when:'';
-        $q=$pdo->prepare("SELECT COALESCE(SUM(IF(t.Loai_GD='Đặt Cọc',t.So_Tien,0)),0) Coc,COALESCE(SUM(IF(t.Loai_GD='Thanh Toán',t.So_Tien,0)),0) Con_Lai,COALESCE(SUM(IF(t.Loai_GD='Hoàn Tiền',t.So_Tien,0)),0) Hoan FROM Thanh_Toan t JOIN Dat_Lich d USING(Ma_DL) WHERE $condition AND t.Trang_Thai='Thành Công' $period");
+        $q=$pdo->prepare("SELECT COALESCE(SUM(IF(t.Loai_GD='Đặt Cọc',t.So_Tien,0)),0) Coc,COALESCE(SUM(IF(t.Loai_GD='Thanh Toán',t.So_Tien,0)),0) Con_Lai,COALESCE(SUM(IF(t.Loai_GD='Hoàn Tiền',t.So_Tien,0)),0) Hoan FROM Thanh_Toan t JOIN Dat_Lich d USING(Ma_DL) WHERE $condition AND (t.Trang_Thai='Thành Công' OR (t.Loai_GD='Hoàn Tiền' AND t.Trang_Thai='Đã Hoàn Tiền')) $period");
         $q->execute(array_merge($params,$range?array_slice($params,-count($range)):[]));$totals=$q->fetch(PDO::FETCH_ASSOC);
     }
     return ['Tong_Giao_Dich'=>$totals,'items'=>$items,'pagination'=>['page'=>$page,'page_size'=>$limit,'total'=>$count,'total_pages'=>(int)ceil($count/$limit)]];
+}
+
+function hoatDongLeTan(PDO $pdo, string $chiNhanh): array
+{
+    $reception=coNguonTiepNhanDatLich($pdo) ? "UNION ALL
+        SELECT t.Ma_DL,'tiep-nhan',t.Thoi_Diem,t.Ma_DL,NULL FROM Tiep_Nhan_Dat_Lich t JOIN lich USING(Ma_DL)" : '';
+    $cleaning = coNguonCaLam($pdo) ? "UNION ALL
+        SELECT r.Ma_DL, 'hoan-thanh-ve-sinh', v.Ket_Thuc_Thuc_Te, v.Ma_CT_DP,
+            DATE(COALESCE(v.Bat_Dau_Du_Kien,v.Bat_Dau_Thuc_Te,v.Ngay_Tao))
+        FROM Cong_Viec_Ve_Sinh v JOIN CT_Dat_Phong r USING(Ma_CT_DP) JOIN lich USING(Ma_DL)" : '';
+    return truyVanDichVu($pdo, "WITH lich AS (
+        SELECT Ma_DL, Ngay_Tao, Ngay_Cap_Nhat, Trang_Thai FROM Dat_Lich WHERE Ma_CN=?
+    ), hoat_dong AS (
+        SELECT Ma_DL, 'lich-moi' Loai, Ngay_Tao Thoi_Diem, Ma_DL Ma_Nguon, NULL Ngay_Cong_Viec FROM lich
+        UNION ALL
+        SELECT Ma_DL, 'ban-giao', Ngay_Cap_Nhat, Ma_DL, NULL FROM lich WHERE Trang_Thai='Hoàn Thành'
+        UNION ALL
+        SELECT t.Ma_DL, IF(t.Loai_GD='Đặt Cọc','dat-coc','thanh-toan'), t.Thoi_Diem_TT, t.Ma_TT, NULL
+        FROM Thanh_Toan t JOIN lich USING(Ma_DL)
+        WHERE t.Trang_Thai='Thành Công' AND t.Loai_GD IN ('Đặt Cọc','Thanh Toán')
+        UNION ALL
+        SELECT r.Ma_DL, 'nhan-phong', r.Nhan_Phong_Thuc_Te, r.Ma_CT_DP, NULL FROM CT_Dat_Phong r JOIN lich USING(Ma_DL)
+        UNION ALL
+        SELECT r.Ma_DL, 'tra-phong', r.Tra_Phong_Thuc_Te, r.Ma_CT_DP, NULL FROM CT_Dat_Phong r JOIN lich USING(Ma_DL)
+        UNION ALL
+        SELECT s.Ma_DL, 'bat-dau-grooming', p.Bat_Dau_Thuc_Te, s.Ma_CT_DV, DATE(s.Bat_Dau_Du_Kien)
+        FROM PC_DV p JOIN CT_Dat_DV s USING(Ma_CT_DV) JOIN lich USING(Ma_DL)
+        WHERE p.Trang_Thai<>'Đã Hủy'
+        UNION ALL
+        SELECT s.Ma_DL, 'hoan-thanh-grooming', p.Ket_Thuc_Thuc_Te, s.Ma_CT_DV, DATE(s.Bat_Dau_Du_Kien)
+        FROM PC_DV p JOIN CT_Dat_DV s USING(Ma_CT_DV) JOIN lich USING(Ma_DL)
+        WHERE p.Trang_Thai='Hoàn Thành'
+        $cleaning
+        $reception
+    )
+    SELECT Ma_DL, Loai, Thoi_Diem, Ma_Nguon, Ngay_Cong_Viec FROM hoat_dong
+    WHERE Thoi_Diem<=NOW() ORDER BY Thoi_Diem DESC, Ma_DL DESC, Loai, Ma_Nguon LIMIT 8",
+        [$chiNhanh])->fetchAll(PDO::FETCH_ASSOC);
 }
 
 function chiTietVongDoiDichVu(PDO $pdo,array $actor,string $id):array
@@ -169,14 +252,37 @@ function chiTietVongDoiDichVu(PDO $pdo,array $actor,string $id):array
     $params=[$id];$scope=phamViVongDoiDichVu($actor,$params);$q=$pdo->prepare("SELECT d.*,n.Ten_CN FROM Dat_Lich d JOIN Chi_Nhanh n ON n.Ma_CN=d.Ma_CN WHERE d.Ma_DL=? AND $scope");$q->execute($params);$header=$q->fetch(PDO::FETCH_ASSOC);if(!$header)throw new LoiXacThuc('Không tìm thấy lịch đặt trong phạm vi của bạn.',404);
     if(str_starts_with((string)$header['Ghi_Chu'],'SERVICE_LIFECYCLE_SAMPLE ')||in_array($header['Ghi_Chu'],['Đặt lịch Grooming','Đặt phòng lưu trú','Đặt lịch Grooming kết hợp lưu trú'],true))$header['Ghi_Chu']=null;
     $data=layYeuCauLuuTruDaTao($id,$header['Ma_KH'],$pdo);$data['Dat_Lich']=$header;
+    if ($actor['Ma_VT'] === 'VT02') {
+        $data['Khach_Hang'] = truyVanDichVu($pdo, 'SELECT Ho_Ten, SDT FROM Khach_Hang WHERE Ma_KH=?', [$header['Ma_KH']])->fetch(PDO::FETCH_ASSOC) ?: null;
+    }
     $q=$pdo->prepare("SELECT pc.Ma_PC_DV,pc.Ma_CT_DV,pc.Ma_NV_Thuc_Hien,t.Ho_Ten,pc.Trang_Thai,pc.Bat_Dau_Thuc_Te,pc.Ket_Thuc_Thuc_Te,pc.Thoi_Diem_Giao,IF(n.Ma_CN<=>?,0,1) OR n.Trang_Thai<>'Đang Làm Việc' OR t.Ma_VT<>'VT03' OR t.Trang_Thai<>'Hoạt Động' Can_Phan_Cong_Lai FROM PC_DV pc JOIN CT_Dat_DV s ON s.Ma_CT_DV=pc.Ma_CT_DV JOIN Nhan_Vien n ON n.Ma_NV=pc.Ma_NV_Thuc_Hien JOIN Tai_Khoan t ON t.Ma_TK=n.Ma_TK WHERE s.Ma_DL=?");$q->execute([$header['Ma_CN'],$id]);$data['Phan_Cong']=$q->fetchAll(PDO::FETCH_ASSOC);
-    $q=$pdo->prepare('SELECT k.Ma_NK,k.Ma_CT_DP,k.Ma_TC,t.Ten_TC,k.Noi_Dung,k.Duong_Dan_Anh,k.Thoi_Diem,k.Loai_Hoat_Dong FROM Nhat_Ky_Luu_Tru k JOIN CT_Dat_Phong r ON r.Ma_CT_DP=k.Ma_CT_DP JOIN Thu_Cung t ON t.Ma_TC=k.Ma_TC WHERE r.Ma_DL=? ORDER BY k.Thoi_Diem,k.Ma_NK');$q->execute([$id]);$data['Nhat_Ky']=$q->fetchAll(PDO::FETCH_ASSOC);
+    $journalStaff=$actor['Ma_VT']==='VT02'?',tk.Ho_Ten Ho_Ten_Nhan_Vien':'';
+    $journalJoin=$journalStaff?' LEFT JOIN Nhan_Vien nv ON nv.Ma_NV=k.Ma_NV LEFT JOIN Tai_Khoan tk ON tk.Ma_TK=nv.Ma_TK':'';
+    $q=$pdo->prepare("SELECT k.Ma_NK,k.Ma_CT_DP,k.Ma_TC,t.Ten_TC,k.Noi_Dung,k.Duong_Dan_Anh,k.Thoi_Diem,k.Loai_Hoat_Dong$journalStaff
+        FROM Nhat_Ky_Luu_Tru k JOIN CT_Dat_Phong r ON r.Ma_CT_DP=k.Ma_CT_DP
+        JOIN Thu_Cung t ON t.Ma_TC=k.Ma_TC $journalJoin WHERE r.Ma_DL=? ORDER BY k.Thoi_Diem,k.Ma_NK");
+    $q->execute([$id]);$data['Nhat_Ky']=$q->fetchAll(PDO::FETCH_ASSOC);
     $q=$pdo->prepare('SELECT Ma_PT,Ma_CT_DP,Ma_CT_DV,Loai_Phu_Thu,Noi_Dung,So_Tien,Trang_Thai,Ngay_Tao,Ngay_Phan_Hoi FROM Phu_Thu_Dat_Lich WHERE Ma_DL=? ORDER BY Ngay_Tao,Ma_PT');$q->execute([$id]);$data['Phu_Thu']=$q->fetchAll(PDO::FETCH_ASSOC);
     $q=$pdo->prepare('SELECT Ma_HD,Ngay_Lap,Tong_Tien,Giam_Gia,Trang_Thai FROM Hoa_Don WHERE Ma_DL=?');$q->execute([$id]);$invoice=$q->fetch(PDO::FETCH_ASSOC)?:null;
     if($invoice){$q=$pdo->prepare('SELECT Ten_Khoan_Thu,So_Luong,Don_Gia,Thanh_Tien,Loai_Khoan_Thu,Don_Vi_Tinh FROM CTHD WHERE Ma_HD=? ORDER BY Ma_CTHD');$q->execute([$invoice['Ma_HD']]);$invoice['Chi_Tiet']=$q->fetchAll(PDO::FETCH_ASSOC);}$data['Hoa_Don']=$invoice;
     $receipt=layDatCocDatLich($id,$header['Ma_KH'],$pdo);$data['Trang_Thai_Giu']=$header['Han_Thanh_Toan']===null&&$header['Trang_Thai']==='Chờ Duyệt'?null:$receipt['Trang_Thai_Giu'];$data['Gio_Server']=$receipt['Dat_Lich']['Gio_Server'];$data['Giay_Con_Lai']=$receipt['Dat_Lich']['Giay_Con_Lai'];
-    $q=$pdo->prepare('SELECT Ma_TT,Loai_GD,Phuong_Thuc_TT,So_Tien,Trang_Thai,Cong_Thanh_Toan,Thoi_Diem_TT,Ngay_Tao FROM Thanh_Toan WHERE Ma_DL=? ORDER BY Ngay_Tao,Ma_TT');$q->execute([$id]);$payments=$q->fetchAll(PDO::FETCH_ASSOC);$paid=0;foreach($payments as $payment)if($payment['Trang_Thai']==='Thành Công'&&in_array($payment['Loai_GD'],['Đặt Cọc','Thanh Toán','Hoàn Tiền'],true))$paid+=(int)str_replace('.','',$payment['So_Tien'])*($payment['Loai_GD']==='Hoàn Tiền'?-1:1);$data['Thanh_Toan']=$payments;
-    $extras=0;foreach($data['Phu_Thu'] as $extra)if($extra['Trang_Thai']==='Đã Xác Nhận')$extras+=(int)str_replace('.','',$extra['So_Tien']);$data['Chi_Phi']=tongHopTienDichVu($header,tienBookingTuDonVi($extras),tienBookingTuDonVi($paid),$invoice);
+    $q=$pdo->prepare('SELECT Ma_TT,Loai_GD,Phuong_Thuc_TT,So_Tien,Trang_Thai,Cong_Thanh_Toan,Thoi_Diem_TT,Ngay_Tao FROM Thanh_Toan WHERE Ma_DL=? ORDER BY Ngay_Tao,Ma_TT');$q->execute([$id]);$payments=$q->fetchAll(PDO::FETCH_ASSOC);$paid=0;
+    foreach($payments as $payment){
+        $amount=(int)str_replace('.','',$payment['So_Tien']);
+        if($payment['Loai_GD']==='Hoàn Tiền'&&in_array($payment['Trang_Thai'],['Thành Công','Đã Hoàn Tiền'],true)) $paid-=$amount;
+        elseif(in_array($payment['Loai_GD'],['Đặt Cọc','Thanh Toán'],true)&&$payment['Trang_Thai']==='Thành Công') $paid+=$amount;
+    }
+    $data['Thanh_Toan']=$payments;
+    $extras=0;
+    $rescheduleFees=0;
+    foreach($data['Phu_Thu'] as $extra) {
+        if ($extra['Trang_Thai']!=='Đã Xác Nhận') continue;
+        $amount=(int)str_replace('.','',$extra['So_Tien']);
+        $extras+=$amount;
+        if ($extra['Loai_Phu_Thu']==='Khác' && $extra['Noi_Dung']===NOI_DUNG_PHI_DOI_GIO_GROOMING) $rescheduleFees+=$amount;
+    }
+    $data['Chi_Phi']=tongHopTienDichVu($header,tienBookingTuDonVi($extras),tienBookingTuDonVi($paid),$invoice);
+    if (in_array($actor['Ma_VT'],['VT02','VT05','VT06'],true)) $data['Phi_Doi_Gio_Grooming']=tienBookingTuDonVi($rescheduleFees);
     $q=$pdo->prepare("SELECT pc.Ma_CT_DP,pc.Ma_NV_Thuc_Hien,pc.Thoi_Diem_Giao,t.Ho_Ten,IF(n.Ma_CN<=>?,0,1) OR n.Trang_Thai<>'Đang Làm Việc' OR t.Ma_VT<>'VT03' OR t.Trang_Thai<>'Hoạt Động' Can_Phan_Cong_Lai FROM PC_Luu_Tru pc JOIN CT_Dat_Phong r ON r.Ma_CT_DP=pc.Ma_CT_DP JOIN Nhan_Vien n ON n.Ma_NV=pc.Ma_NV_Thuc_Hien JOIN Tai_Khoan t ON t.Ma_TK=n.Ma_TK WHERE r.Ma_DL=?");$q->execute([$header['Ma_CN'],$id]);$data['Phan_Cong_Luu_Tru']=$q->fetchAll(PDO::FETCH_ASSOC);
     if($actor['Ma_VT']==='VT03'){
         $data['Ho_Tro_Nhiem_Vu_Luu_Tru']=hoTroNhiemVuLuuTru($pdo);
@@ -203,6 +309,20 @@ function chiTietVongDoiDichVu(PDO $pdo,array $actor,string $id):array
         $ids=array_unique(array_merge(array_column($data['Chi_Tiet'],'Ma_TC'),...array_map(static fn($r)=>array_column($r['Thu_Cung'],'Ma_TC'),$data['Phong'])));
         $data['Ho_So_Thu_Cung']=[];
         if($ids){$marks=implode(',',array_fill(0,count($ids),'?'));$q=$pdo->prepare("SELECT Ma_TC,Ten_TC,Loai,Giong,Can_Nang_Kg,Ghi_Chu_Suc_Khoe FROM Thu_Cung WHERE Ma_TC IN ($marks)");$q->execute(array_values($ids));$data['Ho_So_Thu_Cung']=$q->fetchAll(PDO::FETCH_ASSOC);}
+    }
+    if(in_array($actor['Ma_VT'],['VT02','VT05'],true)){
+        $data['Tiep_Nhan']=coNguonTiepNhanDatLich($pdo)
+            ? (truyVanDichVu($pdo,'SELECT Gio_Hen,Thoi_Diem FROM Tiep_Nhan_Dat_Lich WHERE Ma_DL=?',[$id])->fetch()?:null)
+            : null;
+        $data['Ban_Giao']=coNguonBanGiaoDatLich($pdo)
+            ? (truyVanDichVu($pdo,'SELECT Thoi_Diem FROM Ban_Giao_Dat_Lich WHERE Ma_DL=?',[$id])->fetch()?:null)
+            : null;
+        if ($actor['Ma_VT']==='VT02') {
+            $data+=mocLichHenLeTan($pdo,$id,$data['Tiep_Nhan'],$data['Ban_Giao']['Thoi_Diem']??null);
+            if (in_array($header['Trang_Thai'],['Đã Hủy','Từ Chối'],true)) $data['Su_Kien_Le_Tan']=[];
+        } else {
+            $data['Ly_Do_Chan_Tiep_Nhan_Mot_Phan']=$header['Trang_Thai']==='Đã Xác Nhận' ? lyDoChanTiepNhanMotPhan($pdo,$data) : null;
+        }
     }
     if($actor['Ma_VT']==='VT01'){
         $data['Dat_Lich']=array_intersect_key($header,array_flip(['Ma_DL','Ma_CN','Ten_CN','Trang_Thai','Ghi_Chu','Ngay_Tao','Tong_Tien','Giam_Gia','Ma_Voucher','Tien_Coc_Yeu_Cau','Han_Thanh_Toan']));

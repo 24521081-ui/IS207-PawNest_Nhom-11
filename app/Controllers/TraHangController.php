@@ -279,7 +279,7 @@ function ghiNghiaVuHoanTra(PDO $pdo,array $don,array $phieu,bool $loiCuaHang):vo
     docGiaoDichCuaDon($pdo,$don['Ma_DH'],true);
     $gd=docTaiChinhPhieuBanHang($pdo,$don['Ma_DH']);
     $thu=array_values(array_filter($gd,static fn($x)=>$x['Loai_GD']==='Thanh Toán' && $x['Trang_Thai']==='Thành Công' && (bool)$x['Co_Moc_Xac_Nhan']));
-    if (count($thu)!==1 || $thu[0]['So_Tien']!==$don['Tong_Tien'] || $thu[0]['Phuong_Thuc_TT']!==$don['Phuong_Thuc_TT'] || !in_array($thu[0]['Cong_Thanh_Toan'],['PAWNEST_DEMO','POS_CASH'],true)) throw new LoiXacThuc('Chưa có khoản thu gốc đủ căn cứ.',409);
+    if (count($thu)!==1 || $thu[0]['So_Tien']!==$don['Tong_Tien'] || $thu[0]['Phuong_Thuc_TT']!==$don['Phuong_Thuc_TT'] || !in_array($thu[0]['Cong_Thanh_Toan'],['PAWNEST_DEMO','POS_CASH','POS_TRANSFER'],true)) throw new LoiXacThuc('Chưa có khoản thu gốc đủ căn cứ.',409);
     $thu=$thu[0];
     if ($thu['Cong_Thanh_Toan']==='PAWNEST_DEMO' && !moiTruongDemo()) throw new LoiXacThuc('Chỉ xử lý dữ liệu demo trong môi trường demo.',409);
     $hang=docTienDonHang($don['Tien_Hang'])-docTienDonHang($don['Giam_Tien_Hang']);
@@ -313,5 +313,5 @@ function ghiNghiaVuHoanTra(PDO $pdo,array $don,array $phieu,bool $loiCuaHang):vo
     $pdo->prepare('UPDATE Tra_Hang SET Tien_Hoan_Hang=?,Tien_Hoan_Phi_Giao=? WHERE Ma_TH=?')->execute([tienDonHangTuSoNguyen($hang),tienDonHangTuSoNguyen($phi),$phieu['Ma_TH']]);
     if ($hang+$phi===0) {$pdo->prepare("UPDATE Tra_Hang SET Trang_Thai='Hoàn Thành' WHERE Ma_TH=?")->execute([$phieu['Ma_TH']]);return;}
     $pdo->prepare("INSERT INTO Thanh_Toan(Ma_TT,Ma_DH,Loai_GD,Phuong_Thuc_TT,So_Tien,Ma_TT_Goc,Ma_TH,Trang_Thai,Request_Key,Ghi_Chu) VALUES (?,?,'Hoàn Tiền',?,?,?,?,'Cần Hoàn Tiền',?,?)")
-        ->execute(['TT'.bin2hex(random_bytes(9)),$don['Ma_DH'],$thu['Phuong_Thuc_TT'],tienDonHangTuSoNguyen($hang+$phi),$thu['Ma_TT'],$phieu['Ma_TH'],$key,json_encode(['muc_dich'=>'tra-hang','loi_cua_hang'=>$loiCuaHang],JSON_THROW_ON_ERROR)]);
+        ->execute([capMaDinhDanh($pdo,'TT'),$don['Ma_DH'],$thu['Phuong_Thuc_TT'],tienDonHangTuSoNguyen($hang+$phi),$thu['Ma_TT'],$phieu['Ma_TH'],$key,json_encode(['muc_dich'=>'tra-hang','loi_cua_hang'=>$loiCuaHang],JSON_THROW_ON_ERROR)]);
 }

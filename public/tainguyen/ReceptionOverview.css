@@ -77,19 +77,25 @@
 .overview-activity { min-width: 0; border-left: 1px solid var(--desktop-border); padding: 14px 0 0 16px; display: flex; flex-direction: column; }
 .overview-activity ul { margin: 0; padding: 0; list-style: none; max-height: clamp(328px,57vh,540px); overflow: auto; }
 .overview-activity li + li { border-top: 1px solid var(--desktop-border-subtle); }
-.overview-activity li > a { display: grid; grid-template-columns: 16px minmax(0,1fr) auto; align-items: start; gap: 10px; padding: 9px 4px; }
+.overview-activity li > :is(a,button) { display: grid; grid-template-columns: 16px minmax(0,1fr) auto; align-items: start; gap: 10px; padding: 9px 4px; }
+.overview-activity li > button { width:100%; border:0; background:none; color:inherit; font:inherit; text-align:left; cursor:pointer; }
+.desktop-overview .overview-activity li > button[aria-pressed="true"] { background:var(--desktop-active); }
 .overview-activity li .desktop-icon { width: 16px; height: 16px; margin-top: 2px; color: var(--desktop-text-secondary); }
 .overview-activity li[data-event="receive"] .desktop-icon { color: var(--desktop-receive); }
 .overview-activity li[data-event="handover"] .desktop-icon { color: var(--desktop-handover); }
 .overview-activity li strong { display: block; font-weight: 500; }
 .overview-activity li small, .overview-activity li time { display: block; font: 400 11px/16px var(--desktop-font); color: var(--desktop-text-secondary); }
 .overview-activity li time { padding-top: 2px; white-space: nowrap; }
-.overview-activity li:not(:has(a)) { padding-block: 10px; color: var(--desktop-text-secondary); }
-.desktop-overview :is(.overview-task,.overview-revenue,.overview-serving-total,.overview-breakdown a,.overview-room-legend a,.overview-activity a):hover { background: var(--desktop-hover); }
+.overview-activity li:not(:has(a,button)) { padding-block: 10px; color: var(--desktop-text-secondary); }
+.desktop-overview :is(.overview-task,.overview-revenue,.overview-serving-total,.overview-breakdown a,.overview-room-legend a,.overview-activity a,.overview-activity button):hover { background: var(--desktop-hover); }
 .overview-status { display: flex; align-items: center; gap: 8px; color: var(--desktop-text-secondary); }
 .overview-status p { margin: 0; }
 .overview-status:has(p:empty) { display: none; }
 
+@media (1000px < width <= 1180px) {
+    /* Keep activity rows clickable when the fixed panel is wider than their column. */
+    .desktop-app #reception-booking-panel .calendar-panel { right: 320px; }
+}
 @media (max-height: 760px) {
     .desktop-overview { gap: 12px; }
     .overview-activity ul { max-height: 54vh; }

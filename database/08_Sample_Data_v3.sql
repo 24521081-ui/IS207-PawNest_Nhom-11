@@ -21,16 +21,16 @@ INSERT INTO Kho (Ma_Kho,Ma_CN,Ten_Kho) VALUES
 
 -- Tai_Khoan
 INSERT INTO Tai_Khoan (Ma_TK,Ma_VT,Email,Mat_Khau_Bam,Ho_Ten,SDT) VALUES
-    ('TK_KH01', 'VT01', 'kh01@pawnest.test', '$2y$12$zBSMn6AEvVV/vF/pfV1BIOC1HZRTmmkEvm2nfGHhhoe1RIgrjO78u', 'Minh Anh', '0900000001'),
-    ('TK_KH02', 'VT01', 'kh02@pawnest.test', '$2y$12$zBSMn6AEvVV/vF/pfV1BIOC1HZRTmmkEvm2nfGHhhoe1RIgrjO78u', 'Gia Hân', '0900000002'),
-    ('TK_KH03', 'VT01', 'kh03@pawnest.test', '$2y$12$zBSMn6AEvVV/vF/pfV1BIOC1HZRTmmkEvm2nfGHhhoe1RIgrjO78u', 'Hoàng Nam', '0900000003'),
-    ('TK_KH04', 'VT01', 'kh04@pawnest.test', '$2y$12$zBSMn6AEvVV/vF/pfV1BIOC1HZRTmmkEvm2nfGHhhoe1RIgrjO78u', 'Thanh Trúc', '0900000004'),
-    ('TK_KH05', 'VT01', 'kh05@pawnest.test', '$2y$12$zBSMn6AEvVV/vF/pfV1BIOC1HZRTmmkEvm2nfGHhhoe1RIgrjO78u', 'Bảo Ngọc', '0900000005'),
-    ('TK_KH06', 'VT01', 'kh06@pawnest.test', '$2y$12$zBSMn6AEvVV/vF/pfV1BIOC1HZRTmmkEvm2nfGHhhoe1RIgrjO78u', 'Quang Huy', '0900000006'),
-    ('TK_KH07', 'VT01', 'kh07@pawnest.test', '$2y$12$zBSMn6AEvVV/vF/pfV1BIOC1HZRTmmkEvm2nfGHhhoe1RIgrjO78u', 'Khánh Linh', '0900000007'),
-    ('TK_KH08', 'VT01', 'kh08@pawnest.test', '$2y$12$zBSMn6AEvVV/vF/pfV1BIOC1HZRTmmkEvm2nfGHhhoe1RIgrjO78u', 'Tuấn Kiệt', '0900000008'),
-    ('TK_KH09', 'VT01', 'kh09@pawnest.test', '$2y$12$zBSMn6AEvVV/vF/pfV1BIOC1HZRTmmkEvm2nfGHhhoe1RIgrjO78u', 'Phương Vy', '0900000009'),
-    ('TK_KH10', 'VT01', 'kh10@pawnest.test', '$2y$12$zBSMn6AEvVV/vF/pfV1BIOC1HZRTmmkEvm2nfGHhhoe1RIgrjO78u', 'Đức Anh', '0900000010'),
+    ('TK_KH00001', 'VT01', 'kh01@pawnest.test', '$2y$12$zBSMn6AEvVV/vF/pfV1BIOC1HZRTmmkEvm2nfGHhhoe1RIgrjO78u', 'Minh Anh', '0900000001'),
+    ('TK_KH00002', 'VT01', 'kh02@pawnest.test', '$2y$12$zBSMn6AEvVV/vF/pfV1BIOC1HZRTmmkEvm2nfGHhhoe1RIgrjO78u', 'Gia Hân', '0900000002'),
+    ('TK_KH00003', 'VT01', 'kh03@pawnest.test', '$2y$12$zBSMn6AEvVV/vF/pfV1BIOC1HZRTmmkEvm2nfGHhhoe1RIgrjO78u', 'Hoàng Nam', '0900000003'),
+    ('TK_KH00004', 'VT01', 'kh04@pawnest.test', '$2y$12$zBSMn6AEvVV/vF/pfV1BIOC1HZRTmmkEvm2nfGHhhoe1RIgrjO78u', 'Thanh Trúc', '0900000004'),
+    ('TK_KH00005', 'VT01', 'kh05@pawnest.test', '$2y$12$zBSMn6AEvVV/vF/pfV1BIOC1HZRTmmkEvm2nfGHhhoe1RIgrjO78u', 'Bảo Ngọc', '0900000005'),
+    ('TK_KH00006', 'VT01', 'kh06@pawnest.test', '$2y$12$zBSMn6AEvVV/vF/pfV1BIOC1HZRTmmkEvm2nfGHhhoe1RIgrjO78u', 'Quang Huy', '0900000006'),
+    ('TK_KH00007', 'VT01', 'kh07@pawnest.test', '$2y$12$zBSMn6AEvVV/vF/pfV1BIOC1HZRTmmkEvm2nfGHhhoe1RIgrjO78u', 'Khánh Linh', '0900000007'),
+    ('TK_KH00008', 'VT01', 'kh08@pawnest.test', '$2y$12$zBSMn6AEvVV/vF/pfV1BIOC1HZRTmmkEvm2nfGHhhoe1RIgrjO78u', 'Tuấn Kiệt', '0900000008'),
+    ('TK_KH00009', 'VT01', 'kh09@pawnest.test', '$2y$12$zBSMn6AEvVV/vF/pfV1BIOC1HZRTmmkEvm2nfGHhhoe1RIgrjO78u', 'Phương Vy', '0900000009'),
+    ('TK_KH00010', 'VT01', 'kh10@pawnest.test', '$2y$12$zBSMn6AEvVV/vF/pfV1BIOC1HZRTmmkEvm2nfGHhhoe1RIgrjO78u', 'Đức Anh', '0900000010'),
     ('TK_TQL', 'VT06', 'admin@pawnest.test', '$2y$12$zBSMn6AEvVV/vF/pfV1BIOC1HZRTmmkEvm2nfGHhhoe1RIgrjO78u', 'Tổng quản lý Demo', NULL),
     ('TK_LT01', 'VT02', 'lt01@pawnest.test', '$2y$12$zBSMn6AEvVV/vF/pfV1BIOC1HZRTmmkEvm2nfGHhhoe1RIgrjO78u', 'Lễ tân Thảo Điền', NULL),
     ('TK_CS01', 'VT03', 'cs01@pawnest.test', '$2y$12$zBSMn6AEvVV/vF/pfV1BIOC1HZRTmmkEvm2nfGHhhoe1RIgrjO78u', 'Chăm sóc Thảo Điền', NULL),
@@ -51,16 +51,16 @@ INSERT INTO Tai_Khoan (Ma_TK,Ma_VT,Email,Mat_Khau_Bam,Ho_Ten,SDT) VALUES
 
 -- Khach_Hang
 INSERT INTO Khach_Hang (Ma_KH,Ma_TK,Ho_Ten,SDT,Email) VALUES
-    ('KH01', 'TK_KH01', 'Minh Anh', '0900000001', 'kh01@pawnest.test'),
-    ('KH02', 'TK_KH02', 'Gia Hân', '0900000002', 'kh02@pawnest.test'),
-    ('KH03', 'TK_KH03', 'Hoàng Nam', '0900000003', 'kh03@pawnest.test'),
-    ('KH04', 'TK_KH04', 'Thanh Trúc', '0900000004', 'kh04@pawnest.test'),
-    ('KH05', 'TK_KH05', 'Bảo Ngọc', '0900000005', 'kh05@pawnest.test'),
-    ('KH06', 'TK_KH06', 'Quang Huy', '0900000006', 'kh06@pawnest.test'),
-    ('KH07', 'TK_KH07', 'Khánh Linh', '0900000007', 'kh07@pawnest.test'),
-    ('KH08', 'TK_KH08', 'Tuấn Kiệt', '0900000008', 'kh08@pawnest.test'),
-    ('KH09', 'TK_KH09', 'Phương Vy', '0900000009', 'kh09@pawnest.test'),
-    ('KH10', 'TK_KH10', 'Đức Anh', '0900000010', 'kh10@pawnest.test');
+    ('KH00001', 'TK_KH00001', 'Minh Anh', '0900000001', 'kh01@pawnest.test'),
+    ('KH00002', 'TK_KH00002', 'Gia Hân', '0900000002', 'kh02@pawnest.test'),
+    ('KH00003', 'TK_KH00003', 'Hoàng Nam', '0900000003', 'kh03@pawnest.test'),
+    ('KH00004', 'TK_KH00004', 'Thanh Trúc', '0900000004', 'kh04@pawnest.test'),
+    ('KH00005', 'TK_KH00005', 'Bảo Ngọc', '0900000005', 'kh05@pawnest.test'),
+    ('KH00006', 'TK_KH00006', 'Quang Huy', '0900000006', 'kh06@pawnest.test'),
+    ('KH00007', 'TK_KH00007', 'Khánh Linh', '0900000007', 'kh07@pawnest.test'),
+    ('KH00008', 'TK_KH00008', 'Tuấn Kiệt', '0900000008', 'kh08@pawnest.test'),
+    ('KH00009', 'TK_KH00009', 'Phương Vy', '0900000009', 'kh09@pawnest.test'),
+    ('KH00010', 'TK_KH00010', 'Đức Anh', '0900000010', 'kh10@pawnest.test');
 
 -- Nhan_Vien
 INSERT INTO Nhan_Vien (Ma_NV,Ma_TK,Ma_CN,Ngay_Vao_Lam,Luong_Co_Ban) VALUES
@@ -84,54 +84,54 @@ INSERT INTO Nhan_Vien (Ma_NV,Ma_TK,Ma_CN,Ngay_Vao_Lam,Luong_Co_Ban) VALUES
 
 -- Dia_Chi_KH
 INSERT INTO Dia_Chi_KH (Ma_KH,Ten_Nguoi_Nhan,SDT,Dia_Chi,Tinh_Thanh,Phuong_Xa,Mac_Dinh) VALUES
-    ('KH01', 'Minh Anh', '0900000001', '11 Đường Demo', 'TP. Hồ Chí Minh', 'An Khánh', 1),
-    ('KH01', 'Minh Anh', '0900000001', '12 Đường Demo', 'TP. Hồ Chí Minh', 'An Khánh', 0),
-    ('KH02', 'Gia Hân', '0900000002', '11 Đường Demo', 'TP. Hồ Chí Minh', 'Phú Nhuận', 1),
-    ('KH02', 'Gia Hân', '0900000002', '12 Đường Demo', 'TP. Hồ Chí Minh', 'Phú Nhuận', 0),
-    ('KH03', 'Hoàng Nam', '0900000003', '11 Đường Demo', 'TP. Hồ Chí Minh', 'Tân Mỹ', 1),
-    ('KH03', 'Hoàng Nam', '0900000003', '12 Đường Demo', 'TP. Hồ Chí Minh', 'Tân Mỹ', 0),
-    ('KH04', 'Thanh Trúc', '0900000004', '11 Đường Demo', 'TP. Hồ Chí Minh', 'Bình Thạnh', 1),
-    ('KH04', 'Thanh Trúc', '0900000004', '12 Đường Demo', 'TP. Hồ Chí Minh', 'Bình Thạnh', 0),
-    ('KH05', 'Bảo Ngọc', '0900000005', '11 Đường Demo', 'TP. Hồ Chí Minh', 'An Khánh', 1),
-    ('KH05', 'Bảo Ngọc', '0900000005', '12 Đường Demo', 'TP. Hồ Chí Minh', 'An Khánh', 0),
-    ('KH06', 'Quang Huy', '0900000006', '11 Đường Demo', 'TP. Hồ Chí Minh', 'Phú Nhuận', 1),
-    ('KH06', 'Quang Huy', '0900000006', '12 Đường Demo', 'TP. Hồ Chí Minh', 'Phú Nhuận', 0),
-    ('KH07', 'Khánh Linh', '0900000007', '11 Đường Demo', 'TP. Hồ Chí Minh', 'Tân Mỹ', 1),
-    ('KH07', 'Khánh Linh', '0900000007', '12 Đường Demo', 'TP. Hồ Chí Minh', 'Tân Mỹ', 0),
-    ('KH08', 'Tuấn Kiệt', '0900000008', '11 Đường Demo', 'TP. Hồ Chí Minh', 'Bình Thạnh', 1),
-    ('KH08', 'Tuấn Kiệt', '0900000008', '12 Đường Demo', 'TP. Hồ Chí Minh', 'Bình Thạnh', 0),
-    ('KH09', 'Phương Vy', '0900000009', '11 Đường Demo', 'TP. Hồ Chí Minh', 'An Khánh', 1),
-    ('KH09', 'Phương Vy', '0900000009', '12 Đường Demo', 'TP. Hồ Chí Minh', 'An Khánh', 0),
-    ('KH10', 'Đức Anh', '0900000010', '11 Đường Demo', 'TP. Hồ Chí Minh', 'Phú Nhuận', 1),
-    ('KH10', 'Đức Anh', '0900000010', '12 Đường Demo', 'TP. Hồ Chí Minh', 'Phú Nhuận', 0);
+    ('KH00001', 'Minh Anh', '0900000001', '11 Đường Demo', 'TP. Hồ Chí Minh', 'An Khánh', 1),
+    ('KH00001', 'Minh Anh', '0900000001', '12 Đường Demo', 'TP. Hồ Chí Minh', 'An Khánh', 0),
+    ('KH00002', 'Gia Hân', '0900000002', '11 Đường Demo', 'TP. Hồ Chí Minh', 'Phú Nhuận', 1),
+    ('KH00002', 'Gia Hân', '0900000002', '12 Đường Demo', 'TP. Hồ Chí Minh', 'Phú Nhuận', 0),
+    ('KH00003', 'Hoàng Nam', '0900000003', '11 Đường Demo', 'TP. Hồ Chí Minh', 'Tân Mỹ', 1),
+    ('KH00003', 'Hoàng Nam', '0900000003', '12 Đường Demo', 'TP. Hồ Chí Minh', 'Tân Mỹ', 0),
+    ('KH00004', 'Thanh Trúc', '0900000004', '11 Đường Demo', 'TP. Hồ Chí Minh', 'Bình Thạnh', 1),
+    ('KH00004', 'Thanh Trúc', '0900000004', '12 Đường Demo', 'TP. Hồ Chí Minh', 'Bình Thạnh', 0),
+    ('KH00005', 'Bảo Ngọc', '0900000005', '11 Đường Demo', 'TP. Hồ Chí Minh', 'An Khánh', 1),
+    ('KH00005', 'Bảo Ngọc', '0900000005', '12 Đường Demo', 'TP. Hồ Chí Minh', 'An Khánh', 0),
+    ('KH00006', 'Quang Huy', '0900000006', '11 Đường Demo', 'TP. Hồ Chí Minh', 'Phú Nhuận', 1),
+    ('KH00006', 'Quang Huy', '0900000006', '12 Đường Demo', 'TP. Hồ Chí Minh', 'Phú Nhuận', 0),
+    ('KH00007', 'Khánh Linh', '0900000007', '11 Đường Demo', 'TP. Hồ Chí Minh', 'Tân Mỹ', 1),
+    ('KH00007', 'Khánh Linh', '0900000007', '12 Đường Demo', 'TP. Hồ Chí Minh', 'Tân Mỹ', 0),
+    ('KH00008', 'Tuấn Kiệt', '0900000008', '11 Đường Demo', 'TP. Hồ Chí Minh', 'Bình Thạnh', 1),
+    ('KH00008', 'Tuấn Kiệt', '0900000008', '12 Đường Demo', 'TP. Hồ Chí Minh', 'Bình Thạnh', 0),
+    ('KH00009', 'Phương Vy', '0900000009', '11 Đường Demo', 'TP. Hồ Chí Minh', 'An Khánh', 1),
+    ('KH00009', 'Phương Vy', '0900000009', '12 Đường Demo', 'TP. Hồ Chí Minh', 'An Khánh', 0),
+    ('KH00010', 'Đức Anh', '0900000010', '11 Đường Demo', 'TP. Hồ Chí Minh', 'Phú Nhuận', 1),
+    ('KH00010', 'Đức Anh', '0900000010', '12 Đường Demo', 'TP. Hồ Chí Minh', 'Phú Nhuận', 0);
 
 -- Thu_Cung
 INSERT INTO Thu_Cung (Ma_TC,Ma_KH,Ten_TC,Loai,Giong,Can_Nang_Kg) VALUES
-    ('TC01', 'KH01', 'Bông', 'Chó', 'Poodle', 3.25),
-    ('TC02', 'KH02', 'Milo', 'Chó', 'Corgi', 12.40),
-    ('TC03', 'KH03', 'Miu', 'Mèo', 'Anh lông ngắn', 4.65),
-    ('TC04', 'KH04', 'Coco', 'Chó', 'Poodle', 3.15),
-    ('TC05', 'KH05', 'Nâu', 'Chó', 'Golden Retriever', 28.50),
-    ('TC06', 'KH06', 'Mochi', 'Mèo', 'Ragdoll', 5.35),
-    ('TC07', 'KH07', 'Bơ', 'Chó', 'Shiba Inu', 9.60),
-    ('TC08', 'KH08', 'Đậu', 'Chó', 'Chihuahua', 1.85),
-    ('TC09', 'KH09', 'Mây', 'Mèo', 'Mèo ta', 3.80),
-    ('TC10', 'KH10', 'Lucky', 'Chó', 'Labrador', 31.20),
-    ('TC11', 'KH01', 'Kem', 'Chó', 'Pomeranian', 2.85),
-    ('TC12', 'KH02', 'Mun', 'Mèo', 'Ba Tư', 4.20),
-    ('TC13', 'KH03', 'Pudding', 'Chó', 'Beagle', 15.10),
-    ('TC14', 'KH04', 'Sữa', 'Chó', 'Pug', 7.45),
-    ('TC15', 'KH05', 'Teddy', 'Mèo', 'Scottish Fold', 4.95),
-    ('TC16', 'KH06', 'Nấm', 'Mèo', 'Anh lông dài', 4.50),
-    ('TC17', 'KH07', 'Leo', 'Mèo', 'Maine Coon', 8.75),
-    ('TC18', 'KH08', 'Max', 'Chó', 'Alaska', 38.50),
-    ('TC19', 'KH09', 'Mây Nhỏ', 'Chó', 'Samoyed', 22.65),
-    ('TC20', 'KH10', 'Xíu', 'Mèo', 'Mèo ta', 2.45),
-    ('TC21', 'KH01', 'Tôm', 'Chó', 'Poodle', 5.05),
-    ('TC22', 'KH02', 'Bắp', 'Chó', 'Corgi', 14.95),
-    ('TC23', 'KH03', 'Simba', 'Mèo', 'Bengal', 6.25),
-    ('TC24', 'KH04', 'Bon', 'Chó', 'Beagle', 15.10),
-    ('TC25', 'KH05', 'Nâu Nhỏ', 'Chó', 'Dachshund', 8.35);
+    ('TC01', 'KH00001', 'Bông', 'Chó', 'Poodle', 3.25),
+    ('TC02', 'KH00002', 'Milo', 'Chó', 'Corgi', 12.40),
+    ('TC03', 'KH00003', 'Miu', 'Mèo', 'Anh lông ngắn', 4.65),
+    ('TC04', 'KH00004', 'Coco', 'Chó', 'Poodle', 3.15),
+    ('TC05', 'KH00005', 'Nâu', 'Chó', 'Golden Retriever', 28.50),
+    ('TC06', 'KH00006', 'Mochi', 'Mèo', 'Ragdoll', 5.35),
+    ('TC07', 'KH00007', 'Bơ', 'Chó', 'Shiba Inu', 9.60),
+    ('TC08', 'KH00008', 'Đậu', 'Chó', 'Chihuahua', 1.85),
+    ('TC09', 'KH00009', 'Mây', 'Mèo', 'Mèo ta', 3.80),
+    ('TC10', 'KH00010', 'Lucky', 'Chó', 'Labrador', 31.20),
+    ('TC11', 'KH00001', 'Kem', 'Chó', 'Pomeranian', 2.85),
+    ('TC12', 'KH00002', 'Mun', 'Mèo', 'Ba Tư', 4.20),
+    ('TC13', 'KH00003', 'Pudding', 'Chó', 'Beagle', 15.10),
+    ('TC14', 'KH00004', 'Sữa', 'Chó', 'Pug', 7.45),
+    ('TC15', 'KH00005', 'Teddy', 'Mèo', 'Scottish Fold', 4.95),
+    ('TC16', 'KH00006', 'Nấm', 'Mèo', 'Anh lông dài', 4.50),
+    ('TC17', 'KH00007', 'Leo', 'Mèo', 'Maine Coon', 8.75),
+    ('TC18', 'KH00008', 'Max', 'Chó', 'Alaska', 38.50),
+    ('TC19', 'KH00009', 'Mây Nhỏ', 'Chó', 'Samoyed', 22.65),
+    ('TC20', 'KH00010', 'Xíu', 'Mèo', 'Mèo ta', 2.45),
+    ('TC21', 'KH00001', 'Tôm', 'Chó', 'Poodle', 5.05),
+    ('TC22', 'KH00002', 'Bắp', 'Chó', 'Corgi', 14.95),
+    ('TC23', 'KH00003', 'Simba', 'Mèo', 'Bengal', 6.25),
+    ('TC24', 'KH00004', 'Bon', 'Chó', 'Beagle', 15.10),
+    ('TC25', 'KH00005', 'Nâu Nhỏ', 'Chó', 'Dachshund', 8.35);
 
 -- Danh_Muc_Dich_Vu
 INSERT INTO Danh_Muc_Dich_Vu (Ma_DM_DV,Ten_DM_DV) VALUES
@@ -876,16 +876,16 @@ CALL sp_bien_dong_ton('K04','SKU051',10,0,'RECEIPT','PN08','NV016');
 
 -- Gio_Hang
 INSERT INTO Gio_Hang (Ma_GH,Ma_KH) VALUES
-    ('GH01', 'KH01'),
-    ('GH02', 'KH02'),
-    ('GH03', 'KH03'),
-    ('GH04', 'KH04'),
-    ('GH05', 'KH05'),
-    ('GH06', 'KH06'),
-    ('GH07', 'KH07'),
-    ('GH08', 'KH08'),
-    ('GH09', 'KH09'),
-    ('GH10', 'KH10');
+    ('GH01', 'KH00001'),
+    ('GH02', 'KH00002'),
+    ('GH03', 'KH00003'),
+    ('GH04', 'KH00004'),
+    ('GH05', 'KH00005'),
+    ('GH06', 'KH00006'),
+    ('GH07', 'KH00007'),
+    ('GH08', 'KH00008'),
+    ('GH09', 'KH00009'),
+    ('GH10', 'KH00010');
 
 -- CT_Gio_Hang
 INSERT INTO CT_Gio_Hang (Ma_GH,Ma_SKU,Ma_CN,So_Luong,Han_Luu) VALUES
@@ -915,99 +915,99 @@ INSERT INTO Voucher (Ma_Voucher,Loai,Gia_Tri,Don_Toi_Thieu,Giam_Toi_Da,Bat_Dau,K
 
 -- Don_Hang
 INSERT INTO Don_Hang (Ma_DH,Ma_KH,Ma_CN,Ma_PTG,Kenh_Ban,Phuong_Thuc_TT,Trang_Thai,Ten_Nguoi_Nhan,SDT_Nguoi_Nhan,Dia_Chi_Giao_Hang,Tien_Hang,Phi_Giao,Khoang_Cach_Giao,Han_Thanh_Toan,Ngay_Hoan_Thanh) VALUES
-    ('DH01', 'KH01', 'CN01', 'PTG01', 'Trực Tuyến', 'Trực Tuyến', 'Chờ Thanh Toán', 'Minh Anh', '0900000001', '11 Đường Demo, TP. Hồ Chí Minh', 155000, 25000, 5, NOW() + INTERVAL 15 MINUTE, NULL);
+    ('DH000001', 'KH00001', 'CN01', 'PTG01', 'Trực Tuyến', 'Trực Tuyến', 'Chờ Thanh Toán', 'Minh Anh', '0900000001', '11 Đường Demo, TP. Hồ Chí Minh', 155000, 25000, 5, NOW() + INTERVAL 15 MINUTE, NULL);
 
 -- CT_Don_Hang
 INSERT INTO CT_Don_Hang (Ma_DH,Ma_SKU,Ten_Hang_Khi_Dat,So_Luong,Don_Gia_Khi_Dat,Gia_Von_Khi_Ban) VALUES
-    ('DH01', 'SKU012', 'Royal Canin Mini Adult - 2kg', 1, 155000, NULL);
-CALL sp_bien_dong_ton('K01', 'SKU012', 0, 1, 'ORDER_HOLD', 'DH01', NULL);
+    ('DH000001', 'SKU012', 'Royal Canin Mini Adult - 2kg', 1, 155000, NULL);
+CALL sp_bien_dong_ton('K01', 'SKU012', 0, 1, 'ORDER_HOLD', 'DH000001', NULL);
 
 -- Thanh_Toan
 INSERT INTO Thanh_Toan (Ma_TT,Ma_DH,Phuong_Thuc_TT,So_Tien,Trang_Thai,Thoi_Diem_TT) VALUES
-    ('TTDH01', 'DH01', 'Trực Tuyến', 180000, 'Chờ Xác Nhận', NULL);
+    ('TT000001', 'DH000001', 'Trực Tuyến', 180000, 'Chờ Xác Nhận', NULL);
 
 -- Don_Hang
 INSERT INTO Don_Hang (Ma_DH,Ma_KH,Ma_CN,Ma_PTG,Kenh_Ban,Phuong_Thuc_TT,Trang_Thai,Ten_Nguoi_Nhan,SDT_Nguoi_Nhan,Dia_Chi_Giao_Hang,Tien_Hang,Phi_Giao,Khoang_Cach_Giao,Han_Thanh_Toan,Ngay_Hoan_Thanh) VALUES
-    ('DH02', 'KH02', 'CN01', 'PTG01', 'Trực Tuyến', 'COD', 'Chờ Xử Lý', 'Gia Hân', '0900000002', '11 Đường Demo, TP. Hồ Chí Minh', 110000, 25000, 5, NULL, NULL);
+    ('DH000002', 'KH00002', 'CN01', 'PTG01', 'Trực Tuyến', 'COD', 'Chờ Xử Lý', 'Gia Hân', '0900000002', '11 Đường Demo, TP. Hồ Chí Minh', 110000, 25000, 5, NULL, NULL);
 
 -- CT_Don_Hang
 INSERT INTO CT_Don_Hang (Ma_DH,Ma_SKU,Ten_Hang_Khi_Dat,So_Luong,Don_Gia_Khi_Dat,Gia_Von_Khi_Ban) VALUES
-    ('DH02', 'SKU021', 'Royal Canin Indoor - 800g', 1, 110000, NULL);
-CALL sp_bien_dong_ton('K01', 'SKU021', 0, 1, 'ORDER_HOLD', 'DH02', NULL);
+    ('DH000002', 'SKU021', 'Royal Canin Indoor - 800g', 1, 110000, NULL);
+CALL sp_bien_dong_ton('K01', 'SKU021', 0, 1, 'ORDER_HOLD', 'DH000002', NULL);
 
 -- Don_Hang
 INSERT INTO Don_Hang (Ma_DH,Ma_KH,Ma_CN,Ma_PTG,Kenh_Ban,Phuong_Thuc_TT,Trang_Thai,Ten_Nguoi_Nhan,SDT_Nguoi_Nhan,Dia_Chi_Giao_Hang,Tien_Hang,Phi_Giao,Khoang_Cach_Giao,Han_Thanh_Toan,Ngay_Hoan_Thanh) VALUES
-    ('DH03', 'KH03', 'CN01', 'PTG01', 'Trực Tuyến', 'COD', 'Đang Chuẩn Bị', 'Hoàng Nam', '0900000003', '11 Đường Demo, TP. Hồ Chí Minh', 160000, 25000, 5, NULL, NULL);
+    ('DH000003', 'KH00003', 'CN01', 'PTG01', 'Trực Tuyến', 'COD', 'Đang Chuẩn Bị', 'Hoàng Nam', '0900000003', '11 Đường Demo, TP. Hồ Chí Minh', 160000, 25000, 5, NULL, NULL);
 
 -- CT_Don_Hang
 INSERT INTO CT_Don_Hang (Ma_DH,Ma_SKU,Ten_Hang_Khi_Dat,So_Luong,Don_Gia_Khi_Dat,Gia_Von_Khi_Ban) VALUES
-    ('DH03', 'SKU022', 'Royal Canin Indoor - 2kg', 1, 160000, NULL);
-CALL sp_bien_dong_ton('K01', 'SKU022', 0, 1, 'ORDER_HOLD', 'DH03', NULL);
+    ('DH000003', 'SKU022', 'Royal Canin Indoor - 2kg', 1, 160000, NULL);
+CALL sp_bien_dong_ton('K01', 'SKU022', 0, 1, 'ORDER_HOLD', 'DH000003', NULL);
 
 -- Don_Hang
 INSERT INTO Don_Hang (Ma_DH,Ma_KH,Ma_CN,Ma_PTG,Kenh_Ban,Phuong_Thuc_TT,Trang_Thai,Ten_Nguoi_Nhan,SDT_Nguoi_Nhan,Dia_Chi_Giao_Hang,Tien_Hang,Phi_Giao,Khoang_Cach_Giao,Han_Thanh_Toan,Ngay_Hoan_Thanh) VALUES
-    ('DH04', 'KH04', 'CN01', 'PTG01', 'Trực Tuyến', 'COD', 'Đang Giao', 'Thanh Trúc', '0900000004', '11 Đường Demo, TP. Hồ Chí Minh', 115000, 25000, 5, NULL, NULL);
+    ('DH000004', 'KH00004', 'CN01', 'PTG01', 'Trực Tuyến', 'COD', 'Đang Giao', 'Thanh Trúc', '0900000004', '11 Đường Demo, TP. Hồ Chí Minh', 115000, 25000, 5, NULL, NULL);
 
 -- CT_Don_Hang
 INSERT INTO CT_Don_Hang (Ma_DH,Ma_SKU,Ten_Hang_Khi_Dat,So_Luong,Don_Gia_Khi_Dat,Gia_Von_Khi_Ban) VALUES
-    ('DH04', 'SKU031', 'Hạt chó SmartHeart - 800g', 1, 115000, (SELECT Gia_Von_Binh_Quan FROM Ton_Kho WHERE Ma_Kho='K01' AND Ma_SKU='SKU031'));
-CALL sp_bien_dong_ton('K01', 'SKU031', 0, 1, 'ORDER_HOLD', 'DH04', NULL);
-CALL sp_bien_dong_ton('K01', 'SKU031', -1, -1, 'ORDER_OUT', 'DH04', 'NV004');
+    ('DH000004', 'SKU031', 'Hạt chó SmartHeart - 800g', 1, 115000, (SELECT Gia_Von_Binh_Quan FROM Ton_Kho WHERE Ma_Kho='K01' AND Ma_SKU='SKU031'));
+CALL sp_bien_dong_ton('K01', 'SKU031', 0, 1, 'ORDER_HOLD', 'DH000004', NULL);
+CALL sp_bien_dong_ton('K01', 'SKU031', -1, -1, 'ORDER_OUT', 'DH000004', 'NV004');
 
 -- Don_Hang
 INSERT INTO Don_Hang (Ma_DH,Ma_KH,Ma_CN,Ma_PTG,Kenh_Ban,Phuong_Thuc_TT,Trang_Thai,Ten_Nguoi_Nhan,SDT_Nguoi_Nhan,Dia_Chi_Giao_Hang,Tien_Hang,Phi_Giao,Khoang_Cach_Giao,Han_Thanh_Toan,Ngay_Hoan_Thanh) VALUES
-    ('DH05', 'KH05', 'CN01', 'PTG01', 'Trực Tuyến', 'COD', 'Hoàn Thành', 'Bảo Ngọc', '0900000005', '11 Đường Demo, TP. Hồ Chí Minh', 165000, 25000, 5, NULL, '2026-12-08 16:00:00');
+    ('DH000005', 'KH00005', 'CN01', 'PTG01', 'Trực Tuyến', 'COD', 'Hoàn Thành', 'Bảo Ngọc', '0900000005', '11 Đường Demo, TP. Hồ Chí Minh', 165000, 25000, 5, NULL, '2026-12-08 16:00:00');
 
 -- CT_Don_Hang
 INSERT INTO CT_Don_Hang (Ma_DH,Ma_SKU,Ten_Hang_Khi_Dat,So_Luong,Don_Gia_Khi_Dat,Gia_Von_Khi_Ban) VALUES
-    ('DH05', 'SKU032', 'Hạt chó SmartHeart - 2kg', 1, 165000, (SELECT Gia_Von_Binh_Quan FROM Ton_Kho WHERE Ma_Kho='K01' AND Ma_SKU='SKU032'));
-CALL sp_bien_dong_ton('K01', 'SKU032', 0, 1, 'ORDER_HOLD', 'DH05', NULL);
-CALL sp_bien_dong_ton('K01', 'SKU032', -1, -1, 'ORDER_OUT', 'DH05', 'NV004');
+    ('DH000005', 'SKU032', 'Hạt chó SmartHeart - 2kg', 1, 165000, (SELECT Gia_Von_Binh_Quan FROM Ton_Kho WHERE Ma_Kho='K01' AND Ma_SKU='SKU032'));
+CALL sp_bien_dong_ton('K01', 'SKU032', 0, 1, 'ORDER_HOLD', 'DH000005', NULL);
+CALL sp_bien_dong_ton('K01', 'SKU032', -1, -1, 'ORDER_OUT', 'DH000005', 'NV004');
 
 -- Thanh_Toan
 INSERT INTO Thanh_Toan (Ma_TT,Ma_DH,Phuong_Thuc_TT,So_Tien,Trang_Thai,Thoi_Diem_TT) VALUES
-    ('TTDH05', 'DH05', 'COD', 190000, 'Thành Công', '2026-12-08 16:00:00');
-CALL sp_lap_hoa_don_don_hang('HDDH05', 'DH05');
+    ('TT000002', 'DH000005', 'COD', 190000, 'Thành Công', '2026-12-08 16:00:00');
+CALL sp_lap_hoa_don_don_hang('HD000001', 'DH000005');
 
 -- Don_Hang
 INSERT INTO Don_Hang (Ma_DH,Ma_KH,Ma_CN,Ma_PTG,Kenh_Ban,Phuong_Thuc_TT,Trang_Thai,Ten_Nguoi_Nhan,SDT_Nguoi_Nhan,Dia_Chi_Giao_Hang,Tien_Hang,Phi_Giao,Khoang_Cach_Giao,Han_Thanh_Toan,Ngay_Hoan_Thanh) VALUES
-    ('DH06', 'KH06', 'CN01', 'PTG01', 'Trực Tuyến', 'COD', 'Đã Hủy', 'Quang Huy', '0900000006', '11 Đường Demo, TP. Hồ Chí Minh', 120000, 25000, 5, NULL, NULL);
+    ('DH000006', 'KH00006', 'CN01', 'PTG01', 'Trực Tuyến', 'COD', 'Đã Hủy', 'Quang Huy', '0900000006', '11 Đường Demo, TP. Hồ Chí Minh', 120000, 25000, 5, NULL, NULL);
 
 -- CT_Don_Hang
 INSERT INTO CT_Don_Hang (Ma_DH,Ma_SKU,Ten_Hang_Khi_Dat,So_Luong,Don_Gia_Khi_Dat,Gia_Von_Khi_Ban) VALUES
-    ('DH06', 'SKU041', 'Hạt mèo Me-O - 800g', 1, 120000, NULL);
-CALL sp_bien_dong_ton('K01', 'SKU041', 0, 1, 'ORDER_HOLD', 'DH06', NULL);
-CALL sp_bien_dong_ton('K01', 'SKU041', 0, -1, 'ORDER_RELEASE', 'DH06', NULL);
+    ('DH000006', 'SKU041', 'Hạt mèo Me-O - 800g', 1, 120000, NULL);
+CALL sp_bien_dong_ton('K01', 'SKU041', 0, 1, 'ORDER_HOLD', 'DH000006', NULL);
+CALL sp_bien_dong_ton('K01', 'SKU041', 0, -1, 'ORDER_RELEASE', 'DH000006', NULL);
 
 -- Bán tại quầy, PAW10; không giữ hàng trước khi bán.
-INSERT INTO Don_Hang (Ma_DH,Ma_KH,Ma_CN,Ma_NV_Ho_Tro,Ma_Voucher,Kenh_Ban,Phuong_Thuc_TT,Trang_Thai,Tien_Hang,Giam_Tien_Hang,Ngay_Tao,Ngay_Hoan_Thanh) VALUES ('DH07','KH07','CN01','NV002','PAW10','POS','Tiền Mặt','Hoàn Thành',310000,31000,'2026-12-09 10:00:00','2026-12-09 10:00:00');
-INSERT INTO CT_Don_Hang (Ma_DH,Ma_SKU,Ten_Hang_Khi_Dat,So_Luong,Don_Gia_Khi_Dat,Gia_Von_Khi_Ban,Tien_Giam_Phan_Bo) SELECT 'DH07','SKU012','Royal Canin Mini Adult - 2kg',2,155000,Gia_Von_Binh_Quan,31000 FROM Ton_Kho WHERE Ma_Kho='K01' AND Ma_SKU='SKU012';
-CALL sp_bien_dong_ton('K01','SKU012',-2,0,'POS_OUT','DH07','NV002');
-INSERT INTO Thanh_Toan (Ma_TT,Ma_DH,Phuong_Thuc_TT,So_Tien,Trang_Thai,Thoi_Diem_TT) VALUES ('TTDH07','DH07','Tiền Mặt',279000,'Thành Công','2026-12-09 10:00:00');
-CALL sp_lap_hoa_don_don_hang('HDDH07','DH07');
+INSERT INTO Don_Hang (Ma_DH,Ma_KH,Ma_CN,Ma_NV_Ho_Tro,Ma_Voucher,Kenh_Ban,Phuong_Thuc_TT,Trang_Thai,Tien_Hang,Giam_Tien_Hang,Ngay_Tao,Ngay_Hoan_Thanh) VALUES ('DH000007','KH00007','CN01','NV002','PAW10','POS','Tiền Mặt','Hoàn Thành',310000,31000,'2026-12-09 10:00:00','2026-12-09 10:00:00');
+INSERT INTO CT_Don_Hang (Ma_DH,Ma_SKU,Ten_Hang_Khi_Dat,So_Luong,Don_Gia_Khi_Dat,Gia_Von_Khi_Ban,Tien_Giam_Phan_Bo) SELECT 'DH000007','SKU012','Royal Canin Mini Adult - 2kg',2,155000,Gia_Von_Binh_Quan,31000 FROM Ton_Kho WHERE Ma_Kho='K01' AND Ma_SKU='SKU012';
+CALL sp_bien_dong_ton('K01','SKU012',-2,0,'POS_OUT','DH000007','NV002');
+INSERT INTO Thanh_Toan (Ma_TT,Ma_DH,Phuong_Thuc_TT,So_Tien,Trang_Thai,Thoi_Diem_TT) VALUES ('TT000003','DH000007','Tiền Mặt',279000,'Thành Công','2026-12-09 10:00:00');
+CALL sp_lap_hoa_don_don_hang('HD000002','DH000007');
 
 -- Tra_Hang
 INSERT INTO Tra_Hang (Ma_TH,Ma_DH,Ly_Do) VALUES
-    ('TH01', 'DH05', 'Yêu cầu kiểm tra hàng lỗi');
-INSERT INTO CT_Tra_Hang (Ma_TH,Ma_DH,Ma_CT_DH,SL_Yeu_Cau) SELECT 'TH01',Ma_DH,Ma_CT_DH,1 FROM CT_Don_Hang WHERE Ma_DH='DH05';
+    ('TH01', 'DH000005', 'Yêu cầu kiểm tra hàng lỗi');
+INSERT INTO CT_Tra_Hang (Ma_TH,Ma_DH,Ma_CT_DH,SL_Yeu_Cau) SELECT 'TH01',Ma_DH,Ma_CT_DH,1 FROM CT_Don_Hang WHERE Ma_DH='DH000005';
 
 -- Dat_Lich
 INSERT INTO Dat_Lich (Ma_DL,Ma_KH,Ma_CN,Trang_Thai,Tong_Tien,Tien_Coc_Yeu_Cau,Ma_NV_Duyet,Ngay_Duyet) VALUES
-    ('DL01', 'KH01', 'CN01', 'Chờ Duyệt', 180000, 0, NULL, NULL),
-    ('DL02', 'KH02', 'CN01', 'Đang Thực Hiện', 320000, 160000, 'NV002', NOW() - INTERVAL 1 DAY),
-    ('DL03', 'KH03', 'CN02', 'Đã Xác Nhận', 670000, 260000, 'NV006', NOW()),
-    ('DL04', 'KH04', 'CN01', 'Hoàn Thành', 350000, 0, 'NV002', '2026-12-06 09:00:00');
+    ('DL000001', 'KH00001', 'CN01', 'Chờ Duyệt', 180000, 0, NULL, NULL),
+    ('DL000002', 'KH00002', 'CN01', 'Đang Thực Hiện', 320000, 160000, 'NV002', NOW() - INTERVAL 1 DAY),
+    ('DL000003', 'KH00003', 'CN02', 'Đã Xác Nhận', 670000, 260000, 'NV006', NOW()),
+    ('DL000004', 'KH00004', 'CN01', 'Hoàn Thành', 350000, 0, 'NV002', '2026-12-06 09:00:00');
 
 -- CT_Dat_DV
 INSERT INTO CT_Dat_DV (Ma_CT_DV,Ma_DL,Ma_DV,Ma_TC,Bat_Dau_Du_Kien,Ket_Thuc_Du_Kien,Don_Gia_Khi_Dat,Trang_Thai) VALUES
-    ('CDV01', 'DL01', 'DV01', 'TC01', NOW() + INTERVAL 1 DAY, NOW() + INTERVAL 25 HOUR, 180000, 'Chờ Xác Nhận'),
-    ('CDV03', 'DL03', 'DV02', 'TC03', NOW() + INTERVAL 2 DAY + INTERVAL 2 HOUR, NOW() + INTERVAL 2 DAY + INTERVAL 210 MINUTE, 350000, 'Đã Giữ Chỗ'),
-    ('CDV04', 'DL04', 'DV02', 'TC04', '2026-12-08 09:00:00', '2026-12-08 10:30:00', 350000, 'Hoàn Thành');
+    ('CDV01', 'DL000001', 'DV01', 'TC01', NOW() + INTERVAL 1 DAY, NOW() + INTERVAL 25 HOUR, 180000, 'Chờ Xác Nhận'),
+    ('CDV03', 'DL000003', 'DV02', 'TC03', NOW() + INTERVAL 2 DAY + INTERVAL 2 HOUR, NOW() + INTERVAL 2 DAY + INTERVAL 210 MINUTE, 350000, 'Đã Giữ Chỗ'),
+    ('CDV04', 'DL000004', 'DV02', 'TC04', '2026-12-08 09:00:00', '2026-12-08 10:30:00', 350000, 'Hoàn Thành');
 
 -- CT_Dat_Phong
 INSERT INTO CT_Dat_Phong (Ma_CT_DP,Ma_DL,Ma_Phong,Nhan_Phong_Du_Kien,Tra_Phong_Du_Kien,Nhan_Phong_Thuc_Te,Don_Gia_Khi_Dat,Ma_BG,So_Gio_Goi_Khi_Dat,Gia_Gio_Khi_Dat,So_Luong_Tinh_Gia,Trang_Thai) VALUES
-    ('CDP02', 'DL02', 'P0103', NOW() - INTERVAL 2 HOUR, NOW() + INTERVAL 22 HOUR, NOW() - INTERVAL 2 HOUR, 320000, 'BG22', 24, 40000, 1, 'Đang Lưu Trú'),
-    ('CDP03', 'DL03', 'P0203', NOW() + INTERVAL 2 DAY, NOW() + INTERVAL 3 DAY, NULL, 320000, 'BG22', 24, 40000, 1, 'Đã Giữ Chỗ');
+    ('CDP02', 'DL000002', 'P0103', NOW() - INTERVAL 2 HOUR, NOW() + INTERVAL 22 HOUR, NOW() - INTERVAL 2 HOUR, 320000, 'BG22', 24, 40000, 1, 'Đang Lưu Trú'),
+    ('CDP03', 'DL000003', 'P0203', NOW() + INTERVAL 2 DAY, NOW() + INTERVAL 3 DAY, NULL, 320000, 'BG22', 24, 40000, 1, 'Đã Giữ Chỗ');
 
 -- CT_TC_Dat_Phong
 INSERT INTO CT_TC_Dat_Phong (Ma_CT_DP,Ma_TC) VALUES
@@ -1024,18 +1024,18 @@ INSERT INTO PC_DV (Ma_PC_DV,Ma_CT_DV,Ma_NV_Giao,Ma_NV_Thuc_Hien,Trang_Thai,Bat_D
 
 -- Thanh_Toan
 INSERT INTO Thanh_Toan (Ma_TT,Ma_DL,Loai_GD,Phuong_Thuc_TT,So_Tien,Trang_Thai,Thoi_Diem_TT) VALUES
-    ('TTDL02', 'DL02', 'Đặt Cọc', 'Chuyển Khoản', 160000, 'Thành Công', NOW() - INTERVAL 1 DAY),
-    ('TTDL03', 'DL03', 'Đặt Cọc', 'Chuyển Khoản', 260000, 'Thành Công', NOW()),
-    ('TTDL04', 'DL04', 'Thanh Toán', 'Tiền Mặt', 350000, 'Thành Công', '2026-12-08 10:30:00');
-CALL sp_lap_hoa_don_dat_lich('HDDL04', 'DL04');
+    ('TT000004', 'DL000002', 'Đặt Cọc', 'Chuyển Khoản', 160000, 'Thành Công', NOW() - INTERVAL 1 DAY),
+    ('TT000005', 'DL000003', 'Đặt Cọc', 'Chuyển Khoản', 260000, 'Thành Công', NOW()),
+    ('TT000006', 'DL000004', 'Thanh Toán', 'Tiền Mặt', 350000, 'Thành Công', '2026-12-08 10:30:00');
+CALL sp_lap_hoa_don_dat_lich('HD000003', 'DL000004');
 
--- Lưu trú combo 3 ngày + 8h45, trả muộn 35 phút; Suite, KH05.
-INSERT INTO Dat_Lich (Ma_DL,Ma_KH,Ma_CN,Trang_Thai,Tong_Tien,Tien_Coc_Yeu_Cau,Ma_NV_Duyet,Ngay_Duyet,Ma_Voucher,Giam_Gia,Ngay_Tao) VALUES ('DL05','KH05','CN01','Hoàn Thành',1771250,860625,'NV002','2026-12-01 09:00:00','STAY50',50000,'2026-12-01 08:00:00');
-INSERT INTO CT_Dat_Phong (Ma_CT_DP,Ma_DL,Ma_Phong,Nhan_Phong_Du_Kien,Tra_Phong_Du_Kien,Nhan_Phong_Thuc_Te,Tra_Phong_Thuc_Te,Don_Gia_Khi_Dat,Ma_BG,So_Gio_Goi_Khi_Dat,Gia_Gio_Khi_Dat,So_Luong_Tinh_Gia,So_Phut_Ngoai_Goi,Trang_Thai) VALUES ('CDP05','DL05','P0105','2026-12-03 09:00:00','2026-12-06 17:45:00','2026-12-03 09:00:00','2026-12-06 18:20:00',1290000,'BG33',72,55000,1,525,'Hoàn Thành');
+-- Lưu trú combo 3 ngày + 8h45, trả muộn 35 phút; Suite, KH00005.
+INSERT INTO Dat_Lich (Ma_DL,Ma_KH,Ma_CN,Trang_Thai,Tong_Tien,Tien_Coc_Yeu_Cau,Ma_NV_Duyet,Ngay_Duyet,Ma_Voucher,Giam_Gia,Ngay_Tao) VALUES ('DL000005','KH00005','CN01','Hoàn Thành',1771250,860625,'NV002','2026-12-01 09:00:00','STAY50',50000,'2026-12-01 08:00:00');
+INSERT INTO CT_Dat_Phong (Ma_CT_DP,Ma_DL,Ma_Phong,Nhan_Phong_Du_Kien,Tra_Phong_Du_Kien,Nhan_Phong_Thuc_Te,Tra_Phong_Thuc_Te,Don_Gia_Khi_Dat,Ma_BG,So_Gio_Goi_Khi_Dat,Gia_Gio_Khi_Dat,So_Luong_Tinh_Gia,So_Phut_Ngoai_Goi,Trang_Thai) VALUES ('CDP05','DL000005','P0105','2026-12-03 09:00:00','2026-12-06 17:45:00','2026-12-03 09:00:00','2026-12-06 18:20:00',1290000,'BG33',72,55000,1,525,'Hoàn Thành');
 INSERT INTO CT_TC_Dat_Phong (Ma_CT_DP,Ma_TC) VALUES ('CDP05','TC05');
-INSERT INTO Phu_Thu_Dat_Lich (Ma_PT,Ma_DL,Ma_NV_De_Xuat,Noi_Dung,So_Tien,Trang_Thai,Ngay_Tao,Ngay_Phan_Hoi) VALUES ('PT01','DL05','NV002','Trả muộn 35 phút',27500,'Đã Xác Nhận','2026-12-06 18:20:00','2026-12-06 18:20:00');
-INSERT INTO Thanh_Toan (Ma_TT,Ma_DL,Loai_GD,Phuong_Thuc_TT,So_Tien,Trang_Thai,Thoi_Diem_TT) VALUES ('TTDL05C','DL05','Đặt Cọc','Chuyển Khoản',860625,'Thành Công','2026-12-01 09:15:00'),('TTDL05','DL05','Thanh Toán','Tiền Mặt',888125,'Thành Công','2026-12-06 18:20:00');
-CALL sp_lap_hoa_don_dat_lich('HDDL05','DL05');
+INSERT INTO Phu_Thu_Dat_Lich (Ma_PT,Ma_DL,Ma_NV_De_Xuat,Noi_Dung,So_Tien,Trang_Thai,Ngay_Tao,Ngay_Phan_Hoi) VALUES ('PT01','DL000005','NV002','Trả muộn 35 phút',27500,'Đã Xác Nhận','2026-12-06 18:20:00','2026-12-06 18:20:00');
+INSERT INTO Thanh_Toan (Ma_TT,Ma_DL,Loai_GD,Phuong_Thuc_TT,So_Tien,Trang_Thai,Thoi_Diem_TT) VALUES ('TT000008','DL000005','Đặt Cọc','Chuyển Khoản',860625,'Thành Công','2026-12-01 09:15:00'),('TT000007','DL000005','Thanh Toán','Tiền Mặt',888125,'Thành Công','2026-12-06 18:20:00');
+CALL sp_lap_hoa_don_dat_lich('HD000004','DL000005');
 
 -- Don_Vi_Nhan_QG
 INSERT INTO Don_Vi_Nhan_QG (Ma_DV_Nhan_QG,Ten_Don_Vi,Mo_Ta) VALUES
@@ -1047,9 +1047,9 @@ INSERT INTO Chien_Dich_QG (Ma_CD_QG,Ma_DV_Nhan_QG,Ten_Chien_Dich,Ngay_Bat_Dau,Ng
 
 -- Quyen_Gop
 INSERT INTO Quyen_Gop (Ma_QG,Ma_CD_QG,Ma_KH,So_Tien,An_Danh,Han_Thanh_Toan,Noi_Dung_CK) VALUES
-    ('QG01', 'CDQG01', 'KH01', 100000, 0, NOW() + INTERVAL 1 DAY, 'DEMO QG01'),
-    ('QG02', 'CDQG01', 'KH02', 50000, 1, NOW() + INTERVAL 1 DAY, 'DEMO QG02');
-CALL sp_xac_nhan_quyen_gop('QG01', 'NV001', 'TTQG01', 'DEMO-QG01');
+    ('QG01', 'CDQG01', 'KH00001', 100000, 0, NOW() + INTERVAL 1 DAY, 'DEMO QG01'),
+    ('QG02', 'CDQG01', 'KH00002', 50000, 1, NOW() + INTERVAL 1 DAY, 'DEMO QG02');
+CALL sp_xac_nhan_quyen_gop('QG01', 'NV001', 'TT000009', 'DEMO-QG01');
 
 COMMIT;
 -- Kiểm tra nhanh

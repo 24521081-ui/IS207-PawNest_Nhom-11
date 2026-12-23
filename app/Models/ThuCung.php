@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__ . '/MaDinhDanh.php';
 require_once __DIR__ . '/../../Config/database.php';
 require_once __DIR__ . '/GiuChoDatLich.php';
 
@@ -52,7 +53,7 @@ function timThuCungCuaKhachHang(string $maKH, string $maTC, bool $lock = false):
 
 function themThuCungCuaKhachHang(string $maKH, array $fields): string
 {
-    $maTC = 'TC' . bin2hex(random_bytes(9));
+    $maTC = capMaDinhDanh(database(),'TC');
     $cauLenh = database()->prepare('INSERT INTO Thu_Cung
         (Ma_TC, Ma_KH, Ten_TC, Loai, Giong, Gioi_Tinh, Ngay_Sinh, Can_Nang_Kg, Ghi_Chu_Suc_Khoe)
         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)');

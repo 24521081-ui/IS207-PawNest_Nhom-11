@@ -57,7 +57,7 @@ function luuHoSoKhachTaiQuay(array $actor, ?string $branch, ?string $id, array $
             throw new LoiXacThuc('Phiên đăng nhập đã hết hiệu lực.', 401);
         }
         if ($id === null) {
-            $id = 'KH' . bin2hex(random_bytes(9));
+            $id = capMaDinhDanh($db,'KH');
             themHoSoKhachTaiQuay($db, $id, $fields);
         } else {
             $banGhi = timHoSoKhachHang($db, $id, $branch, true)
@@ -90,6 +90,41 @@ function xuLyYeuCauKhachHang(string $action, array $query, array $body = []): ar
         throw new LoiXacThuc('Tài khoản chưa có hồ sơ nhân viên hoặc chi nhánh phù hợp.', 403);
     }
     $branch = $toanHeThong ? null : $actor['Ma_CN'];
+    if (in_array($action, ['danh-ba-le-tan','ho-so-le-tan','lich-su-thu-cung-le-tan','lich-su-mua-le-tan','lich-hen-le-tan','don-hang-le-tan'], true)) {
+        if (!$supportOnly) throw new LoiXacThuc('Chức năng dành cho lễ tân.',403);
+        require_once __DIR__ . '/../Models/DanhBaLeTan.php';
+        $pdo = database();
+        $pdo->exec("SET time_zone='+07:00'");
+        if ($action === 'danh-ba-le-tan') {
+            $q = $query['q'] ?? '';
+            if (!is_string($q) || !mb_check_encoding($q, 'UTF-8') || mb_strlen($q) > 100)
+                throw new LoiXacThuc('Từ khóa không hợp lệ.',400);
+            return danhBaLeTan($pdo,$branch,trim($q),docPhanTrangKhachHang($query['page'] ?? '1','page',10000));
+        }
+        $id = docMaDanhBaKhachHang($query['id'] ?? null,'id');
+        if ($action === 'ho-so-le-tan') return chiTietDanhBaLeTan($pdo,$branch,$id);
+        if (!timHoSoKhachHang($pdo,$id,$branch)) throw new LoiXacThuc('Không tìm thấy khách hàng trong chi nhánh.',404);
+        if ($action === 'lich-su-thu-cung-le-tan') {
+            return lichSuThuCungLeTan($pdo,$branch,$id,docMaDanhBaKhachHang($query['pet'] ?? null,'pet'));
+        }
+        if ($action === 'lich-su-mua-le-tan') {
+            return danhSachDonLeTan($pdo,$branch,docPhanTrangKhachHang($query['page'] ?? '1','page',10000),maKhach:$id);
+        }
+        $ma = docMaDanhBaKhachHang($query['ma'] ?? null,'ma');
+        if ($action === 'don-hang-le-tan') {
+            $don = docDonLeTan($pdo,$branch,$ma);
+            if ($don['Ma_KH'] !== $id) throw new LoiXacThuc('Đơn không thuộc khách hàng.',404);
+            return $don + ['items'=>docCacDongDonHang($pdo,$ma)];
+        }
+        $stmt = $pdo->prepare(nguonLichSapToiLeTan() . 'SELECT 1 FROM sap_toi WHERE Ma_KH=? AND Ma_DL=?');
+        $stmt->execute([$branch,$id,$ma]);
+        if (!$stmt->fetchColumn()) throw new LoiXacThuc('Không tìm thấy lịch hẹn sắp tới của khách hàng.',404);
+        $lich = chiTietVongDoiDichVu($pdo,$actor,$ma);
+        return array_intersect_key($lich,array_flip(['Dat_Lich','Chi_Tiet','Phong','Chi_Phi']));
+    }
+    if ($supportOnly && in_array($action, ['them','cap-nhat','cap-nhat-trang-thai','tra-cuu-sdt'], true)) {
+        throw new LoiXacThuc('Lễ tân chỉ được đọc khách hàng trong chi nhánh.',403);
+    }
     $duocPhep = match ($action) {
         'chi-tiet', 'cap-nhat', 'cap-nhat-trang-thai' => ['action', 'id'],
         'them' => ['action'],
@@ -135,7 +170,10 @@ function xuLyYeuCauKhachHang(string $action, array $query, array $body = []): ar
                 danhSachDiaChiKhachHang($banGhi['Ma_KH']));
         }
         if ($action === 'chi-tiet') {
-            $banGhi['Thu_Cung'] = docThuCungTrongPhamViKhach($id, $branch);
+            if ($supportOnly) require_once __DIR__ . '/../Models/DanhBaLeTan.php';
+            $banGhi['Thu_Cung'] = $supportOnly
+                ? docThuCungDanhBaLeTan(database(),$branch,$id,false)
+                : docThuCungTrongPhamViKhach($id, $branch);
         }
         return $banGhi;
     }

@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__ . '/../Models/MaDinhDanh.php';
 require_once __DIR__ . '/SanPhamController.php';
 
 function docYeuCauDanhSachSanPhamQuanTri(array $query): array
@@ -143,7 +144,7 @@ function luuDuLieuQuanTriSanPham(array $actor, string $action, ?string $id, arra
         }
         if ($entity === 'category') {
             if ($create) {
-                $id = 'DM' . bin2hex(random_bytes(9));
+                $id = capMaDinhDanh($pdo,'DM');
             } else {
                 timDanhMucTheoMa($id, true) ?? throw new LoiXacThuc('Không tìm thấy danh mục.', 404);
             }
@@ -162,11 +163,11 @@ function luuDuLieuQuanTriSanPham(array $actor, string $action, ?string $id, arra
                     throw new LoiXacThuc('Không tìm thấy SKU.', 404);
                 }
                 $sanPham = timSanPhamTheoMa($pdo, $maSP, true) ?? throw new LoiXacThuc('Không tìm thấy sản phẩm.', 404);
-                $id ??= 'SK' . bin2hex(random_bytes(9));
+                $id ??= capMaDinhDanh($pdo,'SK');
                 $record = $create ? [] : timSkuSanPham($pdo, $id, true) ?? throw new LoiXacThuc('Không tìm thấy SKU.', 404);
                 $skus = $create ? [] : [$record];
             } else {
-                $id ??= 'SP' . bin2hex(random_bytes(9));
+                $id ??= capMaDinhDanh($pdo,'SP');
                 $record = $create ? [] : timSanPhamTheoMa($pdo, $id, true) ?? throw new LoiXacThuc('Không tìm thấy sản phẩm.', 404);
                 $skus = $create ? [] : danhSachSkuCuaSanPham($pdo, $id, true);
             }

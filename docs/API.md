@@ -1,5 +1,22 @@
 # API PawNest
 
+## Tích hợp Đơn hàng, Thanh toán và Khách hàng VT02
+
+Phiên lễ tân phải có phân công chi nhánh. Ba màn lấy phạm vi từ phiên. Các action mới dùng envelope `success/message/data/csrf_token`. Tiền trả về là chuỗi DECIMAL và lịch vận hành theo giờ Việt Nam.
+
+| Endpoint | Action và tham số |
+|---|---|
+| `GET /api/don-hang.php` | `danh-sach-le-tan` nhận `q`, `page`, `kenh` (`POS`, `Trực Tuyến` hoặc rỗng), `trang_thai` theo lifecycle hoặc `da-thanh-toan-pos`, `sap_xep` (`moi-truoc` hoặc `cu-truoc`). Trả `items` và `pagination` gồm `page`, `total`, `total_pages`. `chi-tiet-le-tan` nhận `id` và trả snapshot sản phẩm cùng tình trạng thu tiền. |
+| `GET /api/khach-hang.php` | `danh-ba-le-tan` nhận `q`, `page`. `ho-so-le-tan` nhận `id` khách. `lich-su-thu-cung-le-tan` nhận `id` và `pet`. `lich-su-mua-le-tan` nhận `id` và `page`. `lich-hen-le-tan` và `don-hang-le-tan` nhận `id` khách và `ma` của lịch hoặc đơn. Mọi mã con đều được kiểm tra lại theo khách và chi nhánh. |
+| `GET /api/kho.php?phan_he=thanh-toan-le-tan` | `danh-muc` trả `branchCode`, `products`, `appointments`, `issues`. SKU lấy tồn khả dụng của kho chi nhánh. Lịch thu tiền có hóa đơn đã phát hành và khoản còn phải thu. `phieu-thanh-toan` nhận `id` giao dịch và trả snapshot phiếu trong chi nhánh, gồm số tiền tổng kết, số tiền từng dòng và QR nhận diện chứa duy nhất mã giao dịch. |
+| `POST /api/kho.php?phan_he=thanh-toan-le-tan` | `bao-gia` nhận `items:[{ma_sku,so_luong}]`, `ma_dl` hoặc null, `ma_voucher` hoặc null, `phuong_thuc` (`Tiền Mặt` hoặc `Chuyển Khoản`). Trả `booking`, `tien_hang`, `giam_san_pham`, `can_thu`, `quote_key` và `phuong_thuc`. |
+| `POST /api/kho.php?phan_he=thanh-toan-le-tan` | `hoan-tat` nhận lại đúng dữ liệu báo giá, thêm `quote_key`, `request_key` (16–64 ký tự chữ, số, `_`, `-`), `xac_nhan:true` và `tien_khach_dua` dạng chuỗi DECIMAL nếu trả tiền mặt. Server trả phiếu đã ghi với `ma_thanh_toan`, `ma_don` nếu bán sản phẩm, số tiền và snapshot đã xác nhận. Retry giữ nguyên payload và key, nhận cùng phiếu với `co_lap_lai:true`. |
+
+VT02 tra cứu dữ liệu khách cấp chi nhánh. Các action khách hàng `them`, `cap-nhat`, `cap-nhat-trang-thai` và tra cứu toàn hệ thống `tra-cuu-sdt` từ chối VT02. Trang khách hàng dùng hồ sơ thú đã có quan hệ dịch vụ tại chi nhánh. Danh sách và chi tiết lịch sắp tới dùng cùng truy vấn theo mã lịch duy nhất.
+
+Mã mới do bộ đếm cấp có ít nhất bốn chữ số, ví dụ `KH0001`, `TC0001`, `DL0001`, `DH0001`, `HD0001` và `TT0001`. Sau `9999`, mã tiếp theo dùng năm chữ số. API tiếp tục đọc các mã đã tồn tại. Cần nạp [migration bộ đếm](../database/migrations/20261223_BO_DEM_DINH_DANH.sql) trước khi bật luồng ghi của bản này.
+
+Chuyển khoản tại quầy do lễ tân xác nhận đã nhận tiền. Một transaction ghi đơn, xuất kho, hóa đơn sản phẩm và các bản ghi thanh toán tương ứng với đơn hoặc lịch. Giảm giá sản phẩm dùng quy tắc voucher POS. Giảm giá dịch vụ lấy từ hóa đơn đã phát hành. Thanh toán không chuyển trạng thái bàn giao. Lỗi 400 cho dữ liệu sai, 401 cho thiếu phiên, 403 cho sai vai trò hoặc CSRF, 404 cho mã ngoài phạm vi hoặc lịch không còn đủ điều kiện, 409 cho tồn, voucher, báo giá hoặc giao dịch xung đột. [Bằng chứng và đối chiếu VT02](../handover/vt02-final/README.md)
 ## Nhiệm vụ chăm sóc lưu trú VT03 — 23/12/2026
 
 `GET /api/dich-vu-dat-lich.php?action=chi-tiet&id=...` bổ sung `Ho_Tro_Nhiem_Vu_Luu_Tru` và `Nhiem_Vu_Luu_Tru` riêng cho VT03. Hai POST mới `bat-dau-nhiem-vu-luu-tru` và `xac-nhan-nhiem-vu-luu-tru` nhận `{ma_dl, ma_nvlt}`, dùng Session/CSRF và phân công phòng/chi nhánh hiện có. Hoàn thành liên kết duy nhất với nhật ký, không đếm nhật ký thành nhiệm vụ. [Schema, DTO, trạng thái và hướng dẫn chạy](integration/vt03-care-tasks.md).
