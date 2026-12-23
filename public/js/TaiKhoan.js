@@ -14,6 +14,19 @@ async function refreshPets() {
     render();
 }
 
+function ageFromPetBirthday(birthday, today) {
+    if (!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(birthday ?? '') || birthday > today) return '';
+    return String(Number(today.slice(0, 4)) - Number(birthday.slice(0, 4))
+        - (today.slice(5) < birthday.slice(5) ? 1 : 0));
+}
+
+function estimatePetBirthday(age, today) {
+    const [year, month, day] = today.split('-').map(Number);
+    const birthYear = year - Number(age);
+    const lastDay = new Date(Date.UTC(birthYear, month, 0)).getUTCDate();
+    return [birthYear, month, Math.min(day, lastDay)].map(n => String(n).padStart(2, '0')).join('-');
+}
+
 let petEditorSaving = false;
 function petModal(id, options = {}) {
     if (petEditorSaving) {
@@ -27,6 +40,8 @@ function petModal(id, options = {}) {
     }
     const pet = state.pets.find(p => p.id === id);
     const previousWeight = pet?.weight == null ? "" : String(pet.weight);
+    const today = P.serviceTime(new Date().toISOString()).slice(0, 10).split('/').reverse().join('-');
+    const previousAge = ageFromPetBirthday(pet?.birthday, today);
     let persistedId = pet?.id;
     modal(`<h2>${pet ? 'Chỉnh sửa' : 'Thêm'} thú cưng</h2>
         <form id="pet-form">
@@ -35,9 +50,9 @@ function petModal(id, options = {}) {
                 <label class="field">Loài<select name="species"><option>Chó</option><option ${pet?.species === 'Mèo' ? 'selected' : ''}>Mèo</option></select></label>
                 <label class="field">Giống<input name="breed" maxlength="100" value="${esc(pet?.breed)}"></label>
                 <label class="field">Giới tính<select name="sex">${['', 'Đực', 'Cái'].map(sex => `<option value="${sex}" ${sex === (pet?.sex ?? '') ? 'selected' : ''}>${sex || 'Chưa rõ'}</option>`).join('')}</select></label>
-                <div class="field"><span>Ngày sinh đã lưu</span><span>${esc(pet?.birthday?.split("-").reverse().join("/") || "Chưa ghi")}</span></div>
+                <label class="field">Tuổi (năm)<input name="age" type="number" min="0" max="${Number(today.slice(0, 4)) - 1000}" step="1" inputmode="numeric" value="${esc(previousAge)}"><small>Ngày sinh được ước tính khi bạn nhập hoặc đổi tuổi.</small></label>
                 <label class="field">Cân nặng (kg)<input name="weight_kg" type="number" min="0.1" max="9999.9" step="0.1" inputmode="decimal" value="${esc(previousWeight)}"></label>
-                <div class="field pet-upload"><span>Ảnh đại diện (tối đa 5 MB)</span><img class="pet-upload-preview" src="${esc(pet?.img ? P.img(pet.img) : "")}" alt="Ảnh thú cưng" ${pet?.img ? "" : "hidden"}><input class="sr-only" aria-label="Ảnh đại diện thú cưng" name="photo" type="file" accept="image/jpeg,image/png,image/webp"><button class="btn outline" type="button" data-pet-upload>Chọn ảnh</button><span data-pet-upload-name role="status"></span></div>
+                <div class="field pet-upload"><span>Ảnh đại diện (tối đa 5 MB)</span><div class="pet-upload-controls"><img class="pet-upload-preview" src="${esc(pet?.img ? P.img(pet.img) : "")}" alt="Ảnh thú cưng" ${pet?.img ? "" : "hidden"}><input class="sr-only" aria-label="Ảnh đại diện thú cưng" name="photo" type="file" accept="image/jpeg,image/png,image/webp"><button class="btn outline" type="button" data-pet-upload>Chọn ảnh</button></div><span data-pet-upload-name role="status"></span></div>
             </div>
             <label class="field">Ghi chú<textarea name="health_notes" maxlength="1000">${esc(pet?.note)}</textarea></label>
             <p class="error" role="status"></p>
@@ -59,7 +74,7 @@ function petModal(id, options = {}) {
             preview.hidden = !pet?.img;
             return;
         }
-        feedback.textContent = image.name;
+        feedback.textContent = 'Đã chọn ảnh.';
         const reader = new FileReader();
         reader.onload = () => { if (input.files[0] === image) { preview.src = reader.result; preview.hidden = false; } };
         reader.readAsDataURL(image);
@@ -74,14 +89,15 @@ function petModal(id, options = {}) {
         const form = event.currentTarget;
         const submit = form.querySelector('[type="submit"]');
         if (petEditorSaving || submit.disabled || !form.reportValidity()) return;
-        const { photo, ...fields } = Object.fromEntries(new FormData(form));
-        const feedback = form.querySelector('[role="status"]');
+        const { photo, age, ...fields } = Object.fromEntries(new FormData(form));
+        const feedback = form.querySelector('.error');
         if (photo.size > 5 * 1024 * 1024) {
             feedback.textContent = 'Ảnh không được vượt quá 5 MB.';
             return;
         }
         const body = Object.fromEntries(Object.entries(fields).map(([key, value]) => [key, value.trim() || null]));
         if (pet && fields.weight_kg === previousWeight) delete body.weight_kg;
+        if (age !== previousAge) body.birth_date = age === '' ? null : estimatePetBirthday(age, today);
         submit.disabled = true;
         petEditorSaving = true;
         feedback.textContent = 'Đang lưu…';
@@ -269,7 +285,7 @@ if (accountOverview) {
         accountOverview.querySelectorAll('[data-count]').forEach(el => el.textContent = '…');
         feedback.textContent = 'Đang tải tổng quan…';
         try {
-            const {data} = await P.api('api/dich-vu-dat-lich.php?action=tong-quan');
+            const {data} = await fetchCustomerOverview();
             if (rev !== overviewRevision) return;
             const values = {...data.Khach_Hang,...data.Nhom,
                 bookings:data.Trang_Thai.reduce((sum,row)=>sum+Number(row.So_Lich),0)};

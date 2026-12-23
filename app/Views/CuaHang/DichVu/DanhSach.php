@@ -2,18 +2,14 @@
 $groomingDetail = $trang === 'chi-tiet-dich-vu' && count($danhMucDichVu ?? []) === 1;
 $service = $groomingDetail ? $danhMucDichVu[0] : null;
 $bookingGrooming = ['dich-vu'=>'spa', 'cn'=>$chiNhanhDanhMuc] + ($service ? ['goi'=>$service['id']] : []);
-$loaiDichVu = match (thamSo('loai-thu')) {
-    'cho'=>'Chó',
-    'meo'=>'Mèo',
-    default=>'',
-};
 $serviceGroups = [];
 foreach ($danhMucDichVu ?? [] as $item) {
-    if (!$groomingDetail && $loaiDichVu !== '' && !in_array($item['species'], [$loaiDichVu, 'Cả Hai'], true)) continue;
     $serviceGroups[$item['group_name']][] = $item;
 }
 ?>
+<?php if ($trang === 'dich-vu') require dirname(__DIR__) . '/DauTrangDichVu.php'; ?>
 <div class="container service-editorial">
+    <?php if ($trang !== 'dich-vu'): ?>
     <div class="breadcrumb"><a href="<?= h(url('trang-chu')) ?>">Trang chủ</a> / <?php if ($service): ?><a href="<?= h(url('dich-vu')) ?>">Grooming</a> / <?= h($service['name']) ?><?php else: ?>Grooming<?php endif; ?></div>
     <section class="service-cover service-cover-grooming" aria-labelledby="grooming-title">
         <img src="tainguyen/images/trang-chu/pawnest-dv1.webp" width="1080" height="720" alt="Cắt tỉa lông cho chó Yorkshire" fetchpriority="high">
@@ -24,13 +20,18 @@ foreach ($danhMucDichVu ?? [] as $item) {
             <?php if (!$service): ?><a class="service-cover-secondary" href="#bang-gia-grooming">Xem bảng giá</a><?php endif; ?>
         </div>
     </section>
-    <p class="service-image-note">Ảnh minh họa thao tác chăm sóc</p>
+    <?php if ($groomingDetail): ?><p class="service-image-note">Ảnh minh họa thao tác chăm sóc</p><?php endif; ?>
+    <?php endif; ?>
 
+    <?php if ($trang === 'dich-vu'): ?>
+        <?php require __DIR__ . '/GioiThieu.php'; ?>
+        <?php require __DIR__ . '/QuyTrinh.php'; ?>
+        <?php require dirname(__DIR__) . '/BangGiaDichVu.php'; ?>
+    <?php else: ?>
     <section class="service-editorial-section service-rates" id="bang-gia-grooming" aria-labelledby="grooming-rate-title">
         <div>
             <h2 id="grooming-rate-title"><?= $service ? 'Thông tin dịch vụ' : 'Dịch vụ và bảng giá' ?></h2>
             <p>Xem từng dịch vụ theo tên, thời lượng và giá. Khung giờ được kiểm tra theo chi nhánh và thú cưng đã chọn.</p>
-            <?php if (!$service): $catalogRoute = 'dich-vu'; require dirname(__DIR__) . '/LocChiNhanh.php'; endif; ?>
         </div>
         <?php if ($serviceGroups): ?>
         <div class="service-rate-groups">
@@ -49,11 +50,11 @@ foreach ($danhMucDichVu ?? [] as $item) {
                 </section>
             <?php endforeach; ?>
         </div>
-        <?php elseif ($danhMucDichVu && $loaiDichVu !== ''): ?>
-            <p class="notice" role="status">Chưa tìm thấy dịch vụ phù hợp với loài đã chọn tại chi nhánh này.</p>
         <?php endif; ?>
     </section>
+    <?php endif; ?>
 
+    <?php if ($trang !== 'dich-vu'): ?>
     <section class="service-editorial-section service-two-column" aria-labelledby="grooming-process">
         <div>
             <h2 id="grooming-process">Một buổi chăm sóc</h2>
@@ -68,11 +69,14 @@ foreach ($danhMucDichVu ?? [] as $item) {
             <figure><img src="tainguyen/images/trang-chu/pawnest-ga2.webp" width="840" height="560" loading="lazy" alt="Một chú mèo đang được chải lông"><figcaption>Chải lông cho mèo · Ảnh minh họa</figcaption></figure>
         </div>
     </section>
+    <?php endif; ?>
 
+    <?php if ($trang !== 'dich-vu'): ?>
     <section class="service-editorial-section service-faq" aria-labelledby="grooming-faq">
         <h2 id="grooming-faq">Trước khi đưa bé đến</h2>
         <details><summary>Làm sao biết chi nhánh còn giờ?</summary><p>Chọn thú cưng, chi nhánh và dịch vụ trong form đặt lịch để kiểm tra.</p></details>
         <details><summary>Có thể ghi chú kiểu tỉa mình muốn không?</summary><p>Chuẩn bị ảnh tham khảo và trao đổi với nhân viên khi bàn giao bé.</p></details>
         <a href="<?= h(url('dat-lich', $bookingGrooming)) ?>" class="btn">Đặt lịch Grooming <?= icon('arrow') ?></a>
     </section>
+    <?php endif; ?>
 </div>

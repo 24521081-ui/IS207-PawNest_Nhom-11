@@ -118,8 +118,11 @@ function notify(message) {
 }
 function updateHeader() {
     const badge = $('#header .badge');
-    if (badge)
-        badge.textContent = state.cart.reduce((sum, x) => sum + x.qty, 0);
+    if (badge) {
+        const count = state.cart.reduce((sum, x) => sum + x.qty, 0);
+        badge.textContent = count;
+        badge.toggleAttribute('data-empty', count === 0);
+    }
 }
 function save() {
     try {

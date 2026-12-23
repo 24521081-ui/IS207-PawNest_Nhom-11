@@ -35,33 +35,16 @@
 .storefront .btn:not(.sm), .storefront .iconbtn { min-height: 44px; }
 .storefront .field :is(input:not([type=checkbox],[type=radio],[type=file]), select, textarea) { border-radius: 8px; }
 .storefront .panel { border-color: var(--store-border); border-radius: var(--store-radius); }
-.storefront #footer .footer { background: #f5f8fa url('images/logo/chan-trang-cho-meo.svg') repeat center top; }
+.storefront #footer .footer {
+    background: linear-gradient(rgb(245 248 250 / .57), rgb(245 248 250 / .57)), #f5f8fa url('images/logo/chan-trang-cho-meo.svg') repeat center top;
+}
+.storefront #footer :is(a:not(.logo), p, .footer-bottom) { color: #334155; }
 .storefront .footer h4 { text-transform: none; }
 .storefront .store-mobile-booking { display: none; }
 .storefront #header .header-inner { min-width: 0; }
 .storefront #header .actions { flex: 0 0 auto; gap: 8px; }
 .storefront #header .actions > .btn { white-space: nowrap; }
 
-.storefront .home-services { padding-block: clamp(32px, 6vw, 76px); }
-.storefront .home-service-pair { align-items: stretch; gap: var(--store-gap); }
-.storefront .home-service-link {
-    display: grid;
-    grid-template-rows: auto auto 1fr auto;
-    align-content: start;
-    height: 100%;
-    gap: 8px;
-    color: var(--store-ink);
-    border-radius: var(--store-radius);
-    text-decoration: none;
-}
-.storefront .home-service-link img { width: 100%; aspect-ratio: 3 / 2; height: auto; object-fit: cover; border-radius: var(--store-radius); }
-.storefront .home-service-link h3 { font-size: clamp(21px, 2.5vw, 32px); margin: 8px 0 0; }
-.storefront .home-service-link p { margin: 0; max-width: 52ch; }
-.storefront .home-service-link .link { width: fit-content; }
-@media (hover: hover) {
-    .storefront .home-service-link:hover .link { text-decoration-thickness: 2px; }
-}
-.storefront .home-about { margin-block: 0; }
 .storefront .home-directory, .storefront .home-gallery { background: var(--store-soft); }
 .storefront .home-hero-inner .btn { color: var(--store-primary); background: var(--store-surface); }
 .storefront .home-seasonal { display: inline-block; margin-top: 16px; color: #fff; font-size: .875rem; }
@@ -113,7 +96,9 @@
 .storefront .pet-upload-preview { width: 76px; height: 76px; object-fit: cover; border-radius: 8px; }
 .storefront .pet-upload input { max-width: 100%; margin-top: 8px; }
 .storefront .pet-upload input::file-selector-button { display: none; }
+.storefront .pet-upload-controls { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 .storefront .pet-upload [data-pet-upload-name] { display: block; overflow-wrap: anywhere; }
+.storefront .pet-upload [data-pet-upload-name]:empty { display: none; }
 
 .storefront .catalog .product-grid { grid-template-columns: repeat(4, minmax(0,1fr)); gap: clamp(12px, 2vw, 24px); }
 .storefront .catalog .product-grid > * { min-width: 0; text-align: center; }
@@ -150,7 +135,6 @@
     .storefront #header .actions { gap: 0; }
     .storefront #header .header-inner .iconbtn { width: 44px; flex-shrink: 0; padding-inline: 8px; }
     .storefront #header .logo { font-size: clamp(17px, 5vw, 24px); white-space: nowrap; }
-    .storefront .home-service-pair { grid-template-columns: minmax(0,1fr); }
 }
 @media (max-width: 480px) {
     .storefront .booking-prototype .booking-container { width: 100%; padding-inline: 14px; }
@@ -162,7 +146,7 @@
     .storefront .booking-flow .booking-calendar button { min-width: 0; padding-inline: 2px; }
 }
 @media (prefers-reduced-motion: reduce) {
-    .storefront .home-service-link, .storefront .booking-pet-card { transition: none; }
+    .storefront .booking-pet-card { transition: none; }
 }
 
 .storefront .home-shop { padding-block: 24px 48px; }
@@ -205,7 +189,12 @@
 .storefront .booking-calendar button:disabled { cursor: default; }
 .storefront .booking-prototype #booking-pets .booking-pet-card input { accent-color: var(--store-primary); }
 .storefront .pet-upload .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; clip-path: inset(50%); margin: 0; }
-.storefront .pet-upload:focus-within button { outline: 2px solid var(--store-primary); outline-offset: 3px; }
+.storefront #pet-form .pet-upload input[type=file] { outline: none; box-shadow: none; }
+.storefront #pet-form .pet-upload :is(button:focus-visible, input[type=file]:focus-visible + button) {
+    outline: 2px solid #0c6675;
+    outline-offset: 2px;
+    box-shadow: none;
+}
 .storefront .donation-qr-demo { display: grid; grid-template-columns: minmax(110px,170px) minmax(0,1fr); gap: 16px; align-items: center; margin-block: 16px; }
 .storefront .donation-qr-demo img { width: 100%; height: auto; }
 .storefront .customer-service-intro { background: var(--store-soft); border-radius: var(--store-radius); }
@@ -245,3 +234,283 @@
 
 .storefront .booking-room-symbol { display: grid; place-items: center; width: 100%; aspect-ratio: 1.25; border-radius: 8px; color: var(--store-primary); background: var(--store-tint); }
 .storefront .booking-room-symbol svg { width: 32px; height: 32px; }
+
+.storefront #header .account-notice-badge:not([hidden]) {
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: grid;
+    place-items: center;
+    min-width: 17px;
+    height: 17px;
+    padding-inline: 3px;
+    border: 1px solid #fff;
+    border-radius: 999px;
+    background: #0c6675;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1;
+    pointer-events: none;
+}
+
+.storefront #header nav > .navitem:not(.store-mobile-booking) > :is(a, .mobile-expand) {
+    text-transform: uppercase;
+    letter-spacing: .04em;
+}
+.storefront #header #customer-notice-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+.storefront #header .account-notice-menu-badge:not([hidden]) {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    min-width: 20px;
+    height: 20px;
+    padding-inline: 4px;
+    border-radius: 999px;
+    background: #0c6675;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.customer-page:has(> .customer-paw-layer) { position: relative; }
+.customer-paw-layer {
+    --paw-content-width: 1272px;
+    display: none;
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    user-select: none;
+}
+.customer-page:has(> .booking-prototype) > .customer-paw-layer { --paw-content-width: 1160px; }
+.customer-paw-layer .paw-watermark {
+    --paw-size: clamp(72px, calc((100% - var(--paw-content-width)) / 2 - 18px), 140px);
+    --paw-inset: max(5px, calc((100% - var(--paw-content-width)) / 4 - var(--paw-size) / 2));
+    position: absolute;
+    width: var(--paw-size);
+    color: #1e2b42;
+    opacity: .055;
+}
+.customer-paw-layer .paw-watermark svg { display: block; width: 100%; height: auto; fill: currentColor; }
+.customer-paw-layer .paw-watermark:nth-child(1) { inset: 255px auto auto var(--paw-inset); transform: rotate(-14deg); }
+.customer-paw-layer .paw-watermark:nth-child(2) { inset: 390px var(--paw-inset) auto auto; transform: rotate(12deg) scale(.9); }
+.customer-paw-layer .paw-watermark:nth-child(3) { inset: 570px auto auto var(--paw-inset); transform: rotate(11deg) scale(.9); }
+.customer-paw-layer .paw-watermark:nth-child(4) { inset: 690px var(--paw-inset) auto auto; transform: rotate(-12deg); }
+@media (min-width: 1360px) {
+    .customer-page:has(> .booking-prototype) > .customer-paw-layer { display: block; }
+}
+@media (min-width: 1440px) {
+    .customer-paw-layer { display: block; }
+}
+
+/* Customer sign-in, registration, product search and sign-out dialogs. */
+.storefront #modal > .modal-backdrop:has(> .modal-box :is(#auth-form, #product-search, #recovery-form, .logout-dialog)) {
+    --glass-ink: #1e2b42;
+    --glass-accent: #0c6675;
+    display: grid;
+    place-items: safe center;
+    padding: max(12px, env(safe-area-inset-top)) 14px max(12px, env(safe-area-inset-bottom));
+    overflow-y: auto;
+    background: rgba(15, 23, 42, .34);
+    -webkit-backdrop-filter: blur(12px) saturate(135%);
+    backdrop-filter: blur(12px) saturate(135%);
+}
+.storefront #modal > .auth-backdrop:has(:is(#auth-form, #recovery-form))::before { content: none; }
+
+.storefront #modal .modal-box:has(:is(#auth-form, #product-search, #recovery-form, .logout-dialog)) {
+    min-height: 0;
+    padding: clamp(20px, 4vw, 34px);
+    border: 1px solid rgba(255, 255, 255, .72);
+    border-radius: 26px;
+    background: #f7f9fb;
+    box-shadow: inset 0 1px rgba(255, 255, 255, .92), inset 0 -1px rgba(255, 255, 255, .35),
+        0 0 0 1px rgba(30, 43, 66, .08), 0 24px 60px -12px rgba(15, 23, 42, .28);
+    color: var(--glass-ink);
+    font-family: "Be Vietnam Pro", sans-serif;
+    outline: none;
+}
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+    .storefront #modal .modal-box:has(:is(#auth-form, #product-search, #recovery-form, .logout-dialog)) {
+        background: linear-gradient(145deg, rgba(255, 255, 255, .82), rgba(255, 255, 255, .68));
+        -webkit-backdrop-filter: blur(28px) saturate(180%);
+        backdrop-filter: blur(28px) saturate(180%);
+    }
+}
+.storefront #modal .modal-box:has(:is(#auth-form, #recovery-form)) { width: min(480px, 100%); }
+.storefront #modal .modal-box:has(#auth-form .auth-fields-register) { width: min(680px, 100%); }
+.storefront #modal .modal-box:has(.logout-dialog) { width: min(465px, 100%); }
+
+.storefront #modal .modal-box:has(:is(#auth-form, #product-search, #recovery-form, .logout-dialog)) > .close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    min-height: 34px;
+    padding: 0;
+    border-radius: 50%;
+    background: rgba(30, 43, 66, .06);
+    color: var(--glass-ink);
+}
+.storefront #modal .modal-box:has(:is(#auth-form, #product-search, #recovery-form, .logout-dialog)) > .close svg { width: 18px; height: 18px; }
+.storefront #modal .modal-box:has(:is(#auth-form, #product-search, #recovery-form, .logout-dialog)) > .close:hover {
+    background: rgba(30, 43, 66, .13);
+}
+
+.storefront :is(#modal, .auth-recovery-page) :is(#auth-form input, #product-search input.search, #recovery-form input) {
+    min-height: 46px;
+    border: 1px solid rgba(30, 43, 66, .14);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, .72);
+    color: var(--glass-ink);
+}
+.storefront #modal #auth-form input[aria-invalid="true"] { border-color: var(--auth-error); }
+
+.storefront #auth-form .auth-password input::-ms-reveal { display: none; }
+.storefront #auth-form .auth-password [data-auth-reveal][aria-pressed="false"]::after {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 22px;
+    height: 1.5px;
+    border-radius: 999px;
+    background: currentColor;
+    transform: translate(-50%, -50%) rotate(-45deg);
+    content: "";
+    pointer-events: none;
+}
+
+.storefront #modal .modal-box:has(#recovery-form) > h2 {
+    color: var(--glass-ink);
+    padding-right: 32px;
+    margin-bottom: 18px;
+}
+.storefront .auth-recovery-page {
+    --glass-ink: #1e2b42;
+    --glass-accent: #0c6675;
+}
+.storefront .auth-recovery-page #recovery-form {
+    border-radius: 26px;
+    border: 1px solid rgba(30, 43, 66, .12);
+    background: linear-gradient(145deg, #fff, #f7fafb);
+    color: var(--glass-ink);
+}
+.storefront :is(#modal, .auth-recovery-page) #recovery-form p[role="status"]:empty { display: none; }
+.storefront .auth-recovery-page #recovery-form > .btn.outline {
+    min-height: 46px;
+    border-radius: 9999px;
+    color: var(--glass-accent);
+}
+.storefront :is(#modal, .auth-recovery-page) :is(#auth-form input, #product-search input.search, #recovery-form input):focus {
+    border-color: var(--glass-accent);
+    box-shadow: 0 0 0 3px rgba(12, 102, 117, .14);
+    outline: none;
+}
+.storefront :is(#modal, .auth-recovery-page) :is(#auth-form .auth-submit, #logout-confirm, #recovery-form button[type="submit"]) {
+    min-height: 46px;
+    border: 0;
+    border-radius: 9999px;
+    background: linear-gradient(135deg, #1e2b42, #0c6675);
+    box-shadow: inset 0 1px rgba(255, 255, 255, .2);
+    color: #fff;
+    font-weight: 700;
+}
+.storefront :is(#modal, .auth-recovery-page) :is(#auth-form .auth-submit, #logout-confirm, #recovery-form button[type="submit"]):enabled:hover {
+    background: linear-gradient(135deg, #1e2b42, #0c6675);
+}
+
+.storefront #modal .auth-panel:has(#auth-form) .auth-switch {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+    margin-block: 9px 14px;
+    padding: 4px;
+    border: 0;
+    border-radius: 999px;
+    background: rgba(30, 43, 66, .07);
+}
+.storefront #modal .auth-panel:has(#auth-form) .auth-switch button {
+    margin: 0;
+    border: 0;
+    border-radius: 999px;
+    padding-inline: 8px;
+}
+.storefront #modal .auth-panel:has(#auth-form) .auth-switch button[aria-pressed="true"] {
+    background: rgba(255, 255, 255, .94);
+    box-shadow: 0 2px 6px rgba(30, 43, 66, .13);
+    color: var(--glass-ink);
+}
+.storefront #modal #auth-form .auth-fields { gap: 9px 14px; }
+.storefront #modal #auth-form .auth-field label { margin-bottom: 4px; }
+@media (min-width: 641px) {
+    .storefront #modal #auth-form .auth-fields-register { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .storefront #modal #auth-form .auth-fields-register .auth-field:has([name="email"]) { grid-column: 1 / -1; }
+}
+@media (max-width: 640px) {
+    .storefront #modal .modal-box.auth-panel:has(#auth-form) > .close {
+        position: sticky;
+        top: 0;
+        right: auto;
+        margin: 0 0 -34px auto;
+    }
+}
+
+.storefront #modal .search-input-wrap { position: relative; }
+.storefront #modal .search-input-wrap > span {
+    position: absolute;
+    top: 50%;
+    left: 13px;
+    display: grid;
+    transform: translateY(-50%);
+    color: #526176;
+    pointer-events: none;
+}
+.storefront #modal .search-input-wrap svg { width: 19px; height: 19px; }
+.storefront #modal #product-search input.search { padding-inline: 41px 12px; }
+
+.storefront #modal .logout-dialog h2 {
+    margin: 2px 25px 9px 0;
+    font-size: clamp(22px, 4vw, 28px);
+    line-height: 1.24;
+    text-wrap: balance;
+}
+.storefront #modal .logout-description { margin: 0; color: #475569; line-height: 1.6; font-size: 14px; }
+.storefront #modal .logout-dialog .button-row { justify-content: flex-end; gap: 10px; margin-top: 22px; }
+.storefront #modal .logout-dialog .btn { min-height: 46px; padding-inline: 20px; }
+.storefront #modal .logout-dialog [data-logout-cancel] {
+    border: 1px solid rgba(30, 43, 66, .16);
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, .48);
+    color: var(--glass-ink);
+}
+.storefront #modal .logout-dialog [data-logout-cancel]:hover { background: #fff; }
+.storefront #modal .logout-dialog [data-logout-message]:empty { display: none; }
+.storefront #modal .logout-dialog [data-logout-message]:not(:empty) { color: #a12634; }
+
+@media (prefers-reduced-motion: no-preference) {
+    .storefront #modal .modal-box:has(:is(#auth-form, #product-search, #recovery-form, .logout-dialog)) { animation: storefront-glass-in .22s ease-out; }
+    .storefront :is(#modal, .auth-recovery-page) :is(#auth-form .auth-submit, #logout-confirm, #recovery-form button[type="submit"]) { transition: translate .18s ease, opacity .18s ease; }
+    .storefront :is(#modal, .auth-recovery-page) :is(#auth-form .auth-submit, #logout-confirm, #recovery-form button[type="submit"]):enabled:hover { translate: 0 -1px; }
+    @keyframes storefront-glass-in {
+        from { opacity: 0; transform: translateY(8px) scale(.96); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+    .storefront #modal > .modal-backdrop:has(> .modal-box :is(#auth-form, #product-search, #recovery-form, .logout-dialog)),
+    .storefront #modal .modal-box:has(:is(#auth-form, #product-search, #recovery-form, .logout-dialog)) {
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+    .storefront #modal .modal-box:has(:is(#auth-form, #product-search, #recovery-form, .logout-dialog)) { background: #f7f9fb; }
+}

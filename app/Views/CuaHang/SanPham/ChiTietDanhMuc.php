@@ -43,7 +43,7 @@ $related = array_values(array_filter($danhMucSanPham ?? [], static fn(array $pro
             <h1><?= h($p['name']) ?></h1>
             <?php if ($p['description']): ?><p><?= h($p['description']) ?></p><?php endif; ?>
             <?php if ($bienTheSanPham === null): ?>
-                <p class="notice" role="status">Chưa tải được tồn kho theo chi nhánh. <a class="link" href="<?= h(url('chi-tiet-san-pham', ['id'=>$p['id']])) ?>">Thử tải lại</a></p>
+                <p class="notice" role="status">Chưa tải được tồn kho theo chi nhánh. <a class="link" href="<?= h(urlChiTietSanPham($p)) ?>">Thử tải lại</a></p>
             <?php elseif (!$variants): ?>
                 <p class="notice">Sản phẩm hiện chưa có phân loại đang bán.</p>
             <?php else: ?>

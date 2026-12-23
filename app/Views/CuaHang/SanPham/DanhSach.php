@@ -2,7 +2,7 @@
 $category = thamSo('nhom');
 $type = thamSo('loai-sp');
 $price = thamSo('price'); $sort = thamSo('sort', 'featured'); $query = trim(thamSo('q'));
-$phanLoai = require __DIR__ . '/PhanLoaiMau.php';
+$phanLoai = $phanLoaiDanhMuc;
 $speciesProducts = array_filter($danhMucSanPham ?? [], static fn($p) =>
     $loaiDanhMuc === '' || in_array($phanLoai[$p['id']][0] ?? null, [$loaiDanhMuc, 'chung'], true));
 $categories = array_unique(array_column($speciesProducts, 'category'));
@@ -28,19 +28,37 @@ $list = array_slice($list, ($catalogPage - 1) * 8, 8);
 $speciesParams = $loaiDanhMuc === '' ? [] : ['thu-cung'=>$loaiDanhMuc];
 $catalogParams = $speciesParams + array_filter(['nhom'=>$category,'loai-sp'=>$type,'price'=>$price,'sort'=>$sort,'q'=>$query], static fn ($value) => $value !== '');
 ?>
+<?php if ($loaiDanhMuc !== ''): ?>
+<section class="pet-catalog-hero" aria-labelledby="catalog-title">
+    <img class="pet-catalog-photo" src="tainguyen/images/banners/pawnest-christmas-catalog.jpg"
+         width="1200" height="509" alt="" fetchpriority="high">
+    <div class="container pet-catalog-copy">
+        <div>
+            <p class="pet-catalog-greeting" lang="en">Merry Christmas</p>
+            <h1 id="catalog-title"><?= h('Đồ dùng ' . mb_strtolower($tenDanhMuc, 'UTF-8')) ?></h1>
+            <nav class="pet-catalog-switch" aria-label="Danh mục thú cưng">
+                <a href="<?= h(url('san-pham', ['thu-cung'=>'cho'])) ?>"<?= $loaiDanhMuc === 'cho' ? ' aria-current="page"' : '' ?>>Cho chó</a>
+                <a href="<?= h(url('san-pham', ['thu-cung'=>'meo'])) ?>"<?= $loaiDanhMuc === 'meo' ? ' aria-current="page"' : '' ?>>Cho mèo</a>
+            </nav>
+        </div>
+    </div>
+</section>
+<?php endif; ?>
 <div class="container">
     <div class="breadcrumb"><a href="<?= h(url('trang-chu')) ?>">Trang chủ</a> / <?= h($loaiDanhMuc === '' ? 'Cửa hàng' : $tenDanhMuc) ?></div>
+    <?php if ($loaiDanhMuc === ''): ?>
     <section class="catalog-banner" aria-labelledby="catalog-title">
         <div>
-            <h1 id="catalog-title"><?= h($loaiDanhMuc === '' ? 'Đồ dùng cho chó mèo' : 'Đồ dùng ' . mb_strtolower($tenDanhMuc, 'UTF-8')) ?></h1>
-            <p><?= $loaiDanhMuc === 'meo' ? 'Thức ăn, cát vệ sinh và đồ chơi cho mèo.' : ($loaiDanhMuc === 'cho' ? 'Thức ăn, đồ chơi và phụ kiện cho chó.' : 'Tìm thức ăn, phụ kiện và đồ dùng hằng ngày cho thú cưng.') ?></p>
+            <h1 id="catalog-title">Đồ dùng cho chó mèo</h1>
+            <p>Tìm thức ăn, đồ chơi và đồ dùng hằng ngày cho thú cưng.</p>
             <nav aria-label="Danh mục thú cưng">
                 <a href="<?= h(url('san-pham', ['thu-cung'=>'cho'])) ?>"<?= $loaiDanhMuc === 'cho' ? ' aria-current="page"' : '' ?>>Cho chó</a>
                 <a href="<?= h(url('san-pham', ['thu-cung'=>'meo'])) ?>"<?= $loaiDanhMuc === 'meo' ? ' aria-current="page"' : '' ?>>Cho mèo</a>
             </nav>
         </div>
-        <img src="tainguyen/images/trang-chu/<?= $loaiDanhMuc === 'meo' ? 'meo-con-tren-tru-leo-7330190.webp' : 'pawnest-ga3.webp' ?>" alt="" fetchpriority="high">
+        <img src="tainguyen/images/trang-chu/pawnest-ga3.webp" alt="" fetchpriority="high">
     </section>
+    <?php endif; ?>
     <?php if ($danhMucSanPham === null): ?>
         <p class="notice" role="status">Chưa tải được danh mục sản phẩm. <a class="link" href="<?= h(url('san-pham', $catalogParams)) ?>">Thử tải lại</a></p>
     <?php else: ?>
@@ -75,9 +93,5 @@ $catalogParams = $speciesParams + array_filter(['nhom'=>$category,'loai-sp'=>$ty
             <?php endif; ?>
         </div>
     </div>
-    <template id="catalog-quick-template">
-        <h2 id="catalog-quick-title">Chọn sản phẩm</h2>
-        <?php $muaNhanh = true; require __DIR__ . '/ChonMua.php'; ?>
-    </template>
     <?php endif; ?>
 </div>

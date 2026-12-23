@@ -74,7 +74,7 @@ nav {
     text-transform: none;
 }
 
-.drop,.sub {
+.drop {
     display: none;
     position: absolute;
     background: white;
@@ -95,42 +95,34 @@ nav {
     display: block;
 }
 
-.drop-item {
-    position: relative;
+#header .flat-drop > a:is(:hover, :focus-visible),
+.storefront #header .account-pop > :is(a, button):is(:hover, :focus-visible) {
+    background: #d8e8f7;
+    color: var(--blue);
 }
 
-.drop-item>a {
+.flat-drop > a {
     display: flex;
-    justify-content: space-between;
-    gap: 14px;
-    padding: 15px 12px;
+    align-items: center;
+    min-height: 44px;
+    padding: 8px 12px;
     border-radius: 7px;
+    color: inherit;
     font-size: 13px;
     font-weight: 500;
 }
 
-.drop-item:hover>a {
-    background: var(--cream);
+.storefront #header .account-pop > :is(a, button) {
+    width: 100%;
+    border-radius: 7px;
+    text-align: left;
 }
 
-.sub {
-    left: 100%;
-    top: -10px;
-    min-width: 220px;
-}
-
-.drop-item:hover>.sub,.drop-item:focus-within>.sub,.drop-item.open>.sub {
-    display: block;
-}
-
-.sub a {
-    display: block;
-    padding: 13px 10px;
-    line-height: 1.4;
-}
-
-.sub a:hover {
-    background: var(--cream);
+@media (prefers-reduced-motion: no-preference) {
+    .flat-drop > a,
+    .storefront #header .account-pop > :is(a, button) {
+        transition: background-color 160ms ease, color 160ms ease;
+    }
 }
 
 .actions {
@@ -792,7 +784,7 @@ nav {
         padding: 15px 0;
     }
 
-    .drop,.sub {
+    .drop {
         position: static;
         box-shadow: none;
         border: 0;
@@ -848,19 +840,25 @@ nav {
 }
 
 @media(max-width:850px) {
-    .mobile-expand {
-        display: block;
-        position: absolute;
-        right: 0;
-        top: 5px;
-        padding: 10px;
-        font-size: 20px;
+    .flat-navitem > .flat-nav-link,
+    .flat-navitem:not(.open) > .flat-drop {
+        display: none;
     }
 
-    .drop-item .sub {
-        display: block;
-        padding-left: 20px;
+    .flat-navitem > .mobile-expand {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        min-height: 44px;
+        padding: 15px 0;
+        font-size: inherit;
+        font-weight: inherit;
+        text-align: left;
     }
+
+    .flat-navitem .mobile-expand span { font-size: 20px; }
+    .flat-navitem.open .mobile-expand span { transform: rotate(180deg); }
 
     .navitem>a {
         padding-right: 35px;
@@ -875,10 +873,6 @@ nav {
 .actions>.btn {
     white-space: nowrap;
     padding: 13px 19px;
-}
-
-.navitem .sub a {
-    font-size: 12px;
 }
 
 .modal-box.branch-modal {

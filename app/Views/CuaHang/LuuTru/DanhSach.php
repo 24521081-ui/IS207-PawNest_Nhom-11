@@ -3,7 +3,9 @@ $stayDetail = $trang === 'chi-tiet-luu-tru' && count($danhMucDichVu ?? []) === 1
 $roomDetail = $stayDetail ? $danhMucDichVu[0] : null;
 $bookingStay = ['dich-vu'=>'luu-tru', 'cn'=>$chiNhanhDanhMuc];
 ?>
+<?php if ($trang === 'luu-tru') require dirname(__DIR__) . '/DauTrangDichVu.php'; ?>
 <div class="container service-editorial">
+    <?php if ($trang !== 'luu-tru'): ?>
     <div class="breadcrumb"><a href="<?= h(url('trang-chu')) ?>">Trang chủ</a> / <?php if ($roomDetail): ?><a href="<?= h(url('luu-tru')) ?>">Lưu trú</a> / <?= h($roomDetail['name']) ?><?php else: ?>Lưu trú<?php endif; ?></div>
     <section class="service-cover service-cover-stay" aria-labelledby="stay-title">
         <img src="tainguyen/images/trang-chu/meo-con-tren-tru-leo-7330190.webp" width="1200" height="800" alt="Hai chú mèo nghỉ trên trụ leo" fetchpriority="high">
@@ -15,12 +17,16 @@ $bookingStay = ['dich-vu'=>'luu-tru', 'cn'=>$chiNhanhDanhMuc];
         </div>
     </section>
     <p class="service-image-note">Ảnh minh họa thú cưng nghỉ ngơi</p>
+    <?php endif; ?>
 
+    <?php if ($trang === 'luu-tru'): ?>
+        <?php require __DIR__ . '/GioiThieu.php'; ?>
+        <?php require dirname(__DIR__) . '/BangGiaDichVu.php'; ?>
+    <?php else: ?>
     <section class="service-editorial-section" id="goi-luu-tru" aria-labelledby="stay-rate-title">
         <div class="service-heading">
             <div><h2 id="stay-rate-title"><?= $roomDetail ? 'Thông tin phòng và giá' : 'Loại phòng và gói lưu trú' ?></h2>
             <p>Giá dưới đây theo từng gói giờ. Xem phòng còn trống và chi phí cả kỳ trong form đặt lịch.</p></div>
-            <?php if (!$roomDetail): $catalogRoute = 'luu-tru'; require dirname(__DIR__) . '/LocChiNhanh.php'; endif; ?>
         </div>
         <?php
         // Ảnh theo ngữ cảnh chăm sóc. DTO hiện chưa có ảnh của từng loại phòng.
@@ -52,6 +58,8 @@ $bookingStay = ['dich-vu'=>'luu-tru', 'cn'=>$chiNhanhDanhMuc];
             <?php endforeach; ?>
         </div>
     </section>
+    <?php endif; ?>
+    <?php if ($trang !== 'luu-tru'): ?>
     <section class="service-editorial-section service-two-column" aria-labelledby="stay-arrival">
         <div><h2 id="stay-arrival">Từ lúc gửi đến lúc đón bé</h2>
             <ol class="service-steps">
@@ -68,4 +76,5 @@ $bookingStay = ['dich-vu'=>'luu-tru', 'cn'=>$chiNhanhDanhMuc];
         <details><summary>Mình xem chi phí cả kỳ ở đâu?</summary><p>Sau khi chọn ngày nhận, ngày trả và loại phòng, xem lại báo giá ngay trong form đặt lịch.</p></details>
         <a href="<?= h(url('dat-lich', $bookingStay)) ?>" class="btn">Kiểm tra phòng và đặt lịch <?= icon('arrow') ?></a>
     </section>
+    <?php endif; ?>
 </div>

@@ -1,5 +1,5 @@
 <form class="panel" id="donation-form">
-    <h2>Thông tin quyên góp mẫu</h2>
+    <h2>Thông tin quyên góp</h2>
     <fieldset class="amounts">
         <legend>Chọn số tiền</legend>
         <?php foreach ([50000, 100000, 200000] as $amount): ?>
@@ -10,7 +10,7 @@
     <label class="field">Họ và tên<input name="name" required maxlength="100" autocomplete="name"></label>
     <label class="row small" style="justify-content:flex-start"><input name="anonymous" type="checkbox"> Hiển thị ẩn danh</label>
     <p class="error" id="donation-error" role="alert"></p>
-    <button class="btn wide" type="submit">Tiếp tục quyên góp demo</button>
+    <button class="btn wide" type="submit">Tiếp tục mô phỏng</button>
 </form>
 <section class="panel" id="donation-payment" aria-labelledby="donation-payment-title" hidden>
     <h2 id="donation-payment-title" tabindex="-1">Xác minh quyên góp demo</h2>

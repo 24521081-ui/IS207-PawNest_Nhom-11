@@ -55,9 +55,104 @@ if (contactForm)
         contactForm.reset();
     });
 if (P.page === 'chi-tiet-chi-nhanh') {
-    const id = Number(new URLSearchParams(location.search).get('id'));
-    if (Number.isInteger(id) && id >= 0 && id < branches.length)
-        branchModal(id);
-    else
-        notify('Không tìm thấy chi nhánh trong dữ liệu mẫu.');
+    const params = new URLSearchParams(location.search);
+    if (!params.has('ma_cn') && params.has('id')) {
+        const id = Number(params.get('id'));
+        if (Number.isInteger(id) && id >= 0 && id < branches.length)
+            branchModal(id);
+        else
+            notify('Không tìm thấy chi nhánh trong dữ liệu mẫu.');
+    }
 }
+
+const branchPicker = document.querySelector('.branch-picker');
+if (branchPicker) {
+    branchPicker.elements.ma_cn.addEventListener('change', () => branchPicker.requestSubmit());
+    branchPicker.querySelector('[type="submit"]').hidden = true;
+}
+
+function initBranchMap() {
+    const viewport = document.querySelector('.branch-map-viewport');
+    if (!viewport) return;
+    const scene = viewport.querySelector('.branch-map-scene');
+    const controls = viewport.querySelector('.branch-map-controls');
+    const zoomIn = controls.querySelector('.branch-map-zoom-in');
+    const zoomOut = controls.querySelector('.branch-map-zoom-out');
+    const reset = controls.querySelector('.branch-map-reset');
+    const maxZoom = 2.2;
+    let zoom = 1;
+    let x = 0;
+    let y = 0;
+    let drag;
+    const clamp = (n, min, max) => Math.min(max, Math.max(min, n));
+
+    function render() {
+        x = clamp(x, viewport.clientWidth * (1 - zoom), 0);
+        y = clamp(y, viewport.clientHeight * (1 - zoom), 0);
+        scene.style.transform = `translate(${x}px, ${y}px) scale(${zoom})`;
+        viewport.classList.toggle('is-zoomed', zoom > 1);
+        zoomIn.disabled = zoom >= maxZoom;
+        zoomOut.disabled = zoom <= 1;
+        reset.disabled = zoom === 1;
+    }
+
+    function setZoom(target, anchorX = viewport.clientWidth / 2, anchorY = viewport.clientHeight / 2) {
+        const next = clamp(target, 1, maxZoom);
+        const ratio = next / zoom;
+        x = anchorX - (anchorX - x) * ratio;
+        y = anchorY - (anchorY - y) * ratio;
+        zoom = next;
+        render();
+    }
+
+    controls.hidden = false;
+    render();
+    zoomIn.addEventListener('click', () => setZoom(zoom * 1.25));
+    zoomOut.addEventListener('click', () => setZoom(zoom / 1.25));
+    reset.addEventListener('click', () => setZoom(1));
+    viewport.addEventListener('wheel', event => {
+        if (!event.ctrlKey) return;
+        event.preventDefault();
+        const frame = viewport.getBoundingClientRect();
+        const multiplier = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? frame.height : 1;
+        setZoom(zoom * Math.exp(-event.deltaY * multiplier * .003), event.clientX - frame.left, event.clientY - frame.top);
+    }, { passive: false });
+
+    viewport.addEventListener('pointerdown', event => {
+        if (zoom <= 1 || event.pointerType !== 'mouse' || event.button !== 0 || event.target.closest('a, button')) return;
+        drag = { id: event.pointerId, startX: event.clientX, startY: event.clientY, x, y };
+        viewport.setPointerCapture(event.pointerId);
+        viewport.classList.add('is-panning');
+    });
+    viewport.addEventListener('pointermove', event => {
+        if (!drag || event.pointerId !== drag.id) return;
+        x = drag.x + event.clientX - drag.startX;
+        y = drag.y + event.clientY - drag.startY;
+        render();
+    });
+    viewport.addEventListener('lostpointercapture', () => {
+        drag = null;
+        viewport.classList.remove('is-panning');
+    });
+
+    viewport.addEventListener('keydown', event => {
+        if (event.target !== viewport || zoom <= 1) return;
+        const offsets = { ArrowLeft: [36, 0], ArrowRight: [-36, 0], ArrowUp: [0, 36], ArrowDown: [0, -36] };
+        const offset = offsets[event.key];
+        if (!offset) return;
+        event.preventDefault();
+        x += offset[0];
+        y += offset[1];
+        render();
+    });
+    viewport.addEventListener('focusin', event => {
+        if (zoom <= 1 || !event.target.matches('a.locator-pin')) return;
+        const frame = viewport.getBoundingClientRect();
+        const marker = event.target.getBoundingClientRect();
+        x += clamp(marker.left, frame.left + 5, frame.right - marker.width - 5) - marker.left;
+        y += clamp(marker.top, frame.top + 5, frame.bottom - marker.height - 5) - marker.top;
+        render();
+    });
+    new ResizeObserver(render).observe(viewport);
+}
+initBranchMap();

@@ -323,12 +323,12 @@ if (productFilters) {
 }
 
 const quickTemplate = $('#catalog-quick-template');
-if (quickTemplate) $('.catalog').addEventListener('click', async event => {
+if (quickTemplate) document.addEventListener('click', async event => {
     const trigger = event.target.closest('[data-quick-product]');
     if (!trigger || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     const id = trigger.dataset.quickProduct;
-    const product = source.catalogProducts.find(item => item.id === id);
+    const product = source.catalogProducts?.find(item => item.id === id);
     const variants = cartCatalog?.variants?.[id] ?? [];
     const branchNames = cartCatalog?.branches ?? {};
     const possible = variants.flatMap(sku => Object.keys(branchNames)
@@ -360,7 +360,7 @@ if (quickTemplate) $('.catalog').addEventListener('click', async event => {
     dialog.append(quickTemplate.content.cloneNode(true));
     dialog.classList.add('catalog-quick-dialog');
     dialog.setAttribute('aria-labelledby', 'catalog-quick-title');
-    $('#catalog-quick-title').textContent = product.name;
+    $('#catalog-quick-title').textContent = product?.name ?? trigger.getAttribute('aria-label');
     const form = dialog.querySelector('[data-catalog-purchase]');
     setupCatalogPurchase(form, id, variants, branchNames, null, closeModal);
     form.elements.sku.focus();
