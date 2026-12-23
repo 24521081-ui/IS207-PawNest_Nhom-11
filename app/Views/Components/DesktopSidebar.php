@@ -7,7 +7,7 @@ $initials = mb_strtoupper(mb_substr($nameParts[0] ?? '', 0, 1)
     <img src="tainguyen/images/logo/pawnest-logo.svg" width="32" height="32" alt="">
     <span class="desktop-sidebar-copy"><strong>PawNest</strong><small title="<?= h($branchName) ?>"><?= h($branchName) ?></small></span>
 </div>
-<nav class="desktop-nav" aria-label="Điều hướng vận hành">
+<nav class="desktop-nav<?= !empty($desktopStaff) ? ' staff-nav' : '' ?>" aria-label="Điều hướng vận hành">
     <?php foreach ($desktopMenu as $item): ?>
         <a href="<?= h($staffUrl($item['route'], $item['params'] ?? [])) ?>" title="<?= h($item['label']) ?>"
             <?= $item['active'] ? 'aria-current="page"' : '' ?>>

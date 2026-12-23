@@ -22,8 +22,10 @@ body.vt05-reports-page .staff-content{padding:18px 24px 16px}
 .br-kpis strong{font-weight:400;font-size:32px;line-height:1.3}
 .br-kpis small{color:var(--br-secondary);font-size:11px;overflow-wrap:anywhere}
 .br-kpis p{margin:6px 0 0;font-size:10px;color:var(--br-secondary);line-height:1.7}
-.br-workspace .br-positive{color:var(--br-profit)}
-.br-workspace .br-negative{color:var(--br-negative)}
+.br-workspace .br-change{display:inline-flex;align-items:center;gap:3px;font-weight:500}
+.br-workspace .br-change svg{width:12px;height:12px;flex:none}
+.br-workspace .br-positive{color:#13847E}
+.br-workspace .br-negative{color:#BC4961}
 .br-workspace .br-neutral{color:var(--br-secondary)}
 .br-state{font-size:12px;color:var(--br-secondary);margin-bottom:12px;min-height:20px}
 .br-state button{color:var(--br-brand);margin-left:12px;text-decoration:underline}
@@ -83,7 +85,8 @@ body.vt05-reports-page .staff-content{padding:18px 24px 16px}
 .br-footer{margin-top:9px;font-size:11px;gap:12px}
 .br-footer nav{display:flex;align-items:center;gap:9px}
 .br-footer button{min-width:28px;min-height:28px}
-.br-tooltip{position:fixed;z-index:100;max-width:min(300px,calc(100vw - 16px));white-space:pre-line;pointer-events:none;background:#25313D;color:white;font-size:11px;line-height:1.5;border-radius:4px;padding:8px 10px}
+.br-tooltip{position:fixed;z-index:500;top:0;left:0;max-width:min(300px,calc(100vw - 16px));white-space:pre-line;pointer-events:none;background:rgba(255,255,255,.32);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.95);box-shadow:inset 0 1px 2px rgba(255,255,255,.95),inset 0 -1px 2px rgba(255,255,255,.6),0 0 0 1px rgba(0,0,0,.05),0 8px 24px rgba(15,23,42,.08);color:#172635;font-size:11px;line-height:1.55;border-radius:16px;padding:10px 13px;will-change:transform}
+@supports not ((backdrop-filter:blur(8px)) or (-webkit-backdrop-filter:blur(8px))){.br-tooltip{background:rgba(255,255,255,.96)}}
 .br-stock-status{display:inline-flex;gap:6px;align-items:center;color:var(--br-text);font-size:11px}
 .br-stock-status i{width:7px;height:7px;border-radius:50%;background:var(--br-secondary);flex:none}
 .br-stock-status .br-stock-SAFE{background:var(--br-profit)}.br-stock-status .br-stock-WATCH{background:var(--br-ochre)}.br-stock-status .br-stock-NEED_REPLENISHMENT{background:var(--br-negative)}

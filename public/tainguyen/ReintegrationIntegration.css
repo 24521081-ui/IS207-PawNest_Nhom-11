@@ -22,3 +22,38 @@
 .recovered-role-shell .staff-main-column>.staff-footer,.executive-page .staff-main-column>.staff-footer{display:none}
 @media(max-width:900px){.recovered-role-shell .staff-sidebar{position:fixed}.recovered-role-shell .calendar-source{max-width:150px}.recovered-role-shell .reception-header-tools{gap:8px}}
 @media(max-width:900px){.staff-content-inner{overflow-x:auto}.staff-heading h1{font-size:18px}.staff-topbar{gap:8px}.reception-header-tools{margin-left:auto}.reintegration-workflow{font-size:10px}}
+
+/* VT06 Executive Shell: active submenu state & unified white workspace for operational screens */
+.executive-page .exec-nav-group.is-active>summary{color:#003959;font-weight:600}
+.executive-page .exec-nav-group a{border-radius:3px;position:relative;color:#526176}
+.executive-page .exec-nav-group a.is-active{background:#eef3f7;color:#003959;font-weight:600}
+.executive-page .exec-nav-group a.is-active:before{position:absolute;content:"";left:4px;top:7px;bottom:7px;width:2px;background:#003959}
+.executive-page .exec-identity a.is-active strong{color:#003959;font-weight:600}
+.executive-page .staff-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.executive-page .van-hanh{background:#fff;color:#233342}
+.executive-page .van-hanh .notice{background:#f5f7f9;border:1px solid var(--exec-line,#dfe5eb);border-radius:6px;color:#526176;font-size:12px;padding:10px 14px;margin-bottom:14px}
+.executive-page .van-hanh .vh-card,.executive-page .van-hanh .panel{background:#fff;border:1px solid var(--exec-line,#dfe5eb);border-radius:8px;padding:16px 18px;box-shadow:none}
+.executive-page .van-hanh .vh-toolbar,.executive-page .van-hanh .vh-related{display:flex;align-items:flex-end;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.executive-page .van-hanh .vh-toolbar .field{flex:1 1 150px;margin:0;font-size:12px;color:#526176}
+.executive-page .van-hanh .vh-toolbar .field:first-child{flex-basis:240px}
+.executive-page .van-hanh .field :is(input,select,textarea){margin-top:6px;min-height:36px;padding:7px 11px;border:1px solid var(--exec-line,#dfe5eb);border-radius:4px;font-size:12px;color:#233342;background:#fff}
+.executive-page :is(.van-hanh,#giao-tra,#modal) .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:0 14px;border:1px solid #003959;border-radius:4px;background:#003959;color:#fff;font-size:12px;font-weight:500;line-height:1;white-space:nowrap}
+.executive-page :is(.van-hanh,#giao-tra,#modal) .btn:hover:not(:disabled){background:#002b44;border-color:#002b44}
+.executive-page :is(.van-hanh,#giao-tra,#modal) .btn.outline{background:#fff;border-color:var(--exec-line,#dfe5eb);color:#233342}
+.executive-page :is(.van-hanh,#giao-tra,#modal) .btn.outline:hover:not(:disabled){background:#f5f7f9;border-color:#b5c1cd}
+.executive-page :is(.van-hanh,#giao-tra,#modal) .btn.sm{min-height:30px;padding:0 10px;font-size:11px}
+.executive-page .van-hanh .vh-table{width:100%;border-collapse:collapse;font-size:12px}
+.executive-page .van-hanh .vh-table thead th{background:#f5f7f9;color:#526176;font-weight:500;border-bottom:1px solid var(--exec-line,#dfe5eb);padding:9px 10px;text-align:left}
+.executive-page .van-hanh .vh-table tbody :is(th,td){padding:9px 10px;border-bottom:1px solid #edf0f3;color:#233342;font-weight:400;text-align:left}
+.executive-page .van-hanh .vh-table tbody tr:hover{background:#f8fafc}
+.executive-page .van-hanh .vh-actions{display:flex;justify-content:flex-end;gap:6px;white-space:nowrap}
+.executive-page .van-hanh .vh-pagination{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:12px;font-size:11px;color:#7b8794}
+.executive-page .van-hanh .vh-pagination #vh-count{margin-right:auto}
+.executive-page .van-hanh dialog{width:min(100% - 24px,600px);max-height:90dvh;border:1px solid var(--exec-line,#dfe5eb);border-radius:10px;background:#fff;color:#233342;padding:22px;box-shadow:0 16px 40px rgba(35,51,66,.16)}
+.executive-page .van-hanh dialog::backdrop{background:rgba(23,38,53,.38)}
+.executive-page .van-hanh #vh-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+.executive-page .van-hanh #vh-fields>:is(p,dl,.ct-fields,div.ct-inputs){grid-column:1 / -1}
+.executive-page .van-hanh #vh-fields div.ct-inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}
+.executive-page .van-hanh #vh-fields div.ct-inputs>:is(p,dl,.ct-fields){grid-column:1 / -1}
+.executive-page .van-hanh #vh-form>.button-row{justify-content:flex-end;margin-top:14px}
+@media(max-width:560px){.executive-page .van-hanh #vh-fields,.executive-page .van-hanh #vh-fields div.ct-inputs{grid-template-columns:1fr}}

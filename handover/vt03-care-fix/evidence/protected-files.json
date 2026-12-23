@@ -1,0 +1,54 @@
+﻿[
+    {
+        "File":  "C:\\Users\\anhhi\\Documents\\GitHub\\PawNest-Clean\\app\\Views\\Components\\DesktopSidebar.php",
+        "Unchanged":  true
+    },
+    {
+        "File":  "C:\\Users\\anhhi\\Documents\\GitHub\\PawNest-Clean\\app\\Views\\Components\\DesktopStaffNavigation.php",
+        "Unchanged":  true
+    },
+    {
+        "File":  "C:\\Users\\anhhi\\Documents\\GitHub\\PawNest-Clean\\app\\Views\\layouts\\KhungVanHanh.php",
+        "Unchanged":  true
+    },
+    {
+        "File":  "C:\\Users\\anhhi\\Documents\\GitHub\\PawNest-Clean\\public\\js\\DesktopAppShell.js",
+        "Unchanged":  true
+    },
+    {
+        "File":  "C:\\Users\\anhhi\\Documents\\GitHub\\PawNest-Clean\\public\\js\\WarehouseOperations.js",
+        "Unchanged":  true
+    },
+    {
+        "File":  "C:\\Users\\anhhi\\Documents\\GitHub\\PawNest-Clean\\public\\js\\ReintegrationWarehouseCount.js",
+        "Unchanged":  true
+    },
+    {
+        "File":  "C:\\Users\\anhhi\\Documents\\GitHub\\PawNest-Clean\\public\\js\\ReintegrationWarehouseCountDraft.js",
+        "Unchanged":  true
+    },
+    {
+        "File":  "C:\\Users\\anhhi\\Documents\\GitHub\\PawNest-Clean\\public\\js\\ReintegrationWarehouseInventory.js",
+        "Unchanged":  true
+    },
+    {
+        "File":  "C:\\Users\\anhhi\\Documents\\GitHub\\PawNest-Clean\\public\\js\\ReintegrationWarehouseMovements.js",
+        "Unchanged":  true
+    },
+    {
+        "File":  "C:\\Users\\anhhi\\Documents\\GitHub\\PawNest-Clean\\public\\js\\ReintegrationWarehouseOverview.js",
+        "Unchanged":  true
+    },
+    {
+        "File":  "C:\\Users\\anhhi\\Documents\\GitHub\\PawNest-Clean\\public\\js\\ReintegrationWarehouseReceiptDraft.js",
+        "Unchanged":  true
+    },
+    {
+        "File":  "C:\\Users\\anhhi\\Documents\\GitHub\\PawNest-Clean\\public\\js\\ReintegrationWarehouseReceipts.js",
+        "Unchanged":  true
+    },
+    {
+        "File":  "C:\\Users\\anhhi\\Documents\\GitHub\\PawNest-Clean\\public\\js\\ReintegrationWarehouseStatus.js",
+        "Unchanged":  true
+    }
+]

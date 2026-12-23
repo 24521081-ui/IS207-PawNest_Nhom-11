@@ -4,6 +4,7 @@ require_once __DIR__.'/VongDoiDichVu.php';
 require_once __DIR__.'/PhanCongLeTan.php';
 require_once __DIR__.'/TiepNhanDatLich.php';
 require_once __DIR__.'/DoiGioGrooming.php';
+require_once __DIR__.'/PhanCaChamSoc.php';
 require_once __DIR__.'/../Services/ThanhToanDichVu.php';
 
 function truyVanDichVu(PDO $pdo,string $sql,array $params=[]):PDOStatement
@@ -26,7 +27,7 @@ function nhanVienChamSocHopLe(PDO $pdo,string $id,string $branch):array
 // Kiểm tra toàn bộ phương án dưới khóa của giaoDichBooking, kể cả khi đổi chéo người.
 function luuPhanCongDichVu(PDO $pdo,array $actor,array $header,array $jobs):void
 {
-    $id=$header['Ma_DL'];$changes=[];$checked=[];$slots=[];
+    $id=$header['Ma_DL'];$changes=[];$checked=[];$slots=[];$lichChamSoc=[];
     foreach($jobs as $job){
         $ct=$job['ma_ct'];$nv=$job['ma_nv'];$spa=$job['loai']==='spa';
         if(!isset($checked[$nv]))$checked[$nv]=nhanVienChamSocHopLe($pdo,$nv,$header['Ma_CN']);
@@ -37,7 +38,22 @@ function luuPhanCongDichVu(PDO $pdo,array $actor,array $header,array $jobs):void
         $current=(string)truyVanDichVu($pdo,"SELECT Ma_NV_Thuc_Hien FROM $pc WHERE $key=? FOR UPDATE",[$ct])->fetchColumn();
         yeuCauTrangThaiDichVu($current===$nv||$current===($job['ma_nv_truoc']??''),'Phân công đã thay đổi. Tải lại lịch trước khi chuyển người phụ trách.');
         $changes[$pc][$ct]=[$current,$nv];
-        if($spa)$slots[$ct]=[$nv,$row['Bat_Dau_Du_Kien'],$row['Ket_Thuc_Du_Kien']];
+        if($spa){
+            $slots[$ct]=[$nv,$row['Bat_Dau_Du_Kien'],$row['Ket_Thuc_Du_Kien']];
+            $lichChamSoc['spa:'.$ct]=$slots[$ct];
+        }elseif(hoTroNhiemVuLuuTru($pdo)){
+            $tasks=truyVanDichVu($pdo,"SELECT * FROM Nhiem_Vu_Luu_Tru WHERE Ma_CT_DP=? AND Trang_Thai<>'Đã Hủy' FOR UPDATE",[$ct])->fetchAll(PDO::FETCH_ASSOC);
+            foreach($tasks as $task){
+                yeuCauTrangThaiDichVu($oldSame=($current===$nv)||$task['Trang_Thai']!=='Đang Thực Hiện','Không chuyển phòng có nhiệm vụ đang thực hiện.');
+                $lichChamSoc['luu-tru:'.$task['Ma_NVLT']]=[$nv,$task['Bat_Dau_Du_Kien'],$task['Ket_Thuc_Du_Kien']];
+            }
+        }
+    }
+    foreach($lichChamSoc as $key=>[$nv,$tu,$den]){
+        kiemTraLichChamSoc($pdo,$nv,$header['Ma_CN'],$tu,$den,array_keys($lichChamSoc));
+        foreach($lichChamSoc as $other=>[$nguoi,$batDau,$ketThuc]){
+            yeuCauTrangThaiDichVu($key===$other||$nv!==$nguoi||$tu>=$ketThuc||$den<=$batDau,'Các công việc phân công trùng lịch trên cùng nhân viên.');
+        }
     }
     if($slots){
         $limit=congSuatDanhNghiaGrooming($header['Ma_CN'],$pdo)['Cong_Suat_Danh_Nghia'];
@@ -112,7 +128,9 @@ function ghiVongDoiDichVu(PDO $pdo,array $actor,string $action,array $body):arra
         }
         $now=$pdo->query('SELECT NOW()')->fetchColumn();
         if($care)nhanVienChamSocHopLe($pdo,$actor['Ma_NV'],$h['Ma_CN']);
-        if($action==='xac-nhan-lich'){
+        if(in_array($action,['bat-dau-nhiem-vu-luu-tru','xac-nhan-nhiem-vu-luu-tru'],true)){
+            thucHienNhiemVuLuuTru($pdo,$actor,$h,$action,$body['ma_nvlt'],$now);
+        }elseif($action==='xac-nhan-lich'){
             if($h['Trang_Thai']==='Đã Xác Nhận')return chiTietVongDoiDichVu($pdo,$actor,$id);
             $receipt=layDatCocDatLich($id,$h['Ma_KH'],$pdo,true);
             yeuCauTrangThaiDichVu($h['Trang_Thai']==='Chờ Duyệt'&&$receipt['Trang_Thai_Giu']==='DA_DAT_COC','Lịch phải đủ cọc và còn chờ duyệt.');
@@ -164,6 +182,9 @@ function ghiVongDoiDichVu(PDO $pdo,array $actor,string $action,array $body):arra
             if(!$row||$row['Ma_NV_Thuc_Hien']!==$actor['Ma_NV'])throw new LoiXacThuc('Bạn không được phân công dịch vụ này.',403);
             $start=$action==='bat-dau-grooming';$next=$start?'Đang Thực Hiện':'Hoàn Thành';
             if($row['Trang_Thai']!==$next){
+                kiemTraLichChamSoc($pdo,$actor['Ma_NV'],$h['Ma_CN'],$row['Bat_Dau_Du_Kien'],$row['Ket_Thuc_Du_Kien'],['spa:'.$body['ma_ct']]);
+                $denThucTe=$start?(new DateTimeImmutable($now))->modify('+'.(strtotime($row['Ket_Thuc_Du_Kien'])-strtotime($row['Bat_Dau_Du_Kien'])).' seconds')->format('Y-m-d H:i:s'):$now;
+                kiemTraLichChamSoc($pdo,$actor['Ma_NV'],$h['Ma_CN'],$start?$now:($row['Bat_Dau_Thuc_Te']??$now),$denThucTe,['spa:'.$body['ma_ct']],true);
                 yeuCauTrangThaiDichVu($row['Trang_Thai']===($start?'Đã Giữ Chỗ':'Đang Thực Hiện'),'Tiến độ Grooming không hợp lệ.');
                 yeuCauTrangThaiDichVu($now>=$row['Bat_Dau_Du_Kien'],'Chưa đến giờ thực hiện Grooming.');
                 if($start){

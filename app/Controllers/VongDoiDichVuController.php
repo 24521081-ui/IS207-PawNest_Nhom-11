@@ -80,7 +80,7 @@ function xuLyGhiVongDoiDichVu(string $action,array $body):array
         });
     }
     $roles=match($action){
-        'ghi-nhat-ky','bat-dau-grooming','hoan-thanh-grooming'=>['VT03'],
+        'ghi-nhat-ky','bat-dau-grooming','hoan-thanh-grooming','bat-dau-nhiem-vu-luu-tru','xac-nhan-nhiem-vu-luu-tru'=>['VT03'],
         'phan-hoi-phu-thu','ap-dung-voucher'=>['VT01'],
         'phan-cong','xac-nhan-lich','check-in','phan-cong-grooming','phan-cong-luu-tru','hoan-thanh-luu-tru','de-xuat-phu-thu','lap-hoa-don','thanh-toan-con-lai-thu','ban-giao'=>['VT02','VT05'],
         default=>throw new LoiXacThuc('Không tìm thấy chức năng.',404)
@@ -88,6 +88,7 @@ function xuLyGhiVongDoiDichVu(string $action,array $body):array
     $actor=in_array('VT01',$roles,true)?yeuCauVaiTro($roles):yeuCauVaiTroNhanVien($roles);
     $keys=match($action){
         'phan-cong'=>['ma_dl','phan_cong'],
+        'bat-dau-nhiem-vu-luu-tru','xac-nhan-nhiem-vu-luu-tru'=>['ma_dl','ma_nvlt'],
         'ap-dung-voucher'=>['ma_dl','ma_voucher'],
         'phan-cong-grooming','phan-cong-luu-tru'=>['ma_dl','ma_ct','ma_nv'],
         'bat-dau-grooming','hoan-thanh-grooming','hoan-thanh-luu-tru'=>['ma_dl','ma_ct'],
@@ -125,7 +126,7 @@ function xuLyGhiVongDoiDichVu(string $action,array $body):array
         }
         if($key==='ma_nv_truoc'&&$v==='')continue;
         if($key==='dong_y'){if(!is_bool($v))throw new LoiXacThuc('Phản hồi không hợp lệ.',400);continue;}
-        if(!is_string($v)||trim($v)===''||mb_strlen($v)>match($key){'noi_dung'=>$action==='ghi-nhat-ky'?2000:200,'loai_hoat_dong','ma_voucher'=>30,'so_tien'=>16,default=>20})throw new LoiXacThuc('Trường dữ liệu không hợp lệ.',400);
+        if(!is_string($v)||trim($v)===''||mb_strlen($v)>match($key){'noi_dung'=>$action==='ghi-nhat-ky'?2000:200,'ma_nvlt'=>40,'loai_hoat_dong','ma_voucher'=>30,'so_tien'=>16,default=>20})throw new LoiXacThuc('Trường dữ liệu không hợp lệ.',400);
         $body[$key]=trim($v);
     }
     if(isset($body['loai_hoat_dong'])&&!in_array($body['loai_hoat_dong'],['Ăn Uống','Vệ Sinh','Vận Động','Nghỉ Ngơi','Sức Khỏe','Khác'],true))throw new LoiXacThuc('Loại hoạt động không hợp lệ.',400);

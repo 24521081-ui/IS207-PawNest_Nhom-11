@@ -1,0 +1,990 @@
+{
+  "results": [
+    {
+      "width": 1280,
+      "height": 720,
+      "route": "warehouse-dashboard",
+      "title": "Tổng quan | PawNest",
+      "menus": [
+        "Tổng quan",
+        "Tồn kho",
+        "Phiếu nhập kho",
+        "Kiểm kê",
+        "Biến động kho"
+      ],
+      "active": 1,
+      "body": {
+        "w": 1280,
+        "h": 720
+      },
+      "viewport": {
+        "w": 1280,
+        "h": 720
+      },
+      "main": {
+        "h": 656,
+        "scroll": 656
+      },
+      "overflow": [],
+      "lists": [
+        {
+          "id": "wo-low",
+          "class": "",
+          "client": 341,
+          "scroll": 497
+        },
+        {
+          "id": "wo-docs",
+          "class": "",
+          "client": 256,
+          "scroll": 598
+        },
+        {
+          "id": "wo-activity",
+          "class": "",
+          "client": 228,
+          "scroll": 376
+        }
+      ],
+      "rows": 60,
+      "text": "Tình hình kho\nXem tồn kho ›\n30\nMặt hàng quản lý\nAn toàn\n22\nCần theo dõi\n0\nCần bổ sung\n8\nHàng cần bổ sung\n＋ Lập phiếu nhập\n\tSản phẩm\tKhả dụng\tTối thiểu\t\nChi tiết\n\n\t\nRoyal Canin Mini Adult\n800g\n\t0.000 Gói\t10.000 Gói\t\n›\n\n\t\nRoyal Canin Indoor\n800g\n\t0.000 Gói\t10.000 Gói\t\n›\n\n\t\nHạt chó SmartHeart\n800g\n\t0.000 Gói\t10.000 Gói\t\n›\n\n\t\nHạt mèo Me-O\n800g\n\t1.000 Gói\t10.000 Gói\t\n›\n\n\t\nSnack gà\nTiêu chuẩn\n\t2.000 Gói\t10.000 Gói\t\n›\n\n\t\nSnack cá hồi\nTiêu chuẩn\n\t3.000 Gói\t10.000 Gói\t\n›\n\n\t\nPate mèo\nTiêu chuẩn\n\t4.000 Gói\t10.000 Gói\t\n›\n\n\t\nBánh thưởng chó\nTiêu chuẩn\n\t5.000 Gói\t10.000 Gói\t\n›\nXem đầy đủ trong Tồn kho ›\nChứng từ theo dõi\nPhiếu nhập kho\nNháp\n3\n›\nVT04-N15\nVệ sinh An Tâm\n2 mặt hàng\nVT04-N14\nGroom Pro Việt Nam\n2 mặt hàng\nVT04-N13\nPhụ kiện Happy Paws\n2 mặt hàng\nPhiếu kiểm kê\nNháp\n5\n›\nKK3c7e3cbf9d4048f896\nKiểm kê\n0 mặt hàng lệch\nKK47d9561a833a44a3bb\nKiểm kê\n0 mặt hàng lệch\nKKca9afed701b9475582\nKiểm kê\n0 mặt hàng lệch\nKKc5ea27c3808741b198\nKiểm kê\n0 mặt hàng lệch\nVT04-KK2\nKiểm kê\n0 mặt hàng lệch\nHoạt động đáng chú ý\n›\nHoạt động gần nhất\n2026-12-21 16:00:00\nĐiều chỉnh sau kiểm kê\nSKU301 · VT04-KK1\n2026-12-20 14:00:00\nGiữ tồn cho đơn hàng\nSKU101 · VT04-X10\n2026-12-19 10:00:00\nXuất đơn hàng\nSKU091 · VT04-X09\n2026-12-19 10:00:00\nGiữ tồn cho đơn hàng\nSKU091 · VT04-X09\n2026-12-19 14:00:00\nXuất đơn hàng\nSKU081 · VT04-X08\n2026-12-19 14:00:00\nGiữ tồn cho đơn hàng\nSKU081 · VT04-X08"
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "route": "warehouse-inventory",
+      "title": "Tồn kho | PawNest",
+      "menus": [
+        "Tổng quan",
+        "Tồn kho",
+        "Phiếu nhập kho",
+        "Kiểm kê",
+        "Biến động kho"
+      ],
+      "active": 1,
+      "body": {
+        "w": 1280,
+        "h": 720
+      },
+      "viewport": {
+        "w": 1280,
+        "h": 720
+      },
+      "main": {
+        "h": 656,
+        "scroll": 656
+      },
+      "overflow": [],
+      "lists": [
+        {
+          "id": "",
+          "class": "wi-table-scroll",
+          "client": 509,
+          "scroll": 1913
+        }
+      ],
+      "rows": 60,
+      "text": "⌕\nBộ lọc\n＋ Lập phiếu nhập\nTất cả\nAn toàn\nCần theo dõi\nCần bổ sung\n\tMã SKU\tSản phẩm\tThực tế\tGiữ chỗ\tKhả dụng ↕\tTối thiểu\tTình trạng\t\nChi tiết\n\n\tSKU011\tRoyal Canin Mini Adult\n800g · Gói\n\t0\t0\t0\t10\tCần bổ sung\t›\n\tSKU021\tRoyal Canin Indoor\n800g · Gói\n\t0\t0\t0\t10\tCần bổ sung\t›\n\tSKU031\tHạt chó SmartHeart\n800g · Gói\n\t0\t0\t0\t10\tCần bổ sung\t›\n\tSKU041\tHạt mèo Me-O\n800g · Gói\n\t1\t0\t1\t10\tCần bổ sung\t›\n\tSKU051\tSnack gà\nTiêu chuẩn · Gói\n\t2\t0\t2\t10\tCần bổ sung\t›\n\tSKU061\tSnack cá hồi\nTiêu chuẩn · Gói\n\t3\t0\t3\t10\tCần bổ sung\t›\n\tSKU071\tPate mèo\nTiêu chuẩn · Gói\n\t4\t0\t4\t10\tCần bổ sung\t›\n\tSKU081\tBánh thưởng chó\nTiêu chuẩn · Gói\n\t5\t0\t5\t10\tCần bổ sung\t›\n\tSKU091\tCát đậu nành\nTiêu chuẩn · Gói\n\t54\t0\t54\t10\tAn toàn\t›\n\tSKU101\tCát bentonite\nTiêu chuẩn · Gói\n\t58\t2\t56\t10\tAn toàn\t›\n\tSKU111\tSữa tắm dịu nhẹ\nTiêu chuẩn · Cái\n\t60\t0\t60\t10\tAn toàn\t›\n\tSKU121\tKhăn lau thú cưng\nTiêu chuẩn · Cái\n\t62\t0\t62\t10\tAn toàn\t›\n\tSKU131\tDây dắt\nTiêu chuẩn · Cái\n\t64\t0\t64\t10\tAn toàn\t›\n\tSKU141\tVòng cổ\nTiêu chuẩn · Cái\n\t66\t0\t66\t10\tAn toàn\t›\n\tSKU151\tBát ăn\nTiêu chuẩn · Cái\n\t68\t0\t68\t10\tAn toàn\t›\n\tSKU161\tĐệm ngủ\nTiêu chuẩn · Cái\n\t70\t0\t70\t10\tAn toàn\t›\n\tSKU171\tBóng cao su\nTiêu chuẩn · Cái\n\t72\t0\t72\t10\tAn toàn\t›\n\tSKU181\tCần câu mèo\nTiêu chuẩn · Cái\n\t74\t0\t74\t10\tAn toàn\t›\n\tSKU191\tĐồ chơi dây thừng\nTiêu chuẩn · Cái\n\t76\t0\t76\t10\tAn toàn\t›\n\tSKU201\tGấu bông\nTiêu chuẩn · Cái\n\t78\t0\t78\t10\tAn toàn\t›\n\tSKU211\tDung dịch vệ sinh tai\nTiêu chuẩn · Cái\n\t80\t0\t80\t10\tAn toàn\t›\n\tSKU221\tDầu gội grooming\nTiêu chuẩn · Cái\n\t82\t0\t82\t10\tAn toàn\t›\n\tSKU231\tKhăn dùng một lần\nTiêu chuẩn · Cái\n\t84\t0\t84\t10\tAn toàn\t›\n\tSKU241\tGăng tay chăm sóc\nTiêu chuẩn · Cái\n\t86\t0\t86\t10\tAn toàn\t›\n\tSKU251\tBông vệ sinh tai\n100 miếng · Gói\n\t88\t0\t88\t10\tAn toàn\t›\n\tSKU261\tLược gỡ rối grooming\nCán gỗ · Cái\n\t90\t0\t90\t10\tAn toàn\t›\n\tSKU271\tDung dịch khử khuẩn chuồng\n1 lít · Chai\n\t92\t0\t92\t10\tAn toàn\t›\n\tSKU281\tTúi nhặt chất thải\n20 túi · Cuộn\n\t94\t0\t94\t10\tAn toàn\t›\n\tSKU291\tTấm lót vệ sinh\n50 miếng · Gói\n\t96\t0\t96\t10\tAn toàn\t›\n\tSKU301\tKhăn microfiber grooming\n60 × 90 cm · Cái\n\t99\t0\t99\t10\tAn toàn\t›"
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "route": "warehouse-inbound",
+      "title": "Phiếu nhập kho | PawNest",
+      "menus": [
+        "Tổng quan",
+        "Tồn kho",
+        "Phiếu nhập kho",
+        "Kiểm kê",
+        "Biến động kho"
+      ],
+      "active": 1,
+      "body": {
+        "w": 1280,
+        "h": 720
+      },
+      "viewport": {
+        "w": 1280,
+        "h": 720
+      },
+      "main": {
+        "h": 656,
+        "scroll": 656
+      },
+      "overflow": [],
+      "lists": [
+        {
+          "id": "",
+          "class": "wr-scroll",
+          "client": 461,
+          "scroll": 824
+        }
+      ],
+      "rows": 60,
+      "text": "Bộ lọc\n＋ Lập phiếu nhập\n\nChưa thể lập phiếu: dữ liệu chưa có nhà cung cấp được chỉ định cho từng sản phẩm.\n\nTất cả\nNháp\nĐã duyệt\nĐã hủy\nMã phiếu\tNhà cung cấp\tThời gian lập\tNgười lập\tMặt hàng\tTình trạng\t\nChi tiết\n\nVT04-N15\tVệ sinh An Tâm\t16/12/26\n09:00\n\tNV004\t2\tNháp\t›\nVT04-N14\tGroom Pro Việt Nam\t15/12/26\n09:00\n\tNV004\t2\tNháp\t›\nVT04-N13\tPhụ kiện Happy Paws\t14/12/26\n09:00\n\tNV004\t2\tNháp\t›\nVT04-N12\tRoyal Pet Distribution\t13/12/26\n09:00\n\tNV004\t2\tĐã Duyệt\t›\nVT04-N11\tPet Food Việt Nam\t12/12/26\n09:00\n\tNV004\t2\tĐã Duyệt\t›\nVT04-N10\tVệ sinh An Tâm\t11/12/26\n09:00\n\tNV004\t2\tĐã Duyệt\t›\nVT04-N09\tGroom Pro Việt Nam\t10/12/26\n09:00\n\tNV004\t2\tĐã Duyệt\t›\nVT04-N08\tPhụ kiện Happy Paws\t9/12/26\n09:00\n\tNV004\t2\tĐã Duyệt\t›\nVT04-N07\tRoyal Pet Distribution\t8/12/26\n09:00\n\tNV004\t2\tĐã Duyệt\t›\nVT04-N06\tPet Food Việt Nam\t7/12/26\n09:00\n\tNV004\t3\tĐã Duyệt\t›\nVT04-N05\tVệ sinh An Tâm\t6/12/26\n09:00\n\tNV004\t3\tĐã Duyệt\t›\nVT04-N04\tGroom Pro Việt Nam\t5/12/26\n09:00\n\tNV004\t3\tĐã Duyệt\t›\nVT04-N03\tPhụ kiện Happy Paws\t4/12/26\n09:00\n\tNV004\t3\tĐã Duyệt\t›\nVT04-N02\tRoyal Pet Distribution\t3/12/26\n09:00\n\tNV004\t3\tĐã Duyệt\t›\nVT04-N01\tPet Food Việt Nam\t2/12/26\n09:00\n\tNV004\t3\tĐã Duyệt\t›"
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "route": "warehouse-stocktake",
+      "title": "Kiểm kê | PawNest",
+      "menus": [
+        "Tổng quan",
+        "Tồn kho",
+        "Phiếu nhập kho",
+        "Kiểm kê",
+        "Biến động kho"
+      ],
+      "active": 1,
+      "body": {
+        "w": 1280,
+        "h": 720
+      },
+      "viewport": {
+        "w": 1280,
+        "h": 720
+      },
+      "main": {
+        "h": 656,
+        "scroll": 656
+      },
+      "overflow": [],
+      "lists": [
+        {
+          "id": "",
+          "class": "wr-scroll",
+          "client": 503,
+          "scroll": 503
+        }
+      ],
+      "rows": 60,
+      "text": "Bộ lọc\n＋ Lập phiếu kiểm kê\nTất cả\nNháp\nĐã duyệt\nĐã hủy\nMã phiếu\tThời gian lập\tNgười lập\tMặt hàng\tChênh lệch\tTình trạng\t\nChi tiết\n\nKK3c7e3cbf9d4048f896\t23/12/2026\n02:15\n\tNV004\t1\t0\tNháp\t›\nKK47d9561a833a44a3bb\t23/12/2026\n02:13\n\tNV004\t1\t0\tNháp\t›\nKKca9afed701b9475582\t23/12/2026\n02:13\n\tNV004\t1\t0\tNháp\t›\nKKc5ea27c3808741b198\t23/12/2026\n02:12\n\tNV004\t1\t0\tNháp\t›\nVT04-KK3\t22/12/2026\n16:00\n\tNV004\t5\t0\tĐã Hủy\t›\nVT04-KK2\t22/12/2026\n16:00\n\tNV004\t5\t0\tNháp\t›\nVT04-KK1\t21/12/2026\n16:00\n\tNV004\t1\t1\tĐã Duyệt\t›"
+    },
+    {
+      "width": 1280,
+      "height": 720,
+      "route": "warehouse-movements",
+      "title": "Biến động kho | PawNest",
+      "menus": [
+        "Tổng quan",
+        "Tồn kho",
+        "Phiếu nhập kho",
+        "Kiểm kê",
+        "Biến động kho"
+      ],
+      "active": 1,
+      "body": {
+        "w": 1280,
+        "h": 720
+      },
+      "viewport": {
+        "w": 1280,
+        "h": 720
+      },
+      "main": {
+        "h": 656,
+        "scroll": 656
+      },
+      "overflow": [],
+      "lists": [
+        {
+          "id": "",
+          "class": "wi-table-scroll",
+          "client": 529,
+          "scroll": 3141
+        }
+      ],
+      "rows": 50,
+      "text": "⌕\nTất cả thời gian ▾\nNghiệp vụ ▾\n\nThời gian ↓\tSản phẩm\tNghiệp vụ\tBiến động\tTồn thực tế sau\tChứng từ\t\nChi tiết\n\n16:00\n21/12/2026\n\tKhăn microfiber grooming\n60 × 90 cm · SKU301\n\tĐiều chỉnh kiểm kê\t+1 Cái\tChưa có dữ liệu\tVT04-KK1\t›\n14:00\n20/12/2026\n\tCát bentonite\nTiêu chuẩn · SKU101\n\tGiữ tồn\t+2 Gói\tChưa có dữ liệu\tVT04-X10\t›\n14:00\n19/12/2026\n\tBánh thưởng chó\nTiêu chuẩn · SKU081\n\tXuất đơn hàng\t−10 Gói\tChưa có dữ liệu\tVT04-X08\t›\n14:00\n19/12/2026\n\tBánh thưởng chó\nTiêu chuẩn · SKU081\n\tGiữ tồn\t+10 Gói\tChưa có dữ liệu\tVT04-X08\t›\n10:00\n19/12/2026\n\tCát đậu nành\nTiêu chuẩn · SKU091\n\tXuất đơn hàng\t−2 Gói\tChưa có dữ liệu\tVT04-X09\t›\n10:00\n19/12/2026\n\tCát đậu nành\nTiêu chuẩn · SKU091\n\tGiữ tồn\t+2 Gói\tChưa có dữ liệu\tVT04-X09\t›\n14:00\n18/12/2026\n\tSnack cá hồi\nTiêu chuẩn · SKU061\n\tXuất đơn hàng\t−10 Gói\tChưa có dữ liệu\tVT04-X06\t›\n14:00\n18/12/2026\n\tSnack cá hồi\nTiêu chuẩn · SKU061\n\tGiữ tồn\t+10 Gói\tChưa có dữ liệu\tVT04-X06\t›\n10:00\n18/12/2026\n\tPate mèo\nTiêu chuẩn · SKU071\n\tXuất đơn hàng\t−10 Gói\tChưa có dữ liệu\tVT04-X07\t›\n10:00\n18/12/2026\n\tPate mèo\nTiêu chuẩn · SKU071\n\tGiữ tồn\t+10 Gói\tChưa có dữ liệu\tVT04-X07\t›\n14:00\n17/12/2026\n\tHạt mèo Me-O\n800g · SKU041\n\tXuất đơn hàng\t−10 Gói\tChưa có dữ liệu\tVT04-X04\t›\n14:00\n17/12/2026\n\tHạt mèo Me-O\n800g · SKU041\n\tGiữ tồn\t+10 Gói\tChưa có dữ liệu\tVT04-X04\t›\n10:00\n17/12/2026\n\tSnack gà\nTiêu chuẩn · SKU051\n\tXuất đơn hàng\t−10 Gói\tChưa có dữ liệu\tVT04-X05\t›\n10:00\n17/12/2026\n\tSnack gà\nTiêu chuẩn · SKU051\n\tGiữ tồn\t+10 Gói\tChưa có dữ liệu\tVT04-X05\t›\n14:00\n16/12/2026\n\tRoyal Canin Indoor\n800g · SKU021\n\tXuất đơn hàng\t−20 Gói\tChưa có dữ liệu\tVT04-X02\t›\n14:00\n16/12/2026\n\tRoyal Canin Indoor\n800g · SKU021\n\tGiữ tồn\t+20 Gói\tChưa có dữ liệu\tVT04-X02\t›\n10:00\n16/12/2026\n\tHạt chó SmartHeart\n800g · SKU031\n\tXuất đơn hàng\t−20 Gói\tChưa có dữ liệu\tVT04-X03\t›\n10:00\n16/12/2026\n\tHạt chó SmartHeart\n800g · SKU031\n\tGiữ tồn\t+20 Gói\tChưa có dữ liệu\tVT04-X03\t›\n10:00\n15/12/2026\n\tRoyal Canin Mini Adult\n800g · SKU011\n\tXuất đơn hàng\t−20 Gói\tChưa có dữ liệu\tVT04-X01\t›\n10:00\n15/12/2026\n\tRoyal Canin Mini Adult\n800g · SKU011\n\tGiữ tồn\t+20 Gói\tChưa có dữ liệu\tVT04-X01\t›\n09:00\n13/12/2026\n\tGăng tay chăm sóc\nTiêu chuẩn · SKU241\n\tNhập kho\t+86 Cái\tChưa có dữ liệu\tVT04-N12\t›\n09:00\n13/12/2026\n\tKhăn lau thú cưng\nTiêu chuẩn · SKU121\n\tNhập kho\t+62 Cái\tChưa có dữ liệu\tVT04-N12\t›\n09:00\n12/12/2026\n\tKhăn dùng một lần\nTiêu chuẩn · SKU231\n\tNhập kho\t+84 Cái\tChưa có dữ liệu\tVT04-N11\t›\n09:00\n12/12/2026\n\tSữa tắm dịu nhẹ\nTiêu chuẩn · SKU111\n\tNhập kho\t+60 Cái\tChưa có dữ liệu\tVT04-N11\t›\n09:00\n11/12/2026\n\tDầu gội grooming\nTiêu chuẩn · SKU221\n\tNhập kho\t+82 Cái\tChưa có dữ liệu\tVT04-N10\t›\n09:00\n11/12/2026\n\tCát bentonite\nTiêu chuẩn · SKU101\n\tNhập kho\t+58 Gói\tChưa có dữ liệu\tVT04-N10\t›\n09:00\n10/12/2026\n\tDung dịch vệ sinh tai\nTiêu chuẩn · SKU211\n\tNhập kho\t+80 Cái\tChưa có dữ liệu\tVT04-N09\t›\n09:00\n10/12/2026\n\tCát đậu nành\nTiêu chuẩn · SKU091\n\tNhập kho\t+56 Gói\tChưa có dữ liệu\tVT04-N09\t›\n09:00\n09/12/2026\n\tGấu bông\nTiêu chuẩn · SKU201\n\tNhập kho\t+78 Cái\tChưa có dữ liệu\tVT04-N08\t›\n09:00\n09/12/2026\n\tBánh thưởng chó\nTiêu chuẩn · SKU081\n\tNhập kho\t+15 Gói\tChưa có dữ liệu\tVT04-N08\t›\n09:00\n08/12/2026\n\tĐồ chơi dây thừng\nTiêu chuẩn · SKU191\n\tNhập kho\t+76 Cái\tChưa có dữ liệu\tVT04-N07\t›\n09:00\n08/12/2026\n\tPate mèo\nTiêu chuẩn · SKU071\n\tNhập kho\t+14 Gói\tChưa có dữ liệu\tVT04-N07\t›\n09:00\n07/12/2026\n\tKhăn microfiber grooming\n60 × 90 cm · SKU301\n\tNhập kho\t+98 Cái\tChưa có dữ liệu\tVT04-N06\t›\n09:00\n07/12/2026\n\tCần câu mèo\nTiêu chuẩn · SKU181\n\tNhập kho\t+74 Cái\tChưa có dữ liệu\tVT04-N06\t›\n09:00\n07/12/2026\n\tSnack cá hồi\nTiêu chuẩn · SKU061\n\tNhập kho\t+13 Gói\tChưa có dữ liệu\tVT04-N06\t›\n09:00\n06/12/2026\n\tTấm lót vệ sinh\n50 miếng · SKU291\n\tNhập kho\t+96 Gói\tChưa có dữ liệu\tVT04-N05\t›\n09:00\n06/12/2026\n\tBóng cao su\nTiêu chuẩn · SKU171\n\tNhập kho\t+72 Cái\tChưa có dữ liệu\tVT04-N05\t›\n09:00\n06/12/2026\n\tSnack gà\nTiêu chuẩn · SKU051\n\tNhập kho\t+12 Gói\tChưa có dữ liệu\tVT04-N05\t›\n09:00\n05/12/2026\n\tTúi nhặt chất thải\n20 túi · SKU281\n\tNhập kho\t+94 Cuộn\tChưa có dữ liệu\tVT04-N04\t›\n09:00\n05/12/2026\n\tĐệm ngủ\nTiêu chuẩn · SKU161\n\tNhập kho\t+70 Cái\tChưa có dữ liệu\tVT04-N04\t›\n09:00\n05/12/2026\n\tHạt mèo Me-O\n800g · SKU041\n\tNhập kho\t+11 Gói\tChưa có dữ liệu\tVT04-N04\t›\n09:00\n04/12/2026\n\tDung dịch khử khuẩn chuồng\n1 lít · SKU271\n\tNhập kho\t+92 Chai\tChưa có dữ liệu\tVT04-N03\t›\n09:00\n04/12/2026\n\tBát ăn\nTiêu chuẩn · SKU151\n\tNhập kho\t+68 Cái\tChưa có dữ liệu\tVT04-N03\t›\n09:00\n04/12/2026\n\tHạt chó SmartHeart\n800g · SKU031\n\tNhập kho\t+20 Gói\tChưa có dữ liệu\tVT04-N03\t›\n09:00\n03/12/2026\n\tLược gỡ rối grooming\nCán gỗ · SKU261\n\tNhập kho\t+90 Cái\tChưa có dữ liệu\tVT04-N02\t›\n09:00\n03/12/2026\n\tVòng cổ\nTiêu chuẩn · SKU141\n\tNhập kho\t+66 Cái\tChưa có dữ liệu\tVT04-N02\t›\n09:00\n03/12/2026\n\tRoyal Canin Indoor\n800g · SKU021\n\tNhập kho\t+20 Gói\tChưa có dữ liệu\tVT04-N02\t›\n09:00\n02/12/2026\n\tBông vệ sinh tai\n100 miếng · SKU251\n\tNhập kho\t+88 Gói\tChưa có dữ liệu\tVT04-N01\t›\n09:00\n02/12/2026\n\tDây dắt\nTiêu chuẩn · SKU131\n\tNhập kho\t+64 Cái\tChưa có dữ liệu\tVT04-N01\t›\n09:00\n02/12/2026\n\tRoyal Canin Mini Adult\n800g · SKU011\n\tNhập kho\t+20 Gói\tChưa có dữ liệu\tVT04-N01\t›"
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "route": "warehouse-dashboard",
+      "title": "Tổng quan | PawNest",
+      "menus": [
+        "Tổng quan",
+        "Tồn kho",
+        "Phiếu nhập kho",
+        "Kiểm kê",
+        "Biến động kho"
+      ],
+      "active": 1,
+      "body": {
+        "w": 1366,
+        "h": 768
+      },
+      "viewport": {
+        "w": 1366,
+        "h": 768
+      },
+      "main": {
+        "h": 704,
+        "scroll": 704
+      },
+      "overflow": [],
+      "lists": [
+        {
+          "id": "wo-low",
+          "class": "",
+          "client": 389,
+          "scroll": 497
+        },
+        {
+          "id": "wo-docs",
+          "class": "",
+          "client": 282,
+          "scroll": 598
+        },
+        {
+          "id": "wo-activity",
+          "class": "",
+          "client": 250,
+          "scroll": 376
+        }
+      ],
+      "rows": 60,
+      "text": "Tình hình kho\nXem tồn kho ›\n30\nMặt hàng quản lý\nAn toàn\n22\nCần theo dõi\n0\nCần bổ sung\n8\nHàng cần bổ sung\n＋ Lập phiếu nhập\n\tSản phẩm\tKhả dụng\tTối thiểu\t\nChi tiết\n\n\t\nRoyal Canin Mini Adult\n800g\n\t0.000 Gói\t10.000 Gói\t\n›\n\n\t\nRoyal Canin Indoor\n800g\n\t0.000 Gói\t10.000 Gói\t\n›\n\n\t\nHạt chó SmartHeart\n800g\n\t0.000 Gói\t10.000 Gói\t\n›\n\n\t\nHạt mèo Me-O\n800g\n\t1.000 Gói\t10.000 Gói\t\n›\n\n\t\nSnack gà\nTiêu chuẩn\n\t2.000 Gói\t10.000 Gói\t\n›\n\n\t\nSnack cá hồi\nTiêu chuẩn\n\t3.000 Gói\t10.000 Gói\t\n›\n\n\t\nPate mèo\nTiêu chuẩn\n\t4.000 Gói\t10.000 Gói\t\n›\n\n\t\nBánh thưởng chó\nTiêu chuẩn\n\t5.000 Gói\t10.000 Gói\t\n›\nXem đầy đủ trong Tồn kho ›\nChứng từ theo dõi\nPhiếu nhập kho\nNháp\n3\n›\nVT04-N15\nVệ sinh An Tâm\n2 mặt hàng\nVT04-N14\nGroom Pro Việt Nam\n2 mặt hàng\nVT04-N13\nPhụ kiện Happy Paws\n2 mặt hàng\nPhiếu kiểm kê\nNháp\n5\n›\nKK3c7e3cbf9d4048f896\nKiểm kê\n0 mặt hàng lệch\nKK47d9561a833a44a3bb\nKiểm kê\n0 mặt hàng lệch\nKKca9afed701b9475582\nKiểm kê\n0 mặt hàng lệch\nKKc5ea27c3808741b198\nKiểm kê\n0 mặt hàng lệch\nVT04-KK2\nKiểm kê\n0 mặt hàng lệch\nHoạt động đáng chú ý\n›\nHoạt động gần nhất\n2026-12-21 16:00:00\nĐiều chỉnh sau kiểm kê\nSKU301 · VT04-KK1\n2026-12-20 14:00:00\nGiữ tồn cho đơn hàng\nSKU101 · VT04-X10\n2026-12-19 10:00:00\nXuất đơn hàng\nSKU091 · VT04-X09\n2026-12-19 10:00:00\nGiữ tồn cho đơn hàng\nSKU091 · VT04-X09\n2026-12-19 14:00:00\nXuất đơn hàng\nSKU081 · VT04-X08\n2026-12-19 14:00:00\nGiữ tồn cho đơn hàng\nSKU081 · VT04-X08"
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "route": "warehouse-inventory",
+      "title": "Tồn kho | PawNest",
+      "menus": [
+        "Tổng quan",
+        "Tồn kho",
+        "Phiếu nhập kho",
+        "Kiểm kê",
+        "Biến động kho"
+      ],
+      "active": 1,
+      "body": {
+        "w": 1366,
+        "h": 768
+      },
+      "viewport": {
+        "w": 1366,
+        "h": 768
+      },
+      "main": {
+        "h": 704,
+        "scroll": 704
+      },
+      "overflow": [],
+      "lists": [
+        {
+          "id": "",
+          "class": "wi-table-scroll",
+          "client": 557,
+          "scroll": 1913
+        }
+      ],
+      "rows": 60,
+      "text": "⌕\nBộ lọc\n＋ Lập phiếu nhập\nTất cả\nAn toàn\nCần theo dõi\nCần bổ sung\n\tMã SKU\tSản phẩm\tThực tế\tGiữ chỗ\tKhả dụng ↕\tTối thiểu\tTình trạng\t\nChi tiết\n\n\tSKU011\tRoyal Canin Mini Adult\n800g · Gói\n\t0\t0\t0\t10\tCần bổ sung\t›\n\tSKU021\tRoyal Canin Indoor\n800g · Gói\n\t0\t0\t0\t10\tCần bổ sung\t›\n\tSKU031\tHạt chó SmartHeart\n800g · Gói\n\t0\t0\t0\t10\tCần bổ sung\t›\n\tSKU041\tHạt mèo Me-O\n800g · Gói\n\t1\t0\t1\t10\tCần bổ sung\t›\n\tSKU051\tSnack gà\nTiêu chuẩn · Gói\n\t2\t0\t2\t10\tCần bổ sung\t›\n\tSKU061\tSnack cá hồi\nTiêu chuẩn · Gói\n\t3\t0\t3\t10\tCần bổ sung\t›\n\tSKU071\tPate mèo\nTiêu chuẩn · Gói\n\t4\t0\t4\t10\tCần bổ sung\t›\n\tSKU081\tBánh thưởng chó\nTiêu chuẩn · Gói\n\t5\t0\t5\t10\tCần bổ sung\t›\n\tSKU091\tCát đậu nành\nTiêu chuẩn · Gói\n\t54\t0\t54\t10\tAn toàn\t›\n\tSKU101\tCát bentonite\nTiêu chuẩn · Gói\n\t58\t2\t56\t10\tAn toàn\t›\n\tSKU111\tSữa tắm dịu nhẹ\nTiêu chuẩn · Cái\n\t60\t0\t60\t10\tAn toàn\t›\n\tSKU121\tKhăn lau thú cưng\nTiêu chuẩn · Cái\n\t62\t0\t62\t10\tAn toàn\t›\n\tSKU131\tDây dắt\nTiêu chuẩn · Cái\n\t64\t0\t64\t10\tAn toàn\t›\n\tSKU141\tVòng cổ\nTiêu chuẩn · Cái\n\t66\t0\t66\t10\tAn toàn\t›\n\tSKU151\tBát ăn\nTiêu chuẩn · Cái\n\t68\t0\t68\t10\tAn toàn\t›\n\tSKU161\tĐệm ngủ\nTiêu chuẩn · Cái\n\t70\t0\t70\t10\tAn toàn\t›\n\tSKU171\tBóng cao su\nTiêu chuẩn · Cái\n\t72\t0\t72\t10\tAn toàn\t›\n\tSKU181\tCần câu mèo\nTiêu chuẩn · Cái\n\t74\t0\t74\t10\tAn toàn\t›\n\tSKU191\tĐồ chơi dây thừng\nTiêu chuẩn · Cái\n\t76\t0\t76\t10\tAn toàn\t›\n\tSKU201\tGấu bông\nTiêu chuẩn · Cái\n\t78\t0\t78\t10\tAn toàn\t›\n\tSKU211\tDung dịch vệ sinh tai\nTiêu chuẩn · Cái\n\t80\t0\t80\t10\tAn toàn\t›\n\tSKU221\tDầu gội grooming\nTiêu chuẩn · Cái\n\t82\t0\t82\t10\tAn toàn\t›\n\tSKU231\tKhăn dùng một lần\nTiêu chuẩn · Cái\n\t84\t0\t84\t10\tAn toàn\t›\n\tSKU241\tGăng tay chăm sóc\nTiêu chuẩn · Cái\n\t86\t0\t86\t10\tAn toàn\t›\n\tSKU251\tBông vệ sinh tai\n100 miếng · Gói\n\t88\t0\t88\t10\tAn toàn\t›\n\tSKU261\tLược gỡ rối grooming\nCán gỗ · Cái\n\t90\t0\t90\t10\tAn toàn\t›\n\tSKU271\tDung dịch khử khuẩn chuồng\n1 lít · Chai\n\t92\t0\t92\t10\tAn toàn\t›\n\tSKU281\tTúi nhặt chất thải\n20 túi · Cuộn\n\t94\t0\t94\t10\tAn toàn\t›\n\tSKU291\tTấm lót vệ sinh\n50 miếng · Gói\n\t96\t0\t96\t10\tAn toàn\t›\n\tSKU301\tKhăn microfiber grooming\n60 × 90 cm · Cái\n\t99\t0\t99\t10\tAn toàn\t›"
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "route": "warehouse-inbound",
+      "title": "Phiếu nhập kho | PawNest",
+      "menus": [
+        "Tổng quan",
+        "Tồn kho",
+        "Phiếu nhập kho",
+        "Kiểm kê",
+        "Biến động kho"
+      ],
+      "active": 1,
+      "body": {
+        "w": 1366,
+        "h": 768
+      },
+      "viewport": {
+        "w": 1366,
+        "h": 768
+      },
+      "main": {
+        "h": 704,
+        "scroll": 704
+      },
+      "overflow": [],
+      "lists": [
+        {
+          "id": "",
+          "class": "wr-scroll",
+          "client": 509,
+          "scroll": 824
+        }
+      ],
+      "rows": 60,
+      "text": "Bộ lọc\n＋ Lập phiếu nhập\n\nChưa thể lập phiếu: dữ liệu chưa có nhà cung cấp được chỉ định cho từng sản phẩm.\n\nTất cả\nNháp\nĐã duyệt\nĐã hủy\nMã phiếu\tNhà cung cấp\tThời gian lập\tNgười lập\tMặt hàng\tTình trạng\t\nChi tiết\n\nVT04-N15\tVệ sinh An Tâm\t16/12/26\n09:00\n\tNV004\t2\tNháp\t›\nVT04-N14\tGroom Pro Việt Nam\t15/12/26\n09:00\n\tNV004\t2\tNháp\t›\nVT04-N13\tPhụ kiện Happy Paws\t14/12/26\n09:00\n\tNV004\t2\tNháp\t›\nVT04-N12\tRoyal Pet Distribution\t13/12/26\n09:00\n\tNV004\t2\tĐã Duyệt\t›\nVT04-N11\tPet Food Việt Nam\t12/12/26\n09:00\n\tNV004\t2\tĐã Duyệt\t›\nVT04-N10\tVệ sinh An Tâm\t11/12/26\n09:00\n\tNV004\t2\tĐã Duyệt\t›\nVT04-N09\tGroom Pro Việt Nam\t10/12/26\n09:00\n\tNV004\t2\tĐã Duyệt\t›\nVT04-N08\tPhụ kiện Happy Paws\t9/12/26\n09:00\n\tNV004\t2\tĐã Duyệt\t›\nVT04-N07\tRoyal Pet Distribution\t8/12/26\n09:00\n\tNV004\t2\tĐã Duyệt\t›\nVT04-N06\tPet Food Việt Nam\t7/12/26\n09:00\n\tNV004\t3\tĐã Duyệt\t›\nVT04-N05\tVệ sinh An Tâm\t6/12/26\n09:00\n\tNV004\t3\tĐã Duyệt\t›\nVT04-N04\tGroom Pro Việt Nam\t5/12/26\n09:00\n\tNV004\t3\tĐã Duyệt\t›\nVT04-N03\tPhụ kiện Happy Paws\t4/12/26\n09:00\n\tNV004\t3\tĐã Duyệt\t›\nVT04-N02\tRoyal Pet Distribution\t3/12/26\n09:00\n\tNV004\t3\tĐã Duyệt\t›\nVT04-N01\tPet Food Việt Nam\t2/12/26\n09:00\n\tNV004\t3\tĐã Duyệt\t›"
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "route": "warehouse-stocktake",
+      "title": "Kiểm kê | PawNest",
+      "menus": [
+        "Tổng quan",
+        "Tồn kho",
+        "Phiếu nhập kho",
+        "Kiểm kê",
+        "Biến động kho"
+      ],
+      "active": 1,
+      "body": {
+        "w": 1366,
+        "h": 768
+      },
+      "viewport": {
+        "w": 1366,
+        "h": 768
+      },
+      "main": {
+        "h": 704,
+        "scroll": 704
+      },
+      "overflow": [],
+      "lists": [
+        {
+          "id": "",
+          "class": "wr-scroll",
+          "client": 551,
+          "scroll": 551
+        }
+      ],
+      "rows": 60,
+      "text": "Bộ lọc\n＋ Lập phiếu kiểm kê\nTất cả\nNháp\nĐã duyệt\nĐã hủy\nMã phiếu\tThời gian lập\tNgười lập\tMặt hàng\tChênh lệch\tTình trạng\t\nChi tiết\n\nKK3c7e3cbf9d4048f896\t23/12/2026\n02:15\n\tNV004\t1\t0\tNháp\t›\nKK47d9561a833a44a3bb\t23/12/2026\n02:13\n\tNV004\t1\t0\tNháp\t›\nKKca9afed701b9475582\t23/12/2026\n02:13\n\tNV004\t1\t0\tNháp\t›\nKKc5ea27c3808741b198\t23/12/2026\n02:12\n\tNV004\t1\t0\tNháp\t›\nVT04-KK3\t22/12/2026\n16:00\n\tNV004\t5\t0\tĐã Hủy\t›\nVT04-KK2\t22/12/2026\n16:00\n\tNV004\t5\t0\tNháp\t›\nVT04-KK1\t21/12/2026\n16:00\n\tNV004\t1\t1\tĐã Duyệt\t›"
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "route": "warehouse-movements",
+      "title": "Biến động kho | PawNest",
+      "menus": [
+        "Tổng quan",
+        "Tồn kho",
+        "Phiếu nhập kho",
+        "Kiểm kê",
+        "Biến động kho"
+      ],
+      "active": 1,
+      "body": {
+        "w": 1366,
+        "h": 768
+      },
+      "viewport": {
+        "w": 1366,
+        "h": 768
+      },
+      "main": {
+        "h": 704,
+        "scroll": 704
+      },
+      "overflow": [],
+      "lists": [
+        {
+          "id": "",
+          "class": "wi-table-scroll",
+          "client": 577,
+          "scroll": 3141
+        }
+      ],
+      "rows": 50,
+      "text": "⌕\nTất cả thời gian ▾\nNghiệp vụ ▾\n\nThời gian ↓\tSản phẩm\tNghiệp vụ\tBiến động\tTồn thực tế sau\tChứng từ\t\nChi tiết\n\n16:00\n21/12/2026\n\tKhăn microfiber grooming\n60 × 90 cm · SKU301\n\tĐiều chỉnh kiểm kê\t+1 Cái\tChưa có dữ liệu\tVT04-KK1\t›\n14:00\n20/12/2026\n\tCát bentonite\nTiêu chuẩn · SKU101\n\tGiữ tồn\t+2 Gói\tChưa có dữ liệu\tVT04-X10\t›\n14:00\n19/12/2026\n\tBánh thưởng chó\nTiêu chuẩn · SKU081\n\tXuất đơn hàng\t−10 Gói\tChưa có dữ liệu\tVT04-X08\t›\n14:00\n19/12/2026\n\tBánh thưởng chó\nTiêu chuẩn · SKU081\n\tGiữ tồn\t+10 Gói\tChưa có dữ liệu\tVT04-X08\t›\n10:00\n19/12/2026\n\tCát đậu nành\nTiêu chuẩn · SKU091\n\tXuất đơn hàng\t−2 Gói\tChưa có dữ liệu\tVT04-X09\t›\n10:00\n19/12/2026\n\tCát đậu nành\nTiêu chuẩn · SKU091\n\tGiữ tồn\t+2 Gói\tChưa có dữ liệu\tVT04-X09\t›\n14:00\n18/12/2026\n\tSnack cá hồi\nTiêu chuẩn · SKU061\n\tXuất đơn hàng\t−10 Gói\tChưa có dữ liệu\tVT04-X06\t›\n14:00\n18/12/2026\n\tSnack cá hồi\nTiêu chuẩn · SKU061\n\tGiữ tồn\t+10 Gói\tChưa có dữ liệu\tVT04-X06\t›\n10:00\n18/12/2026\n\tPate mèo\nTiêu chuẩn · SKU071\n\tXuất đơn hàng\t−10 Gói\tChưa có dữ liệu\tVT04-X07\t›\n10:00\n18/12/2026\n\tPate mèo\nTiêu chuẩn · SKU071\n\tGiữ tồn\t+10 Gói\tChưa có dữ liệu\tVT04-X07\t›\n14:00\n17/12/2026\n\tHạt mèo Me-O\n800g · SKU041\n\tXuất đơn hàng\t−10 Gói\tChưa có dữ liệu\tVT04-X04\t›\n14:00\n17/12/2026\n\tHạt mèo Me-O\n800g · SKU041\n\tGiữ tồn\t+10 Gói\tChưa có dữ liệu\tVT04-X04\t›\n10:00\n17/12/2026\n\tSnack gà\nTiêu chuẩn · SKU051\n\tXuất đơn hàng\t−10 Gói\tChưa có dữ liệu\tVT04-X05\t›\n10:00\n17/12/2026\n\tSnack gà\nTiêu chuẩn · SKU051\n\tGiữ tồn\t+10 Gói\tChưa có dữ liệu\tVT04-X05\t›\n14:00\n16/12/2026\n\tRoyal Canin Indoor\n800g · SKU021\n\tXuất đơn hàng\t−20 Gói\tChưa có dữ liệu\tVT04-X02\t›\n14:00\n16/12/2026\n\tRoyal Canin Indoor\n800g · SKU021\n\tGiữ tồn\t+20 Gói\tChưa có dữ liệu\tVT04-X02\t›\n10:00\n16/12/2026\n\tHạt chó SmartHeart\n800g · SKU031\n\tXuất đơn hàng\t−20 Gói\tChưa có dữ liệu\tVT04-X03\t›\n10:00\n16/12/2026\n\tHạt chó SmartHeart\n800g · SKU031\n\tGiữ tồn\t+20 Gói\tChưa có dữ liệu\tVT04-X03\t›\n10:00\n15/12/2026\n\tRoyal Canin Mini Adult\n800g · SKU011\n\tXuất đơn hàng\t−20 Gói\tChưa có dữ liệu\tVT04-X01\t›\n10:00\n15/12/2026\n\tRoyal Canin Mini Adult\n800g · SKU011\n\tGiữ tồn\t+20 Gói\tChưa có dữ liệu\tVT04-X01\t›\n09:00\n13/12/2026\n\tGăng tay chăm sóc\nTiêu chuẩn · SKU241\n\tNhập kho\t+86 Cái\tChưa có dữ liệu\tVT04-N12\t›\n09:00\n13/12/2026\n\tKhăn lau thú cưng\nTiêu chuẩn · SKU121\n\tNhập kho\t+62 Cái\tChưa có dữ liệu\tVT04-N12\t›\n09:00\n12/12/2026\n\tKhăn dùng một lần\nTiêu chuẩn · SKU231\n\tNhập kho\t+84 Cái\tChưa có dữ liệu\tVT04-N11\t›\n09:00\n12/12/2026\n\tSữa tắm dịu nhẹ\nTiêu chuẩn · SKU111\n\tNhập kho\t+60 Cái\tChưa có dữ liệu\tVT04-N11\t›\n09:00\n11/12/2026\n\tDầu gội grooming\nTiêu chuẩn · SKU221\n\tNhập kho\t+82 Cái\tChưa có dữ liệu\tVT04-N10\t›\n09:00\n11/12/2026\n\tCát bentonite\nTiêu chuẩn · SKU101\n\tNhập kho\t+58 Gói\tChưa có dữ liệu\tVT04-N10\t›\n09:00\n10/12/2026\n\tDung dịch vệ sinh tai\nTiêu chuẩn · SKU211\n\tNhập kho\t+80 Cái\tChưa có dữ liệu\tVT04-N09\t›\n09:00\n10/12/2026\n\tCát đậu nành\nTiêu chuẩn · SKU091\n\tNhập kho\t+56 Gói\tChưa có dữ liệu\tVT04-N09\t›\n09:00\n09/12/2026\n\tGấu bông\nTiêu chuẩn · SKU201\n\tNhập kho\t+78 Cái\tChưa có dữ liệu\tVT04-N08\t›\n09:00\n09/12/2026\n\tBánh thưởng chó\nTiêu chuẩn · SKU081\n\tNhập kho\t+15 Gói\tChưa có dữ liệu\tVT04-N08\t›\n09:00\n08/12/2026\n\tĐồ chơi dây thừng\nTiêu chuẩn · SKU191\n\tNhập kho\t+76 Cái\tChưa có dữ liệu\tVT04-N07\t›\n09:00\n08/12/2026\n\tPate mèo\nTiêu chuẩn · SKU071\n\tNhập kho\t+14 Gói\tChưa có dữ liệu\tVT04-N07\t›\n09:00\n07/12/2026\n\tKhăn microfiber grooming\n60 × 90 cm · SKU301\n\tNhập kho\t+98 Cái\tChưa có dữ liệu\tVT04-N06\t›\n09:00\n07/12/2026\n\tCần câu mèo\nTiêu chuẩn · SKU181\n\tNhập kho\t+74 Cái\tChưa có dữ liệu\tVT04-N06\t›\n09:00\n07/12/2026\n\tSnack cá hồi\nTiêu chuẩn · SKU061\n\tNhập kho\t+13 Gói\tChưa có dữ liệu\tVT04-N06\t›\n09:00\n06/12/2026\n\tTấm lót vệ sinh\n50 miếng · SKU291\n\tNhập kho\t+96 Gói\tChưa có dữ liệu\tVT04-N05\t›\n09:00\n06/12/2026\n\tBóng cao su\nTiêu chuẩn · SKU171\n\tNhập kho\t+72 Cái\tChưa có dữ liệu\tVT04-N05\t›\n09:00\n06/12/2026\n\tSnack gà\nTiêu chuẩn · SKU051\n\tNhập kho\t+12 Gói\tChưa có dữ liệu\tVT04-N05\t›\n09:00\n05/12/2026\n\tTúi nhặt chất thải\n20 túi · SKU281\n\tNhập kho\t+94 Cuộn\tChưa có dữ liệu\tVT04-N04\t›\n09:00\n05/12/2026\n\tĐệm ngủ\nTiêu chuẩn · SKU161\n\tNhập kho\t+70 Cái\tChưa có dữ liệu\tVT04-N04\t›\n09:00\n05/12/2026\n\tHạt mèo Me-O\n800g · SKU041\n\tNhập kho\t+11 Gói\tChưa có dữ liệu\tVT04-N04\t›\n09:00\n04/12/2026\n\tDung dịch khử khuẩn chuồng\n1 lít · SKU271\n\tNhập kho\t+92 Chai\tChưa có dữ liệu\tVT04-N03\t›\n09:00\n04/12/2026\n\tBát ăn\nTiêu chuẩn · SKU151\n\tNhập kho\t+68 Cái\tChưa có dữ liệu\tVT04-N03\t›\n09:00\n04/12/2026\n\tHạt chó SmartHeart\n800g · SKU031\n\tNhập kho\t+20 Gói\tChưa có dữ liệu\tVT04-N03\t›\n09:00\n03/12/2026\n\tLược gỡ rối grooming\nCán gỗ · SKU261\n\tNhập kho\t+90 Cái\tChưa có dữ liệu\tVT04-N02\t›\n09:00\n03/12/2026\n\tVòng cổ\nTiêu chuẩn · SKU141\n\tNhập kho\t+66 Cái\tChưa có dữ liệu\tVT04-N02\t›\n09:00\n03/12/2026\n\tRoyal Canin Indoor\n800g · SKU021\n\tNhập kho\t+20 Gói\tChưa có dữ liệu\tVT04-N02\t›\n09:00\n02/12/2026\n\tBông vệ sinh tai\n100 miếng · SKU251\n\tNhập kho\t+88 Gói\tChưa có dữ liệu\tVT04-N01\t›\n09:00\n02/12/2026\n\tDây dắt\nTiêu chuẩn · SKU131\n\tNhập kho\t+64 Cái\tChưa có dữ liệu\tVT04-N01\t›\n09:00\n02/12/2026\n\tRoyal Canin Mini Adult\n800g · SKU011\n\tNhập kho\t+20 Gói\tChưa có dữ liệu\tVT04-N01\t›"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "route": "warehouse-dashboard",
+      "title": "Tổng quan | PawNest",
+      "menus": [
+        "Tổng quan",
+        "Tồn kho",
+        "Phiếu nhập kho",
+        "Kiểm kê",
+        "Biến động kho"
+      ],
+      "active": 1,
+      "body": {
+        "w": 1440,
+        "h": 900
+      },
+      "viewport": {
+        "w": 1440,
+        "h": 900
+      },
+      "main": {
+        "h": 836,
+        "scroll": 836
+      },
+      "overflow": [],
+      "lists": [
+        {
+          "id": "wo-low",
+          "class": "",
+          "client": 521,
+          "scroll": 521
+        },
+        {
+          "id": "wo-docs",
+          "class": "",
+          "client": 354,
+          "scroll": 598
+        },
+        {
+          "id": "wo-activity",
+          "class": "",
+          "client": 310,
+          "scroll": 376
+        }
+      ],
+      "rows": 60,
+      "text": "Tình hình kho\nXem tồn kho ›\n30\nMặt hàng quản lý\nAn toàn\n22\nCần theo dõi\n0\nCần bổ sung\n8\nHàng cần bổ sung\n＋ Lập phiếu nhập\n\tSản phẩm\tKhả dụng\tTối thiểu\t\nChi tiết\n\n\t\nRoyal Canin Mini Adult\n800g\n\t0.000 Gói\t10.000 Gói\t\n›\n\n\t\nRoyal Canin Indoor\n800g\n\t0.000 Gói\t10.000 Gói\t\n›\n\n\t\nHạt chó SmartHeart\n800g\n\t0.000 Gói\t10.000 Gói\t\n›\n\n\t\nHạt mèo Me-O\n800g\n\t1.000 Gói\t10.000 Gói\t\n›\n\n\t\nSnack gà\nTiêu chuẩn\n\t2.000 Gói\t10.000 Gói\t\n›\n\n\t\nSnack cá hồi\nTiêu chuẩn\n\t3.000 Gói\t10.000 Gói\t\n›\n\n\t\nPate mèo\nTiêu chuẩn\n\t4.000 Gói\t10.000 Gói\t\n›\n\n\t\nBánh thưởng chó\nTiêu chuẩn\n\t5.000 Gói\t10.000 Gói\t\n›\nXem đầy đủ trong Tồn kho ›\nChứng từ theo dõi\nPhiếu nhập kho\nNháp\n3\n›\nVT04-N15\nVệ sinh An Tâm\n2 mặt hàng\nVT04-N14\nGroom Pro Việt Nam\n2 mặt hàng\nVT04-N13\nPhụ kiện Happy Paws\n2 mặt hàng\nPhiếu kiểm kê\nNháp\n5\n›\nKK3c7e3cbf9d4048f896\nKiểm kê\n0 mặt hàng lệch\nKK47d9561a833a44a3bb\nKiểm kê\n0 mặt hàng lệch\nKKca9afed701b9475582\nKiểm kê\n0 mặt hàng lệch\nKKc5ea27c3808741b198\nKiểm kê\n0 mặt hàng lệch\nVT04-KK2\nKiểm kê\n0 mặt hàng lệch\nHoạt động đáng chú ý\n›\nHoạt động gần nhất\n2026-12-21 16:00:00\nĐiều chỉnh sau kiểm kê\nSKU301 · VT04-KK1\n2026-12-20 14:00:00\nGiữ tồn cho đơn hàng\nSKU101 · VT04-X10\n2026-12-19 10:00:00\nXuất đơn hàng\nSKU091 · VT04-X09\n2026-12-19 10:00:00\nGiữ tồn cho đơn hàng\nSKU091 · VT04-X09\n2026-12-19 14:00:00\nXuất đơn hàng\nSKU081 · VT04-X08\n2026-12-19 14:00:00\nGiữ tồn cho đơn hàng\nSKU081 · VT04-X08"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "route": "warehouse-inventory",
+      "title": "Tồn kho | PawNest",
+      "menus": [
+        "Tổng quan",
+        "Tồn kho",
+        "Phiếu nhập kho",
+        "Kiểm kê",
+        "Biến động kho"
+      ],
+      "active": 1,
+      "body": {
+        "w": 1440,
+        "h": 900
+      },
+      "viewport": {
+        "w": 1440,
+        "h": 900
+      },
+      "main": {
+        "h": 836,
+        "scroll": 836
+      },
+      "overflow": [],
+      "lists": [
+        {
+          "id": "",
+          "class": "wi-table-scroll",
+          "client": 689,
+          "scroll": 1913
+        }
+      ],
+      "rows": 60,
+      "text": "⌕\nBộ lọc\n＋ Lập phiếu nhập\nTất cả\nAn toàn\nCần theo dõi\nCần bổ sung\n\tMã SKU\tSản phẩm\tThực tế\tGiữ chỗ\tKhả dụng ↕\tTối thiểu\tTình trạng\t\nChi tiết\n\n\tSKU011\tRoyal Canin Mini Adult\n800g · Gói\n\t0\t0\t0\t10\tCần bổ sung\t›\n\tSKU021\tRoyal Canin Indoor\n800g · Gói\n\t0\t0\t0\t10\tCần bổ sung\t›\n\tSKU031\tHạt chó SmartHeart\n800g · Gói\n\t0\t0\t0\t10\tCần bổ sung\t›\n\tSKU041\tHạt mèo Me-O\n800g · Gói\n\t1\t0\t1\t10\tCần bổ sung\t›\n\tSKU051\tSnack gà\nTiêu chuẩn · Gói\n\t2\t0\t2\t10\tCần bổ sung\t›\n\tSKU061\tSnack cá hồi\nTiêu chuẩn · Gói\n\t3\t0\t3\t10\tCần bổ sung\t›\n\tSKU071\tPate mèo\nTiêu chuẩn · Gói\n\t4\t0\t4\t10\tCần bổ sung\t›\n\tSKU081\tBánh thưởng chó\nTiêu chuẩn · Gói\n\t5\t0\t5\t10\tCần bổ sung\t›\n\tSKU091\tCát đậu nành\nTiêu chuẩn · Gói\n\t54\t0\t54\t10\tAn toàn\t›\n\tSKU101\tCát bentonite\nTiêu chuẩn · Gói\n\t58\t2\t56\t10\tAn toàn\t›\n\tSKU111\tSữa tắm dịu nhẹ\nTiêu chuẩn · Cái\n\t60\t0\t60\t10\tAn toàn\t›\n\tSKU121\tKhăn lau thú cưng\nTiêu chuẩn · Cái\n\t62\t0\t62\t10\tAn toàn\t›\n\tSKU131\tDây dắt\nTiêu chuẩn · Cái\n\t64\t0\t64\t10\tAn toàn\t›\n\tSKU141\tVòng cổ\nTiêu chuẩn · Cái\n\t66\t0\t66\t10\tAn toàn\t›\n\tSKU151\tBát ăn\nTiêu chuẩn · Cái\n\t68\t0\t68\t10\tAn toàn\t›\n\tSKU161\tĐệm ngủ\nTiêu chuẩn · Cái\n\t70\t0\t70\t10\tAn toàn\t›\n\tSKU171\tBóng cao su\nTiêu chuẩn · Cái\n\t72\t0\t72\t10\tAn toàn\t›\n\tSKU181\tCần câu mèo\nTiêu chuẩn · Cái\n\t74\t0\t74\t10\tAn toàn\t›\n\tSKU191\tĐồ chơi dây thừng\nTiêu chuẩn · Cái\n\t76\t0\t76\t10\tAn toàn\t›\n\tSKU201\tGấu bông\nTiêu chuẩn · Cái\n\t78\t0\t78\t10\tAn toàn\t›\n\tSKU211\tDung dịch vệ sinh tai\nTiêu chuẩn · Cái\n\t80\t0\t80\t10\tAn toàn\t›\n\tSKU221\tDầu gội grooming\nTiêu chuẩn · Cái\n\t82\t0\t82\t10\tAn toàn\t›\n\tSKU231\tKhăn dùng một lần\nTiêu chuẩn · Cái\n\t84\t0\t84\t10\tAn toàn\t›\n\tSKU241\tGăng tay chăm sóc\nTiêu chuẩn · Cái\n\t86\t0\t86\t10\tAn toàn\t›\n\tSKU251\tBông vệ sinh tai\n100 miếng · Gói\n\t88\t0\t88\t10\tAn toàn\t›\n\tSKU261\tLược gỡ rối grooming\nCán gỗ · Cái\n\t90\t0\t90\t10\tAn toàn\t›\n\tSKU271\tDung dịch khử khuẩn chuồng\n1 lít · Chai\n\t92\t0\t92\t10\tAn toàn\t›\n\tSKU281\tTúi nhặt chất thải\n20 túi · Cuộn\n\t94\t0\t94\t10\tAn toàn\t›\n\tSKU291\tTấm lót vệ sinh\n50 miếng · Gói\n\t96\t0\t96\t10\tAn toàn\t›\n\tSKU301\tKhăn microfiber grooming\n60 × 90 cm · Cái\n\t99\t0\t99\t10\tAn toàn\t›"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "route": "warehouse-inbound",
+      "title": "Phiếu nhập kho | PawNest",
+      "menus": [
+        "Tổng quan",
+        "Tồn kho",
+        "Phiếu nhập kho",
+        "Kiểm kê",
+        "Biến động kho"
+      ],
+      "active": 1,
+      "body": {
+        "w": 1440,
+        "h": 900
+      },
+      "viewport": {
+        "w": 1440,
+        "h": 900
+      },
+      "main": {
+        "h": 836,
+        "scroll": 836
+      },
+      "overflow": [],
+      "lists": [
+        {
+          "id": "",
+          "class": "wr-scroll",
+          "client": 641,
+          "scroll": 824
+        }
+      ],
+      "rows": 60,
+      "text": "Bộ lọc\n＋ Lập phiếu nhập\n\nChưa thể lập phiếu: dữ liệu chưa có nhà cung cấp được chỉ định cho từng sản phẩm.\n\nTất cả\nNháp\nĐã duyệt\nĐã hủy\nMã phiếu\tNhà cung cấp\tThời gian lập\tNgười lập\tMặt hàng\tTình trạng\t\nChi tiết\n\nVT04-N15\tVệ sinh An Tâm\t16/12/26\n09:00\n\tNV004\t2\tNháp\t›\nVT04-N14\tGroom Pro Việt Nam\t15/12/26\n09:00\n\tNV004\t2\tNháp\t›\nVT04-N13\tPhụ kiện Happy Paws\t14/12/26\n09:00\n\tNV004\t2\tNháp\t›\nVT04-N12\tRoyal Pet Distribution\t13/12/26\n09:00\n\tNV004\t2\tĐã Duyệt\t›\nVT04-N11\tPet Food Việt Nam\t12/12/26\n09:00\n\tNV004\t2\tĐã Duyệt\t›\nVT04-N10\tVệ sinh An Tâm\t11/12/26\n09:00\n\tNV004\t2\tĐã Duyệt\t›\nVT04-N09\tGroom Pro Việt Nam\t10/12/26\n09:00\n\tNV004\t2\tĐã Duyệt\t›\nVT04-N08\tPhụ kiện Happy Paws\t9/12/26\n09:00\n\tNV004\t2\tĐã Duyệt\t›\nVT04-N07\tRoyal Pet Distribution\t8/12/26\n09:00\n\tNV004\t2\tĐã Duyệt\t›\nVT04-N06\tPet Food Việt Nam\t7/12/26\n09:00\n\tNV004\t3\tĐã Duyệt\t›\nVT04-N05\tVệ sinh An Tâm\t6/12/26\n09:00\n\tNV004\t3\tĐã Duyệt\t›\nVT04-N04\tGroom Pro Việt Nam\t5/12/26\n09:00\n\tNV004\t3\tĐã Duyệt\t›\nVT04-N03\tPhụ kiện Happy Paws\t4/12/26\n09:00\n\tNV004\t3\tĐã Duyệt\t›\nVT04-N02\tRoyal Pet Distribution\t3/12/26\n09:00\n\tNV004\t3\tĐã Duyệt\t›\nVT04-N01\tPet Food Việt Nam\t2/12/26\n09:00\n\tNV004\t3\tĐã Duyệt\t›"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "route": "warehouse-stocktake",
+      "title": "Kiểm kê | PawNest",
+      "menus": [
+        "Tổng quan",
+        "Tồn kho",
+        "Phiếu nhập kho",
+        "Kiểm kê",
+        "Biến động kho"
+      ],
+      "active": 1,
+      "body": {
+        "w": 1440,
+        "h": 900
+      },
+      "viewport": {
+        "w": 1440,
+        "h": 900
+      },
+      "main": {
+        "h": 836,
+        "scroll": 836
+      },
+      "overflow": [],
+      "lists": [
+        {
+          "id": "",
+          "class": "wr-scroll",
+          "client": 683,
+          "scroll": 683
+        }
+      ],
+      "rows": 60,
+      "text": "Bộ lọc\n＋ Lập phiếu kiểm kê\nTất cả\nNháp\nĐã duyệt\nĐã hủy\nMã phiếu\tThời gian lập\tNgười lập\tMặt hàng\tChênh lệch\tTình trạng\t\nChi tiết\n\nKK3c7e3cbf9d4048f896\t23/12/2026\n02:15\n\tNV004\t1\t0\tNháp\t›\nKK47d9561a833a44a3bb\t23/12/2026\n02:13\n\tNV004\t1\t0\tNháp\t›\nKKca9afed701b9475582\t23/12/2026\n02:13\n\tNV004\t1\t0\tNháp\t›\nKKc5ea27c3808741b198\t23/12/2026\n02:12\n\tNV004\t1\t0\tNháp\t›\nVT04-KK3\t22/12/2026\n16:00\n\tNV004\t5\t0\tĐã Hủy\t›\nVT04-KK2\t22/12/2026\n16:00\n\tNV004\t5\t0\tNháp\t›\nVT04-KK1\t21/12/2026\n16:00\n\tNV004\t1\t1\tĐã Duyệt\t›"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "route": "warehouse-movements",
+      "title": "Biến động kho | PawNest",
+      "menus": [
+        "Tổng quan",
+        "Tồn kho",
+        "Phiếu nhập kho",
+        "Kiểm kê",
+        "Biến động kho"
+      ],
+      "active": 1,
+      "body": {
+        "w": 1440,
+        "h": 900
+      },
+      "viewport": {
+        "w": 1440,
+        "h": 900
+      },
+      "main": {
+        "h": 836,
+        "scroll": 836
+      },
+      "overflow": [],
+      "lists": [
+        {
+          "id": "",
+          "class": "wi-table-scroll",
+          "client": 709,
+          "scroll": 3141
+        }
+      ],
+      "rows": 50,
+      "text": "⌕\nTất cả thời gian ▾\nNghiệp vụ ▾\n\nThời gian ↓\tSản phẩm\tNghiệp vụ\tBiến động\tTồn thực tế sau\tChứng từ\t\nChi tiết\n\n16:00\n21/12/2026\n\tKhăn microfiber grooming\n60 × 90 cm · SKU301\n\tĐiều chỉnh kiểm kê\t+1 Cái\tChưa có dữ liệu\tVT04-KK1\t›\n14:00\n20/12/2026\n\tCát bentonite\nTiêu chuẩn · SKU101\n\tGiữ tồn\t+2 Gói\tChưa có dữ liệu\tVT04-X10\t›\n14:00\n19/12/2026\n\tBánh thưởng chó\nTiêu chuẩn · SKU081\n\tXuất đơn hàng\t−10 Gói\tChưa có dữ liệu\tVT04-X08\t›\n14:00\n19/12/2026\n\tBánh thưởng chó\nTiêu chuẩn · SKU081\n\tGiữ tồn\t+10 Gói\tChưa có dữ liệu\tVT04-X08\t›\n10:00\n19/12/2026\n\tCát đậu nành\nTiêu chuẩn · SKU091\n\tXuất đơn hàng\t−2 Gói\tChưa có dữ liệu\tVT04-X09\t›\n10:00\n19/12/2026\n\tCát đậu nành\nTiêu chuẩn · SKU091\n\tGiữ tồn\t+2 Gói\tChưa có dữ liệu\tVT04-X09\t›\n14:00\n18/12/2026\n\tSnack cá hồi\nTiêu chuẩn · SKU061\n\tXuất đơn hàng\t−10 Gói\tChưa có dữ liệu\tVT04-X06\t›\n14:00\n18/12/2026\n\tSnack cá hồi\nTiêu chuẩn · SKU061\n\tGiữ tồn\t+10 Gói\tChưa có dữ liệu\tVT04-X06\t›\n10:00\n18/12/2026\n\tPate mèo\nTiêu chuẩn · SKU071\n\tXuất đơn hàng\t−10 Gói\tChưa có dữ liệu\tVT04-X07\t›\n10:00\n18/12/2026\n\tPate mèo\nTiêu chuẩn · SKU071\n\tGiữ tồn\t+10 Gói\tChưa có dữ liệu\tVT04-X07\t›\n14:00\n17/12/2026\n\tHạt mèo Me-O\n800g · SKU041\n\tXuất đơn hàng\t−10 Gói\tChưa có dữ liệu\tVT04-X04\t›\n14:00\n17/12/2026\n\tHạt mèo Me-O\n800g · SKU041\n\tGiữ tồn\t+10 Gói\tChưa có dữ liệu\tVT04-X04\t›\n10:00\n17/12/2026\n\tSnack gà\nTiêu chuẩn · SKU051\n\tXuất đơn hàng\t−10 Gói\tChưa có dữ liệu\tVT04-X05\t›\n10:00\n17/12/2026\n\tSnack gà\nTiêu chuẩn · SKU051\n\tGiữ tồn\t+10 Gói\tChưa có dữ liệu\tVT04-X05\t›\n14:00\n16/12/2026\n\tRoyal Canin Indoor\n800g · SKU021\n\tXuất đơn hàng\t−20 Gói\tChưa có dữ liệu\tVT04-X02\t›\n14:00\n16/12/2026\n\tRoyal Canin Indoor\n800g · SKU021\n\tGiữ tồn\t+20 Gói\tChưa có dữ liệu\tVT04-X02\t›\n10:00\n16/12/2026\n\tHạt chó SmartHeart\n800g · SKU031\n\tXuất đơn hàng\t−20 Gói\tChưa có dữ liệu\tVT04-X03\t›\n10:00\n16/12/2026\n\tHạt chó SmartHeart\n800g · SKU031\n\tGiữ tồn\t+20 Gói\tChưa có dữ liệu\tVT04-X03\t›\n10:00\n15/12/2026\n\tRoyal Canin Mini Adult\n800g · SKU011\n\tXuất đơn hàng\t−20 Gói\tChưa có dữ liệu\tVT04-X01\t›\n10:00\n15/12/2026\n\tRoyal Canin Mini Adult\n800g · SKU011\n\tGiữ tồn\t+20 Gói\tChưa có dữ liệu\tVT04-X01\t›\n09:00\n13/12/2026\n\tGăng tay chăm sóc\nTiêu chuẩn · SKU241\n\tNhập kho\t+86 Cái\tChưa có dữ liệu\tVT04-N12\t›\n09:00\n13/12/2026\n\tKhăn lau thú cưng\nTiêu chuẩn · SKU121\n\tNhập kho\t+62 Cái\tChưa có dữ liệu\tVT04-N12\t›\n09:00\n12/12/2026\n\tKhăn dùng một lần\nTiêu chuẩn · SKU231\n\tNhập kho\t+84 Cái\tChưa có dữ liệu\tVT04-N11\t›\n09:00\n12/12/2026\n\tSữa tắm dịu nhẹ\nTiêu chuẩn · SKU111\n\tNhập kho\t+60 Cái\tChưa có dữ liệu\tVT04-N11\t›\n09:00\n11/12/2026\n\tDầu gội grooming\nTiêu chuẩn · SKU221\n\tNhập kho\t+82 Cái\tChưa có dữ liệu\tVT04-N10\t›\n09:00\n11/12/2026\n\tCát bentonite\nTiêu chuẩn · SKU101\n\tNhập kho\t+58 Gói\tChưa có dữ liệu\tVT04-N10\t›\n09:00\n10/12/2026\n\tDung dịch vệ sinh tai\nTiêu chuẩn · SKU211\n\tNhập kho\t+80 Cái\tChưa có dữ liệu\tVT04-N09\t›\n09:00\n10/12/2026\n\tCát đậu nành\nTiêu chuẩn · SKU091\n\tNhập kho\t+56 Gói\tChưa có dữ liệu\tVT04-N09\t›\n09:00\n09/12/2026\n\tGấu bông\nTiêu chuẩn · SKU201\n\tNhập kho\t+78 Cái\tChưa có dữ liệu\tVT04-N08\t›\n09:00\n09/12/2026\n\tBánh thưởng chó\nTiêu chuẩn · SKU081\n\tNhập kho\t+15 Gói\tChưa có dữ liệu\tVT04-N08\t›\n09:00\n08/12/2026\n\tĐồ chơi dây thừng\nTiêu chuẩn · SKU191\n\tNhập kho\t+76 Cái\tChưa có dữ liệu\tVT04-N07\t›\n09:00\n08/12/2026\n\tPate mèo\nTiêu chuẩn · SKU071\n\tNhập kho\t+14 Gói\tChưa có dữ liệu\tVT04-N07\t›\n09:00\n07/12/2026\n\tKhăn microfiber grooming\n60 × 90 cm · SKU301\n\tNhập kho\t+98 Cái\tChưa có dữ liệu\tVT04-N06\t›\n09:00\n07/12/2026\n\tCần câu mèo\nTiêu chuẩn · SKU181\n\tNhập kho\t+74 Cái\tChưa có dữ liệu\tVT04-N06\t›\n09:00\n07/12/2026\n\tSnack cá hồi\nTiêu chuẩn · SKU061\n\tNhập kho\t+13 Gói\tChưa có dữ liệu\tVT04-N06\t›\n09:00\n06/12/2026\n\tTấm lót vệ sinh\n50 miếng · SKU291\n\tNhập kho\t+96 Gói\tChưa có dữ liệu\tVT04-N05\t›\n09:00\n06/12/2026\n\tBóng cao su\nTiêu chuẩn · SKU171\n\tNhập kho\t+72 Cái\tChưa có dữ liệu\tVT04-N05\t›\n09:00\n06/12/2026\n\tSnack gà\nTiêu chuẩn · SKU051\n\tNhập kho\t+12 Gói\tChưa có dữ liệu\tVT04-N05\t›\n09:00\n05/12/2026\n\tTúi nhặt chất thải\n20 túi · SKU281\n\tNhập kho\t+94 Cuộn\tChưa có dữ liệu\tVT04-N04\t›\n09:00\n05/12/2026\n\tĐệm ngủ\nTiêu chuẩn · SKU161\n\tNhập kho\t+70 Cái\tChưa có dữ liệu\tVT04-N04\t›\n09:00\n05/12/2026\n\tHạt mèo Me-O\n800g · SKU041\n\tNhập kho\t+11 Gói\tChưa có dữ liệu\tVT04-N04\t›\n09:00\n04/12/2026\n\tDung dịch khử khuẩn chuồng\n1 lít · SKU271\n\tNhập kho\t+92 Chai\tChưa có dữ liệu\tVT04-N03\t›\n09:00\n04/12/2026\n\tBát ăn\nTiêu chuẩn · SKU151\n\tNhập kho\t+68 Cái\tChưa có dữ liệu\tVT04-N03\t›\n09:00\n04/12/2026\n\tHạt chó SmartHeart\n800g · SKU031\n\tNhập kho\t+20 Gói\tChưa có dữ liệu\tVT04-N03\t›\n09:00\n03/12/2026\n\tLược gỡ rối grooming\nCán gỗ · SKU261\n\tNhập kho\t+90 Cái\tChưa có dữ liệu\tVT04-N02\t›\n09:00\n03/12/2026\n\tVòng cổ\nTiêu chuẩn · SKU141\n\tNhập kho\t+66 Cái\tChưa có dữ liệu\tVT04-N02\t›\n09:00\n03/12/2026\n\tRoyal Canin Indoor\n800g · SKU021\n\tNhập kho\t+20 Gói\tChưa có dữ liệu\tVT04-N02\t›\n09:00\n02/12/2026\n\tBông vệ sinh tai\n100 miếng · SKU251\n\tNhập kho\t+88 Gói\tChưa có dữ liệu\tVT04-N01\t›\n09:00\n02/12/2026\n\tDây dắt\nTiêu chuẩn · SKU131\n\tNhập kho\t+64 Cái\tChưa có dữ liệu\tVT04-N01\t›\n09:00\n02/12/2026\n\tRoyal Canin Mini Adult\n800g · SKU011\n\tNhập kho\t+20 Gói\tChưa có dữ liệu\tVT04-N01\t›"
+    },
+    {
+      "width": 1536,
+      "height": 864,
+      "route": "warehouse-dashboard",
+      "title": "Tổng quan | PawNest",
+      "menus": [
+        "Tổng quan",
+        "Tồn kho",
+        "Phiếu nhập kho",
+        "Kiểm kê",
+        "Biến động kho"
+      ],
+      "active": 1,
+      "body": {
+        "w": 1536,
+        "h": 864
+      },
+      "viewport": {
+        "w": 1536,
+        "h": 864
+      },
+      "main": {
+        "h": 800,
+        "scroll": 800
+      },
+      "overflow": [],
+      "lists": [
+        {
+          "id": "wo-low",
+          "class": "",
+          "client": 485,
+          "scroll": 497
+        },
+        {
+          "id": "wo-docs",
+          "class": "",
+          "client": 334,
+          "scroll": 598
+        },
+        {
+          "id": "wo-activity",
+          "class": "",
+          "client": 294,
+          "scroll": 376
+        }
+      ],
+      "rows": 60,
+      "text": "Tình hình kho\nXem tồn kho ›\n30\nMặt hàng quản lý\nAn toàn\n22\nCần theo dõi\n0\nCần bổ sung\n8\nHàng cần bổ sung\n＋ Lập phiếu nhập\n\tSản phẩm\tKhả dụng\tTối thiểu\t\nChi tiết\n\n\t\nRoyal Canin Mini Adult\n800g\n\t0.000 Gói\t10.000 Gói\t\n›\n\n\t\nRoyal Canin Indoor\n800g\n\t0.000 Gói\t10.000 Gói\t\n›\n\n\t\nHạt chó SmartHeart\n800g\n\t0.000 Gói\t10.000 Gói\t\n›\n\n\t\nHạt mèo Me-O\n800g\n\t1.000 Gói\t10.000 Gói\t\n›\n\n\t\nSnack gà\nTiêu chuẩn\n\t2.000 Gói\t10.000 Gói\t\n›\n\n\t\nSnack cá hồi\nTiêu chuẩn\n\t3.000 Gói\t10.000 Gói\t\n›\n\n\t\nPate mèo\nTiêu chuẩn\n\t4.000 Gói\t10.000 Gói\t\n›\n\n\t\nBánh thưởng chó\nTiêu chuẩn\n\t5.000 Gói\t10.000 Gói\t\n›\nXem đầy đủ trong Tồn kho ›\nChứng từ theo dõi\nPhiếu nhập kho\nNháp\n3\n›\nVT04-N15\nVệ sinh An Tâm\n2 mặt hàng\nVT04-N14\nGroom Pro Việt Nam\n2 mặt hàng\nVT04-N13\nPhụ kiện Happy Paws\n2 mặt hàng\nPhiếu kiểm kê\nNháp\n5\n›\nKK3c7e3cbf9d4048f896\nKiểm kê\n0 mặt hàng lệch\nKK47d9561a833a44a3bb\nKiểm kê\n0 mặt hàng lệch\nKKca9afed701b9475582\nKiểm kê\n0 mặt hàng lệch\nKKc5ea27c3808741b198\nKiểm kê\n0 mặt hàng lệch\nVT04-KK2\nKiểm kê\n0 mặt hàng lệch\nHoạt động đáng chú ý\n›\nHoạt động gần nhất\n2026-12-21 16:00:00\nĐiều chỉnh sau kiểm kê\nSKU301 · VT04-KK1\n2026-12-20 14:00:00\nGiữ tồn cho đơn hàng\nSKU101 · VT04-X10\n2026-12-19 10:00:00\nXuất đơn hàng\nSKU091 · VT04-X09\n2026-12-19 10:00:00\nGiữ tồn cho đơn hàng\nSKU091 · VT04-X09\n2026-12-19 14:00:00\nXuất đơn hàng\nSKU081 · VT04-X08\n2026-12-19 14:00:00\nGiữ tồn cho đơn hàng\nSKU081 · VT04-X08"
+    },
+    {
+      "width": 1536,
+      "height": 864,
+      "route": "warehouse-inventory",
+      "title": "Tồn kho | PawNest",
+      "menus": [
+        "Tổng quan",
+        "Tồn kho",
+        "Phiếu nhập kho",
+        "Kiểm kê",
+        "Biến động kho"
+      ],
+      "active": 1,
+      "body": {
+        "w": 1536,
+        "h": 864
+      },
+      "viewport": {
+        "w": 1536,
+        "h": 864
+      },
+      "main": {
+        "h": 800,
+        "scroll": 800
+      },
+      "overflow": [],
+      "lists": [
+        {
+          "id": "",
+          "class": "wi-table-scroll",
+          "client": 653,
+          "scroll": 1913
+        }
+      ],
+      "rows": 60,
+      "text": "⌕\nBộ lọc\n＋ Lập phiếu nhập\nTất cả\nAn toàn\nCần theo dõi\nCần bổ sung\n\tMã SKU\tSản phẩm\tThực tế\tGiữ chỗ\tKhả dụng ↕\tTối thiểu\tTình trạng\t\nChi tiết\n\n\tSKU011\tRoyal Canin Mini Adult\n800g · Gói\n\t0\t0\t0\t10\tCần bổ sung\t›\n\tSKU021\tRoyal Canin Indoor\n800g · Gói\n\t0\t0\t0\t10\tCần bổ sung\t›\n\tSKU031\tHạt chó SmartHeart\n800g · Gói\n\t0\t0\t0\t10\tCần bổ sung\t›\n\tSKU041\tHạt mèo Me-O\n800g · Gói\n\t1\t0\t1\t10\tCần bổ sung\t›\n\tSKU051\tSnack gà\nTiêu chuẩn · Gói\n\t2\t0\t2\t10\tCần bổ sung\t›\n\tSKU061\tSnack cá hồi\nTiêu chuẩn · Gói\n\t3\t0\t3\t10\tCần bổ sung\t›\n\tSKU071\tPate mèo\nTiêu chuẩn · Gói\n\t4\t0\t4\t10\tCần bổ sung\t›\n\tSKU081\tBánh thưởng chó\nTiêu chuẩn · Gói\n\t5\t0\t5\t10\tCần bổ sung\t›\n\tSKU091\tCát đậu nành\nTiêu chuẩn · Gói\n\t54\t0\t54\t10\tAn toàn\t›\n\tSKU101\tCát bentonite\nTiêu chuẩn · Gói\n\t58\t2\t56\t10\tAn toàn\t›\n\tSKU111\tSữa tắm dịu nhẹ\nTiêu chuẩn · Cái\n\t60\t0\t60\t10\tAn toàn\t›\n\tSKU121\tKhăn lau thú cưng\nTiêu chuẩn · Cái\n\t62\t0\t62\t10\tAn toàn\t›\n\tSKU131\tDây dắt\nTiêu chuẩn · Cái\n\t64\t0\t64\t10\tAn toàn\t›\n\tSKU141\tVòng cổ\nTiêu chuẩn · Cái\n\t66\t0\t66\t10\tAn toàn\t›\n\tSKU151\tBát ăn\nTiêu chuẩn · Cái\n\t68\t0\t68\t10\tAn toàn\t›\n\tSKU161\tĐệm ngủ\nTiêu chuẩn · Cái\n\t70\t0\t70\t10\tAn toàn\t›\n\tSKU171\tBóng cao su\nTiêu chuẩn · Cái\n\t72\t0\t72\t10\tAn toàn\t›\n\tSKU181\tCần câu mèo\nTiêu chuẩn · Cái\n\t74\t0\t74\t10\tAn toàn\t›\n\tSKU191\tĐồ chơi dây thừng\nTiêu chuẩn · Cái\n\t76\t0\t76\t10\tAn toàn\t›\n\tSKU201\tGấu bông\nTiêu chuẩn · Cái\n\t78\t0\t78\t10\tAn toàn\t›\n\tSKU211\tDung dịch vệ sinh tai\nTiêu chuẩn · Cái\n\t80\t0\t80\t10\tAn toàn\t›\n\tSKU221\tDầu gội grooming\nTiêu chuẩn · Cái\n\t82\t0\t82\t10\tAn toàn\t›\n\tSKU231\tKhăn dùng một lần\nTiêu chuẩn · Cái\n\t84\t0\t84\t10\tAn toàn\t›\n\tSKU241\tGăng tay chăm sóc\nTiêu chuẩn · Cái\n\t86\t0\t86\t10\tAn toàn\t›\n\tSKU251\tBông vệ sinh tai\n100 miếng · Gói\n\t88\t0\t88\t10\tAn toàn\t›\n\tSKU261\tLược gỡ rối grooming\nCán gỗ · Cái\n\t90\t0\t90\t10\tAn toàn\t›\n\tSKU271\tDung dịch khử khuẩn chuồng\n1 lít · Chai\n\t92\t0\t92\t10\tAn toàn\t›\n\tSKU281\tTúi nhặt chất thải\n20 túi · Cuộn\n\t94\t0\t94\t10\tAn toàn\t›\n\tSKU291\tTấm lót vệ sinh\n50 miếng · Gói\n\t96\t0\t96\t10\tAn toàn\t›\n\tSKU301\tKhăn microfiber grooming\n60 × 90 cm · Cái\n\t99\t0\t99\t10\tAn toàn\t›"
+    },
+    {
+      "width": 1536,
+      "height": 864,
+      "route": "warehouse-inbound",
+      "title": "Phiếu nhập kho | PawNest",
+      "menus": [
+        "Tổng quan",
+        "Tồn kho",
+        "Phiếu nhập kho",
+        "Kiểm kê",
+        "Biến động kho"
+      ],
+      "active": 1,
+      "body": {
+        "w": 1536,
+        "h": 864
+      },
+      "viewport": {
+        "w": 1536,
+        "h": 864
+      },
+      "main": {
+        "h": 800,
+        "scroll": 800
+      },
+      "overflow": [],
+      "lists": [
+        {
+          "id": "",
+          "class": "wr-scroll",
+          "client": 605,
+          "scroll": 824
+        }
+      ],
+      "rows": 60,
+      "text": "Bộ lọc\n＋ Lập phiếu nhập\n\nChưa thể lập phiếu: dữ liệu chưa có nhà cung cấp được chỉ định cho từng sản phẩm.\n\nTất cả\nNháp\nĐã duyệt\nĐã hủy\nMã phiếu\tNhà cung cấp\tThời gian lập\tNgười lập\tMặt hàng\tTình trạng\t\nChi tiết\n\nVT04-N15\tVệ sinh An Tâm\t16/12/26\n09:00\n\tNV004\t2\tNháp\t›\nVT04-N14\tGroom Pro Việt Nam\t15/12/26\n09:00\n\tNV004\t2\tNháp\t›\nVT04-N13\tPhụ kiện Happy Paws\t14/12/26\n09:00\n\tNV004\t2\tNháp\t›\nVT04-N12\tRoyal Pet Distribution\t13/12/26\n09:00\n\tNV004\t2\tĐã Duyệt\t›\nVT04-N11\tPet Food Việt Nam\t12/12/26\n09:00\n\tNV004\t2\tĐã Duyệt\t›\nVT04-N10\tVệ sinh An Tâm\t11/12/26\n09:00\n\tNV004\t2\tĐã Duyệt\t›\nVT04-N09\tGroom Pro Việt Nam\t10/12/26\n09:00\n\tNV004\t2\tĐã Duyệt\t›\nVT04-N08\tPhụ kiện Happy Paws\t9/12/26\n09:00\n\tNV004\t2\tĐã Duyệt\t›\nVT04-N07\tRoyal Pet Distribution\t8/12/26\n09:00\n\tNV004\t2\tĐã Duyệt\t›\nVT04-N06\tPet Food Việt Nam\t7/12/26\n09:00\n\tNV004\t3\tĐã Duyệt\t›\nVT04-N05\tVệ sinh An Tâm\t6/12/26\n09:00\n\tNV004\t3\tĐã Duyệt\t›\nVT04-N04\tGroom Pro Việt Nam\t5/12/26\n09:00\n\tNV004\t3\tĐã Duyệt\t›\nVT04-N03\tPhụ kiện Happy Paws\t4/12/26\n09:00\n\tNV004\t3\tĐã Duyệt\t›\nVT04-N02\tRoyal Pet Distribution\t3/12/26\n09:00\n\tNV004\t3\tĐã Duyệt\t›\nVT04-N01\tPet Food Việt Nam\t2/12/26\n09:00\n\tNV004\t3\tĐã Duyệt\t›"
+    },
+    {
+      "width": 1536,
+      "height": 864,
+      "route": "warehouse-stocktake",
+      "title": "Kiểm kê | PawNest",
+      "menus": [
+        "Tổng quan",
+        "Tồn kho",
+        "Phiếu nhập kho",
+        "Kiểm kê",
+        "Biến động kho"
+      ],
+      "active": 1,
+      "body": {
+        "w": 1536,
+        "h": 864
+      },
+      "viewport": {
+        "w": 1536,
+        "h": 864
+      },
+      "main": {
+        "h": 800,
+        "scroll": 800
+      },
+      "overflow": [],
+      "lists": [
+        {
+          "id": "",
+          "class": "wr-scroll",
+          "client": 647,
+          "scroll": 647
+        }
+      ],
+      "rows": 60,
+      "text": "Bộ lọc\n＋ Lập phiếu kiểm kê\nTất cả\nNháp\nĐã duyệt\nĐã hủy\nMã phiếu\tThời gian lập\tNgười lập\tMặt hàng\tChênh lệch\tTình trạng\t\nChi tiết\n\nKK3c7e3cbf9d4048f896\t23/12/2026\n02:15\n\tNV004\t1\t0\tNháp\t›\nKK47d9561a833a44a3bb\t23/12/2026\n02:13\n\tNV004\t1\t0\tNháp\t›\nKKca9afed701b9475582\t23/12/2026\n02:13\n\tNV004\t1\t0\tNháp\t›\nKKc5ea27c3808741b198\t23/12/2026\n02:12\n\tNV004\t1\t0\tNháp\t›\nVT04-KK3\t22/12/2026\n16:00\n\tNV004\t5\t0\tĐã Hủy\t›\nVT04-KK2\t22/12/2026\n16:00\n\tNV004\t5\t0\tNháp\t›\nVT04-KK1\t21/12/2026\n16:00\n\tNV004\t1\t1\tĐã Duyệt\t›"
+    },
+    {
+      "width": 1536,
+      "height": 864,
+      "route": "warehouse-movements",
+      "title": "Biến động kho | PawNest",
+      "menus": [
+        "Tổng quan",
+        "Tồn kho",
+        "Phiếu nhập kho",
+        "Kiểm kê",
+        "Biến động kho"
+      ],
+      "active": 1,
+      "body": {
+        "w": 1536,
+        "h": 864
+      },
+      "viewport": {
+        "w": 1536,
+        "h": 864
+      },
+      "main": {
+        "h": 800,
+        "scroll": 800
+      },
+      "overflow": [],
+      "lists": [
+        {
+          "id": "",
+          "class": "wi-table-scroll",
+          "client": 673,
+          "scroll": 3141
+        }
+      ],
+      "rows": 50,
+      "text": "⌕\nTất cả thời gian ▾\nNghiệp vụ ▾\n\nThời gian ↓\tSản phẩm\tNghiệp vụ\tBiến động\tTồn thực tế sau\tChứng từ\t\nChi tiết\n\n16:00\n21/12/2026\n\tKhăn microfiber grooming\n60 × 90 cm · SKU301\n\tĐiều chỉnh kiểm kê\t+1 Cái\tChưa có dữ liệu\tVT04-KK1\t›\n14:00\n20/12/2026\n\tCát bentonite\nTiêu chuẩn · SKU101\n\tGiữ tồn\t+2 Gói\tChưa có dữ liệu\tVT04-X10\t›\n14:00\n19/12/2026\n\tBánh thưởng chó\nTiêu chuẩn · SKU081\n\tXuất đơn hàng\t−10 Gói\tChưa có dữ liệu\tVT04-X08\t›\n14:00\n19/12/2026\n\tBánh thưởng chó\nTiêu chuẩn · SKU081\n\tGiữ tồn\t+10 Gói\tChưa có dữ liệu\tVT04-X08\t›\n10:00\n19/12/2026\n\tCát đậu nành\nTiêu chuẩn · SKU091\n\tXuất đơn hàng\t−2 Gói\tChưa có dữ liệu\tVT04-X09\t›\n10:00\n19/12/2026\n\tCát đậu nành\nTiêu chuẩn · SKU091\n\tGiữ tồn\t+2 Gói\tChưa có dữ liệu\tVT04-X09\t›\n14:00\n18/12/2026\n\tSnack cá hồi\nTiêu chuẩn · SKU061\n\tXuất đơn hàng\t−10 Gói\tChưa có dữ liệu\tVT04-X06\t›\n14:00\n18/12/2026\n\tSnack cá hồi\nTiêu chuẩn · SKU061\n\tGiữ tồn\t+10 Gói\tChưa có dữ liệu\tVT04-X06\t›\n10:00\n18/12/2026\n\tPate mèo\nTiêu chuẩn · SKU071\n\tXuất đơn hàng\t−10 Gói\tChưa có dữ liệu\tVT04-X07\t›\n10:00\n18/12/2026\n\tPate mèo\nTiêu chuẩn · SKU071\n\tGiữ tồn\t+10 Gói\tChưa có dữ liệu\tVT04-X07\t›\n14:00\n17/12/2026\n\tHạt mèo Me-O\n800g · SKU041\n\tXuất đơn hàng\t−10 Gói\tChưa có dữ liệu\tVT04-X04\t›\n14:00\n17/12/2026\n\tHạt mèo Me-O\n800g · SKU041\n\tGiữ tồn\t+10 Gói\tChưa có dữ liệu\tVT04-X04\t›\n10:00\n17/12/2026\n\tSnack gà\nTiêu chuẩn · SKU051\n\tXuất đơn hàng\t−10 Gói\tChưa có dữ liệu\tVT04-X05\t›\n10:00\n17/12/2026\n\tSnack gà\nTiêu chuẩn · SKU051\n\tGiữ tồn\t+10 Gói\tChưa có dữ liệu\tVT04-X05\t›\n14:00\n16/12/2026\n\tRoyal Canin Indoor\n800g · SKU021\n\tXuất đơn hàng\t−20 Gói\tChưa có dữ liệu\tVT04-X02\t›\n14:00\n16/12/2026\n\tRoyal Canin Indoor\n800g · SKU021\n\tGiữ tồn\t+20 Gói\tChưa có dữ liệu\tVT04-X02\t›\n10:00\n16/12/2026\n\tHạt chó SmartHeart\n800g · SKU031\n\tXuất đơn hàng\t−20 Gói\tChưa có dữ liệu\tVT04-X03\t›\n10:00\n16/12/2026\n\tHạt chó SmartHeart\n800g · SKU031\n\tGiữ tồn\t+20 Gói\tChưa có dữ liệu\tVT04-X03\t›\n10:00\n15/12/2026\n\tRoyal Canin Mini Adult\n800g · SKU011\n\tXuất đơn hàng\t−20 Gói\tChưa có dữ liệu\tVT04-X01\t›\n10:00\n15/12/2026\n\tRoyal Canin Mini Adult\n800g · SKU011\n\tGiữ tồn\t+20 Gói\tChưa có dữ liệu\tVT04-X01\t›\n09:00\n13/12/2026\n\tGăng tay chăm sóc\nTiêu chuẩn · SKU241\n\tNhập kho\t+86 Cái\tChưa có dữ liệu\tVT04-N12\t›\n09:00\n13/12/2026\n\tKhăn lau thú cưng\nTiêu chuẩn · SKU121\n\tNhập kho\t+62 Cái\tChưa có dữ liệu\tVT04-N12\t›\n09:00\n12/12/2026\n\tKhăn dùng một lần\nTiêu chuẩn · SKU231\n\tNhập kho\t+84 Cái\tChưa có dữ liệu\tVT04-N11\t›\n09:00\n12/12/2026\n\tSữa tắm dịu nhẹ\nTiêu chuẩn · SKU111\n\tNhập kho\t+60 Cái\tChưa có dữ liệu\tVT04-N11\t›\n09:00\n11/12/2026\n\tDầu gội grooming\nTiêu chuẩn · SKU221\n\tNhập kho\t+82 Cái\tChưa có dữ liệu\tVT04-N10\t›\n09:00\n11/12/2026\n\tCát bentonite\nTiêu chuẩn · SKU101\n\tNhập kho\t+58 Gói\tChưa có dữ liệu\tVT04-N10\t›\n09:00\n10/12/2026\n\tDung dịch vệ sinh tai\nTiêu chuẩn · SKU211\n\tNhập kho\t+80 Cái\tChưa có dữ liệu\tVT04-N09\t›\n09:00\n10/12/2026\n\tCát đậu nành\nTiêu chuẩn · SKU091\n\tNhập kho\t+56 Gói\tChưa có dữ liệu\tVT04-N09\t›\n09:00\n09/12/2026\n\tGấu bông\nTiêu chuẩn · SKU201\n\tNhập kho\t+78 Cái\tChưa có dữ liệu\tVT04-N08\t›\n09:00\n09/12/2026\n\tBánh thưởng chó\nTiêu chuẩn · SKU081\n\tNhập kho\t+15 Gói\tChưa có dữ liệu\tVT04-N08\t›\n09:00\n08/12/2026\n\tĐồ chơi dây thừng\nTiêu chuẩn · SKU191\n\tNhập kho\t+76 Cái\tChưa có dữ liệu\tVT04-N07\t›\n09:00\n08/12/2026\n\tPate mèo\nTiêu chuẩn · SKU071\n\tNhập kho\t+14 Gói\tChưa có dữ liệu\tVT04-N07\t›\n09:00\n07/12/2026\n\tKhăn microfiber grooming\n60 × 90 cm · SKU301\n\tNhập kho\t+98 Cái\tChưa có dữ liệu\tVT04-N06\t›\n09:00\n07/12/2026\n\tCần câu mèo\nTiêu chuẩn · SKU181\n\tNhập kho\t+74 Cái\tChưa có dữ liệu\tVT04-N06\t›\n09:00\n07/12/2026\n\tSnack cá hồi\nTiêu chuẩn · SKU061\n\tNhập kho\t+13 Gói\tChưa có dữ liệu\tVT04-N06\t›\n09:00\n06/12/2026\n\tTấm lót vệ sinh\n50 miếng · SKU291\n\tNhập kho\t+96 Gói\tChưa có dữ liệu\tVT04-N05\t›\n09:00\n06/12/2026\n\tBóng cao su\nTiêu chuẩn · SKU171\n\tNhập kho\t+72 Cái\tChưa có dữ liệu\tVT04-N05\t›\n09:00\n06/12/2026\n\tSnack gà\nTiêu chuẩn · SKU051\n\tNhập kho\t+12 Gói\tChưa có dữ liệu\tVT04-N05\t›\n09:00\n05/12/2026\n\tTúi nhặt chất thải\n20 túi · SKU281\n\tNhập kho\t+94 Cuộn\tChưa có dữ liệu\tVT04-N04\t›\n09:00\n05/12/2026\n\tĐệm ngủ\nTiêu chuẩn · SKU161\n\tNhập kho\t+70 Cái\tChưa có dữ liệu\tVT04-N04\t›\n09:00\n05/12/2026\n\tHạt mèo Me-O\n800g · SKU041\n\tNhập kho\t+11 Gói\tChưa có dữ liệu\tVT04-N04\t›\n09:00\n04/12/2026\n\tDung dịch khử khuẩn chuồng\n1 lít · SKU271\n\tNhập kho\t+92 Chai\tChưa có dữ liệu\tVT04-N03\t›\n09:00\n04/12/2026\n\tBát ăn\nTiêu chuẩn · SKU151\n\tNhập kho\t+68 Cái\tChưa có dữ liệu\tVT04-N03\t›\n09:00\n04/12/2026\n\tHạt chó SmartHeart\n800g · SKU031\n\tNhập kho\t+20 Gói\tChưa có dữ liệu\tVT04-N03\t›\n09:00\n03/12/2026\n\tLược gỡ rối grooming\nCán gỗ · SKU261\n\tNhập kho\t+90 Cái\tChưa có dữ liệu\tVT04-N02\t›\n09:00\n03/12/2026\n\tVòng cổ\nTiêu chuẩn · SKU141\n\tNhập kho\t+66 Cái\tChưa có dữ liệu\tVT04-N02\t›\n09:00\n03/12/2026\n\tRoyal Canin Indoor\n800g · SKU021\n\tNhập kho\t+20 Gói\tChưa có dữ liệu\tVT04-N02\t›\n09:00\n02/12/2026\n\tBông vệ sinh tai\n100 miếng · SKU251\n\tNhập kho\t+88 Gói\tChưa có dữ liệu\tVT04-N01\t›\n09:00\n02/12/2026\n\tDây dắt\nTiêu chuẩn · SKU131\n\tNhập kho\t+64 Cái\tChưa có dữ liệu\tVT04-N01\t›\n09:00\n02/12/2026\n\tRoyal Canin Mini Adult\n800g · SKU011\n\tNhập kho\t+20 Gói\tChưa có dữ liệu\tVT04-N01\t›"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "route": "warehouse-dashboard",
+      "title": "Tổng quan | PawNest",
+      "menus": [
+        "Tổng quan",
+        "Tồn kho",
+        "Phiếu nhập kho",
+        "Kiểm kê",
+        "Biến động kho"
+      ],
+      "active": 1,
+      "body": {
+        "w": 1920,
+        "h": 1080
+      },
+      "viewport": {
+        "w": 1920,
+        "h": 1080
+      },
+      "main": {
+        "h": 1016,
+        "scroll": 1016
+      },
+      "overflow": [],
+      "lists": [
+        {
+          "id": "wo-low",
+          "class": "",
+          "client": 701,
+          "scroll": 701
+        },
+        {
+          "id": "wo-docs",
+          "class": "",
+          "client": 451,
+          "scroll": 598
+        },
+        {
+          "id": "wo-activity",
+          "class": "",
+          "client": 376,
+          "scroll": 376
+        }
+      ],
+      "rows": 60,
+      "text": "Tình hình kho\nXem tồn kho ›\n30\nMặt hàng quản lý\nAn toàn\n22\nCần theo dõi\n0\nCần bổ sung\n8\nHàng cần bổ sung\n＋ Lập phiếu nhập\n\tSản phẩm\tKhả dụng\tTối thiểu\t\nChi tiết\n\n\t\nRoyal Canin Mini Adult\n800g\n\t0.000 Gói\t10.000 Gói\t\n›\n\n\t\nRoyal Canin Indoor\n800g\n\t0.000 Gói\t10.000 Gói\t\n›\n\n\t\nHạt chó SmartHeart\n800g\n\t0.000 Gói\t10.000 Gói\t\n›\n\n\t\nHạt mèo Me-O\n800g\n\t1.000 Gói\t10.000 Gói\t\n›\n\n\t\nSnack gà\nTiêu chuẩn\n\t2.000 Gói\t10.000 Gói\t\n›\n\n\t\nSnack cá hồi\nTiêu chuẩn\n\t3.000 Gói\t10.000 Gói\t\n›\n\n\t\nPate mèo\nTiêu chuẩn\n\t4.000 Gói\t10.000 Gói\t\n›\n\n\t\nBánh thưởng chó\nTiêu chuẩn\n\t5.000 Gói\t10.000 Gói\t\n›\nXem đầy đủ trong Tồn kho ›\nChứng từ theo dõi\nPhiếu nhập kho\nNháp\n3\n›\nVT04-N15\nVệ sinh An Tâm\n2 mặt hàng\nVT04-N14\nGroom Pro Việt Nam\n2 mặt hàng\nVT04-N13\nPhụ kiện Happy Paws\n2 mặt hàng\nPhiếu kiểm kê\nNháp\n5\n›\nKK3c7e3cbf9d4048f896\nKiểm kê\n0 mặt hàng lệch\nKK47d9561a833a44a3bb\nKiểm kê\n0 mặt hàng lệch\nKKca9afed701b9475582\nKiểm kê\n0 mặt hàng lệch\nKKc5ea27c3808741b198\nKiểm kê\n0 mặt hàng lệch\nVT04-KK2\nKiểm kê\n0 mặt hàng lệch\nHoạt động đáng chú ý\n›\nHoạt động gần nhất\n2026-12-21 16:00:00\nĐiều chỉnh sau kiểm kê\nSKU301 · VT04-KK1\n2026-12-20 14:00:00\nGiữ tồn cho đơn hàng\nSKU101 · VT04-X10\n2026-12-19 10:00:00\nXuất đơn hàng\nSKU091 · VT04-X09\n2026-12-19 10:00:00\nGiữ tồn cho đơn hàng\nSKU091 · VT04-X09\n2026-12-19 14:00:00\nXuất đơn hàng\nSKU081 · VT04-X08\n2026-12-19 14:00:00\nGiữ tồn cho đơn hàng\nSKU081 · VT04-X08"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "route": "warehouse-inventory",
+      "title": "Tồn kho | PawNest",
+      "menus": [
+        "Tổng quan",
+        "Tồn kho",
+        "Phiếu nhập kho",
+        "Kiểm kê",
+        "Biến động kho"
+      ],
+      "active": 1,
+      "body": {
+        "w": 1920,
+        "h": 1080
+      },
+      "viewport": {
+        "w": 1920,
+        "h": 1080
+      },
+      "main": {
+        "h": 1016,
+        "scroll": 1016
+      },
+      "overflow": [],
+      "lists": [
+        {
+          "id": "",
+          "class": "wi-table-scroll",
+          "client": 869,
+          "scroll": 1913
+        }
+      ],
+      "rows": 60,
+      "text": "⌕\nBộ lọc\n＋ Lập phiếu nhập\nTất cả\nAn toàn\nCần theo dõi\nCần bổ sung\n\tMã SKU\tSản phẩm\tThực tế\tGiữ chỗ\tKhả dụng ↕\tTối thiểu\tTình trạng\t\nChi tiết\n\n\tSKU011\tRoyal Canin Mini Adult\n800g · Gói\n\t0\t0\t0\t10\tCần bổ sung\t›\n\tSKU021\tRoyal Canin Indoor\n800g · Gói\n\t0\t0\t0\t10\tCần bổ sung\t›\n\tSKU031\tHạt chó SmartHeart\n800g · Gói\n\t0\t0\t0\t10\tCần bổ sung\t›\n\tSKU041\tHạt mèo Me-O\n800g · Gói\n\t1\t0\t1\t10\tCần bổ sung\t›\n\tSKU051\tSnack gà\nTiêu chuẩn · Gói\n\t2\t0\t2\t10\tCần bổ sung\t›\n\tSKU061\tSnack cá hồi\nTiêu chuẩn · Gói\n\t3\t0\t3\t10\tCần bổ sung\t›\n\tSKU071\tPate mèo\nTiêu chuẩn · Gói\n\t4\t0\t4\t10\tCần bổ sung\t›\n\tSKU081\tBánh thưởng chó\nTiêu chuẩn · Gói\n\t5\t0\t5\t10\tCần bổ sung\t›\n\tSKU091\tCát đậu nành\nTiêu chuẩn · Gói\n\t54\t0\t54\t10\tAn toàn\t›\n\tSKU101\tCát bentonite\nTiêu chuẩn · Gói\n\t58\t2\t56\t10\tAn toàn\t›\n\tSKU111\tSữa tắm dịu nhẹ\nTiêu chuẩn · Cái\n\t60\t0\t60\t10\tAn toàn\t›\n\tSKU121\tKhăn lau thú cưng\nTiêu chuẩn · Cái\n\t62\t0\t62\t10\tAn toàn\t›\n\tSKU131\tDây dắt\nTiêu chuẩn · Cái\n\t64\t0\t64\t10\tAn toàn\t›\n\tSKU141\tVòng cổ\nTiêu chuẩn · Cái\n\t66\t0\t66\t10\tAn toàn\t›\n\tSKU151\tBát ăn\nTiêu chuẩn · Cái\n\t68\t0\t68\t10\tAn toàn\t›\n\tSKU161\tĐệm ngủ\nTiêu chuẩn · Cái\n\t70\t0\t70\t10\tAn toàn\t›\n\tSKU171\tBóng cao su\nTiêu chuẩn · Cái\n\t72\t0\t72\t10\tAn toàn\t›\n\tSKU181\tCần câu mèo\nTiêu chuẩn · Cái\n\t74\t0\t74\t10\tAn toàn\t›\n\tSKU191\tĐồ chơi dây thừng\nTiêu chuẩn · Cái\n\t76\t0\t76\t10\tAn toàn\t›\n\tSKU201\tGấu bông\nTiêu chuẩn · Cái\n\t78\t0\t78\t10\tAn toàn\t›\n\tSKU211\tDung dịch vệ sinh tai\nTiêu chuẩn · Cái\n\t80\t0\t80\t10\tAn toàn\t›\n\tSKU221\tDầu gội grooming\nTiêu chuẩn · Cái\n\t82\t0\t82\t10\tAn toàn\t›\n\tSKU231\tKhăn dùng một lần\nTiêu chuẩn · Cái\n\t84\t0\t84\t10\tAn toàn\t›\n\tSKU241\tGăng tay chăm sóc\nTiêu chuẩn · Cái\n\t86\t0\t86\t10\tAn toàn\t›\n\tSKU251\tBông vệ sinh tai\n100 miếng · Gói\n\t88\t0\t88\t10\tAn toàn\t›\n\tSKU261\tLược gỡ rối grooming\nCán gỗ · Cái\n\t90\t0\t90\t10\tAn toàn\t›\n\tSKU271\tDung dịch khử khuẩn chuồng\n1 lít · Chai\n\t92\t0\t92\t10\tAn toàn\t›\n\tSKU281\tTúi nhặt chất thải\n20 túi · Cuộn\n\t94\t0\t94\t10\tAn toàn\t›\n\tSKU291\tTấm lót vệ sinh\n50 miếng · Gói\n\t96\t0\t96\t10\tAn toàn\t›\n\tSKU301\tKhăn microfiber grooming\n60 × 90 cm · Cái\n\t99\t0\t99\t10\tAn toàn\t›"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "route": "warehouse-inbound",
+      "title": "Phiếu nhập kho | PawNest",
+      "menus": [
+        "Tổng quan",
+        "Tồn kho",
+        "Phiếu nhập kho",
+        "Kiểm kê",
+        "Biến động kho"
+      ],
+      "active": 1,
+      "body": {
+        "w": 1920,
+        "h": 1080
+      },
+      "viewport": {
+        "w": 1920,
+        "h": 1080
+      },
+      "main": {
+        "h": 1016,
+        "scroll": 1016
+      },
+      "overflow": [],
+      "lists": [
+        {
+          "id": "",
+          "class": "wr-scroll",
+          "client": 821,
+          "scroll": 824
+        }
+      ],
+      "rows": 60,
+      "text": "Bộ lọc\n＋ Lập phiếu nhập\n\nChưa thể lập phiếu: dữ liệu chưa có nhà cung cấp được chỉ định cho từng sản phẩm.\n\nTất cả\nNháp\nĐã duyệt\nĐã hủy\nMã phiếu\tNhà cung cấp\tThời gian lập\tNgười lập\tMặt hàng\tTình trạng\t\nChi tiết\n\nVT04-N15\tVệ sinh An Tâm\t16/12/26\n09:00\n\tNV004\t2\tNháp\t›\nVT04-N14\tGroom Pro Việt Nam\t15/12/26\n09:00\n\tNV004\t2\tNháp\t›\nVT04-N13\tPhụ kiện Happy Paws\t14/12/26\n09:00\n\tNV004\t2\tNháp\t›\nVT04-N12\tRoyal Pet Distribution\t13/12/26\n09:00\n\tNV004\t2\tĐã Duyệt\t›\nVT04-N11\tPet Food Việt Nam\t12/12/26\n09:00\n\tNV004\t2\tĐã Duyệt\t›\nVT04-N10\tVệ sinh An Tâm\t11/12/26\n09:00\n\tNV004\t2\tĐã Duyệt\t›\nVT04-N09\tGroom Pro Việt Nam\t10/12/26\n09:00\n\tNV004\t2\tĐã Duyệt\t›\nVT04-N08\tPhụ kiện Happy Paws\t9/12/26\n09:00\n\tNV004\t2\tĐã Duyệt\t›\nVT04-N07\tRoyal Pet Distribution\t8/12/26\n09:00\n\tNV004\t2\tĐã Duyệt\t›\nVT04-N06\tPet Food Việt Nam\t7/12/26\n09:00\n\tNV004\t3\tĐã Duyệt\t›\nVT04-N05\tVệ sinh An Tâm\t6/12/26\n09:00\n\tNV004\t3\tĐã Duyệt\t›\nVT04-N04\tGroom Pro Việt Nam\t5/12/26\n09:00\n\tNV004\t3\tĐã Duyệt\t›\nVT04-N03\tPhụ kiện Happy Paws\t4/12/26\n09:00\n\tNV004\t3\tĐã Duyệt\t›\nVT04-N02\tRoyal Pet Distribution\t3/12/26\n09:00\n\tNV004\t3\tĐã Duyệt\t›\nVT04-N01\tPet Food Việt Nam\t2/12/26\n09:00\n\tNV004\t3\tĐã Duyệt\t›"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "route": "warehouse-stocktake",
+      "title": "Kiểm kê | PawNest",
+      "menus": [
+        "Tổng quan",
+        "Tồn kho",
+        "Phiếu nhập kho",
+        "Kiểm kê",
+        "Biến động kho"
+      ],
+      "active": 1,
+      "body": {
+        "w": 1920,
+        "h": 1080
+      },
+      "viewport": {
+        "w": 1920,
+        "h": 1080
+      },
+      "main": {
+        "h": 1016,
+        "scroll": 1016
+      },
+      "overflow": [],
+      "lists": [
+        {
+          "id": "",
+          "class": "wr-scroll",
+          "client": 863,
+          "scroll": 863
+        }
+      ],
+      "rows": 60,
+      "text": "Bộ lọc\n＋ Lập phiếu kiểm kê\nTất cả\nNháp\nĐã duyệt\nĐã hủy\nMã phiếu\tThời gian lập\tNgười lập\tMặt hàng\tChênh lệch\tTình trạng\t\nChi tiết\n\nKK3c7e3cbf9d4048f896\t23/12/2026\n02:15\n\tNV004\t1\t0\tNháp\t›\nKK47d9561a833a44a3bb\t23/12/2026\n02:13\n\tNV004\t1\t0\tNháp\t›\nKKca9afed701b9475582\t23/12/2026\n02:13\n\tNV004\t1\t0\tNháp\t›\nKKc5ea27c3808741b198\t23/12/2026\n02:12\n\tNV004\t1\t0\tNháp\t›\nVT04-KK3\t22/12/2026\n16:00\n\tNV004\t5\t0\tĐã Hủy\t›\nVT04-KK2\t22/12/2026\n16:00\n\tNV004\t5\t0\tNháp\t›\nVT04-KK1\t21/12/2026\n16:00\n\tNV004\t1\t1\tĐã Duyệt\t›"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "route": "warehouse-movements",
+      "title": "Biến động kho | PawNest",
+      "menus": [
+        "Tổng quan",
+        "Tồn kho",
+        "Phiếu nhập kho",
+        "Kiểm kê",
+        "Biến động kho"
+      ],
+      "active": 1,
+      "body": {
+        "w": 1920,
+        "h": 1080
+      },
+      "viewport": {
+        "w": 1920,
+        "h": 1080
+      },
+      "main": {
+        "h": 1016,
+        "scroll": 1016
+      },
+      "overflow": [],
+      "lists": [
+        {
+          "id": "",
+          "class": "wi-table-scroll",
+          "client": 889,
+          "scroll": 3141
+        }
+      ],
+      "rows": 50,
+      "text": "⌕\nTất cả thời gian ▾\nNghiệp vụ ▾\n\nThời gian ↓\tSản phẩm\tNghiệp vụ\tBiến động\tTồn thực tế sau\tChứng từ\t\nChi tiết\n\n16:00\n21/12/2026\n\tKhăn microfiber grooming\n60 × 90 cm · SKU301\n\tĐiều chỉnh kiểm kê\t+1 Cái\tChưa có dữ liệu\tVT04-KK1\t›\n14:00\n20/12/2026\n\tCát bentonite\nTiêu chuẩn · SKU101\n\tGiữ tồn\t+2 Gói\tChưa có dữ liệu\tVT04-X10\t›\n14:00\n19/12/2026\n\tBánh thưởng chó\nTiêu chuẩn · SKU081\n\tXuất đơn hàng\t−10 Gói\tChưa có dữ liệu\tVT04-X08\t›\n14:00\n19/12/2026\n\tBánh thưởng chó\nTiêu chuẩn · SKU081\n\tGiữ tồn\t+10 Gói\tChưa có dữ liệu\tVT04-X08\t›\n10:00\n19/12/2026\n\tCát đậu nành\nTiêu chuẩn · SKU091\n\tXuất đơn hàng\t−2 Gói\tChưa có dữ liệu\tVT04-X09\t›\n10:00\n19/12/2026\n\tCát đậu nành\nTiêu chuẩn · SKU091\n\tGiữ tồn\t+2 Gói\tChưa có dữ liệu\tVT04-X09\t›\n14:00\n18/12/2026\n\tSnack cá hồi\nTiêu chuẩn · SKU061\n\tXuất đơn hàng\t−10 Gói\tChưa có dữ liệu\tVT04-X06\t›\n14:00\n18/12/2026\n\tSnack cá hồi\nTiêu chuẩn · SKU061\n\tGiữ tồn\t+10 Gói\tChưa có dữ liệu\tVT04-X06\t›\n10:00\n18/12/2026\n\tPate mèo\nTiêu chuẩn · SKU071\n\tXuất đơn hàng\t−10 Gói\tChưa có dữ liệu\tVT04-X07\t›\n10:00\n18/12/2026\n\tPate mèo\nTiêu chuẩn · SKU071\n\tGiữ tồn\t+10 Gói\tChưa có dữ liệu\tVT04-X07\t›\n14:00\n17/12/2026\n\tHạt mèo Me-O\n800g · SKU041\n\tXuất đơn hàng\t−10 Gói\tChưa có dữ liệu\tVT04-X04\t›\n14:00\n17/12/2026\n\tHạt mèo Me-O\n800g · SKU041\n\tGiữ tồn\t+10 Gói\tChưa có dữ liệu\tVT04-X04\t›\n10:00\n17/12/2026\n\tSnack gà\nTiêu chuẩn · SKU051\n\tXuất đơn hàng\t−10 Gói\tChưa có dữ liệu\tVT04-X05\t›\n10:00\n17/12/2026\n\tSnack gà\nTiêu chuẩn · SKU051\n\tGiữ tồn\t+10 Gói\tChưa có dữ liệu\tVT04-X05\t›\n14:00\n16/12/2026\n\tRoyal Canin Indoor\n800g · SKU021\n\tXuất đơn hàng\t−20 Gói\tChưa có dữ liệu\tVT04-X02\t›\n14:00\n16/12/2026\n\tRoyal Canin Indoor\n800g · SKU021\n\tGiữ tồn\t+20 Gói\tChưa có dữ liệu\tVT04-X02\t›\n10:00\n16/12/2026\n\tHạt chó SmartHeart\n800g · SKU031\n\tXuất đơn hàng\t−20 Gói\tChưa có dữ liệu\tVT04-X03\t›\n10:00\n16/12/2026\n\tHạt chó SmartHeart\n800g · SKU031\n\tGiữ tồn\t+20 Gói\tChưa có dữ liệu\tVT04-X03\t›\n10:00\n15/12/2026\n\tRoyal Canin Mini Adult\n800g · SKU011\n\tXuất đơn hàng\t−20 Gói\tChưa có dữ liệu\tVT04-X01\t›\n10:00\n15/12/2026\n\tRoyal Canin Mini Adult\n800g · SKU011\n\tGiữ tồn\t+20 Gói\tChưa có dữ liệu\tVT04-X01\t›\n09:00\n13/12/2026\n\tGăng tay chăm sóc\nTiêu chuẩn · SKU241\n\tNhập kho\t+86 Cái\tChưa có dữ liệu\tVT04-N12\t›\n09:00\n13/12/2026\n\tKhăn lau thú cưng\nTiêu chuẩn · SKU121\n\tNhập kho\t+62 Cái\tChưa có dữ liệu\tVT04-N12\t›\n09:00\n12/12/2026\n\tKhăn dùng một lần\nTiêu chuẩn · SKU231\n\tNhập kho\t+84 Cái\tChưa có dữ liệu\tVT04-N11\t›\n09:00\n12/12/2026\n\tSữa tắm dịu nhẹ\nTiêu chuẩn · SKU111\n\tNhập kho\t+60 Cái\tChưa có dữ liệu\tVT04-N11\t›\n09:00\n11/12/2026\n\tDầu gội grooming\nTiêu chuẩn · SKU221\n\tNhập kho\t+82 Cái\tChưa có dữ liệu\tVT04-N10\t›\n09:00\n11/12/2026\n\tCát bentonite\nTiêu chuẩn · SKU101\n\tNhập kho\t+58 Gói\tChưa có dữ liệu\tVT04-N10\t›\n09:00\n10/12/2026\n\tDung dịch vệ sinh tai\nTiêu chuẩn · SKU211\n\tNhập kho\t+80 Cái\tChưa có dữ liệu\tVT04-N09\t›\n09:00\n10/12/2026\n\tCát đậu nành\nTiêu chuẩn · SKU091\n\tNhập kho\t+56 Gói\tChưa có dữ liệu\tVT04-N09\t›\n09:00\n09/12/2026\n\tGấu bông\nTiêu chuẩn · SKU201\n\tNhập kho\t+78 Cái\tChưa có dữ liệu\tVT04-N08\t›\n09:00\n09/12/2026\n\tBánh thưởng chó\nTiêu chuẩn · SKU081\n\tNhập kho\t+15 Gói\tChưa có dữ liệu\tVT04-N08\t›\n09:00\n08/12/2026\n\tĐồ chơi dây thừng\nTiêu chuẩn · SKU191\n\tNhập kho\t+76 Cái\tChưa có dữ liệu\tVT04-N07\t›\n09:00\n08/12/2026\n\tPate mèo\nTiêu chuẩn · SKU071\n\tNhập kho\t+14 Gói\tChưa có dữ liệu\tVT04-N07\t›\n09:00\n07/12/2026\n\tKhăn microfiber grooming\n60 × 90 cm · SKU301\n\tNhập kho\t+98 Cái\tChưa có dữ liệu\tVT04-N06\t›\n09:00\n07/12/2026\n\tCần câu mèo\nTiêu chuẩn · SKU181\n\tNhập kho\t+74 Cái\tChưa có dữ liệu\tVT04-N06\t›\n09:00\n07/12/2026\n\tSnack cá hồi\nTiêu chuẩn · SKU061\n\tNhập kho\t+13 Gói\tChưa có dữ liệu\tVT04-N06\t›\n09:00\n06/12/2026\n\tTấm lót vệ sinh\n50 miếng · SKU291\n\tNhập kho\t+96 Gói\tChưa có dữ liệu\tVT04-N05\t›\n09:00\n06/12/2026\n\tBóng cao su\nTiêu chuẩn · SKU171\n\tNhập kho\t+72 Cái\tChưa có dữ liệu\tVT04-N05\t›\n09:00\n06/12/2026\n\tSnack gà\nTiêu chuẩn · SKU051\n\tNhập kho\t+12 Gói\tChưa có dữ liệu\tVT04-N05\t›\n09:00\n05/12/2026\n\tTúi nhặt chất thải\n20 túi · SKU281\n\tNhập kho\t+94 Cuộn\tChưa có dữ liệu\tVT04-N04\t›\n09:00\n05/12/2026\n\tĐệm ngủ\nTiêu chuẩn · SKU161\n\tNhập kho\t+70 Cái\tChưa có dữ liệu\tVT04-N04\t›\n09:00\n05/12/2026\n\tHạt mèo Me-O\n800g · SKU041\n\tNhập kho\t+11 Gói\tChưa có dữ liệu\tVT04-N04\t›\n09:00\n04/12/2026\n\tDung dịch khử khuẩn chuồng\n1 lít · SKU271\n\tNhập kho\t+92 Chai\tChưa có dữ liệu\tVT04-N03\t›\n09:00\n04/12/2026\n\tBát ăn\nTiêu chuẩn · SKU151\n\tNhập kho\t+68 Cái\tChưa có dữ liệu\tVT04-N03\t›\n09:00\n04/12/2026\n\tHạt chó SmartHeart\n800g · SKU031\n\tNhập kho\t+20 Gói\tChưa có dữ liệu\tVT04-N03\t›\n09:00\n03/12/2026\n\tLược gỡ rối grooming\nCán gỗ · SKU261\n\tNhập kho\t+90 Cái\tChưa có dữ liệu\tVT04-N02\t›\n09:00\n03/12/2026\n\tVòng cổ\nTiêu chuẩn · SKU141\n\tNhập kho\t+66 Cái\tChưa có dữ liệu\tVT04-N02\t›\n09:00\n03/12/2026\n\tRoyal Canin Indoor\n800g · SKU021\n\tNhập kho\t+20 Gói\tChưa có dữ liệu\tVT04-N02\t›\n09:00\n02/12/2026\n\tBông vệ sinh tai\n100 miếng · SKU251\n\tNhập kho\t+88 Gói\tChưa có dữ liệu\tVT04-N01\t›\n09:00\n02/12/2026\n\tDây dắt\nTiêu chuẩn · SKU131\n\tNhập kho\t+64 Cái\tChưa có dữ liệu\tVT04-N01\t›\n09:00\n02/12/2026\n\tRoyal Canin Mini Adult\n800g · SKU011\n\tNhập kho\t+20 Gói\tChưa có dữ liệu\tVT04-N01\t›"
+    }
+  ],
+  "errors": []
+}

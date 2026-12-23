@@ -1,0 +1,432 @@
+﻿{
+    "database": "pawnest_fullstack_demo_20261223_v2",
+    "schema": {
+        "CT_Dat_DV": [
+            {
+                "Field": "Ma_CT_DV",
+                "Type": "varchar(20)",
+                "Null": "NO",
+                "Key": "PRI",
+                "Default": null,
+                "Extra": ""
+            },
+            {
+                "Field": "Ma_DL",
+                "Type": "varchar(20)",
+                "Null": "NO",
+                "Key": "MUL",
+                "Default": null,
+                "Extra": ""
+            },
+            {
+                "Field": "Ma_DV",
+                "Type": "varchar(20)",
+                "Null": "NO",
+                "Key": "MUL",
+                "Default": null,
+                "Extra": ""
+            },
+            {
+                "Field": "Ma_TC",
+                "Type": "varchar(20)",
+                "Null": "NO",
+                "Key": "MUL",
+                "Default": null,
+                "Extra": ""
+            },
+            {
+                "Field": "Bat_Dau_Du_Kien",
+                "Type": "datetime",
+                "Null": "NO",
+                "Key": "",
+                "Default": null,
+                "Extra": ""
+            },
+            {
+                "Field": "Ket_Thuc_Du_Kien",
+                "Type": "datetime",
+                "Null": "NO",
+                "Key": "",
+                "Default": null,
+                "Extra": ""
+            },
+            {
+                "Field": "Don_Gia_Khi_Dat",
+                "Type": "decimal(15,2)",
+                "Null": "NO",
+                "Key": "",
+                "Default": null,
+                "Extra": ""
+            },
+            {
+                "Field": "Trang_Thai",
+                "Type": "enum('Chờ Xác Nhận','Đã Giữ Chỗ','Đang Thực Hiện','Hoàn Thành','Đã Hủy')",
+                "Null": "NO",
+                "Key": "",
+                "Default": "Chờ Xác Nhận",
+                "Extra": ""
+            },
+            {
+                "Field": "Ghi_Chu",
+                "Type": "text",
+                "Null": "YES",
+                "Key": "",
+                "Default": null,
+                "Extra": ""
+            },
+            {
+                "Field": "Ngay_Tao",
+                "Type": "datetime",
+                "Null": "NO",
+                "Key": "",
+                "Default": "CURRENT_TIMESTAMP",
+                "Extra": "DEFAULT_GENERATED"
+            },
+            {
+                "Field": "Ngay_Cap_Nhat",
+                "Type": "datetime",
+                "Null": "NO",
+                "Key": "",
+                "Default": "CURRENT_TIMESTAMP",
+                "Extra": "DEFAULT_GENERATED on update CURRENT_TIMESTAMP"
+            }
+        ],
+        "PC_DV": [
+            {
+                "Field": "Ma_PC_DV",
+                "Type": "varchar(20)",
+                "Null": "NO",
+                "Key": "PRI",
+                "Default": null,
+                "Extra": ""
+            },
+            {
+                "Field": "Ma_CT_DV",
+                "Type": "varchar(20)",
+                "Null": "NO",
+                "Key": "UNI",
+                "Default": null,
+                "Extra": ""
+            },
+            {
+                "Field": "Ma_NV_Giao",
+                "Type": "varchar(20)",
+                "Null": "NO",
+                "Key": "MUL",
+                "Default": null,
+                "Extra": ""
+            },
+            {
+                "Field": "Ma_NV_Thuc_Hien",
+                "Type": "varchar(20)",
+                "Null": "NO",
+                "Key": "MUL",
+                "Default": null,
+                "Extra": ""
+            },
+            {
+                "Field": "Thoi_Diem_Giao",
+                "Type": "datetime",
+                "Null": "NO",
+                "Key": "",
+                "Default": "CURRENT_TIMESTAMP",
+                "Extra": "DEFAULT_GENERATED"
+            },
+            {
+                "Field": "Bat_Dau_Thuc_Te",
+                "Type": "datetime",
+                "Null": "YES",
+                "Key": "",
+                "Default": null,
+                "Extra": ""
+            },
+            {
+                "Field": "Ket_Thuc_Thuc_Te",
+                "Type": "datetime",
+                "Null": "YES",
+                "Key": "",
+                "Default": null,
+                "Extra": ""
+            },
+            {
+                "Field": "Trang_Thai",
+                "Type": "enum('Đã Phân Công','Đang Thực Hiện','Hoàn Thành','Đã Hủy')",
+                "Null": "NO",
+                "Key": "",
+                "Default": "Đã Phân Công",
+                "Extra": ""
+            },
+            {
+                "Field": "Ghi_Chu",
+                "Type": "text",
+                "Null": "YES",
+                "Key": "",
+                "Default": null,
+                "Extra": ""
+            }
+        ],
+        "CT_Dat_Phong": [
+            {
+                "Field": "Ma_CT_DP",
+                "Type": "varchar(20)",
+                "Null": "NO",
+                "Key": "PRI",
+                "Default": null,
+                "Extra": ""
+            },
+            {
+                "Field": "Ma_DL",
+                "Type": "varchar(20)",
+                "Null": "NO",
+                "Key": "MUL",
+                "Default": null,
+                "Extra": ""
+            },
+            {
+                "Field": "Ma_Phong",
+                "Type": "varchar(20)",
+                "Null": "NO",
+                "Key": "MUL",
+                "Default": null,
+                "Extra": ""
+            },
+            {
+                "Field": "Nhan_Phong_Du_Kien",
+                "Type": "datetime",
+                "Null": "NO",
+                "Key": "",
+                "Default": null,
+                "Extra": ""
+            },
+            {
+                "Field": "Tra_Phong_Du_Kien",
+                "Type": "datetime",
+                "Null": "NO",
+                "Key": "",
+                "Default": null,
+                "Extra": ""
+            },
+            {
+                "Field": "Nhan_Phong_Thuc_Te",
+                "Type": "datetime",
+                "Null": "YES",
+                "Key": "",
+                "Default": null,
+                "Extra": ""
+            },
+            {
+                "Field": "Tra_Phong_Thuc_Te",
+                "Type": "datetime",
+                "Null": "YES",
+                "Key": "",
+                "Default": null,
+                "Extra": ""
+            },
+            {
+                "Field": "Don_Gia_Khi_Dat",
+                "Type": "decimal(15,2)",
+                "Null": "NO",
+                "Key": "",
+                "Default": null,
+                "Extra": ""
+            },
+            {
+                "Field": "Ma_BG",
+                "Type": "varchar(20)",
+                "Null": "YES",
+                "Key": "MUL",
+                "Default": null,
+                "Extra": ""
+            },
+            {
+                "Field": "So_Gio_Goi_Khi_Dat",
+                "Type": "int unsigned",
+                "Null": "NO",
+                "Key": "",
+                "Default": null,
+                "Extra": ""
+            },
+            {
+                "Field": "So_Phut_Ngoai_Goi",
+                "Type": "int unsigned",
+                "Null": "NO",
+                "Key": "",
+                "Default": "0",
+                "Extra": ""
+            },
+            {
+                "Field": "Gia_Gio_Khi_Dat",
+                "Type": "decimal(15,2)",
+                "Null": "NO",
+                "Key": "",
+                "Default": null,
+                "Extra": ""
+            },
+            {
+                "Field": "So_Luong_Tinh_Gia",
+                "Type": "int unsigned",
+                "Null": "NO",
+                "Key": "",
+                "Default": null,
+                "Extra": ""
+            },
+            {
+                "Field": "Tien_Ngoai_Goi",
+                "Type": "decimal(15,2)",
+                "Null": "YES",
+                "Key": "",
+                "Default": null,
+                "Extra": "STORED GENERATED"
+            },
+            {
+                "Field": "Thanh_Tien",
+                "Type": "decimal(15,2)",
+                "Null": "YES",
+                "Key": "",
+                "Default": null,
+                "Extra": "STORED GENERATED"
+            },
+            {
+                "Field": "Trang_Thai",
+                "Type": "enum('Chờ Xác Nhận','Đã Giữ Chỗ','Đang Lưu Trú','Hoàn Thành','Đã Hủy')",
+                "Null": "NO",
+                "Key": "",
+                "Default": "Chờ Xác Nhận",
+                "Extra": ""
+            },
+            {
+                "Field": "Ngay_Tao",
+                "Type": "datetime",
+                "Null": "NO",
+                "Key": "",
+                "Default": "CURRENT_TIMESTAMP",
+                "Extra": "DEFAULT_GENERATED"
+            },
+            {
+                "Field": "Ngay_Cap_Nhat",
+                "Type": "datetime",
+                "Null": "NO",
+                "Key": "",
+                "Default": "CURRENT_TIMESTAMP",
+                "Extra": "DEFAULT_GENERATED on update CURRENT_TIMESTAMP"
+            }
+        ],
+        "PC_Luu_Tru": [
+            {
+                "Field": "Ma_CT_DP",
+                "Type": "varchar(20)",
+                "Null": "NO",
+                "Key": "PRI",
+                "Default": null,
+                "Extra": ""
+            },
+            {
+                "Field": "Ma_NV_Giao",
+                "Type": "varchar(20)",
+                "Null": "NO",
+                "Key": "MUL",
+                "Default": null,
+                "Extra": ""
+            },
+            {
+                "Field": "Ma_NV_Thuc_Hien",
+                "Type": "varchar(20)",
+                "Null": "NO",
+                "Key": "MUL",
+                "Default": null,
+                "Extra": ""
+            },
+            {
+                "Field": "Thoi_Diem_Giao",
+                "Type": "datetime",
+                "Null": "NO",
+                "Key": "",
+                "Default": "CURRENT_TIMESTAMP",
+                "Extra": "DEFAULT_GENERATED"
+            }
+        ],
+        "Nhat_Ky_Luu_Tru": [
+            {
+                "Field": "Ma_NK",
+                "Type": "bigint unsigned",
+                "Null": "NO",
+                "Key": "PRI",
+                "Default": null,
+                "Extra": "auto_increment"
+            },
+            {
+                "Field": "Ma_CT_DP",
+                "Type": "varchar(20)",
+                "Null": "NO",
+                "Key": "MUL",
+                "Default": null,
+                "Extra": ""
+            },
+            {
+                "Field": "Ma_TC",
+                "Type": "varchar(20)",
+                "Null": "NO",
+                "Key": "",
+                "Default": null,
+                "Extra": ""
+            },
+            {
+                "Field": "Ma_NV",
+                "Type": "varchar(20)",
+                "Null": "NO",
+                "Key": "MUL",
+                "Default": null,
+                "Extra": ""
+            },
+            {
+                "Field": "Noi_Dung",
+                "Type": "text",
+                "Null": "NO",
+                "Key": "",
+                "Default": null,
+                "Extra": ""
+            },
+            {
+                "Field": "Duong_Dan_Anh",
+                "Type": "varchar(500)",
+                "Null": "YES",
+                "Key": "",
+                "Default": null,
+                "Extra": ""
+            },
+            {
+                "Field": "Thoi_Diem",
+                "Type": "datetime",
+                "Null": "NO",
+                "Key": "",
+                "Default": "CURRENT_TIMESTAMP",
+                "Extra": "DEFAULT_GENERATED"
+            },
+            {
+                "Field": "Loai_Hoat_Dong",
+                "Type": "enum('Ăn Uống','Vệ Sinh','Vận Động','Nghỉ Ngơi','Sức Khỏe','Khác')",
+                "Null": "NO",
+                "Key": "",
+                "Default": "Khác",
+                "Extra": ""
+            }
+        ]
+    },
+    "care_tables": [],
+    "counts": {
+        "services": 15,
+        "assigned_services": 15,
+        "assigned_rooms": 10,
+        "logs": 81
+    },
+    "service_statuses": [
+        {
+            "Trang_Thai": "Hoàn Thành",
+            "total": 3
+        },
+        {
+            "Trang_Thai": "Đã Giữ Chỗ",
+            "total": 12
+        }
+    ]
+}

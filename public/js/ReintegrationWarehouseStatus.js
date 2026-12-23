@@ -2,6 +2,10 @@
 'use strict';
 window.WarehouseStatus = (() => {
     const WARNING_PERCENT = 40;
+    const text = value => String(value ?? '').replace(/\bgrooming\b/gi, 'chăm sóc lông').replace(/microfiber/gi, 'sợi nhỏ');
+    // Presentation only: omit fixture clauses without changing the source record.
+    const note = value => String(value ?? '').split(/\s*[;·\n]\s*/).filter(part => !/\b(?:demo|sample|mock|test)\b/i.test(part)).join('; ').replace(/\bgrooming\b/gi, 'chăm sóc lông').trim();
+    const label = value => ({'Đã Duyệt':'Đã duyệt','Đã Hủy':'Đã hủy','Chờ Duyệt':'Chờ duyệt'})[value] || value;
     const meta = Object.freeze({SAFE:{label:'An toàn',color:'#22C55E'},WATCH:{label:'Cần theo dõi',color:'#EAB308'},NEED_REPLENISHMENT:{label:'Cần bổ sung',color:'#EF4444'}});
     // Database quantities are DECIMAL(16,3). Integer arithmetic preserves exact boundaries.
     function quantity(value) {
@@ -12,6 +16,9 @@ window.WarehouseStatus = (() => {
     function classify(item) {
         const [actual,reserved,available,minimum]=[item.actual,item.reserved,item.available,item.minimum].map(quantity);
         if([actual,reserved,available,minimum].includes(null) || reserved>actual || available!==actual-reserved || !item.unit) return null;
+        // Live VT04 uses the server warning flag. The legacy 40% band is fixture-only;
+        // the current API has no authoritative WATCH group.
+        if (item.warning !== undefined) return Number(item.warning) ? 'NEED_REPLENISHMENT' : 'SAFE';
         return available<=minimum ? 'NEED_REPLENISHMENT' : available*100n<=minimum*BigInt(100+WARNING_PERCENT) ? 'WATCH' : 'SAFE';
     }
     const normalize=value=>String(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase().trim().replace(/\s+/g,' ');
@@ -23,5 +30,5 @@ window.WarehouseStatus = (() => {
         for(const item of unique.values()){const key=duplicates.has(item.sku)?null:classify(item);if(key)counts[key]++;else invalid++;}
         return {total:unique.size,counts,invalid};
     }
-    return Object.freeze({WARNING_PERCENT,meta,quantity,classify,normalize,compare,summarize});
+    return Object.freeze({WARNING_PERCENT,meta,quantity,classify,normalize,compare,summarize,note,label,text});
 })();

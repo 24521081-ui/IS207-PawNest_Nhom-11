@@ -135,7 +135,7 @@ final class DieuPhoiKho
         $thamSo = [];
         if ($phanHe === 'ton-kho') {
             $sql = 'SELECT t.Ma_Kho, k.Ma_CN, cn.Ten_CN, t.Ma_SKU, s.Ma_SP, p.Ten_SP, s.Ten_Phan_Loai,
-                p.Ma_DM_SP, p.Trang_Thai AS Trang_Thai_SP, s.Trang_Thai AS Trang_Thai_SKU,
+                p.Ma_DM_SP, p.Don_Vi_Tinh, p.Trang_Thai AS Trang_Thai_SP, s.Trang_Thai AS Trang_Thai_SKU,
                 t.SL_Ton_Thuc_Te, t.SL_Giu_Cho, t.SL_Kha_Dung, t.Dinh_Muc_Ton_Toi_Thieu,
                 (t.SL_Kha_Dung<=t.Dinh_Muc_Ton_Toi_Thieu) AS Canh_Bao, s.Gia_Ban
                 FROM Ton_Kho t JOIN Kho k ON k.Ma_Kho=t.Ma_Kho JOIN Chi_Nhanh cn ON cn.Ma_CN=k.Ma_CN
@@ -171,7 +171,7 @@ final class DieuPhoiKho
             $sapXep = 'd.Ngay_Tao DESC,d.Ma_DH';
         } elseif ($phanHe === 'bien-dong') {
             $sql = 'SELECT b.Ma_BD_TK, b.Ma_Kho, k.Ma_CN, b.Ma_SKU, b.Loai_Bien_Dong, b.Ma_NV_Ghi_Nhan,
-                b.SL_Bien_Dong_Thuc_Te, b.SL_Bien_Dong_Giu_Cho, b.Thoi_Diem_Phat_Sinh, b.Ma_Chung_Tu_Tham_Chieu
+                b.SL_Bien_Dong_Thuc_Te, b.SL_Bien_Dong_Giu_Cho, b.Thoi_Diem_Phat_Sinh, b.Ma_Chung_Tu_Tham_Chieu, b.Ly_Do
                 FROM Bien_Dong_TK b JOIN Kho k ON k.Ma_Kho=b.Ma_Kho WHERE 1=1';
             foreach (['ma_sku' => 'b.Ma_SKU','chung_tu' => 'b.Ma_Chung_Tu_Tham_Chieu','loai' => 'b.Loai_Bien_Dong'] as $truong => $cot) {
                 if (($loc[$truong] ?? '') !== '') { $sql .= " AND $cot=?"; $thamSo[] = $this->chuoi($loc[$truong], 40); }

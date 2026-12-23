@@ -17,6 +17,13 @@ VT02 tra cứu dữ liệu khách cấp chi nhánh. Các action khách hàng `th
 Mã mới do bộ đếm cấp có ít nhất bốn chữ số, ví dụ `KH0001`, `TC0001`, `DL0001`, `DH0001`, `HD0001` và `TT0001`. Sau `9999`, mã tiếp theo dùng năm chữ số. API tiếp tục đọc các mã đã tồn tại. Cần nạp [migration bộ đếm](../database/migrations/20261223_BO_DEM_DINH_DANH.sql) trước khi bật luồng ghi của bản này.
 
 Chuyển khoản tại quầy do lễ tân xác nhận đã nhận tiền. Một transaction ghi đơn, xuất kho, hóa đơn sản phẩm và các bản ghi thanh toán tương ứng với đơn hoặc lịch. Giảm giá sản phẩm dùng quy tắc voucher POS. Giảm giá dịch vụ lấy từ hóa đơn đã phát hành. Thanh toán không chuyển trạng thái bàn giao. Lỗi 400 cho dữ liệu sai, 401 cho thiếu phiên, 403 cho sai vai trò hoặc CSRF, 404 cho mã ngoài phạm vi hoặc lịch không còn đủ điều kiện, 409 cho tồn, voucher, báo giá hoặc giao dịch xung đột. [Bằng chứng và đối chiếu VT02](../handover/vt02-final/README.md)
+## Nhiệm vụ chăm sóc lưu trú VT03 — 23/12/2026
+
+`GET /api/dich-vu-dat-lich.php?action=chi-tiet&id=...` bổ sung `Ho_Tro_Nhiem_Vu_Luu_Tru` và `Nhiem_Vu_Luu_Tru` riêng cho VT03. Hai POST mới `bat-dau-nhiem-vu-luu-tru` và `xac-nhan-nhiem-vu-luu-tru` nhận `{ma_dl, ma_nvlt}`, dùng Session/CSRF và phân công phòng/chi nhánh hiện có. Hoàn thành liên kết duy nhất với nhật ký, không đếm nhật ký thành nhiệm vụ. [Schema, DTO, trạng thái và hướng dẫn chạy](integration/vt03-care-tasks.md).
+
+## Bổ sung đơn vị tính cho màn kho — 22/12/2026
+
+`GET /api/kho.php?phan_he=ton-kho&action=danh-sach` bổ sung trường `Don_Vi_Tinh` (chuỗi từ `San_Pham`) trong mỗi `items[]`. Giữ nguyên các trường, phân trang, Session, quyền và scope chi nhánh hiện có. VT04 dùng trường này để hiển thị tồn, dòng nhập và kiểm kê theo đúng đơn vị; không suy đơn vị từ tên SKU. [Bàn giao demo VT04](../handover/VT04-FULLSTACK-DEMO.md).
 
 ## Hợp đồng hiện hành POS, nhận trả, hoàn demo và báo cáo
 

@@ -1,0 +1,11 @@
+{
+  "base": "http://localhost:8028",
+  "expected": {
+    "FS-R01:TC01": "3/3",
+    "FS-R02:TC02": "1/3",
+    "FS-R03:TC03": "2/3",
+    "FS-R04:TC04": "3/3"
+  },
+  "afterServerRestart": true,
+  "errors": []
+}

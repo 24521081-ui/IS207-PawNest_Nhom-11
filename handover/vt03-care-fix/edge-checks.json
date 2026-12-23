@@ -1,0 +1,48 @@
+{
+  "data": "browser-only fixture; not real E2E or seed",
+  "results": [
+    {
+      "case": "Specific assigned tasks only; canceled excluded; order, marker ratio, line endpoint, task styling",
+      "pass": true,
+      "marker": {
+        "ratio": 0.722221198156682,
+        "hidden": false,
+        "right": 366,
+        "axis": 366,
+        "task": 386,
+        "line": "rgb(160, 91, 96)",
+        "border": "dashed",
+        "done": "rgb(246, 247, 248)"
+      }
+    },
+    {
+      "case": "Repeated clicks/submits cause one request; grooming follows server state; logs do not create task progress",
+      "pass": true
+    },
+    {
+      "case": "409 preserves draft; uncertain network outcome blocks resubmission until result is checked",
+      "pass": true
+    },
+    {
+      "case": "Marker remains visible in the gap between jobs",
+      "pass": true,
+      "gap": {
+        "hidden": false,
+        "top": 457,
+        "previous": 454,
+        "next": 463
+      }
+    },
+    {
+      "case": "Read failure and retry to empty dataset do not retain old tasks or marker",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "writes": [
+    "hoan-thanh-grooming",
+    "ghi-nhat-ky",
+    "ghi-nhat-ky",
+    "ghi-nhat-ky"
+  ]
+}
