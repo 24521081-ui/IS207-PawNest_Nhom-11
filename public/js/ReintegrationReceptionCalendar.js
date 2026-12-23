@@ -295,18 +295,22 @@ window.ReceptionCalendar = (() => {
         function table(list) {
             return `<table class="calendar-list"><thead><tr><th>Thời gian</th><th>Khách hàng</th><th>Loại lịch</th><th>Trạng thái</th></tr></thead><tbody>${list.map(e=>`<tr data-calendar-row data-event-id="${escape(e.id)}" class="${unread(e.booking)?'is-unread':''}"><td><time datetime="${escape(e.at)}">${time(e.at)}${day(e.at)!==date?`<small>${label(day(e.at))}</small>`:''}</time></td><td><button type="button" data-booking="${escape(e.booking.id)}" data-event-type="${e.type}">${escape(e.booking.customer?.name || 'Chưa có tên khách')}</button><small>${escape(e.booking.kind)} · ${e.booking.pets?.length>1?e.booking.pets.length+' thú cưng':escape((e.booking.pets || []).map(p=>p.name).join(', '))}</small></td><td class="calendar-${e.type}">${icon(e.type==='receive'?'in':'out')}${e.type==='receive'?'Tiếp nhận':'Bàn giao'}</td><td>${statusMarkup(e.booking,e.type)}${warning(e.booking,e.type)?`<small class="calendar-warning">${icon('warning')}${escape(warning(e.booking,e.type))}</small>`:''}</td></tr>`).join('')}</tbody></table>`;
         }
-        function customer(booking) {
-            return `<h3>${escape(booking.customer?.name || 'Chưa có tên khách')}</h3><p>${escape(booking.customer?.phone || '')}</p>
-                <p class="calendar-kind">${escape(booking.kind)} · ${escape((booking.pets || []).map(p=>p.name).join(', '))}</p>`;
+        function customer(booking, showPetSummary = true) {
+            const summary = showPetSummary ? [booking.kind,(booking.pets || []).map(p=>p.name).join(', ')] : [booking.id];
+            return `<h3>${escape(booking.customer?.name || 'Chưa có tên khách')}</h3>${booking.customer?.phone ? `<p>${escape(booking.customer.phone)}</p>` : ''}
+                <p class="calendar-kind">${summary.filter(Boolean).map(escape).join(' · ')}</p>`;
         }
         function liveButton(action, label, disabled = false) {
             return `<button type="button" class="calendar-primary" data-live-action="${action}" ${disabled || busyAction || sourceState !== 'ready' ? 'disabled' : ''}>${label}</button>`;
         }
         function petMarkup(booking) {
-            const list=(booking.pets||[]).map(pet=>`<li>
-                <div class="calendar-pet-heading"><span>${escape(pet.name)}</span></div>
-                <span>${escape(pet.service)}</span></li>`).join('');
-            return `<h4 class="calendar-pet-heading">Thú cưng & dịch vụ</h4><ul class="calendar-pets">${list}</ul>`;
+            const list=(booking.pets||[]).map(pet=>{
+                const services = [...new Set((pet.service || '').split(' · ').filter(Boolean))].map(escape).join(' · ');
+                const assignment = [pet.time,pet.employeeName].filter(Boolean).map(escape).join(' · ');
+                return `<li><div class="calendar-pet-heading"><span>${escape(pet.name)}</span></div>
+                    ${services ? `<span>${services}</span>` : ''}${assignment ? `<small>${assignment}</small>` : ''}</li>`;
+            }).join('');
+            return list ? `<h4 class="calendar-pet-heading">Thú cưng & dịch vụ</h4><ul class="calendar-pets">${list}</ul>` : '';
         }
         function panel(entering) {
             const group=selectedGroup ? groups().find(g=>g.key===selectedGroup) : null, booking=detailBooking();
@@ -318,13 +322,17 @@ window.ReceptionCalendar = (() => {
             } else if(booking && editing) {
                 ({content,footer}=editor(booking));
             } else if(booking) {
-                const dateTime = stamp => stamp ? `<strong>${time(stamp)}</strong><small>${label(day(stamp))}</small>` : '<strong>—</strong>';
+                const statusTime = (type, heading, planned, actual, showDate = true) => planned || actual ? `<div><small>${heading}</small>
+                    ${planned ? `<strong>${time(planned)}</strong>${showDate ? `<small>${label(day(planned))}</small>` : ''}` : ''}${statusMarkup(booking,type)}
+                    ${actual ? `<small>Thực tế · ${time(actual)}${planned && day(actual) === day(planned) ? '' : ` · ${label(day(actual))}`}</small>` : ''}</div>` : '';
+                const times = statusTime('receive','Tiếp nhận dự kiến',booking.receiveAt,booking.receivedAt)
+                    + statusTime('handover','Bàn giao dự kiến',booking.handoverAt,booking.handedOverAt,
+                        !booking.receiveAt || !booking.handoverAt || day(booking.receiveAt)!==day(booking.handoverAt));
                 const alert=warning(booking,'receive') || warning(booking,'handover');
                 content=`${selectedGroup?`<button type="button" class="calendar-back" data-back>${icon('left')} Quay lại</button>`:''}
-                    ${customer(booking)}
+                    ${customer(booking,false)}
                     ${panelNotice?`<p class="calendar-panel-notice" role="status">${escape(panelNotice)}</p>`:''}
-                    <div class="calendar-booking-times"><div><small>Tiếp nhận dự kiến</small>${dateTime(booking.receiveAt)}${statusMarkup(booking,'receive')}${booking.receivedAt?`<small>Thực tế · ${time(booking.receivedAt)} · ${label(day(booking.receivedAt))}</small>`:''}</div>
-                        <div><small>Bàn giao dự kiến</small>${dateTime(booking.handoverAt)}${statusMarkup(booking,'handover')}${booking.handedOverAt?`<small>Thực tế · ${time(booking.handedOverAt)} · ${label(day(booking.handedOverAt))}</small>`:''}</div></div>
+                    ${times ? `<div class="calendar-booking-times">${times}</div>` : ''}
                     ${alert?`<p class="calendar-warning">${icon('warning')}${escape(alert)}</p>`:''}
                     ${petMarkup(booking)}
                     ${booking.deposit!=null?`<p class="calendar-finance">Đã đặt cọc <span>${money(booking.deposit)}</span></p>`:''}
@@ -527,6 +535,7 @@ window.ReceptionCalendar = (() => {
                 render({focus:'#calendar-panel-title'});return;
             }
             if(button.dataset.booking) {
+                if (selectedBooking === button.dataset.booking) return close();
                 const fromSearch=!!button.closest('.calendar-search-results');
                 if (fromSearch) {selectedGroup=null;searchOpen=false;}
                 if(!selectedGroup) returnKey={type:fromSearch?'search':'booking',id:button.dataset.booking,eventType:button.dataset.eventType};

@@ -28,7 +28,7 @@ function docNhiemVuLuuTru(PDO $pdo, array $actor, string $maDL): array
 }
 
 /** Called only inside ghiVongDoiDichVu's existing locked booking transaction. */
-function thucHienNhiemVuLuuTru(PDO $pdo, array $actor, array $header, string $action, string $maNVLT, string $now): void
+function thucHienNhiemVuLuuTru(PDO $pdo, array $actor, array $header, string $action, string $maNVLT, string $now, string $ghiChu = ''): void
 {
     if (!hoTroNhiemVuLuuTru($pdo)) throw new LoiXacThuc('Database chưa hỗ trợ nhiệm vụ chăm sóc lưu trú.',409);
     $v = truyVanDichVu($pdo,"SELECT v.*,dp.Trang_Thai Trang_Thai_Phong,dp.Nhan_Phong_Thuc_Te,dp.Tra_Phong_Thuc_Te,
@@ -58,8 +58,10 @@ function thucHienNhiemVuLuuTru(PDO $pdo, array $actor, array $header, string $ac
         truyVanDichVu($pdo,"UPDATE Nhiem_Vu_Luu_Tru SET Trang_Thai='Đang Thực Hiện',Bat_Dau_Thuc_Te=?,Ma_NV_Bat_Dau=? WHERE Ma_NVLT=?",[$now,$actor['Ma_NV'],$maNVLT]);
         return;
     }
+    $noiDung = 'Hoàn thành: '.$v['Ten_Cong_Viec'];
+    if ($ghiChu !== '') $noiDung .= "\n".$ghiChu;
     truyVanDichVu($pdo,'INSERT INTO Nhat_Ky_Luu_Tru(Ma_CT_DP,Ma_TC,Ma_NV,Noi_Dung,Loai_Hoat_Dong,Thoi_Diem) VALUES(?,?,?,?,?,?)',
-        [$v['Ma_CT_DP'],$v['Ma_TC'],$actor['Ma_NV'],'Hoàn thành: '.$v['Ten_Cong_Viec'],$v['Loai_Hoat_Dong'],$now]);
+        [$v['Ma_CT_DP'],$v['Ma_TC'],$actor['Ma_NV'],$noiDung,$v['Loai_Hoat_Dong'],$now]);
     $maNK = $pdo->lastInsertId();
     truyVanDichVu($pdo,"UPDATE Nhiem_Vu_Luu_Tru SET Trang_Thai='Hoàn Thành',Ket_Thuc_Thuc_Te=?,Ma_NV_Xac_Nhan=?,Ma_NK=? WHERE Ma_NVLT=?",[$now,$actor['Ma_NV'],$maNK,$maNVLT]);
 }

@@ -86,6 +86,7 @@
         const checkout = async (action, body) =>
             (await P.api('api/kho.php?phan_he=thanh-toan-le-tan&action=' + action,
                 body === undefined ? {} : {method:'POST',body})).data;
+        const paymentError = (error, fallback) => error.status >= 400 && error.status < 500 ? error.message : fallback;
         const branchCode = options.branchCode || '';
         try {
             if (options.snapshot) {
@@ -216,7 +217,7 @@
             } catch (error) {
                 if (current !== quoteRevision) return;
                 activeVoucher = '';
-                voucherError = error.message;
+                voucherError = paymentError(error,'Không thể kiểm tra mã giảm giá. Vui lòng thử lại.');
             } finally {
                 if (current === quoteRevision) {quoting=false;renderBill();}
             }
@@ -249,7 +250,7 @@
                     changeTab('appointments');
                 }
                 catalogLoaded = true;
-            } catch (error) {sourceError=error.message;}
+            } catch (error) {sourceError=paymentError(error,'Không thể tải dữ liệu thanh toán. Vui lòng thử lại.');}
             finally {loading=false;renderCatalog();renderBill();}
         }
         let catalogLoaded = false;
@@ -341,8 +342,9 @@
             const qrReady = validReceiptQr(data.qr);
             showDialog(justPaid ? 'Thanh toán thành công' : 'Phiếu thanh toán',`<article class="pay-receipt pay-receipt-final">
                 <header>${receiptLogo}<p class="pay-receipt-branch">${escape(data.ten_chi_nhanh)}</p>
-                    <h3>PHIẾU THANH TOÁN</h3><p>${escape(stamp)}</p>${data.demo ? '<p>Giao dịch demo</p>' : ''}</header>
+                    <h3>PHIẾU THANH TOÁN</h3></header>
                 <section><dl class="pay-receipt-meta">${receiptField('Khách hàng',booking?.customer || 'Khách vãng lai')}
+                    ${receiptField('Ngày giờ',stamp)}${receiptField('Thu ngân',data.ten_thu_ngan)}
                     ${receiptField('Mã giao dịch',data.ma_thanh_toan,true)}
                     ${receiptField('Mã lịch hẹn',booking?.id,true)}${receiptField('Mã đơn hàng',data.ma_don,true)}
                     ${invoices}</dl></section>
@@ -352,7 +354,7 @@
                     ${receiptLine('Tổng cộng',data.tong_cong)}
                     ${cents(data.giam_gia) ? receiptLine('Giảm giá',data.giam_gia,'',true) : ''}
                     ${cents(data.da_thanh_toan_truoc) ? receiptLine(booking?.prepaidLabel || 'Đã thanh toán trước',data.da_thanh_toan_truoc,'',true) : ''}
-                    <div class="pay-receipt-paid">${receiptLine('Đã thu',data.can_thu)}</div>
+                    <div class="pay-receipt-paid">${receiptLine('Tổng thanh toán',data.can_thu)}</div>
                     <dl class="pay-receipt-meta">${receiptField('Phương thức',data.phuong_thuc)}</dl>
                     ${data.tien_khach_dua !== null ? receiptLine('Tiền khách đưa',data.tien_khach_dua)
                         + receiptLine('Tiền thừa',data.tien_thua) : ''}
@@ -378,7 +380,8 @@
                     target.querySelector('[data-pay="print"]').disabled = false;
                 }).catch(error => {
                     if (dialog === target) {
-                        target.querySelector('.pay-receipt .pay-error').textContent = error.message;
+                        target.querySelector('.pay-receipt .pay-error').textContent = 'Không tải được mã QR của giao dịch.';
+                        target.querySelector('[data-pay="print"]').disabled = false;
                     }
                 });
             }
@@ -388,7 +391,7 @@
             if (!id) return;
             try {receipt = await readReceipt(id);}
             catch (error) {
-                find('.pay-submit-error').textContent = error.message;
+                find('.pay-submit-error').textContent = paymentError(error,'Không thể tải phiếu thanh toán.');
             }
             renderBill();
         }
@@ -426,10 +429,10 @@
                 if (knownFailure) {
                     storePending(null);
                     closeDialog(true);
-                    find('.pay-submit-error').textContent = error.message;
+                    find('.pay-submit-error').textContent = paymentError(error,'Thanh toán hiện chưa khả dụng. Vui lòng thử lại.');
                     if (activeVoucher) void quote();
                 } else {
-                    errorLine.textContent = error.message || 'Chưa xác định được kết quả. Kiểm tra lại giao dịch.';
+                    errorLine.textContent = paymentError(error,'Chưa xác định được kết quả. Kiểm tra lại giao dịch.');
                     confirm.textContent = 'Kiểm tra giao dịch';
                     confirm.onclick = () => submitCheckout(payload,target);
                     target.querySelectorAll('[data-pay="close-dialog"]').forEach(el=>el.disabled=false);
@@ -509,7 +512,7 @@
                 confirm.onclick = () => submitCheckout({...body,...(cash ? {tien_khach_dua:decimal(paid)} : {}),
                     quote_key:q.quote_key,request_key:crypto.randomUUID(),xac_nhan:true},target);
             } catch (error) {
-                if (dialog === target) target.querySelector('[role="status"]').textContent = error.message;
+                if (dialog === target) target.querySelector('[role="status"]').textContent = paymentError(error,'Không thể kiểm tra số tiền thanh toán. Vui lòng thử lại.');
             }
         }
         const click = event => {
@@ -519,7 +522,14 @@
             if ('category' in el.dataset) {category=el.dataset.category;renderCatalog();find('#pay-results').scrollTop=0;find(`[data-category="${CSS.escape(category)}"]`)?.focus();return;}
             const id=el.dataset.id, action=el.dataset.pay;
             if (action==='close-dialog') return closeDialog();
-            if (action==='print') return window.print();
+            if (action==='print') {
+                const target = dialog;
+                const images = [...target.querySelectorAll('.pay-receipt img[src]')];
+                void Promise.allSettled(images.map(image=>image.decode())).then(()=>{
+                    if (dialog === target && target.open) window.print();
+                });
+                return;
+            }
             if (action==='clear-search') {query[tab]='';search.value='';renderCatalog();find('#pay-results').scrollTop=0;search.focus();return;}
             if (action==='preview') return receipt && !hasDraft() ? showReceipt(receipt) : preview();
             if (pending && !el.classList.contains('pay-submit') && !dialog?.contains(el)) return;

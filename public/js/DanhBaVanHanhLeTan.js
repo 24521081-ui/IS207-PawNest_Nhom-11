@@ -165,16 +165,28 @@
     const leaf = (label, title, details = '') => `<button type="button" class="rd-leaf"><span><strong>${esc(label)}</strong>${details}</span><span>${esc(title)}${glyph('right')}</span></button>`;
     const sub = value => value ? `<small>${esc(value)}</small>` : '';
     function orderDetail(view, d) {
-        view.innerHTML = facts([['Mã đơn',d.Ma_DH],['Khách hàng',d.Ho_Ten || 'Khách vãng lai'],
-            ['Thời gian',localDateTime(d.Ngay_Tao)],['Hình thức',type(d)],
-            ['Trạng thái',d.Kenh_Ban === 'POS' ? d.Trang_Thai_Thu : statusLabels[d.Trang_Thai]],
-            ['Phương thức thanh toán',d.Phuong_Thuc_TT],
-            ['Tình trạng thanh toán',d.Kenh_Ban === 'POS' ? '' : d.Trang_Thai_Thu]])
-            + (d.Kenh_Ban === 'POS' ? '' : section('Thông tin nhận hàng',facts([
-                ['Người nhận',d.Ten_Nguoi_Nhan],['Số điện thoại',d.SDT_Nguoi_Nhan],['Địa chỉ',d.Dia_Chi_Giao_Hang]])))
-            + section('Sản phẩm',d.items.map(x => `<div class="rd-line"><div>${esc(x.Ten_Hang_Khi_Dat)}${sub(`${x.So_Luong} × ${money(Number(x.Don_Gia_Khi_Dat))}`)}</div><span>${price(Number(x.Don_Gia_Khi_Dat)*Number(x.So_Luong))}</span></div>`).join(''))
-            + facts([['Giảm giá', Number(d.Giam_Tien_Hang) || Number(d.Giam_Phi_Giao) ? money(Number(d.Giam_Tien_Hang)+Number(d.Giam_Phi_Giao)) : ''],
-                ['Phí giao hàng',Number(d.Phi_Giao) ? money(Number(d.Phi_Giao)) : ''],['Tổng tiền',money(Number(d.Tong_Tien))]]);
+        const purchaseType = type(d);
+        const orderStatus = statusLabels[d.Trang_Thai] || d.Trang_Thai;
+        const customer = d.Ho_Ten || d.Ten_Nguoi_Nhan || 'Khách vãng lai';
+        const deliveryFields = [['Khách hàng',customer],['Hình thức',purchaseType],
+            ['Người nhận',d.Ten_Nguoi_Nhan === customer ? '' : d.Ten_Nguoi_Nhan],
+            ['Số điện thoại',d.SDT_Nguoi_Nhan],['Địa chỉ',purchaseType === 'Giao tận nơi' ? d.Dia_Chi_Giao_Hang : '']];
+        const discount = Number(d.Giam_Tien_Hang || 0) + Number(d.Giam_Phi_Giao || 0);
+        const items = d.items.map(item => {
+            const [name,...variant] = item.Ten_Hang_Khi_Dat.split(' · ');
+            return `<div class="rd-line"><div><strong>${esc(name)}</strong>${sub(variant.join(' · '))}
+                ${sub(`SL ${item.So_Luong} × ${money(Number(item.Don_Gia_Khi_Dat))}`)}</div>
+                <span>${price(Number(item.Don_Gia_Khi_Dat) * Number(item.So_Luong))}</span></div>`;
+        }).join('');
+        view.innerHTML = `<div class="rd-order-detail"><div class="rd-order-heading"><strong>${esc(d.Ma_DH)}</strong>
+            ${orderStatus ? `<span class="rd-status" data-state="${esc(d.Trang_Thai)}">${esc(orderStatus)}</span>` : ''}</div>
+            ${d.Ngay_Tao ? `<small>${localDateTime(d.Ngay_Tao)}</small>` : ''}
+            ${section(d.Kenh_Ban === 'POS' ? 'Thông tin mua hàng' : 'Thông tin nhận hàng',facts(deliveryFields))}
+            ${items ? section('Sản phẩm',items) : ''}
+            ${section('Thanh toán',facts([['Phương thức',d.Phuong_Thuc_TT],['Trạng thái',d.Trang_Thai_Thu],
+                ['Tạm tính',d.Tien_Hang == null ? '' : money(Number(d.Tien_Hang))],
+                ['Giảm giá',discount ? money(discount) : ''],['Phí giao hàng',Number(d.Phi_Giao) ? money(Number(d.Phi_Giao)) : '']])
+                + `<div class="rd-line rd-order-total"><strong>Tổng thanh toán</strong><strong>${price(d.Tong_Tien)}</strong></div>`)}</div>`;
     }
     function openOrder(id, target) {
         if (id === selected) return closePanel();

@@ -255,7 +255,8 @@ function chiTietVongDoiDichVu(PDO $pdo,array $actor,string $id):array
     if ($actor['Ma_VT'] === 'VT02') {
         $data['Khach_Hang'] = truyVanDichVu($pdo, 'SELECT Ho_Ten, SDT FROM Khach_Hang WHERE Ma_KH=?', [$header['Ma_KH']])->fetch(PDO::FETCH_ASSOC) ?: null;
     }
-    $q=$pdo->prepare("SELECT pc.Ma_PC_DV,pc.Ma_CT_DV,pc.Ma_NV_Thuc_Hien,t.Ho_Ten,pc.Trang_Thai,pc.Bat_Dau_Thuc_Te,pc.Ket_Thuc_Thuc_Te,pc.Thoi_Diem_Giao,IF(n.Ma_CN<=>?,0,1) OR n.Trang_Thai<>'Đang Làm Việc' OR t.Ma_VT<>'VT03' OR t.Trang_Thai<>'Hoạt Động' Can_Phan_Cong_Lai FROM PC_DV pc JOIN CT_Dat_DV s ON s.Ma_CT_DV=pc.Ma_CT_DV JOIN Nhan_Vien n ON n.Ma_NV=pc.Ma_NV_Thuc_Hien JOIN Tai_Khoan t ON t.Ma_TK=n.Ma_TK WHERE s.Ma_DL=?");$q->execute([$header['Ma_CN'],$id]);$data['Phan_Cong']=$q->fetchAll(PDO::FETCH_ASSOC);
+    $careNote = $actor['Ma_VT'] === 'VT03' ? 'pc.Ghi_Chu,' : '';
+    $q=$pdo->prepare("SELECT pc.Ma_PC_DV,pc.Ma_CT_DV,pc.Ma_NV_Thuc_Hien,t.Ho_Ten,pc.Trang_Thai,pc.Bat_Dau_Thuc_Te,pc.Ket_Thuc_Thuc_Te,pc.Thoi_Diem_Giao,$careNote IF(n.Ma_CN<=>?,0,1) OR n.Trang_Thai<>'Đang Làm Việc' OR t.Ma_VT<>'VT03' OR t.Trang_Thai<>'Hoạt Động' Can_Phan_Cong_Lai FROM PC_DV pc JOIN CT_Dat_DV s ON s.Ma_CT_DV=pc.Ma_CT_DV JOIN Nhan_Vien n ON n.Ma_NV=pc.Ma_NV_Thuc_Hien JOIN Tai_Khoan t ON t.Ma_TK=n.Ma_TK WHERE s.Ma_DL=?");$q->execute([$header['Ma_CN'],$id]);$data['Phan_Cong']=$q->fetchAll(PDO::FETCH_ASSOC);
     $journalStaff=$actor['Ma_VT']==='VT02'?',tk.Ho_Ten Ho_Ten_Nhan_Vien':'';
     $journalJoin=$journalStaff?' LEFT JOIN Nhan_Vien nv ON nv.Ma_NV=k.Ma_NV LEFT JOIN Tai_Khoan tk ON tk.Ma_TK=nv.Ma_TK':'';
     $q=$pdo->prepare("SELECT k.Ma_NK,k.Ma_CT_DP,k.Ma_TC,t.Ten_TC,k.Noi_Dung,k.Duong_Dan_Anh,k.Thoi_Diem,k.Loai_Hoat_Dong$journalStaff

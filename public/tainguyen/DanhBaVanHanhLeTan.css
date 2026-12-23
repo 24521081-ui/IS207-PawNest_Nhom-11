@@ -63,6 +63,11 @@ body #staff-main .rd-panel button.ct-close { width: 32px; height: 32px; min-widt
 .rd-facts > div { display:grid; grid-template-columns:minmax(0,96px) minmax(0,1fr); gap:10px; }
 .rd-facts dt { color: var(--desktop-text-muted); }
 .rd-facts dd { margin: 0; text-align: end; }
+.rd-order-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; font-size:16px; }
+.rd-order-heading .rd-status { font-size:13px; }
+.rd-order-detail .rd-line > :first-child { min-width:0; overflow-wrap:anywhere; }
+.rd-order-detail .rd-line > :last-child { text-align:end; white-space:nowrap; font-variant-numeric:tabular-nums; }
+.rd-order-total { border-top:1px solid var(--desktop-border-subtle); margin-top:4px; }
 .rd-facts dd .rd-icon { height: 25px; margin-left: 4px; }
 .rd-section { margin-top: 16px; border-top: 1px solid var(--desktop-border-subtle); position: relative; }
 .rd-section::before { content: ''; position: absolute; inset: -1px auto auto 0; width: 26px; border-top: 2px solid var(--desktop-primary); }

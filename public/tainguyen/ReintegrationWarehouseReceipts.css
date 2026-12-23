@@ -7,8 +7,8 @@
 #warehouse-workspace :is(button,input,select):focus:not(:focus-visible){outline:0;box-shadow:none}
 #warehouse-workspace .wi-toolbar{gap:10px}#warehouse-workspace .wi-search{height:38px;width:39%;box-sizing:border-box}#warehouse-workspace .wi-search input{min-width:0;width:100%;font:inherit;border:0;box-shadow:none;background:transparent;padding:9px 8px;height:100%}#warehouse-workspace .wi-search svg{width:16px;height:16px;fill:none;stroke:#737373;stroke-width:1.5;flex:none}
 #warehouse-workspace :is(.warehouse-filter-button,#wi-filter){display:flex;align-items:center;justify-content:center;gap:7px;height:38px;background:#fff;border:1px solid #d6dce1;border-radius:4px;font-weight:400;color:#171717;box-shadow:none}
-#warehouse-workspace :is(.warehouse-filter-button,#wi-filter):hover{background:#f7f8fa}
-#warehouse-workspace :is(.warehouse-filter-button,#wi-filter):is([aria-expanded=true],.is-active){background:#e5eef7;color:#003459}
+#warehouse-workspace :is(.warehouse-filter-button,#wi-filter):hover{background:#fff}
+#warehouse-workspace :is(.warehouse-filter-button,#wi-filter):is([aria-expanded=true],.is-active){background:#fff;color:#003459}
 #warehouse-workspace .warehouse-filter-button svg,#wi-filter svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.5}
 .warehouse-filter-popover{position:absolute;left:0;top:44px;z-index:25;width:255px;padding:16px;background:#fff;border:1px solid #d6dce1;border-radius:4px}.warehouse-filter-popover label,.warehouse-filter-popover select{display:block;width:100%;margin:10px 0}.warehouse-filter-popover select{padding:8px;border:1px solid #d6dce1}.warehouse-filter-popover>button:first-child{float:right}
 #warehouse-receipts,#wr-draft{display:flex;flex-direction:column;height:calc(100dvh - 105px);min-height:0;min-width:0}
@@ -29,3 +29,21 @@
 @media(max-width:1000px),(max-height:650px){#warehouse-receipts,#wr-draft{height:auto;min-height:65vh}.wr-scroll{max-height:60vh;flex:auto}#warehouse-workspace .wi-search{width:50%}.wr-form-footer{position:sticky;bottom:0;background:white}#wr-picking{align-items:flex-start;flex-direction:column}}@media(prefers-reduced-motion:reduce){#warehouse-workspace *{animation:none!important;transition:none!important}}
 #warehouse-workspace .wr-form-table input{height:32px;min-height:32px;border-radius:3px;line-height:1.4;padding:5px 8px}#warehouse-workspace .wr-form-table input[data-quantity]{width:80px}.wi-table .wr-already-added td:nth-child(3):after{content:'Đã thêm vào phiếu';display:block;font-size:11px;color:#737373}
 #warehouse-workspace .wr-list-table td{height:52px;padding-block:8px;line-height:1.35}
+
+#warehouse-workspace .wi-search:focus-within {outline:2px solid var(--desktop-primary,#07344C);outline-offset:-1px}
+#warehouse-workspace .wi-search input:focus {outline:none;border:0;box-shadow:none}
+#warehouse-workspace :is(.wr-outline,#wi-create,#wo-create) {border:1px solid var(--desktop-border,#d6dce1);background:#fff}
+#warehouse-workspace :is(.wr-form-footer,#wc-selector-footer) button {height:36px;font:inherit;font-size:14px;padding:0 12px;border-radius:4px}
+#warehouse-workspace :is(.wr-form-footer,#wc-selector-footer) button:not(.wr-primary) {background:#fff;border:1px solid var(--desktop-border,#d6dce1)}
+#warehouse-workspace :is(.wr-form-footer,#wc-selector-footer) .wr-primary:not(:disabled) {background:var(--desktop-primary,#07344C);color:#fff}
+#warehouse-workspace .wr-form-table input[data-quantity] {box-sizing:border-box;width:84px;vertical-align:middle}
+#warehouse-workspace .wr-form-table td {vertical-align:middle}
+#warehouse-workspace .wr-form-table input[data-quantity]:focus {outline:2px solid var(--desktop-primary,#07344C);outline-offset:-2px}
+#wr-panel-body .wr-detail-facts {border-block-end:1px solid var(--desktop-border,#d6dce1);padding-block-end:10px}
+#wr-panel-body .wr-detail-facts > div {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:8px;padding:4px 0}
+#wr-panel-body .wr-detail-facts :is(dt,dd) {margin:0}
+#wr-panel-body .wr-detail-facts dd {text-align:end}
+#wr-panel-body .wr-detail-lines {width:100%;border-collapse:collapse;text-align:start}
+#wr-panel-body .wr-detail-lines :is(th,td) {padding:7px 0;border-bottom:1px solid var(--desktop-border-subtle,#e5e7eb);vertical-align:top}
+#wr-panel-body .wr-detail-lines :is(th,td):last-child {text-align:end;white-space:nowrap;padding-left:8px;font-variant-numeric:tabular-nums}
+#wr-panel-body .wr-detail-lines small {display:block;color:var(--desktop-text-muted,#737373)}

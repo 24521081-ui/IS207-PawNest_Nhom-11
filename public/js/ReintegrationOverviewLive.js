@@ -117,12 +117,15 @@ async function warehouse() {
                 created: r.Ngay_Tao,
                 approved: r.Ngay_Nhap,
                 creator: r.Ma_NV_Lap,
+                creatorName: r.Ten_NV_Lap,
                 status: r.Trang_Thai,
                 branch: r.Ma_CN,
                 warehouse: r.Ma_Kho,
                 note: r.Ghi_Chu,
                 lines: r.items.map(l => ({
                     sku: l.Ma_SKU,
+                    name: l.Ten_SP,
+                    variant: l.Ten_Phan_Loai,
                     quantity: l.So_Luong,
                     unit: units.get(l.Ma_SKU)
                 }))

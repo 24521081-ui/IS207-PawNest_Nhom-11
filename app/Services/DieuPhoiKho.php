@@ -209,6 +209,10 @@ final class DieuPhoiKho
         $this->phamVi($phieu);
         $cacDong = $this->kho->dongPhieu($phanHe, $ma);
         $phieu['phien'] = hash('sha256', json_encode([$phieu, $cacDong], JSON_THROW_ON_ERROR));
+        if ($this->nguoiDung['Ma_VT'] === 'VT04' && in_array($phanHe,['nhap-kho','kiem-ke'],true)) {
+            $nguoiLap = $this->kho->doc('SELECT t.Ho_Ten FROM Nhan_Vien n JOIN Tai_Khoan t ON t.Ma_TK=n.Ma_TK WHERE n.Ma_NV=?',[$phieu['Ma_NV_Lap']])[0] ?? [];
+            $phieu['Ten_NV_Lap'] = $nguoiLap['Ho_Ten'] ?? null;
+        }
         return $phieu + ['items' => $cacDong,
             'lich_su' => $this->danhSach('bien-dong', ['ma_cn' => $phieu['Ma_CN'],'chung_tu' => $ma])];
     }
@@ -256,6 +260,9 @@ final class DieuPhoiKho
         $this->vaiTro(['VT04','VT05','VT06']);
         return $this->giaoDich(function () use ($phanHe, $duLieu): array {
             $maCN = $this->chiNhanh($duLieu['ma_cn'] ?? null, true);
+            if ($phanHe === 'nhap-kho' && $this->nguoiDung['Ma_VT'] === 'VT04') {
+                throw new LoiXacThuc('Hệ thống chưa có nguồn nhà cung cấp đã chỉ định cho SKU.',409);
+            }
             $kho = khoBanHangTonKho($maCN, $this->pdo);
             $ma = maTonKho($duLieu['ma_phieu'] ?? null);
             if (!preg_match('/\A[A-Za-z0-9_-]{1,20}\z/', $ma)) throw new LoiXacThuc('Mã phiếu không hợp lệ.', 400);
@@ -318,6 +325,9 @@ final class DieuPhoiKho
         return $this->giaoDich(function () use ($phanHe,$ma,$hanhDong,$duLieu): array {
             $phieu = $this->kho->phieu($phanHe,$ma,true) ?? throw new LoiXacThuc('Không tìm thấy chứng từ.',404);
             $this->phamVi($phieu);
+            if ($phanHe === 'nhap-kho' && $hanhDong === 'cap-nhat' && $this->nguoiDung['Ma_VT'] === 'VT04') {
+                throw new LoiXacThuc('Hệ thống chưa có nguồn nhà cung cấp đã chỉ định cho SKU.',409);
+            }
             $hienTai = $this->chiTiet($phanHe,$ma);
             $trangThai = $phieu['Trang_Thai'];
             if ($hanhDong === 'duyet') {
@@ -339,7 +349,9 @@ final class DieuPhoiKho
                     foreach ($hienTai['items'] as $dong) $this->kiemTraSKU($dong['Ma_SKU'],true);
                 } elseif ($phanHe === 'kiem-ke') {
                     foreach ($hienTai['items'] as $dong) {
-                        if ($dong['Ly_Do'] === null || trim($dong['Ly_Do']) === '') throw new LoiXacThuc('Phải ghi kết quả và giải trình cho mọi dòng trước khi duyệt.',409);
+                        if ($dong['Ly_Do'] === null || ($dong['SL_Thuc_Te'] !== $dong['SL_He_Thong'] && trim($dong['Ly_Do']) === '')) {
+                            throw new LoiXacThuc('Phải ghi đủ kết quả và lý do cho các dòng chênh lệch trước khi duyệt.',409);
+                        }
                     }
                 }
                 $this->kho->goi($phanHe,$ma,$this->nguoiDung['Ma_NV']);
@@ -371,9 +383,12 @@ final class DieuPhoiKho
                     if (!isset($choPhep[$maSKU]) || isset($daGhi[$maSKU])) throw new LoiXacThuc('SKU trùng hoặc ngoài phiếu kiểm kê.',400);
                     $daGhi[$maSKU] = true;
                     $lyDo = $this->chuoi($dong['ly_do'] ?? '');
-                    if ($lyDo === '') throw new LoiXacThuc('Cần ghi chú xác nhận kiểm đếm cho từng SKU.',400);
+                    $soThucTe = self::soThapPhan($dong['so_thuc_te'] ?? null,3);
+                    if ($soThucTe !== $choPhep[$maSKU]['SL_He_Thong'] && $lyDo === '') {
+                        throw new LoiXacThuc('Cần nhập lý do cho SKU có chênh lệch.',400);
+                    }
                     $this->kho->ghi('UPDATE CT_Kiem_Ke SET SL_Thuc_Te=?,Ly_Do=? WHERE Ma_PKK=? AND Ma_SKU=?',
-                        [self::soThapPhan($dong['so_thuc_te'] ?? null,3),$lyDo,$ma,$maSKU]);
+                        [$soThucTe,$lyDo,$ma,$maSKU]);
                 }
             } else throw new LoiXacThuc('BLOCKED: Hành động chưa được schema hỗ trợ.',409);
             return $this->chiTiet($phanHe,$ma);
@@ -569,7 +584,8 @@ final class DieuPhoiKho
                 'gio_thanh_toan'=>$payment['Thoi_Diem_TT'],'booking'=>$booking,'items'=>$order['items'] ?? [],
                 'giam_san_pham'=>$q['giam_san_pham'],'tien_hang'=>$q['tien_hang'],'can_thu'=>$q['can_thu'],
                 'phuong_thuc'=>$q['phuong_thuc'],'tien_khach_dua'=>$dua,'tien_thua'=>$cash ? tienBookingTuDonVi($thua) : null,
-                'ma_chi_nhanh'=>$cn,'ten_chi_nhanh'=>$branch['Ten_CN'],'demo'=>moiTruongDemo()]);
+                'ma_chi_nhanh'=>$cn,'ten_chi_nhanh'=>$branch['Ten_CN'],
+                'ten_thu_ngan'=>$this->nguoiDung['Ho_Ten'] ?? null,'demo'=>moiTruongDemo()]);
             $meta = (json_decode($payment['Ghi_Chu'] ?? '{}',true) ?: []) + ['finger'=>$finger,'receipt'=>$receipt];
             $this->kho->ghi('UPDATE Thanh_Toan SET Ghi_Chu=? WHERE Ma_TT=?', [json_encode($meta,JSON_THROW_ON_ERROR),$payment['Ma_TT']]);
             return $receipt + ['co_lap_lai'=>false];
@@ -580,9 +596,10 @@ final class DieuPhoiKho
     {
         $this->vaiTro(['VT02']);
         $cn = $this->chiNhanh(null,true);
-        $row = $this->kho->doc("SELECT t.Ghi_Chu,h.Ma_HD FROM Thanh_Toan t
+        $row = $this->kho->doc("SELECT t.Ghi_Chu,h.Ma_HD,tk.Ho_Ten AS Ten_Thu_Ngan FROM Thanh_Toan t
             LEFT JOIN Don_Hang d ON d.Ma_DH=t.Ma_DH LEFT JOIN Dat_Lich l ON l.Ma_DL=t.Ma_DL
             LEFT JOIN Hoa_Don h ON h.Ma_DH=d.Ma_DH AND h.Trang_Thai='Đã Phát Hành'
+            LEFT JOIN Nhan_Vien nv ON nv.Ma_NV=t.Ma_NV_Duyet LEFT JOIN Tai_Khoan tk ON tk.Ma_TK=nv.Ma_TK
             WHERE t.Ma_TT=? AND COALESCE(d.Ma_CN,l.Ma_CN)=?
               AND t.Loai_GD='Thanh Toán' AND t.Trang_Thai='Thành Công'",[$maThanhToan,$cn])[0] ?? null;
         $meta = json_decode($row['Ghi_Chu'] ?? '{}',true);
@@ -591,7 +608,7 @@ final class DieuPhoiKho
             || ($receipt['ma_thanh_toan'] ?? null) !== $maThanhToan) {
             throw new LoiXacThuc('Không tìm thấy phiếu thanh toán trong chi nhánh.',404);
         }
-        return chuanHoaPhieuLeTan($receipt + ['ma_hoa_don'=>$row['Ma_HD']])
+        return chuanHoaPhieuLeTan($receipt + ['ma_hoa_don'=>$row['Ma_HD'],'ten_thu_ngan'=>$row['Ten_Thu_Ngan']])
             + ['qr'=>taoQrDoiSoat($maThanhToan)];
     }
 

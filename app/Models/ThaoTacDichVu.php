@@ -129,7 +129,7 @@ function ghiVongDoiDichVu(PDO $pdo,array $actor,string $action,array $body):arra
         $now=$pdo->query('SELECT NOW()')->fetchColumn();
         if($care)nhanVienChamSocHopLe($pdo,$actor['Ma_NV'],$h['Ma_CN']);
         if(in_array($action,['bat-dau-nhiem-vu-luu-tru','xac-nhan-nhiem-vu-luu-tru'],true)){
-            thucHienNhiemVuLuuTru($pdo,$actor,$h,$action,$body['ma_nvlt'],$now);
+            thucHienNhiemVuLuuTru($pdo,$actor,$h,$action,$body['ma_nvlt'],$now,$body['ghi_chu'] ?? '');
         }elseif($action==='xac-nhan-lich'){
             if($h['Trang_Thai']==='Đã Xác Nhận')return chiTietVongDoiDichVu($pdo,$actor,$id);
             $receipt=layDatCocDatLich($id,$h['Ma_KH'],$pdo,true);
@@ -196,7 +196,13 @@ function ghiVongDoiDichVu(PDO $pdo,array $actor,string $action,array $body):arra
                     yeuCauTrangThaiDichVu($row['Tien_Do']==='Đang Thực Hiện'&&$row['Bat_Dau_Thuc_Te']&&$now>=$row['Bat_Dau_Thuc_Te'],'Chưa ghi nhận bắt đầu thực tế.');
                 }
                 truyVanDichVu($pdo,'UPDATE CT_Dat_DV SET Trang_Thai=? WHERE Ma_CT_DV=?',[$next,$body['ma_ct']]);
-                truyVanDichVu($pdo,'UPDATE PC_DV SET Trang_Thai=?,'.($start?'Bat_Dau_Thuc_Te':'Ket_Thuc_Thuc_Te').'=NOW() WHERE Ma_CT_DV=?',[$next,$body['ma_ct']]);
+                $note = $body['ghi_chu'] ?? '';
+                if (!$start && $note !== '') {
+                    truyVanDichVu($pdo,"UPDATE PC_DV SET Trang_Thai=?,Ket_Thuc_Thuc_Te=NOW(),
+                        Ghi_Chu=CONCAT_WS('\n',NULLIF(Ghi_Chu,''),?) WHERE Ma_CT_DV=?",[$next,$note,$body['ma_ct']]);
+                } else {
+                    truyVanDichVu($pdo,'UPDATE PC_DV SET Trang_Thai=?,'.($start?'Bat_Dau_Thuc_Te':'Ket_Thuc_Thuc_Te').'=NOW() WHERE Ma_CT_DV=?',[$next,$body['ma_ct']]);
+                }
             }
         }elseif(in_array($action,['ghi-nhat-ky','hoan-thanh-luu-tru'],true)){
             yeuCauTrangThaiDichVu($h['Trang_Thai']==='Đang Thực Hiện','Lịch chưa check-in hoặc đã kết thúc.');

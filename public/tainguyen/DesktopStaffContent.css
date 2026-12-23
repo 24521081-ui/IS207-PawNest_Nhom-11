@@ -116,6 +116,10 @@
 .role-vt03 .care-stay-item strong {font-weight:500;}
 .role-vt03 .care-stay-item time,.role-vt03 .care-stay-item small {font-size:12px;color:var(--desktop-text-secondary);}
 .role-vt03 .care-stay-item button {flex:none;}
+.role-vt03 .care-stay-item:has([data-task-note]) {display:grid;gap:8px;}
+.role-vt03 .care-stay-item:has([data-task-note]) button {justify-self:end;}
+.role-vt03 .care-drawer .care-service-name {margin:0 0 6px;}
+.role-vt03 .care-drawer .care-task-note {white-space:pre-wrap;overflow-wrap:anywhere;}
 .role-vt03 .care-day {gap:16px;flex-wrap:wrap;}
 .role-vt03 .care-day>div {margin-right:auto;}
 .role-vt03 .care-day label {display:flex;align-items:center;gap:8px;color:var(--desktop-text-secondary);}

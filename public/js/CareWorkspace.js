@@ -3,7 +3,8 @@
 (() => {
     const root = document.getElementById('care-workspace');
     if (!root) return;
-    const escape = v => String(v ?? '').replace(/\bgrooming\b/gi, 'chăm sóc lông').replace(/microfiber/gi, 'sợi nhỏ').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const escapeHtml = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const escape = v => escapeHtml(String(v ?? '').replace(/\bgrooming\b/gi, 'chăm sóc lông').replace(/microfiber/gi, 'sợi nhỏ'));
     // Hide fixture-only clauses at presentation time; retain care instructions and stored data.
     const note = value => String(value ?? '').split(/\s*[;·\n]\s*/).filter(part => !/\b(?:demo|sample|mock|test)\b/i.test(part)).join('; ').replace(/\bgrooming\b/gi, 'chăm sóc lông').trim();
     const api = (action, query = {}, body) => P.api('api/dich-vu-dat-lich.php?' + new URLSearchParams({action,...query}), body ? {method:'POST',body} : {});
@@ -11,6 +12,12 @@
     const localDate = () => new Intl.DateTimeFormat('sv-SE', {timeZone:'Asia/Ho_Chi_Minh',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(Date.now()+offset));
     const clock = v => v ? String(v).slice(11,16) : '—';
     const date = v => v ? String(v).slice(0,10).split('-').reverse().join('/') + ' · ' + clock(v) : '—';
+    const taskTime = v => v?.slice(0,10) === selectedDate ? clock(v) : date(v);
+    const completion = action => ['hoan-thanh-grooming','xac-nhan-nhiem-vu-luu-tru'].includes(action);
+    const taskNote = () => '<label>Ghi chú<textarea data-task-note maxlength="2000" placeholder="Nhập ghi chú công việc..."></textarea></label>';
+    const savedNote = (job, assignment) => job.kind === 'stay'
+        ? job.detail.Nhat_Ky.find(log=>String(log.Ma_NK)===String(job.line.Ma_NK))?.Noi_Dung
+        : assignment?.Ghi_Chu;
     const profileText = p => [p?.Giong, p?.Can_Nang_Kg != null && new Intl.NumberFormat('vi-VN', {maximumFractionDigits:2}).format(p.Can_Nang_Kg)+' kg'].filter(Boolean).join(' · ');
     const facts = entries => `<dl class="care-facts">${entries.filter(([,v])=>v && v!=='—').map(([k,v])=>`<div><dt>${escape(k)}</dt><dd>${escape(v)}</dd></div>`).join('')}</dl>`;
     let collection = [], jobs = [], pets = [], drawer, selected, loading = false, busy = false, offset = 0;
@@ -47,10 +54,20 @@
     }
     function taskList(p) {
         const tasks=petTasks(p);
-        return `<section class="care-section" aria-label="Nhiệm vụ chăm sóc"><h4>Chăm sóc hôm nay</h4>${progress(p)}<div class="care-stay-list">${tasks.map(j=>{const a=stayAction(j);return `<article class="care-stay-item" data-stay-item="${escape(j.id)}"><div><time>${clock(j.from)}</time><strong>${escape(j.line.Ten_Cong_Viec)}</strong>${badge(j.status)}${j.line.Bat_Dau_Thuc_Te?'<small>Bắt đầu: '+escape(date(j.line.Bat_Dau_Thuc_Te))+'</small>':''}${j.line.Ket_Thuc_Thuc_Te?'<small>Hoàn thành: '+escape(date(j.line.Ket_Thuc_Thuc_Te))+'</small>':''}${a.reason&&j.status!=='Hoàn Thành'?'<small>'+escape(a.reason)+'</small>':''}</div>${a.action?`<button type="button" class="desktop-button" data-stay-task="${escape(j.id)}" data-task-action="${a.action}">${escape(a.label)}</button>`:''}</article>`;}).join('')}</div></section>`;
+        return `<section class="care-section" aria-label="Nhiệm vụ chăm sóc"><h4>Chăm sóc hôm nay</h4>${progress(p)}<div class="care-stay-list">${tasks.map(j=>{
+            const a=stayAction(j), saved=savedNote(j);
+            return `<article class="care-stay-item" data-stay-item="${escape(j.id)}"><div><time>${clock(j.from)} – ${clock(j.to)}</time>
+                <strong>${escape(j.line.Ten_Cong_Viec)}</strong>${badge(j.status)}
+                ${j.line.Bat_Dau_Thuc_Te?'<small>Bắt đầu: '+escape(taskTime(j.line.Bat_Dau_Thuc_Te))+'</small>':''}
+                ${j.line.Ket_Thuc_Thuc_Te?'<small>Hoàn thành: '+escape(taskTime(j.line.Ket_Thuc_Thuc_Te))+'</small>':''}
+                ${saved ? `<p class="care-task-note">${escapeHtml(saved)}</p>` : ''}
+                ${a.reason&&j.status!=='Hoàn Thành'?'<small>'+escape(a.reason)+'</small>':''}
+                ${completion(a.action)?taskNote():''}</div>
+                ${a.action?`<button type="button" class="desktop-button${completion(a.action)?' desktop-primary-button':''}" data-stay-task="${escape(j.id)}" data-task-action="${a.action}">${escape(a.label)}</button>`:''}</article>`;
+        }).join('')}</div></section>`;
     }
     function render() {
-        const today=selectedDate, label=new Intl.DateTimeFormat('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',weekday:'long',day:'2-digit',month:'2-digit',year:'numeric'}).format(new Date(today+'T12:00:00+07:00'));
+        const today=selectedDate, label=new Intl.DateTimeFormat('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',weekday:'long'}).format(new Date(today+'T12:00:00+07:00'));
         const daily=jobs.filter(j=>j.from.slice(0,10)<=today&&j.to.slice(0,10)>=today);
         const starts=daily.map(j=>clock(j.from)).sort(), ends=daily.map(j=>clock(j.to)).sort();
         root.innerHTML=`<header class="care-day"><div><strong>${escape(label)}</strong><small>${route==='care-stays'?new Set(pets.map(p=>p.Ma_TC)).size+' thú cưng đang phụ trách':starts.length?'Lịch dự kiến '+starts[0]+' – '+ends.at(-1):'Chưa có khung giờ công việc hôm nay'}</small></div><button type="button" data-care-refresh>Làm mới</button></header>`+(route==='care-stays'?
@@ -112,33 +129,40 @@
         finally{loading=false;root.removeAttribute('aria-busy');root.querySelectorAll('button,input').forEach(n=>n.disabled=false);if(requestedDate!==selectedDate)void load();}
     }
     function show(job,pet) {
-        if(loading||busy||drawer||(!job&&!pet))return;
+        if(loading||busy||(!job&&!pet))return;
+        if(drawer){
+            const same=job ? selected.job?.id===job.id : selected.pet?.key===pet.key;
+            drawer.close();drawer=null;selected=null;
+            if(same)return;
+        }
         selected={job,pet};
         const d=job?.detail||pet.detail,r=job?.line||pet.room;
         const profile=pet?.profile||d.Ho_So_Thu_Cung?.find(p=>p.Ma_TC===r.Ma_TC);
         const pc=job?.kind==='stay'?r:job&&d.Phan_Cong.find(p=>p.Ma_CT_DV===r.Ma_CT_DV);
-        const content=`<h3>${escape(job?.line.Ten_TC||pet.Ten_TC)}</h3>${profileText(profile)?'<p class="care-muted care-profile">'+escape(profileText(profile))+'</p>':''}${job?badge(r.Trang_Thai,d.Dat_Lich.Trang_Thai):''}${facts(job?[
-            ['Công việc',r.Ten_DV],['Mã lịch hẹn',job.booking],
-            ['Phòng',job.kind==='stay'&&r.Ma_Phong],['Nhân viên',job.kind==='stay'&&r.Ten_Nhan_Vien],
-            ['Bắt đầu dự kiến',date(r.Bat_Dau_Du_Kien)],['Kết thúc dự kiến',date(r.Ket_Thuc_Du_Kien)],
-            ['Bắt đầu thực tế',pc?.Bat_Dau_Thuc_Te&&date(pc.Bat_Dau_Thuc_Te)],['Hoàn thành thực tế',pc?.Ket_Thuc_Thuc_Te&&date(pc.Ket_Thuc_Thuc_Te)]
+        const saved=job&&savedNote(job,pc);
+        const content=`<h3>${escape(job?.line.Ten_TC||pet.Ten_TC)}</h3>${job?`<p class="care-service-name">${escape(r.Ten_DV)}</p>`:''}${profileText(profile)?'<p class="care-muted care-profile">'+escape(profileText(profile))+'</p>':''}${job?badge(r.Trang_Thai,d.Dat_Lich.Trang_Thai):''}${facts(job?[
+            ['Mã lịch hẹn',job.booking],['Phòng',job.kind==='stay'&&(r.Ten_Phong||r.Ma_Phong)],
+            ['Thời gian dự kiến',`${taskTime(r.Bat_Dau_Du_Kien)} – ${taskTime(r.Ket_Thuc_Du_Kien)}`],
+            ['Bắt đầu thực tế',pc?.Bat_Dau_Thuc_Te&&taskTime(pc.Bat_Dau_Thuc_Te)],['Hoàn thành thực tế',pc?.Ket_Thuc_Thuc_Te&&taskTime(pc.Ket_Thuc_Thuc_Te)]
         ]:[['Phòng',r.Ma_Phong],['Bàn giao dự kiến',date(r.Tra_Phong_Du_Kien)]])}${note(profile?.Ghi_Chu_Suc_Khoe)?'<section class="care-section"><h4>Hướng dẫn chăm sóc</h4><p>'+escape(note(profile.Ghi_Chu_Suc_Khoe))+'</p></section>':''}${note(d.Dat_Lich.Ghi_Chu)?'<section class="care-section"><h4>Ghi chú</h4><p>'+escape(note(d.Dat_Lich.Ghi_Chu))+'</p></section>':''}`;
         drawer=document.createElement('dialog');drawer.className='desktop-drawer care-drawer';
         drawer.setAttribute('aria-label',pet?'Chăm sóc lưu trú':'Chi tiết công việc');
         drawer.innerHTML='<header><h2>'+escape(drawer.getAttribute('aria-label'))+'</h2><button type="button" class="desktop-icon-button" aria-label="Đóng">×</button></header><div class="desktop-drawer-body ct-content">'+content+'</div><footer class="care-drawer-footer"><p data-care-feedback role="status"></p><p data-care-error role="alert"></p><div class="business-form-actions"></div></footer>';
-        root.parentElement.append(drawer);const openedDrawer=drawer;drawer.querySelector('header button').onclick=()=>{if(!busy)openedDrawer.close();};drawer.addEventListener('close',()=>openedDrawer.remove(),{once:true});drawer.showModal();
+        root.parentElement.append(drawer);const openedDrawer=drawer;drawer.querySelector('header button').onclick=()=>{if(!busy)openedDrawer.close();};drawer.addEventListener('close',()=>openedDrawer.remove(),{once:true});drawer.show();
         const body=drawer.querySelector('.ct-content');
         if(job){
+            if(saved)body.insertAdjacentHTML('beforeend',`<section class="care-section"><h4>Ghi chú công việc</h4><p class="care-task-note">${escapeHtml(saved)}</p></section>`);
+            body.insertAdjacentHTML('beforeend','<div data-job-note-region></div>');
             updateJobAction();
         }else{
             const logs=d.Nhat_Ky.filter(n=>n.Ma_CT_DP===r.Ma_CT_DP&&n.Ma_TC===pet.Ma_TC&&n.Thoi_Diem.slice(0,10)===selectedDate);
             body.insertAdjacentHTML('beforeend',taskList(pet)+`<details class="care-section" data-care-journal-region><summary>Nhật ký chăm sóc · ${logs.length}</summary>${logs.map(n=>`<article class="care-log"><time>${clock(n.Thoi_Diem)}</time><strong>${escape(n.Loai_Hoat_Dong)}</strong><p>${escape(note(n.Noi_Dung))}</p></article>`).join('')||'<p>Chưa có nhật ký trong ngày.</p>'}</details>`);
             if(selectedDate===localDate()&&d.Dat_Lich.Trang_Thai==='Đang Thực Hiện'&&r.Nhan_Phong_Thuc_Te&&!r.Tra_Phong_Thuc_Te){
-                body.querySelector('[data-care-journal-region]').insertAdjacentHTML('beforeend',`<form id="care-journal"><label>Thú cưng<select name="ma_tc">${r.Thu_Cung.filter(p=>p.Ma_TC===pet.Ma_TC).map(p=>`<option value="${escape(p.Ma_TC)}">${escape(p.Ten_TC)}</option>`).join('')}</select></label><label>Hoạt động<select name="loai_hoat_dong">${['Ăn Uống','Vệ Sinh','Vận Động','Nghỉ Ngơi','Sức Khỏe','Khác'].map(v=>`<option>${v}</option>`).join('')}</select></label><label>Nội dung<textarea name="noi_dung" required maxlength="2000"></textarea></label></form>`);
+                body.querySelector('[data-care-journal-region]').insertAdjacentHTML('beforeend',`<form id="care-journal"><label>Hoạt động<select name="loai_hoat_dong">${['Ăn Uống','Vệ Sinh','Vận Động','Nghỉ Ngơi','Sức Khỏe','Khác'].map(v=>`<option>${v}</option>`).join('')}</select></label><label>Nội dung<textarea name="noi_dung" required maxlength="2000"></textarea></label></form>`);
                 drawer.querySelector('.business-form-actions').innerHTML='<button class="desktop-button desktop-primary-button" type="submit" form="care-journal">Lưu nhật ký</button>';
                 const journal=body.querySelector('[data-care-journal-region]'),save=drawer.querySelector('[form="care-journal"]');
                 save.hidden=!journal.open;journal.addEventListener('toggle',()=>{save.hidden=!journal.open;});
-                body.querySelector('form').onsubmit=e=>{e.preventDefault();void mutate('ghi-nhat-ky',{ma_dl:d.Dat_Lich.Ma_DL,ma_ct:r.Ma_CT_DP,...Object.fromEntries(new FormData(e.target))});};
+                body.querySelector('form').onsubmit=e=>{e.preventDefault();void mutate('ghi-nhat-ky',{ma_dl:d.Dat_Lich.Ma_DL,ma_ct:r.Ma_CT_DP,ma_tc:pet.Ma_TC,...Object.fromEntries(new FormData(e.target))});};
             }
         }
         drawer.oncancel=e=>{if(busy)e.preventDefault();};
@@ -151,7 +175,7 @@
         if(!pc||Number(pc.Can_Phan_Cong_Lai)||pc.Ma_NV_Thuc_Hien!==source.admin.employeeId)return {reason:'Phân công không còn hợp lệ. Cần kiểm tra lại với lễ tân.'};
         if(job.from.slice(0,10)!==localDate())return {reason:'Chỉ thực hiện trong ngày được giao.'};
         if(job.bookingStatus!=='Đang Thực Hiện'||r?.Trang_Thai!=='Đang Lưu Trú'||!r.Nhan_Phong_Thuc_Te||r.Tra_Phong_Thuc_Te)return {reason:'Thú cưng chưa tiếp nhận hoặc đã kết thúc lưu trú.'};
-        if(job.status==='Đang Thực Hiện')return v.Ma_NV_Bat_Dau===source.admin.employeeId?{action:'xac-nhan-nhiem-vu-luu-tru',label:'Xác nhận'}:{reason:'Người bắt đầu nhiệm vụ khác người đang phụ trách. Cần kiểm tra lại.'};
+        if(job.status==='Đang Thực Hiện')return v.Ma_NV_Bat_Dau===source.admin.employeeId?{action:'xac-nhan-nhiem-vu-luu-tru',label:'Hoàn thành công việc'}:{reason:'Người bắt đầu nhiệm vụ khác người đang phụ trách. Cần kiểm tra lại.'};
         return job.status==='Chưa Thực Hiện'?{action:'bat-dau-nhiem-vu-luu-tru',label:'Bắt đầu'}:{reason:'Trạng thái nhiệm vụ không hợp lệ.'};
     }
     function jobAction(job) {
@@ -161,7 +185,7 @@
         if(job.status==='Hoàn Thành')return {reason:'Công việc đã hoàn thành.'};
         if(!pc||!source.admin.employeeId||pc.Ma_NV_Thuc_Hien!==source.admin.employeeId||Number(pc.Can_Phan_Cong_Lai))return {reason:'Phân công không còn hợp lệ. Cần kiểm tra lại với lễ tân.'};
         if(job.bookingStatus!=='Đang Thực Hiện')return {reason:'Thú cưng chưa được tiếp nhận. Cần lễ tân tiếp nhận trước khi thực hiện.'};
-        if(job.status==='Đang Thực Hiện')return pc.Trang_Thai==='Đang Thực Hiện'&&pc.Bat_Dau_Thuc_Te&&now>=instant(pc.Bat_Dau_Thuc_Te)?{action:'hoan-thanh-grooming',label:'Xác nhận hoàn thành'}:{reason:'Chưa có thời gian bắt đầu thực tế hợp lệ. Cần kiểm tra lại.'};
+        if(job.status==='Đang Thực Hiện')return pc.Trang_Thai==='Đang Thực Hiện'&&pc.Bat_Dau_Thuc_Te&&now>=instant(pc.Bat_Dau_Thuc_Te)?{action:'hoan-thanh-grooming',label:'Hoàn thành công việc'}:{reason:'Chưa có thời gian bắt đầu thực tế hợp lệ. Cần kiểm tra lại.'};
         if(job.status!=='Đã Giữ Chỗ'||pc.Trang_Thai!=='Đã Phân Công')return {reason:'Trạng thái công việc chưa cho phép bắt đầu.'};
         if(now<instant(job.from))return {reason:'Chưa đến giờ thực hiện dự kiến.'};
         if(now>=instant(job.to))return {reason:'Đã quá khung giờ dự kiến. Cần lễ tân điều chỉnh lịch.'};
@@ -172,19 +196,25 @@
         if(!drawer||!selected?.job||busy||drawer.dataset.uncertain)return;
         const {action,label,reason}=jobAction(selected.job),actions=drawer.querySelector('.business-form-actions');
         drawer.querySelector('[data-care-feedback]').textContent=reason||'';
+        const noteRegion = drawer.querySelector('[data-job-note-region]');
+        if(completion(action) && !noteRegion.firstElementChild)noteRegion.innerHTML=taskNote();
+        noteRegion.hidden=!completion(action);
         if(actions.querySelector('button')?.dataset.careAction!==action)actions.innerHTML=action?`<button type="button" class="desktop-button desktop-primary-button" data-care-action="${action}">${label}</button>`:'';
     }
     async function mutate(action,body){
         if(busy||loading||!drawer||drawer.dataset.uncertain)return;busy=true;const dialog=drawer;
         dialog.querySelector('[data-care-error]').textContent='';
         dialog.querySelectorAll('button').forEach(b=>b.disabled=true);
+        dialog.querySelector('.ct-content').inert=true;
         try{
             const response=(await api(action,{},body)).data;
             // The write response is the committed server projection, including actual timestamps.
             const index=collection.findIndex(d=>d.Dat_Lich.Ma_DL===response.Dat_Lich.Ma_DL);
             if(index<0)collection.push(response);else collection[index]=response;
             if(response.Gio_Server)offset=instant(response.Gio_Server)-Date.now();
-            const previous=selected;derive();render();
+            const previous=selected, scroll=root.querySelector('.care-scroll')?.scrollTop;
+            derive();render();
+            if(scroll)root.querySelector('.care-scroll').scrollTop=scroll;
             if(action==='ghi-nhat-ky')dialog.close();
             else{
                 const next=previous.job&&jobs.find(j=>j.id===previous.job.id);
@@ -195,14 +225,21 @@
             document.dispatchEvent(new Event('pawnest:service-changed'));
         }
         catch(e){
-            const uncertain=!e.status||e.status>=500;
+            const uncertain=(!e.status||e.status>=500)&&!completion(action);
             if(uncertain)dialog.dataset.uncertain='true';
-            dialog.querySelector('[data-care-error]').textContent=e.message+(uncertain?' Chưa xác định kết quả lưu. Đóng và làm mới để kiểm tra kết quả trước khi thao tác tiếp.':'');
+            dialog.querySelector('[data-care-error]').textContent=uncertain?'Chưa xác định kết quả lưu. Đóng và làm mới để kiểm tra lại.':
+                e.status>=400&&e.status<500?e.message:'Chưa xác định kết quả lưu. Bạn có thể thử lại.';
         }
-        finally{busy=false;dialog.querySelectorAll('button').forEach(b=>b.disabled=!!dialog.dataset.uncertain&&(b.type==='submit'||b.hasAttribute('data-care-action')||b.hasAttribute('data-task-action')));updateJobAction();}
+        finally{busy=false;dialog.querySelector('.ct-content').inert=false;dialog.querySelectorAll('button').forEach(b=>b.disabled=!!dialog.dataset.uncertain&&(b.type==='submit'||b.hasAttribute('data-care-action')||b.hasAttribute('data-task-action')));updateJobAction();}
     }
     root.parentElement.addEventListener('click',e=>{
-        const b=e.target.closest('button');if(!b)return;
+        const b=e.target.closest('button');
+        if(!b){
+            const petKey=e.target.closest('[data-care-pet]')?.dataset.carePet;
+            const jobId=e.target.closest('[data-slot]')?.dataset.slot;
+            if(petKey||jobId)show(jobs.find(j=>j.id===jobId),pets.find(p=>p.key===petKey));
+            return;
+        }
         if(b.hasAttribute('data-care-refresh'))void load();
         if(b.dataset.job)show(jobs.find(j=>j.id===b.dataset.job));
         const petKey=b.dataset.pet||b.dataset.petOpen;
@@ -210,13 +247,20 @@
         if(b.dataset.careAction&&selected?.job){
             const permitted=jobAction(selected.job);
             if(permitted.action!==b.dataset.careAction){updateJobAction();return;}
-            void mutate(permitted.action,{ma_dl:selected.job.booking,[selected.job.kind==='stay'?'ma_nvlt':'ma_ct']:selected.job.id});
+            const body={ma_dl:selected.job.booking,[selected.job.kind==='stay'?'ma_nvlt':'ma_ct']:selected.job.id};
+            if(completion(permitted.action))body.ghi_chu=drawer.querySelector('[data-task-note]').value;
+            void mutate(permitted.action,body);
         }
         if(b.dataset.stayTask){
             const job=jobs.find(j=>j.id===b.dataset.stayTask);
-            if(job&&stayAction(job).action===b.dataset.taskAction)void mutate(b.dataset.taskAction,{ma_dl:job.booking,ma_nvlt:job.id});
+            if(job&&stayAction(job).action===b.dataset.taskAction){
+                const body={ma_dl:job.booking,ma_nvlt:job.id};
+                if(completion(b.dataset.taskAction))body.ghi_chu=b.closest('[data-stay-item]').querySelector('[data-task-note]').value;
+                void mutate(b.dataset.taskAction,body);
+            }
         }
     });
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&drawer?.open&&!busy)drawer.close();});
     document.addEventListener('click',e=>{
         const link=e.target.closest('.desktop-nav a');
         if(!link||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0)return;

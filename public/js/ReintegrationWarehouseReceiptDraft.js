@@ -3,12 +3,12 @@
 window.WarehouseReceiptDraft=class {
  constructor(source,inventory){this.source=source;this.inventory=inventory;this.lines=new Map();this.notes=new Map();}
  supplier(sku){const id=this.source?.assignments[sku];return this.source?.suppliers.find(s=>s.id===id&&s.active)||null;}
- latest(item,supplier){
+ latest(item){
   if(!this.source)return {state:'unavailable',quantity:''};
-  const matches=this.source.receipts.filter(r=>r.status==='Đã Duyệt'&&r.branch===this.source.branch&&r.warehouse===this.source.warehouse&&r.supplier===supplier.id&&Number.isFinite(Date.parse(r.approved))&&r.lines.some(l=>l.sku===item.sku&&l.unit===item.unit)).sort((a,b)=>Date.parse(b.approved)-Date.parse(a.approved)||b.id.localeCompare(a.id));
-  return matches.length?{state:'found',quantity:matches[0].lines.find(l=>l.sku===item.sku&&l.unit===item.unit).quantity}:{state:'empty',quantity:''};
+  const matches=this.source.receipts.filter(r=>r.status==='Đã Duyệt'&&r.branch===this.source.branch&&r.warehouse===this.source.warehouse&&Number.isFinite(Date.parse(r.approved))&&r.lines.some(l=>l.sku===item.sku&&this.constructor.validQuantity(String(l.quantity)))).sort((a,b)=>Date.parse(b.approved)-Date.parse(a.approved)||b.id.localeCompare(a.id));
+  return matches.length?{state:'found',quantity:matches[0].lines.find(l=>l.sku===item.sku).quantity}:{state:'empty',quantity:''};
  }
- add(skus){for(const sku of new Set(skus)){if(this.lines.has(sku))continue;const item=this.inventory.find(i=>i.sku===sku);if(!item||!window.WarehouseStatus.classify(item))continue;const supplier=this.supplier(sku),history=supplier?this.latest(item,supplier):{state:'unavailable',quantity:''};this.lines.set(sku,{item,supplier,quantity:String(history.quantity),history:history.state});}}
+ add(skus){for(const sku of new Set(skus)){if(this.lines.has(sku))continue;const item=this.inventory.find(i=>i.sku===sku);if(!item||!window.WarehouseStatus.classify(item))continue;const supplier=this.supplier(sku),history=this.latest(item);this.lines.set(sku,{item,supplier,quantity:String(history.quantity),history:history.state});}}
  groups(){const groups=new Map();for(const line of this.lines.values()){const id=line.supplier?.id||'UNRESOLVED';if(!groups.has(id))groups.set(id,{id,name:line.supplier?.name||'Chưa xác định nhà cung cấp',lines:[],note:this.notes.get(id)||''});groups.get(id).lines.push(line);}return [...groups.values()];}
  remove(sku){const group=this.lines.get(sku)?.supplier?.id||'UNRESOLVED';this.lines.delete(sku);if(!this.groups().some(g=>g.id===group))this.notes.delete(group);}
  removeGroup(id){for(const [sku,line]of this.lines)if((line.supplier?.id||'UNRESOLVED')===id)this.lines.delete(sku);this.notes.delete(id);}

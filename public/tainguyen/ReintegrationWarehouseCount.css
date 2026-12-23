@@ -4,3 +4,19 @@
 #wc-dialog{border:1px solid #d6dce1;border-radius:4px;padding:0;max-height:80dvh;width:min(560px,90vw)}#wc-dialog[open]{display:flex;flex-direction:column}#wc-dialog::backdrop{background:#0004}#wc-dialog header,#wc-dialog footer{padding:18px 22px;flex:none}#wc-dialog h2{font-size:18px;margin:0}#wc-dialog-body{overflow:auto;min-height:0;padding:0 22px}#wc-dialog footer{display:flex;justify-content:flex-end;gap:12px;border-top:1px solid #e5e7eb;margin-top:16px}#wc-confirm{border:1px solid #003459!important;color:#003459!important}
 #wc-selector-toolbar,#wc-selector-footer{display:flex;align-items:center;gap:14px;padding:10px 0;color:#737373;font-size:13px}#wc-selector-toolbar button:last-child{margin-left:auto;border:1px solid #003459;color:#003459}#wc-selector-footer{justify-content:space-between;border-top:1px solid #d6dce1}#warehouse-inventory.is-count-selector #wi-tabs,#warehouse-inventory.is-count-selector #wi-create{display:none}#warehouse-inventory.is-count-selector{height:calc(100dvh - 165px)}#warehouse-inventory.is-count-selector .wi-table th:nth-child(1){width:5%}#warehouse-inventory.is-count-selector .wi-table th:nth-child(2){width:15%}#warehouse-inventory.is-count-selector .wi-table th:nth-child(3){width:40%}#warehouse-inventory.is-count-selector .wi-table th:nth-child(4){width:20%;text-align:left}#warehouse-inventory.is-count-selector .wi-table th:nth-child(5){width:20%;text-align:right}#warehouse-inventory.is-count-selector .wi-table td:nth-child(4){text-align:left}#warehouse-inventory.is-count-selector .wi-table td:nth-child(5){text-align:right}#warehouse-inventory.is-count-selector .wi-table tr{cursor:default}
 @media(max-width:1000px),(max-height:650px){#warehouse-stocktake,#wc-form{height:auto;min-height:65vh}#wc-form .wr-form-footer{position:sticky;bottom:0;background:white}#warehouse-inventory.is-count-selector{height:auto}#wc-selector-footer{position:sticky;bottom:0;background:white}}
+
+#warehouse-workspace #warehouse-inventory.is-count-selector .wi-search {width:min(300px,45%)}
+#warehouse-workspace #warehouse-inventory.is-count-selector .wi-footer {display:flex;flex:none}
+#warehouse-workspace #wc-selector-footer:not([hidden]) {display:flex;gap:12px}
+#warehouse-workspace #wc-selector-footer[hidden] {display:none}
+#warehouse-workspace #wc-selector-footer .wr-primary:disabled {background:#e5e7eb;color:#737373}
+#warehouse-workspace #wc-all-warehouse {border:1px solid var(--desktop-border,#d6dce1);background:#fff}
+#warehouse-workspace #wc-form-id {margin-inline-start:auto}
+#warehouse-workspace .wc-form-meta {display:flex;justify-content:space-between;padding:12px 0;gap:12px}
+#warehouse-workspace .wc-form-table :is(input,td) {vertical-align:middle}
+#warehouse-workspace .wc-form-table input[data-wc-count] {width:min(80px,100%)}
+#warehouse-workspace .wc-form-table input[hidden] {display:none}
+#warehouse-workspace .wc-form-table th:nth-child(5) {width:28%}
+#warehouse-workspace .wc-form-table td:nth-child(5) {overflow-wrap:anywhere}
+#warehouse-workspace #wc-form-error:empty,#warehouse-workspace #wc-picker-error:empty {display:none}
+#warehouse-workspace #wc-submit-state {margin:0 0 8px}

@@ -98,8 +98,14 @@ function xuLyGhiVongDoiDichVu(string $action,array $body):array
     };
     $optional=in_array($action,['phan-cong-grooming','phan-cong-luu-tru'],true)?['ma_nv_truoc']:[];
     if ($action==='check-in') $optional=['ma_thu_cung','xac_nhan_huy'];
+    if (in_array($action,['hoan-thanh-grooming','xac-nhan-nhiem-vu-luu-tru'],true)) $optional=['ghi_chu'];
     if(array_diff(array_keys($body),array_merge($keys,$optional))||array_diff($keys,array_keys($body)))throw new LoiXacThuc('Dữ liệu thao tác không hợp lệ.',400);
     foreach($body as $key=>$v){
+        if ($key === 'ghi_chu') {
+            if (!is_string($v) || mb_strlen($v) > 2000) throw new LoiXacThuc('Ghi chú tối đa 2.000 ký tự.',400);
+            $body[$key] = trim($v);
+            continue;
+        }
         if ($key==='ma_thu_cung') {
             if (!is_array($v) || !array_is_list($v) || !$v || count($v)>chinhSachGrooming()['max_pets']) {
                 throw new LoiXacThuc('Danh sách thú cưng tiếp nhận không hợp lệ.',400);

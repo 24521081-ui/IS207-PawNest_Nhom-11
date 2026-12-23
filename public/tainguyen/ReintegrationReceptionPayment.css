@@ -121,20 +121,21 @@ body.reception-payment #reception-payment :is(.pay-search,.pay-voucher) input:fo
 .reception-payment .pay-receipt header, .reception-payment .pay-receipt footer { text-align:center; }
 .reception-payment .pay-receipt-logo { display:block; width:36px; height:36px; margin:0 auto 6px; object-fit:contain; }
 .reception-payment .pay-receipt-final { padding-inline:4px; font-size:12px; line-height:1.42; }
-.reception-payment .pay-receipt-final .pay-receipt-branch { font-weight:600; }
 .reception-payment .pay-receipt-final header h3 { font-size:16px; letter-spacing:.02em; }
 .reception-payment .pay-receipt-meta { margin:0; }
 .reception-payment .pay-receipt-meta > div,
 .reception-payment .pay-receipt-line { display:grid; grid-template-columns:minmax(0,1fr) max-content; gap:8px; padding-block:2px; }
 .reception-payment .pay-receipt-meta > div { grid-template-columns:minmax(100px,1fr) minmax(0,1.35fr); }
 .reception-payment .pay-receipt-meta dd { margin:0; text-align:end; overflow-wrap:anywhere; }
+.reception-payment .pay-receipt-line > span:first-child { overflow-wrap:anywhere; }
+.reception-payment .pay-receipt-money { text-align:end; }
 .reception-payment .pay-receipt-id, .reception-payment .pay-receipt-money { white-space:nowrap; }
 .reception-payment .pay-receipt-line small { display:block; font-size:.9em; }
 .reception-payment .pay-receipt-pet { margin-top:4px; }
 .reception-payment .pay-receipt-paid { margin:5px 0; font-size:1.22em; font-weight:650; }
 .reception-payment .pay-receipt-qr img { display:block; margin:0 auto; }
 .reception-payment .pay-receipt-final footer { padding-bottom:3px; }
-.reception-payment .pay-receipt h3 { font-size:12px; margin:8px 0; font-weight:500; }
+.reception-payment .pay-receipt h3 { font-size:12px; margin:8px 0; font-weight:600; }
 .reception-payment .pay-receipt header h3 { font-size:16px; }
 .reception-payment .pay-receipt p { margin:4px 0; overflow-wrap:anywhere; }
 .reception-payment .pay-receipt section { border-top:1px dashed #888; padding-top:10px; margin-top:10px; }
@@ -168,6 +169,7 @@ body.reception-payment #reception-payment :is(.pay-search,.pay-voucher) input:fo
     body.reception-payment .pay-dialog[open] { display:block; position:static; inset:auto; margin:0; padding:0; width:72mm; max-width:100%; max-height:none; overflow:visible; border:0; box-shadow:none; }
     body.reception-payment .pay-dialog::backdrop { background:transparent; }
     body.reception-payment .pay-receipt-dialog[open] > :is(.pay-dialog-heading,.pay-dialog-actions) { display:none; }
+    body.reception-payment .pay-receipt .pay-error { display:none; }
     body.reception-payment .pay-dialog .pay-receipt { margin:0; width:72mm; max-width:100%; font-size:9pt; padding:0; overflow:visible; scrollbar-gutter:auto; }
     body.reception-payment .pay-receipt section { break-inside:auto; }
     body.reception-payment .pay-receipt :is(header,footer,.pay-cost,.pay-pet-title,.pay-receipt-meta > div,.pay-receipt-line) { break-inside:avoid; }

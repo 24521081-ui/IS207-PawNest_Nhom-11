@@ -6,9 +6,9 @@
 <div data-warehouse-page="warehouse-stocktake" <?= $trang !== 'warehouse-stocktake' ? 'hidden' : '' ?>><?php require __DIR__ . '/CountWorkspace.php'; ?></div>
 <section id="wr-draft" hidden aria-label="Lập phiếu nhập">
 <header class="wr-form-toolbar"><button id="wr-back" aria-label="Quay lại danh sách">‹</button><h2>Lập phiếu nhập</h2><button id="wr-add">＋ Bổ sung mặt hàng</button></header>
-<p class="wr-disclosure">Chưa thể gửi duyệt phiếu này. Vui lòng liên hệ quản lý để được hỗ trợ.</p>
 <div id="wr-form-scroll" class="wr-scroll"><table class="wr-form-table"><thead><tr><th>Sản phẩm</th><th>Khả dụng</th><th>Tối thiểu</th><th>Số lượng nhập</th><th><span class="wo-sr">Xóa mặt hàng</span></th></tr></thead><tbody id="wr-form-rows"></tbody></table><p id="wr-empty" hidden>Chưa có mặt hàng. Chọn Bổ sung mặt hàng để tiếp tục.</p></div>
-<footer class="wr-form-footer"><span id="wr-draft-count"></span><div><button id="wr-cancel">Hủy</button><button id="wr-review" class="wr-primary" disabled>Gửi duyệt</button></div></footer>
+<footer class="wr-form-footer"><span id="wr-draft-count"></span><div><button id="wr-cancel">Hủy</button><button id="wr-review" class="wr-primary" disabled aria-describedby="wr-submit-state">Gửi duyệt</button></div></footer>
+<p id="wr-submit-state" class="wr-disclosure">Hệ thống chưa hỗ trợ gửi duyệt phiếu nhập.</p>
 </section>
 <dialog id="wr-confirm" aria-labelledby="wr-confirm-title"><header><h2 id="wr-confirm-title"></h2></header><div id="wr-confirm-content"></div><footer><button id="wr-keep">Giữ lại</button><button id="wr-confirm-action">Xác nhận</button></footer></dialog>
 </div>

@@ -60,9 +60,15 @@
         $('wo-panel').hidden=false;
     }
     root.addEventListener('click',event=>{
-        if(event.target.closest('input'))return;
+        if(event.target.closest('input,label'))return;
         const button=event.target.closest('button') || event.target.closest('tr[data-sku]')?.querySelector('[data-detail]');if(!button)return;
-        if(button.dataset.detail){const item=data.items.find(row=>row[0]===button.dataset.detail);panel(item[0],button,item[1],[['Phiên bản',item[2]],['SKU',item[0]],['Tồn thực tế',`${item[3]} ${item[7]}`],['Giữ chỗ',item[4]],['Khả dụng',item[5]],['Tối thiểu',item[6]],['Tình trạng',S.meta.NEED_REPLENISHMENT.label]]);}
+        if(button.dataset.detail){
+            const item=data.inventory.find(i=>i.sku===button.dataset.detail);
+            if(!item||!window.WarehouseInventoryDetail)return;
+            if(active===item.sku){closePanel();return;}
+            panel(item.sku,button,'Chi tiết tồn kho',[]);
+            $('wo-panel-content').innerHTML=window.WarehouseInventoryDetail(item);
+        }
         if(button.dataset.document){const [group,index]=button.dataset.document.split(':').map(Number),row=data.documents[group].rows[index];window.WarehouseWorkspace.navigate(data.documents[group].route);const selector=group===0?'[data-receipt]':'[data-wc-detail]';[...document.querySelectorAll(selector)].find(b=>b.dataset.receipt===row[0]||b.dataset.wcDetail===row[0])?.click();}
         if(button.dataset.event){const row=data.events[Number(button.dataset.event)];panel('event'+button.dataset.event,button,row[1],[['Thời gian',row[0]],['Tham chiếu',row[2]],['Người thực hiện / lý do','Xem sổ biến động kho.']]);}
         if(button.hasAttribute('data-filter'))window.WarehouseWorkspace.navigate('warehouse-inventory',{inventoryStatus:keys[Number(button.dataset.filter)]});
