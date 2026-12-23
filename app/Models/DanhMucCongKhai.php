@@ -6,7 +6,7 @@ function docSanPhamCongKhai(PDO $db): array
 {
     return $db->query("
         SELECT p.Ma_SP id, p.Ten_SP name, d.Ten_DM_SP category, p.Mo_Ta description,
-            p.Duong_Dan_Anh image, MIN(s.Gia_Ban) price
+            p.Duong_Dan_Anh image, MIN(NULLIF(TRIM(s.Duong_Dan_Anh), '')) variantImage, MIN(s.Gia_Ban) price
         FROM San_Pham p
         JOIN Danh_Muc_San_Pham d ON d.Ma_DM_SP = p.Ma_DM_SP
         JOIN Phien_Ban_SP s ON s.Ma_SP = p.Ma_SP AND s.Trang_Thai = 'Hoạt Động'
@@ -25,7 +25,7 @@ function docChiNhanhCongKhai(PDO $db): array
 function docSkuTheoChiNhanh(PDO $db, ?string $productId = null): array
 {
     $truyVan = $db->prepare("
-        SELECT s.Ma_SP product, s.Ma_SKU id, s.Ten_Phan_Loai name, s.Gia_Ban price
+        SELECT s.Ma_SP product, s.Ma_SKU id, s.Ten_Phan_Loai name, s.Gia_Ban price, s.Duong_Dan_Anh image
         FROM Phien_Ban_SP s
         JOIN San_Pham p ON p.Ma_SP = s.Ma_SP
         WHERE s.Trang_Thai = 'Hoạt Động'
@@ -47,7 +47,7 @@ function docSkuTheoChiNhanh(PDO $db, ?string $productId = null): array
     $cacBienThe = [];
     foreach ($cacDong as $dong) {
         $cacBienThe[$dong['product']][] = ['id'=>$dong['id'], 'name'=>$dong['name'], 'price'=>$dong['price'],
-            'stock'=>$tonTheoSku[$dong['id']] ?? []];
+            'stock'=>$tonTheoSku[$dong['id']] ?? [], 'image'=>$dong['image']];
     }
     return $cacBienThe;
 }
@@ -56,7 +56,7 @@ function docDichVuChamSocCongKhai(PDO $db, ?string $branch): array
 {
     $truyVan = $db->prepare("
         SELECT d.Ma_DV id, d.Ten_DV name, d.Gia_DV price, d.Thoi_Luong_Phut minutes,
-            d.Loai_TC_Tiep_Nhan species, d.Mo_Ta description
+            d.Loai_TC_Tiep_Nhan species, d.Mo_Ta description, dm.Ten_DM_DV group_name
         FROM Dich_Vu d JOIN Danh_Muc_Dich_Vu dm ON dm.Ma_DM_DV = d.Ma_DM_DV
         WHERE d.Trang_Thai = 'Hoạt Động' AND dm.Trang_Thai = 'Hoạt Động' AND EXISTS (
             SELECT 1 FROM Dich_Vu_Chi_Nhanh dc JOIN Chi_Nhanh c ON c.Ma_CN = dc.Ma_CN
@@ -83,7 +83,7 @@ function docLuuTruCongKhai(PDO $db, ?string $branch): array
     $cacPhong = [];
     foreach ($truyVan->fetchAll() as $dong) {
         $cacPhong[$dong['id']] ??= [
-            'name'=>$dong['name'], 'description'=>$dong['description'], 'species'=>$dong['species'],
+            'id'=>$dong['id'], 'name'=>$dong['name'], 'description'=>$dong['description'], 'species'=>$dong['species'],
             'capacity'=>$dong['capacity'], 'weight'=>$dong['weight'], 'packages'=>[],
         ];
         if ($dong['hours'] !== null) {

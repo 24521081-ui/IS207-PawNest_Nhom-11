@@ -1,8 +1,14 @@
-<link rel="stylesheet" href="tainguyen/DatLich.css?v=booking-v5-20261217">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&amp;display=swap">
+<link rel="stylesheet" href="tainguyen/DatLich.css?v=booking-ui-vt01-20261223-detail">
 <div class="booking-prototype">
-    <section class="booking-hero" aria-labelledby="booking-page-title"><div class="container"><h1 id="booking-page-title">Đặt lịch dịch vụ</h1><img src="tainguyen/images/logo/dog.svg" alt="" class="booking-hero-mascot"></div></section>
+    <section class="booking-hero" aria-labelledby="booking-page-title">
+        <div class="container">
+            <p class="booking-hero-signature">PawNest</p>
+            <h1 id="booking-page-title">Đặt lịch dịch vụ</h1>
+        </div>
+    </section>
     <div class="container booking-container">
-        <div class="breadcrumb"><a href="<?= h(url('trang-chu')) ?>">Trang chủ</a> / Đặt lịch</div>
+        <div class="breadcrumb"><a href="<?= h(url('trang-chu')) ?>">Trang chủ</a> <span class="booking-breadcrumb-divider" aria-hidden="true">/</span> <strong aria-current="page">Đặt lịch</strong></div>
         <div class="layout booking-layout">
             <div class="booking-flow">
                 <p id="booking-auth" class="booking-auth" role="status">Đang tải hồ sơ của bạn…</p>
@@ -12,9 +18,9 @@
                     <section class="panel booking-type-panel" aria-labelledby="booking-type-title">
                         <h2 id="booking-type-title"><span class="booking-step">2</span>Hình thức đặt lịch</h2>
                         <div class="needs booking-types" id="booking-types" role="group" aria-labelledby="booking-type-title">
-                            <label><input type="radio" name="booking-need" value="spa"><?= icon('paw') ?><span>Grooming</span></label>
+                            <label><input type="radio" name="booking-need" value="spa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle><path d="m8.2 8.2 11.3 11.3M14 10l5.5-5.5M8.2 15.8l3.6-3.6"></path></svg><span>Grooming</span></label>
                             <label><input type="radio" name="booking-need" value="luu-tru"><?= icon('home') ?><span>Lưu trú</span></label>
-                            <label><input type="radio" name="booking-need" value="ket-hop"><?= icon('calendar') ?><span>Kết hợp</span></label>
+                            <label><input type="radio" name="booking-need" value="ket-hop"><?= icon('paw') ?><span>Kết hợp</span></label>
                         </div>
                     </section>
                     <button type="button" id="booking-next" hidden>Tiếp tục chọn chi nhánh</button>

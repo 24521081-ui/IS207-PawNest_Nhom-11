@@ -47,7 +47,7 @@ if (donationForm) {
         if (!meter) return;
         meter.value = raised;
         $('#donation-total').textContent = money(raised) + ' / ' + money(goal);
-        $('#donation-percent').textContent = Math.floor(raised / goal * 100) + '% mục tiêu mẫu';
+        $('#donation-percent').textContent = Math.floor(raised / goal * 100) + '% mục tiêu';
     }
 
     function renderPayment(message) {

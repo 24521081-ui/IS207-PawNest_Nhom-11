@@ -90,3 +90,105 @@
         font-size: 10px;
     }
 }
+
+.customer-page:has(.account-layout) {
+    --account-ink: #1e2b42;
+    --account-accent: #0c6675;
+    --account-line: rgba(30, 43, 66, .12);
+    background: #f8fafc;
+    color: var(--account-ink);
+    font-family: "Be Vietnam Pro", sans-serif;
+}
+.storefront .customer-page .account-heading {
+    padding-block: clamp(24px, 3.4vw, 42px);
+    margin-top: clamp(14px, 2vw, 24px);
+    border: 1px solid var(--account-line);
+    border-radius: 18px;
+    background: linear-gradient(110deg, #e8f3fa, #f8fafc);
+}
+.storefront .customer-page .account-heading h1 {
+    color: var(--account-accent);
+    font-size: clamp(26px, 3.2vw, 42px);
+    line-height: 1.18;
+}
+.customer-page .account-layout > div > .panel {
+    border-color: var(--account-line);
+    border-radius: 18px;
+}
+.customer-page .account-layout :is(.panel, .notice) {
+    overflow-wrap: anywhere;
+}
+.customer-page .account-layout .btn:not(.danger, .remove, .link) { border-radius: 999px; }
+@media (max-width: 600px) {
+    .storefront .customer-page .account-heading {
+        width: calc(100% - 28px);
+        padding-inline: 16px;
+    }
+}
+.customer-page .account-layout .account-nav {
+    align-self: start;
+    border-color: var(--account-line);
+    border-radius: 16px;
+}
+.customer-page .account-layout .account-nav a {
+    position: relative;
+    margin-bottom: 3px;
+    color: var(--account-ink);
+    font-size: 13px;
+}
+.customer-page .account-layout .account-nav a:is(:hover, .active) {
+    background: rgba(12, 102, 117, .10);
+    color: var(--account-accent);
+}
+.customer-page .account-layout .account-nav a.active::before {
+    position: absolute;
+    inset: 8px auto 8px 4px;
+    width: 3px;
+    border-radius: 999px;
+    background: var(--account-accent);
+    content: "";
+}
+
+.customer-page #account-overview { border-color: var(--account-line); border-radius: 16px; }
+.customer-page #account-overview .service-stats {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 12px;
+}
+.customer-page #account-overview .stat {
+    grid-column: span 3;
+    min-height: 106px;
+    justify-content: flex-start;
+    padding: clamp(12px, 2vw, 18px);
+    border: 1px solid var(--account-line);
+    border-radius: 16px;
+    background: #fff;
+}
+.customer-page #account-overview .stat:nth-child(n+5) { grid-column: span 4; }
+.customer-page #account-overview .stat:is(:hover, :focus-visible) { border-color: var(--account-accent); background: #f1f8f9; }
+.customer-page #account-overview .stat b { color: var(--account-accent); font-size: clamp(25px, 3vw, 36px); line-height: 1.1; }
+.customer-page #account-overview .stat span { color: #64748b; font-size: 13px; }
+
+.customer-page .account-notification-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-block: 22px 12px;
+}
+.customer-page .account-notification-heading h3 { margin: 0; }
+.customer-page #overview-refresh {
+    min-height: 44px;
+    border: 1px solid var(--account-accent);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--account-accent);
+}
+.customer-page #overview-refresh:hover { background: #eaf4f5; }
+.customer-page #overview-notifications li { padding: 12px 0; border-color: var(--account-line); }
+.customer-page #overview-notifications > li a { display: block; margin-bottom: 4px; overflow-wrap: anywhere; }
+
+@media (max-width: 960px) {
+    .customer-page #account-overview .stat:nth-child(n) { grid-column: span 6; }
+    .customer-page #account-overview .stat:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}

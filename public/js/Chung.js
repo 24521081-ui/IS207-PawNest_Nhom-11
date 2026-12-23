@@ -40,6 +40,14 @@ function normalizeCartLine(item) {
     return product ? { id: product.id, qty: Math.min(20, item.qty), selected: item.selected !== false, variant: product.variant } : null;
 }
 
+function catalogLineImage(productId, skuId, serverImage) {
+    const product = source.catalogProducts?.find(row => row.id === productId);
+    const variant = cartCatalog?.variants?.[productId]?.find(row => row.id === skuId);
+    const imageFromCart = /^(?:api\/anh\.php\?ten=[a-f0-9]{48}\.(?:jpg|png|webp)|tainguyen\/images\/(?:[a-z0-9_-]+\/)*[a-z0-9_.-]+\.(?:png|jpe?g|webp|avif))$/i.test(serverImage ?? '')
+        ? serverImage : null;
+    const exact = variant?.image ?? imageFromCart ?? product?.image;
+    return { image: exact ?? product?.fallbackImage ?? null, illustrative: !exact && !!product?.fallbackImage };
+}
 function purchaseDetails(item) {
     if (item.product) return item.product;
     if (!item.sku) {
@@ -52,7 +60,7 @@ function purchaseDetails(item) {
     const available = sku?.stock[item.branch];
     if (!product || !sku || !branch || available == null)
         return null;
-    return { name: product.name, image: product.image, price: Number(sku.price),
+    return { name: product.name, ...catalogLineImage(item.id, item.sku), price: Number(sku.price),
         variant: sku.name + ' · ' + branch, limit: Math.floor(Number(available)) };
 }
 try {
@@ -110,8 +118,11 @@ function notify(message) {
 }
 function updateHeader() {
     const badge = $('#header .badge');
-    if (badge)
-        badge.textContent = state.cart.reduce((sum, x) => sum + x.qty, 0);
+    if (badge) {
+        const count = state.cart.reduce((sum, x) => sum + x.qty, 0);
+        badge.textContent = count;
+        badge.toggleAttribute('data-empty', count === 0);
+    }
 }
 function save() {
     try {
@@ -534,7 +545,7 @@ function applyServerCart(data, addedKey = null) {
         const item = { id: row.Ma_SP, sku: row.Ma_SKU, branch: row.Ma_CN, qty: row.So_Luong,
             version: row.Ma_Phien, available: row.Co_The_Dat, onSale: row.Dang_Ban,
             product: { name: row.Ten_SP,
-                image: row.Duong_Dan_Anh ? P.img(row.Duong_Dan_Anh) : source.catalogProducts?.find(p => p.id === row.Ma_SP)?.image,
+                ...catalogLineImage(row.Ma_SP, row.Ma_SKU, row.Duong_Dan_Anh),
                 variant: row.Ten_Phan_Loai + ' · ' + row.Ten_CN,
                 price: row.Gia_Ban, limit: row.Dang_Ban ? Math.floor(Number(row.SL_Kha_Dung)) : 0 } };
         const key = cartLineKey(item);

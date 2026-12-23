@@ -3,7 +3,7 @@
     <div id="checkout-empty" class="section" hidden><div class="empty"><h3>Chưa có sản phẩm được chọn</h3><a class="btn" href="<?= h(url('gio-hang')) ?>">Về giỏ hàng</a></div></div>
     <form id="checkout-form" class="layout">
         <fieldset id="checkout-fields" style="border:0;margin:0;padding:0;min-width:0" disabled>
-            <div class="panel"><img class="form-decoration cartoon-peek" src="<?= h(anh('art/dog.svg')) ?>" alt=""><h2>Thông tin nhận hàng</h2>
+            <div class="panel"><h2>Thông tin nhận hàng</h2>
                 <label class="field">Cách nhận hàng<select name="shipping_id" required><option value="">Chọn cách nhận hàng</option></select></label>
                 <div id="checkout-address-panel" hidden>
                     <label class="field">Địa chỉ nhận hàng<select name="address_id"><option value="">Chọn địa chỉ</option></select></label>

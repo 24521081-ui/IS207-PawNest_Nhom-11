@@ -1,0 +1,148 @@
+.storefront-header-modern { --store-header-height: 92px; }
+
+.storefront-header-modern #header { height: var(--store-header-height); }
+
+.storefront-header-modern #header .store-header-booking { border-radius: 9999px; }
+
+.storefront-header-modern #header .store-header-booking[href="index.php?trang=dat-lich"] {
+    background: #fff;
+    border: 1.5px solid #1e2b42;
+    box-shadow: none;
+    color: #1e2b42;
+    transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease;
+}
+
+.storefront-header-modern #header .store-header-booking[href="index.php?trang=dat-lich"]:is(:hover, :focus-visible) {
+    background: #1e2b42;
+    color: #fff;
+    transform: none;
+}
+
+.storefront-header-modern #header .actions .badge {
+    inset: 1px 0 auto auto;
+    min-width: 16px;
+    height: 16px;
+    padding-inline: 3px;
+    border: 1px solid #fff;
+    color: var(--store-ink);
+}
+
+@media (max-width: 760px) {
+    .storefront-header-modern { --store-header-height: 70px; }
+}
+
+.storefront-header-modern #header .badge[data-empty] {
+    display: none;
+}
+
+.storefront-header-modern #header .logo {
+    gap: 5px;
+}
+
+.storefront-header-modern #header nav.mobile-open {
+    top: var(--store-header-height);
+}
+
+@media (min-width: 1051px) {
+    .storefront-header-modern #header .header-inner {
+        max-width: none;
+        padding-inline: 3.1vw 4.9vw;
+        gap: clamp(20px, calc(10vw - 92px), 56px);
+    }
+
+    .storefront-header-modern #header .logo {
+        font-size: clamp(24px, 1.95vw, 30px);
+        white-space: nowrap;
+    }
+
+    .storefront-header-modern #header .logo svg {
+        width: clamp(29px, 2.6vw, 40px);
+        height: auto;
+    }
+
+    .storefront-header-modern #header nav {
+        margin-left: 0;
+        gap: clamp(16px, calc(7vw - 60px), 48px);
+    }
+
+    .storefront-header-modern #header nav > .navitem > a {
+        font-size: clamp(14px, 1.1vw, 17px);
+        white-space: nowrap;
+    }
+
+    .storefront-header-modern #header .actions {
+        margin-left: auto;
+        gap: clamp(4px, 0.8vw, 14px);
+    }
+
+    .storefront-header-modern #header .actions > .iconbtn {
+        display: grid;
+        place-items: center;
+        width: 44px;
+        padding: 0;
+    }
+
+    .storefront-header-modern #header .actions > .iconbtn svg {
+        width: clamp(22px, 1.7vw, 27px);
+        height: auto;
+        stroke-width: 1.8;
+    }
+
+    .storefront-header-modern #header .actions > .store-header-booking {
+        min-width: clamp(108px, 9.8vw, 165px);
+        min-height: 44px;
+        padding: 8px 16px;
+        font-size: clamp(13px, 1.04vw, 15px);
+    }
+}
+
+.storefront-header-modern #header .actions > .iconbtn {
+    border-radius: 9999px;
+    transition: background-color .18s ease, transform .18s ease;
+}
+
+.storefront-header-modern #header .actions > .iconbtn:is(:hover, :focus-visible) {
+    background-color: var(--store-header-icon-hover, rgb(30 43 66 / .08));
+    transform: scale(1.06);
+}
+
+@media (min-width: 1051px) {
+    .storefront-header-modern #header nav > .navitem > a {
+        position: relative;
+        transition: opacity .2s ease;
+    }
+
+    .storefront-header-modern #header nav > .navitem > a::after {
+        position: absolute;
+        inset-inline: 0;
+        top: calc(50% + .85em);
+        height: 1px;
+        background: currentColor;
+        content: "";
+        pointer-events: none;
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform .2s ease;
+    }
+
+    .storefront-header-modern #header nav > .navitem > a:is(:hover, :focus-visible) {
+        color: var(--store-header-nav-hover, #1e2b42);
+        opacity: .88;
+    }
+
+    .storefront-header-modern #header nav > .navitem > a:is(:hover, :focus-visible)::after {
+        transform: scaleX(1);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .storefront-header-modern #header nav > .navitem > a,
+    .storefront-header-modern #header nav > .navitem > a::after,
+    .storefront-header-modern #header .actions > .iconbtn {
+        transition: none;
+    }
+
+    .storefront-header-modern #header .actions > .iconbtn:is(:hover, :focus-visible) {
+        transform: none;
+    }
+}

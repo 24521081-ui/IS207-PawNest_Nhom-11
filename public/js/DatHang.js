@@ -58,7 +58,10 @@
 
     function renderCheckoutLines() {
         P.mount('#checkout-items', checkoutLines.map(line => `<div class="row small">
-            <span>${esc(line.name)} × ${line.quantity}<br><small>${esc(line.sku_id)} · ${esc(line.branchName)}</small></span>
+            <span class="checkout-line-detail">${line.image ? `<img class="checkout-line-image" src="${esc(line.image)}" alt="">` : ''}
+                <span>${esc(line.name)} × ${line.quantity}<br><small>${esc([line.variant, line.branchName].filter(Boolean).join(' · '))}</small>
+                    ${line.illustrative ? '<br><small>Ảnh minh họa</small>' : ''}</span>
+            </span>
             <b>${money(Number(line.price) * line.quantity)}</b>
         </div>`).join('') + (muaTheoKhoangCach ? nguonDinhVi : ''));
         const branches = new Map(checkoutLines.map(line => [line.branch_id, line.branchName]));
@@ -120,7 +123,9 @@
                 checkoutLines = [{
                     sku_id: choice.sku, branch_id: choice.branch, quantity: Number(choice.qty),
                     price: choice.price, branchName: choice.branchName ?? choice.branch,
-                    name: source.catalogProducts?.find(product => product.id === choice.id)?.name ?? choice.sku
+                    name: source.catalogProducts?.find(product => product.id === choice.id)?.name ?? 'Sản phẩm đã chọn',
+                    variant: cartCatalog?.variants?.[choice.id]?.find(row => row.id === choice.sku)?.name,
+                    ...catalogLineImage(choice.id, choice.sku)
                 }];
             } else {
                 await loadServerCart();
@@ -128,7 +133,8 @@
                 checkoutLines = state.cart.filter(item => item.available &&
                     selected.get(cartLineKey(item)) === item.version).map(item => ({
                     sku_id: item.sku, branch_id: item.branch, quantity: Number(item.qty), version:item.version,
-                    price: item.product.price, branchName: item.branch, name: item.product.name + ' · ' + item.product.variant
+                    price: item.product.price, name: item.product.name, variant: item.product.variant,
+                    image: item.product.image, illustrative: item.product.illustrative
                 }));
                 if (checkoutLines.length !== selected.size) {
                     checkoutLines = [];

@@ -14,8 +14,10 @@
         <?php endforeach; ?>
     </div>
     <p id="overview-feedback" role="status">Đang tải tổng quan…</p>
-    <button type="button" class="btn outline sm" id="overview-refresh">Làm mới</button>
-    <h3>Cập nhật dịch vụ</h3>
+    <div class="account-notification-heading">
+        <h3>Cập nhật dịch vụ</h3>
+        <button type="button" class="btn outline sm" id="overview-refresh">Làm mới</button>
+    </div>
     <ul id="overview-notifications" class="service-notifications" aria-live="polite"></ul>
 </section>
 <div class="panel"><h2>Đặt lịch dịch vụ</h2><p>Đặt spa hoặc một kỳ nghỉ. PawNest luôn sẵn sàng chào đón.</p><a class="btn" href="<?= h(url('dat-lich')) ?>">Đặt lịch dịch vụ</a> <a class="btn outline" id="continue-booking-draft" href="<?= h(url('dat-lich',['ban-nhap'=>'1'])) ?>" hidden>Tiếp tục bản nháp</a><div id="pending-booking-requests" hidden></div></div>

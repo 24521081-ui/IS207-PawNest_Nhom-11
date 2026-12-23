@@ -51,8 +51,13 @@ function renderCart() {
         row.querySelector('[data-select]').disabled = !item.available || cartBusy;
         row.querySelector('[data-select]').setAttribute('aria-label', 'Chọn ' + name);
         row.querySelectorAll('[data-product-link]').forEach(a => a.href = P.url('chi-tiet-san-pham', { id: item.id }));
-        if (product?.image) row.querySelector('img').src = product.image;
-        else row.querySelector('img').hidden = true;
+        const photo = row.querySelector('img');
+        if (product?.image) {
+            photo.src = product.image;
+            photo.alt = product.illustrative ? 'Ảnh minh họa' : '';
+        } else {
+            photo.hidden = true;
+        }
         row.querySelector('[data-product-name]').textContent = name;
         row.querySelector('[data-variant]').textContent = product?.variant ?? [item.sku, item.branch].filter(Boolean).join(' · ');
         row.querySelector('[data-price]').textContent = product ? money(product.price) : 'Chưa có giá';
@@ -60,6 +65,7 @@ function renderCart() {
         row.querySelector('[data-qty="1"]').disabled = cartBusy || item.qty >= (product?.limit ?? 0);
         row.querySelector('[data-qty="-1"]').disabled = cartBusy || item.qty <= 1 || !product?.limit;
         row.querySelectorAll('[data-remove]').forEach(button => { button.disabled = cartBusy; });
+        row.querySelector('[data-cart-image-credit]').hidden = !product?.illustrative;
         row.querySelector('[data-cart-stock]').textContent = !item.onSale ? 'Sản phẩm hoặc chi nhánh đã ngừng phục vụ.'
             : !product ? 'Chưa xác minh được sản phẩm hoặc tồn tại chi nhánh.'
             : item.qty > product.limit ? `Tồn khả dụng: ${product.limit}. Hãy giảm số lượng hoặc bỏ chọn món này.` : '';

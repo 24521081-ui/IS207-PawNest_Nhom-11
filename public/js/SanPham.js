@@ -102,81 +102,133 @@ async function saveCatalogLine(line) {
     return true;
 }
 
-function setupCatalogPurchase(form, id, variants, branchNames, choice, onAdded) {
+function setupCatalogPurchase(form, id, variants, branchNames, choice, onAdded, gallery) {
     const skuField = form.elements.sku;
+    const branchField = form.elements.branch;
     const qty = form.elements.quantity;
     const price = form.querySelector('[data-purchase-price]');
-    const branchList = form.querySelector('[data-purchase-branches]');
+    const stockMessage = form.querySelector('[data-purchase-stock]');
+    const retry = form.querySelector('[data-purchase-retry]');
     const status = form.querySelector('[data-purchase-status]');
     const add = form.querySelector('[type="submit"]');
     const buy = form.querySelector('[data-buy-now]');
-    const number = new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 3 });
+    const steps = [...form.querySelectorAll('[data-purchase-step]')];
+    const number = new Intl.NumberFormat('vi-VN');
     let sending = false;
+    let stockState = 'idle';
+    let quantities = {};
+    let revision = 0;
     const activeSku = () => variants.find(sku => sku.id === skuField.value);
-    const selectedBranch = () => form.querySelector('[name="branch"]:checked')?.value ?? '';
-    const line = () => ({ id, sku: skuField.value, branch: selectedBranch(), qty: qty ? qty.valueAsNumber : 1, selected: true });
+    const line = () => ({ id, sku: skuField.value, branch: branchField.value, qty: qty ? qty.valueAsNumber : 1, selected: true });
+    const limitAt = branch => quantities[branch] ?? 0;
+
     function message(value) {
         status.textContent = value;
         status.hidden = !value;
     }
+
     function updateControls() {
         const item = line();
-        const limit = stockLimit(activeSku(), item.branch);
-        const valid = Number.isSafeInteger(item.qty) && item.qty > 0 && item.qty <= limit;
-        const maxStock = Math.max(0, ...Object.keys(branchNames).map(branch => stockLimit(activeSku(), branch)));
+        const limit = limitAt(item.branch);
+        const valid = stockState === 'ready' && limit > 0 && Number.isSafeInteger(item.qty) && item.qty > 0 && item.qty <= limit;
+        skuField.disabled = sending;
+        branchField.disabled = sending || stockState !== 'ready' || !Object.keys(branchNames).length;
         if (qty) {
-            if (maxStock) qty.max = maxStock;
+            qty.disabled = sending || stockState !== 'ready' || limit < 1;
+            if (limit > 0) qty.max = limit;
             else qty.removeAttribute('max');
-            qty.disabled = !maxStock;
+            for (const button of steps) {
+                button.disabled = qty.disabled || (Number(button.dataset.purchaseStep) < 0 ? item.qty <= 1 : item.qty >= limit);
+            }
         }
         add.disabled = sending || !valid;
-        if (buy) buy.disabled = sending || !Number.isSafeInteger(item.qty) || item.qty < 1 || item.qty > (item.branch ? limit : maxStock);
-        if (!sending) message(limit && !valid ? 'Nhập số lượng từ 1 đến ' + number.format(limit) + ' theo tồn chi nhánh.' : '');
+        if (buy) buy.disabled = sending || !valid;
+        if (!sending) message(limit > 0 && stockState === 'ready' && !valid ? 'Nhập số lượng từ 1 đến ' + number.format(limit) + ' theo tồn chi nhánh.' : '');
     }
-    function showSku(preferredBranch) {
+
+    function renderStock(preferredBranch) {
+        const options = Object.entries(branchNames).map(([id, name]) => {
+            const count = quantities[id];
+            const description = count == null ? 'Chưa có dữ liệu' : count < 1 ? 'Hết hàng' : 'Còn ' + number.format(count);
+            const option = new Option(name + ' — ' + description, id);
+            option.disabled = count == null || count < 1;
+            return option;
+        });
+        branchField.replaceChildren(new Option('Chọn chi nhánh', ''), ...options);
+        branchField.value = limitAt(preferredBranch) > 0 ? preferredBranch : '';
+    }
+
+    function describeStock() {
+        stockMessage.textContent = branchField.value
+            ? 'Còn ' + number.format(limitAt(branchField.value)) + ' sản phẩm tại chi nhánh đã chọn.'
+            : 'Chọn chi nhánh còn hàng để mua.';
+    }
+
+    async function loadStock(preferredBranch, checkBranch = false) {
         const sku = activeSku();
-        price.textContent = sku ? money(sku.price) : '';
-        branchList.replaceChildren();
-        if (!sku || !Object.keys(branchNames).length) {
-            branchList.textContent = sku ? 'Chưa có chi nhánh đang hoạt động.' : 'Chọn phân loại để xem tồn.';
+        const ticket = ++revision;
+        stockState = sku ? 'loading' : 'idle';
+        retry.hidden = true;
+        if (!checkBranch) {
+            price.textContent = sku ? money(sku.price) : '';
+            if (gallery) showCatalogImage(sku?.image ?? gallery.baseImage, gallery);
+            if (qty) qty.value = 1;
         }
-        if (sku) for (const [branch, name] of Object.entries(branchNames)) {
-            const count = sku.stock[branch];
-            const row = document.createElement('label');
-            row.className = 'catalog-branch';
-            const radio = document.createElement('input');
-            radio.type = 'radio';
-            radio.name = 'branch';
-            radio.value = branch;
-            radio.disabled = stockLimit(sku, branch) < 1;
-            radio.checked = !radio.disabled && preferredBranch === branch;
-            const label = document.createElement('span');
-            label.textContent = name;
-            const stock = document.createElement('strong');
-            stock.textContent = count == null ? 'Chưa có dữ liệu'
-                : Number(count) === 0 ? 'Hết hàng' : number.format(count) + ' khả dụng';
-            row.append(radio, label, stock);
-            branchList.appendChild(row);
+        stockMessage.textContent = sku ? 'Đang kiểm tra tồn kho…' : 'Chọn phân loại để xem tồn.';
+        updateControls();
+        if (!sku) {
+            branchField.replaceChildren(new Option('Chọn chi nhánh', ''));
+            return;
+        }
+        const query = new URLSearchParams({action: checkBranch ? 'kha-dung' : 'theo-sku', ma_sku: sku.id});
+        if (checkBranch) query.set('ma_cn', preferredBranch);
+        try {
+            const { data } = await P.api('api/ton-kho.php?' + query);
+            if (ticket !== revision) return;
+            const readQuantity = value => value === null || !Number.isFinite(Number(value)) || Number(value) < 0
+                ? null : Math.floor(Number(value));
+            const rows = checkBranch ? [data] : data.Chi_Nhanh;
+            if (!Array.isArray(rows) || rows.some(row => !row.Ma_CN || row.SL_Kha_Dung === undefined)) {
+                throw new Error('Phản hồi tồn kho thiếu dữ liệu.');
+            }
+            const fresh = Object.fromEntries(rows.map(row => [row.Ma_CN, readQuantity(row.SL_Kha_Dung)]));
+            quantities = checkBranch ? { ...quantities, ...fresh } : fresh;
+            stockState = 'ready';
+            if (qty && checkBranch && (limitAt(preferredBranch) < 1 || qty.valueAsNumber > limitAt(preferredBranch))) qty.value = 1;
+            renderStock(preferredBranch);
+            if (preferredBranch && !branchField.value) stockMessage.textContent = 'Chi nhánh vừa chọn không còn đủ hàng hoặc chưa có dữ liệu tồn.';
+            else if (!Object.keys(branchNames).length) stockMessage.textContent = 'Chưa có chi nhánh đang hoạt động.';
+            else describeStock();
+            const item = line();
+            if (item.branch) rememberPurchaseChoice(item);
+        } catch {
+            if (ticket !== revision) return;
+            stockState = 'error';
+            quantities = {};
+            branchField.replaceChildren(new Option('Chọn chi nhánh', ''));
+            stockMessage.textContent = 'Chưa tải được tồn kho. Hãy thử lại.';
+            retry.hidden = false;
         }
         updateControls();
     }
 
-    skuField.replaceChildren(new Option('Chọn phân loại', ''), ...variants.map(sku => new Option(sku.name + ' · ' + sku.id, sku.id)));
+    skuField.replaceChildren(new Option('Chọn phân loại', ''), ...variants.map(sku => new Option(sku.name, sku.id)));
     skuField.value = variants.some(sku => sku.id === choice?.sku) ? choice.sku : qty || variants.length === 1 ? variants[0].id : '';
-    function rememberCurrentBranch() {
-        const item = line();
-        if (stockLimit(activeSku(), item.branch) > 0) rememberPurchaseChoice(item);
-    }
-    skuField.addEventListener('change', () => {
-        showSku(selectedBranch());
-        rememberCurrentBranch();
+    skuField.addEventListener('change', () => loadStock(branchField.value));
+    branchField.addEventListener('change', () => {
+        if (branchField.value) loadStock(branchField.value, true);
+        else {
+            describeStock();
+            updateControls();
+        }
     });
-    branchList.addEventListener('change', () => {
-        updateControls();
-        rememberCurrentBranch();
-    });
+    retry.addEventListener('click', () => loadStock(branchField.value));
     qty?.addEventListener('input', updateControls);
-    showSku(choice?.branch);
+    for (const button of steps) button.addEventListener('click', () => {
+        qty.value = Math.max(1, Math.min(limitAt(branchField.value), (qty.valueAsNumber || 1) + Number(button.dataset.purchaseStep)));
+        updateControls();
+    });
+    loadStock(choice?.branch);
 
     form.addEventListener('submit', async event => {
         event.preventDefault();
@@ -204,7 +256,7 @@ function setupCatalogPurchase(form, id, variants, branchNames, choice, onAdded) 
         try {
             const item = line();
             const { data } = await P.api('api/gio-hang.php?action=mua-ngay', {
-                method: 'POST', body: { sku_id: item.sku, quantity: item.qty, ...(item.branch ? {branch_id:item.branch} : {}) }
+                method: 'POST', body: { sku_id: item.sku, quantity: item.qty, branch_id: item.branch }
             });
             sessionStorage.setItem('pawnest-buy-now', JSON.stringify([{
                 id: data.Ma_SP, sku: data.Ma_SKU, branch: data.Ma_CN, qty: data.So_Luong,
@@ -220,10 +272,32 @@ function setupCatalogPurchase(form, id, variants, branchNames, choice, onAdded) 
     });
 }
 
+function showCatalogImage(path, gallery) {
+    const main = $('#product-gallery-main');
+    if (!main) return;
+    main.hidden = !path;
+    $('[data-gallery-empty]').hidden = !!path;
+    const illustrative = !!path && path === gallery.fallbackImage;
+    $('[data-gallery-credit]').hidden = !illustrative;
+    if (path) {
+        main.src = path;
+        main.alt = (illustrative ? 'Ảnh minh họa · ' : '') + gallery.name;
+    } else {
+        main.removeAttribute('src');
+    }
+    document.querySelectorAll('[data-gallery-src]').forEach(button => {
+        button.setAttribute('aria-pressed', String(button.dataset.gallerySrc === path));
+    });
+}
+
 const catalogStock = $('#catalog-stock-data');
 if (catalogStock) {
-    const { product, variants, branches: branchNames } = JSON.parse(catalogStock.textContent);
-    setupCatalogPurchase($('[data-catalog-purchase]'), product, variants, branchNames, readPurchaseChoice(product));
+    const gallery = JSON.parse(catalogStock.textContent);
+    const { product, variants, branches } = gallery;
+    document.querySelectorAll('[data-gallery-src]').forEach(button => {
+        button.addEventListener('click', () => showCatalogImage(button.dataset.gallerySrc, gallery));
+    });
+    setupCatalogPurchase($('[data-catalog-purchase]'), product, variants, branches, readPurchaseChoice(product), null, gallery);
 } else if (stock) {
     $('#variant').addEventListener('change', () => {
         stockBranch = null;
@@ -249,12 +323,12 @@ if (productFilters) {
 }
 
 const quickTemplate = $('#catalog-quick-template');
-if (quickTemplate) $('.catalog').addEventListener('click', async event => {
+if (quickTemplate) document.addEventListener('click', async event => {
     const trigger = event.target.closest('[data-quick-product]');
     if (!trigger || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     const id = trigger.dataset.quickProduct;
-    const product = source.catalogProducts.find(item => item.id === id);
+    const product = source.catalogProducts?.find(item => item.id === id);
     const variants = cartCatalog?.variants?.[id] ?? [];
     const branchNames = cartCatalog?.branches ?? {};
     const possible = variants.flatMap(sku => Object.keys(branchNames)
@@ -286,7 +360,7 @@ if (quickTemplate) $('.catalog').addEventListener('click', async event => {
     dialog.append(quickTemplate.content.cloneNode(true));
     dialog.classList.add('catalog-quick-dialog');
     dialog.setAttribute('aria-labelledby', 'catalog-quick-title');
-    $('#catalog-quick-title').textContent = product.name;
+    $('#catalog-quick-title').textContent = product?.name ?? trigger.getAttribute('aria-label');
     const form = dialog.querySelector('[data-catalog-purchase]');
     setupCatalogPurchase(form, id, variants, branchNames, null, closeModal);
     form.elements.sku.focus();
