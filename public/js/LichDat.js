@@ -32,7 +32,7 @@
             ...h,
             Dang_Luu_Tru: data.Phong.some(room=>room.Trang_Thai==='Đang Lưu Trú'),
             Dang_Grooming: data.Chi_Tiet.some(service=>service.Trang_Thai==='Đang Thực Hiện'),
-            Da_Xong: [...data.Phong,...data.Chi_Tiet].every(item=>item.Trang_Thai==='Hoàn Thành'),
+            Da_Xong: [...data.Phong,...data.Chi_Tiet].every(item=>['Hoàn Thành','Đã Hủy'].includes(item.Trang_Thai)),
             Hoa_Don: data.Hoa_Don,
             Chi_Phi: data.Chi_Phi
         });

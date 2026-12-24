@@ -3,14 +3,14 @@ declare(strict_types=1);
 
 function coNguonTiepNhanDatLich(PDO $pdo): bool
 {
-    return (bool)$pdo->query("SELECT 1 FROM information_schema.TABLES
-        WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='Tiep_Nhan_Dat_Lich'")->fetchColumn();
+    return (bool)$pdo->query("SELECT 1 FROM information_schema.COLUMNS
+        WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='Dat_Lich' AND COLUMN_NAME='Thoi_Diem_Tiep_Nhan'")->fetchColumn();
 }
 
 function coNguonBanGiaoDatLich(PDO $pdo): bool
 {
-    return (bool)$pdo->query("SELECT 1 FROM information_schema.TABLES
-        WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='Ban_Giao_Dat_Lich'")->fetchColumn();
+    return (bool)$pdo->query("SELECT 1 FROM information_schema.COLUMNS
+        WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='Dat_Lich' AND COLUMN_NAME='Thoi_Diem_Ban_Giao'")->fetchColumn();
 }
 
 function maThuDangSuDungDichVu(array $detail): array

@@ -43,6 +43,7 @@
                 throw saveError;
             }
         },
+        submit: (count, items) => api('gui-duyet',{id:count.Ma_PKK},{phien:count.phien,items}),
         cancel: count => api('huy',{id:count.Ma_PKK},{phien:count.phien})
     };
 })();

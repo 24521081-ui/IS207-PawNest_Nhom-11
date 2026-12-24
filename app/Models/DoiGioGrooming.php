@@ -44,10 +44,8 @@ function phuongAnDoiGioGrooming(PDO $pdo, array $actor, string $id, string $day)
         'Lịch Grooming không còn đủ điều kiện điều chỉnh.');
     $snapshot = duLieuPhanCongLeTan($pdo,$head['Ma_CN'],$day);
     $result = ['Ngay'=>$day,'Den_Ngay'=>$lastDay,'Phi'=>PHI_DOI_GIO_GROOMING,'Gio_Hen_Hien_Tai'=>$original,'slots'=>[]];
-    $staff = array_filter($snapshot['Nhan_Vien'],static fn($employee)=>$employee['Ca'] && $employee['Ky_Nang']);
+    $staff = array_filter($snapshot['Nhan_Vien'],static fn($employee)=>$employee['Ca']);
     if (!array_filter(array_column($snapshot['Nhan_Vien'],'Ca'))) return $result+['Ly_Do'=>'CHUA_CO_CA'];
-    $skills = array_merge([], ...array_column($staff,'Ky_Nang'));
-    if (array_diff(array_column($jobs,'Ma_DV'),$skills)) return $result+['Ly_Do'=>'THIEU_CHUYEN_MON'];
     $pets = array_unique(array_column($jobs,'Ma_TC'));
     $marks = implode(',',array_fill(0,count($pets),'?'));
     $open = $day.' '.$policy['gio_mo'].':00';
@@ -68,7 +66,7 @@ function phuongAnDoiGioGrooming(PDO $pdo, array $actor, string $id, string $day)
         FROM CT_Dat_Phong r JOIN CT_TC_Dat_Phong x USING(Ma_CT_DP) JOIN Dat_Lich d USING(Ma_DL)
         WHERE x.Ma_TC IN ($marks) AND r.Trang_Thai<>'Đã Hủy' AND ($active OR d.Trang_Thai='Hoàn Thành') AND r.Nhan_Phong_Du_Kien<?",
         [...$pets,$close])->fetchAll();
-    $busyStaff = array_filter($snapshot['Cong_Viec'],static fn($task)=>$task['Loai']==='cleaning' && $task['Bat_Dau_Du_Kien']);
+    $busyStaff = array_filter($snapshot['Cong_Viec'],static fn($task)=>$task['Loai']!=='grooming' && $task['Bat_Dau_Du_Kien']);
     $staffLimit = congSuatDanhNghiaGrooming($head['Ma_CN'],$pdo)['Cong_Suat_Danh_Nghia'];
     if (!$staffLimit) return $result;
     foreach ($jobs as &$job) {
@@ -100,7 +98,7 @@ function phuongAnDoiGioGrooming(PDO $pdo, array $actor, string $id, string $day)
             foreach ($staff as $employee) {
                 $worker=$employee['Ma_NV'];$shift=$employee['Ca'];
                 if ($start<$day.' '.$shift['Bat_Dau'] || $end>$day.' '.$shift['Ket_Thuc']
-                    || !in_array($job['Ma_DV'],$employee['Ky_Nang'],true) || in_array($worker,array_column($overlapping,'Ma_NV'),true)
+                    || in_array($worker,array_column($overlapping,'Ma_NV'),true)
                     || array_filter($busyStaff,static fn($task)=>$task['Ma_NV']===$worker && $task['Bat_Dau_Du_Kien']<$end && $start<$task['Ket_Thuc_Du_Kien'])) continue;
                 $workers[]=$worker;
             }

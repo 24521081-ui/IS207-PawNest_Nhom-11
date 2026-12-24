@@ -63,7 +63,7 @@
         if ((row.Trang_Thai === 'Đã Xác Nhận' || row.Trang_Thai === 'Chờ Duyệt') && Number.isFinite(intakeMs) && intakeMs < nowMs) {
             list.push({ kind: 'intake', overdueMinutes: Math.max(1, Math.round((nowMs - intakeMs) / 60000)) });
         }
-        if (row.Trang_Thai === 'Đang Thực Hiện' && Number.isFinite(handoverMs) && handoverMs < nowMs) {
+        if (!row.Gio_Ban_Giao_Thuc_Te && row.Trang_Thai === 'Đang Thực Hiện' && Number.isFinite(handoverMs) && handoverMs < nowMs) {
             list.push({ kind: 'handover', overdueMinutes: Math.max(1, Math.round((nowMs - handoverMs) / 60000)) });
         }
         return list;
@@ -82,7 +82,7 @@
                 service: svc,
                 plannedIntake: item.Gio_Giao || item.Ngay_Tao,
                 plannedHandover: item.Gio_Nhan || null,
-                status: item.Trang_Thai,
+                status: item.Trang_Thai === 'Đang Thực Hiện' && Number(item.Da_Xong) ? P.bookingStage(item) : item.Trang_Thai,
                 priorityGroup: pg,
                 warnings: warns,
                 raw: item
@@ -319,7 +319,7 @@
             if (dl.Trang_Thai === 'Đang Thực Hiện' && hd?.Trang_Thai === 'Đã Phát Hành' && conLai > 0) {
                 actions.push(button('Thu phần còn lại', 'lifecycle', `class="be-btn-primary" data-op="thanh-toan-con-lai-thu" data-id="${esc(dl.Ma_DL)}"`));
             }
-            if (dl.Trang_Thai === 'Đang Thực Hiện' && allItemsDone && hd?.Trang_Thai === 'Đã Phát Hành' && conLai <= 0) {
+            if (!detail.Ban_Giao?.Thoi_Diem && dl.Trang_Thai === 'Đang Thực Hiện' && allItemsDone && hd?.Trang_Thai === 'Đã Phát Hành' && conLai <= 0) {
                 actions.push(button('Bàn giao thú cưng', 'lifecycle', `class="be-btn-primary" data-op="ban-giao" data-id="${esc(dl.Ma_DL)}"`));
             }
 
@@ -343,7 +343,7 @@
                 ? pairs(detail.Ho_So_Thu_Cung.map(p => [p.Ten_TC, `${p.Loai || ''}${p.Giong ? ' · ' + p.Giong : ''}${p.Can_Nang_Kg ? ' · ' + p.Can_Nang_Kg + ' kg' : ''}`]))
                 : '<p>Chưa có thông tin thú cưng.</p>';
 
-            return `<h2>${esc(dl.Ma_DL || row.id)}</h2><p>${esc(dl.Trang_Thai || row.status)} · ${esc(timeLabel(row.plannedIntake))}</p>${alertHtml}${actions.length ? `<div class="bb-action-bar">${actions.join('')}</div>` : ''}${warnings(row).length ? section('Cảnh báo', warnings(row).map(w => `<p class="bb-warning"><span aria-hidden="true">!</span>${esc(warningLabels[w.kind])}${typeof w.overdueMinutes === 'number' ? ' · trễ ' + num(w.overdueMinutes) + ' phút' : ''}</p>`).join('')) : ''}${section('Thông tin khách hàng', pairs([['Họ tên', row.customer?.name], ['Số điện thoại', row.customer?.phone]]))}${section('Thú cưng', petsHtml)}${groomingHtml ? section('Dịch vụ Grooming', groomingHtml) : ''}${roomHtml ? section('Phòng lưu trú', roomHtml) : ''}${section('Thanh toán & Đặt cọc', pairs([['Tổng trước giảm', moneyFmt(cp.Truoc_Giam)], ['Giảm giá', moneyFmt(cp.Giam_Gia)], ['Phụ thu đã xác nhận', moneyFmt(cp.Phu_Thu)], ['Tiền cọc yêu cầu', moneyFmt(dl.Tien_Coc_Yeu_Cau)], ['Đã thanh toán', moneyFmt(cp.Da_Thanh_Toan)], ['Còn lại', moneyFmt(cp.Con_Lai)], ['Hóa đơn', hd ? `${hd.Ma_HD} (${hd.Trang_Thai})` : 'Chưa lập']]))}`;
+            return `<h2>${esc(dl.Ma_DL || row.id)}</h2><p>${esc(dl.Trang_Thai === 'Đang Thực Hiện' && allItemsDone ? P.bookingStage({...dl,Da_Xong:true,Hoa_Don:hd,Chi_Phi:cp}) : dl.Trang_Thai || row.status)} · ${esc(timeLabel(row.plannedIntake))}</p>${alertHtml}${actions.length ? `<div class="bb-action-bar">${actions.join('')}</div>` : ''}${warnings(row).length ? section('Cảnh báo', warnings(row).map(w => `<p class="bb-warning"><span aria-hidden="true">!</span>${esc(warningLabels[w.kind])}</p>`).join('')) : ''}${section('Thông tin khách hàng', pairs([['Họ tên', row.customer?.name], ['Số điện thoại', row.customer?.phone]]))}${section('Thú cưng', petsHtml)}${groomingHtml ? section('Dịch vụ Grooming', groomingHtml) : ''}${roomHtml ? section('Phòng lưu trú', roomHtml) : ''}${section('Thanh toán & Đặt cọc', pairs([['Tổng trước giảm', moneyFmt(cp.Truoc_Giam)], ['Giảm giá', moneyFmt(cp.Giam_Gia)], ['Phụ thu đã xác nhận', moneyFmt(cp.Phu_Thu)], ['Tiền cọc yêu cầu', moneyFmt(dl.Tien_Coc_Yeu_Cau)], ['Đã thanh toán', moneyFmt(cp.Da_Thanh_Toan)], ['Còn lại', moneyFmt(cp.Con_Lai)], ['Hóa đơn', hd ? `${hd.Ma_HD} (${hd.Trang_Thai})` : 'Chưa lập']]))}`;
         }
 
         async function openRow(id, forceReload = false) {

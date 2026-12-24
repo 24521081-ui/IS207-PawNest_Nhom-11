@@ -33,7 +33,6 @@
 -- 19. trg_thanh_toan_update
 -- 20. trg_thanh_toan_delete
 
-USE paw_nest;
 SET NAMES utf8mb4;
 
 -- Xóa trigger phiên bản trước, không xóa dữ liệu.
@@ -41,6 +40,7 @@ DROP TRIGGER IF EXISTS trg_ct_dat_phong_bi;
 DROP TRIGGER IF EXISTS trg_ct_dat_phong_bu;
 DROP TRIGGER IF EXISTS trg_ct_tc_dat_phong_bi;
 DROP TRIGGER IF EXISTS trg_ct_tc_dat_phong_bu;
+DROP TRIGGER IF EXISTS trg_nhat_ky_luu_tru_bu;
 DROP TRIGGER IF EXISTS trg_nhat_ky_luu_tru_bi;
 DROP TRIGGER IF EXISTS trg_ct_dat_dv_bi;
 DROP TRIGGER IF EXISTS trg_ct_dat_dv_bu;
@@ -184,8 +184,43 @@ CREATE TRIGGER trg_nhat_ky_luu_tru_bi
 BEFORE INSERT ON Nhat_Ky_Luu_Tru
 FOR EACH ROW
 BEGIN
-    IF NOT EXISTS (SELECT 1 FROM CT_Dat_Phong WHERE Ma_CT_DP = NEW.Ma_CT_DP AND Trang_Thai = 'Đang Lưu Trú' AND Nhan_Phong_Thuc_Te <= NEW.Thoi_Diem AND (Tra_Phong_Thuc_Te IS NULL OR NEW.Thoi_Diem <= Tra_Phong_Thuc_Te)) THEN
-        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Nhật ký phải nằm trong thời gian lưu trú';
+    IF NEW.Thoi_Diem>NOW() OR NEW.Bat_Dau_Thuc_Te>NOW() OR NOT EXISTS (
+        SELECT 1 FROM CT_Dat_Phong r JOIN Dat_Lich d USING(Ma_DL)
+        WHERE r.Ma_CT_DP=NEW.Ma_CT_DP
+        AND (NEW.Loai_Ban_Ghi='Phát Sinh' OR
+            (NEW.Bat_Dau_Du_Kien>=r.Nhan_Phong_Du_Kien AND NEW.Ket_Thuc_Du_Kien<=r.Tra_Phong_Du_Kien))
+        AND (NEW.Ma_NV IS NULL OR (r.Trang_Thai='Đang Lưu Trú'
+            AND r.Nhan_Phong_Thuc_Te<=COALESCE(NEW.Bat_Dau_Thuc_Te,NEW.Thoi_Diem)
+            AND r.Tra_Phong_Thuc_Te IS NULL AND EXISTS (
+                SELECT 1 FROM Nhan_Vien n JOIN Tai_Khoan t USING(Ma_TK)
+                WHERE n.Ma_NV=NEW.Ma_NV AND n.Ma_CN=d.Ma_CN AND t.Ma_VT='VT03'
+                  AND n.Trang_Thai='Đang Làm Việc' AND t.Trang_Thai='Hoạt Động')))
+    ) THEN
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Mốc chăm sóc hoặc người thực hiện không hợp lệ';
+    END IF;
+END$$
+
+CREATE TRIGGER trg_nhat_ky_luu_tru_bu BEFORE UPDATE ON Nhat_Ky_Luu_Tru FOR EACH ROW
+BEGIN
+    IF OLD.Thoi_Diem IS NOT NULL OR OLD.Trang_Thai='Đã Hủy'
+       OR NOT (OLD.Ma_NVLT <=> NEW.Ma_NVLT) OR OLD.Ma_CT_DP<>NEW.Ma_CT_DP OR OLD.Ma_TC<>NEW.Ma_TC
+       OR (OLD.Ma_NV IS NOT NULL AND (NOT (OLD.Ma_NV <=> NEW.Ma_NV)
+           OR NOT (OLD.Bat_Dau_Thuc_Te <=> NEW.Bat_Dau_Thuc_Te))) THEN
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Không thay đổi lịch sử chăm sóc';
+    END IF;
+    IF NEW.Thoi_Diem>NOW() OR NEW.Bat_Dau_Thuc_Te>NOW() OR NOT EXISTS (
+        SELECT 1 FROM CT_Dat_Phong r JOIN Dat_Lich d USING(Ma_DL)
+        WHERE r.Ma_CT_DP=NEW.Ma_CT_DP
+        AND (NEW.Loai_Ban_Ghi='Phát Sinh' OR
+            (NEW.Bat_Dau_Du_Kien>=r.Nhan_Phong_Du_Kien AND NEW.Ket_Thuc_Du_Kien<=r.Tra_Phong_Du_Kien))
+        AND (NEW.Ma_NV IS NULL OR (r.Trang_Thai='Đang Lưu Trú'
+            AND r.Nhan_Phong_Thuc_Te<=COALESCE(NEW.Bat_Dau_Thuc_Te,NEW.Thoi_Diem)
+            AND r.Tra_Phong_Thuc_Te IS NULL AND EXISTS (
+                SELECT 1 FROM Nhan_Vien n JOIN Tai_Khoan t USING(Ma_TK)
+                WHERE n.Ma_NV=NEW.Ma_NV AND n.Ma_CN=d.Ma_CN AND t.Ma_VT='VT03'
+                  AND n.Trang_Thai='Đang Làm Việc' AND t.Trang_Thai='Hoạt Động')))
+    ) THEN
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='Mốc chăm sóc hoặc người thực hiện không hợp lệ';
     END IF;
 END$$
 
@@ -455,4 +490,3 @@ BEGIN
 END$$
 
 DELIMITER ;
-SHOW TRIGGERS FROM paw_nest;

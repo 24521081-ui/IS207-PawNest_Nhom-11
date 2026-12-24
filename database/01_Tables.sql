@@ -1,73 +1,71 @@
--- PAWNEST v4 - TABLES (MySQL 8.4)
--- Chạy trên schema paw_nest trống. Không tự xóa dữ liệu.
--- =========================================================
--- MENU - DANH SÁCH 46 BẢNG
--- =========================================================
+-- PawNest PA3-B
 -- 01. Vai_Tro
 -- 02. Tai_Khoan
 -- 03. Chi_Nhanh
 -- 04. Kho
 -- 05. Khach_Hang
 -- 06. Nhan_Vien
--- 07. Dia_Chi_KH
--- 08. Thu_Cung
--- 09. Danh_Muc_Dich_Vu
--- 10. Dich_Vu
--- 11. Dich_Vu_Chi_Nhanh
--- 12. Loai_Phong
--- 13. Bang_Gia_Luu_Tru
--- 14. Phong
--- 15. Voucher
--- 16. Dat_Lich
--- 17. CT_Dat_Phong
--- 18. CT_TC_Dat_Phong
--- 19. CT_Dat_DV
--- 20. Phu_Thu_Dat_Lich
--- 21. PC_DV
--- Phân công lưu trú: PC_Luu_Tru (4 cột được duyệt)
--- 22. Nhat_Ky_Luu_Tru
--- 23. Danh_Muc_San_Pham
--- 24. San_Pham
--- 25. Phien_Ban_SP
--- 26. Ton_Kho
--- 27. Bien_Dong_TK
--- 28. Phieu_NH
--- 29. CT_PNH
--- 30. Phieu_Kiem_Ke
--- 31. CT_Kiem_Ke
--- 32. Hao_Hut_Vat_Tu
--- 33. Dinh_Muc_Vat_Tu_DV
--- 34. Gio_Hang
--- 35. CT_Gio_Hang
--- 36. Phuong_Thuc_Giao
--- 37. Don_Hang
--- 38. CT_Don_Hang
--- 39. Tra_Hang
--- 40. CT_Tra_Hang
--- 41. Don_Vi_Nhan_QG
--- 42. Chien_Dich_QG
--- 43. Quyen_Gop
--- 44. Hoa_Don
--- 45. CTHD
--- 46. Thanh_Toan
--- =========================================================
-
-USE paw_nest;
+-- 07. Ca_Lam
+-- 08. Dia_Chi_KH
+-- 09. Thu_Cung
+-- 10. Danh_Muc_Dich_Vu
+-- 11. Dich_Vu
+-- 12. Dich_Vu_Chi_Nhanh
+-- 13. Loai_Phong
+-- 14. Bang_Gia_Luu_Tru
+-- 15. Phong
+-- 16. Voucher
+-- 17. Dat_Lich
+-- 18. CT_Dat_Phong
+-- 19. CT_Goi_Gia_Dat_Phong
+-- 20. CT_TC_Dat_Phong
+-- 21. CT_Dat_DV
+-- 22. Phu_Thu_Dat_Lich
+-- 23. PC_DV
+-- 24. PC_Luu_Tru
+-- 25. Cong_Viec_Ve_Sinh
+-- 26. Nhat_Ky_Luu_Tru
+-- 27. Danh_Muc_San_Pham
+-- 28. Nha_Cung_Cap
+-- 29. San_Pham
+-- 30. Phien_Ban_SP
+-- 31. Ton_Kho
+-- 32. Bien_Dong_TK
+-- 33. Phieu_NH
+-- 34. CT_PNH
+-- 35. Phieu_Kiem_Ke
+-- 36. CT_Kiem_Ke
+-- 37. Hao_Hut_Vat_Tu
+-- 38. Dinh_Muc_Vat_Tu_DV
+-- 39. Gio_Hang
+-- 40. CT_Gio_Hang
+-- 41. Phuong_Thuc_Giao
+-- 42. Don_Hang
+-- 43. CT_Don_Hang
+-- 44. Tra_Hang
+-- 45. CT_Tra_Hang
+-- 46. Don_Vi_Nhan_QG
+-- 47. Chien_Dich_QG
+-- 48. Quyen_Gop
+-- 49. Hoa_Don
+-- 50. CTHD
+-- 51. Thanh_Toan
+-- 52. Bo_Dem_Dinh_Danh
 SET NAMES utf8mb4;
 
 -- =========================================================
--- 01. Vai_Tro
+-- Vai_Tro
 -- Danh mục vai trò
 -- =========================================================
 CREATE TABLE Vai_Tro (
     Ma_VT VARCHAR(20) PRIMARY KEY,
     Ten_VT VARCHAR(80) NOT NULL UNIQUE
-) ENGINE=InnoDB;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 INSERT INTO Vai_Tro VALUES ('VT01','Khách hàng'),('VT02','Nhân viên lễ tân'),('VT03','Nhân viên chăm sóc'),('VT04','Nhân viên kho'),('VT05','Quản lý chi nhánh'),('VT06','Tổng quản lý');
 
 -- =========================================================
--- 02. Tai_Khoan
+-- Tai_Khoan
 -- Thông tin đăng nhập và mật khẩu băm
 -- =========================================================
 CREATE TABLE Tai_Khoan (
@@ -81,10 +79,10 @@ CREATE TABLE Tai_Khoan (
     Ngay_Tao DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     Ngay_Cap_Nhat DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     FOREIGN KEY (Ma_VT) REFERENCES Vai_Tro(Ma_VT)
-) ENGINE=InnoDB;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- =========================================================
--- 03. Chi_Nhanh
+-- Chi_Nhanh
 -- Thông tin chi nhánh
 -- =========================================================
 CREATE TABLE Chi_Nhanh (
@@ -98,10 +96,10 @@ CREATE TABLE Chi_Nhanh (
     Ngay_Cap_Nhat DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     Phuong_Xa VARCHAR(100) NOT NULL,
     Tinh_Thanh VARCHAR(100) NOT NULL
-) ENGINE=InnoDB;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- =========================================================
--- 04. Kho
+-- Kho
 -- Mỗi chi nhánh có một kho riêng
 -- =========================================================
 CREATE TABLE Kho (
@@ -110,10 +108,10 @@ CREATE TABLE Kho (
     Ten_Kho VARCHAR(100) NOT NULL,
     Trang_Thai ENUM('Hoạt Động','Ngừng Hoạt Động') NOT NULL DEFAULT 'Hoạt Động',
     FOREIGN KEY (Ma_CN) REFERENCES Chi_Nhanh(Ma_CN)
-) ENGINE=InnoDB;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- =========================================================
--- 05. Khach_Hang
+-- Khach_Hang
 -- Hồ sơ khách hàng
 -- =========================================================
 CREATE TABLE Khach_Hang (
@@ -127,10 +125,10 @@ CREATE TABLE Khach_Hang (
     Ngay_Tao DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     Ngay_Cap_Nhat DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     FOREIGN KEY (Ma_TK) REFERENCES Tai_Khoan(Ma_TK)
-) ENGINE=InnoDB;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- =========================================================
--- 06. Nhan_Vien
+-- Nhan_Vien
 -- Hồ sơ nhân viên và chi nhánh
 -- =========================================================
 CREATE TABLE Nhan_Vien (
@@ -150,10 +148,29 @@ CREATE TABLE Nhan_Vien (
     Dia_Chi VARCHAR(255),
     Ngay_Nghi_Viec DATE,
     CHECK (CCCD IS NULL OR CCCD REGEXP '^[0-9]{12}$')
-) ENGINE=InnoDB;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- =========================================================
--- 07. Dia_Chi_KH
+-- Ca_Lam
+-- Ca làm việc theo ngày, chi nhánh và nhân viên
+-- =========================================================
+CREATE TABLE Ca_Lam (
+    Ma_Ca BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    Ma_CN VARCHAR(20) NOT NULL,
+    Ma_NV VARCHAR(20) NOT NULL,
+    Ngay DATE NOT NULL,
+    Bat_Dau TIME NOT NULL,
+    Ket_Thuc TIME NOT NULL,
+    Phien_Ban INT UNSIGNED NOT NULL DEFAULT 0,
+    UNIQUE (Ma_NV, Ngay),
+    INDEX (Ma_CN, Ngay),
+    FOREIGN KEY (Ma_CN) REFERENCES Chi_Nhanh(Ma_CN),
+    FOREIGN KEY (Ma_NV) REFERENCES Nhan_Vien(Ma_NV),
+    CHECK (Bat_Dau >= '08:00:00' AND Ket_Thuc <= '20:00:00' AND Bat_Dau < Ket_Thuc)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+-- =========================================================
+-- Dia_Chi_KH
 -- Địa chỉ giao hàng và mặc định
 -- =========================================================
 CREATE TABLE Dia_Chi_KH (
@@ -169,10 +186,10 @@ CREATE TABLE Dia_Chi_KH (
     CHECK (Mac_Dinh IN (0,1)),
     Phuong_Xa VARCHAR(100) NOT NULL,
     Loai_Dia_Chi ENUM('Nhà Riêng','Văn Phòng') DEFAULT 'Nhà Riêng'
-) ENGINE=InnoDB;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- =========================================================
--- 08. Thu_Cung
+-- Thu_Cung
 -- Hồ sơ thú cưng
 -- =========================================================
 CREATE TABLE Thu_Cung (
@@ -191,10 +208,10 @@ CREATE TABLE Thu_Cung (
     Ngay_Cap_Nhat DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     FOREIGN KEY (Ma_KH) REFERENCES Khach_Hang(Ma_KH),
     CHECK (Can_Nang_Kg > 0)
-) ENGINE=InnoDB;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- =========================================================
--- 09. Danh_Muc_Dich_Vu
+-- Danh_Muc_Dich_Vu
 -- Danh mục grooming
 -- =========================================================
 CREATE TABLE Danh_Muc_Dich_Vu (
@@ -204,10 +221,10 @@ CREATE TABLE Danh_Muc_Dich_Vu (
     Trang_Thai ENUM('Hoạt Động','Ngừng Hoạt Động') NOT NULL DEFAULT 'Hoạt Động',
     Ngay_Tao DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     Ngay_Cap_Nhat DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
-) ENGINE=InnoDB;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- =========================================================
--- 10. Dich_Vu
+-- Dich_Vu
 -- Danh mục dịch vụ và giá
 -- =========================================================
 CREATE TABLE Dich_Vu (
@@ -223,10 +240,10 @@ CREATE TABLE Dich_Vu (
     Ngay_Cap_Nhat DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     FOREIGN KEY (Ma_DM_DV) REFERENCES Danh_Muc_Dich_Vu(Ma_DM_DV),
     CHECK (Gia_DV >= 0 AND Thoi_Luong_Phut > 0)
-) ENGINE=InnoDB;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- =========================================================
--- 11. Dich_Vu_Chi_Nhanh
+-- Dich_Vu_Chi_Nhanh
 -- Dịch vụ mở tại chi nhánh
 -- =========================================================
 CREATE TABLE Dich_Vu_Chi_Nhanh (
@@ -236,11 +253,11 @@ CREATE TABLE Dich_Vu_Chi_Nhanh (
     PRIMARY KEY (Ma_CN,Ma_DV),
     FOREIGN KEY (Ma_CN) REFERENCES Chi_Nhanh(Ma_CN),
     FOREIGN KEY (Ma_DV) REFERENCES Dich_Vu(Ma_DV)
-) ENGINE=InnoDB;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- =========================================================
--- 12. Loai_Phong
--- Sức chứa và giá giờ/đêm
+-- Loai_Phong
+-- Loại phòng, sức chứa, loài và giới hạn cân nặng
 -- =========================================================
 CREATE TABLE Loai_Phong (
     Ma_Loai_Phong VARCHAR(20) PRIMARY KEY,
@@ -254,10 +271,10 @@ CREATE TABLE Loai_Phong (
     CHECK (Suc_Chua_Toi_Da > 0 AND (Can_Nang_Toi_Da_Kg IS NULL OR Can_Nang_Toi_Da_Kg > 0)),
 
     Tong_Can_Nang_Toi_Da DECIMAL(8,2)
-) ENGINE=InnoDB;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- =========================================================
--- 13. Bang_Gia_Luu_Tru
+-- Bang_Gia_Luu_Tru
 -- Gói giá theo loại phòng
 -- =========================================================
 CREATE TABLE Bang_Gia_Luu_Tru (
@@ -270,10 +287,10 @@ CREATE TABLE Bang_Gia_Luu_Tru (
     UNIQUE (Ma_Loai_Phong,So_Gio),
     FOREIGN KEY (Ma_Loai_Phong) REFERENCES Loai_Phong(Ma_Loai_Phong),
     CHECK (So_Gio > 0 AND Don_Gia > 0)
-) ENGINE=InnoDB;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- =========================================================
--- 14. Phong
+-- Phong
 -- Phòng vật lý theo chi nhánh
 -- =========================================================
 CREATE TABLE Phong (
@@ -288,10 +305,10 @@ CREATE TABLE Phong (
     FOREIGN KEY (Ma_Loai_Phong) REFERENCES Loai_Phong(Ma_Loai_Phong),
     UNIQUE (Ma_CN,Ten_Phong),
     Khu_Vuc VARCHAR(10) NOT NULL
-) ENGINE=InnoDB;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- =========================================================
--- 15. Voucher
+-- Voucher
 -- Điều kiện giảm giá
 -- =========================================================
 CREATE TABLE Voucher (
@@ -308,10 +325,10 @@ CREATE TABLE Voucher (
     Ten_Voucher VARCHAR(150) NOT NULL,
     SL_Phat_Hanh INT UNSIGNED,
     Gioi_Han_Moi_KH INT UNSIGNED DEFAULT 1
-) ENGINE=InnoDB;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- =========================================================
--- 16. Dat_Lich
+-- Dat_Lich
 -- Lịch đặt tổng hợp
 -- =========================================================
 CREATE TABLE Dat_Lich (
@@ -336,11 +353,22 @@ CREATE TABLE Dat_Lich (
     Giam_Gia DECIMAL(15,2) NOT NULL DEFAULT 0,
     CHECK (Giam_Gia >= 0 AND Giam_Gia <= Tong_Tien),
     CHECK (Tien_Coc_Yeu_Cau >= 0 AND Tien_Coc_Yeu_Cau <= Tong_Tien - Giam_Gia),
+    Ma_NV_Tiep_Nhan VARCHAR(20),
+    Gio_Hen_Tiep_Nhan DATETIME,
+    Thoi_Diem_Tiep_Nhan DATETIME,
+    Ma_NV_Ban_Giao VARCHAR(20),
+    Thoi_Diem_Ban_Giao DATETIME,
+    FOREIGN KEY (Ma_NV_Tiep_Nhan) REFERENCES Nhan_Vien(Ma_NV),
+    FOREIGN KEY (Ma_NV_Ban_Giao) REFERENCES Nhan_Vien(Ma_NV),
+    CHECK ((Ma_NV_Tiep_Nhan IS NULL) = (Gio_Hen_Tiep_Nhan IS NULL)
+       AND (Ma_NV_Tiep_Nhan IS NULL) = (Thoi_Diem_Tiep_Nhan IS NULL)),
+    CHECK ((Ma_NV_Ban_Giao IS NULL) = (Thoi_Diem_Ban_Giao IS NULL)),
+    CHECK (Thoi_Diem_Ban_Giao >= Thoi_Diem_Tiep_Nhan),
     CONSTRAINT fk_dat_lich_voucher FOREIGN KEY (Ma_Voucher) REFERENCES Voucher(Ma_Voucher)
-) ENGINE=InnoDB;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- =========================================================
--- 17. CT_Dat_Phong
+-- CT_Dat_Phong
 -- Chi tiết phòng và giá chốt
 -- =========================================================
 CREATE TABLE CT_Dat_Phong (
@@ -370,9 +398,12 @@ CREATE TABLE CT_Dat_Phong (
     CHECK (Tra_Phong_Du_Kien > Nhan_Phong_Du_Kien AND Don_Gia_Khi_Dat >= 0),
     CHECK (So_Luong_Tinh_Gia > 0 AND Gia_Gio_Khi_Dat >= 0 AND So_Gio_Goi_Khi_Dat > 0),
     CHECK (Tra_Phong_Thuc_Te IS NULL OR (Nhan_Phong_Thuc_Te IS NOT NULL AND Tra_Phong_Thuc_Te >= Nhan_Phong_Thuc_Te))
-) ENGINE=InnoDB;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
--- F26: chi tiết gói giá đã chốt, một parent cho mỗi phòng.
+-- =========================================================
+-- CT_Goi_Gia_Dat_Phong
+-- Số lượng và đơn giá từng gói đã chốt cho lượt đặt phòng
+-- =========================================================
 CREATE TABLE CT_Goi_Gia_Dat_Phong (
     Ma_CT_DP VARCHAR(20) NOT NULL,
     Ma_BG VARCHAR(20) NOT NULL,
@@ -383,10 +414,10 @@ CREATE TABLE CT_Goi_Gia_Dat_Phong (
     CONSTRAINT fk_ct_goi_gia_phong FOREIGN KEY (Ma_CT_DP) REFERENCES CT_Dat_Phong(Ma_CT_DP),
     CONSTRAINT fk_ct_goi_gia_bang_gia FOREIGN KEY (Ma_BG) REFERENCES Bang_Gia_Luu_Tru(Ma_BG),
     CHECK (So_Luong>0 AND Don_Gia_Khi_Dat>0)
-) ENGINE=InnoDB;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- =========================================================
--- 18. CT_TC_Dat_Phong
+-- CT_TC_Dat_Phong
 -- Thú cưng ở cùng phòng
 -- =========================================================
 CREATE TABLE CT_TC_Dat_Phong (
@@ -396,10 +427,10 @@ CREATE TABLE CT_TC_Dat_Phong (
     PRIMARY KEY (Ma_CT_DP,Ma_TC),
     FOREIGN KEY (Ma_CT_DP) REFERENCES CT_Dat_Phong(Ma_CT_DP),
     FOREIGN KEY (Ma_TC) REFERENCES Thu_Cung(Ma_TC)
-) ENGINE=InnoDB;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- =========================================================
--- 19. CT_Dat_DV
+-- CT_Dat_DV
 -- Chi tiết grooming
 -- =========================================================
 CREATE TABLE CT_Dat_DV (
@@ -419,10 +450,10 @@ CREATE TABLE CT_Dat_DV (
     FOREIGN KEY (Ma_DV) REFERENCES Dich_Vu(Ma_DV),
     FOREIGN KEY (Ma_TC) REFERENCES Thu_Cung(Ma_TC),
     CHECK (Ket_Thuc_Du_Kien > Bat_Dau_Du_Kien AND Don_Gia_Khi_Dat >= 0)
-) ENGINE=InnoDB;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- =========================================================
--- 20. Phu_Thu_Dat_Lich
+-- Phu_Thu_Dat_Lich
 -- Khoản phụ thu phát sinh
 -- =========================================================
 CREATE TABLE Phu_Thu_Dat_Lich (
@@ -444,10 +475,10 @@ CREATE TABLE Phu_Thu_Dat_Lich (
     CHECK (Ma_CT_DP IS NULL OR Ma_CT_DV IS NULL),
     CHECK (Loai_Phu_Thu <> 'Trả Muộn' OR Ma_CT_DP IS NOT NULL),
     CHECK (So_Tien>0)
-) ENGINE=InnoDB;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- =========================================================
--- 21. PC_DV
+-- PC_DV
 -- Phân công chăm sóc
 -- =========================================================
 CREATE TABLE PC_DV (
@@ -463,10 +494,12 @@ CREATE TABLE PC_DV (
     FOREIGN KEY (Ma_CT_DV) REFERENCES CT_Dat_DV(Ma_CT_DV),
     FOREIGN KEY (Ma_NV_Giao) REFERENCES Nhan_Vien(Ma_NV),
     FOREIGN KEY (Ma_NV_Thuc_Hien) REFERENCES Nhan_Vien(Ma_NV)
-) ENGINE=InnoDB;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- =========================================================
--- Phân công lưu trú đã duyệt; không backfill lịch sử.
+-- PC_Luu_Tru
+-- Nhân viên giao và thực hiện chăm sóc theo lượt đặt phòng
+-- =========================================================
 CREATE TABLE PC_Luu_Tru (
     Ma_CT_DP VARCHAR(20) NOT NULL,
     Ma_NV_Giao VARCHAR(20) NOT NULL,
@@ -481,24 +514,67 @@ CREATE TABLE PC_Luu_Tru (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- =========================================================
--- 22. Nhat_Ky_Luu_Tru
+-- Cong_Viec_Ve_Sinh
+-- Phân công và thời gian vệ sinh sau lượt lưu trú
+-- =========================================================
+CREATE TABLE Cong_Viec_Ve_Sinh (
+    Ma_CT_DP VARCHAR(20) PRIMARY KEY,
+    Ma_NV VARCHAR(20),
+    Bat_Dau_Du_Kien DATETIME,
+    Ket_Thuc_Du_Kien DATETIME,
+    Bat_Dau_Thuc_Te DATETIME,
+    Ket_Thuc_Thuc_Te DATETIME,
+    Ngay_Tao DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (Ma_CT_DP) REFERENCES CT_Dat_Phong(Ma_CT_DP),
+    FOREIGN KEY (Ma_NV) REFERENCES Nhan_Vien(Ma_NV),
+    CHECK ((Bat_Dau_Du_Kien IS NULL AND Ket_Thuc_Du_Kien IS NULL)
+        OR (Bat_Dau_Du_Kien IS NOT NULL AND Ket_Thuc_Du_Kien > Bat_Dau_Du_Kien))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+-- =========================================================
+-- Nhat_Ky_Luu_Tru
 -- Nhật ký theo thú cưng
 -- =========================================================
 CREATE TABLE Nhat_Ky_Luu_Tru (
     Ma_NK BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    Loai_Ban_Ghi ENUM('Nhiệm Vụ','Phát Sinh') NOT NULL,
+    Ma_NVLT VARCHAR(40) UNIQUE,
     Ma_CT_DP VARCHAR(20) NOT NULL,
     Ma_TC VARCHAR(20) NOT NULL,
-    Ma_NV VARCHAR(20) NOT NULL,
-    Noi_Dung TEXT NOT NULL,
+    Loai_Hoat_Dong ENUM('Ăn Uống','Vệ Sinh','Vận Động','Nghỉ Ngơi','Sức Khỏe','Khác') NOT NULL,
+    Ten_Cong_Viec VARCHAR(120),
+    Bat_Dau_Du_Kien DATETIME,
+    Ket_Thuc_Du_Kien DATETIME,
+    Trang_Thai ENUM('Chưa Thực Hiện','Đang Thực Hiện','Hoàn Thành','Đã Hủy'),
+    Ma_NV VARCHAR(20),
+    Bat_Dau_Thuc_Te DATETIME,
+    Thoi_Diem DATETIME,
+    Noi_Dung TEXT,
     Duong_Dan_Anh VARCHAR(500),
-    Thoi_Diem DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (Ma_CT_DP,Ma_TC) REFERENCES CT_TC_Dat_Phong(Ma_CT_DP,Ma_TC),
     FOREIGN KEY (Ma_NV) REFERENCES Nhan_Vien(Ma_NV),
-    Loai_Hoat_Dong ENUM('Ăn Uống','Vệ Sinh','Vận Động','Nghỉ Ngơi','Sức Khỏe','Khác') NOT NULL DEFAULT 'Khác'
-) ENGINE=InnoDB;
+    UNIQUE (Ma_CT_DP,Ma_TC,Bat_Dau_Du_Kien,Ten_Cong_Viec),
+    INDEX (Ma_NV,Loai_Ban_Ghi,Thoi_Diem),
+    INDEX (Ma_CT_DP,Loai_Ban_Ghi,Trang_Thai,Ket_Thuc_Du_Kien),
+    INDEX (Loai_Ban_Ghi,Bat_Dau_Du_Kien,Trang_Thai),
+    CHECK ((Thoi_Diem IS NULL AND Noi_Dung IS NULL AND Duong_Dan_Anh IS NULL)
+        OR (Thoi_Diem IS NOT NULL AND Noi_Dung IS NOT NULL AND TRIM(Noi_Dung)<>'')),
+    CHECK ((Loai_Ban_Ghi='Phát Sinh' AND Ma_NVLT IS NULL AND Ten_Cong_Viec IS NULL
+            AND Bat_Dau_Du_Kien IS NULL AND Ket_Thuc_Du_Kien IS NULL AND Trang_Thai IS NULL
+            AND Ma_NV IS NOT NULL AND Bat_Dau_Thuc_Te IS NULL AND Thoi_Diem IS NOT NULL)
+        OR (Loai_Ban_Ghi='Nhiệm Vụ' AND Ma_NVLT IS NOT NULL AND TRIM(Ma_NVLT)<>''
+            AND Ten_Cong_Viec IS NOT NULL AND TRIM(Ten_Cong_Viec)<>'' AND Trang_Thai IS NOT NULL
+            AND Bat_Dau_Du_Kien IS NOT NULL AND Ket_Thuc_Du_Kien IS NOT NULL
+            AND Ket_Thuc_Du_Kien>Bat_Dau_Du_Kien AND DATE(Bat_Dau_Du_Kien)=DATE(Ket_Thuc_Du_Kien)
+            AND (Ma_NV IS NULL)=(Bat_Dau_Thuc_Te IS NULL)
+            AND ((Trang_Thai='Chưa Thực Hiện' AND Ma_NV IS NULL AND Thoi_Diem IS NULL)
+              OR (Trang_Thai='Đang Thực Hiện' AND Ma_NV IS NOT NULL AND Thoi_Diem IS NULL)
+              OR (Trang_Thai='Hoàn Thành' AND Ma_NV IS NOT NULL AND Thoi_Diem IS NOT NULL AND Thoi_Diem>=Bat_Dau_Thuc_Te)
+              OR (Trang_Thai='Đã Hủy' AND Thoi_Diem IS NULL))))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- =========================================================
--- 23. Danh_Muc_San_Pham
+-- Danh_Muc_San_Pham
 -- Danh mục sản phẩm
 -- =========================================================
 CREATE TABLE Danh_Muc_San_Pham (
@@ -509,13 +585,22 @@ CREATE TABLE Danh_Muc_San_Pham (
     CHECK (Bien_Loi_Nhuan_Muc_Tieu >= 0 AND Bien_Loi_Nhuan_Muc_Tieu < 100),
     Ngay_Tao DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     Ngay_Cap_Nhat DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
-) ENGINE=InnoDB;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- =========================================================
--- 24. San_Pham
+-- San_Pham
 -- Thông tin sản phẩm chung
 -- =========================================================
+CREATE TABLE Nha_Cung_Cap (
+    Ma_NCC VARCHAR(20) PRIMARY KEY,
+    Ten_NCC VARCHAR(150) NOT NULL UNIQUE,
+    Lien_He VARCHAR(255),
+    Dang_Hoat_Dong BOOLEAN NOT NULL DEFAULT TRUE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
 CREATE TABLE San_Pham (
+    Ma_NCC VARCHAR(20) NOT NULL,
+    FOREIGN KEY (Ma_NCC) REFERENCES Nha_Cung_Cap(Ma_NCC),
     Ma_SP VARCHAR(20) PRIMARY KEY,
     Ma_DM_SP VARCHAR(20) NOT NULL,
     Ten_SP VARCHAR(150) NOT NULL,
@@ -527,10 +612,10 @@ CREATE TABLE San_Pham (
     Ngay_Tao DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     Ngay_Cap_Nhat DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     FOREIGN KEY (Ma_DM_SP) REFERENCES Danh_Muc_San_Pham(Ma_DM_SP)
-) ENGINE=InnoDB;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- =========================================================
--- 25. Phien_Ban_SP
+-- Phien_Ban_SP
 -- SKU và giá bán
 -- =========================================================
 CREATE TABLE Phien_Ban_SP (
@@ -540,15 +625,16 @@ CREATE TABLE Phien_Ban_SP (
     Kich_Thuoc VARCHAR(50),
     Mau_Sac VARCHAR(50),
     Gia_Ban DECIMAL(15,2) NOT NULL,
+    Don_Gia_Nhap_Mac_Dinh DECIMAL(15,2) CHECK (Don_Gia_Nhap_Mac_Dinh>=0),
     Gia_Von_Tham_Chieu DECIMAL(15,2),
     Trang_Thai ENUM('Hoạt Động','Ngừng Hoạt Động') NOT NULL DEFAULT 'Hoạt Động',
     FOREIGN KEY (Ma_SP) REFERENCES San_Pham(Ma_SP),
     CHECK (Gia_Ban >= 0 AND Gia_Von_Tham_Chieu >= 0),
     Duong_Dan_Anh VARCHAR(500)
-) ENGINE=InnoDB;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- =========================================================
--- 26. Ton_Kho
+-- Ton_Kho
 -- Tồn thực tế, giữ chỗ và khả dụng
 -- =========================================================
 CREATE TABLE Ton_Kho (
@@ -564,10 +650,10 @@ CREATE TABLE Ton_Kho (
     FOREIGN KEY (Ma_SKU) REFERENCES Phien_Ban_SP(Ma_SKU),
     CHECK (SL_Ton_Thuc_Te >= SL_Giu_Cho AND SL_Giu_Cho >= 0 AND Dinh_Muc_Ton_Toi_Thieu >= 0),
     Gia_Von_Binh_Quan DECIMAL(15,2) NOT NULL DEFAULT 0
-) ENGINE=InnoDB;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- =========================================================
--- 27. Bien_Dong_TK
+-- Bien_Dong_TK
 -- Nhật ký biến động kho
 -- =========================================================
 CREATE TABLE Bien_Dong_TK (
@@ -585,10 +671,10 @@ CREATE TABLE Bien_Dong_TK (
     FOREIGN KEY (Ma_Kho,Ma_SKU) REFERENCES Ton_Kho(Ma_Kho,Ma_SKU),
     FOREIGN KEY (Ma_NV_Ghi_Nhan) REFERENCES Nhan_Vien(Ma_NV),
     CHECK (SL_Bien_Dong_Thuc_Te <> 0 OR SL_Bien_Dong_Giu_Cho <> 0)
-) ENGINE=InnoDB;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- =========================================================
--- 28. Phieu_NH
+-- Phieu_NH
 -- Phiếu nhập kho
 -- =========================================================
 CREATE TABLE Phieu_NH (
@@ -596,6 +682,8 @@ CREATE TABLE Phieu_NH (
     Ma_Kho VARCHAR(20) NOT NULL,
     Ma_NV_Lap VARCHAR(20) NOT NULL,
     Ma_NV_Duyet VARCHAR(20),
+    Ma_NCC VARCHAR(20) NOT NULL,
+    FOREIGN KEY (Ma_NCC) REFERENCES Nha_Cung_Cap(Ma_NCC),
     Nha_Cung_Cap VARCHAR(150),
     Ngay_Nhap DATETIME,
     Trang_Thai ENUM('Nháp','Đã Duyệt','Đã Hủy') NOT NULL DEFAULT 'Nháp',
@@ -605,10 +693,10 @@ CREATE TABLE Phieu_NH (
     FOREIGN KEY (Ma_Kho) REFERENCES Kho(Ma_Kho),
     FOREIGN KEY (Ma_NV_Lap) REFERENCES Nhan_Vien(Ma_NV),
     FOREIGN KEY (Ma_NV_Duyet) REFERENCES Nhan_Vien(Ma_NV)
-) ENGINE=InnoDB;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- =========================================================
--- 29. CT_PNH
+-- CT_PNH
 -- Chi tiết nhập kho
 -- =========================================================
 CREATE TABLE CT_PNH (
@@ -621,10 +709,10 @@ CREATE TABLE CT_PNH (
     FOREIGN KEY (Ma_PNH) REFERENCES Phieu_NH(Ma_PNH),
     FOREIGN KEY (Ma_SKU) REFERENCES Phien_Ban_SP(Ma_SKU),
     CHECK (So_Luong > 0 AND Don_Gia_Nhap >= 0)
-) ENGINE=InnoDB;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- =========================================================
--- 30. Phieu_Kiem_Ke
+-- Phieu_Kiem_Ke
 -- Phiếu kiểm kê
 -- =========================================================
 CREATE TABLE Phieu_Kiem_Ke (
@@ -632,34 +720,34 @@ CREATE TABLE Phieu_Kiem_Ke (
     Ma_Kho VARCHAR(20) NOT NULL,
     Ma_NV_Lap VARCHAR(20) NOT NULL,
     Ma_NV_Duyet VARCHAR(20),
-    Trang_Thai ENUM('Nháp','Đã Duyệt','Đã Hủy') NOT NULL DEFAULT 'Nháp',
+    Trang_Thai ENUM('Nháp','Đã Duyệt','Đã Hủy','Chờ Duyệt') NOT NULL DEFAULT 'Nháp',
     Ngay_Tao DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     Ngay_Chot DATETIME,
     Ghi_Chu TEXT,
     FOREIGN KEY (Ma_Kho) REFERENCES Kho(Ma_Kho),
     FOREIGN KEY (Ma_NV_Lap) REFERENCES Nhan_Vien(Ma_NV),
     FOREIGN KEY (Ma_NV_Duyet) REFERENCES Nhan_Vien(Ma_NV)
-) ENGINE=InnoDB;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- =========================================================
--- 31. CT_Kiem_Ke
+-- CT_Kiem_Ke
 -- Chênh lệch từng SKU
 -- =========================================================
 CREATE TABLE CT_Kiem_Ke (
     Ma_PKK VARCHAR(20) NOT NULL,
     Ma_SKU VARCHAR(20) NOT NULL,
     SL_He_Thong DECIMAL(16,3) NOT NULL,
-    SL_Thuc_Te DECIMAL(16,3) NOT NULL,
+    SL_Thuc_Te DECIMAL(16,3) NULL,
     Ma_BD_Cuoi BIGINT UNSIGNED NOT NULL,
     PRIMARY KEY (Ma_PKK,Ma_SKU),
     FOREIGN KEY (Ma_PKK) REFERENCES Phieu_Kiem_Ke(Ma_PKK),
     FOREIGN KEY (Ma_SKU) REFERENCES Phien_Ban_SP(Ma_SKU),
     CHECK (SL_He_Thong >= 0 AND SL_Thuc_Te >= 0),
     Ly_Do TEXT
-) ENGINE=InnoDB;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- =========================================================
--- 32. Hao_Hut_Vat_Tu
+-- Hao_Hut_Vat_Tu
 -- Báo cáo hao hụt chăm sóc
 -- =========================================================
 CREATE TABLE Hao_Hut_Vat_Tu (
@@ -678,10 +766,10 @@ CREATE TABLE Hao_Hut_Vat_Tu (
     Ngay_Duyet DATETIME,
     Trang_Thai ENUM('Chờ Duyệt','Đã Duyệt','Từ Chối') DEFAULT 'Chờ Duyệt',
     FOREIGN KEY (Ma_NV_Duyet) REFERENCES Nhan_Vien(Ma_NV)
-) ENGINE=InnoDB;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- =========================================================
--- 33. Dinh_Muc_Vat_Tu_DV
+-- Dinh_Muc_Vat_Tu_DV
 -- Định mức vật tư tham khảo
 -- =========================================================
 CREATE TABLE Dinh_Muc_Vat_Tu_DV (
@@ -697,10 +785,10 @@ CREATE TABLE Dinh_Muc_Vat_Tu_DV (
     FOREIGN KEY (Ma_DV) REFERENCES Dich_Vu(Ma_DV),
     FOREIGN KEY (Ma_SKU) REFERENCES Phien_Ban_SP(Ma_SKU),
     CHECK (Can_Nang_Tu >= 0 AND Can_Nang_Den > Can_Nang_Tu AND Luong_Tieu_Hao > 0)
-) ENGINE=InnoDB;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- =========================================================
--- 34. Gio_Hang
+-- Gio_Hang
 -- Giỏ hàng khách
 -- =========================================================
 CREATE TABLE Gio_Hang (
@@ -710,10 +798,10 @@ CREATE TABLE Gio_Hang (
     Ngay_Tao DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     Ngay_Cap_Nhat DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     FOREIGN KEY (Ma_KH) REFERENCES Khach_Hang(Ma_KH)
-) ENGINE=InnoDB;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- =========================================================
--- 35. CT_Gio_Hang
+-- CT_Gio_Hang
 -- SKU theo chi nhánh trong giỏ
 -- =========================================================
 CREATE TABLE CT_Gio_Hang (
@@ -731,10 +819,10 @@ CREATE TABLE CT_Gio_Hang (
     FOREIGN KEY (Ma_SKU) REFERENCES Phien_Ban_SP(Ma_SKU),
     FOREIGN KEY (Ma_CN) REFERENCES Chi_Nhanh(Ma_CN),
     CHECK (So_Luong > 0)
-) ENGINE=InnoDB;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- =========================================================
--- 36. Phuong_Thuc_Giao
+-- Phuong_Thuc_Giao
 -- Chính sách phí giao
 -- =========================================================
 CREATE TABLE Phuong_Thuc_Giao (
@@ -747,10 +835,10 @@ CREATE TABLE Phuong_Thuc_Giao (
     Khoang_Cach_Toi_Da DECIMAL(10,2),
     Thoi_Gian_Du_Kien VARCHAR(100),
     CHECK (Don_Gia_Km >= 0)
-) ENGINE=InnoDB;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- =========================================================
--- 37. Don_Hang
+-- Don_Hang
 -- Đơn hàng và giá chốt
 -- =========================================================
 CREATE TABLE Don_Hang (
@@ -787,10 +875,10 @@ CREATE TABLE Don_Hang (
     INDEX (Trang_Thai,Han_Thanh_Toan),
     Khoang_Cach_Giao DECIMAL(10,2),
     Ngay_Hoan_Thanh DATETIME
-) ENGINE=InnoDB;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- =========================================================
--- 38. CT_Don_Hang
+-- CT_Don_Hang
 -- Chi tiết sản phẩm đã đặt
 -- =========================================================
 CREATE TABLE CT_Don_Hang (
@@ -809,10 +897,10 @@ CREATE TABLE CT_Don_Hang (
     Tien_Giam_Phan_Bo DECIMAL(15,2) NOT NULL DEFAULT 0,
     CHECK (Tien_Giam_Phan_Bo >= 0 AND Tien_Giam_Phan_Bo <= So_Luong*Don_Gia_Khi_Dat),
     Thanh_Tien DECIMAL(15,2) GENERATED ALWAYS AS (So_Luong*Don_Gia_Khi_Dat) STORED
-) ENGINE=InnoDB;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- =========================================================
--- 39. Tra_Hang
+-- Tra_Hang
 -- Yêu cầu trả và tiền hoàn
 -- =========================================================
 CREATE TABLE Tra_Hang (
@@ -834,10 +922,10 @@ CREATE TABLE Tra_Hang (
     Tien_Hoan_Hang DECIMAL(15,2) NOT NULL DEFAULT 0,
     Tien_Hoan_Phi_Giao DECIMAL(15,2) NOT NULL DEFAULT 0,
     Tong_Tien_Hoan DECIMAL(15,2) GENERATED ALWAYS AS (Tien_Hoan_Hang+Tien_Hoan_Phi_Giao) STORED
-) ENGINE=InnoDB;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- =========================================================
--- 40. CT_Tra_Hang
+-- CT_Tra_Hang
 -- Chi tiết hàng trả
 -- =========================================================
 CREATE TABLE CT_Tra_Hang (
@@ -855,10 +943,10 @@ CREATE TABLE CT_Tra_Hang (
     Duong_Dan_Anh VARCHAR(500),
     Ghi_Chu_Kiem_Tra TEXT,
     Tien_Hoan DECIMAL(15,2) NOT NULL DEFAULT 0
-) ENGINE=InnoDB;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- =========================================================
--- 41. Don_Vi_Nhan_QG
+-- Don_Vi_Nhan_QG
 -- Tổ chức và QR nhận tiền
 -- =========================================================
 CREATE TABLE Don_Vi_Nhan_QG (
@@ -877,10 +965,10 @@ CREATE TABLE Don_Vi_Nhan_QG (
     So_Tai_Khoan VARCHAR(30),
     Ten_Chu_Tai_Khoan VARCHAR(150),
     Duong_Dan_QR VARCHAR(500)
-) ENGINE=InnoDB;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- =========================================================
--- 42. Chien_Dich_QG
+-- Chien_Dich_QG
 -- Chiến dịch gây quỹ
 -- =========================================================
 CREATE TABLE Chien_Dich_QG (
@@ -900,10 +988,10 @@ CREATE TABLE Chien_Dich_QG (
     Duong_Dan_Anh VARCHAR(500),
     Ma_NV_Tao VARCHAR(20),
     FOREIGN KEY (Ma_NV_Tao) REFERENCES Nhan_Vien(Ma_NV)
-) ENGINE=InnoDB;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- =========================================================
--- 43. Quyen_Gop
+-- Quyen_Gop
 -- Lượt quyên góp
 -- =========================================================
 CREATE TABLE Quyen_Gop (
@@ -926,10 +1014,10 @@ CREATE TABLE Quyen_Gop (
     Ma_NV_Xac_Nhan VARCHAR(20),
     Ngay_Xac_Nhan DATETIME,
     FOREIGN KEY (Ma_NV_Xac_Nhan) REFERENCES Nhan_Vien(Ma_NV)
-) ENGINE=InnoDB;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- =========================================================
--- 44. Hoa_Don
+-- Hoa_Don
 -- Hóa đơn đã chốt
 -- =========================================================
 CREATE TABLE Hoa_Don (
@@ -945,10 +1033,10 @@ CREATE TABLE Hoa_Don (
     FOREIGN KEY (Ma_DH) REFERENCES Don_Hang(Ma_DH),
     CHECK ((Ma_DL IS NOT NULL)+(Ma_DH IS NOT NULL)=1 AND Tong_Tien >= 0),
     Giam_Gia DECIMAL(15,2) NOT NULL DEFAULT 0
-) ENGINE=InnoDB;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- =========================================================
--- 45. CTHD
+-- CTHD
 -- Các khoản thu để in bill
 -- =========================================================
 CREATE TABLE CTHD (
@@ -962,10 +1050,10 @@ CREATE TABLE CTHD (
     Loai_Khoan_Thu ENUM('Sản Phẩm','Grooming','Lưu Trú','Phụ Thu','Phí Giao Hàng') NOT NULL,
     Don_Vi_Tinh VARCHAR(30) NOT NULL,
     Thanh_Tien DECIMAL(15,2) GENERATED ALWAYS AS (So_Luong*Don_Gia) STORED
-) ENGINE=InnoDB;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 -- =========================================================
--- 46. Thanh_Toan
+-- Thanh_Toan
 -- Giao dịch thanh toán, đặt cọc và hoàn tiền
 -- =========================================================
 CREATE TABLE Thanh_Toan (
@@ -999,7 +1087,23 @@ CREATE TABLE Thanh_Toan (
     CHECK ((Ma_DH IS NOT NULL)+(Ma_DL IS NOT NULL)+(Ma_QG IS NOT NULL)=1 AND So_Tien > 0),
     CHECK ((Loai_GD<>'Hoàn Tiền' AND Ma_TT_Goc IS NULL AND Ma_TH IS NULL) OR (Loai_GD='Hoàn Tiền' AND Ma_TT_Goc IS NOT NULL)),
     Request_Key VARCHAR(64) UNIQUE
-) ENGINE=InnoDB;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+-- =========================================================
+-- Bo_Dem_Dinh_Danh
+-- Bộ đếm cấp mã theo tiền tố
+-- =========================================================
+CREATE TABLE Bo_Dem_Dinh_Danh (
+    Tien_To CHAR(2) CHARACTER SET ascii COLLATE ascii_bin PRIMARY KEY,
+    So_Cuoi BIGINT UNSIGNED NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+
+-- Khởi tạo dãy mã trên schema trống để Backend có thể cấp mã ngay.
+-- Sau khi nạp fixture có mã tĩnh, đồng bộ lại mốc bằng migration bộ đếm trước khi ghi.
+INSERT INTO Bo_Dem_Dinh_Danh (Tien_To, So_Cuoi) VALUES
+    ('KH',0), ('TC',0), ('DL',0), ('DH',0), ('HD',0), ('TT',0),
+    ('DV',0), ('DP',0), ('DM',0), ('SK',0), ('SP',0), ('TH',0),
+    ('GH',0), ('NV',0), ('PC',0), ('PT',0), ('DN',0), ('TK',0);
 
 -- Kiểm tra sau khi tạo bảng
 SELECT COUNT(*) AS So_Bang FROM information_schema.TABLES

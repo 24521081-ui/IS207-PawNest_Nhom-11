@@ -4,9 +4,7 @@ declare(strict_types=1);
 /** Caller owns the existing booking transaction and employee locks. */
 function docCaChamSoc(PDO $pdo, string $maNV, string $maCN, string $ngay): array
 {
-    $coBang = $pdo->query("SELECT COUNT(*) FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='phan_ca_cham_soc'")->fetchColumn();
-    if (!(int)$coBang) throw new LoiXacThuc('Database chưa có dữ liệu phân ca chăm sóc.', 409);
-    $q = $pdo->prepare('SELECT CONCAT(Ngay,\' \',Bat_Dau) Bat_Dau,CONCAT(Ngay,\' \',Ket_Thuc) Ket_Thuc FROM Phan_Ca_Cham_Soc WHERE Ma_NV=? AND Ma_CN=? AND Ngay=?');
+    $q = $pdo->prepare('SELECT CONCAT(Ngay,\' \',Bat_Dau) Bat_Dau,CONCAT(Ngay,\' \',Ket_Thuc) Ket_Thuc FROM Ca_Lam WHERE Ma_NV=? AND Ma_CN=? AND Ngay=?');
     $q->execute([$maNV, $maCN, $ngay]);
     $ca = $q->fetch(PDO::FETCH_ASSOC);
     if (!$ca) throw new LoiXacThuc('Nhân viên chưa được phân ca trong ngày tại chi nhánh.', 409);
@@ -34,14 +32,17 @@ function docLichNhanVienChamSoc(PDO $pdo, string $maNV, string $ngay): array
     $rows = $q->fetchAll(PDO::FETCH_ASSOC);
     if (hoTroNhiemVuLuuTru($pdo)) {
         $q = $pdo->prepare("SELECT CONCAT('luu-tru:',v.Ma_NVLT) Ma_Viec,v.Bat_Dau_Du_Kien,v.Ket_Thuc_Du_Kien,
-            v.Bat_Dau_Thuc_Te,v.Ket_Thuc_Thuc_Te FROM Nhiem_Vu_Luu_Tru v JOIN PC_Luu_Tru p USING(Ma_CT_DP)
+            v.Bat_Dau_Thuc_Te,v.Thoi_Diem Ket_Thuc_Thuc_Te FROM Nhat_Ky_Luu_Tru v JOIN PC_Luu_Tru p USING(Ma_CT_DP)
             JOIN CT_Dat_Phong r USING(Ma_CT_DP) JOIN Dat_Lich d ON d.Ma_DL=r.Ma_DL
-            WHERE p.Ma_NV_Thuc_Hien=? AND v.Trang_Thai<>'Đã Hủy' AND d.Trang_Thai IN ('Đã Xác Nhận','Đang Thực Hiện','Hoàn Thành')
-            AND (DATE(v.Bat_Dau_Du_Kien)=? OR DATE(v.Bat_Dau_Thuc_Te)=? OR (v.Bat_Dau_Thuc_Te IS NOT NULL AND v.Ket_Thuc_Thuc_Te IS NULL))");
+            WHERE COALESCE(v.Ma_NV,p.Ma_NV_Thuc_Hien)=? AND v.Loai_Ban_Ghi='Nhiệm Vụ' AND v.Trang_Thai<>'Đã Hủy' AND d.Trang_Thai IN ('Đã Xác Nhận','Đang Thực Hiện','Hoàn Thành')
+            AND (DATE(v.Bat_Dau_Du_Kien)=? OR DATE(v.Bat_Dau_Thuc_Te)=? OR (v.Bat_Dau_Thuc_Te IS NOT NULL AND v.Thoi_Diem IS NULL))");
         $q->execute([$maNV, $ngay, $ngay]);
         $rows = array_merge($rows, $q->fetchAll(PDO::FETCH_ASSOC));
     }
-    return $rows;
+    $cleaning = $pdo->prepare("SELECT CONCAT('cleaning:',Ma_CT_DP) Ma_Viec,Bat_Dau_Du_Kien,Ket_Thuc_Du_Kien,
+        Bat_Dau_Thuc_Te,Ket_Thuc_Thuc_Te FROM Cong_Viec_Ve_Sinh WHERE Ma_NV=? AND DATE(Bat_Dau_Du_Kien)=?");
+    $cleaning->execute([$maNV,$ngay]);
+    return array_merge($rows,$cleaning->fetchAll(PDO::FETCH_ASSOC));
 }
 
 /** Half-open intervals permit adjacent tasks. Exclusions are the entire proposed batch. */

@@ -329,3 +329,65 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
     outline: 2px solid #c7a362;
     outline-offset: 2px;
 }
+/* Desktop overlays use the same surfaces as the VT06 tooltip and drawer. */
+.staff-body {
+    --desktop-tooltip-glass: rgba(255, 255, 255, 0.28);
+    --desktop-tooltip-blur: blur(8px);
+    --desktop-tooltip-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.92), 0 0 0 1px rgba(0, 57, 89, 0.06), 0 8px 24px rgba(15, 23, 42, 0.08);
+    --desktop-drawer-glass: rgba(255, 255, 255, 0.86);
+    --desktop-drawer-blur: blur(18px);
+    --desktop-drawer-glass-shadow: -10px 0 28px rgba(15, 23, 42, 0.07);
+}
+
+.staff-body.role-vt02 #staff-main :is(dialog.rd-panel[open], #reception-rooms .rm-panel),
+.staff-body.role-vt03 #staff-main dialog.care-drawer[open],
+.staff-body.role-vt04 #staff-main :is(#wi-panel, #wr-panel, #wc-panel, #wm-panel):not([hidden]),
+.staff-body.role-vt05 #staff-main :is(.qlcn-drawer, #branch-rooms .rm-panel):not([hidden]) {
+    background-color: var(--desktop-drawer-glass);
+    backdrop-filter: var(--desktop-drawer-blur);
+    -webkit-backdrop-filter: var(--desktop-drawer-blur);
+    box-shadow: var(--desktop-drawer-glass-shadow);
+}
+
+@supports not ((backdrop-filter: blur(8px)) or (-webkit-backdrop-filter: blur(8px))) {
+    .staff-body { --desktop-drawer-glass: rgba(255, 255, 255, 0.98); }
+    .staff-body.role-vt06 { --desktop-drawer-glass: rgba(255, 255, 255, 0.86); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .staff-body:is(.role-vt02,.role-vt03,.role-vt04,.role-vt05) #staff-main
+    :is(tr[data-record],tr[data-wc-row],tr[data-receipt-row],tr[data-movement],tr[aria-selected],button[aria-pressed]) {
+        transition: background-color 0.12s ease, opacity 0.14s ease;
+    }
+}
+
+/* Clear Liquid Glass Tooltip (Fixed overlay) */
+.vt06-tooltip {
+    position: fixed;
+    z-index: 600;
+    top: 0;
+    left: 0;
+    min-width: 196px;
+    max-width: min(280px, calc(100vw - 16px));
+    padding: 12px 14px;
+    background: var(--desktop-tooltip-glass);
+    backdrop-filter: var(--desktop-tooltip-blur);
+    -webkit-backdrop-filter: var(--desktop-tooltip-blur);
+    border: 1px solid rgba(255, 255, 255, 0.96);
+    border-radius: 18px;
+    box-shadow: var(--desktop-tooltip-shadow);
+    color: #172635;
+    pointer-events: none;
+    will-change: transform;
+    font: 11px/1.55 ExecutiveInter, Inter, Arial, sans-serif;
+    font-variant-numeric: tabular-nums;
+}
+.vt06-tooltip[hidden] { display: none; }
+.vt06-tooltip strong { display: block; font-weight: 600; border-bottom: 1px solid rgba(223, 229, 235, 0.75); padding-bottom: 5px; margin-bottom: 6px; color: #003959; }
+.vt06-tooltip dl { margin: 0; }
+.vt06-tooltip dl > div { display: flex; justify-content: space-between; gap: 10px; }
+.vt06-tooltip dt, .vt06-tooltip dd { margin: 0; }
+.vt06-tooltip dd { text-align: right; font-weight: 500; }
+@supports not ((backdrop-filter: blur(8px)) or (-webkit-backdrop-filter: blur(8px))) {
+    .vt06-tooltip { background: rgba(255, 255, 255, 0.95); }
+}

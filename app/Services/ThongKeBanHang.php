@@ -10,7 +10,7 @@ final class ThongKeBanHang
 {
     public function __construct(private PDO $pdo) {}
 
-    public function layBaoCao(array $loc): array
+    public function layBaoCao(array $loc, string $rutGon=''): array
     {
         if (getenv('PAWNEST_DEMO') === '1' && !moiTruongDemo()) {
             throw new LoiXacThuc('Cấu hình database demo không hợp lệ.', 503);
@@ -33,6 +33,18 @@ final class ThongKeBanHang
                     throw new LoiXacThuc('Không tìm thấy chi nhánh.', 404);
                 }
                 $loc['ma_cn'] = $chiNhanh[0]['Ma_CN'];
+            }
+            if ($rutGon==='tong-hop') {
+                $ketQua=['bo_loc'=>$loc,'ban_hang'=>$model->banHang($loc),
+                    'hang_hoa'=>$model->hangHoa($loc),'don_hang'=>$model->donHang($loc)];
+                $this->pdo->commit();
+                return $ketQua;
+            }
+            if ($rutGon==='bieu-do') {
+                $ketQua = ['bo_loc'=>$loc,'ban_hang'=>$model->banHang($loc),
+                    'dien_bien'=>$model->dienBienChiNhanh($loc)];
+                $this->pdo->commit();
+                return $ketQua;
             }
             $ketQua = [
                 'bo_loc'=>$loc,

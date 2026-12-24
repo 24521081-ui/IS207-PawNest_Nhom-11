@@ -44,19 +44,6 @@ window.BranchRooms = (() => {
         return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="8" width="18" height="11" rx="2"/><path d="M7 8V6a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v2M3 14h18"/></svg>';
     }
 
-    function roomPhotoPlaceholderHtml(label) {
-        return `<div class="rm-photo-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="m21 16-5-5-6 6-2-2-5 5"/></svg><span>${e(label)}</span></div>`;
-    }
-
-    function roomPhotoCard(t) {
-        const label = 'Ảnh phòng ' + (t.name || '');
-        const imgSrc = typeof t.image === 'string' ? t.image.trim() : '';
-        if (!imgSrc) {
-            return `<div class="rm-photo-box" data-room-label="${e(label)}">${roomPhotoPlaceholderHtml(label)}</div>`;
-        }
-        return `<div class="rm-photo-box" data-room-label="${e(label)}"><img src="${e(imgSrc)}" alt="${e(label)}" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'rm-photo-placeholder',innerHTML:'<svg viewBox=\\'0 0 24 24\\' fill=\\'none\\' stroke=\\'currentColor\\' stroke-width=\\'1.5\\' aria-hidden=\\'true\\'><rect x=\\'3\\' y=\\'5\\' width=\\'18\\' height=\\'14\\' rx=\\'2\\'/><circle cx=\\'8.5\\' cy=\\'10\\' r=\\'1.5\\'/><path d=\\'m21 16-5-5-6 6-2-2-5 5\\'/></svg><span>'+this.alt+'</span>'}))"></div>`;
-    }
-
     function typeSummaryCard(t) {
         const cap = t.capacity ? `Tối đa ${t.capacity} bé` : null;
         const sp = t.species ? (t.species === 'Cả Hai' ? 'Chó & Mèo' : t.species) : null;
@@ -98,7 +85,6 @@ window.BranchRooms = (() => {
             return {
                 id: l.Ma_Loai_Phong,
                 name: l.Ten_Loai_Phong,
-                image: l.Duong_Dan_Anh || l.Hinh_Anh || l.Anh || null,
                 species: l.Loai_TC_Tiep_Nhan,
                 capacity: l.Suc_Chua_Toi_Da,
                 maxWeight: l.Can_Nang_Toi_Da_Kg,
@@ -253,7 +239,7 @@ window.BranchRooms = (() => {
             return data.types.map(t => {
                 const list = rooms.filter(r => r.typeId === t.id);
                 if (!list.length) return '';
-                return `<section class="rm-group"><h3>${e(t.name)} <small>· ${data.rooms.filter(r => r.typeId === t.id).length} phòng</small></h3><div class="rm-group-layout">${roomPhotoCard(t)}<div class="rm-grid">${list.map(r => `<button type="button" class="rm-tile" data-room="${e(r.id)}" aria-pressed="${selected === r.id}" aria-controls="rm-room-panel"><strong>${e(r.name || r.id)}</strong>${status(r)}<small title="${e(context(r))}">${e(context(r)) || '&nbsp;'}</small></button>`).join('')}</div></div></section>`;
+                return `<section class="rm-group"><h3>${e(t.name)} <small>· ${data.rooms.filter(r => r.typeId === t.id).length} phòng</small></h3><div class="rm-grid">${list.map(r => `<button type="button" class="rm-tile" data-room="${e(r.id)}" aria-pressed="${selected === r.id}" aria-controls="rm-room-panel"><strong>${e(r.name || r.id)}</strong>${status(r)}<small title="${e(context(r))}">${e(context(r)) || '&nbsp;'}</small></button>`).join('')}</div></section>`;
             }).join('');
         }
 

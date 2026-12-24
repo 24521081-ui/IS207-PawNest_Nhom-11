@@ -80,6 +80,7 @@ function xuLyGhiVongDoiDichVu(string $action,array $body):array
         });
     }
     $roles=match($action){
+        'huy-lich'=>['VT02'],
         'ghi-nhat-ky','bat-dau-grooming','hoan-thanh-grooming','bat-dau-nhiem-vu-luu-tru','xac-nhan-nhiem-vu-luu-tru'=>['VT03'],
         'phan-hoi-phu-thu','ap-dung-voucher'=>['VT01'],
         'phan-cong','xac-nhan-lich','check-in','phan-cong-grooming','phan-cong-luu-tru','hoan-thanh-luu-tru','de-xuat-phu-thu','lap-hoa-don','thanh-toan-con-lai-thu','ban-giao'=>['VT02','VT05'],
@@ -87,6 +88,7 @@ function xuLyGhiVongDoiDichVu(string $action,array $body):array
     };
     $actor=in_array('VT01',$roles,true)?yeuCauVaiTro($roles):yeuCauVaiTroNhanVien($roles);
     $keys=match($action){
+        'huy-lich'=>['ma_dl','ben_huy'],
         'phan-cong'=>['ma_dl','phan_cong'],
         'bat-dau-nhiem-vu-luu-tru','xac-nhan-nhiem-vu-luu-tru'=>['ma_dl','ma_nvlt'],
         'ap-dung-voucher'=>['ma_dl','ma_voucher'],
@@ -97,10 +99,20 @@ function xuLyGhiVongDoiDichVu(string $action,array $body):array
         'phan-hoi-phu-thu'=>['ma_dl','ma_pt','dong_y'],default=>['ma_dl']
     };
     $optional=in_array($action,['phan-cong-grooming','phan-cong-luu-tru'],true)?['ma_nv_truoc']:[];
+    if ($action==='huy-lich') {
+        $optional=['ly_do'];
+        $reason=$body['ly_do']??'';
+        if (!in_array($body['ben_huy']??null,['khach-hang','chi-nhanh'],true)
+            || !is_string($reason) || mb_strlen($reason)>1000
+            || ($body['ben_huy']==='chi-nhanh' && !preg_match('/\S/u',$reason))) {
+            throw new LoiXacThuc('Chọn bên hủy và nhập lý do khi chi nhánh hủy (tối đa 1.000 ký tự).',400);
+        }
+    }
     if ($action==='check-in') $optional=['ma_thu_cung','xac_nhan_huy'];
     if (in_array($action,['hoan-thanh-grooming','xac-nhan-nhiem-vu-luu-tru'],true)) $optional=['ghi_chu'];
     if(array_diff(array_keys($body),array_merge($keys,$optional))||array_diff($keys,array_keys($body)))throw new LoiXacThuc('Dữ liệu thao tác không hợp lệ.',400);
     foreach($body as $key=>$v){
+        if ($action==='huy-lich' && in_array($key,['ben_huy','ly_do'],true)) continue;
         if ($key === 'ghi_chu') {
             if (!is_string($v) || mb_strlen($v) > 2000) throw new LoiXacThuc('Ghi chú tối đa 2.000 ký tự.',400);
             $body[$key] = trim($v);
@@ -155,6 +167,16 @@ function xuLyDocVongDoiDichVu(string $action,array $query):array
         unset($slot);
         return $quote;
     }
+    if ($action === 'ca-lam') {
+        $staff = yeuCauVaiTroNhanVien(['VT02','VT03','VT05']);
+        $day = $query['ngay'] ?? '';
+        if (!is_string($day) || array_diff(array_keys($query),['ngay'])) throw new LoiXacThuc('Ngày không hợp lệ.',400);
+        ngayPhanCongHopLe($day);
+        $self = $staff['Ma_VT']==='VT03';
+        return truyVanDichVu($pdo,'SELECT Ma_NV,Ngay,Bat_Dau,Ket_Thuc,Phien_Ban FROM Ca_Lam
+            WHERE Ma_CN=? AND Ngay BETWEEN ? AND DATE_ADD(?,INTERVAL 6 DAY)'.($self?' AND Ma_NV=?':'').' ORDER BY Ngay,Bat_Dau',
+            [$staff['Ma_CN'],$day,$day,...($self?[$staff['Ma_NV']]:[])])->fetchAll();
+    }
     if ($action === 'phan-cong-le-tan') {
         $reception = yeuCauVaiTroNhanVien(['VT02']);
         if (empty($reception['Ma_CN'])) throw new LoiXacThuc('Thiếu phạm vi chi nhánh.',403);
@@ -184,7 +206,7 @@ function xuLyDocVongDoiDichVu(string $action,array $query):array
         $bookings=truyVanDichVu($pdo,"SELECT r.Ma_Phong,r.Ma_CT_DP,r.Ma_DL,r.Trang_Thai,r.Nhan_Phong_Du_Kien,r.Tra_Phong_Du_Kien,r.Nhan_Phong_Thuc_Te,r.Tra_Phong_Thuc_Te,t.Ho_Ten,
             (SELECT GROUP_CONCAT(c.Ten_TC ORDER BY c.Ma_TC SEPARATOR ', ') FROM CT_TC_Dat_Phong x JOIN Thu_Cung c USING(Ma_TC) WHERE x.Ma_CT_DP=r.Ma_CT_DP) Thu_Cung,
             (r.Nhan_Phong_Du_Kien>NOW()) Sap_Toi
-            FROM Phong p JOIN CT_Dat_Phong r USING(Ma_Phong) JOIN Dat_Lich d USING(Ma_DL)
+            FROM Phong p JOIN CT_Dat_Phong r USING(Ma_Phong) JOIN Dat_Lich d ON d.Ma_DL=r.Ma_DL AND d.Ma_CN=p.Ma_CN
             LEFT JOIN PC_Luu_Tru pc USING(Ma_CT_DP) LEFT JOIN Nhan_Vien nv ON nv.Ma_NV=pc.Ma_NV_Thuc_Hien LEFT JOIN Tai_Khoan t ON t.Ma_TK=nv.Ma_TK
             WHERE $scope $onlyMine AND r.Trang_Thai IN ('Đã Giữ Chỗ','Đang Lưu Trú','Hoàn Thành') AND d.Trang_Thai NOT IN ('Đã Hủy','Từ Chối')
             AND NOT ".dieuKienNhomLichDichVu('da-huy')." ORDER BY r.Nhan_Phong_Du_Kien",$params)->fetchAll(PDO::FETCH_ASSOC);
@@ -304,7 +326,16 @@ function xuLyDocVongDoiDichVu(string $action,array $query):array
             if(!$notification['Da_Doc'])$data['Chua_Doc']++;
         }unset($notification);
         if(in_array($actor['Ma_VT'],['VT02','VT05','VT06'],true)){
-            $data['Chi_Nhanh']=truyVanDichVu($pdo,"SELECT d.Ma_CN,n.Ten_CN,COUNT(*) So_Lich,COALESCE(SUM((SELECT h.Tong_Tien FROM Hoa_Don h WHERE h.Ma_DL=d.Ma_DL AND h.Trang_Thai='Đã Phát Hành')),0) Gia_Tri_Hoa_Don,COALESCE(SUM((SELECT SUM(IF(t.Loai_GD='Hoàn Tiền',-t.So_Tien,t.So_Tien)) FROM Thanh_Toan t WHERE t.Ma_DL=d.Ma_DL AND t.Trang_Thai='Thành Công' AND t.Loai_GD IN ('Đặt Cọc','Thanh Toán','Hoàn Tiền'))),0) Da_Thu,COALESCE(SUM((SELECT SUM(IF(t.Loai_GD='Hoàn Tiền',-t.So_Tien,t.So_Tien)) FROM Thanh_Toan t JOIN Hoa_Don h ON h.Ma_DL=t.Ma_DL AND h.Trang_Thai='Đã Phát Hành' WHERE t.Ma_DL=d.Ma_DL AND t.Trang_Thai='Thành Công' AND t.Loai_GD IN ('Đặt Cọc','Thanh Toán','Hoàn Tiền'))),0) Da_Thu_Hoa_Don FROM Dat_Lich d JOIN Chi_Nhanh n ON n.Ma_CN=d.Ma_CN WHERE $scope GROUP BY d.Ma_CN,n.Ten_CN",$params)->fetchAll(PDO::FETCH_ASSOC);
+            $data['Chi_Nhanh']=truyVanDichVu($pdo,"SELECT d.Ma_CN,n.Ten_CN,COUNT(*) So_Lich,
+                COALESCE(SUM(h.Tong_Tien),0) Gia_Tri_Hoa_Don,COALESCE(SUM(t.paid),0) Da_Thu,
+                COALESCE(SUM(IF(h.Ma_HD IS NULL,0,t.paid)),0) Da_Thu_Hoa_Don
+                FROM Dat_Lich d JOIN Chi_Nhanh n ON n.Ma_CN=d.Ma_CN
+                LEFT JOIN Hoa_Don h ON h.Ma_DL=d.Ma_DL AND h.Trang_Thai='Đã Phát Hành'
+                LEFT JOIN (
+                    SELECT Ma_DL,SUM(IF(Loai_GD='Hoàn Tiền',-So_Tien,So_Tien)) paid
+                    FROM Thanh_Toan WHERE Ma_DL IS NOT NULL AND Trang_Thai='Thành Công'
+                    AND Loai_GD IN ('Đặt Cọc','Thanh Toán','Hoàn Tiền') GROUP BY Ma_DL
+                ) t ON t.Ma_DL=d.Ma_DL WHERE $scope GROUP BY d.Ma_CN,n.Ten_CN",$params)->fetchAll(PDO::FETCH_ASSOC);
         }
         return $data;
     }

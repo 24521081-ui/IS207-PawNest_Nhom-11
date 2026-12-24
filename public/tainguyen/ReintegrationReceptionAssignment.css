@@ -135,3 +135,7 @@
 @media (1000px < width <= 1360px) {
     #reception-overview-task .assignment-panel { right:370px; }
 }
+
+.assignment-task.is-tiny > span, .assignment-task.is-tiny > small { visibility: hidden; }
+.assignment-task.is-tiny::after { content: ''; position: absolute; inset: 0; margin: auto; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+.assignment-task-tooltip { position: fixed; z-index: 10000; max-width: min(320px, calc(100vw - 16px)); padding: 8px 12px; border-radius: 6px; background: #003459; color: #fff; font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; pointer-events: none; }

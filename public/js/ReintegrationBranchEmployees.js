@@ -196,12 +196,16 @@
             if (!isLive) return;
             const dates = days();
             const start = dates[0], end = dates[6];
+            store.shifts = {};
             store.scheduleStatus = 'loading';
             draw();
             try {
                 const qs = new URLSearchParams({ action: 'danh-sach', ngay: 'dich-vu', tu_ngay: start, den_ngay: end });
                 if (branchCode) qs.set('ma_cn', branchCode);
                 const list = await fetchAllPages('api/dich-vu-dat-lich.php?' + qs.toString());
+                const shifts = (await P.api('api/dich-vu-dat-lich.php?action=ca-lam&ngay=' + start)).data;
+                if (state.week !== start) return;
+                store.shifts = Object.fromEntries(shifts.map(row => [row.Ma_NV + '|' + row.Ngay, row]));
                 const activeIds = list.filter(b => !['Đã Hủy', 'Từ Chối'].includes(b.Trang_Thai)).map(b => b.Ma_DL);
                 const details = await fetchDetailsBatch(activeIds, store.bookingDetails);
 
@@ -526,48 +530,29 @@
             afternoon: { label: 'Ca chiều', time: '12:00–20:00', cls: 'afternoon' },
             off: { label: 'Nghỉ', time: '', cls: 'off' }
         };
-        const SHIFT_ORDER = ['morning', 'middle', 'afternoon', 'off'];
-        const shiftStorageKey = week => `pawnest_vt05_shifts:${branchCode || 'CN'}:${week}`;
-        function readSavedShifts(week) {
-            try { return JSON.parse(localStorage.getItem(shiftStorageKey(week)) || '{}') || {}; }
-            catch { return {}; }
-        }
-        function saveShiftCell(week, empId, day, shiftCode) {
-            try {
-                const map = readSavedShifts(week);
-                map[`${empId}|${day}`] = shiftCode;
-                localStorage.setItem(shiftStorageKey(week), JSON.stringify(map));
-            } catch (_) {}
-        }
-        function defaultShiftFor(emp, empIdx, dayIdx) {
-            // Deterministic role-based rotation: 1 day off per week, balanced morning/middle/afternoon
-            const offDay = (empIdx + (emp.role === 'VT02' ? 2 : emp.role === 'VT04' ? 6 : 0)) % 7;
-            if (dayIdx === offDay) return 'off';
-            if (emp.role === 'VT04') return 'morning';
-            const cycle = ['morning', 'middle', 'afternoon'];
-            return cycle[(empIdx + Math.floor(dayIdx / 2)) % 3];
-        }
         function getShiftCode(emp, empIdx, day, dayIdx, saved) {
-            const key = `${emp.id}|${day}`;
-            if (saved[key] && SHIFTS[saved[key]]) return saved[key];
-            return defaultShiftFor(emp, empIdx, dayIdx);
+            const row = saved[emp.id + '|' + day];
+            if (!row) return 'off';
+            const hour = Number(row.Bat_Dau.slice(0, 2));
+            return hour < 10 ? 'morning' : hour < 13 ? 'middle' : 'afternoon';
         }
-
         function shiftButton(s, empIdx, day, dayIdx, saved) {
             const code = getShiftCode(s, empIdx, day, dayIdx, saved);
             const info = SHIFTS[code];
+            const row = saved[s.id + '|' + day];
+            const time = row ? row.Bat_Dau.slice(0, 5) + '–' + row.Ket_Thuc.slice(0, 5) : '';
             const inner = code === 'off'
                 ? '<span class="be-shift-off">Nghỉ</span>'
-                : `<span class="be-shift ${info.cls}"><strong>${e(info.label)}</strong><span>${e(info.time)}</span></span>`;
-            return button(inner, 'cycleShift', `data-id="${e(s.id)}" data-date="${day}" data-shift="${code}" title="Nhấn để đổi ca (${e(info.label)})" aria-label="${e(s.name + ' · ' + date(day) + ' · ' + info.label)}"`);
+                : `<span class="be-shift ${info.cls}"><strong>${e(info.label)}</strong><span>${e(time)}</span></span>`;
+            return button(inner, 'shift', `data-id="${e(s.id)}" data-date="${day}" data-shift="${code}" title="Xem công việc (${e(info.label)})" aria-label="${e(s.name + ' · ' + date(day) + ' · ' + info.label)}"`);
         }
 
         function renderSchedule() {
             const activeStaff = store.staff.filter(s => s.workStatus !== 'Nghỉ Việc');
             const rows = activeStaff.filter(s => !state.scheduleRole || s.role === state.scheduleRole);
             const dates = days();
-            const saved = readSavedShifts(state.week);
-            const ready = store.directoryStatus === 'ready';
+            const saved = store.shifts || {};
+            const ready = store.scheduleStatus === 'ready';
             const weekRange = `${date(state.week).slice(0, 5)} – ${date(dates[6])}`;
             content.innerHTML = `<div class="be-toolbar"><div class="be-week">${button('Tuần này', 'today')}${button('‹', 'week', 'data-step="-1" aria-label="Tuần trước"')}<span>${e(weekRange)}</span>${button('›', 'week', 'data-step="1" aria-label="Tuần sau"')}</div>${roleFilter('scheduleRole')}</div><div class="be-table-scroll"><table class="be-table be-schedule"><thead><tr><th scope="col">Nhân viên</th>${dates.map((day, i) => `<th scope="col" class="${day === today ? 'is-today' : ''}">${['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'][i]}<span>${date(day).slice(0, 5)}</span></th>`).join('')}</tr></thead><tbody>${ready ? rows.map(s => {
                 const empIdx = activeStaff.findIndex(x => x.id === s.id);
@@ -576,7 +561,7 @@
                 if (!ready) return '<td>—</td>';
                 const count = activeStaff.filter((s, empIdx) => s.role === role && getShiftCode(s, empIdx, day, dIdx, saved) !== 'off').length;
                 return `<td>${count}</td>`;
-            }).join('')}</tr>`).join('')}</tfoot></table></div>${!ready || !rows.length ? notice(store.directoryStatus, 'Không có nhân viên trong phạm vi.') : ''}<div class="be-schedule-footer"><div class="be-shift-legend"><span><i class="morning"></i>Ca sáng</span><span><i class="middle"></i>Ca giữa</span><span><i class="afternoon"></i>Ca chiều</span></div><span>Lịch ca lưu cục bộ theo chi nhánh</span></div>`;
+            }).join('')}</tr>`).join('')}</tfoot></table></div>${!ready || !rows.length ? notice(store.scheduleStatus, 'Không có nhân viên trong phạm vi.') : ''}<div class="be-schedule-footer"><div class="be-shift-legend"><span><i class="morning"></i>Ca sáng</span><span><i class="middle"></i>Ca giữa</span><span><i class="afternoon"></i>Ca chiều</span></div><span>Lịch ca chăm sóc theo chi nhánh</span></div>`;
         }
 
         function renderResults() {
@@ -918,12 +903,6 @@
             }
             else if (action === 'page') { state.page += Number(target.dataset.step); closePanel(false); }
             else if (action === 'employee' || action === 'result') openEmployee(target.dataset.id, target, action === 'result');
-            else if (action === 'cycleShift') {
-                const empId = target.dataset.id, day = target.dataset.date, curr = target.dataset.shift || 'morning';
-                const next = SHIFT_ORDER[(SHIFT_ORDER.indexOf(curr) + 1) % SHIFT_ORDER.length];
-                saveShiftCell(state.week, empId, day, next);
-                draw();
-            }
             else if (action === 'shift') {
                 const s = store.staff.find(x => x.id === target.dataset.id), day = target.dataset.date;
                 if (!s) return;

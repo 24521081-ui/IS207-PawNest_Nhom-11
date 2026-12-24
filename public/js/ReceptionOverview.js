@@ -360,6 +360,7 @@
             root.setAttribute('aria-busy', 'false');
         }
     }
+    window.VT06Shared?.bindChartTitles(chart, '.overview-chart-bar');
     retry.onclick = load;
     load();
 })();

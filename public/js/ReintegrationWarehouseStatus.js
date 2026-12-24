@@ -13,6 +13,16 @@ window.WarehouseStatus = (() => {
         const match=String(value).match(/^(\d+)(?:\.(\d{1,3}))?$/);
         return match ? BigInt(match[1])*1000n+BigInt((match[2]||'').padEnd(3,'0')) : null;
     }
+    function formatQuantity(value, missing = '—') {
+        const negative=typeof value!=='bigint' && /^-\d/.test(String(value));
+        const parsed=typeof value==='bigint'?value:quantity(negative?String(value).slice(1):value);
+        const q=negative && parsed!==null ? -parsed : parsed;
+        if (q === null) return missing;
+        const absolute = q < 0n ? -q : q;
+        const whole = (absolute / 1000n).toLocaleString('vi-VN');
+        const fraction = (absolute % 1000n).toString().padStart(3, '0').replace(/0+$/, '');
+        return (q < 0n ? '-' : '') + whole + (fraction ? ',' + fraction : '');
+    }
     function classify(item) {
         const [actual,reserved,available,minimum]=[item.actual,item.reserved,item.available,item.minimum].map(quantity);
         if([actual,reserved,available,minimum].includes(null) || reserved>actual || available!==actual-reserved || !item.unit) return null;
@@ -30,5 +40,10 @@ window.WarehouseStatus = (() => {
         for(const item of unique.values()){const key=duplicates.has(item.sku)?null:classify(item);if(key)counts[key]++;else invalid++;}
         return {total:unique.size,counts,invalid};
     }
-    return Object.freeze({WARNING_PERCENT,meta,quantity,classify,normalize,compare,summarize,note,label,text});
+    const unit=value=>String(value??'').trim().toLocaleLowerCase('vi-VN');
+    function withUnit(value,label) {
+        const formatted=formatQuantity(value);
+        return formatted==='—'?formatted:[formatted,unit(label)].filter(Boolean).join(' ');
+    }
+    return Object.freeze({unit,withUnit,WARNING_PERCENT,meta,quantity,formatQuantity,classify,normalize,compare,summarize,note,label,text});
 })();

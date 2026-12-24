@@ -96,6 +96,41 @@ final class BaoCaoBanHang
         return $this->tongHop($nguon, $thamSo, $chiSo, $loc['ma_cn']);
     }
 
+    /** Phạm vi ngay=dich-vu. Mỗi lịch chỉ đóng góp một lần, kể cả lịch kết hợp. */
+    public function dienBienChiNhanh(array $loc): array
+    {
+        $tu=$loc['tu_ngay'].' 00:00:00';
+        $den=$loc['den_ngay'].' 23:59:59';
+        $cn=$loc['ma_cn'];
+        $hang=$this->doc("SELECT DATE_FORMAT(Ngay_Hoan_Thanh,'%Y-%m-%d %H') moc,SUM(Tong_Tien) tien
+            FROM Don_Hang WHERE Ma_CN=? AND Trang_Thai='Hoàn Thành' AND Ngay_Hoan_Thanh BETWEEN ? AND ?
+            AND Ngay_Hoan_Thanh<=? GROUP BY moc ORDER BY moc",[$cn,$tu,$den,$loc['thoi_diem_doc']]);
+        // Ưu tiên giờ lập hóa đơn trong kỳ. Với lịch xuyên kỳ chỉ dùng mốc dịch vụ có thật.
+        $dichVu=$this->doc("WITH dong AS (
+                SELECT Ma_DL,Ma_TC,Bat_Dau_Du_Kien bat_dau,Ket_Thuc_Du_Kien ket_thuc,0 phong,Trang_Thai tt FROM CT_Dat_DV
+                UNION ALL
+                SELECT p.Ma_DL,x.Ma_TC,p.Nhan_Phong_Du_Kien,p.Tra_Phong_Du_Kien,1,p.Trang_Thai
+                FROM CT_Dat_Phong p LEFT JOIN CT_TC_Dat_Phong x USING(Ma_CT_DP)
+            ), lich AS (
+                SELECT d.Ma_DL,GREATEST(1,COUNT(DISTINCT IF(x.tt<>'Đã Hủy',x.Ma_TC,NULL))) thu,
+                    MAX(x.phong=0 AND x.tt<>'Đã Hủy') spa,MAX(x.phong=1 AND x.tt<>'Đã Hủy') phong,
+                    MIN(IF(x.tt<>'Đã Hủy' AND x.bat_dau BETWEEN ? AND ?,x.bat_dau,NULL)) bat_dau,
+                    MAX(IF(x.tt<>'Đã Hủy' AND x.ket_thuc BETWEEN ? AND ?,x.ket_thuc,NULL)) ket_thuc
+                FROM Dat_Lich d JOIN dong x USING(Ma_DL)
+                WHERE d.Ma_CN=? AND d.Trang_Thai NOT IN ('Đã Hủy','Từ Chối')
+                    AND NOT (d.Trang_Thai='Chờ Duyệt' AND d.Han_Thanh_Toan IS NOT NULL AND d.Han_Thanh_Toan<=NOW()
+                        AND (d.Tien_Coc_Yeu_Cau<=0 OR COALESCE((SELECT SUM(t.So_Tien) FROM Thanh_Toan t
+                            WHERE t.Ma_DL=d.Ma_DL AND t.Loai_GD='Đặt Cọc' AND t.Trang_Thai='Thành Công'),0)<d.Tien_Coc_Yeu_Cau))
+                GROUP BY d.Ma_DL HAVING MAX(x.ket_thuc>=? AND x.bat_dau<=?)
+            )
+            SELECT DATE_FORMAT(COALESCE(IF(h.Ngay_Lap BETWEEN ? AND ?,h.Ngay_Lap,NULL),l.bat_dau,l.ket_thuc),'%Y-%m-%d %H') moc,
+                SUM(l.thu) thu,SUM(IF(l.spa,COALESCE(h.Tong_Tien,0)/(1+l.phong),0)) grooming,
+                SUM(IF(l.phong,COALESCE(h.Tong_Tien,0)/(1+l.spa),0)) luu_tru
+            FROM lich l LEFT JOIN Hoa_Don h ON h.Ma_DL=l.Ma_DL AND h.Trang_Thai='Đã Phát Hành' AND h.Ngay_Lap<=?
+            GROUP BY moc ORDER BY moc",[$tu,$den,$tu,$den,$cn,$tu,$den,$tu,$den,$loc['thoi_diem_doc']]);
+        return ['hang'=>$hang,'dich_vu'=>$dichVu];
+    }
+
     public function hangHoa(array $loc): array
     {
         [$dieuKien, $thamSo] = $this->boLoc($loc, 'dh.Ma_CN', 'dh.Ngay_Hoan_Thanh');

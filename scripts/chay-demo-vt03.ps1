@@ -1,12 +1,14 @@
-param([string]$Database = 'pawnest_fullstack_demo_20261223_v2', [int]$Port = 8028)
+param([string]$Database = 'pn_s2', [int]$Port = 8028)
 $ErrorActionPreference = 'Stop'
-if ($Database -notmatch '^pawnest_fullstack_demo_[a-z0-9_]{1,40}$') { throw 'Invalid VT03 demo database name.' }
+if ($Database -notmatch '^pn_[a-z0-9_]{1,40}$') { throw 'Invalid VT03 demo database name.' }
 if ($Port -lt 1024 -or $Port -gt 65535) { throw 'Invalid local port.' }
 # Inspect both TCP and TCPv6: -p tcp misses a PHP server bound to ::1.
 if (netstat -ano | Select-String (':'+$Port+'\s+.*LISTENING')) { throw "Port $Port is already in use. Existing servers were left running." }
 $projectRoot = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 $runtimeDirectory = Join-Path $projectRoot 'var/vt03-care-tasks'
-$sessionDirectory = Join-Path $runtimeDirectory 'sessions'
+# PHP CLI on Windows can misread accented project paths in -d session.save_path.
+$sessionDirectory = Join-Path ([IO.Path]::GetTempPath()) "PawNest-Sessions\$Database\$Port"
+New-Item -ItemType Directory -Path $runtimeDirectory -Force | Out-Null
 New-Item -ItemType Directory -Path $sessionDirectory -Force | Out-Null
 $phpExecutable = 'C:/xampp/php/php.exe'
 if (-not (Test-Path -LiteralPath $phpExecutable)) { $phpExecutable = (Get-Command php.exe).Source }

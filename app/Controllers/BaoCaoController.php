@@ -44,7 +44,13 @@ function boLocBaoCao(string $hanhDong, array $query, array $nguoiDung): array
 function xuLyBaoCao(string $hanhDong, array $query): array
 {
     $nguoiDung = yeuCauVaiTroNhanVien($hanhDong === 'tong-quan-he-thong' ? ['VT06'] : ['VT05','VT06']);
+    $rutGon = match ([$hanhDong,$query['che_do']??null]) {
+        ['tong-quan-chi-nhanh','bieu-do']=>'bieu-do',
+        ['tong-quan-he-thong','tong-hop']=>'tong-hop',
+        default=>''
+    };
+    if ($rutGon) unset($query['che_do']);
     $loc = boLocBaoCao($hanhDong, $query, $nguoiDung);
     $thongKe = new ThongKeBanHang(database());
-    return $thongKe->layBaoCao($loc);
+    return $thongKe->layBaoCao($loc,$rutGon);
 }

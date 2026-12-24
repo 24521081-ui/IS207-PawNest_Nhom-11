@@ -29,7 +29,7 @@
     const chosen=new Set();
     const visibleItems=()=>data.items;
     function renderRows(){
-        $('wo-low').innerHTML=`<table class="wo-table"><thead><tr><th><input id="wo-all" type="checkbox" aria-label="Chọn tất cả mặt hàng đang hiển thị"></th><th>Sản phẩm</th><th>Khả dụng</th><th>Tối thiểu</th><th><span class="wo-sr">Chi tiết</span></th></tr></thead><tbody>${visibleItems().map(item=>`<tr data-sku="${esc(item[0])}"><td><input type="checkbox" data-select="${esc(item[0])}" aria-label="Chọn ${esc(item[1])}" ${chosen.has(item[0])?'checked':''}></td><td><button data-detail="${esc(item[0])}">${esc(item[1])}<small>${esc(item[2])}</small></button></td><td class="wo-value-${item[8]}">${item[5]} ${esc(item[7])}</td><td>${item[6]} ${esc(item[7])}</td><td><button data-detail="${esc(item[0])}" aria-label="Chi tiết ${esc(item[1])}">›</button></td></tr>`).join('')}</tbody></table>`;
+        $('wo-low').innerHTML=`<table class="wo-table"><thead><tr><th><input id="wo-all" type="checkbox" aria-label="Chọn tất cả mặt hàng đang hiển thị"></th><th>Sản phẩm</th><th>Khả dụng</th><th>Tối thiểu</th><th><span class="wo-sr">Chi tiết</span></th></tr></thead><tbody>${visibleItems().map(item=>`<tr data-sku="${esc(item[0])}"><td><input type="checkbox" data-select="${esc(item[0])}" aria-label="Chọn ${esc(item[1])}" ${chosen.has(item[0])?'checked':''}></td><td><button data-detail="${esc(item[0])}">${esc(item[1])}<small>${esc(item[2])}</small></button></td><td class="wo-value-${item[8]}">${esc(S.withUnit(item[5],item[7]))}</td><td>${esc(S.withUnit(item[6],item[7]))}</td><td><button data-detail="${esc(item[0])}" aria-label="Chi tiết ${esc(item[1])}">›</button></td></tr>`).join('')}</tbody></table>`;
         syncSelection();
     }
     function syncSelection(){
@@ -76,5 +76,6 @@
     window.addEventListener('warehouse-selection-clear',()=>{chosen.clear();syncSelection();});
     $('wo-close').addEventListener('click',closePanel);
     document.addEventListener('keydown',event=>{if(event.key==='Escape' && active!==null)closePanel();});
+    window.VT06Shared?.bindChartTitles(root, '.wo-bar');
     renderRows();
 })();

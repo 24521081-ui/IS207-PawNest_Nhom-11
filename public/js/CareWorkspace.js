@@ -15,12 +15,17 @@
     const taskTime = v => v?.slice(0,10) === selectedDate ? clock(v) : date(v);
     const completion = action => ['hoan-thanh-grooming','xac-nhan-nhiem-vu-luu-tru'].includes(action);
     const taskNote = () => '<label>Ghi chú<textarea data-task-note maxlength="2000" placeholder="Nhập ghi chú công việc..."></textarea></label>';
-    const savedNote = (job, assignment) => job.kind === 'stay'
-        ? job.detail.Nhat_Ky.find(log=>String(log.Ma_NK)===String(job.line.Ma_NK))?.Noi_Dung
-        : assignment?.Ghi_Chu;
+    function savedNote(job,assignment) {
+        if(job.kind!=='stay')return assignment?.Ghi_Chu;
+        const log=job.detail.Nhat_Ky.find(n=>job.line.Ma_NK!=null && String(n.Ma_NK)===String(job.line.Ma_NK));
+        const value=log?.Noi_Dung||'';
+        const [heading,...rest]=value.split(/\r?\n/);
+        return heading==='Hoàn thành: '+job.line.Ten_Cong_Viec ? rest.join('\n') : value;
+    }
     const profileText = p => [p?.Giong, p?.Can_Nang_Kg != null && new Intl.NumberFormat('vi-VN', {maximumFractionDigits:2}).format(p.Can_Nang_Kg)+' kg'].filter(Boolean).join(' · ');
     const facts = entries => `<dl class="care-facts">${entries.filter(([,v])=>v && v!=='—').map(([k,v])=>`<div><dt>${escape(k)}</dt><dd>${escape(v)}</dd></div>`).join('')}</dl>`;
     let collection = [], jobs = [], pets = [], drawer, selected, loading = false, busy = false, offset = 0;
+    let currentShift;
     let selectedDate = new URL(location.href).searchParams.get('ngay') || localDate();
     if (!/^\d{4}-\d{2}-\d{2}$/.test(selectedDate)) selectedDate = localDate();
     let route = source.page === 'care-stays' ? 'care-stays' : 'care-assignments';
@@ -70,7 +75,7 @@
         const today=selectedDate, label=new Intl.DateTimeFormat('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',weekday:'long'}).format(new Date(today+'T12:00:00+07:00'));
         const daily=jobs.filter(j=>j.from.slice(0,10)<=today&&j.to.slice(0,10)>=today);
         const starts=daily.map(j=>clock(j.from)).sort(), ends=daily.map(j=>clock(j.to)).sort();
-        root.innerHTML=`<header class="care-day"><div><strong>${escape(label)}</strong><small>${route==='care-stays'?new Set(pets.map(p=>p.Ma_TC)).size+' thú cưng đang phụ trách':starts.length?'Lịch dự kiến '+starts[0]+' – '+ends.at(-1):'Chưa có khung giờ công việc hôm nay'}</small></div><button type="button" data-care-refresh>Làm mới</button></header>`+(route==='care-stays'?
+        root.innerHTML=`<header class="care-day"><div><strong>${escape(label)}</strong><small>${route==='care-stays'?new Set(pets.map(p=>p.Ma_TC)).size+' thú cưng đang phụ trách':currentShift?'Ca làm '+currentShift.Bat_Dau.slice(0,5)+' – '+currentShift.Ket_Thuc.slice(0,5):starts.length?'Lịch dự kiến '+starts[0]+' – '+ends.at(-1):'Chưa có khung giờ công việc hôm nay'}</small></div><button type="button" data-care-refresh>Làm mới</button></header>`+(route==='care-stays'?
             `<div class="care-scroll"><table class="care-table"><thead><tr><th scope="col">Thú cưng</th><th scope="col">Phòng</th><th scope="col">Bàn giao dự kiến</th><th scope="col">Chăm sóc hôm nay</th><th scope="col">Tiếp theo</th></tr></thead><tbody>${pets.map(p=>`<tr data-care-pet="${escape(p.key)}"><td><button data-pet="${escape(p.key)}" aria-label="Chăm sóc lưu trú: ${escape(p.Ten_TC)}"><strong>${escape(p.Ten_TC)}</strong>${profileText(p.profile)?'<small>'+escape(profileText(p.profile))+'</small>':''}</button></td><td><strong>${escape(p.room.Ma_Phong)}</strong></td><td>${date(p.room.Tra_Phong_Du_Kien)}</td><td>${progress(p)}</td><td><button data-pet-open="${escape(p.key)}" class="care-next" aria-label="Mở chi tiết ${escape(p.Ten_TC)}"><span>${nextTask(p)}</span><span aria-hidden="true">›</span></button></td></tr>`).join('')}</tbody></table>${pets.length?'':'<p class="care-empty">Không có thú cưng đang lưu trú được phân công.</p>'}</div>`:
             `<div class="care-columns"><span>Thời gian dự kiến</span><span>Công việc</span><span>Trạng thái</span></div><div class="care-scroll care-timeline">${daily.map(j=>{const [key]=state(j.status,j.bookingStatus),profile=j.detail.Ho_So_Thu_Cung?.find(p=>p.Ma_TC===j.line.Ma_TC);return `<div class="care-slot ${key}" data-slot="${escape(j.id)}"><time>${clock(j.from)+' – '+clock(j.to)}</time><span class="care-axis"></span><button class="care-task ${key}" data-job="${escape(j.id)}"><span><strong>${escape(j.title)}</strong><small>${escape([j.kind==='stay'?'Phòng '+j.line.Ma_Phong:'',profileText(profile),j.booking].filter(Boolean).join(' · '))}</small></span>${badge(j.status,j.bookingStatus)}</button></div>`;}).join('')}${daily.length?'':'<p class="care-empty">Không có công việc được phân công hôm nay.</p>'}<div class="care-now" hidden><time></time><i></i></div></div>`);
         const controls=document.createElement('label');controls.textContent='Ngày làm việc ';
@@ -113,6 +118,8 @@
         try {
             if(source.admin.preview){root.innerHTML='<p>Đăng nhập để xem công việc được phân công.</p>';return;}
             const rows=[],today=requestedDate;
+            const schedule = (await api('ca-lam',{ngay:today})).data;
+            currentShift = schedule.find(row => row.Ngay === today);
             for(let page=1;page<=1000;page++){
                 const data=(await api('danh-sach',{page:String(page),page_size:'100',ngay:'dich-vu',tu_ngay:today,den_ngay:today})).data;rows.push(...data.items);
                 if(page>=(data.pagination?.total_pages||1))break;
@@ -144,11 +151,11 @@
             ['Mã lịch hẹn',job.booking],['Phòng',job.kind==='stay'&&(r.Ten_Phong||r.Ma_Phong)],
             ['Thời gian dự kiến',`${taskTime(r.Bat_Dau_Du_Kien)} – ${taskTime(r.Ket_Thuc_Du_Kien)}`],
             ['Bắt đầu thực tế',pc?.Bat_Dau_Thuc_Te&&taskTime(pc.Bat_Dau_Thuc_Te)],['Hoàn thành thực tế',pc?.Ket_Thuc_Thuc_Te&&taskTime(pc.Ket_Thuc_Thuc_Te)]
-        ]:[['Phòng',r.Ma_Phong],['Bàn giao dự kiến',date(r.Tra_Phong_Du_Kien)]])}${note(profile?.Ghi_Chu_Suc_Khoe)?'<section class="care-section"><h4>Hướng dẫn chăm sóc</h4><p>'+escape(note(profile.Ghi_Chu_Suc_Khoe))+'</p></section>':''}${note(d.Dat_Lich.Ghi_Chu)?'<section class="care-section"><h4>Ghi chú</h4><p>'+escape(note(d.Dat_Lich.Ghi_Chu))+'</p></section>':''}`;
+        ]:[['Phòng',r.Ten_Phong||r.Ma_Phong],['Bàn giao dự kiến',date(r.Tra_Phong_Du_Kien)]])}${note(profile?.Ghi_Chu_Suc_Khoe)?'<section class="care-section"><h4>Hướng dẫn chăm sóc</h4><p>'+escape(note(profile.Ghi_Chu_Suc_Khoe))+'</p></section>':''}${note(d.Dat_Lich.Ghi_Chu)?'<section class="care-section"><h4>Ghi chú</h4><p>'+escape(note(d.Dat_Lich.Ghi_Chu))+'</p></section>':''}`;
         drawer=document.createElement('dialog');drawer.className='desktop-drawer care-drawer';
         drawer.setAttribute('aria-label',pet?'Chăm sóc lưu trú':'Chi tiết công việc');
         drawer.innerHTML='<header><h2>'+escape(drawer.getAttribute('aria-label'))+'</h2><button type="button" class="desktop-icon-button" aria-label="Đóng">×</button></header><div class="desktop-drawer-body ct-content">'+content+'</div><footer class="care-drawer-footer"><p data-care-feedback role="status"></p><p data-care-error role="alert"></p><div class="business-form-actions"></div></footer>';
-        root.parentElement.append(drawer);const openedDrawer=drawer;drawer.querySelector('header button').onclick=()=>{if(!busy)openedDrawer.close();};drawer.addEventListener('close',()=>openedDrawer.remove(),{once:true});drawer.show();
+        root.parentElement.append(drawer);const openedDrawer=drawer;drawer.querySelector('header button').onclick=()=>{if(!busy)openedDrawer.close();};drawer.addEventListener('close',()=>openedDrawer.remove(),{once:true});drawer.showModal();
         const body=drawer.querySelector('.ct-content');
         if(job){
             if(saved)body.insertAdjacentHTML('beforeend',`<section class="care-section"><h4>Ghi chú công việc</h4><p class="care-task-note">${escapeHtml(saved)}</p></section>`);

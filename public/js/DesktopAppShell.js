@@ -16,8 +16,13 @@ window.DesktopApp = (() => {
         if (!notificationApi) throw Error('Chưa có nguồn thông báo được kết nối.');
         if (pendingSummary) return pendingSummary;
         if (summary && !refresh && Date.now() - summaryTime < 60000) return summary;
-        pendingSummary = P.api(notificationApi + '?action=tong-quan').then(({data}) => {
+        const path=notificationApi+'?action=tong-quan';
+        if(refresh)viewCache.clear('overview');
+        pendingSummary = viewCache.read('overview',path,async()=>{
+            const {data}=await P.api(path);
             if (!Array.isArray(data?.Thong_Bao)) throw Error('Không tải được thông báo.');
+            return data;
+        },true).then(data => {
             summary = data;
             summaryTime = Date.now();
             return data;
@@ -311,8 +316,6 @@ window.DesktopApp = (() => {
         renderNotifications();
     });
     loadNotifications();
-    document.addEventListener('visibilitychange', () => {
-        if (!document.hidden) loadNotifications(true);
-    });
+
     return {clock, day, instant, icon, readSummary, notificationLink, servingPets, setBookingMetadata, readyForHandover};
 })();

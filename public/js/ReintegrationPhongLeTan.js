@@ -40,8 +40,9 @@ window.ReceptionRoomMonitor = (() => {
         const room=()=>data?.rooms.find(row=>row.id===selected);
         const current=row=>row.current?.length===1?row.current[0]:null;
         const next=row=>row.next?.[0];
-        const overdue=row=>row.state==='occupied' && current(row)?.expectedEnd && !current(row).endedAt
-            && Date.parse(current(row).expectedEnd)<+now();
+        const overdue=row=>row.state==='occupied' && row.current?.some(stay=>valid(stay.actualStart)
+            && Date.parse(stay.actualStart)<=+now() && valid(stay.expectedEnd) && !stay.endedAt
+            && Date.parse(stay.expectedEnd)<+now());
         const status=row=>'<span class="rm-status rm-'+e(row.state)+'">'+e(row.stateLabel||labels[row.state]||'Chưa rõ trạng thái')+'</span>';
 
         let bookingHost, bookingPanel;

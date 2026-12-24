@@ -372,15 +372,16 @@
                 const target = dialog;
                 void readReceipt(data.ma_thanh_toan).then(confirmed => {
                     if (!validReceiptQr(confirmed.qr)) throw Error('Không tải được QR nhận diện giao dịch.');
-                    receipt = confirmed;
                     if (dialog !== target) return;
+                    receipt = confirmed;
                     const qr = target.querySelector('.pay-receipt-qr');
                     qr.querySelector('img').src = confirmed.qr;
                     qr.hidden = false;
                     target.querySelector('[data-pay="print"]').disabled = false;
                 }).catch(error => {
                     if (dialog === target) {
-                        target.querySelector('.pay-receipt .pay-error').textContent = 'Không tải được mã QR của giao dịch.';
+                        target.querySelector('.pay-receipt .pay-error').textContent = error.status === 503 ? error.message
+                            : paymentError(error,'Không tải được mã QR của giao dịch.');
                         target.querySelector('[data-pay="print"]').disabled = false;
                     }
                 });
@@ -481,6 +482,7 @@
                     `<div class="pay-cost"><span>Khách hàng</span><span>${escape(q.booking?.customer || 'Khách vãng lai')}</span></div>`
                     + `<div class="pay-cost"><span>Phương thức</span><span>${cash?'Tiền mặt':'Chuyển khoản'}</span></div>
                     <div class="pay-confirm-total">${cost('Cần thu',due)}</div>
+                    ${!cash && q.qr?.startsWith('data:image/svg+xml;base64,') ? `<img class="pay-transfer-qr" src="${escape(q.qr)}" width="160" height="160" alt="Mã đối soát giao dịch chuyển khoản">` : ''}
                     ${cash ? `<label class="pay-tender-label" for="pay-tender">Tiền khách đưa</label>
                         <input id="pay-tender" type="text" inputmode="decimal" autocomplete="off" aria-describedby="pay-tender-state">
                         <div class="pay-quick-cash">${[String(due),rounded,next].map((value,i)=>

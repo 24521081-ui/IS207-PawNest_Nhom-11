@@ -2,7 +2,6 @@
 -- BE mở transaction READ COMMITTED trước CALL; COMMIT khi thành công, ROLLBACK khi lỗi.
 -- Không gọi độc lập ở autocommit. BE kiểm tra quyền, thanh toán, trạng thái và khóa chứng từ liên quan.
 -- Giữ hai procedure cũ cho tương thích tạm thời; bỏ khi BE đã chuyển đổi.
-USE paw_nest;
 SET NAMES utf8mb4;
 
 -- MENU
@@ -124,6 +123,9 @@ BEGIN
     lap: LOOP
         FETCH cur INTO v_SKU, v_SL;
         IF v_Xong THEN LEAVE lap; END IF;
+        IF NOT EXISTS (SELECT 1 FROM Phieu_NH h JOIN Phien_Ban_SP v ON v.Ma_SKU=v_SKU JOIN San_Pham p ON p.Ma_SP=v.Ma_SP AND p.Ma_NCC=h.Ma_NCC WHERE h.Ma_PNH=p_Ma_PNH) THEN
+            SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT='SKU sai nhà cung cấp';
+        END IF;
         INSERT INTO Ton_Kho (Ma_Kho,Ma_SKU) VALUES (v_Kho,v_SKU) ON DUPLICATE KEY UPDATE Ma_SKU=v_SKU;
         CALL sp_bien_dong_ton(v_Kho,v_SKU,v_SL,0,'RECEIPT',p_Ma_PNH,p_Ma_NV);
     END LOOP;
@@ -144,7 +146,15 @@ BEGIN
     DECLARE cur CURSOR FOR SELECT Ma_SKU, SL_Thuc_Te-SL_He_Thong FROM CT_Kiem_Ke WHERE Ma_PKK=p_Ma_PKK ORDER BY Ma_SKU;
     DECLARE CONTINUE HANDLER FOR NOT FOUND SET v_Xong = TRUE;
     SELECT Ma_Kho,Trang_Thai INTO v_Kho,v_Trang_Thai FROM Phieu_Kiem_Ke WHERE Ma_PKK=p_Ma_PKK FOR UPDATE;
-    IF v_Trang_Thai IS NULL OR v_Trang_Thai<>'Nháp' OR NOT EXISTS (SELECT 1 FROM CT_Kiem_Ke WHERE Ma_PKK=p_Ma_PKK) THEN
+    IF v_Trang_Thai IS NULL OR v_Trang_Thai NOT IN ('Nháp','Chờ Duyệt') OR NOT EXISTS (SELECT 1 FROM CT_Kiem_Ke WHERE Ma_PKK=p_Ma_PKK)
+        OR EXISTS (
+            SELECT 1 FROM CT_Kiem_Ke c JOIN Phien_Ban_SP s USING (Ma_SKU) JOIN San_Pham p USING (Ma_SP)
+            WHERE c.Ma_PKK=p_Ma_PKK AND (
+                c.SL_Thuc_Te IS NULL OR c.Ly_Do IS NULL
+                OR (c.SL_Thuc_Te<>c.SL_He_Thong AND TRIM(c.Ly_Do)='')
+                OR (LOWER(TRIM(p.Don_Vi_Tinh)) COLLATE utf8mb4_0900_as_ci IN ('gói','cái') AND MOD(c.SL_Thuc_Te,1)<>0)
+            )
+        ) THEN
         SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Phiếu kiểm kê không hợp lệ';
     END IF;
 
@@ -484,4 +494,3 @@ BEGIN
 END$$
 
 DELIMITER ;
-SHOW PROCEDURE STATUS WHERE Db = 'paw_nest';

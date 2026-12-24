@@ -16,7 +16,10 @@ window.ReceptionAssignment = (() => {
     const state = (task, now=Date.now()) => task.Trang_Thai!=='completed' && stamp(task.Ket_Thuc_Du_Kien)<now ? 'overdue' : task.Trang_Thai;
     const windowText = (start,end) => start || end ? time(start)+' – '+time(end) : 'Chưa ghi nhận';
     const shiftText = shift => shift ? clock(shift.Bat_Dau)+' – '+clock(shift.Ket_Thuc) : 'Chưa có ca';
-    const read = async day => (await P.api(endpoint+'phan-cong-le-tan&'+new URLSearchParams({ngay:day}))).data;
+    const read = day => {
+        const path=endpoint+'phan-cong-le-tan&'+new URLSearchParams({ngay:day});
+        return viewCache.read('assignment',path,async()=>(await P.api(path)).data,true);
+    };
     const taskTitle = task => task.Tieu_De;
     const taskService = task => task.Loai==='cleaning' ? 'Dọn phòng' : task.Dich_Vu;
     const taskStatus = (task, now) => task.Ma_NV ? labels[state(task,now)] : 'Chờ phân công';
@@ -176,7 +179,7 @@ window.ReceptionAssignment = (() => {
                 ? '<span class="assignment-room-compact">'+cleaningIcon+(width>=52?'<b>'+text(compactRoom(task))+'</b>':'')+'</span>'
                 : '<span>'+text(taskTitle(task))+'</span>'+(!compact?'<small>'+text(taskService(task))+'</small>':'');
             return '<button type="button" class="assignment-task is-'+state(task,+now())+(compact?' is-compact':'')+'" data-task="'+text(task.Id)+'" aria-pressed="false"'
-                +' style="left:'+left+'px;width:'+width+'px;top:'+(16+lane*62)+'px" title="'+text(tip(task))+'" aria-label="'+text(tip(task))+'">'
+                +' style="left:'+left+'px;width:'+width+'px;top:'+(16+lane*62)+'px" aria-label="'+text(tip(task))+'">'
                 +content+'</button>';
         }
 
@@ -214,7 +217,6 @@ window.ReceptionAssignment = (() => {
             for (const box of root.querySelectorAll('.assignment-track [data-task]')) {
                 const task = tasks().find(t=>t.Id===box.dataset.task);
                 for (const status of Object.keys(labels)) box.classList.toggle('is-'+status,state(task,+currentTime)===status);
-                box.title = tip(task);
                 box.setAttribute('aria-label',tip(task));
             }
             const warning = root.querySelector('[data-task-warning]');
@@ -231,7 +233,38 @@ window.ReceptionAssignment = (() => {
             if (swap && employee?.Ca && stamp(date+' '+employee.Ca.Bat_Dau)<=+currentTime) swap.disabled = true;
         }
 
+        const hint=document.createElement('div');
+        hint.className='assignment-task-tooltip';
+        hint.hidden=true;
+        hint.setAttribute('role','tooltip');
+        document.body.append(hint);
+        const hideHint=()=>{hint.hidden=true;};
+        function showHint(event) {
+            const box=event.target.closest('.assignment-task');
+            if(!box)return;
+            hint.textContent=box.getAttribute('aria-label');
+            hint.hidden=false;
+            const rect=box.getBoundingClientRect();
+            hint.style.left=Math.max(8,Math.min(rect.left,innerWidth-hint.offsetWidth-8))+'px';
+            hint.style.top=Math.max(8,rect.top>hint.offsetHeight+12?rect.top-hint.offsetHeight-6:
+                Math.min(innerHeight-hint.offsetHeight-8,rect.bottom+6))+'px';
+        }
+        root.addEventListener('pointerover',showHint);
+        root.addEventListener('focusin',showHint);
+        for(const event of ['pointerout','focusout','click'])root.addEventListener(event,hideHint);
+        root.addEventListener('keydown',event=>{if(event.key==='Escape')hideHint();});
+        root.addEventListener('scroll',hideHint,true);
+        window.addEventListener('resize',hideHint);
+        function sizeTask(box) {
+            const title=box.querySelector('span');
+            if(!title || title.classList.contains('assignment-room-compact'))return;
+            box.classList.remove('is-tiny');
+            box.classList.toggle('is-tiny',title.scrollWidth>title.clientWidth);
+        }
+        const sizes=new ResizeObserver(entries=>entries.forEach(({target})=>sizeTask(target)));
         function renderBoard() {
+            hideHint();
+            sizes.disconnect();
             const scroller = root.querySelector('.assignment-timeline');
             const x = scroller?.scrollLeft || 0, y = scroller?.scrollTop || 0;
             const [groomed,grooming] = stats(tasks(),'grooming'), [cleaned,cleaning] = stats(tasks(),'cleaning');
@@ -255,6 +288,8 @@ window.ReceptionAssignment = (() => {
             root.querySelector('select').value = kind;
             root.querySelector('.assignment-timeline').scrollLeft = x;
             root.querySelector('.assignment-timeline').scrollTop = y;
+            root.querySelectorAll('.assignment-task').forEach(box=>sizes.observe(box));
+            document.fonts.ready.then(()=>root.querySelectorAll('.assignment-task').forEach(sizeTask));
             renderPanel();
             updateClock();
         }
@@ -318,22 +353,6 @@ window.ReceptionAssignment = (() => {
             }
         }
 
-        async function refresh() {
-            if (snapshot || pending || saving || selected || !model || document.hidden || root.contains(document.activeElement)) return;
-            const version = request, viewed = date;
-            try {
-                const result = await read(viewed);
-                if (version!==request || selected || root.contains(document.activeElement)) return;
-                if (JSON.stringify(result.Cong_Viec)!==JSON.stringify(model.Cong_Viec)
-                    || JSON.stringify(result.Nhan_Vien)!==JSON.stringify(model.Nhan_Vien)) {
-                    model = result;
-                    renderBoard();
-                }
-            } catch {
-                // Keep the latest successful snapshot available while retrying in the background.
-            }
-        }
-
         async function confirmSwap() {
             const employee = staff().find(e=>e.Ma_NV===selected?.id), target = employee?.Hoan_Doi.find(e=>e.Ma_NV===choice);
             if (!target || saving) return;
@@ -390,9 +409,8 @@ window.ReceptionAssignment = (() => {
             if (input.name==='assignment-choice') { choice = input.value; renderPanel(); root.querySelector('[name="assignment-choice"]:checked')?.focus({preventScroll:true}); }
         });
         document.addEventListener('keydown',event=>{ if (event.key==='Escape' && selected) close(); });
-        window.addEventListener('pageshow',event=>{ if (event.persisted) void load(); });
-        setInterval(updateClock,20000);
-        setInterval(()=>void refresh(),45000);
+        const ticker=setInterval(updateClock,20000);
+        window.addEventListener('pagehide',()=>clearInterval(ticker),{once:true});
         void load();
     }
 

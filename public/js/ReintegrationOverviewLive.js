@@ -45,9 +45,9 @@ async function warehouse() {
     try {
         const [stock, receipts, counts, ledger, capabilities] = await Promise.all([
             all('kho.php?phan_he=ton-kho&action=danh-sach'),
-            all('kho.php?phan_he=nhap-kho&action=danh-sach'),
-            all('kho.php?phan_he=kiem-ke&action=danh-sach'),
-            all('kho.php?phan_he=bien-dong&action=danh-sach'),
+            all('kho.php?phan_he=nhap-kho&action=danh-sach&kem_dong=1'),
+            all('kho.php?phan_he=kiem-ke&action=danh-sach&kem_dong=1'),
+            get('kho.php?phan_he=bien-dong&action=danh-sach&page=1').then(page => page.items),
             get('kho.php?phan_he=ton-kho&action=kha-nang')
         ]);
 
@@ -86,31 +86,20 @@ async function warehouse() {
             ])
         };
 
-        const details = await Promise.all(
-            receipts.map(r => get(
-                'kho.php?phan_he=nhap-kho&action=chi-tiet&id='
-                + encodeURIComponent(r.Ma_PNH)
-            ))
-        );
-
-        const countDetails = await Promise.all(
-            counts.map(r => get(
-                'kho.php?phan_he=kiem-ke&action=chi-tiet&id='
-                + encodeURIComponent(r.Ma_PKK)
-            ))
-        );
+        const details=receipts, countDetails=counts;
 
         window.warehouseReceiptLive = {
-            branch: source.admin.branchCode,
+            branch: capabilities.ma_cn,
             warehouse: stock[0]?.Ma_Kho,
             suppliers: [...new Set(
-                details.map(r => r.Nha_Cung_Cap).filter(Boolean)
+                [...stock.map(r => r.Ten_NCC), ...details.map(r => r.Nha_Cung_Cap)].filter(Boolean)
             )].map(name => ({
                 id: name,
                 name,
                 active: true
             })),
-            assignments: {},
+            assignments: Object.fromEntries(stock.map(r => [r.Ma_SKU,r.Ten_NCC])),
+            prices: Object.fromEntries(stock.map(r => [r.Ma_SKU,r.Don_Gia_Nhap_Mac_Dinh])),
             receipts: details.map(r => ({
                 id: r.Ma_PNH,
                 supplier: r.Nha_Cung_Cap,
@@ -144,7 +133,7 @@ async function warehouse() {
                 variant: l.Ten_Phan_Loai,
                 unit: units.get(l.Ma_SKU),
                 system: l.SL_He_Thong,
-                count: l.Ly_Do == null ? null : l.SL_Thuc_Te,
+                count: l.SL_Thuc_Te ?? null,
                 reason: l.Ly_Do
             }))
         }));
@@ -351,7 +340,8 @@ function trendHtml(cur, prev) {
         return '<span class="vt05-trend">Không đổi</span>';
     }
 
-    const pct = ((cur - prev) / prev) * 100;
+    if (prev === 0) return '<span class="vt05-trend">—</span>';
+    const pct = ((cur - prev) / Math.abs(prev)) * 100;
 
     const text = (pct > 0 ? '+' : '')
         + new Intl.NumberFormat('vi-VN', {
@@ -397,56 +387,22 @@ function activeBookings(items, branchCode) {
     });
 }
 
-function summarizeSvc(items, branchCode) {
-    const valid = activeBookings(items, branchCode);
-
-    let pets = 0;
-    let groomingRev = 0;
-    let boardingRev = 0;
-
-    const dailyRev = new Map();
-
-    for (const row of valid) {
-        const petCount = Array.isArray(row.Thu_Cung)
-            && row.Thu_Cung.length
-            ? row.Thu_Cung.length
-            : 1;
-
-        pets += petCount;
-
-        if (row.Hoa_Don?.Trang_Thai === 'Đã Phát Hành') {
-            const inv = Number(row.Hoa_Don.Tong_Tien) || 0;
-
-            const ymd = String(
-                row.Gio_Giao || row.Ngay_Tao || ''
-            ).slice(0, 10);
-
-            if (ymd) {
-                dailyRev.set(
-                    ymd,
-                    (dailyRev.get(ymd) || 0) + inv
-                );
-            }
-
-            if (row.Hinh_Thuc === 'spa') {
-                groomingRev += inv;
-            } else if (row.Hinh_Thuc === 'luu-tru') {
-                boardingRev += inv;
-            } else if (row.Hinh_Thuc === 'ket-hop') {
-                groomingRev += inv / 2;
-                boardingRev += inv / 2;
-            }
-        }
-    }
-
-    return {
-        valid,
-        pets,
-        groomingRev,
-        boardingRev,
-        totalSvcRev: groomingRev + boardingRev,
-        dailyRev
+function summarizePeriod(report,hourly) {
+    const revenue = new Map();
+    let pets=0, groomingRev=0, boardingRev=0;
+    const add=(stamp,value)=>{
+        if (!stamp || !value) return;
+        const key=hourly ? stamp : stamp.slice(0,10);
+        revenue.set(key,(revenue.get(key)||0)+value);
     };
+    for (const row of report.dien_bien.hang) add(row.moc,Number(row.tien));
+    for (const row of report.dien_bien.dich_vu) {
+        pets+=Number(row.thu);
+        groomingRev+=Number(row.grooming);
+        boardingRev+=Number(row.luu_tru);
+        add(row.moc,Number(row.grooming)+Number(row.luu_tru));
+    }
+    return {pets,groomingRev,boardingRev,totalSvcRev:groomingRev+boardingRev,revenue};
 }
 
 async function branch() {
@@ -693,38 +649,9 @@ async function branch() {
             branchCode
         ).slice(0, 20);
 
-        if (careStaff.length && candidates.length) {
-            const details = await Promise.all(
-                candidates.map(b => get(
-                    'dich-vu-dat-lich.php?action=chi-tiet&id='
-                    + encodeURIComponent(b.Ma_DL)
-                ).catch(() => null))
-            );
-
-            for (const d of details) {
-                if (!d) continue;
-
-                for (const ct of d.Chi_Tiet || []) {
-                    const nv = ct.Phan_Cong?.Ma_NV_Thuc_Hien;
-
-                    if (nv && countsByStaff.has(nv)) {
-                        countsByStaff.set(
-                            nv,
-                            countsByStaff.get(nv) + 1
-                        );
-                    }
-                }
-
-                for (const rm of d.Phong || []) {
-                    const nv = rm.Phan_Cong?.Ma_NV_Thuc_Hien;
-
-                    if (nv && countsByStaff.has(nv)) {
-                        countsByStaff.set(
-                            nv,
-                            countsByStaff.get(nv) + 1
-                        );
-                    }
-                }
+        for (const booking of candidates) {
+            for (const nv of booking.NV_Phu_Trach || []) {
+                if (countsByStaff.has(nv)) countsByStaff.set(nv,countsByStaff.get(nv)+1);
             }
         }
 
@@ -775,41 +702,21 @@ async function branch() {
         try {
             const reportQ = (tu, den) =>
                 'bao-cao.php?' + new URLSearchParams({
-                    action: 'tong-quan-chi-nhanh',
+                    action: 'tong-quan-chi-nhanh', che_do:'bieu-do',
                     tu_ngay: tu,
                     den_ngay: den,
                     ...(branchCode ? { ma_cn: branchCode } : {})
                 });
 
-            const svcQ = (tu, den) =>
-                'dich-vu-dat-lich.php?' + new URLSearchParams({
-                    action: 'danh-sach',
-                    ngay: 'dich-vu',
-                    tu_ngay: tu,
-                    den_ngay: den,
-                    ...(branchCode ? { ma_cn: branchCode } : {})
-                });
-
-            const [
-                curReport,
-                prevReport,
-                curBookings,
-                prevBookings
-            ] = await Promise.all([
-                get(reportQ(r.curStart, r.curEnd)),
-                get(reportQ(r.prevStart, r.prevEnd)),
-                all(svcQ(r.curStart, r.curEnd)).catch(() => []),
-                all(svcQ(r.prevStart, r.prevEnd)).catch(() => []),
-                loadTodayOps()
+            const [curReport,prevReport] = await Promise.all([
+                ...[reportQ(r.curStart,r.curEnd),reportQ(r.prevStart,r.prevEnd)].map(path=>viewCache.read('report',path,()=>get(path)))
             ]);
-
             if (version !== revision) return;
-
-            const curBan = curReport.ban_hang?.tong || {};
-            const prevBan = prevReport.ban_hang?.tong || {};
-
-            const curSvc = summarizeSvc(curBookings, branchCode);
-            const prevSvc = summarizeSvc(prevBookings, branchCode);
+            const hourly=period==='today';
+            const curBan = curReport.ban_hang.tong;
+            const prevBan = prevReport.ban_hang.tong;
+            const curSvc = summarizePeriod(curReport,hourly);
+            const prevSvc = summarizePeriod(prevReport,hourly);
 
             const curGoodsRev = Number(curBan.doanh_so_truoc_hoan) || 0;
             const prevGoodsRev = Number(prevBan.doanh_so_truoc_hoan) || 0;
@@ -885,45 +792,22 @@ async function branch() {
                 prevSvc.pets
             );
 
-            // Cumulative daily revenue line chart
-
-            const curDays = listDays(r.curStart, r.curEnd);
-            const prevDays = listDays(r.prevStart, r.prevEnd);
-
-            const curDailyMap = new Map(
-                (curReport.ban_hang?.theo_ngay || []).map(x => [
-                    x.Ngay,
-                    Number(x.doanh_so_truoc_hoan) || 0
-                ])
-            );
-
-            const prevDailyMap = new Map(
-                (prevReport.ban_hang?.theo_ngay || []).map(x => [
-                    x.Ngay,
-                    Number(x.doanh_so_truoc_hoan) || 0
-                ])
-            );
-
-            let accCur = 0;
-            let accPrev = 0;
-
-            const points = curDays.map((ymd, idx) => {
-                accCur += (curDailyMap.get(ymd) || 0)
-                    + (curSvc.dailyRev.get(ymd) || 0);
-
-                const pYmd = prevDays[idx];
-
-                if (pYmd) {
-                    accPrev += (prevDailyMap.get(pYmd) || 0)
-                        + (prevSvc.dailyRev.get(pYmd) || 0);
-                }
-
-                return {
-                    label: ymd.slice(8, 10) + '/' + ymd.slice(5, 7),
-                    current: accCur,
-                    previous: pYmd ? accPrev : null
-                };
+            const hours=Number(curReport.bo_loc.thoi_diem_doc.slice(11,13))+1;
+            const keys=(start,end)=>hourly
+                ? Array.from({length:hours},(_,i)=>start+' '+String(i).padStart(2,'0'))
+                : listDays(start,end);
+            const curDays=keys(r.curStart,r.curEnd), prevDays=keys(r.prevStart,r.prevEnd);
+            let accCur=0,accPrev=0;
+            const points=curDays.map((date,idx)=>{
+                accCur+=curSvc.revenue.get(date)||0;
+                const prev=prevDays[idx];
+                if(prev)accPrev+=prevSvc.revenue.get(prev)||0;
+                return {label:hourly ? date.slice(11)+':00' : date.slice(8,10)+'/'+date.slice(5,7),
+                    current:accCur,previous:prev?accPrev:null};
             });
+            if (Math.abs(curTotalRev-accCur)>0.005) {
+                root.querySelector('#vt05-range').textContent+=' · Có lịch xuyên kỳ thiếu mốc trong kỳ';
+            }
 
             if (window.BranchAnalytics) {
                 window.BranchAnalytics.line(
@@ -979,7 +863,7 @@ async function branch() {
         refresh
     );
 
-    await refresh();
+    await Promise.all([refresh(),loadTodayOps()]);
 }
 
 if (source.admin?.preview) {

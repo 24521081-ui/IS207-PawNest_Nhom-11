@@ -550,11 +550,11 @@ if ($desktopApp) {
         <link rel="stylesheet" href="tainguyen/ReintegrationWarehouseReceipts.css">
         <link rel="stylesheet" href="tainguyen/ReintegrationWarehouseCount.css"><?php endif; ?>
     <?php if ($warehouseMovements): ?>
+        <script src="<?= h($staffAsset('js/ReintegrationWarehouseStatus.js')) ?>" defer></script>
         <link rel="stylesheet" href="tainguyen/ReintegrationReceptionOverview.css">
         <link rel="stylesheet" href="tainguyen/ReintegrationWarehouseOverview.css">
         <link rel="stylesheet" href="tainguyen/ReintegrationWarehouseInventory.css">
         <link rel="stylesheet" href="tainguyen/ReintegrationWarehouseMovements.css">
-        <script src="js/ReintegrationWarehouseMovements.js" defer></script>
         <script src="js/ReintegrationReceptionShell.js" defer></script><?php endif; ?>
     <link rel="stylesheet" href="tainguyen/ReintegrationStaffTable.css">
     <?php if ($branchOverview): ?><link rel="stylesheet" href="tainguyen/ReintegrationBranchOverview.css"><?php endif; ?>
@@ -763,6 +763,8 @@ if ($desktopApp) {
         'paths' => $paths,
         'page' => $trang,
         'accountId' => $user['Ma_TK'] ?? null,
+        'cacheScope' => empty($adminPreview) && session_id() !== ''
+            ? hash('sha256', 'pawnest-view|' . session_id() . '|' . layCsrfToken()) : null,
         'role' => $user['Ma_VT'] ?? null,
         ...($useDesktopChrome ? ['desktop' => $desktopConfig] : []),
 
@@ -827,6 +829,11 @@ if ($desktopApp) {
 </script>
 
 <script src="js/Chung.js" defer></script>
+<?php if ($warehouseMovements): ?><script src="<?= h($staffAsset('js/ReintegrationWarehouseMovements.js')) ?>" defer></script><?php endif; ?>
+
+<?php if ($receptionOverview || $warehouseWorkspace): ?>
+    <script src="<?= h($staffAsset('js/ReintegrationExecutiveShared.js')) ?>" defer></script>
+<?php endif; ?>
 
 <?php if ($careWorkspace): ?>
     <script src="<?= h($staffAsset('js/CareWorkspace.js')) ?>" defer></script>
@@ -847,7 +854,7 @@ if ($desktopApp) {
 <?php endif; ?>
 
 <?php if ($receptionDirectory): ?>
-    <?php if ($staffOrderLive): ?>
+    <?php if (in_array($trang, ['le-tan-don-hang', 'le-tan-chi-tiet-don-hang'], true)): ?>
         <script src="<?= h($staffAsset('js/DonHangVanHanh.js')) ?>" defer></script>
     <?php endif; ?>
     <script src="<?= h($staffAsset('js/DanhBaVanHanhLeTan.js')) ?>" defer></script>
@@ -936,6 +943,7 @@ if ($desktopApp) {
 <?php elseif ($executiveSupply): ?>
     <script src="js/ReintegrationReceptionShell.js" defer></script>
     <script src="<?= h($staffAsset('js/ReintegrationExecutiveShared.js')) ?>" defer></script>
+    <script src="<?= h($staffAsset('js/ReintegrationWarehouseStatus.js')) ?>" defer></script>
     <script src="<?= h($staffAsset('js/ReintegrationExecutiveSupply.js')) ?>" defer></script>
 
 <?php elseif ($executiveRooms): ?>

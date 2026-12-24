@@ -109,7 +109,7 @@ final class DieuPhoiKho
             'pos_payos' => ['trang_thai' => 'BLOCKED', 'ly_do' => 'Kênh payOS đã ngừng.'],
             'pos_qr_demo' => ['trang_thai' => moiTruongDemo() ? 'SAN_SANG' : 'BLOCKED', 'ly_do' => 'Chỉ dùng trong môi trường demo.'],
             'giam_thu_cong' => ['trang_thai' => 'PENDING', 'ly_do' => 'Chưa có giới hạn, thứ tự voucher và cấu trúc lưu người duyệt/lý do.'],
-            'gui_duyet_kiem_ke' => false, 'tu_choi_kiem_ke' => false, 'huy_hao_hut' => false,
+            'gui_duyet_kiem_ke' => true, 'tu_choi_kiem_ke' => true, 'huy_hao_hut' => false,
             'da_chuan_bi' => false, 'lien_ket_hao_hut_kiem_ke' => false];
     }
 
@@ -134,12 +134,14 @@ final class DieuPhoiKho
         $tuKhoa = $this->chuoi($loc['q'] ?? '', 100);
         $thamSo = [];
         if ($phanHe === 'ton-kho') {
+            $nguonCung = in_array($this->nguoiDung['Ma_VT'], ['VT04','VT05','VT06'], true)
+                ? 'p.Ma_NCC, n.Ten_NCC, n.Lien_He, s.Don_Gia_Nhap_Mac_Dinh,' : '';
             $sql = 'SELECT t.Ma_Kho, k.Ma_CN, cn.Ten_CN, t.Ma_SKU, s.Ma_SP, p.Ten_SP, s.Ten_Phan_Loai,
-                p.Ma_DM_SP, p.Don_Vi_Tinh, p.Trang_Thai AS Trang_Thai_SP, s.Trang_Thai AS Trang_Thai_SKU,
+                p.Ma_DM_SP, p.Don_Vi_Tinh, ' . $nguonCung . ' p.Trang_Thai AS Trang_Thai_SP, s.Trang_Thai AS Trang_Thai_SKU,
                 t.SL_Ton_Thuc_Te, t.SL_Giu_Cho, t.SL_Kha_Dung, t.Dinh_Muc_Ton_Toi_Thieu,
                 (t.SL_Kha_Dung<=t.Dinh_Muc_Ton_Toi_Thieu) AS Canh_Bao, s.Gia_Ban
                 FROM Ton_Kho t JOIN Kho k ON k.Ma_Kho=t.Ma_Kho JOIN Chi_Nhanh cn ON cn.Ma_CN=k.Ma_CN
-                JOIN Phien_Ban_SP s ON s.Ma_SKU=t.Ma_SKU JOIN San_Pham p ON p.Ma_SP=s.Ma_SP WHERE 1=1';
+                JOIN Phien_Ban_SP s ON s.Ma_SKU=t.Ma_SKU JOIN San_Pham p ON p.Ma_SP=s.Ma_SP JOIN Nha_Cung_Cap n ON n.Ma_NCC=p.Ma_NCC WHERE 1=1';
             if ($tuKhoa !== '') {
                 $sql .= " AND (p.Ten_SP LIKE ? ESCAPE '!' OR s.Ma_SP LIKE ? ESCAPE '!' OR t.Ma_SKU LIKE ? ESCAPE '!')";
                 $tuKhoa = '%' . strtr($tuKhoa, ['!' => '!!', '%' => '!%', '_' => '!_']) . '%';
@@ -159,6 +161,7 @@ final class DieuPhoiKho
             if ($tuKhoa !== '') { $sql .= " AND p.$cot LIKE ? ESCAPE '!'"; $thamSo[] = '%' . strtr($tuKhoa, ['!' => '!!','%' => '!%','_' => '!_']) . '%'; }
             $trangThai = $loc['trang_thai'] ?? '';
             $hopLe = $phanHe === 'hao-hut' ? ['Chờ Duyệt','Đã Duyệt','Từ Chối'] : ['Nháp','Đã Duyệt','Đã Hủy'];
+            if ($phanHe === 'kiem-ke') $hopLe[] = 'Chờ Duyệt';
             if (!is_string($trangThai) || ($trangThai !== '' && !in_array($trangThai, $hopLe, true))) throw new LoiXacThuc('Trạng thái không hợp lệ.', 400);
             if ($trangThai !== '') { $sql .= ' AND p.Trang_Thai=?'; $thamSo[] = $trangThai; }
             $sapXep = "p.Ngay_Tao DESC,p.$cot DESC";
@@ -170,9 +173,34 @@ final class DieuPhoiKho
             if ($tuKhoa !== '') { $sql .= " AND d.Ma_DH LIKE ? ESCAPE '!'"; $thamSo[] = '%' . strtr($tuKhoa, ['!' => '!!','%' => '!%','_' => '!_']) . '%'; }
             $sapXep = 'd.Ngay_Tao DESC,d.Ma_DH';
         } elseif ($phanHe === 'bien-dong') {
-            $sql = 'SELECT b.Ma_BD_TK, b.Ma_Kho, k.Ma_CN, b.Ma_SKU, b.Loai_Bien_Dong, b.Ma_NV_Ghi_Nhan,
-                b.SL_Bien_Dong_Thuc_Te, b.SL_Bien_Dong_Giu_Cho, b.Thoi_Diem_Phat_Sinh, b.Ma_Chung_Tu_Tham_Chieu, b.Ly_Do
-                FROM Bien_Dong_TK b JOIN Kho k ON k.Ma_Kho=b.Ma_Kho WHERE 1=1';
+            // Tính trên cả sổ trước khi lọc ngày, chứng từ hoặc phân trang.
+            $scope = $maCN === null ? '' : ' WHERE kho.Ma_CN=?';
+            if ($maCN !== null) $thamSo[] = $maCN;
+            $sql = "SELECT b.Ma_BD_TK,b.Ma_Kho,k.Ma_CN,b.Ma_SKU,b.Loai_Bien_Dong,b.Ma_NV_Ghi_Nhan,
+                b.SL_Bien_Dong_Thuc_Te,b.SL_Bien_Dong_Giu_Cho,b.Thoi_Diem_Phat_Sinh,b.Ma_Chung_Tu_Tham_Chieu,b.Ly_Do,
+                p.Ten_SP,s.Ten_Phan_Loai,p.Don_Vi_Tinh,COUNT(*) OVER() AS Tong_Dong,
+                IF(b.tong=t.SL_Ton_Thuc_Te AND b.giu=t.SL_Giu_Cho,b.ton_sau,NULL) AS Ton_Sau,
+                IF(b.tong=t.SL_Ton_Thuc_Te AND b.giu=t.SL_Giu_Cho,b.giu_sau,NULL) AS Giu_Sau
+                FROM (SELECT l.*,SUM(l.SL_Bien_Dong_Thuc_Te) OVER so AS tong,
+                    SUM(l.SL_Bien_Dong_Giu_Cho) OVER so AS giu,
+                    SUM(l.SL_Bien_Dong_Thuc_Te) OVER moc AS ton_sau,
+                    SUM(l.SL_Bien_Dong_Giu_Cho) OVER moc AS giu_sau
+                    FROM Bien_Dong_TK l JOIN Kho kho USING(Ma_Kho) $scope
+                    WINDOW so AS (PARTITION BY l.Ma_Kho,l.Ma_SKU),
+                    moc AS (so ORDER BY l.Thoi_Diem_Phat_Sinh,l.Ma_BD_TK ROWS UNBOUNDED PRECEDING)) b
+                JOIN Kho k ON k.Ma_Kho=b.Ma_Kho LEFT JOIN Ton_Kho t ON t.Ma_Kho=b.Ma_Kho AND t.Ma_SKU=b.Ma_SKU
+                JOIN Phien_Ban_SP s ON s.Ma_SKU=b.Ma_SKU JOIN San_Pham p ON p.Ma_SP=s.Ma_SP WHERE 1=1";
+            if ($tuKhoa !== '') {
+                $sql .= " AND (b.Ma_SKU LIKE ? ESCAPE '!' OR p.Ten_SP LIKE ? ESCAPE '!' OR s.Ten_Phan_Loai LIKE ? ESCAPE '!' OR b.Ma_Chung_Tu_Tham_Chieu LIKE ? ESCAPE '!')";
+                $term = '%' . strtr($tuKhoa, ['!'=>'!!','%'=>'!%','_'=>'!_']) . '%';
+                array_push($thamSo,$term,$term,$term,$term);
+            }
+            $sql .= match ($loc['nhom'] ?? '') {
+                'increase'=>' AND b.SL_Bien_Dong_Thuc_Te>0',
+                'decrease'=>' AND b.SL_Bien_Dong_Thuc_Te<0',
+                'reservation'=>" AND b.Loai_Bien_Dong IN ('ORDER_HOLD','ORDER_RELEASE')",
+                ''=>'', default=>throw new LoiXacThuc('Nhóm biến động không hợp lệ.',400),
+            };
             foreach (['ma_sku' => 'b.Ma_SKU','chung_tu' => 'b.Ma_Chung_Tu_Tham_Chieu','loai' => 'b.Loai_Bien_Dong'] as $truong => $cot) {
                 if (($loc[$truong] ?? '') !== '') { $sql .= " AND $cot=?"; $thamSo[] = $this->chuoi($loc[$truong], 40); }
             }
@@ -184,13 +212,38 @@ final class DieuPhoiKho
                 $sql .= " AND b.Thoi_Diem_Phat_Sinh $dau " . ($truong === 'den_ngay' ? 'DATE_ADD(?, INTERVAL 1 DAY)' : '?');
                 $thamSo[] = $ngay;
             }
-            $sapXep = 'b.Ma_BD_TK DESC';
+            $dir = ($loc['thu_tu'] ?? '') === 'tang' ? 'ASC' : 'DESC';
+            $sapXep = "b.Thoi_Diem_Phat_Sinh $dir,b.Ma_BD_TK $dir";
         } else {
             throw new LoiXacThuc('Không tìm thấy phân hệ.', 404);
         }
         if ($maCN !== null) { $sql .= ' AND k.Ma_CN=?'; $thamSo[] = $maCN; }
-        $cacDong = $this->kho->doc($sql . " ORDER BY $sapXep LIMIT 21 OFFSET ?", [...$thamSo, ((int) $trang - 1) * 20]);
-        return ['items' => array_slice($cacDong, 0, 20), 'has_more' => count($cacDong) > 20, 'page' => (int) $trang];
+        $size = ($loc['page_size'] ?? null) === '100' ? 100 : 20;
+        $limit = $size + 1;
+        $cacDong = $this->kho->doc($sql . " ORDER BY $sapXep LIMIT $limit OFFSET ?", [...$thamSo, ((int) $trang - 1) * $size]);
+        $items=array_slice($cacDong,0,$size);
+        if ($items && ($loc['kem_dong']??'')==='1' && $this->nguoiDung['Ma_VT']==='VT04'
+            && in_array($phanHe,['nhap-kho','kiem-ke'],true)) {
+            // Các mã phiếu đều lấy từ trang đã lọc theo chi nhánh của phiên.
+            $key=VanHanhKho::CHUNG_TU[$phanHe][1];
+            $table=$phanHe==='nhap-kho'?'CT_PNH':'CT_Kiem_Ke';
+            $cols=$phanHe==='nhap-kho'?'c.So_Luong':'c.SL_He_Thong,c.SL_Thuc_Te,c.Ly_Do';
+            $marks=implode(',',array_fill(0,count($items),'?'));
+            $lines=$this->kho->doc("SELECT c.$key,c.Ma_SKU,$cols,s.Ten_Phan_Loai,p.Ten_SP
+                FROM $table c JOIN Phien_Ban_SP s USING(Ma_SKU) JOIN San_Pham p ON p.Ma_SP=s.Ma_SP
+                WHERE c.$key IN ($marks) ORDER BY c.$key,c.Ma_SKU",array_column($items,$key));
+            $byDocument=[];
+            foreach ($lines as $line) $byDocument[$line[$key]][]=$line;
+            $names=$this->kho->doc("SELECT n.Ma_NV,t.Ho_Ten FROM Nhan_Vien n JOIN Tai_Khoan t USING(Ma_TK)
+                WHERE n.Ma_NV IN ($marks)",array_column($items,'Ma_NV_Lap'));
+            $names=array_column($names,'Ho_Ten','Ma_NV');
+            foreach ($items as &$item) {
+                $item['items']=$byDocument[$item[$key]]??[];
+                $item['Ten_NV_Lap']=$names[$item['Ma_NV_Lap']]??null;
+            }
+            unset($item);
+        }
+        return ['items'=>$items,'has_more'=>count($cacDong)>$size,'page'=>(int)$trang];
     }
 
     public function chiTiet(string $phanHe, string $ma, ?string $chiNhanh = null): array
@@ -209,9 +262,20 @@ final class DieuPhoiKho
         $this->phamVi($phieu);
         $cacDong = $this->kho->dongPhieu($phanHe, $ma);
         $phieu['phien'] = hash('sha256', json_encode([$phieu, $cacDong], JSON_THROW_ON_ERROR));
-        if ($this->nguoiDung['Ma_VT'] === 'VT04' && in_array($phanHe,['nhap-kho','kiem-ke'],true)) {
+        if ($phanHe === 'kiem-ke' || ($this->nguoiDung['Ma_VT'] === 'VT04' && $phanHe === 'nhap-kho')) {
             $nguoiLap = $this->kho->doc('SELECT t.Ho_Ten FROM Nhan_Vien n JOIN Tai_Khoan t ON t.Ma_TK=n.Ma_TK WHERE n.Ma_NV=?',[$phieu['Ma_NV_Lap']])[0] ?? [];
             $phieu['Ten_NV_Lap'] = $nguoiLap['Ho_Ten'] ?? null;
+        }
+        if ($phanHe === 'kiem-ke') {
+            $phieu['du_ket_qua'] = $cacDong !== [];
+            foreach ($cacDong as $dong) {
+                if ($dong['Ly_Do'] === null || $dong['SL_Thuc_Te'] === null
+                    || ($dong['SL_Thuc_Te'] !== $dong['SL_He_Thong'] && trim($dong['Ly_Do']) === '')
+                    || (self::donViDemNguyen($dong) && !str_ends_with($dong['SL_Thuc_Te'], '.000'))) {
+                    $phieu['du_ket_qua'] = false;
+                    break;
+                }
+            }
         }
         return $phieu + ['items' => $cacDong,
             'lich_su' => $this->danhSach('bien-dong', ['ma_cn' => $phieu['Ma_CN'],'chung_tu' => $ma])];
@@ -255,22 +319,46 @@ final class DieuPhoiKho
         return $ketQua;
     }
 
+    private function nguonNhap(array $lines): array
+    {
+        $marks = implode(',',array_fill(0,count($lines),'?'));
+        $rows = $this->kho->doc("SELECT n.Ma_NCC,n.Ten_NCC,n.Dang_Hoat_Dong
+            FROM Phien_Ban_SP s JOIN San_Pham p USING(Ma_SP) JOIN Nha_Cung_Cap n USING(Ma_NCC)
+            WHERE s.Ma_SKU IN ($marks) FOR SHARE",array_keys($lines));
+        if (count($rows)!==count($lines) || count(array_unique(array_column($rows,'Ma_NCC')))!==1 || !$rows[0]['Dang_Hoat_Dong']) {
+            throw new LoiXacThuc('Phiếu nhập phải thuộc một nhà cung cấp đang hoạt động.',409);
+        }
+        return $rows[0];
+    }
+
     public function tao(string $phanHe, array $duLieu): array
     {
         $this->vaiTro(['VT04','VT05','VT06']);
         return $this->giaoDich(function () use ($phanHe, $duLieu): array {
             $maCN = $this->chiNhanh($duLieu['ma_cn'] ?? null, true);
-            if ($phanHe === 'nhap-kho' && $this->nguoiDung['Ma_VT'] === 'VT04') {
-                throw new LoiXacThuc('Hệ thống chưa có nguồn nhà cung cấp đã chỉ định cho SKU.',409);
-            }
             $kho = khoBanHangTonKho($maCN, $this->pdo);
             $ma = maTonKho($duLieu['ma_phieu'] ?? null);
             if (!preg_match('/\A[A-Za-z0-9_-]{1,20}\z/', $ma)) throw new LoiXacThuc('Mã phiếu không hợp lệ.', 400);
             if ($phanHe === 'nhap-kho') {
                 $this->truong($duLieu, ['ma_cn','ma_phieu','ghi_chu','nha_cung_cap','items']);
                 $cacDong = $this->dongNhap($duLieu);
-                $this->kho->ghi('INSERT INTO Phieu_NH (Ma_PNH,Ma_Kho,Ma_NV_Lap,Nha_Cung_Cap,Ghi_Chu) VALUES (?,?,?,?,?)',
-                    [$ma,$kho['Ma_Kho'],$this->nguoiDung['Ma_NV'],$this->chuoi($duLieu['nha_cung_cap'] ?? '',150),$this->chuoi($duLieu['ghi_chu'] ?? '')]);
+                $nguon = $this->nguonNhap($cacDong);
+                $existing = $this->kho->phieu('nhap-kho',$ma,true);
+                if ($existing) {
+                    $this->phamVi($existing);
+                    $saved = $this->kho->dongPhieu('nhap-kho',$ma);
+                    $same = $existing['Ma_NV_Lap']===$this->nguoiDung['Ma_NV'] && $existing['Ma_Kho']===$kho['Ma_Kho']
+                        && $existing['Ma_NCC']===$nguon['Ma_NCC'] && $existing['Ghi_Chu']===$this->chuoi($duLieu['ghi_chu'] ?? '')
+                        && count($saved)===count($cacDong);
+                    foreach ($saved as $item) {
+                        $line = $cacDong[$item['Ma_SKU']] ?? null;
+                        $same = $same && $line && $item['So_Luong']===$line[0] && $item['Don_Gia_Nhap']===$line[1];
+                    }
+                    if (!$same) throw new LoiXacThuc('Mã phiếu đã được dùng cho yêu cầu khác.',409);
+                    return $this->chiTiet($phanHe,$ma);
+                }
+                $this->kho->ghi('INSERT INTO Phieu_NH (Ma_PNH,Ma_Kho,Ma_NV_Lap,Ma_NCC,Nha_Cung_Cap,Ghi_Chu) VALUES (?,?,?,?,?,?)',
+                    [$ma,$kho['Ma_Kho'],$this->nguoiDung['Ma_NV'],$nguon['Ma_NCC'],$nguon['Ten_NCC'],$this->chuoi($duLieu['ghi_chu'] ?? '')]);
                 $this->ghiDongNhap($ma, $cacDong);
             } elseif ($phanHe === 'kiem-ke') {
                 $this->truong($duLieu, ['ma_cn','ma_phieu','ghi_chu','ma_skus','toan_kho']);
@@ -286,7 +374,7 @@ final class DieuPhoiKho
                 foreach ($maSKUs as $maSKU) {
                     $ton = $this->kho->ton($kho['Ma_Kho'], $maSKU, true) ?? throw new LoiXacThuc('SKU chưa được thiết lập trong kho.',409);
                     // Chưa đếm: Ly_Do NULL. Ghi kết quả bắt buộc giải trình từng dòng trước duyệt.
-                    $this->kho->ghi('INSERT INTO CT_Kiem_Ke (Ma_PKK,Ma_SKU,SL_He_Thong,SL_Thuc_Te,Ma_BD_Cuoi) VALUES (?,?,?,0,?)',
+                    $this->kho->ghi('INSERT INTO CT_Kiem_Ke (Ma_PKK,Ma_SKU,SL_He_Thong,SL_Thuc_Te,Ma_BD_Cuoi) VALUES (?,?,?,NULL,?)',
                         [$ma,$ton['Ma_SKU'],$ton['SL_Ton_Thuc_Te'],$this->kho->moc($kho['Ma_Kho'],$ton['Ma_SKU'])]);
                 }
             } elseif ($phanHe === 'hao-hut') {
@@ -319,17 +407,28 @@ final class DieuPhoiKho
         return $nguyenNhan . ': ' . $giaiTrinh;
     }
 
+    private static function donViDemNguyen(array $dong): bool
+    {
+        return in_array(mb_strtolower(trim($dong['Don_Vi_Tinh'] ?? ''), 'UTF-8'), ['gói', 'cái'], true);
+    }
+
     public function capNhat(string $phanHe, string $ma, string $hanhDong, array $duLieu): array
     {
         $this->vaiTro(in_array($hanhDong,['duyet','tu-choi'],true) ? ['VT05','VT06'] : ['VT04','VT05','VT06']);
         return $this->giaoDich(function () use ($phanHe,$ma,$hanhDong,$duLieu): array {
             $phieu = $this->kho->phieu($phanHe,$ma,true) ?? throw new LoiXacThuc('Không tìm thấy chứng từ.',404);
             $this->phamVi($phieu);
-            if ($phanHe === 'nhap-kho' && $hanhDong === 'cap-nhat' && $this->nguoiDung['Ma_VT'] === 'VT04') {
-                throw new LoiXacThuc('Hệ thống chưa có nguồn nhà cung cấp đã chỉ định cho SKU.',409);
+            if ($phanHe === 'nhap-kho' && $this->nguoiDung['Ma_VT'] === 'VT04' && $phieu['Ma_NV_Lap'] !== $this->nguoiDung['Ma_NV']) {
+                throw new LoiXacThuc('Chỉ người lập được sửa phiếu nhập.',403);
             }
             $hienTai = $this->chiTiet($phanHe,$ma);
             $trangThai = $phieu['Trang_Thai'];
+            $kiemKe = $phanHe === 'kiem-ke';
+            $chuPhieu = $kiemKe && $phieu['Ma_NV_Lap'] === $this->nguoiDung['Ma_NV'];
+            if ($kiemKe && (in_array($hanhDong, ['ghi-ket-qua','gui-duyet'], true)
+                || ($hanhDong === 'huy' && $this->nguoiDung['Ma_VT'] === 'VT04')) && !$chuPhieu) {
+                throw new LoiXacThuc('Chỉ người lập mới được sửa hoặc gửi phiếu kiểm kê.',403);
+            }
             if ($hanhDong === 'duyet') {
                 $this->truong($duLieu,['phien']);
                 if ($trangThai === 'Đã Duyệt') return $hienTai;
@@ -341,17 +440,22 @@ final class DieuPhoiKho
                     throw new LoiXacThuc('BLOCKED: V3 không có trạng thái này cho loại phiếu.',409);
                 }
             }
-            if ($trangThai !== VanHanhKho::CHUNG_TU[$phanHe][3]) throw new LoiXacThuc('Chứng từ đã chốt, không thể sửa hoặc xử lý lại.',409);
+            $xuLyChoDuyet = $kiemKe && $trangThai === 'Chờ Duyệt'
+                && ($hanhDong === 'duyet' || ($hanhDong === 'huy' && $this->nguoiDung['Ma_VT'] !== 'VT04'));
+            if ($trangThai !== VanHanhKho::CHUNG_TU[$phanHe][3] && !$xuLyChoDuyet) {
+                throw new LoiXacThuc('Chứng từ đã chốt, không thể sửa hoặc xử lý lại.',409);
+            }
             $this->phien($duLieu,$hienTai);
             khoBanHangTonKho($phieu['Ma_CN'],$this->pdo);
             if ($hanhDong === 'duyet') {
                 if ($phanHe === 'nhap-kho') {
                     foreach ($hienTai['items'] as $dong) $this->kiemTraSKU($dong['Ma_SKU'],true);
-                } elseif ($phanHe === 'kiem-ke') {
-                    foreach ($hienTai['items'] as $dong) {
-                        if ($dong['Ly_Do'] === null || ($dong['SL_Thuc_Te'] !== $dong['SL_He_Thong'] && trim($dong['Ly_Do']) === '')) {
-                            throw new LoiXacThuc('Phải ghi đủ kết quả và lý do cho các dòng chênh lệch trước khi duyệt.',409);
-                        }
+                } elseif ($kiemKe) {
+                    if (!$xuLyChoDuyet && !$chuPhieu) {
+                        throw new LoiXacThuc('Phiếu kiểm kê chưa được người lập gửi duyệt.',409);
+                    }
+                    if (!$hienTai['du_ket_qua']) {
+                        throw new LoiXacThuc('Phải ghi đủ kết quả và lý do cho các dòng chênh lệch trước khi duyệt.',409);
                     }
                 }
                 $this->kho->goi($phanHe,$ma,$this->nguoiDung['Ma_NV']);
@@ -362,19 +466,23 @@ final class DieuPhoiKho
             } elseif ($hanhDong === 'cap-nhat' && $phanHe === 'nhap-kho') {
                 $this->truong($duLieu,['phien','ghi_chu','nha_cung_cap','items']);
                 $cacDong = $this->dongNhap($duLieu);
+                $nguon = $this->nguonNhap($cacDong);
                 $this->kho->ghi('DELETE FROM CT_PNH WHERE Ma_PNH=?',[$ma]);
                 $this->ghiDongNhap($ma,$cacDong);
-                $this->kho->ghi('UPDATE Phieu_NH SET Nha_Cung_Cap=?,Ghi_Chu=? WHERE Ma_PNH=?',
-                    [$this->chuoi($duLieu['nha_cung_cap'] ?? '',150),$this->chuoi($duLieu['ghi_chu'] ?? ''),$ma]);
+                $this->kho->ghi('UPDATE Phieu_NH SET Ma_NCC=?,Nha_Cung_Cap=?,Ghi_Chu=? WHERE Ma_PNH=?',
+                    [$nguon['Ma_NCC'],$nguon['Ten_NCC'],$this->chuoi($duLieu['ghi_chu'] ?? ''),$ma]);
             } elseif ($hanhDong === 'cap-nhat' && $phanHe === 'hao-hut') {
                 $this->truong($duLieu,['phien','so_luong','nguyen_nhan','giai_trinh']);
                 $this->kho->ghi('UPDATE Hao_Hut_Vat_Tu SET So_Luong=?,Ly_Do=? WHERE Ma_HH=?',
                     [self::soThapPhan($duLieu['so_luong'] ?? null,3,true),$this->lyDoHaoHut($duLieu),$ma]);
-            } elseif ($hanhDong === 'ghi-ket-qua' && $phanHe === 'kiem-ke') {
+            } elseif ($kiemKe && in_array($hanhDong, ['ghi-ket-qua','gui-duyet'], true)) {
                 $this->truong($duLieu,['phien','items']);
                 $cacDong = $duLieu['items'] ?? null;
                 if (!is_array($cacDong) || !array_is_list($cacDong) || !$cacDong || count($cacDong)>500) throw new LoiXacThuc('Danh sách kết quả không hợp lệ.',400);
                 $choPhep = array_column($hienTai['items'],null,'Ma_SKU');
+                if ($hanhDong === 'gui-duyet' && count($cacDong) !== count($choPhep)) {
+                    throw new LoiXacThuc('Phải gửi đủ kết quả cho mọi SKU trong phiếu kiểm kê.',400);
+                }
                 $daGhi = [];
                 foreach ($cacDong as $dong) {
                     if (!is_array($dong)) throw new LoiXacThuc('Kết quả không hợp lệ.',400);
@@ -384,11 +492,22 @@ final class DieuPhoiKho
                     $daGhi[$maSKU] = true;
                     $lyDo = $this->chuoi($dong['ly_do'] ?? '');
                     $soThucTe = self::soThapPhan($dong['so_thuc_te'] ?? null,3);
+                    if (self::donViDemNguyen($choPhep[$maSKU]) && !str_ends_with($soThucTe, '.000')) {
+                        throw new LoiXacThuc("SKU $maSKU yêu cầu số lượng thực đếm nguyên.",400);
+                    }
                     if ($soThucTe !== $choPhep[$maSKU]['SL_He_Thong'] && $lyDo === '') {
                         throw new LoiXacThuc('Cần nhập lý do cho SKU có chênh lệch.',400);
                     }
                     $this->kho->ghi('UPDATE CT_Kiem_Ke SET SL_Thuc_Te=?,Ly_Do=? WHERE Ma_PKK=? AND Ma_SKU=?',
                         [$soThucTe,$lyDo,$ma,$maSKU]);
+                }
+                if ($hanhDong === 'gui-duyet') {
+                    $schema = $this->kho->doc("SELECT COLUMN_TYPE FROM information_schema.COLUMNS
+                        WHERE TABLE_SCHEMA=DATABASE() AND LOWER(TABLE_NAME)='phieu_kiem_ke' AND COLUMN_NAME='Trang_Thai'");
+                    if (!str_contains($schema[0]['COLUMN_TYPE'] ?? '', "'Chờ Duyệt'")) {
+                        throw new LoiXacThuc('Database chưa được cập nhật để gửi duyệt phiếu kiểm kê.',503);
+                    }
+                    $this->kho->ghi("UPDATE Phieu_Kiem_Ke SET Trang_Thai='Chờ Duyệt' WHERE Ma_PKK=?",[$ma]);
                 }
             } else throw new LoiXacThuc('BLOCKED: Hành động chưa được schema hỗ trợ.',409);
             return $this->chiTiet($phanHe,$ma);
@@ -487,6 +606,10 @@ final class DieuPhoiKho
         return $this->giaoDich(function () use ($body): array {
             $q = $this->tinhThanhToanLeTan($body,false);
             unset($q['pos']);
+            if ($q['phuong_thuc']==='Chuyển Khoản' && choPhepThanhToanDemo() && $q['can_thu']>0) {
+                $ref=substr($q['quote_key'],0,20);
+                $q['qr']=taoQrDoiSoat("PAWNEST_DEMO|$ref|".$q['can_thu']."|VND");
+            }
             return $q;
         });
     }

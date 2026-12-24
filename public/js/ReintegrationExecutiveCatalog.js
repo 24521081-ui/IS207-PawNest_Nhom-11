@@ -862,10 +862,12 @@
     async function loadProductsTab() {
         els.status.textContent = 'Đang tải danh mục & sản phẩm quản trị…';
         await ensureSharedData();
-        const [cats, prods] = await Promise.all([
+        const [cats, prods, suppliers] = await Promise.all([
+            RD.get('quan-tri-san-pham.php?action=nha-cung-cap'),
             RD.get('quan-tri-san-pham.php?action=danh-muc'),
             RD.all('quan-tri-san-pham.php?action=danh-sach'),
         ]);
+        state.suppliers = suppliers;
         state.prdCategories = Array.isArray(cats) ? cats : [];
         state.products = Array.isArray(prods) ? prods : [];
         state.loaded.products = true;
@@ -1105,9 +1107,12 @@
             record ? `Chỉnh sửa sản phẩm ${record.Ma_SP}` : 'Thêm sản phẩm mới',
             `<form id="vt06-prd-form" class="vt06-form-grid">
                 <label class="vt06-form-field full">Tên sản phẩm *<input type="text" name="name" maxlength="150" required value="${S.esc(record?.Ten_SP || '')}"></label>
-                <label class="vt06-form-field">Danh mục *
+                <label class="vt06-form-field">${record ? 'Danh mục' : 'Danh mục và nhãn hàng'} *
                     <select name="category_id" required>
-                        ${state.prdCategories.map(c => `<option value="${S.esc(c.Ma_DM_SP)}" ${c.Ma_DM_SP === record?.Ma_DM_SP ? 'selected' : ''}>${S.esc(c.Ten_DM_SP)}</option>`).join('')}
+                        ${record ? state.prdCategories.map(c => `<option value="${S.esc(c.Ma_DM_SP)}" ${c.Ma_DM_SP === record.Ma_DM_SP ? 'selected' : ''}>${S.esc(c.Ten_DM_SP)}</option>`).join('') :
+                            '<option value="">Chọn danh mục và nhãn hàng</option>' + state.prdCategories.map(c =>
+                                `<optgroup label="${S.esc(c.Ten_DM_SP)}">${state.suppliers.map(n =>
+                                    `<option value="${S.esc(c.Ma_DM_SP)}" data-ncc="${S.esc(n.Ma_NCC)}">${S.esc(c.Ten_DM_SP)} · ${S.esc(n.Ten_NCC)}</option>`).join('')}</optgroup>`).join('')}
                     </select>
                 </label>
                 <label class="vt06-form-field">Loại sản phẩm *
@@ -1141,6 +1146,7 @@
             const body = {
                 name: String(fd.get('name') || '').trim(),
                 category_id: String(fd.get('category_id') || ''),
+                ...(!record ? {ma_ncc: form.elements.category_id.selectedOptions[0].dataset.ncc} : {}),
                 type: String(fd.get('type') || ''),
                 unit: String(fd.get('unit') || '').trim(),
                 description: desc === '' ? null : desc,

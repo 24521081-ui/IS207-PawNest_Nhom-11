@@ -201,3 +201,7 @@ body.reception-calendar .desktop-app #staff-main { display:flex; flex-direction:
     .calendar-list { min-width:500px; }
 }
 @media (prefers-reduced-motion:reduce) { .calendar-group { transition:none; } }
+
+.calendar-panel [data-cancel-fields]:not([hidden]) { display: grid; gap: 12px; margin-top: 16px; }
+.calendar-panel [data-cancel-fields] :is(select,textarea) { display: block; width: 100%; font: inherit; margin-top: 4px; }
+.calendar-panel [data-cancel-fields] textarea { resize: vertical; min-height: 64px; }

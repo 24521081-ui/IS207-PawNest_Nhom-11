@@ -7,8 +7,8 @@
   <div class="wm-filter"><button id="wm-operation" aria-expanded="false" aria-controls="wm-operation-menu">Nghiệp vụ ▾</button><div id="wm-operation-menu" class="wm-menu" hidden></div></div>
  </div>
 </div>
-<p id="wm-message" role="status">Chưa kết nối dữ liệu biến động kho. Không thể xác định lịch sử và số lượng tồn sau.</p>
+<p id="wm-message" role="status">Đang tải biến động kho…</p>
 <div class="wi-table-scroll"><table class="wi-table wm-table"><thead><tr><th aria-sort="descending"><button id="wm-sort">Thời gian ↓</button></th><th>Sản phẩm</th><th>Nghiệp vụ</th><th>Biến động</th><th>Tồn thực tế sau</th><th>Chứng từ</th><th><span class="wo-sr">Chi tiết</span></th></tr></thead><tbody id="wm-rows"></tbody></table></div>
-<footer class="wi-footer"><span id="wm-count">Chưa có dữ liệu phân trang</span><nav id="wm-pages" aria-label="Phân trang biến động"></nav></footer>
+<footer class="wi-footer"><span id="wm-count"></span><nav id="wm-pages" aria-label="Phân trang biến động"></nav></footer>
 <aside id="wm-panel" role="dialog" aria-modal="false" aria-labelledby="wm-title" hidden><header><h2 id="wm-title">Chi tiết biến động</h2><button id="wm-close" aria-label="Đóng chi tiết">×</button></header><div id="wm-detail"></div></aside>
 </div>

@@ -14,6 +14,9 @@ window.BranchServices = (() => {
     const zigzagUp = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>';
     const zigzagDown = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 17 13.5 8.5 8.5 13.5 2 7"/><polyline points="16 17 22 17 22 11"/></svg>';
     const delta = (current, previous) => {
+        if (known(current) && previous === 0 && current > 0) {
+            return `<span class="bs-delta bs-positive">${zigzagUp}Phát sinh mới</span>`;
+        }
         const v = growth(current, previous);
         if (v === null) return '<span class="bs-delta bs-neutral">—</span>';
         if (v === 0) return '<span class="bs-delta bs-neutral">0%</span>';

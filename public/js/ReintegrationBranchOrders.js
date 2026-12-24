@@ -126,7 +126,7 @@
             if (state.channel === 'COD' && o.Phuong_Thuc_TT !== 'COD') return false;
             if (state.channel === 'Trực Tuyến' && o.Phuong_Thuc_TT !== 'Trực Tuyến') return false;
             if (state.channel === 'PTG03' && o.Ma_PTG !== 'PTG03') return false;
-            if (state.channel === 'DELIVERY' && o.Ma_PTG === 'PTG03') return false;
+            if (state.channel === 'DELIVERY' && (o.Kenh_Ban === 'POS' || o.Ma_PTG === 'PTG03')) return false;
             if (q) {
                 const hay = normVi([o.Ma_DH, o.Ten_Nguoi_Nhan, o.SDT_Nguoi_Nhan, o.Dia_Chi_Giao_Hang].filter(Boolean).join(' '));
                 if (!hay.includes(q)) return false;
@@ -208,8 +208,8 @@
         elEmpty.hidden = true;
         const slice = list.slice((state.page - 1) * PAGE_SIZE, state.page * PAGE_SIZE);
         elTbody.innerHTML = slice.map(o => {
-            const ptttLabel = o.Phuong_Thuc_TT === 'Trực Tuyến' ? 'Trực tuyến · Online' : `Trực tuyến · ${o.Phuong_Thuc_TT || 'COD'}`;
-            const deliverySub = o.Ma_PTG === 'PTG03' ? 'Nhận tại cửa hàng' : 'Giao tận nơi';
+            const ptttLabel = o.Kenh_Ban === 'POS' ? `POS · ${o.Phuong_Thuc_TT}` : o.Phuong_Thuc_TT === 'Trực Tuyến' ? 'Trực tuyến · Online' : `Trực tuyến · ${o.Phuong_Thuc_TT || 'COD'}`;
+            const deliverySub = o.Kenh_Ban === 'POS' ? 'Tại quầy' : o.Ma_PTG === 'PTG03' ? 'Nhận tại cửa hàng' : 'Giao tận nơi';
             const selected = state.selectedId === o.Ma_DH;
             return `
                 <tr tabindex="0" data-row-key="${esc(o.Ma_DH)}" aria-selected="${selected ? 'true' : 'false'}">
@@ -243,7 +243,7 @@
         state.loadError = '';
         try {
             const first = (await P.api('api/don-hang.php?' + new URLSearchParams({ action: 'danh-sach-van-hanh', page: '1' }))).data;
-            const totalPages = Math.min(30, Number(first?.pagination?.total_pages || 1));
+            const totalPages = Number(first?.pagination?.total_pages || 1);
             let rows = Array.isArray(first?.items) ? [...first.items] : [];
             if (totalPages > 1) {
                 const reqs = [];
@@ -268,7 +268,7 @@
     function buildTimeline(d) {
         const events = [];
         if (d.Ngay_Tao) {
-            events.push({ label: 'Khách đặt đơn hàng', at: fmtTimeDotDate(d.Ngay_Tao), cls: 'is-done' });
+            events.push({ label: d.Kenh_Ban === 'POS' ? 'Mua tại quầy' : 'Khách đặt đơn hàng', at: fmtTimeDotDate(d.Ngay_Tao), cls: 'is-done' });
         }
         const hold = (d.lich_su || []).find(x => x.Loai_Bien_Dong === 'ORDER_HOLD');
         if (hold?.Thoi_Diem) {
@@ -282,7 +282,7 @@
                 events.push({ label: `Ghi nhận nghĩa vụ hoàn tiền (${vnd(gd.So_Tien)})`, at: fmtTimeDotDate(gd.Ngay_Tao), cls: 'is-muted' });
             }
         }
-        if (['Đang Chuẩn Bị', 'Đang Giao', 'Hoàn Thành'].includes(d.Trang_Thai)) {
+        if (d.Kenh_Ban !== 'POS' && ['Đang Chuẩn Bị', 'Đang Giao', 'Hoàn Thành'].includes(d.Trang_Thai)) {
             events.push({
                 label: 'Chi nhánh tiếp nhận & chuẩn bị hàng' + (d.Ma_NV_Ho_Tro ? ` (${d.Ma_NV_Ho_Tro})` : ''),
                 at: 'Đã tiếp nhận',
@@ -319,7 +319,7 @@
     }
 
     function renderOrderDetailDrawer(d, errorMsg = '') {
-        const isPreview = Boolean(source.admin?.preview);
+        const isPreview = Boolean(source.admin?.preview) || d.Kenh_Ban === 'POS';
         const discount = Number(d.Giam_Tien_Hang || 0) + Number(d.Giam_Phi_Giao || 0);
         const latestPay = (d.thanh_toan || []).find(gd => gd.Trang_Thai === 'Cần Hoàn Tiền')?.Trang_Thai
             || (d.thanh_toan || []).at(-1)?.Trang_Thai
@@ -369,7 +369,7 @@
                 <h3>Thông tin đơn hàng</h3>
                 <dl class="qlcn-kv">
                     <div><dt>Thời điểm đặt</dt><dd>${esc(fmtTimeDotDate(d.Ngay_Tao))}</dd></div>
-                    <div><dt>Kênh bán / Giao nhận</dt><dd>Trực tuyến · ${esc(deliveryMethod)}</dd></div>
+                    <div><dt>Kênh bán / Giao nhận</dt><dd>${d.Kenh_Ban === 'POS' ? 'POS · Tại quầy' : 'Trực tuyến · '+esc(deliveryMethod)}</dd></div>
                     <div><dt>Phương thức TT</dt><dd>${esc(d.Phuong_Thuc_TT || '—')} · ${esc(latestPay)}</dd></div>
                     <div><dt>Tiền hàng</dt><dd>${esc(vnd(d.Tien_Hang))}</dd></div>
                     <div><dt>Phí vận chuyển</dt><dd>${esc(vnd(d.Phi_Giao))}</dd></div>
@@ -474,7 +474,8 @@
         drawerFoot.hidden = true;
 
         try {
-            const action = source.admin?.preview ? 'chi-tiet-van-hanh' : 'van-hanh-chi-tiet';
+            const pos = state.allOrders.some(o => o.Ma_DH === orderId && o.Kenh_Ban === 'POS');
+            const action = source.admin?.preview || pos ? 'chi-tiet-van-hanh' : 'van-hanh-chi-tiet';
             const { data } = await P.api('api/don-hang.php?' + new URLSearchParams({ action, id: orderId }));
             if (state.selectedId !== orderId) return;
             state.detail = data;

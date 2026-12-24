@@ -1,3 +1,5 @@
+> **Fixture lịch sử trước PA3-B**. Chỉ dùng khi tái kiểm thử đúng phiên bản cũ trên schema riêng. Không nạp vào S2. Xem [cài đặt hiện hành](../README.txt).
+
 # Dữ liệu mẫu vòng đời dịch vụ
 
 ## Dữ liệu quầy thanh toán VT02

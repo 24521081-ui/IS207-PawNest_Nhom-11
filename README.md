@@ -94,7 +94,7 @@ Bên cạnh phía khách hàng, hệ thống dự kiến có khu vực dành cho
 ## Chạy PawNest trên máy local
 
 1. Dùng PHP 8.2 trở lên, bật `pdo_mysql`, `mbstring` và `session`. Kiểm tra bằng `php -v` và `php -m`. Frontend dùng HTML, CSS và JavaScript; trình duyệt cần hỗ trợ `fetch` và `structuredClone`.
-2. Kết nối MySQL Community Server 8.4.11 tại `127.0.0.1:3306`. Với `paw_nest` đã import, kiểm tra bằng `SELECT Ma_VT, Ten_VT FROM paw_nest.Vai_Tro ORDER BY Ma_VT;`. Với máy mới, tạo schema trống tên `paw_nest`, rồi chạy lần lượt các file 01 đến 06 trong [bộ SQL](database/) bằng MySQL Workbench. File 01 tạo bảng và chèn sáu vai trò. File 00 xóa database, bỏ qua bước này.
+2. Dùng MySQL 8.4. Cấu hình kết nối theo bước 3 rồi [cài PA3-B và dữ liệu S2](database/README.txt) trên schema mới. Chọn cùng schema bằng biến môi trường `PAWNEST_DB_NAME` trước khi chạy ứng dụng.
 3. Tại thư mục gốc, nếu chưa có cấu hình local, chạy lệnh PowerShell bên dưới. Mở bản sao và điền user, password MySQL của mình. Kết nối mặc định dùng `paw_nest` và UTF-8. Các biến môi trường `PAWNEST_DB_HOST`, `PAWNEST_DB_PORT`, `PAWNEST_DB_USER`, `PAWNEST_DB_PASSWORD` có thể ghi đè từng giá trị.
 
    ```powershell
@@ -105,7 +105,9 @@ Bên cạnh phía khách hàng, hệ thống dự kiến có khu vực dành cho
 
 4. Kiểm [runtime theo tính năng](#yêu-cầu-runtime-theo-tính-năng), chạy `php -S localhost:8000 -t public` từ gốc dự án, mở [PawNest local](http://localhost:8000). Dùng endpoint tiếng Việt trong [API](docs/API.md). Để tạo tài khoản thử với trường xác nhận bắt buộc, dùng request đăng ký trong tài liệu API xác thực bên dưới, sau đó đăng nhập từ trang web. Thư mục `session.save_path` trong PHP cần có quyền ghi.
 
-Trên database thử mới tạo, nhóm có thể nạp [dữ liệu mẫu v3](database/08_Sample_Data_v3.sql) một lần. Hợp đồng tám action Auth và cách kiểm tra tài khoản bằng Workbench có trong [bàn giao xác thực](docs/API_Auth.md).
+Để chạy trên máy đã chuẩn bị S2, mở PowerShell tại gốc repo và chạy `powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\scripts\chay-demo-fullstack.ps1 -Database pn_s2 -Port 8015`. Truy cập [đăng nhập demo](http://localhost:8015/index.php?trang=dang-nhap). Tên mặc định `paw_nest` trên máy Minh vẫn là schema cũ 54 bảng. Khi dùng bước 4 hoặc `run.bat`, đặt `$env:PAWNEST_DB_NAME = 'pn_s2'` trước khi khởi chạy. Xem [chuẩn bị CN02](database/README.txt), [kịch bản từng chi nhánh](database/FINAL_SAMPLE_DATA_OVERVIEW.md) và [báo cáo kiểm thử](database/FINAL_IMPLEMENTATION_REPORT.md).
+
+[Tài khoản demo S2](database/DEMO_ACCOUNTS.md) chỉ dùng trong môi trường đồ án. Hợp đồng tám action Auth và cách kiểm tra tài khoản bằng Workbench có trong [bàn giao xác thực](docs/API_Auth.md).
 
 Quên mật khẩu dùng HMAC-SHA256 và PHPMailer qua SMTP STARTTLS. Chạy `composer install` rồi sao chép `Config/mail.example.php` thành `Config/mail.local.php` nếu chưa có. Điền thông tin SMTP, khóa HMAC và URL đặt lại trên máy mình. Git bỏ qua file local. Biến môi trường ghi đè theo từng khóa. [Hướng dẫn vận hành Auth](docs/Auth_Operations.md#cấu-hình-gmail-smtp-và-chạy-php).
 
@@ -117,7 +119,7 @@ Backend hiện có **20 entry PHP** trong `public/api/` (13 Lương, 7 Minh), g�
 
 | Phạm vi | Điều kiện |
 |---|---|
-| Cơ bản | PHP `^8.2` (8.x), MySQL 8.4/schema-routine V3 chính thức; PDO/pdo_mysql, session, mbstring; document root `public/`. |
+| Cơ bản | PHP `^8.2` (8.x), MySQL 8.4 với schema và routine PA3-B; PDO/pdo_mysql, session, mbstring; document root `public/`. |
 | Composer/vendor | Composer 2, `composer install` theo lockfile, `composer check-platform-reqs`. Root yêu cầu openssl; lockfile còn yêu cầu iconv, ctype, filter, hash, json. PHPMailer và BaconQrCode đã khóa; không chạy update khi cài máy mới. |
 | Upload | fileinfo, GD hỗ trợ JPEG/PNG/WebP; `file_uploads=On`, `upload_max_filesize>=5M`, `post_max_size` lớn hơn upload tối đa để đủ multipart, ví dụ `6M`/`8M`. Thiếu module trả 503 ở upload, không chặn toàn bộ Auth. |
 | Geoapify | Cần cURL, chứng chỉ CA hợp lệ và biến môi trường `PAWNEST_GEOAPIFY_API_KEY` trong tiến trình PHP để định vị giao hàng. Khởi động lại tiến trình sau khi đặt biến. Không cần khóa để quản lý địa chỉ hoặc nhận tại cửa hàng. |

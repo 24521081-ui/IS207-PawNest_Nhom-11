@@ -1,6 +1,5 @@
 -- PawNest - 02. FUNCTIONS
 -- Chạy sau khi tạo bảng; không xóa bảng hoặc dữ liệu.
-USE paw_nest;
 SET NAMES utf8mb4;
 
 -- DROP FUNCTION
@@ -19,7 +18,6 @@ DROP FUNCTION IF EXISTS fn_tinh_so_gio_luu_tru;
 -- 05. fn_tinh_phi_giao_hang
 -- 06. fn_tinh_tien_giam
 
-USE paw_nest;
 -- =========================================================
 -- 01. fn_tinh_so_gio_luu_tru
 -- Tính giờ theo mốc 30/45/60; tối thiểu 1 giờ
@@ -104,4 +102,3 @@ NO SQL
 RETURN ROUND(GREATEST(0,LEAST(t, IF(pct, t * g / 100, g), COALESCE(m, t))),0);
 
 -- Kiểm tra danh sách Function
-SHOW FUNCTION STATUS WHERE Db = 'paw_nest';

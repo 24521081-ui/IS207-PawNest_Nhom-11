@@ -744,11 +744,16 @@
     function renderSlipDetailDrawer(phanHe, detail, errorMsg = '', is409 = false) {
         const id = slipId(phanHe, detail);
         const grp = slipGroup(detail);
-        const creator = resolvePerson(slipCreatorId(detail));
+        const creator = detail.Ten_NV_Lap
+            ? { ...resolvePerson(slipCreatorId(detail)), Ho_Ten: detail.Ten_NV_Lap, Ma_NV: slipCreatorId(detail) }
+            : resolvePerson(slipCreatorId(detail));
         const approver = detail.Ma_NV_Duyet ? resolvePerson(detail.Ma_NV_Duyet) : null;
         const isPending = grp === 'pending';
-        const canApprove = Boolean(state.caps?.duyet_phieu && !source.admin?.preview && isPending);
-        const canEdit = Boolean(state.caps?.lap_phieu && !source.admin?.preview && isPending);
+        const audit = phanHe === 'kiem-ke';
+        const ownAuditDraft = detail.Trang_Thai === 'Nháp' && detail.Ma_NV_Lap === source.admin?.employeeId;
+        const canApprove = Boolean(state.caps?.duyet_phieu && !source.admin?.preview && isPending
+            && (!audit || detail.Trang_Thai === 'Chờ Duyệt' || ownAuditDraft));
+        const canEdit = Boolean(state.caps?.lap_phieu && !source.admin?.preview && isPending && (!audit || ownAuditDraft));
 
         drawerSub.textContent = `${SLIP_TYPES[phanHe] || 'Phiếu kho'} · ${detail.Ma_CN || state.branchCode}`;
         drawerTitle.innerHTML = `<span>${esc(id)}</span>${slipStatusBadge(detail)}`;
@@ -777,16 +782,16 @@
                     <thead><tr><th>Sản phẩm</th><th class="num">Hệ thống</th><th class="num">Thực đếm</th><th class="num">Lệch</th></tr></thead>
                     <tbody>
                         ${items.map(it => {
-                            const counted = it.Ly_Do !== null && it.Ly_Do !== undefined && String(it.Ly_Do).trim() !== '';
-                            const sys = parseQtyBig(it.SL_He_Thong) ?? 0n;
-                            const act = parseQtyBig(it.SL_Thuc_Te) ?? 0n;
-                            const diff = counted ? act - sys : null;
+                            const sys = parseQtyBig(it.SL_He_Thong);
+                            const act = parseQtyBig(it.SL_Thuc_Te);
+                            const counted = it.Ly_Do != null && act !== null;
+                            const diff = counted && sys !== null ? act - sys : null;
                             const name = it.Ten_Phan_Loai ? `${it.Ten_SP} · ${it.Ten_Phan_Loai}` : (it.Ten_SP || it.Ma_SKU);
                             return `
                                 <tr>
                                     <td>
                                         <span class="qlcn-cell-title">${esc(name)}</span>
-                                        <small class="qlcn-cell-sub">${esc(it.Ma_SKU)}${it.Ly_Do ? ` · ${esc(it.Ly_Do)}` : ' · Chưa ghi đếm'}</small>
+                                        <small class="qlcn-cell-sub">${[it.Ma_SKU,it.Don_Vi_Tinh,it.Ly_Do || (!counted ? 'Chưa ghi đếm' : '')].filter(Boolean).map(esc).join(' · ')}</small>
                                     </td>
                                     <td class="num">${esc(fmtQty(sys))}</td>
                                     <td class="num">${counted ? esc(fmtQty(act)) : '—'}</td>
@@ -875,7 +880,7 @@
                 drawerFoot.innerHTML = `
                     <div class="qlcn-foot-equal">
                         <button type="button" class="qlcn-btn qlcn-btn-outline-navy" data-doc-act="reject-open">Từ chối</button>
-                        <button type="button" class="qlcn-btn qlcn-btn-primary" data-doc-act="approve">Phê duyệt</button>
+                        <button type="button" class="qlcn-btn qlcn-btn-primary" data-doc-act="approve" ${audit && !detail.du_ket_qua ? 'disabled' : ''}>Phê duyệt</button>
                     </div>
                 `;
             }
@@ -1495,11 +1500,11 @@
                 const rawSys = isEdit ? it.SL_He_Thong : it.SL_Ton_Thuc_Te;
                 const sysStr = fmtQty(rawSys, false).replace(/\./g, '').replace(',', '.');
                 const sysNum = Number(sysStr) || 0;
-                const hasRecorded = isEdit && it.Ly_Do !== null && it.Ly_Do !== undefined && String(it.Ly_Do).trim() !== '';
-                const actStr = hasRecorded ? fmtQty(it.SL_Thuc_Te, false).replace(/\./g, '').replace(',', '.') : sysStr;
+                const hasRecorded = isEdit && it.Ly_Do != null && it.SL_Thuc_Te != null;
+                const actStr = hasRecorded ? fmtQty(it.SL_Thuc_Te, false).replace(/\./g, '').replace(',', '.') : '';
                 const diff = (Number(actStr) || 0) - sysNum;
                 const diffCls = diff > 1e-9 ? 'qlcn-diff-pos' : diff < -1e-9 ? 'qlcn-diff-neg' : 'qlcn-diff-zero';
-                const diffTxt = (diff > 1e-9 ? '+' : '') + new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 3 }).format(diff);
+                const diffTxt = hasRecorded ? fmtSignedQty(parseQtyBig(actStr) - parseQtyBig(sysStr)) : '—';
                 const searchKey = normVi([it.Ma_SKU, it.Ten_SP, it.Ten_Phan_Loai].filter(Boolean).join(' '));
                 return `
                     <tr data-kiem-line data-sys="${esc(sysNum)}" data-kk-opt="${esc(searchKey)}" data-has-diff="${Math.abs(diff) > 1e-9 ? '1' : '0'}">

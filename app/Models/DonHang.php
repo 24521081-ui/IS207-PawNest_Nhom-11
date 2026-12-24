@@ -190,9 +190,9 @@ function donConGiuDuTon(PDO $pdo, array $don): bool
 }
 
 /** Phạm vi chi nhánh do Controller xác định từ phiên nhân viên. Chỉ đọc. */
-function danhSachDonHangVanHanh(PDO $pdo,?string $branch,int $page,string $search,string $status,string $group):array
+function danhSachDonHangVanHanh(PDO $pdo,?string $branch,int $page,string $search,string $status,string $group,bool $gomPos=false):array
 {
-    $where=["Kenh_Ban='Trực Tuyến'"];$params=[];
+    $where=$gomPos && $branch!==null ? [] : ["Kenh_Ban='Trực Tuyến'"];$params=[];
     if($branch!==null){$where[]='Ma_CN=?';$params[]=$branch;}
     if($status!==''){$where[]='Trang_Thai=?';$params[]=$status;}
     if($group==='dang-xu-ly')$where[]="Trang_Thai IN ('Chờ Thanh Toán','Chờ Xử Lý','Đang Chuẩn Bị','Đang Giao')";
@@ -203,17 +203,24 @@ function danhSachDonHangVanHanh(PDO $pdo,?string $branch,int $page,string $searc
     }
     $condition=implode(' AND ',$where);
     $q=$pdo->prepare("SELECT COUNT(*) FROM Don_Hang WHERE $condition");$q->execute($params);$total=(int)$q->fetchColumn();
-    $offset=($page-1)*20;
-    $q=$pdo->prepare("SELECT ".TRUONG_DON_HANG_KHACH." FROM Don_Hang WHERE $condition ORDER BY Ngay_Tao DESC,Ma_DH DESC LIMIT 20 OFFSET $offset");
+    $size=$gomPos?100:20;
+    $offset=($page-1)*$size;
+    $q=$pdo->prepare("SELECT Kenh_Ban,".TRUONG_DON_HANG_KHACH." FROM Don_Hang WHERE $condition ORDER BY Ngay_Tao DESC,Ma_DH DESC LIMIT $size OFFSET $offset");
     $q->execute($params);
-    return ['items'=>$q->fetchAll(),'pagination'=>['page'=>$page,'total'=>$total,'total_pages'=>(int)ceil($total/20)]];
+    return ['items'=>$q->fetchAll(),'pagination'=>['page'=>$page,'total'=>$total,'total_pages'=>(int)ceil($total/$size)]];
 }
 
-function docDonHangVanHanh(PDO $pdo,?string $branch,string $id):array
+function docDonHangVanHanh(PDO $pdo,?string $branch,string $id,bool $gomPos=false):array
 {
-    $q=$pdo->prepare('SELECT '.TRUONG_DON_HANG_KHACH." FROM Don_Hang WHERE Ma_DH=? AND Kenh_Ban='Trực Tuyến'".($branch===null?'':' AND Ma_CN=?'));
+    $kenh=$gomPos && $branch!==null ? '' : " AND Kenh_Ban='Trực Tuyến'";
+    $q=$pdo->prepare('SELECT Kenh_Ban,'.TRUONG_DON_HANG_KHACH." FROM Don_Hang WHERE Ma_DH=?$kenh".($branch===null?'':' AND Ma_CN=?'));
     $q->execute($branch===null?[$id]:[$id,$branch]);$row=$q->fetch();
     if(!$row)throw new LoiXacThuc('Không tìm thấy đơn trong phạm vi của bạn.',404);
+    if ($row['Kenh_Ban']==='POS') {
+        $q=$pdo->prepare('SELECT Loai_GD,Trang_Thai,So_Tien,Thoi_Diem_TT,Ngay_Tao FROM Thanh_Toan WHERE Ma_DH=? ORDER BY Ngay_Tao,Ma_TT');
+        $q->execute([$id]);
+        $row['thanh_toan']=$q->fetchAll();
+    }
     return $row+['items'=>docCacDongDonHang($pdo,$id)];
 }
 

@@ -14,6 +14,7 @@ try {
     }
     $hanhDong = $_GET['action'] ?? '';
     $cacTuyen = [
+        'nha-cung-cap' => ['GET', 'Đã tải danh sách nhà cung cấp.'],
         'danh-muc' => ['GET', 'Đã tải danh mục quản trị.'],
         'chi-tiet-danh-muc' => ['GET', 'Đã tải chi tiết danh mục.'],
         'danh-sach' => ['GET', 'Đã tải danh sách sản phẩm quản trị.'],

@@ -156,6 +156,44 @@ window.VT06Shared = (() => {
         return { show, hide };
     }
 
+    function bindChartTitles(root, selector) {
+        if (!root) return;
+        const labels = new WeakMap();
+        let tooltip, active;
+        function show(event) {
+            const mark = event.target.closest(selector);
+            if (!mark || !root.contains(mark)) return;
+            if (!labels.has(mark) && mark.title) {
+                labels.set(mark, mark.title);
+                if (!mark.getAttribute('aria-label')) mark.setAttribute('aria-label', mark.title);
+                mark.removeAttribute('title');
+            }
+            const title = labels.get(mark);
+            if (!title) return;
+            tooltip ??= createTooltip();
+            active = mark;
+            const rect = mark.getBoundingClientRect();
+            tooltip.show(title, { title, rows: [] },
+                event.clientX ?? rect.left + rect.width / 2, event.clientY ?? rect.bottom);
+        }
+        function hide(event) {
+            if (active && !active.contains(event.relatedTarget)) {
+                tooltip.hide();
+                active = null;
+            }
+        }
+        root.addEventListener('pointerover', show);
+        root.addEventListener('pointerout', hide);
+        root.addEventListener('focusin', show);
+        root.addEventListener('focusout', hide);
+        root.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && active) {
+                tooltip.hide();
+                active = null;
+            }
+        });
+    }
+
     // Shared SVG Chart Renderers
     const svgText = (x, y, t, anchor = 'middle', cls = '') => `<text x="${x}" y="${y}" text-anchor="${anchor}" ${cls ? `class="${cls}"` : ''}>${esc(t)}</text>`;
     function wrapLabel(str, max = 14) {
@@ -349,7 +387,7 @@ window.VT06Shared = (() => {
 
     return {
         C, esc, valid, num, vnd, normVi, pctChange, changeText, trendHtml,
-        dateRanges, createTooltip, emptyChart, groupedVertical, horizontalRanking,
+        dateRanges, createTooltip, bindChartTitles, emptyChart, groupedVertical, horizontalRanking,
         groupedHorizontal, matrixHeatmap, bindPlotTooltips,
     };
 })();

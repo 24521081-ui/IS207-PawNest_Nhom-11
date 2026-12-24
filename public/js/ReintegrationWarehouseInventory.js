@@ -10,7 +10,7 @@
  const normalSearch=$('search').placeholder;
  const countEligible=i=>window.WarehouseCountDraft.quantity(String(i.actual))!==null&&!!i.unit;
  window.WarehouseInventorySelection={selected:()=>[...selected],allWarehouse:()=>{items.filter(i=>countEligible(i)).forEach(i=>selected.add(i.sku));render();}};
- const fmt=v=>v===null||v===undefined?'—':new Intl.NumberFormat('vi-VN',{maximumFractionDigits:3}).format(Number(v));
+ const fmt=v=>S.formatQuantity(v);
  const badge=item=>{const key=S.classify(item);return key?`<span class="wi-dot ${key}"></span>${S.meta[key].label}`:'Dữ liệu không hợp lệ';};
  function filtered(){return items.filter(i=>(!status||S.classify(i)===status)&&(!category||i.category===category)&&S.normalize([i.sku,i.name,i.variant].join(' ')).includes(search)).sort((a,b)=>{if(search){const exact=Number(S.normalize(b.sku)===search)-Number(S.normalize(a.sku)===search);if(exact)return exact;}return (descending?-1:1)*(Number(a.available)-Number(b.available))||a.sku.localeCompare(b.sku);});}
  function selectable(i){return countMode?countEligible(i):S.classify(i)&&!window.WarehouseWorkspace?.hasSku(i.sku);}
@@ -21,7 +21,7 @@
   if(!data)return;
   const all=filtered();page=Math.max(1,Math.min(page,Math.ceil(all.length/size)));const visible=countMode?all.slice((page-1)*size,page*size):all;
   $('message').textContent=!items.length?'Chưa có mặt hàng.':!all.length?'Không có kết quả phù hợp.':items.some(i=>!S.classify(i))?'Một số mặt hàng thiếu thông tin tồn kho. Vui lòng kiểm tra với quản lý.':'';
-  if(countMode){$('rows').innerHTML=visible.map(i=>`<tr><td><input type="checkbox" data-select="${esc(i.sku)}" aria-label="Chọn ${esc(S.text(i.name))}" ${countMode&&!countEligible(i)?'disabled':''} ${selected.has(i.sku)?'checked':''}></td><td>${esc(i.sku)}</td><td>${esc(S.text(i.name))}<small>${esc(S.text(i.variant))} · ${esc(i.unit)}</small></td><td>${esc(i.category||'Chưa có danh mục')}</td><td>${fmt(i.actual)}</td></tr>`).join('');}else $('rows').innerHTML=visible.map(i=>`<tr data-row="${esc(i.sku)}" class="${active===i.sku?'is-open':''}"><td><input type="checkbox" data-select="${esc(i.sku)}" aria-label="Chọn ${esc(S.text(i.name))}" ${selected.has(i.sku)?'checked':''}></td><td>${esc(i.sku)}</td><td>${esc(S.text(i.name))}<small>${esc(S.text(i.variant))} · ${esc(i.unit||'Chưa có đơn vị')}</small></td><td>${fmt(i.actual)}</td><td>${fmt(i.reserved)}</td><td class="wi-available ${S.classify(i)||''}">${fmt(i.available)}</td><td>${fmt(i.minimum)}</td><td>${badge(i)}</td><td><button data-detail="${esc(i.sku)}" aria-label="Chi tiết ${esc(S.text(i.name))}">›</button></td></tr>`).join('');
+  if(countMode){$('rows').innerHTML=visible.map(i=>`<tr><td><input type="checkbox" data-select="${esc(i.sku)}" aria-label="Chọn ${esc(S.text(i.name))}" ${countMode&&!countEligible(i)?'disabled':''} ${selected.has(i.sku)?'checked':''}></td><td>${esc(i.sku)}</td><td>${esc(S.text(i.name))}<small>${esc(S.text(i.variant))} · ${esc(S.unit(i.unit))}</small></td><td>${esc(i.category||'Chưa có danh mục')}</td><td>${fmt(i.actual)}</td></tr>`).join('');}else $('rows').innerHTML=visible.map(i=>`<tr data-row="${esc(i.sku)}" class="${active===i.sku?'is-open':''}"><td><input type="checkbox" data-select="${esc(i.sku)}" aria-label="Chọn ${esc(S.text(i.name))}" ${selected.has(i.sku)?'checked':''}></td><td>${esc(i.sku)}</td><td>${esc(S.text(i.name))}<small>${esc(S.text(i.variant))} · ${esc(S.unit(i.unit)||'Chưa có đơn vị')}</small></td><td>${fmt(i.actual)}</td><td>${fmt(i.reserved)}</td><td class="wi-available ${S.classify(i)||''}">${fmt(i.available)}</td><td>${fmt(i.minimum)}</td><td>${badge(i)}</td><td><button data-detail="${esc(i.sku)}" aria-label="Chi tiết ${esc(S.text(i.name))}">›</button></td></tr>`).join('');
   const eligible=visible.filter(selectable),count=eligible.filter(i=>selected.has(i.sku)).length;$('all').disabled=!eligible.length;$('all').checked=count>0&&count===eligible.length;$('all').indeterminate=count>0&&count<eligible.length;
   $('create').disabled=![...selected].some(sku=>S.classify(items.find(i=>i.sku===sku)));$('create').textContent=`＋ Lập phiếu nhập${selected.size?' ('+selected.size+')':''}`;
   $('count').textContent='';
@@ -36,7 +36,7 @@
   const supplier=source?.suppliers?.find(s=>s.id===assigned&&s.active)?.name;
   const receipts=(source?.receipts||[]).filter(r=>r.lines.some(l=>l.sku===item.sku));
   const identity=[item.sku,S.text(item.variant)].filter(Boolean).map(esc).join(' · ');
-  const metadata=[['Nhóm hàng',item.category],['Đơn vị tính',item.unit]].filter(([,v])=>v);
+  const metadata=[['Nhóm hàng',item.category],['Đơn vị tính',S.unit(item.unit)]].filter(([,v])=>v);
   const stats=[['Thực tế',item.actual],['Giữ chỗ',item.reserved],['Tối thiểu',item.minimum]];
   return `<div class="wi-stock-detail"><h3>${esc(S.text(item.name))}</h3><small>${identity}</small>
     <dl>${metadata.map(([label,value])=>`<div><dt>${label}</dt><dd>${esc(value)}</dd></div>`).join('')}</dl>
@@ -45,7 +45,7 @@
     <p>${badge(item)}</p><section><h4>Nhà cung cấp</h4><p>${esc(supplier||'Chưa có nhà cung cấp')}</p></section>
     <section><h4>Lịch sử nhập kho</h4>${receipts.length?receipts.map(r=>{
       const line=r.lines.find(l=>l.sku===item.sku);
-      return `<div class="wi-stock-history"><span><strong>${esc(r.id)}</strong><small>${esc(S.label(r.status))}${r.approved?' · '+esc(r.approved.slice(0,10).split('-').reverse().join('/')):''}</small></span><span>${fmt(line.quantity)} ${esc(line.unit)}</span></div>`;
+      return `<div class="wi-stock-history"><span><strong>${esc(r.id)}</strong><small>${esc(S.label(r.status))}${r.approved?' · '+esc(r.approved.slice(0,10).split('-').reverse().join('/')):''}</small></span><span>${fmt(line.quantity)} ${esc(S.unit(line.unit))}</span></div>`;
     }).join(''):'<p>Chưa có phiếu nhập.</p>'}</section></div>`;
  };
  function detail(sku,button){

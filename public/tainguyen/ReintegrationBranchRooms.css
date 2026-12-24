@@ -36,11 +36,6 @@
 #branch-rooms .rm-group { border-bottom:1px solid var(--reception-line,#D6DCE1); padding:0 0 12px; margin-bottom:12px; }
 #branch-rooms .rm-group h3 { font-size:14px; margin-bottom:8px; }
 #branch-rooms .rm-group h3 small { font-weight:400; }
-#branch-rooms .rm-group-layout { display:grid; grid-template-columns:180px minmax(0,1fr); gap:12px; align-items:stretch; width:100%; min-width:0; }
-#branch-rooms .rm-photo-box { position:relative; border-radius:6px; overflow:hidden; background:#F1F5F9; min-height:80px; display:flex; align-items:center; justify-content:center; }
-#branch-rooms .rm-photo-box img { width:100%; height:100%; object-fit:cover; border-radius:6px; display:block; }
-#branch-rooms .rm-photo-placeholder { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; padding:12px; color:#64748B; text-align:center; font-size:11.5px; }
-#branch-rooms .rm-photo-placeholder svg { width:24px; height:24px; color:#94A3B8; }
 #branch-rooms .rm-type-card { background:#f8fafc; border:1px solid var(--reception-line); border-radius:6px; padding:10px 12px; display:flex; flex-direction:column; gap:6px; min-height:86px; }
 #branch-rooms .rm-type-head { display:flex; align-items:center; gap:7px; color:#003459; font-weight:600; font-size:12.5px; }
 #branch-rooms .rm-type-icon { width:26px; height:26px; border-radius:6px; background:#e5eef7; color:#003459; display:grid; place-items:center; flex:none; }
@@ -94,7 +89,6 @@
 #branch-rooms .rm-active-filter button { background:#fff; border:1px solid var(--reception-line); border-radius:4px; padding:3px 8px; font-size:11.5px; }
 @keyframes rm-enter { from { transform:translateX(100%); } to { transform:translateX(0); } }
 @media(max-width:1100px) {
- #branch-rooms .rm-group-layout { grid-template-columns:150px minmax(0,1fr); }
  #branch-rooms .rm-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
 }
 @media(max-width:760px) {
@@ -102,7 +96,6 @@
  #branch-rooms .rm-counts strong { font-size:26px; }
  #branch-rooms .rm-counts small { display:block; margin:0; }
  #branch-rooms .rm-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
- #branch-rooms .rm-group-layout { grid-template-columns:1fr; }
  #branch-rooms .rm-search { width:140px; }
  #branch-rooms .rm-panel { width:min(360px,calc(100vw - 24px)); }
  #branch-rooms .rm-viewport.rm-with-panel { width:100%; }

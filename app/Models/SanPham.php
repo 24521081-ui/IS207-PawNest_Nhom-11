@@ -113,7 +113,7 @@ const CAC_TRANG_THAI_SAN_PHAM = ['Hoạt Động', 'Ngừng Hoạt Động'];
 const CAC_LOAI_SAN_PHAM = ['Bán Hàng', 'Vật Tư', 'Cả Hai'];
 const COT_DANH_MUC_SAN_PHAM = 'd.Ma_DM_SP, d.Ten_DM_SP, d.Mo_Ta, d.Bien_Loi_Nhuan_Muc_Tieu,
     (SELECT COUNT(*) FROM San_Pham p WHERE p.Ma_DM_SP = d.Ma_DM_SP) AS So_San_Pham';
-const COT_DOC_SKU = 's.Ma_SKU, s.Ma_SP, s.Ten_Phan_Loai, s.Kich_Thuoc, s.Mau_Sac, s.Gia_Ban,
+const COT_DOC_SKU = 's.Ma_SKU, s.Don_Gia_Nhap_Mac_Dinh, s.Ma_SP, s.Ten_Phan_Loai, s.Kich_Thuoc, s.Mau_Sac, s.Gia_Ban,
     s.Duong_Dan_Anh, s.Trang_Thai';
 
 function danhSachDanhMucQuanTri(): array
@@ -150,7 +150,7 @@ function danhSachSanPhamQuanTri(array $filters, int $page, int $size): array
     $dieuKienLoc = $conditions === [] ? '' : 'WHERE ' . implode(' AND ', $conditions);
     $thuTuSapXep = SAP_XEP_SAN_PHAM_QUAN_TRI[$filters['sort']];
     $cauLenh = database()->prepare('WITH products AS (
-            SELECT ' . COT_SAN_PHAM_CONG_KHAI . ', p.Loai_SP, p.Trang_Thai,
+            SELECT ' . COT_SAN_PHAM_CONG_KHAI . ', p.Ma_NCC, (SELECT n.Ten_NCC FROM Nha_Cung_Cap n WHERE n.Ma_NCC=p.Ma_NCC) Ten_NCC, p.Loai_SP, p.Trang_Thai,
                 COUNT(s.Ma_SKU) AS So_SKU, MIN(s.Gia_Ban) AS Gia_Ban_Tu, MAX(s.Gia_Ban) AS Gia_Ban_Den
             FROM San_Pham p JOIN Danh_Muc_San_Pham d ON d.Ma_DM_SP = p.Ma_DM_SP
             LEFT JOIN Phien_Ban_SP s ON s.Ma_SP = p.Ma_SP ' . $dieuKienLoc . '
@@ -179,7 +179,7 @@ function danhSachSanPhamQuanTri(array $filters, int $page, int $size): array
 
 function timSanPhamTheoMa(PDO $pdo, string $id, bool $lock = false): ?array
 {
-    $cauLenh = $pdo->prepare('SELECT ' . COT_SAN_PHAM_CONG_KHAI . ', p.Loai_SP, p.Trang_Thai, p.Mo_Ta
+    $cauLenh = $pdo->prepare('SELECT ' . COT_SAN_PHAM_CONG_KHAI . ', p.Ma_NCC, (SELECT n.Ten_NCC FROM Nha_Cung_Cap n WHERE n.Ma_NCC=p.Ma_NCC) Ten_NCC, p.Loai_SP, p.Trang_Thai, p.Mo_Ta
         FROM San_Pham p JOIN Danh_Muc_San_Pham d ON d.Ma_DM_SP = p.Ma_DM_SP WHERE p.Ma_SP = ?'
         . ($lock ? ' FOR UPDATE OF p' : ''));
     $cauLenh->execute([$id]);

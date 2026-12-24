@@ -50,7 +50,7 @@ final class VanHanhKho
         if ($phanHe === 'hao-hut') return [];
         $bang = $phanHe === 'nhap-kho' ? 'CT_PNH' : 'CT_Kiem_Ke';
         $cot = self::CHUNG_TU[$phanHe][1];
-        return $this->doc("SELECT c.*, s.Ten_Phan_Loai, p.Ten_SP FROM $bang c
+        return $this->doc("SELECT c.*, s.Ten_Phan_Loai, p.Ten_SP, p.Don_Vi_Tinh FROM $bang c
             JOIN Phien_Ban_SP s ON s.Ma_SKU=c.Ma_SKU JOIN San_Pham p ON p.Ma_SP=s.Ma_SP
             WHERE c.$cot=? ORDER BY c.Ma_SKU", [$ma]);
     }

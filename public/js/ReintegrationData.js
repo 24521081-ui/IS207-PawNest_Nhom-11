@@ -1,7 +1,7 @@
 'use strict';
 // Presentation adapters over the team's existing, session-scoped read contracts.
 window.ReintegrationData=(()=>{
- const get=async url=>(await P.api('api/'+url)).data;
+ const get=async (url,options)=>(await P.api('api/'+url,options)).data;
  async function all(url){let rows=[];for(let page=1;page<=10000;page++){const result=await get(url+'&page='+page+'&page_size=100');if(!Array.isArray(result.items)||!result.pagination)throw Error('Danh sách không hợp lệ.');rows.push(...result.items);if(page>=result.pagination.total_pages)return rows;}throw Error('Danh sách quá lớn.');}
  const person=r=>({id:r.Ma_NV,name:r.Ho_Ten,branchId:r.Ma_CN,branchName:r.Ten_CN,roleId:r.Ma_VT,roleName:r.Ten_VT,status:r.Trang_Thai_Lam_Viec,phone:r.SDT,email:r.Email,joined:r.Ngay_Vao_Lam});
  async function workforce(action,p={}){
@@ -73,7 +73,7 @@ window.ReintegrationData=(()=>{
   const directory=await get('chi-nhanh.php?action=danh-sach');
   const branches=Array.isArray(directory)?directory.map(b=>({id:b.Ma_CN,name:b.Ten_CN,status:b.Trang_Thai})):[];
   const activeBranch=branches.some(b=>b.id===branch)?branch:'';
-  const reportUrl=(tu,den)=>{const q=new URLSearchParams({action:'tong-quan-he-thong',tu_ngay:tu,den_ngay:den});if(activeBranch)q.set('ma_cn',activeBranch);return 'bao-cao.php?'+q;};
+  const reportUrl=(tu,den)=>{const q=new URLSearchParams({action:'tong-quan-he-thong',che_do:'tong-hop',tu_ngay:tu,den_ngay:den});if(activeBranch)q.set('ma_cn',activeBranch);return 'bao-cao.php?'+q;};
   const serviceUrl=(tu,den)=>{const q=new URLSearchParams({action:'danh-sach',ngay:'dich-vu',tu_ngay:tu,den_ngay:den});if(activeBranch)q.set('ma_cn',activeBranch);return 'dich-vu-dat-lich.php?'+q;};
 
   const [curReport,prevReport,curBookings,prevBookings,roomsData,roomTypesData]=await Promise.all([
@@ -378,6 +378,10 @@ window.ReintegrationData=(()=>{
 
  async function giaoTra(){
   const root=document.getElementById('giao-tra');if(!root)return;
+  if(source.admin?.preview){
+   root.querySelector('[role="status"]').textContent='Đăng nhập bằng tài khoản vận hành để xem dữ liệu.';
+   return;
+  }
   const phanHe=root.dataset.phanHe||'tra-hang';
   const laChiTiet=root.dataset.chiTiet==='1';
   const tienTo=root.dataset.tienTo||'tong-quan-ly';
@@ -391,7 +395,8 @@ window.ReintegrationData=(()=>{
    root.innerHTML='<p role="status">Đang tải chi tiết…</p>';
    try{
     const action=phanHe==='tra-hang'?'van-hanh-chi-tiet-tra-hang':'giao-hang-chi-tiet';
-    const d=await get('don-hang.php?'+new URLSearchParams({action,id}));
+    const d=await get('don-hang.php?'+new URLSearchParams({action,id}), {signal:AbortSignal.timeout(15000)});
+    if(phanHe==='tra-hang' && (d?.Ma_TH!==id || !Array.isArray(d.items)))throw Error('Chi tiết trả hàng không hợp lệ.');
     if(phanHe==='tra-hang'){
      const canApprove=d.quyen?.duyet,canReject=d.quyen?.tu_choi,canRefund=d.quyen?.ghi_hoan;
      const pendingDemoRefund=(d.thanh_toan||[]).find(gd=>gd.Loai_GD==='Hoàn Tiền'&&gd.Trang_Thai==='Cần Hoàn Tiền');
@@ -443,8 +448,9 @@ window.ReintegrationData=(()=>{
     const action=phanHe==='tra-hang'?'van-hanh-danh-sach-tra-hang':'giao-hang-danh-sach';
     const query=new URLSearchParams({action,page:String(page)});
     if(q)query.set('q',q);if(status)query.set('status',status);
-    const data=await get('don-hang.php?'+query);
-    const items=Array.isArray(data.items)?data.items:[];
+    const data=await get('don-hang.php?'+query, {signal:AbortSignal.timeout(15000)});
+    if(!Array.isArray(data?.items))throw Error('Danh sách giao hàng hoặc trả hàng không hợp lệ.');
+    const items=data.items;
     root.innerHTML=`<div class="van-hanh"><p class="notice">Phạm vi: ${source.role==='VT06'?'Toàn hệ thống':esc('Chi nhánh '+(source.admin?.branchCode||''))}.</p>
      <section class="vh-card">
       <form class="vh-toolbar" data-gt-filter>
@@ -481,7 +487,6 @@ window.ReintegrationData=(()=>{
   else await renderList();
  }
 
- async function branchEmployees(){const root=document.getElementById('branch-employees');if(!root)return;try{const rows=await all('nhan-vien.php?action=danh-sach');window.BranchEmployees.mount(root,{directory:{status:'ready'},staff:rows.map(r=>({id:r.Ma_NV,name:r.Ho_Ten,role:r.Ma_VT,status:r.Trang_Thai_Lam_Viec,phone:r.SDT,email:r.Email,joined:r.Ngay_Vao_Lam}))});}catch(error){window.BranchEmployees.mount(root,{directory:{status:error.status===403?'forbidden':'error'}});}}
  async function branchInfo(){
   const root=document.getElementById('branch-info');if(!root)return;
   try{
@@ -830,8 +835,6 @@ window.ReintegrationData=(()=>{
  const catalog=()=>catalogPromise??=(all('san-pham.php?action=danh-sach').catch(error=>{catalogPromise=null;throw error;}));
 
  async function branchGoods(){const root=document.getElementById('branch-goods');if(!root)return;try{const [stock,sale]=await Promise.all([paged('kho.php?phan_he=ton-kho&action=danh-sach'),catalog()]);const branch=source.reception.branchCode;if(stock.some(r=>r.Ma_CN!==branch))throw Error('Dữ liệu khác chi nhánh.');window.BranchGoods.mount(root,{status:'ready',branch,inventory:{status:'ready',policy:'warehouse-status-v1',items:stock.map(r=>({branch,sku:r.Ma_SKU,name:r.Ten_SP,variant:r.Ten_Phan_Loai,actual:r.SL_Ton_Thuc_Te,reserved:r.SL_Giu_Cho,available:r.SL_Kha_Dung,minimum:r.Dinh_Muc_Ton_Toi_Thieu,unit:sale.find(p=>p.Ma_SP===r.Ma_SP)?.Don_Vi_Tinh,category:r.Ma_DM_SP}))},periods:{}});}catch(error){window.BranchGoods.mount(root,{status:error.status===403?'forbidden':'error'});}}
- async function branchServices(){const root=document.getElementById('branch-services');if(!root)return;try{const data=await get('dich-vu.php?action=theo-chi-nhanh');const branch=source.reception.branchCode;if(data.Ma_CN!==branch)throw Error('Dữ liệu khác chi nhánh.');window.BranchServices.mount(root,{status:'incomplete',branch,services:data.Danh_Sach_Dich_Vu.map(r=>({id:r.Ma_DV,name:r.Ten_DV,branch,group:'grooming',offering:r.Du_Dieu_Kien_Cung_Cap===true||r.Du_Dieu_Kien_Cung_Cap===1?'active':'paused'})),periods:{}});}catch(error){window.BranchServices.mount(root,{status:error.status===403?'forbidden':'error'});}}
- async function branchRooms(){const root=document.getElementById('branch-rooms');if(!root)return;try{const branch=source.reception.branchCode;const [catalog,physical,rows]=await Promise.all([get('phong.php?action=danh-sach'),get('dich-vu-dat-lich.php?action=phong'),paged('dich-vu-dat-lich.php?action=danh-sach')]);if([...catalog,...physical,...rows].some(r=>r.Ma_CN!==branch))throw Error('Dữ liệu khác chi nhánh.');const details=new Map(),failures=new Set(),ids=[...new Set(physical.flatMap(r=>(r.Lich||[]).map(v=>v.Ma_DL)))];for(const id of ids){try{const d=await get('dich-vu-dat-lich.php?action=chi-tiet&id='+encodeURIComponent(id));if(d.Dat_Lich.Ma_CN!==branch)throw Error('Dữ liệu khác chi nhánh.');details.set(id,d);}catch{failures.add(id);}}window.BranchRooms.mount(root,{snapshot:window.ReceptionLive.roomModel(branch,catalog,physical,rows,details,failures),loadState:'ready'});}catch(error){window.BranchRooms.mount(root,{loadState:error.status===403?'forbidden':'error'});}}
- document.addEventListener('DOMContentLoaded',()=>{if(source.admin?.preview)return;branchEmployees();branchInfo();branchReports();payment();branchGoods();branchServices();branchRooms();giaoTra();},{once:true});
+ document.addEventListener('DOMContentLoaded',()=>{void giaoTra();if(source.admin?.preview)return;void branchInfo();void branchReports();void branchGoods();},{once:true});
  return {get,all,paged,catalog,workforce,executive};
 })();

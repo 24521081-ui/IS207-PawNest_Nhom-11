@@ -35,7 +35,7 @@ window.ReceptionCalendar = (() => {
     }
 
     function mount(root, {snapshot = null, now = () => new Date(), bucketMinutes = 60, loadState = 'unconnected',
-        onAction = null, onSelectBooking = null, onClose = null, panelOnly = false,
+        onRange = null, onAction = null, onSelectBooking = null, onClose = null, panelOnly = false,
         onOptions = null, onReschedule = null, onBack = null} = {}) {
         mounted.get(root)?.destroy();
         const controller = new AbortController(), signal = controller.signal;
@@ -93,22 +93,25 @@ window.ReceptionCalendar = (() => {
         const allBookings = () => data?.bookings || [];
         const bookingById = id => allBookings().find(b=>b.id===id);
         const detailBooking = () => currentDetail ?? bookingById(selectedBooking);
+        let lastRange='';
         const range = () => view === 'day' ? [date,date] : [weekStart(date),addDays(weekStart(date),6)];
         const cancelled = b => b.status === 'cancelled';
         const received = b => b.received === true || !!b.receivedAt;
         const handed = b => b.handedOver === true || !!b.handedOverAt;
         function warning(b,type) {
-            if (cancelled(b) || !b.receiveAt || !b.handoverAt) return '';
+            if (cancelled(b) || handed(b) || !b.receiveAt || !b.handoverAt) return '';
             const stamp = now().getTime();
             if (type==='receive' && !received(b) && b.canCheckIn!==false && stamp>Date.parse(b.receiveAt)) {
+                const current=minutes(time(stamp));
+                if(day(stamp)!==day(b.receiveAt) || !(current>=open && current<endOfDay))return 'Quá giờ tiếp nhận';
                 const delay = Math.floor((stamp-Date.parse(b.receiveAt))/60000);
                 if (!delay) return 'Đến trễ dưới 1 phút';
                 return delay>=60 ? `Đến trễ ${Math.floor(delay/60)} giờ ${delay%60} phút` : `Đến trễ ${delay} phút`;
             }
             if (type==='handover' && received(b) && !handed(b)) {
+                if (stamp>Date.parse(b.handoverAt)) return 'Quá giờ bàn giao';
                 if (b.roomDue && stamp>Date.parse(b.roomDue)) return 'Quá giờ trả phòng';
                 if (b.groomingDue && stamp>Date.parse(b.groomingDue)) return 'Grooming quá giờ dự kiến';
-                if (stamp>Date.parse(b.handoverAt) && b.readyForHandover) return 'Chưa bàn giao sau giờ dự kiến';
             }
             return '';
         }
@@ -117,6 +120,7 @@ window.ReceptionCalendar = (() => {
             if (type === 'receive') return received(b) ? 'Đã tiếp nhận' : b.status === 'Chờ Duyệt' ? 'Chờ xác nhận' : 'Chờ tiếp nhận';
             if (handed(b)) return 'Đã bàn giao';
             if (!received(b)) return 'Chưa tiếp nhận';
+            if (['Chờ lập hóa đơn','Chờ thanh toán','Chờ bàn giao'].includes(b.stage)) return b.stage;
             if (b.active || (b.active === undefined && b.pets?.some(p=>!p.completed))) return 'Đang phục vụ';
             return b.pets?.some(p=>!p.completed) ? 'Chờ phục vụ' : 'Chờ bàn giao';
         }
@@ -231,7 +235,12 @@ window.ReceptionCalendar = (() => {
                 return;
             }
             hideTooltip(); const scroll=saveScroll();
-            const [from,to]=range(), list=events(), grouped=groups();
+            const [from,to]=range();
+            if(onRange && lastRange!==from+to) {
+                lastRange=from+to;
+                queueMicrotask(()=>{if(!signal.aborted && lastRange===from+to)onRange(from,to);});
+            }
+            const list=events(), grouped=groups();
             const entering = !root.querySelector('.calendar-panel');
             const filterCount=[kind!=='all',attention,eventType!=='all',slotFilter!==null,pendingOnly||upcomingOnly||servingOnly].filter(Boolean).length;
             root.className=`calendar-workspace ${selectedGroup || selectedBooking ? 'has-panel' : ''}`;
@@ -342,6 +351,18 @@ window.ReceptionCalendar = (() => {
                     footer='<button type="button" data-edit class="calendar-primary">Điều chỉnh giờ Grooming</button>';
                 }
                 if(onAction && !cancelled(booking)){
+                    if ((booking.canCheckIn || booking.canConfirm) && !received(booking)) {
+                        footer += '<button type="button" class="calendar-primary" data-cancel-booking>Hủy lịch hẹn</button>';
+                        content += `<section hidden data-cancel-fields>
+                            <label>Bên yêu cầu hủy <select required data-origin>
+                                <option value="">Chọn bên hủy</option>
+                                <option value="khach-hang">Khách hàng · mất cọc</option>
+                                <option value="chi-nhanh">Chi nhánh · hoàn cọc</option>
+                            </select></label>
+                            <label>Lý do hủy <textarea maxlength="1000" data-reason placeholder="Bắt buộc khi chi nhánh hủy"></textarea></label>
+                            ${liveButton('huy-lich','Xác nhận hủy lịch')}
+                        </section>`;
+                    }
                     if (booking.canConfirm) footer += liveButton('xac-nhan-lich','Xác nhận lịch');
                     if (booking.canCheckIn && !adjustment) {
                         const blocked = checkInBlocked(booking);
@@ -369,8 +390,9 @@ window.ReceptionCalendar = (() => {
                 const result=await onOptions(id,dayValue);
                 if (version!==quoteVersion || !editing || selectedBooking!==id) return;
                 quote=result;quoteLimit=result.Den_Ngay;
+                if(tryTomorrow)draftSlot=availableOptions()[0]?.id??null;
                 if (tryTomorrow && !availableOptions().length && dayValue<quoteLimit) {
-                    return await loadOptions(addDays(dayValue,1));
+                    return await loadOptions(addDays(dayValue,1),true);
                 }
             } catch (error) {
                 if (version===quoteVersion) quoteError=error.message;
@@ -501,14 +523,31 @@ window.ReceptionCalendar = (() => {
             }
             if (button.hasAttribute('data-retry-detail')) {void requestBooking(selectedBooking);return;}
             if(button.hasAttribute('data-source-retry')){root.dispatchEvent(new CustomEvent('reception-retry',{bubbles:true}));return;}
+            if (button.hasAttribute('data-cancel-booking')) {
+                const fields=root.querySelector('[data-cancel-fields]');
+                fields.hidden=!fields.hidden;
+                if (!fields.hidden) { fields.querySelector('select').focus(); fields.scrollIntoView({block:'nearest'}); }
+                return;
+            }
             const action=button.dataset.liveAction;
             if(action&&onAction&&!busyAction&&sourceState==='ready'){
                 const id=selectedBooking, booking=detailBooking();
                 if (!booking || (action==='check-in' && (received(booking)||needsGroomingReschedule(booking)||checkInBlocked(booking)))
                     || (action==='ban-giao' && !booking.readyForHandover)) return;
+                const fields={};
+                if (action==='huy-lich') {
+                    const origin=root.querySelector('[data-origin]'), reason=root.querySelector('[data-reason]');
+                    if (!origin.reportValidity()) return;
+                    reason.required=origin.value==='chi-nhanh';
+                    reason.value=reason.value.trim();
+                    if (!reason.reportValidity()) return;
+                    fields.ben_huy=origin.value;
+                    fields.ly_do=reason.value;
+                }
                 busyAction=true;panelNotice='';render({focus:'#calendar-panel-title'});
-                Promise.resolve().then(()=>onAction(action,id)).then(message=>{
+                Promise.resolve().then(()=>onAction(action,id,fields)).then(message=>{
                     if (selectedBooking===id) {
+                        if(action==='huy-lich'){close();notify(message);return;}
                         panelNotice=message;
                         return requestBooking(id);
                     }
@@ -597,7 +636,7 @@ window.ReceptionCalendar = (() => {
             else if(searchOpen) {searchOpen=false;render({focus:'[data-search-toggle]'});}
         },{signal});
         render();
-        const timer=panelOnly?null:setInterval(()=>{if(!editing&&!root.contains(document.activeElement))render();},60000);
+        const timer=panelOnly?null:setInterval(()=>{if(!editing&&!selectedBooking&&!root.contains(document.activeElement))render();},60000);
         const api={
             openBooking,
             close,
@@ -607,7 +646,7 @@ window.ReceptionCalendar = (() => {
                 if(selectedBooking&&!currentDetail&&!detailPending&&!bookingById(selectedBooking)) resetPanel();
                 if (editing) return;
                 const active = document.activeElement;
-                if (active?.matches('.calendar-toolbar input') && root.contains(active)) return;
+                if (active?.matches('.calendar-toolbar input') && root.contains(active) && !onRange) return;
                 render({focus:active?.id==='calendar-panel-title'?'#calendar-panel-title':null});
             },
             destroy(){clearInterval(timer);resetDetail();hideTooltip();controller.abort();root.replaceChildren();mounted.delete(root);}

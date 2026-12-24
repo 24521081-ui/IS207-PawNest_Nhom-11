@@ -10,6 +10,6 @@
 <div id="wc-scroll" class="wr-scroll"><table class="wc-form-table"><thead><tr><th>Sản phẩm</th><th>Tồn sổ sách</th><th>Kiểm đếm</th><th>Chênh lệch</th><th>Lý do chênh lệch</th></tr></thead><tbody id="wc-form-rows"></tbody></table></div>
 <p id="wc-form-error" role="alert"></p>
 <footer class="wr-form-footer"><span><span id="wc-progress"></span><br><span id="wc-summary"></span></span><div><button id="wc-cancel" type="button">Hủy</button><button id="wc-save" type="button" disabled>Lưu kết quả</button><button id="wc-review" type="button" class="wr-primary" disabled aria-describedby="wc-submit-state">Gửi duyệt</button></div></footer>
-<p id="wc-submit-state" class="wr-disclosure">Có thể lưu kết quả ở trạng thái Nháp. Hệ thống chưa hỗ trợ gửi duyệt.</p>
+<p id="wc-submit-state" class="wr-disclosure" role="status"></p>
 </section>
 <dialog id="wc-dialog" aria-labelledby="wc-dialog-title"><header><h2 id="wc-dialog-title"></h2></header><div id="wc-dialog-body"></div><footer><button id="wc-keep">Tiếp tục kiểm kê</button><button id="wc-confirm">Xác nhận hủy</button></footer></dialog>

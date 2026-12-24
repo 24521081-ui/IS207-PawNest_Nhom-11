@@ -42,10 +42,16 @@ function luuPhanCongDichVu(PDO $pdo,array $actor,array $header,array $jobs):void
             $slots[$ct]=[$nv,$row['Bat_Dau_Du_Kien'],$row['Ket_Thuc_Du_Kien']];
             $lichChamSoc['spa:'.$ct]=$slots[$ct];
         }elseif(hoTroNhiemVuLuuTru($pdo)){
-            $tasks=truyVanDichVu($pdo,"SELECT * FROM Nhiem_Vu_Luu_Tru WHERE Ma_CT_DP=? AND Trang_Thai<>'Đã Hủy' FOR UPDATE",[$ct])->fetchAll(PDO::FETCH_ASSOC);
+            $tasks=truyVanDichVu($pdo,"SELECT * FROM Nhat_Ky_Luu_Tru WHERE Ma_CT_DP=? AND Loai_Ban_Ghi='Nhiệm Vụ' AND Trang_Thai IN ('Chưa Thực Hiện','Đang Thực Hiện') FOR UPDATE",[$ct])->fetchAll(PDO::FETCH_ASSOC);
+            $shift = truyVanDichVu($pdo,'SELECT Ngay,Bat_Dau,Ket_Thuc FROM Ca_Lam WHERE Ma_NV=? AND Ngay=CURDATE() AND Ma_CN=? FOR UPDATE',
+                [$nv,$header['Ma_CN']])->fetch();
+            if ($row['Trang_Thai']==='Đang Lưu Trú') {
+                yeuCauTrangThaiDichVu((bool)$shift,'Chưa có ca nhận phòng hôm nay.');
+            }
             foreach($tasks as $task){
-                yeuCauTrangThaiDichVu($oldSame=($current===$nv)||$task['Trang_Thai']!=='Đang Thực Hiện','Không chuyển phòng có nhiệm vụ đang thực hiện.');
-                $lichChamSoc['luu-tru:'.$task['Ma_NVLT']]=[$nv,$task['Bat_Dau_Du_Kien'],$task['Ket_Thuc_Du_Kien']];
+                yeuCauTrangThaiDichVu($current===$nv || $task['Trang_Thai']!=='Đang Thực Hiện','Không chuyển phòng có nhiệm vụ đang thực hiện.');
+                if (!$shift || $task['Bat_Dau_Du_Kien'] >= $shift['Ngay'].' '.$shift['Ket_Thuc']) continue;
+                $lichChamSoc['luu-tru:'. $task['Ma_NVLT']]=[$nv,$task['Bat_Dau_Du_Kien'],$task['Ket_Thuc_Du_Kien']];
             }
         }
     }
@@ -112,6 +118,49 @@ function luuPhanCongDichVu(PDO $pdo,array $actor,array $header,array $jobs):void
     }
 }
 
+/** Gọi sau khi đã khóa lịch, kiểm tra lại nhân viên và chi nhánh trong giaoDichBooking. */
+function huyLichTruocTiepNhan(PDO $pdo,array $h,string $staff,array $body):void
+{
+    $id=$h['Ma_DL'];
+    $branch=$body['ben_huy']==='chi-nhanh';
+    $reason=($branch?'Chi nhánh':'Khách hàng').' • '.$staff.' • '.trim($body['ly_do']??'');
+    yeuCauTrangThaiDichVu(in_array($h['Trang_Thai'],['Chờ Duyệt','Đã Xác Nhận'],true)
+        && !$h['Thoi_Diem_Tiep_Nhan'] && !$h['Thoi_Diem_Ban_Giao']
+        && !truyVanDichVu($pdo,'SELECT 1 FROM Hoa_Don WHERE Ma_DL=? FOR UPDATE',[$id])->fetchColumn(),
+        'Chỉ được hủy lịch chưa tiếp nhận, chưa lập hóa đơn.');
+    foreach (['CT_Dat_DV','CT_Dat_Phong'] as $table) {
+        $states=truyVanDichVu($pdo,"SELECT Trang_Thai FROM $table WHERE Ma_DL=? FOR UPDATE",[$id])->fetchAll(PDO::FETCH_COLUMN);
+        yeuCauTrangThaiDichVu(!array_diff($states,['Đã Giữ Chỗ','Đã Hủy']),'Dịch vụ đã bắt đầu.');
+    }
+    $payments=truyVanDichVu($pdo,'SELECT * FROM Thanh_Toan WHERE Ma_DL=? FOR UPDATE',[$id])->fetchAll();
+    $deposits=[];
+    foreach ($payments as $payment) {
+        if (in_array($payment['Trang_Thai'],['Thất Bại','Hết Hạn'],true)) continue;
+        yeuCauTrangThaiDichVu($payment['Loai_GD']==='Đặt Cọc' && $payment['Trang_Thai']==='Thành Công',
+            'Cần đối soát giao dịch trước khi hủy.');
+        $deposits[]=$payment;
+    }
+    yeuCauTrangThaiDichVu($h['Trang_Thai']==='Đã Xác Nhận' || ($deposits &&
+        layDatCocDatLich($id,$h['Ma_KH'],$pdo,true)['Trang_Thai_Giu']==='DA_DAT_COC'),'Lịch chưa đủ cọc.');
+    if ($branch && $deposits) {
+        yeuCauCongThanhToanDichVuThu();
+        foreach ($deposits as $deposit) {
+            yeuCauTrangThaiDichVu($deposit['Cong_Thanh_Toan']==='PAWNEST_DEMO','Giao dịch cần đối soát ngoài cổng thử nghiệm.');
+            truyVanDichVu($pdo,"INSERT INTO Thanh_Toan
+                (Ma_TT,Ma_DL,Loai_GD,Phuong_Thuc_TT,So_Tien,Cong_Thanh_Toan,Ma_TT_Goc,Ma_NV_Duyet,Trang_Thai,Thoi_Diem_TT,Request_Key,Ghi_Chu)
+                VALUES(?,?,'Hoàn Tiền',?,?,'PAWNEST_DEMO',?,?,'Đã Hoàn Tiền',NOW(),?,?)",
+                [capMaDinhDanh($pdo,'TT'),$id,$deposit['Phuong_Thuc_TT'],$deposit['So_Tien'],$deposit['Ma_TT'],$staff,
+                 'huy-lich:'.$deposit['Ma_TT'],$reason]);
+        }
+    }
+    truyVanDichVu($pdo,"UPDATE PC_DV p JOIN CT_Dat_DV s USING(Ma_CT_DV)
+        SET p.Trang_Thai='Đã Hủy' WHERE s.Ma_DL=? AND p.Trang_Thai='Đã Phân Công'",[$id]);
+    foreach (['CT_Dat_DV','CT_Dat_Phong'] as $table) {
+        truyVanDichVu($pdo,"UPDATE $table SET Trang_Thai='Đã Hủy' WHERE Ma_DL=? AND Trang_Thai='Đã Giữ Chỗ'",[$id]);
+    }
+    truyVanDichVu($pdo,"UPDATE Dat_Lich SET Trang_Thai='Đã Hủy',Ly_Do_Huy=? WHERE Ma_DL=?",[$reason,$id]);
+}
+
 function ghiVongDoiDichVu(PDO $pdo,array $actor,string $action,array $body):array
 {
     $id=$body['ma_dl'];$params=[$id];$scope=phamViVongDoiDichVu($actor,$params);
@@ -130,6 +179,9 @@ function ghiVongDoiDichVu(PDO $pdo,array $actor,string $action,array $body):arra
         if($care)nhanVienChamSocHopLe($pdo,$actor['Ma_NV'],$h['Ma_CN']);
         if(in_array($action,['bat-dau-nhiem-vu-luu-tru','xac-nhan-nhiem-vu-luu-tru'],true)){
             thucHienNhiemVuLuuTru($pdo,$actor,$h,$action,$body['ma_nvlt'],$now,$body['ghi_chu'] ?? '');
+        }elseif($action==='huy-lich'){
+            if ($role!=='VT02') throw new LoiXacThuc('Không có quyền hủy lịch.',403);
+            huyLichTruocTiepNhan($pdo,$h,$actor['Ma_NV'],$body);
         }elseif($action==='xac-nhan-lich'){
             if($h['Trang_Thai']==='Đã Xác Nhận')return chiTietVongDoiDichVu($pdo,$actor,$id);
             $receipt=layDatCocDatLich($id,$h['Ma_KH'],$pdo,true);
@@ -167,11 +219,10 @@ function ghiVongDoiDichVu(PDO $pdo,array $actor,string $action,array $body):arra
                 yeuCauTrangThaiDichVu($first&&substr($first,0,10)===substr($now,0,10),'Chỉ tiếp nhận Grooming trong ngày đã hẹn.');
             }
             truyVanDichVu($pdo,"UPDATE Dat_Lich SET Trang_Thai='Đang Thực Hiện' WHERE Ma_DL=?",[$id]);
-            if (coNguonTiepNhanDatLich($pdo)) {
-                truyVanDichVu($pdo,'INSERT INTO Tiep_Nhan_Dat_Lich(Ma_DL,Ma_NV,Gio_Hen,Thoi_Diem) VALUES(?,?,?,?)',
-                    [$id,$actor['Ma_NV'],$arrival,$now]);
-            }
+            truyVanDichVu($pdo,'UPDATE Dat_Lich SET Ma_NV_Tiep_Nhan=?,Gio_Hen_Tiep_Nhan=?,Thoi_Diem_Tiep_Nhan=? WHERE Ma_DL=?',
+                [$actor['Ma_NV'],$arrival,$now,$id]);
             truyVanDichVu($pdo,"UPDATE CT_Dat_Phong SET Trang_Thai='Đang Lưu Trú',Nhan_Phong_Thuc_Te=NOW() WHERE Ma_DL=? AND Trang_Thai='Đã Giữ Chỗ'",[$id]);
+            taoNhiemVuKhiNhanPhong($pdo,$id,$now);
         }elseif(in_array($action,['phan-cong-grooming','phan-cong-luu-tru','phan-cong'],true)){
             yeuCauTrangThaiDichVu(in_array($h['Trang_Thai'],['Đã Xác Nhận','Đang Thực Hiện'],true),'Lịch không cho phép phân công.');
             $jobs=$body['phan_cong']??[($body+['loai'=>$action==='phan-cong-grooming'?'spa':'luu-tru'])];
@@ -212,11 +263,12 @@ function ghiVongDoiDichVu(PDO $pdo,array $actor,string $action,array $body):arra
             if($action==='ghi-nhat-ky'){
                 yeuCauTrangThaiDichVu($r['Trang_Thai']==='Đang Lưu Trú','Phòng không đang lưu trú.');
                 if(!truyVanDichVu($pdo,'SELECT 1 FROM CT_TC_Dat_Phong WHERE Ma_CT_DP=? AND Ma_TC=?',[$body['ma_ct'],$body['ma_tc']])->fetchColumn())throw new LoiXacThuc('Thú cưng không thuộc phòng.',404);
-                truyVanDichVu($pdo,'INSERT INTO Nhat_Ky_Luu_Tru(Ma_CT_DP,Ma_TC,Ma_NV,Noi_Dung,Loai_Hoat_Dong) VALUES(?,?,?,?,?)',[$body['ma_ct'],$body['ma_tc'],$actor['Ma_NV'],$body['noi_dung'],$body['loai_hoat_dong']]);
+                truyVanDichVu($pdo,"INSERT INTO Nhat_Ky_Luu_Tru(Ma_CT_DP,Ma_TC,Ma_NV,Noi_Dung,Loai_Hoat_Dong,Loai_Ban_Ghi,Thoi_Diem) VALUES(?,?,?,?,?,'Phát Sinh',NOW())",[$body['ma_ct'],$body['ma_tc'],$actor['Ma_NV'],$body['noi_dung'],$body['loai_hoat_dong']]);
             }elseif($r['Trang_Thai']!=='Hoàn Thành'){
                 yeuCauTrangThaiDichVu($r['Trang_Thai']==='Đang Lưu Trú','Phòng không đang lưu trú.');
                 yeuCauTrangThaiDichVu($now>=$r['Tra_Phong_Du_Kien'],'Chưa đến giờ trả phòng. Cần điều chỉnh lịch nếu trả sớm.');
                 yeuCauTrangThaiDichVu(!truyVanDichVu($pdo,"SELECT 1 FROM CT_TC_Dat_Phong x JOIN CT_Dat_DV s USING(Ma_TC) WHERE x.Ma_CT_DP=? AND s.Ma_DL=? AND s.Trang_Thai NOT IN ('Hoàn Thành','Đã Hủy')",[$body['ma_ct'],$id])->fetchColumn(),'Thú cưng trong phòng còn lịch Grooming chưa hoàn tất.');
+                kiemTraNhiemVuTraPhong($pdo,$body['ma_ct'],$now);
                 truyVanDichVu($pdo,"UPDATE CT_Dat_Phong SET Trang_Thai='Hoàn Thành',Tra_Phong_Thuc_Te=NOW() WHERE Ma_CT_DP=?",[$body['ma_ct']]);
                 ghiYeuCauVeSinhPhong($pdo,$body['ma_ct']);
             }
@@ -253,12 +305,12 @@ function ghiVongDoiDichVu(PDO $pdo,array $actor,string $action,array $body):arra
                 'Cần hoàn tất dịch vụ, phát hành hóa đơn và thanh toán trước khi bàn giao.');
             truyVanDichVu($pdo,"UPDATE CT_Dat_Phong SET Tra_Phong_Thuc_Te=NOW() WHERE Ma_DL=? AND Trang_Thai='Hoàn Thành' AND Tra_Phong_Thuc_Te IS NULL",[$id]);
             foreach (truyVanDichVu($pdo,"SELECT Ma_CT_DP FROM CT_Dat_Phong WHERE Ma_DL=? AND Trang_Thai='Hoàn Thành'",[$id])->fetchAll(PDO::FETCH_COLUMN) as $roomDetail) {
+                kiemTraNhiemVuTraPhong($pdo,$roomDetail,$now);
                 ghiYeuCauVeSinhPhong($pdo,$roomDetail);
             }
             truyVanDichVu($pdo,"UPDATE Phong p JOIN CT_Dat_Phong r ON r.Ma_Phong=p.Ma_Phong SET p.Trang_Thai='Đang Vệ Sinh' WHERE r.Ma_DL=? AND r.Trang_Thai='Hoàn Thành' AND p.Trang_Thai='Sẵn Sàng'",[$id]);
-            if (coNguonBanGiaoDatLich($pdo)) {
-                truyVanDichVu($pdo,'INSERT INTO Ban_Giao_Dat_Lich(Ma_DL,Ma_NV,Thoi_Diem) VALUES(?,?,?)',[$id,$actor['Ma_NV'],$now]);
-            }
+            yeuCauTrangThaiDichVu(!array_filter($data['Phu_Thu'],static fn($p)=>$p['Trang_Thai']==='Chờ Xác Nhận'),'Còn phụ thu chưa xử lý.');
+            truyVanDichVu($pdo,'UPDATE Dat_Lich SET Ma_NV_Ban_Giao=?,Thoi_Diem_Ban_Giao=? WHERE Ma_DL=?',[$actor['Ma_NV'],$now,$id]);
             truyVanDichVu($pdo,"UPDATE Dat_Lich SET Trang_Thai='Hoàn Thành' WHERE Ma_DL=?",[$id]);
         }else throw new LoiXacThuc('Không tìm thấy chức năng.',404);
         return chiTietVongDoiDichVu($pdo,$actor,$id);

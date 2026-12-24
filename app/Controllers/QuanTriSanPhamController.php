@@ -33,10 +33,10 @@ function kiemTraDuLieuQuanTriSanPham(string $entity, array $body, bool $create):
     $rules = match ($entity) {
         'category' => ['name' => ['Ten_DM_SP', 100], 'description' => ['Mo_Ta', 65535],
             'target_margin' => ['Bien_Loi_Nhuan_Muc_Tieu', 0]],
-        'product' => ['name' => ['Ten_SP', 150], 'category_id' => ['Ma_DM_SP', 20], 'type' => ['Loai_SP', 30],
+        'product' => ['name' => ['Ten_SP', 150], 'category_id' => ['Ma_DM_SP', 20], 'ma_ncc' => ['Ma_NCC',20], 'type' => ['Loai_SP', 30],
             'unit' => ['Don_Vi_Tinh', 30], 'description' => ['Mo_Ta', 65535]],
         'sku' => ['name' => ['Ten_Phan_Loai', 100], 'size' => ['Kich_Thuoc', 50], 'color' => ['Mau_Sac', 50],
-            'price' => ['Gia_Ban', 0], ...($create ? ['product_id' => ['Ma_SP', 20]] : [])],
+            'price' => ['Gia_Ban', 0], 'don_gia_nhap_mac_dinh' => ['Don_Gia_Nhap_Mac_Dinh',0], ...($create ? ['product_id' => ['Ma_SP', 20]] : [])],
     };
     $required = match ($entity) {
         'category' => ['name'],
@@ -58,7 +58,7 @@ function kiemTraDuLieuQuanTriSanPham(string $entity, array $body, bool $create):
         }
         $giaTri = trim($raw);
         $hopLe = match ($khoa) {
-            'price' => preg_match('/\A[0-9]{1,13}(?:\.[0-9]{1,2})?\z/', $giaTri) === 1,
+            'price','don_gia_nhap_mac_dinh' => preg_match('/\A[0-9]{1,13}(?:\.[0-9]{1,2})?\z/', $giaTri) === 1,
             'target_margin' => preg_match('/\A[0-9]{1,2}(?:\.[0-9]{1,2})?\z/', $giaTri) === 1,
             'type' => in_array($giaTri, CAC_LOAI_SAN_PHAM, true),
             'category_id', 'product_id' => docMaDanhMucHoacSanPham($giaTri, $khoa) === $giaTri,
@@ -172,6 +172,16 @@ function luuDuLieuQuanTriSanPham(array $actor, string $action, ?string $id, arra
                 $skus = $create ? [] : danhSachSkuCuaSanPham($pdo, $id, true);
             }
             if ($edit) {
+                if ($entity === 'product' && ($create || array_key_exists('Ma_NCC',$cacTruong))) {
+                    if (!$create && $record['Ma_NCC']!==$cacTruong['Ma_NCC']) {
+                        $used = $pdo->prepare('SELECT 1 FROM CT_PNH c JOIN Phien_Ban_SP s USING(Ma_SKU) WHERE s.Ma_SP=? LIMIT 1 FOR SHARE');
+                        $used->execute([$id]);
+                        if ($used->fetchColumn()) throw new LoiXacThuc('Sản phẩm đã có phiếu nhập, không thể đổi nhãn hàng.',409);
+                    }
+                    $lookup = $pdo->prepare('SELECT Ma_NCC FROM Nha_Cung_Cap WHERE Ma_NCC=? AND Dang_Hoat_Dong=1 FOR SHARE');
+                    $lookup->execute([$cacTruong['Ma_NCC'] ?? null]);
+                    if (!$lookup->fetchColumn()) throw new LoiXacThuc('Chọn nhà cung cấp đang hoạt động.',400);
+                }
                 if (isset($cacTruong['Ma_DM_SP']) && timDanhMucTheoMa($cacTruong['Ma_DM_SP'], true) === null) {
                     throw new LoiXacThuc('Danh mục không tồn tại.', 400);
                 }
@@ -234,12 +244,15 @@ function xuLyYeuCauQuanTriSanPham(string $action, array $query, array $body = []
         throw new LoiXacThuc('Tài khoản chưa có hồ sơ nhân viên phù hợp.', 403);
     }
     $duocPhep = match ($action) {
-        'danh-muc', 'them-danh-muc', 'them-san-pham', 'them-sku' => ['action'],
+        'nha-cung-cap', 'danh-muc', 'them-danh-muc', 'them-san-pham', 'them-sku' => ['action'],
         'danh-sach' => ['action', 'category_id', 'q', 'type', 'status', 'sort', 'page', 'page_size'],
         default => ['action', 'id'],
     };
     if (array_diff(array_keys($query), $duocPhep)) {
         throw new LoiXacThuc('Yêu cầu chứa tham số ngoài hợp đồng quản trị sản phẩm.', 400);
+    }
+    if ($action === 'nha-cung-cap') {
+        return database()->query('SELECT Ma_NCC,Ten_NCC,Lien_He FROM Nha_Cung_Cap WHERE Dang_Hoat_Dong=1 ORDER BY Ten_NCC')->fetchAll();
     }
     if ($action === 'danh-muc') {
         return danhSachDanhMucQuanTri();

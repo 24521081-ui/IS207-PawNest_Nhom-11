@@ -22,6 +22,60 @@ async function hienNutPhieuBanHang(vung, maDH, lop = 'btn outline') {
 }
 // Dữ liệu mẫu được PHP xuất một lần. Chỉ lưu thông tin demo, tuyệt đối không lưu mật khẩu.
 const source = JSON.parse(document.getElementById('pawnest-data').textContent);
+// Thẻ vận hành là các tài liệu riêng. Chỉ giữ dữ liệu lịch trong tab và phiên đăng nhập này.
+const viewCache = (() => {
+    const prefix='pawnest.view:';
+    const scope=JSON.stringify([source.cacheScope,source.accountId,source.role,source.reception?.branchCode]);
+    const memory=new Map();
+    const stored=()=>Object.keys(sessionStorage).filter(k=>k.startsWith(prefix));
+    function clear(group='') {
+        memory.forEach((_,key)=>{if(key.startsWith(prefix+group))memory.delete(key);});
+        try {
+            for(const key of stored()) if(key.startsWith(prefix+group))sessionStorage.removeItem(key);
+        } catch {}
+    }
+    try {
+        if(!source.cacheScope || performance.getEntriesByType('navigation')[0]?.type==='reload'
+            || sessionStorage.getItem('pawnest.scope')!==scope) clear();
+        sessionStorage.setItem('pawnest.scope',scope);
+    } catch {}
+    function read(group,path,fetcher,keep=false) {
+        const key=prefix+group+':'+scope+':'+path;
+        if(memory.has(key))return memory.get(key);
+        const persist=keep && source.role==='VT02' && !!source.cacheScope;
+        const task=Promise.resolve().then(async()=>{
+            if(persist)try{
+                const data=sessionStorage.getItem(key);
+                if(data)return JSON.parse(data);
+            }catch{}
+            const data=await fetcher();
+            if(memory.get(key)===task && persist)try{
+                const keys=stored();
+                if(keys.length>=24)sessionStorage.removeItem(keys[0]);
+                sessionStorage.setItem(key,JSON.stringify(data));
+            }catch{}
+            return data;
+        }).catch(error=>{
+            if(memory.get(key)===task)memory.delete(key);
+            try{sessionStorage.removeItem(key);}catch{}
+            throw error;
+        });
+        memory.set(key,task);
+        return task;
+    }
+    function changed(path,method,status) {
+        const url=new URL(path,location.href);
+        const action=url.searchParams.get('action')||'';
+        if(status===401 || ['dang-xuat','dang-nhap'].includes(action))return clear();
+        if(method==='GET'||method==='HEAD')return;
+        if(url.pathname.endsWith('/dich-vu-dat-lich.php') ||
+            (url.searchParams.get('phan_he')==='thanh-toan-le-tan' && action==='hoan-tat')) {
+            clear('calendar');clear('assignment');clear('overview');clear('report');
+        }
+        if(action.includes('da-doc'))clear('overview');
+    }
+    return {read,clear,changed};
+})();
 const { products, groups, branches, addresses, services, rooms, paths } = source;
 const $ = selector => document.querySelector(selector);
 const money = n => new Intl.NumberFormat('vi-VN').format(n) + ' ₫';
@@ -143,7 +197,7 @@ function save() {
 }
 const P = {
     page: source.page,
-    async api(path, { method = 'GET', body } = {}) {
+    async api(path, { method = 'GET', body, signal } = {}) {
         const headers = { Accept: 'application/json' };
         if (method !== 'GET' && method !== 'HEAD')
             headers['X-CSRF-Token'] = source.csrfToken;
@@ -151,7 +205,7 @@ const P = {
         if (body !== undefined && !formData)
             headers['Content-Type'] = 'application/json';
         const response = await fetch(path, {
-            method, headers, mode: 'same-origin', credentials: 'same-origin',
+            method, headers, signal, mode: 'same-origin', credentials: 'same-origin',
             body: formData || body === undefined ? body : JSON.stringify(body)
         });
         let result;
@@ -162,6 +216,8 @@ const P = {
         }
         if (typeof result?.csrf_token === 'string')
             source.csrfToken = result.csrf_token;
+        if ((response.ok && result?.success===true) || [401,409].includes(response.status))
+            viewCache.changed(path,method,response.status);
         if (!response.ok || result?.success !== true) {
             const error = new Error(result?.message || 'Yêu cầu API thất bại.');
             error.status = response.status;
@@ -266,7 +322,7 @@ const P = {
         if(row.Trang_Thai==='Hoàn Thành')return 'Đã bàn giao';
         if(row.Trang_Thai==='Đã Xác Nhận'&&(row.Da_Phan_Cong||row.So_Phan_Cong&&!row.Can_Phan_Cong))return 'Đã phân công';
         if(row.Trang_Thai!=='Đang Thực Hiện')return row.Trang_Thai;
-        if(row.Hoa_Don)return Number(row.Chi_Phi?.Con_Lai)>0?'Chờ thanh toán':'Chờ bàn giao';
+        if(Number(row.Da_Xong) && row.Hoa_Don?.Trang_Thai==='Đã Phát Hành')return Number(row.Chi_Phi?.Con_Lai)===0?'Chờ bàn giao':'Chờ thanh toán';
         if(Number(row.Dang_Luu_Tru))return Number(row.Dang_Grooming)?'Lưu trú và Grooming':'Đang lưu trú';
         if(Number(row.Dang_Grooming))return 'Đang Grooming';
         return Number(row.Da_Xong)?'Chờ lập hóa đơn':'Đã tiếp nhận';

@@ -1,6 +1,5 @@
 -- PawNest - 06. EVENTS
 -- Chạy sau khi tạo bảng. Event có thể xóa dòng giỏ hết hạn và cập nhật chiến dịch.
-USE paw_nest;
 SET NAMES utf8mb4;
 
 -- DROP EVENT
@@ -11,7 +10,6 @@ DROP EVENT IF EXISTS evt_ket_thuc_chien_dich_qg;
 -- 01. evt_don_dep_gio_hang
 -- 02. evt_ket_thuc_chien_dich_qg
 
-USE paw_nest;
 
 -- =========================================================
 -- 01. evt_don_dep_gio_hang

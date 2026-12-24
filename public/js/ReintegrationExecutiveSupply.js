@@ -326,7 +326,7 @@
                             <strong>${S.esc(item.Ten_SP)}</strong>
                             <small>${S.esc(item.Ma_SKU)}${item.Ten_Phan_Loai ? ' · ' + S.esc(item.Ten_Phan_Loai) : ''}</small>
                         </div>
-                        <span class="vt06-replenish-qty">${S.num(Number(item.SL_Kha_Dung), 0)} / ${S.num(Number(item.Dinh_Muc_Ton_Toi_Thieu), 0)}</span>
+                        <span class="vt06-replenish-qty">${WarehouseStatus.formatQuantity(item.SL_Kha_Dung)} / ${WarehouseStatus.formatQuantity(item.Dinh_Muc_Ton_Toi_Thieu)}</span>
                     </div>
                 `).join('') + (lowList.length > 20 ? `<p class="vt06-sku-meta">Và ${lowList.length - 20} mặt hàng khác…</p>` : '')
                 : '<p class="vt06-sku-meta">Không có mặt hàng nào dưới định mức tối thiểu.</p>'}
@@ -354,15 +354,15 @@
             const [cats, prods, receiptListRes] = await Promise.all([
                 RD.get('quan-tri-san-pham.php?action=danh-muc'),
                 RD.all('quan-tri-san-pham.php?action=danh-sach'),
-                RD.get('kho.php?phan_he=nhap-kho&action=danh-sach&page=1').catch(() => ({ items: [] })),
+                RD.paged('kho.php?phan_he=nhap-kho&action=danh-sach'),
             ]);
             state.categories = Array.isArray(cats) ? cats : [];
             state.products = Array.isArray(prods) ? prods : [];
 
             // Extract real historical import quotes from recent Phieu_NH receipts
-            const receipts = Array.isArray(receiptListRes?.items) ? receiptListRes.items.slice(0, 20) : [];
+            const receipts = receiptListRes.filter(r => r.Trang_Thai === 'Đã Duyệt');
             const details = await Promise.all(
-                receipts.map(r => RD.get('kho.php?phan_he=nhap-kho&action=chi-tiet&id=' + encodeURIComponent(r.Ma_PNH)).catch(() => null))
+                receipts.map(r => RD.get('kho.php?phan_he=nhap-kho&action=chi-tiet&id=' + encodeURIComponent(r.Ma_PNH)))
             );
             state.receiptsScanned = details.filter(Boolean).length;
 
@@ -402,7 +402,7 @@
                 for (const [supName, entries] of supMap.entries()) {
                     entries.sort((a, b) => String(b.date).localeCompare(String(a.date)));
                     const latest = entries[0];
-                    const prev = entries.length > 1 ? entries[1] : null;
+                    const prev = entries.slice(1).find(entry => entry.sku === latest.sku);
                     list.push({
                         key: supName,
                         name: supName,
@@ -419,6 +419,22 @@
                 state.receiptQuotesByProduct.set(maSp, list);
             }
 
+            const stock = await RD.paged('kho.php?phan_he=ton-kho&action=danh-sach');
+            for (const product of state.products) {
+                const variants = [...new Map(stock.filter(row => row.Ma_SP === product.Ma_SP)
+                    .map(row => [row.Ma_SKU,row])).values()];
+                const history = state.receiptQuotesByProduct.get(product.Ma_SP) || [];
+                const current = history.find(q => q.name === product.Ten_NCC);
+                if (!product.Ten_NCC) continue;
+                const prices = variants.map(v => v.Ma_SKU + ' · ' + (v.Don_Gia_Nhap_Mac_Dinh == null
+                    ? 'Chưa đặt giá' : S.vnd(v.Don_Gia_Nhap_Mac_Dinh)));
+                state.receiptQuotesByProduct.set(product.Ma_SP, [{
+                    key: product.Ma_NCC, name: product.Ten_NCC, latestPrice: null, prevPrice: null,
+                    latestDate: '', latestReceipt: 'Chưa nhập', receiptCount: 0, totalQty: 0,
+                    ...current, contact: variants[0]?.Lien_He, prices
+                }]);
+            }
+
             // Populate category dropdown
             els.supCat.innerHTML = '<option value="">Tất cả nhóm hàng</option>' +
                 state.categories.map(c => `<option value="${S.esc(c.Ma_DM_SP)}">${S.esc(c.Ten_DM_SP)}</option>`).join('');
@@ -431,7 +447,7 @@
             state.supLoaded = true;
             renderSuppliersMaster();
             renderSupplierDetail();
-            els.status.textContent = `Đã tải ${state.products.length} sản phẩm (api/quan-tri-san-pham.php) và đối chiếu ${state.receiptsScanned} phiếu nhập gần nhất (api/kho.php). BE chưa có API danh mục nhà cung cấp / báo giá / lưu nhà cung cấp ưu tiên.`;
+            els.status.textContent = `Đã tải ${state.products.length} sản phẩm (api/quan-tri-san-pham.php) và đối chiếu ${state.receiptsScanned} phiếu nhập gần nhất (api/kho.php).`;
         } catch (err) {
             els.status.textContent = err?.message || 'Không thể tải dữ liệu nhà cung cấp.';
             els.supList.innerHTML = `<p class="vt06-sku-meta" style="padding:12px">${S.esc(err?.message || 'Lỗi tải danh sách sản phẩm.')}</p>`;
@@ -517,8 +533,8 @@
             </div>
 
             <div class="vt06-section-head">
-                <h3>So sánh giá nhập</h3>
-                <span class="vt06-sku-meta">${quotes.length ? `Trích xuất từ ${state.receiptsScanned} phiếu nhập kho gần nhất` : 'Chưa có dữ liệu báo giá'}</span>
+                <h3>Lịch sử giá nhập</h3>
+                <span class="vt06-sku-meta">${quotes.length ? `Trích xuất từ ${state.receiptsScanned} phiếu nhập kho gần nhất` : 'Chưa có phiếu nhập'}</span>
             </div>
 
             ${quotes.length ? `
@@ -539,7 +555,7 @@
                                 const checked = selectedQuote && selectedQuote.key === q.key;
                                 return `<tr data-sup-row="${S.esc(q.key)}" aria-selected="${checked}">
                                     <td><strong>${S.esc(q.name)}</strong></td>
-                                    <td class="num ${isLowest ? 'vt06-sup-price-low' : ''}">${S.vnd(q.latestPrice)}</td>
+                                    <td class="num ${isLowest ? 'vt06-sup-price-low' : ''}">${q.latestPrice == null ? '—' : S.vnd(q.latestPrice)}</td>
                                     <td class="num">${S.trendHtml(q.latestPrice, q.prevPrice, false, 'negative')}</td>
                                     <td>${S.esc(q.latestReceipt)}${q.latestDate ? ' · ' + S.esc(q.latestDate.slice(0, 10)) : ''}</td>
                                     <td class="num"><input type="radio" class="vt06-sup-radio" name="vt06_supplier_choice" value="${S.esc(q.key)}" ${checked ? 'checked' : ''} aria-label="Chọn ${S.esc(q.name)}"></td>
@@ -613,10 +629,11 @@
         return `
             <dl class="vt06-sup-info-grid">
                 <div><dt>Tên nhà cung cấp</dt><dd>${S.esc(q.name)}</dd></div>
-                <div><dt>Đơn giá nhập gần nhất</dt><dd>${S.vnd(q.latestPrice)}</dd></div>
+                <div><dt>Đơn giá nhập gần nhất</dt><dd>${q.latestPrice == null ? '—' : S.vnd(q.latestPrice)}</dd></div>
                 <div><dt>Số phiếu nhập đã ghi nhận</dt><dd>${S.num(q.receiptCount, 0)} phiếu (${S.num(q.totalQty, 0)} đơn vị)</dd></div>
                 <div><dt>Chứng từ gần nhất</dt><dd>${S.esc(q.latestReceipt)}${q.latestDate ? ' · ' + S.esc(q.latestDate.slice(0, 10)) : ''}</dd></div>
-                <div><dt>Liên hệ / Điện thoại / Email</dt><dd>Chưa hỗ trợ (BE chưa có bảng Nha_Cung_Cap)</dd></div>
+                <div><dt>Liên hệ / Điện thoại / Email</dt><dd>${S.esc(q.contact || 'Chưa cập nhật')}</dd></div>
+                <div><dt>Giá nhập mặc định</dt><dd>${q.prices.map(S.esc).join('<br>')}</dd></div>
                 <div><dt>Địa chỉ / Điều khoản thanh toán</dt><dd>Chưa hỗ trợ (BE chưa có API danh mục NCC)</dd></div>
             </dl>
         `;

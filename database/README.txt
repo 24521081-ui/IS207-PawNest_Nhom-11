@@ -1,11 +1,140 @@
-PAWNEST V3 - MySQL 8.4 / Workbench 8.0.47
-CẢNH BÁO: 00 xóa toàn bộ paw_nest. Backup trước. Chỉ chạy môi trường demo.
-Cài mới: chạy 01,02,03,04,05,06 và nhập 08 cho bản demo trống. Nếu dùng Booking Final, nhập trước migration 20261223_BO_DEM_DINH_DANH.sql. Chạy migration bộ đếm trước khi bật code ghi mới, sau đó mới chạy sample PHP. Chỉ dùng 00 để reset có chủ đích trên bản phát triển riêng. Nếu nạp fixture tĩnh bổ sung, dừng writer trong lúc nhập và chạy lại migration để nâng mốc bộ đếm.
-Giữ 44 SKU và giá bán v2 để không phá FE; giá vốn tham chiếu theo nhóm 25/35/30/40/45/30%, giá nhập thay đổi theo kho. 8 phiếu nhập, 4 voucher, 12 gói phòng. Giữ 17 nhân viên, lương cơ bản 158 triệu/tháng toàn hệ thống (chưa bảo hiểm). Mã NV001...NV017; email không đổi.
-BE: mọi cập nhật kho trong transaction, rollback khi lỗi; khóa phiếu và kho, kiểm tra quyền, chống lặp. sp_bien_dong_ton tự tính vốn RECEIPT; RETURN_IN cần BE cập nhật bình quân theo giá vốn xuất bán trước khi gọi; AUDIT cần chính sách định giá. Chốt giá vốn lúc xuất, không lúc giữ chỗ.
-BE: gọi sp_kiem_tra_voucher trong transaction tạo mới, trước INSERT; truyền subtotal đúng phạm vi, phi giao thực tế, kiểm tra mã khách, phân bổ giảm giá theo dòng, xử lý retry. Không gọi để sửa giao dịch đã dùng voucher. GROOM30/STAY50 chỉ giảm phần tương ứng, không giảm phụ thu. Khách vãng lai không dùng voucher giới hạn theo khách.
-BE: chọn một loại gói, có thể nhiều gói cùng loại; giá giờ dùng số giờ nguyên (tối thiểu 1), phần phút lẻ tính theo mốc 30/45; dưới 1h tính 1h và không cộng phút lẻ. Combo: số phút ngoài gói=max(0, thời gian đặt - số lượng*gói*60). Chốt snapshot; kiểm tra gói thuộc loại phòng, không overlap, sức chứa, thời gian. Trả muộn tính từ giờ trả dự kiến; ghi Phu_Thu_Dat_Lich một lần, không cộng trùng. Giá gói không tự đổi. Dat_Lich.Tong_Tien là giá dự kiến trước giảm, Giam_Gia riêng; hóa đơn tổng sau giảm và phụ thu. Tiền cọc là giao dịch riêng.
-FE/BE chưa được sửa; ảnh chưa có asset thật, không bịa đường dẫn. Dữ liệu demo giữ lịch đang hoạt động theo NOW(), giao dịch hoàn thành và phiếu nhập có ngày cố định; timestamp nhật ký tự sinh vẫn là lúc chạy. Không phải dữ liệu kế toán thực. Lương chỉ hiện tại, không có lịch sử bảng lương. Các mức giá và lương giả định.
+PawNest PA3-B và S2 · 24/12/2026
 
-Phần mở rộng Service Lifecycle (development, tùy chọn)
-Xem samples/README.md. Trên DB đã có Booking Final, PC_Luu_Tru và dữ liệu nền, chỉ dùng CLI SERVICE_LIFECYCLE_SAMPLE_DATA.php và SELECT trong SERVICE_LIFECYCLE_CHECKS.sql. Không chạy lại 00, 08 hoặc importer Booking Final để tạo lại lịch demo.
+1. Môi trường
+MySQL Community 8.4 (đã chạy trên 8.4.11), InnoDB, utf8mb4_0900_ai_ci, múi giờ
+Asia/Ho_Chi_Minh, PHP 8.2+ có pdo_mysql, mbstring và session. Chạy từ thư mục
+gốc của repository. Cài mysql client trong PATH hoặc khai báo PAWNEST_MYSQL.
+Tài khoản cài đặt cần quyền tạo schema riêng, bảng, index, FK, view, routine,
+trigger, event và quyền đọc ghi. Dùng tài khoản có quyền phù hợp cấu hình
+binary log. Không cần đổi cấu hình toàn máy. Kiểm tra event_scheduler đang ON.
+Các object dùng người tạo tại máy đích. Giữ tài khoản đó sau khi cài.
+Ứng dụng cần quyền đọc ghi và EXECUTE trên đúng schema.
+Cấu hình Config/database.local.php theo database.example.php (không đưa vào Git)
+hoặc PAWNEST_DB_HOST, PAWNEST_DB_PORT, PAWNEST_DB_USER, PAWNEST_DB_PASSWORD.
+Không truyền mật khẩu trên dòng lệnh. Dùng PHP và mysql cùng máy chủ TCP.
+
+2. Cài sạch trên máy mới
+Bộ mẫu lịch sử đến tối 24/12/2026. Chỉ chạy khi MySQL đã qua 18h ngày 24/12.
+Không chỉnh đồng hồ. Ví dụ PowerShell nếu MySQL không trong PATH
+
+$env:PAWNEST_MYSQL = 'C:/Program Files/MySQL/MySQL Server 8.4/bin/mysql.exe'
+php scripts/cai-dat-s2.php pn_s2
+
+Tên bắt đầu pn_ và chưa tồn tại. Không chạy lại trên schema đã nhập.
+CLI tạo schema mới và dừng nếu lỗi. Khi lỗi, giữ schema lỗi để kiểm tra và
+dùng tên trống khác cho lần cài kế tiếp. Không ghép 00 hoặc migration cũ.
+Nếu dùng Workbench, tạo schema trống rồi chọn đúng schema trước từng file.
+Chạy trọn file UTF-8, giữ DELIMITER và dừng ngay khi lỗi. Thứ tự chính thức
+
+01_Tables.sql
+02_Functions.sql
+03_Triggers.sql
+04_Procedures.sql
+05_Views.sql
+06_Events.sql
+07_Master_Data.sql
+08_Final_Sample_Data.sql
+09_Verify_Data.sql
+
+09_Test_Cases.sql là kiểm tra bổ sung. samples/ là các fixture phiên bản cũ.
+Không dùng đồng thời với S2. 08 là bản dữ liệu duy nhất của quy trình cài.
+Các báo cáo review và spec ghi nhận mốc cũ. Số liệu hiện hành xem
+FINAL_SAMPLE_DATA_OVERVIEW.md, PRODUCT_CATALOG_FINAL.md và FINAL_IMPLEMENTATION_REPORT.md.
+
+3. Chuẩn bị và chạy ứng dụng
+Trên máy Minh, pn_s2 đã cài và đã chạy hai lệnh chuẩn bị tối 24/12.
+Trên máy mới, sau khi cài chạy từng lệnh theo chi nhánh cần dùng
+
+php scripts/chuan-bi-s2.php pn_s2 CN01
+php scripts/chuan-bi-s2.php pn_s2 CN02
+
+Lúc 10h40 sáng 25/12/2026, trước khi thao tác trên CN02, chạy hai lệnh sau.
+Lệnh đầu chuẩn bị các mốc đã đến. Lệnh sau chỉ đọc và trả mã lỗi nếu lệch.
+
+php scripts/chuan-bi-s2.php pn_s2 CN02
+php scripts/kiem-tra-ca-s2.php pn_s2 CN02
+
+Kiểm tra độc lập CN01 trước khi thử bằng php scripts/kiem-tra-ca-s2.php pn_s2 CN01.
+Đây là kiểm tra dữ liệu ban đầu. Sau khi đã thao tác thật, đọc chênh lệch theo
+lịch sử. Không nạp lại mẫu để ép kết quả. Nếu lệnh chuẩn bị báo lỗi, dừng và
+kiểm tra đúng mã lịch, chi nhánh, giờ máy chủ trước khi tiếp tục.
+
+Script dùng giờ MySQL +07, khóa giao dịch, kiểm tra nhân sự, ca, mã lịch và
+phạm vi. Các việc chưa đến mốc giữ kế hoạch. Không chỉnh ngày để ép trạng thái.
+Chuẩn bị trước khi nhân viên thao tác. Giữ CN02 riêng. Không dùng script như
+job định kỳ hoặc để phục hồi trạng thái sau khi đã demo. Muốn diễn lại dùng
+schema sạch khác. G2 chỉ được khởi động từ 10h đến trước 12h ngày 25/12.
+L3 đủ 2/4 việc từ 10h10. Hai phòng được trả
+lúc 09h30. Sau khi hoàn thành việc 14h, giao DP8242 sang NV0012 cho việc 17h.
+Hoàn tất các nhiệm vụ bắt buộc trong ngày. Chưa hỗ trợ xử lý việc bỏ sót qua ngày.
+CN01 chuẩn bị sau giờ hoạt động nên G2, G5–G7 và hai việc L3 chuyển ngày 25/12.
+Lịch tuần đã có tới 31/12. Để bổ sung ngày thiếu, nhập thứ hai đầu tuần
+
+php scripts/bo-sung-ca-tuan.php pn_s2 CN01 2026-12-28
+
+Mở chung Website và Desktop qua một máy chủ local PowerShell
+
+powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File .\scripts\chay-demo-fullstack.ps1 -Database pn_s2 -Port 8015
+
+RemoteSigned chỉ áp dụng cho tiến trình này. Phiên của từng máy chủ nằm ở
+%TEMP%\PawNest-Sessions\<schema>\<port> để PHP Windows đọc được đường dẫn
+khi thư mục dự án có dấu. Log và PID vẫn nằm trong var/fullstack-demo.
+
+Mở http://localhost:8015/index.php?trang=dang-nhap
+Script in PID, sinh khóa thử trong phiên và đặt cọc mô phỏng 50% cho môi trường
+đồ án. Không chuyển tiền thật. Để tự chạy bằng PHP, dùng cùng cấu hình
+
+$env:PAWNEST_DB_NAME = 'pn_s2'
+$env:APP_ENV = 'development'
+$env:PAWNEST_DEMO_PAYMENT = '1'
+$env:PAWNEST_DEMO_PAYMENT_SECRET = [Guid]::NewGuid().ToString('N')
+$env:PAWNEST_DEMO_DEPOSIT_PERCENT = '50'
+$sessions = Join-Path $env:TEMP 'PawNest-Sessions\pn_s2\8015'
+New-Item -ItemType Directory -Force -Path $sessions | Out-Null
+php -d "session.save_path=$sessions" -d date.timezone=Asia/Ho_Chi_Minh -S localhost:8015 -t public
+
+Không dùng mặc định paw_nest với source PA3-B. Dùng hồ sơ trình duyệt riêng
+cho từng vai trò. Tài khoản trong DEMO_ACCOUNTS.md. Mật khẩu đồ án 12345678.
+Các cổng thử 8191–8194 không phải điều kiện chạy bộ cài.
+
+4. Kiểm chứng
+Chọn schema bằng USE pn_s2 rồi chạy 09_Verify_Data.sql. Có 35 dòng lỗi kỳ vọng
+bằng 0 trên S2, gồm số lượng, nhân sự theo vai trò, dịch vụ và tồn theo CN,
+toàn vẹn tham chiếu, ca, thời gian, tiền và sổ kho. Kiểm tra thêm SHOW CREATE
+khi thay DDL. Kiểm tra cả F53 với
+đơn mới, phiếu có thể dùng mã đơn khi chưa có hóa đơn lưu sẵn. Các chỉ tiêu
+quy mô master là mốc S2 ban đầu. Sau thay đổi catalog hoặc nhân sự có chủ đích,
+đối chiếu chênh lệch với nhật ký thao tác. Không sửa dữ liệu để ép chỉ tiêu.
+
+5. Nâng cấp, reset và phục hồi
+Dừng ghi, sao lưu dự phòng ngoài repository, lưu cấu hình kết nối và trạng thái
+event. Ví dụ dùng tài khoản MySQL đã cấu hình, nhập mật khẩu khi được hỏi
+
+mysqldump -u USER -p --single-transaction --routines --events --triggers --hex-blob --no-tablespaces --result-file=C:/backup/pawnest.sql paw_nest
+
+Để phục hồi, dùng MySQL client trên máy thử cô lập với quyền tạo definer phù hợp.
+Kiểm tra dump không có USE hoặc CREATE DATABASE trỏ nguồn. Tạo schema mới, ví dụ
+
+CREATE DATABASE pn_restore CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+USE pn_restore;
+SOURCE C:/backup/pawnest.sql
+
+Đối chiếu CHECKSUM TABLE từng bảng, số dòng và SHOW CREATE của bảng, view, routine,
+trigger, event. Đối chiếu trạng thái event sau phục hồi. Không bật các event
+trên dữ liệu phục hồi dùng để đối chứng nếu chúng có thể làm thay đổi dữ liệu.
+
+Nâng cấp từ 54 bảng chỉ chạy migrations/20261224_PA3B_PREFLIGHT.sql trên
+bản phục hồi. Chuyển năm mốc thực từ hai bảng cũ, giữ NULL khi không có chứng
+cứ, giữ Ma_NK cũ cho dòng phát sinh và đối soát nhãn trên từng phiếu trước khi
+chuyển. Bản local có tám phiếu trộn nhãn nên chưa có đường nâng cấp tại chỗ
+an toàn. Không đổi tên hoặc chia chứng từ bất biến. Giữ schema cũ cùng source
+tương ứng. Dùng cài sạch song song cho demo. Chỉ chuyển cấu hình khi dữ liệu
+đã được nghiệm thu. Quay lui bằng bộ source và cấu hình ban đầu.
+Không chạy chuỗi migration 20261223 trên PA3-B. Bước kiểm kê 20261224 đã có
+trong 01 và 04. Không nhập thêm fixture hoặc migration tạo bảng tác vụ cũ.
+
+Reset demo bằng cách cài schema mới, ví dụ pn_demo_lan2, rồi chuyển biến môi
+trường và khởi động lại PHP. 00_Drop_Objects.sql chỉ để xóa schema dùng một lần
+có tiền tố pn_demo_ đã kiểm tra backup. Chọn đúng schema rồi đặt biến phiên
+@xac_nhan_xoa bằng chính tên đó mới chạy được. Bước này xóa toàn schema.
+Không cần xóa schema để chạy bất cứ bước cài đặt hoặc kiểm thử nào.

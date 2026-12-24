@@ -10,7 +10,7 @@
  const badge=s=>`<span class="wr-dot ${s==='Đã Duyệt'?'approved':s==='Đã Hủy'?'cancelled':''}"></span>${esc(S.label(s))}`;
  function renderList(){const all=rows.filter(r=>(!status||r.status===status)&&S.normalize(r.id+' '+r.creator).includes(query)&&(!result||(result==='variance'?diff(r)>0:diff(r)===0)));page=Math.max(1,Math.min(page,Math.ceil(all.length/size)));$('tabs').innerHTML=[['','Tất cả'],['Đã Duyệt','Đã duyệt'],['Đã Hủy','Đã hủy']].map(([k,v])=>`<button data-wc-status="${esc(k)}" aria-current="${status===k}">${v}</button>`).join('');$('clear').hidden=!$('search').value;$('filter').classList.toggle('is-active',!!result);$('resume').hidden=!draft.lines.size;if(!preview)return;$('message').textContent=!rows.length?'Chưa có phiếu kiểm kê.':!all.length?'Không có kết quả phù hợp.':'';$('rows').innerHTML=all.map(r=>`<tr data-wc-row="${esc(r.id)}" class="${active===r.id?'is-selected':''}"><td>${esc(r.id)}</td><td>${esc(r.created)}<small>${esc(r.time)}</small></td><td>${esc(r.creator)}</td><td>${new Set(r.lines.map(l=>l.sku)).size}</td><td class="${diff(r)?'wc-variance':'wc-zero'}">${diff(r)}</td><td>${badge(r.status)}</td><td><button data-wc-detail="${esc(r.id)}" aria-label="Chi tiết ${esc(r.id)}">›</button></td></tr>`).join('');$('count').textContent='';const pages=Math.max(1,Math.ceil(all.length/size));$('pages').replaceChildren();}
  function close(){active=null;$('panel').hidden=true;opener?.focus({preventScroll:true});renderList();}
- function panel(id,button){if(active===id){close();return;}const r=rows.find(r=>r.id===id);if(!r)return;active=id;opener=button;$('panel-title').textContent=r.id;$('panel-body').innerHTML=`<p>${esc(r.created)} ${esc(r.time)}</p><p>${badge(r.status)}</p><p>Người lập: ${esc(r.creator)}</p><p>${r.lines.length} mặt hàng · ${diff(r)} mặt hàng chênh lệch</p>${r.lines.map(l=>`<article>${esc(S.text(l.name))}<small>${esc(S.text(l.variant))} · ${esc(l.sku)}</small><p>Hệ thống: ${esc(l.system)} ${esc(l.unit)}</p><p>Thực đếm: ${esc(l.count)} ${esc(l.unit)}</p><p class="${color(delta(l))}">Chênh lệch: ${D.display(delta(l))}</p>${delta(l)!==0n&&S.note(l.reason)?`<p>Lý do: ${esc(S.note(l.reason))}</p>`:''}</article>`).join('')}`;if(r.status==='Nháp' && r.creator===source.admin.employeeId && window.WarehouseOperations){
+ function panel(id,button){if(active===id){close();return;}const r=rows.find(r=>r.id===id);if(!r)return;active=id;opener=button;$('panel-title').textContent=r.id;$('panel-body').innerHTML=`<p>${esc(r.created)} ${esc(r.time)}</p><p>${badge(r.status)}</p><p>Người lập: ${esc(r.creator)}</p><p>${r.lines.length} mặt hàng · ${diff(r)} mặt hàng chênh lệch</p>${r.lines.map(l=>`<article>${esc(S.text(l.name))}<small>${esc(S.text(l.variant))} · ${esc(l.sku)}</small><p>Hệ thống: ${D.format(D.quantity(String(l.system)))} ${esc(S.unit(l.unit))}</p><p>Thực đếm: ${D.format(D.quantity(String(l.count)))} ${esc(S.unit(l.unit))}</p><p class="${color(delta(l))}">Chênh lệch: ${D.display(delta(l))}</p>${delta(l)!==0n&&S.note(l.reason)?`<p>Lý do: ${esc(S.note(l.reason))}</p>`:''}</article>`).join('')}`;if(r.status==='Nháp' && r.creator===source.admin.employeeId && window.WarehouseOperations){
   const resume=document.createElement('button');resume.type='button';resume.className='desktop-button';resume.textContent='Ghi kết quả kiểm đếm';
   $('panel-body').append(resume);
   resume.onclick=()=>{
@@ -32,10 +32,22 @@
  const inventoryToolbar=inventoryView.querySelector('.wi-toolbar');
  inventoryToolbar.insertAdjacentHTML('beforeend','<button type="button" id="wc-all-warehouse" hidden>Chọn toàn bộ kho</button>');
  inventoryView.insertAdjacentHTML('beforeend','<footer id="wc-selector-footer" class="wr-form-footer" hidden><span id="wc-selected"></span><span id="wc-picker-error" role="alert"></span><div><button type="button" id="wc-picker-back">Hủy</button><button type="button" id="wc-start" class="wr-primary" disabled>Bắt đầu kiểm kê</button></div></footer>');
- let count=null,busy=false,dirty=false,startRequest=null,wholeWarehouse=false,selectedSignature='';
+ let count=null,busy=false,startRequest=null,wholeWarehouse=false,selectedSignature='';
+ const warnBeforeUnload=e=>{e.preventDefault();e.returnValue='';};
+ function syncUnloadGuard(){
+  const saved=new Map((count?.items||[]).map(line=>[line.Ma_SKU,line]));
+  const changed=[...draft.lines.values()].some(line=>{
+   const original=saved.get(line.item.sku);
+   const previous=original?.Ly_Do==null?'':D.decimal(D.quantity(String(original.SL_Thuc_Te)));
+   const actual=D.quantity(line.count);
+   return (actual===null?line.count:D.decimal(actual))!==previous||line.reason.trim()!==(original?.Ly_Do||'');
+  });
+  if(changed)addEventListener('beforeunload',warnBeforeUnload);
+  else removeEventListener('beforeunload',warnBeforeUnload);
+ }
  const selected=()=>window.WarehouseInventorySelection?.selected()||[];
  const eligible=()=>inventory.filter(i=>D.quantity(String(i.actual))!==null && i.unit);
- const message=error=>error.status>=400&&error.status<500?error.message:'Không thể xử lý phiếu kiểm kê. Vui lòng thử lại.';
+ const message=error=>error.status===503||error.status>=400&&error.status<500?error.message:'Không thể xử lý phiếu kiểm kê. Vui lòng thử lại.';
 
  function syncSelection(){
   const skus=selected(),signature=skus.slice().sort().join(',');
@@ -73,7 +85,9 @@
   $('scroll').inert=busy;
   $('progress').textContent='Đã kiểm đếm '+s.counted+'/'+s.total;
   $('summary').textContent=s.variance+' mặt hàng chênh lệch';
-  $('save').disabled=busy||!!draft.errors().length;
+  const errors=draft.errors();
+  $('save').disabled=$('review').disabled=busy||!count||!!errors.length;
+  $('submit-state').textContent=count&&errors.length?errors[0]:'';
   $('cancel').disabled=busy;$('back').disabled=busy;
   $('resume').hidden=!count;
  }
@@ -81,7 +95,7 @@
   $('form-rows').innerHTML=[...draft.lines.values()].map(l=>{
    const d=draft.variance(l);
    return '<tr data-wc-sku="'+esc(l.item.sku)+'"><td><strong>'+esc(S.text(l.item.name))+'</strong><small>'+esc([S.text(l.item.variant),l.item.sku].filter(Boolean).join(' · '))+'</small></td>'
-       +'<td>'+esc(l.system)+'</td><td><input inputmode="decimal" data-wc-count value="'+esc(l.count)+'" aria-label="Kiểm đếm '+esc(l.item.sku)+'"><span class="wr-unit">'+esc(l.item.unit)+'</span></td>'
+       +'<td>'+D.format(D.quantity(l.system))+'</td><td><input inputmode="'+(D.integerUnit(l.item.unit)?'numeric':'decimal')+'" data-wc-count value="'+esc(l.count)+'" aria-label="Kiểm đếm '+esc(l.item.sku)+'"><span class="wr-unit">'+esc(l.item.unit)+'</span></td>'
        +'<td class="'+color(d)+'" data-wc-delta>'+D.display(d)+'</td><td><span data-wc-dash '+(d!==null&&d!==0n?'hidden':'')+'>—</span>'
        +'<input data-wc-reason maxlength="1000" value="'+esc(l.reason)+'" placeholder="Nhập lý do..." aria-label="Lý do chênh lệch '+esc(l.item.sku)+'" '+(d===null||d===0n?'hidden disabled':'')+'></td></tr>';
   }).join('');
@@ -91,7 +105,7 @@
   const units=new Map(inventory.map(i=>[i.sku,i.unit]));
   const mapped={id:record.Ma_PKK,created:record.Ngay_Tao?.slice(0,10).split('-').reverse().join('/'),
       time:record.Ngay_Tao?.slice(11,16),creator:record.Ma_NV_Lap,status:record.Trang_Thai,
-      lines:record.items.map(l=>({sku:l.Ma_SKU,name:l.Ten_SP,variant:l.Ten_Phan_Loai,unit:units.get(l.Ma_SKU),
+      lines:record.items.map(l=>({sku:l.Ma_SKU,name:l.Ten_SP,variant:l.Ten_Phan_Loai,unit:l.Don_Vi_Tinh||units.get(l.Ma_SKU),
           system:l.SL_He_Thong,count:l.Ly_Do==null?null:l.SL_Thuc_Te,reason:l.Ly_Do}))};
   const index=rows.findIndex(r=>r.id===mapped.id);
   if(index<0)rows.unshift(mapped);else rows[index]=mapped;
@@ -100,10 +114,10 @@
   const units=new Map(inventory.map(i=>[i.sku,i.unit]));
   draft.clear();
   for(const l of record.items){
-   draft.lines.set(l.Ma_SKU,{item:{sku:l.Ma_SKU,name:l.Ten_SP,variant:l.Ten_Phan_Loai,unit:units.get(l.Ma_SKU)},
-       system:String(l.SL_He_Thong),count:l.Ly_Do==null?'':String(l.SL_Thuc_Te),reason:l.Ly_Do??''});
+   draft.lines.set(l.Ma_SKU,{item:{sku:l.Ma_SKU,name:l.Ten_SP,variant:l.Ten_Phan_Loai,unit:l.Don_Vi_Tinh||units.get(l.Ma_SKU)},
+       system:String(l.SL_He_Thong),count:l.Ly_Do==null?'':D.decimal(D.quantity(String(l.SL_Thuc_Te))),reason:l.Ly_Do??''});
   }
-  count=record;dirty=false;syncCount(record);form();
+  count=record;syncUnloadGuard();syncCount(record);form();
  }
  async function process(fn,report){
   if(busy)return;
@@ -112,7 +126,7 @@
   finally{busy=false;syncSelection();updateTotals();}
  }
  function listAfter(record){
-  syncCount(record);count=null;dirty=false;draft.clear();
+  syncCount(record);count=null;draft.clear();syncUnloadGuard();
   status='';result='';query='';$('search').value='';$('result').value='';
   window.WarehouseWorkspace.navigate('warehouse-stocktake');
  }
@@ -147,7 +161,6 @@
  $('form-rows').oninput=e=>{
   const row=e.target.closest('[data-wc-sku]'),line=draft.lines.get(row?.dataset.wcSku);
   if(!line)return;
-  dirty=true;
   if(e.target.hasAttribute('data-wc-count')){
    line.count=e.target.value;
    const d=draft.variance(line),cell=row.querySelector('[data-wc-delta]'),reason=row.querySelector('[data-wc-reason]');
@@ -155,18 +168,23 @@
    reason.hidden=reason.disabled=d===null||d===0n;
    row.querySelector('[data-wc-dash]').hidden=!reason.hidden;
    if(d===0n)reason.value=line.reason='';
-   e.target.setAttribute('aria-invalid',String(e.target.value!==''&&D.quantity(line.count)===null));
+   e.target.setAttribute('aria-invalid',String(!draft.validCount(line)));
   }else line.reason=e.target.value;
+  const reason=row.querySelector('[data-wc-reason]'),difference=draft.variance(line);
+  reason.setAttribute('aria-invalid',String(difference!==null&&difference!==0n&&!line.reason.trim()));
+  syncUnloadGuard();
   updateTotals();
  };
- $('save').onclick=()=>{
-  if($('save').disabled)return;
+ function send(action){
+  if(busy||!count||draft.errors().length)return;
   $('form-error').textContent='';
   const items=[...draft.lines.values()].map(l=>({
-   ma_sku:l.item.sku,so_thuc_te:D.display(D.quantity(l.count)).replace(/^\+/,''),ly_do:draft.variance(l)===0n?'':l.reason.trim()
+   ma_sku:l.item.sku,so_thuc_te:D.decimal(D.quantity(l.count)),ly_do:draft.variance(l)===0n?'':l.reason.trim()
   }));
-  void process(async()=>listAfter(await operations.save(count,items)),$('form-error'));
- };
+  void process(async()=>listAfter(await operations[action](count,items)),$('form-error'));
+ }
+ $('save').onclick=()=>send('save');
+ $('review').onclick=()=>send('submit');
  $('cancel').onclick=()=>{
   if(!count||busy)return;
   $('dialog-title').textContent='Hủy phiếu kiểm kê?';
@@ -178,7 +196,6 @@
   $('dialog').close();$('form-error').textContent='';
   void process(async()=>listAfter(await operations.cancel(count)),$('form-error'));
  };
- addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue='';}});
  const initialStatus=new URL(location.href).searchParams.get('countStatus');
  if(['Nháp','Đã Duyệt','Đã Hủy'].includes(initialStatus))status=initialStatus;
  renderList();
