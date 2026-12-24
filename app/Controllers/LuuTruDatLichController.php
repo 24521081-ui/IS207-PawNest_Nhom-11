@@ -43,6 +43,10 @@ function kiemTraInputLuuTru(array $body,bool $quote=true,bool $checkFuture=true)
     $base=kiemTraDuLieuKhoiTaoDatLich(array_intersect_key($body,array_flip(['ma_thu_cung','hinh_thuc','ma_cn'])));
     if($base['hinh_thuc']!=='luu-tru'||count($base['ma_thu_cung'])>200)throw new LoiLuuTru('Yêu cầu này chỉ dành cho lưu trú độc lập trong giới hạn kỹ thuật.',400);
     $start=thoiDiemLuuTru($body['nhan_phong']);$end=thoiDiemLuuTru($body['tra_phong']);
+    $tzVn=new DateTimeZone('Asia/Ho_Chi_Minh');
+    $startTime=$start->setTimezone($tzVn)->format('H:i');
+    $endTime=$end->setTimezone($tzVn)->format('H:i');
+    if($startTime<'08:00'||$startTime>'20:00'||$endTime<'08:00'||$endTime>'20:00')throw new LoiLuuTru('Giờ nhận và trả phòng chỉ hỗ trợ từ 08:00 đến 20:00.',400);
     if($end<=$start||($checkFuture&&$start<=new DateTimeImmutable('now',$start->getTimezone())))throw new LoiLuuTru('Giờ nhận phải ở tương lai và giờ trả phải sau giờ nhận.',400);
     sort($base['ma_thu_cung'],SORT_STRING);$base['nhan_phong']=$start->format(DateTimeInterface::ATOM);$base['tra_phong']=$end->format(DateTimeInterface::ATOM);
     if($quote){

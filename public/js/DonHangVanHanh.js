@@ -7,18 +7,16 @@ async function ganThaoTacDon(actions, feedback, don, refresh) {
     const canConfirmDemo = don.Phuong_Thuc_TT === 'Trực Tuyến' && don.Trang_Thai === 'Chờ Thanh Toán' ||
         don.Phuong_Thuc_TT === 'COD' && (don.Trang_Thai === 'Đang Giao' || don.Ma_PTG === 'PTG03' && don.Trang_Thai === 'Đang Chuẩn Bị');
     if (pendingDemo && canConfirmDemo && ['VT02','VT05','VT06'].includes(source.role)) {
-        const notice = document.createElement('p');
-        notice.textContent = 'Chỉ xác nhận giao dịch mô phỏng. Không chuyển tiền thật.';
         const button = document.createElement('button');
         button.type = 'button';
         button.className = 'staff-button staff-button-primary';
-        button.textContent = 'Xác nhận thanh toán demo';
-        actions.append(notice, button);
+        button.textContent = 'Xác nhận đã thanh toán';
+        actions.append(button);
         button.addEventListener('click', () => {
             if (button.disabled) return;
-            modal(`<h2>Xác nhận thanh toán demo</h2><p>Đơn ${esc(id)} · ${money(don.Tong_Tien)}</p>
-                <p>Chỉ mô phỏng. Không chuyển tiền thật.</p><p id="demo-order-error" role="alert"></p>
-                <button type="button" class="btn" id="demo-order-confirm">Xác nhận demo</button>`);
+            modal(`<h2>Xác nhận thanh toán</h2><p>Đơn ${esc(id)} · ${money(don.Tong_Tien)}</p>
+                <p id="demo-order-error" role="alert"></p>
+                <button type="button" class="btn" id="demo-order-confirm">Xác nhận đã thanh toán</button>`);
             $('#demo-order-confirm').addEventListener('click', async event => {
                 const confirmButton = event.currentTarget;
                 if (confirmButton.disabled) return;
@@ -26,7 +24,7 @@ async function ganThaoTacDon(actions, feedback, don, refresh) {
                 try {
                     const {data} = await P.api('api/thanh-toan.php?' + new URLSearchParams({action:'xac-nhan-demo',id}), {method:'POST',body:{}});
                     closeModal();
-                    notify(data.Trang_Thai === 'Thành Công' ? 'Đã xác nhận thanh toán demo.' : data.Trang_Thai_Don + ' · ' + data.Trang_Thai);
+                    notify(data.Trang_Thai === 'Thành Công' ? 'Đã xác nhận thanh toán.' : data.Trang_Thai_Don + ' · ' + data.Trang_Thai);
                     await refresh();
                 } catch (error) {
                     const message = error.message || 'Chưa rõ kết quả. Tải lại đơn trước khi thử xác nhận lại.';

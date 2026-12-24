@@ -21,9 +21,6 @@ function tienDonHangTuSoNguyen(int $gia): string
 
 function docYeuCauDatDon(array $body, bool $baoGia = false): array
 {
-    if (getenv('PAWNEST_DEMO') === '1' && !moiTruongDemo()) {
-        throw new LoiXacThuc('Cấu hình database demo không hợp lệ.', 503);
-    }
     $cacTruong = ['address_id', 'shipping_id', 'source', 'payment', 'request_key', 'note', 'lines', 'quote_id'];
     if (array_diff(array_keys($body), $cacTruong)
         || !in_array($body['source'] ?? null, ['gio-hang', 'mua-ngay'], true)
@@ -35,7 +32,7 @@ function docYeuCauDatDon(array $body, bool $baoGia = false): array
         throw new LoiXacThuc('Phương thức thanh toán không hợp lệ.', 400);
     }
     if ($baoGia && $body['payment'] === 'Trực Tuyến' && !moiTruongDemo()) {
-        throw new LoiXacThuc('Kênh thanh toán demo chưa sẵn sàng. Bạn có thể chọn COD.', 503);
+        throw new LoiXacThuc('Kênh thanh toán trực tuyến chưa sẵn sàng. Bạn có thể chọn COD.', 503);
     }
     $ghiChu = $body['note'] ?? '';
     if (!is_string($ghiChu) || mb_strlen($ghiChu) > 1000 || str_contains($ghiChu, "\0")) {
@@ -107,7 +104,7 @@ function tongTienDatDon(string $tienHang, string $phiGiao, string $giamHang, str
 function baoGiaDatDon(PDO $pdo, array $khach, array $body, ?DinhViDiaChi $dinhVi): array
 {
     [$maDC, $maPTG, $cacNhom, $ghiChu] = docYeuCauDatDon($body, true);
-    if (moiTruongDemo() && !duLieuDemoChoPhep($khach['Ma_KH'])) throw new LoiXacThuc('Khách không thuộc dữ liệu demo.',403);
+    if (moiTruongDemo() && !duLieuDemoChoPhep($khach['Ma_KH'])) throw new LoiXacThuc('Thông tin khách hàng không hợp lệ.',403);
     $phuongThuc = timPhuongThucGiao($pdo, $maPTG, false) ?? throw new LoiXacThuc('Phương thức giao không khả dụng.', 409);
     $diaChi = $maDC === null ? null : (timDiaChiCuaKhachHang($khach['Ma_KH'], $maDC)
         ?? throw new LoiXacThuc('Không tìm thấy địa chỉ.', 404));
@@ -281,7 +278,7 @@ function datDonMotChiNhanh(PDO $pdo, array $khach, string $maCN, ?string $maDC, 
         }
         $tongTien = tongTienDatDon($tienHang, $phiGiao, $giamHang, $giamGiao);
         if (($thanhToan === 'Trực Tuyến' || moiTruongDemo()) && !duLieuDemoChoPhep($maKH)) {
-            throw new LoiXacThuc('Kênh thanh toán demo chưa sẵn sàng.', 503);
+            throw new LoiXacThuc('Kênh thanh toán trực tuyến chưa sẵn sàng.', 503);
         }
         $maDH = ghiDonMuaHang($pdo, [$maKH, $chiNhanh['Ma_CN'], $phuongThuc['Ma_PTG'], $maVoucher, $nhanHang['Ten_Nguoi_Nhan'],
             $nhanHang['SDT_Nguoi_Nhan'], $nhanHang['Dia_Chi_Giao_Hang'], $tienHang, $phiGiao, $giamHang, $giamGiao,
@@ -304,7 +301,7 @@ function datDonMotChiNhanh(PDO $pdo, array $khach, string $maCN, ?string $maDC, 
         if ($e instanceof PDOException && (in_array($e->getCode(), ['45000', '22003'], true) || in_array((int) ($e->errorInfo[1] ?? 0), [1205, 1213, 1062], true))) {
             throw new LoiXacThuc('Tồn, voucher hoặc dữ liệu đơn đã thay đổi. Hãy kiểm tra lại.', 409);
         }
-        error_log('PawNest dat-don: ' . get_class($e) . ' ' . $e->getCode());
+        error_log('PawNest dat-don: ' . get_class($e) . ' ' . $e->getCode() . ' ' . $e->getMessage());
         throw new LoiXacThuc('Chi nhánh chưa thể xử lý đơn. Hãy thử lại với cùng mã yêu cầu.', 500);
     }
 }

@@ -172,6 +172,13 @@ const P = {
     },
     profileError(error) {
         if (error.status === 401) {
+            if (typeof P.openAuthModal === 'function') {
+                P.openAuthModal('login', {
+                    returnUrl: (location.pathname.split('/').pop() || 'index.php') + location.search,
+                    status: error.message || 'Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.',
+                });
+                return;
+            }
             location.assign(P.url('dang-nhap', { next: P.page }));
             return;
         }
@@ -444,12 +451,20 @@ function modal(html, authDialog = false) {
     $('.modal-box').focus();
 }
 function closeModal() {
+    const wasAuth = Boolean($('#modal .auth-backdrop'));
     if (modalCleanup) {
         modalCleanup();
         modalCleanup = null;
     }
     $('#modal').replaceChildren();
     document.body.style.overflow = '';
+    if (wasAuth) {
+        source.authReturn = '';
+        const currentPage = new URLSearchParams(location.search).get('trang');
+        if (currentPage === 'dang-nhap' || currentPage === 'dang-ky') {
+            history.replaceState(null, '', P.url('trang-chu'));
+        }
+    }
     if (modalOpener?.isConnected)
         modalOpener.focus();
     modalOpener = null;

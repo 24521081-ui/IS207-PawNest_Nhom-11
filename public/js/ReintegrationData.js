@@ -372,7 +372,7 @@ window.ReintegrationData=(()=>{
     goods:{exportable:true,kpis:{revenue:goodsTotals.revenue,sold:goodsTotals.sold,average:goodsTotals.average,share:goodsTotals.share},totals:goodsTotals,rows:goodsRows,charts:{products:{revenue:prodList.map(p=>({id:p.id,name:p.name,current:p.curRev,previous:p.prevRev})),quantity:prodList.map(p=>({id:p.id,name:p.name,current:p.curQty,previous:p.prevQty}))},productTotals:{revenue:goodsTotals.revenue.current,quantity:goodsTotals.sold.current},categories,composition:goodsComposition}},
     customers:{exportable:false,kpis:{customers:customerTotals.customers,new:nullPair,old:nullPair,oldShare:nullPair},totals:customerTotals,rows:customerRows,charts:{composition:[],frequency:[]}}
    },
-   message:'Đã kết nối dữ liệu thực tế từ api/bao-cao.php, api/chi-nhanh.php và api/dich-vu-dat-lich.php. Tab Tổng hợp phản ánh doanh số & lãi gộp hàng hóa đã đối soát (giá vốn dịch vụ và phân nhóm khách mới/cũ đang chờ chốt hợp đồng BE).'
+   message:''
   };
  }
 
@@ -406,7 +406,7 @@ window.ReintegrationData=(()=>{
        ${canApprove?'<button type="button" class="btn" data-act="duyet">Duyệt yêu cầu</button>':''}
        ${canReject?'<button type="button" class="btn outline" data-act="tu-choi">Từ chối</button>':''}
        ${canRefund?'<button type="button" class="btn" data-act="ghi-hoan-khach">Ghi nhận hoàn (không hoàn phí giao)</button><button type="button" class="btn outline" data-act="ghi-hoan-shop">Ghi nhận hoàn (lỗi cửa hàng)</button>':''}
-       ${pendingDemoRefund&&['VT05','VT06'].includes(source.role)?'<button type="button" class="btn" data-act="xac-nhan-hoan">Xác nhận hoàn tiền demo</button>':''}
+       ${pendingDemoRefund&&['VT05','VT06'].includes(source.role)?'<button type="button" class="btn" data-act="xac-nhan-hoan">Xác nhận hoàn tiền</button>':''}
       </div><p class="error" data-return-msg role="status"></p></section></div>`;
      root.querySelector('[data-return-actions]')?.addEventListener('click',async ev=>{
       const btn=ev.target.closest('[data-act]');if(!btn||btn.disabled)return;

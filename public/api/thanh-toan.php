@@ -34,7 +34,7 @@ try {
         kiemTraCsrf();
         $khach = danhTinhKhachMuaHang();
         if (!choPhepThanhToanDemo()) {
-            throw new LoiXacThuc('Chế độ thanh toán demo chưa được bật.', 403);
+            throw new LoiXacThuc('Thanh toán trực tuyến hiện chưa khả dụng.', 403);
         }
         $body = json_decode(file_get_contents('php://input'));
         if (!$body instanceof stdClass || get_object_vars($body) !== []) throw new LoiXacThuc('Body phải là object rỗng.',400);
@@ -48,7 +48,7 @@ try {
         }
     }
     $thongBao = $hanhDong === 'khach-xac-nhan-demo'
-        ? 'Đã xác nhận thanh toán demo thành công.'
+        ? 'Thanh toán thành công. Đơn hàng đang chờ chi nhánh xử lý.'
         : 'Đã xử lý yêu cầu thanh toán.';
 } catch (LoiXacThuc $e) {
     $maHttp = $e->getCode();

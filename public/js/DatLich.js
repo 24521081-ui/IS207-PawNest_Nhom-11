@@ -36,6 +36,21 @@ function bookingLoginURL() {
     }
     return P.url('dang-nhap', params);
 }
+function bookingReturnURL() {
+    const params = {};
+    const query = new URLSearchParams(location.search);
+    for (const key of ['dich-vu','ban-nhap','yeu-cau','tiep-tuc','cn','goi']) {
+        if (query.has(key)) params[key] = query.get(key);
+    }
+    return P.url('dat-lich', params);
+}
+function openBookingAuth(status = 'Vui lòng đăng nhập để tiếp tục đặt lịch.') {
+    if (typeof P.openAuthModal === 'function') {
+        P.openAuthModal('login', { returnUrl: bookingReturnURL(), status });
+    } else {
+        location.assign(bookingLoginURL());
+    }
+}
 function bookingError(error) {
     $('#booking-status').textContent = '';
     $('#booking-error').textContent = error.message || 'Chưa kết nối được máy chủ. Vui lòng thử lại.';
@@ -46,7 +61,7 @@ function bookingError(error) {
         bookingContext = null;
         if (error.status === 401) {
             P.draft();
-            location.assign(bookingLoginURL());
+            openBookingAuth(error.message || 'Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.');
         }
     }
 }
@@ -65,7 +80,7 @@ function invalidateBooking(keepChoices=true) {
     P.draft();
     renderBooking();
 }
-function validBookingWeight(p){return p.weight!==null&&p.weight!==''&&Number.isFinite(Number(p.weight))&&Number(p.weight)>0&&Number(p.weight)<=9999.99;}
+function validBookingWeight(p){return p.weight!==null&&p.weight!==''&&Number.isFinite(Number(p.weight))&&Number(p.weight)>0&&Number(p.weight)<=999.99;}
 function renderBooking() {
     booking.ma_thu_cung=booking.ma_thu_cung.filter(id=>state.pets.some(p=>p.id===id&&validBookingWeight(p)));
     $('#booking-step-one').hidden=!bookingAccount;
@@ -235,7 +250,7 @@ async function initBooking() {
         $('#booking-auth').textContent = error.status === 401 ? 'Vui lòng đăng nhập để khởi tạo đặt lịch.' : error.message;
         if (error.status === 401) {
             try { sessionStorage.removeItem('pawnest-booking-draft'); } catch { }
-            location.assign(bookingLoginURL());
+            openBookingAuth('Vui lòng đăng nhập để khởi tạo đặt lịch.');
         }
     } finally {
         bookingBootstrapBusy = false;
@@ -903,9 +918,28 @@ function renderBookingHold(){
         </div>
         ${amounts ? `<div class="booking-money-grid">${amounts}</div>` : ''}
         ${rooms || services ? `<div class="booking-reservations"><h3>Phòng và suất chăm sóc</h3><ul>${rooms}${services}</ul></div>` : ''}
-        ${activeHold.Thanh_Toan?.some(t => t.Trang_Thai === 'Thanh Toán Muộn') ? '<p role="alert">Thanh toán thử đến muộn; lượt giữ cũ không được khôi phục.</p>' : ''}
+        ${activeHold.Thanh_Toan?.some(t => t.Trang_Thai === 'Thanh Toán Muộn') ? '<p role="alert">Thanh toán đến muộn; lượt giữ chỗ cũ đã hết hạn và không được khôi phục.</p>' : ''}
         ${activeHold.Thanh_Toan?.[0]?.Trang_Thai === 'Thất Bại' ? '<p role="alert">Thanh toán chưa thành công. Bạn có thể thử lại trong thời gian giữ chỗ.</p>' : ''}`);
     $('#booking-demo-pay').hidden = !activeHold.Thu_Nghiem || !awaitingDeposit;
+    const depositAmount = Number(h.Tien_Coc_Yeu_Cau || 0);
+    const remainingSec = Math.max(0, Number(h.Giay_Con_Lai ?? 0) - Math.floor((performance.now() - holdReceivedAt) / 1000));
+    const hasValidQr = typeof activeHold.qr === 'string' && /^data:image\/(?:svg\+xml|png);base64,[A-Za-z0-9+/=]+$/.test(activeHold.qr);
+    const canShowQr = awaitingDeposit && depositAmount > 0 && remainingSec > 0 && hasValidQr;
+    const qrBox = $('#booking-qr-box');
+    if (qrBox) {
+        qrBox.hidden = !canShowQr;
+        if (canShowQr) {
+            $('#booking-qr-title').textContent = `Thanh toán chuyển khoản QR · ${h.Ma_DL}`;
+            P.mount('#booking-qr-meta', `
+                <p>Mã lịch đặt: <strong>${esc(h.Ma_DL)}</strong></p>
+                <p>Số tiền đặt cọc: <strong>${esc(formatBookingMoney(h.Tien_Coc_Yeu_Cau))}</strong></p>
+                <p>Nội dung chuyển khoản: <strong>${esc('PAWNEST DAT COC ' + h.Ma_DL)}</strong></p>`);
+            P.mount('#booking-qr-media', `<img data-booking-qr src="${esc(activeHold.qr)}" alt="Mã QR đặt cọc lịch ${esc(h.Ma_DL)}" width="240" height="240">`);
+        } else {
+            P.mount('#booking-qr-meta', '');
+            P.mount('#booking-qr-media', '');
+        }
+    }
     if(h.Ma_Voucher)$('#booking-payment-detail').insertAdjacentHTML('beforeend',`<p>Ưu đãi ${esc(h.Ma_Voucher)}: −${esc(formatBookingMoney(h.Giam_Gia))}</p><p>Sau giảm: <strong>${esc(formatBookingMoney((Number(h.Tong_Tien)-Number(h.Giam_Gia)).toFixed(2)))}</strong></p>`);
     $('#booking-pay-demo').disabled = holdBusy || !awaitingDeposit;
     $('#booking-apply-voucher').disabled = holdBusy || !awaitingDeposit;
@@ -924,6 +958,11 @@ function renderBookingHold(){
     el.setAttribute('data-urgency',remaining<=30?'30':remaining<=60?'60':'normal');
     if (remaining === 0) {
         for (const id of ['#booking-pay-demo', '#booking-apply-voucher', '#booking-hold-cancel']) $(id).disabled = true;
+        const qrBox = $('#booking-qr-box');
+        if (qrBox && !qrBox.hidden) {
+            qrBox.hidden = true;
+            P.mount('#booking-qr-media', '');
+        }
     }
 }
 async function pollBookingHold(){
@@ -931,7 +970,7 @@ async function pollBookingHold(){
     $('#booking-refresh-hold').disabled=true;
     try{const {data}=await P.api('api/dat-lich.php?action=trang-thai-dat-coc',{method:'POST',body:{ma_dl:activeHold.Dat_Lich.Ma_DL}});showBookingHold(data);$('#booking-payment-error').textContent='';}
     catch(error){
-        if(error.status===401){location.assign(bookingLoginURL());}
+        if(error.status===401){openBookingAuth('Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.');}
         else if(error.status===404||error.status===403){activeHold=null;notify(error.message);history.replaceState(null,'',P.url('dat-lich'));renderBookingSummary();}
         else $('#booking-payment-error').textContent=error.message;
     }
@@ -940,7 +979,7 @@ async function pollBookingHold(){
 async function changeBookingHold(action,extra={}){
     if(!activeHold||holdBusy)return;holdBusy=true;renderBookingHold();
     try{const {data}=await P.api('api/dat-lich.php?action='+action,{method:'POST',body:{ma_dl:activeHold.Dat_Lich.Ma_DL,...extra}});showBookingHold(data);$('#booking-payment-error').textContent='';}
-    catch(error){if(error.status===401)location.assign(bookingLoginURL());else $('#booking-payment-error').textContent=error.message;}
+    catch(error){if(error.status===401)openBookingAuth('Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.');else $('#booking-payment-error').textContent=error.message;}
     finally{holdBusy=false;renderBookingHold();}
 }
 $('#booking-payment-detail').addEventListener('click',event=>{const button=event.target.closest('[data-copy-hold]');if(button)navigator.clipboard.writeText(button.dataset.copyHold).then(()=>notify('Đã sao chép mã lịch.')).catch(()=>notify('Hãy chọn mã lịch để sao chép.'));});
@@ -955,7 +994,7 @@ $('#booking-apply-voucher').addEventListener('click',async()=>{
     }
     holdBusy=true;renderBookingHold();
     try{await P.api('api/dich-vu-dat-lich.php?action=ap-dung-voucher',{method:'POST',body:{ma_dl:activeHold.Dat_Lich.Ma_DL,ma_voucher:$('#booking-voucher').value.trim()}});holdBusy=false;await pollBookingHold();}
-    catch(error){if(error.status===401)location.assign(bookingLoginURL());else $('#booking-payment-error').textContent=error.message;}
+    catch(error){if(error.status===401)openBookingAuth('Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.');else $('#booking-payment-error').textContent=error.message;}
     finally{holdBusy=false;renderBookingHold();}
 });
 $('#booking-hold-cancel').addEventListener('click', () => {
@@ -979,7 +1018,38 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&activeHol
 P.dateFields($('#stay-section'));
 P.dateFields($('#grooming-section'));
 function bookingToday(){const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:groomingPolicy.timezone,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).map(p=>[p.type,p.value]));return `${p.year}-${p.month}-${p.day}`;}
-function syncStayDateFields(){for(const side of ['start','end']){const [day='',time='']=$('#stay-'+side).value.split('T');if(day){const field=$('#stay-'+side+'-date');field.value=day;field.dispatchEvent(new Event('input'));const input=$('#stay-'+side+'-time');input.value=time;if(input.nextElementSibling?.matches('select'))input.nextElementSibling.value=time;}}$('#stay-start-date').min=bookingToday();$('#stay-end-date').min=$('#stay-start-date').value||bookingToday();}
+function isStayTimeValid(value){return /^(?:(?:0[89]|1\d):[0-5]\d|20:00)$/.test(value);}
+function clampStayTime(value){if(isStayTimeValid(value))return value;return value&&value>'20:00'?'20:00':'08:00';}
+function defaultStayRange(){
+    const now=new Date(Date.now()+3600000);
+    const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:groomingPolicy.timezone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(now).map(x=>[x.type,x.value]));
+    let day=`${p.year}-${p.month}-${p.day}`;
+    let total=Number(p.hour)*60+Number(p.minute);
+    total=Math.ceil(total/30)*30;
+    if(total<480){total=480;}
+    else if(total>1200){day=new Date(Date.parse(day+'T00:00:00Z')+86400000).toISOString().slice(0,10);total=480;}
+    const hh=String(Math.floor(total/60)).padStart(2,'0'),mm=String(total%60).padStart(2,'0');
+    const nextDay=new Date(Date.parse(day+'T00:00:00Z')+86400000).toISOString().slice(0,10);
+    return {start:`${day}T${hh}:${mm}`,end:`${nextDay}T${hh}:${mm}`};
+}
+function syncStayDateFields(){
+    if(!$('#stay-start').value||!$('#stay-end').value){
+        const def=defaultStayRange();
+        if(!$('#stay-start').value)$('#stay-start').value=def.start;
+        if(!$('#stay-end').value)$('#stay-end').value=def.end;
+    }
+    for(const side of ['start','end']){
+        const [day='',rawTime='']=$('#stay-'+side).value.split('T');
+        if(day){
+            const time=clampStayTime(rawTime);
+            if(time!==rawTime)$('#stay-'+side).value=`${day}T${time}`;
+            const field=$('#stay-'+side+'-date');field.value=day;field.dispatchEvent(new Event('input'));
+            const input=$('#stay-'+side+'-time');input.value=time;
+            if(input.nextElementSibling?.matches('select'))input.nextElementSibling.value=time;
+        }
+    }
+    $('#stay-start-date').min=bookingToday();$('#stay-end-date').min=$('#stay-start-date').value||bookingToday();
+}
 for(const side of ['start','end']){
     const day=$('#stay-'+side+'-date'),clock=$('#stay-'+side+'-time'),field=$('#stay-'+side);
     const pick=document.createElement('select');
@@ -991,7 +1061,7 @@ for(const side of ['start','end']){
     new MutationObserver(()=>{pick.disabled=clock.disabled;}).observe(clock,{attributes:true,attributeFilter:['disabled']});
     const sync=()=>{
         const value=clock.value.trim().replace(/^(\d{1,2})(\d{2})$/,'$1:$2').replace(/^(\d):/,'0$1:');
-        const valid=/^([01]\d|2[0-3]):[0-5]\d$/.test(value);
+        const valid=isStayTimeValid(value);
         if(valid)clock.value=value;
         pick.value=valid?value:'';
         const next=day.value&&valid?day.value+'T'+value:'';
@@ -999,7 +1069,7 @@ for(const side of ['start','end']){
             field.value=next;
             field.dispatchEvent(new Event('change'));
         }
-        if(clock.value&&!valid)$('#stay-error').textContent='Nhập giờ 24h từ 00:00 đến 23:59.';
+        if(clock.value&&!valid)$('#stay-error').textContent='Giờ nhận và trả phòng chỉ hỗ trợ từ 08:00 đến 20:00.';
     };
     clock.addEventListener('input',()=>{
         if(clock.value.length===5||/^\d{4}$/.test(clock.value))sync();

@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__ . '/../Services/ThanhToanDemo.php';
 
 function cauHinhDatCocThu():array
 {
@@ -67,8 +68,9 @@ function layDatCocDatLich(string $maDL,string $maKH,PDO $pdo,bool $lock=false):?
     foreach($payments as $tt)if($tt['Trang_Thai']==='Thành Công')$paid+=(int)str_replace('.','',$tt['So_Tien']);
     $required=(int)str_replace('.','',$h['Tien_Coc_Yeu_Cau']);$validPaid=$required>0&&$paid>=$required;
     $state=$h['Trang_Thai']==='Đã Hủy'?($h['Ly_Do_Huy']==='Hết hạn giữ chỗ'?'HET_HAN':'DA_HUY'):($validPaid?'DA_DAT_COC':((int)$h['Giay_Con_Lai']>0?'DANG_GIU':'HET_HAN'));
+    $qr=!$lock&&$h['Trang_Thai']==='Chờ Duyệt'&&$state==='DANG_GIU'&&$required>0?taoQrDoiSoat('PAWNEST DAT COC '.$maDL):null;
     return ['Dat_Lich'=>$h,'Thanh_Toan'=>$payments,'Trang_Thai_Giu'=>$state,'Da_Thanh_Toan'=>intdiv($paid,100).'.'.str_pad((string)($paid%100),2,'0',STR_PAD_LEFT),
-        'Con_Lai'=>tienBookingTuDonVi(max(0,(int)str_replace('.','',$h['Tong_Tien'])-(int)str_replace('.','',$h['Giam_Gia'])-$paid)),'Thu_Nghiem'=>count(array_filter($payments,static fn($t)=>$t['Cong_Thanh_Toan']==='PAWNEST_DEMO'))>0];
+        'Con_Lai'=>tienBookingTuDonVi(max(0,(int)str_replace('.','',$h['Tong_Tien'])-(int)str_replace('.','',$h['Giam_Gia'])-$paid)),'Thu_Nghiem'=>count(array_filter($payments,static fn($t)=>$t['Cong_Thanh_Toan']==='PAWNEST_DEMO'))>0,'qr'=>$qr];
 }
 
 function tienBookingTuDonVi(int $n):string{return intdiv($n,100).'.'.str_pad((string)($n%100),2,'0',STR_PAD_LEFT);}

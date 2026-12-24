@@ -503,7 +503,7 @@
             }
             state.perfRows = execData.tabs?.summary?.rows || [];
             state.perfTotals = execData.tabs?.summary?.totals || null;
-            els.status.textContent = 'Đã đồng bộ dữ liệu thực tế từ api/chi-nhanh.php, api/bao-cao.php, api/dich-vu-dat-lich.php và api/phong.php.';
+            els.status.textContent = '';
             if (state.tab === 'performance') renderPerfTab();
             else renderInfoTab();
         } catch (err) {

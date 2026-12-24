@@ -146,7 +146,7 @@
         const pets=(d.Ho_So_Thu_Cung||[]).map(p=>`<p><b>${esc(p.Ten_TC)}</b> · ${esc([p.Loai,p.Giong,p.Can_Nang_Kg&&p.Can_Nang_Kg+' kg',p.Ghi_Chu_Suc_Khoe].filter(Boolean).join(' · '))}</p>`).join('');
         const charges=d.Chi_Phi?panel('Chi phí và hóa đơn',`<div class="service-money"><div>Tổng sau giảm<b>${amount(d.Chi_Phi.Sau_Giam)}</b></div><div>Đã trả<b>${amount(d.Chi_Phi.Da_Thanh_Toan)}</b></div><div>Còn lại<b>${P.bookingPaymentClosed(h.Trang_Thai,d.Trang_Thai_Giu)?'Không thu thêm':amount(d.Chi_Phi.Con_Lai)}</b></div></div>
             ${d.Hoa_Don?`<details><summary>${P.serviceCode(d.Hoa_Don.Ma_HD)} · ${esc(d.Hoa_Don.Trang_Thai)}</summary>${d.Hoa_Don.Chi_Tiet.map(x=>`<p>${esc(x.Ten_Khoan_Thu)} · ${amount(x.Thanh_Tien)}</p>`).join('')}</details>`:''}`)+
-            panel('Lịch sử giao dịch',table(['Thời gian','Giao dịch','Số tiền','Phương thức','Trạng thái'],d.Thanh_Toan.map(t=>[P.tableTime(t.Thoi_Diem_TT||t.Ngay_Tao),esc(t.Loai_GD)+' '+P.tableCode(t.Ma_TT),amount(t.So_Tien),esc(t.Phuong_Thuc_TT)+(t.Cong_Thanh_Toan==='PAWNEST_DEMO'?' · Thử nghiệm':''),badge(t.Trang_Thai)]))):'';
+            panel('Lịch sử giao dịch',table(['Thời gian','Giao dịch','Số tiền','Phương thức','Trạng thái'],d.Thanh_Toan.map(t=>[P.tableTime(t.Thoi_Diem_TT||t.Ngay_Tao),esc(t.Loai_GD)+' '+P.tableCode(t.Ma_TT),amount(t.So_Tien),esc(t.Phuong_Thuc_TT),badge(t.Trang_Thai)]))):'';
         const canPrint = reception && !closed({...h, Trang_Thai_Giu:d.Trang_Thai_Giu})
             && d.Hoa_Don?.Trang_Thai === 'Đã Phát Hành' && Number(d.Chi_Phi?.Con_Lai) === 0
             && !d.Thanh_Toan.some(t => ['Chưa Rõ', 'Thanh Toán Muộn'].includes(t.Trang_Thai));

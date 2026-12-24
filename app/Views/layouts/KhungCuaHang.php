@@ -6,7 +6,7 @@ $dungDauTrangDongBo = $hienTrangChu || $trangDongBoGiaoDien || in_array($trang, 
 $batHieuUngTuyet = false;
 $hienTuyetGiangSinh = $batHieuUngTuyet && (in_array($trang, ['trang-chu', 'dich-vu', 'luu-tru', 'quyen-gop', 'chi-nhanh'], true)
     || ($trang === 'san-pham' && in_array($loaiDanhMuc ?? '', ['cho', 'meo'], true)));
-$khuKhachHang = !in_array($trang, ['trang-chu', 'dang-nhap', 'dang-ky', 'quen-mat-khau'], true);
+$khuKhachHang = !in_array($trang, ['trang-chu', 'dang-nhap', 'dang-ky', 'quen-mat-khau', 'dat-lai-mat-khau'], true);
 $coTieuDeRieng = in_array($trang, [
     'dich-vu', 'chi-tiet-dich-vu', 'luu-tru', 'chi-tiet-luu-tru',
     'chi-nhanh', 'chi-tiet-chi-nhanh', 'san-pham', 'chi-tiet-san-pham', 'quyen-gop',
@@ -64,11 +64,82 @@ $buocMua = match ($trang) {
         <?php if ($khuKhachHang && !$coTieuDeRieng): ?>
         <div class="container customer-heading<?= $laTaiKhoan ? ' account-heading' : '' ?>">
             <?php if ($buocMua !== ''): ?>
-                <ol class="customer-progress" aria-label="Tiến trình mua hàng">
-                    <?php foreach (['Giỏ hàng', 'Thanh toán', 'Kết quả'] as $buoc): ?>
-                        <li<?= $buoc === $buocMua ? ' aria-current="step"' : '' ?>><?= h($buoc) ?></li>
-                    <?php endforeach; ?>
+                <ol class="customer-progress" aria-label="Tiến trình mua hàng" data-current-step="<?= h($buocMua) ?>">
+                    <?php if ($buocMua === 'Giỏ hàng'): ?>
+                        <li aria-current="step" data-progress-step="gio-hang">Giỏ hàng</li>
+                    <?php else: ?>
+                        <li data-progress-step="gio-hang"><a class="progress-step-link" href="<?= h(url('gio-hang')) ?>">Giỏ hàng</a></li>
+                    <?php endif; ?>
+                    <?php if ($buocMua === 'Thanh toán'): ?>
+                        <li aria-current="step" data-progress-step="thanh-toan">Thanh toán</li>
+                    <?php elseif ($buocMua === 'Giỏ hàng'): ?>
+                        <li data-progress-step="thanh-toan"><a class="progress-step-link is-disabled" href="<?= h(url('dat-hang')) ?>" aria-disabled="true" tabindex="-1">Thanh toán</a></li>
+                    <?php else: ?>
+                        <li class="is-disabled" data-progress-step="thanh-toan"><span>Thanh toán</span></li>
+                    <?php endif; ?>
+                    <?php if ($buocMua === 'Kết quả'): ?>
+                        <li aria-current="step" data-progress-step="ket-qua">Kết quả</li>
+                    <?php else: ?>
+                        <li class="is-disabled" data-progress-step="ket-qua"><span>Kết quả</span></li>
+                    <?php endif; ?>
                 </ol>
+                <script>
+                (() => {
+                    const nav = document.querySelector('.customer-progress');
+                    if (!nav) return;
+                    const accountId = <?= json_encode($user['Ma_TK'] ?? 'guest', JSON_UNESCAPED_UNICODE) ?>;
+                    const resultUrlKey = 'pawnest-last-order-result-url-' + accountId;
+                    const checkoutStep = nav.querySelector('[data-progress-step="thanh-toan"] > a');
+                    if (checkoutStep) {
+                        const syncCheckoutLink = () => {
+                            const btn = document.getElementById('cart-checkout');
+                            const enabled = !!btn && !btn.disabled;
+                            checkoutStep.classList.toggle('is-disabled', !enabled);
+                            if (enabled) {
+                                checkoutStep.removeAttribute('aria-disabled');
+                                checkoutStep.removeAttribute('tabindex');
+                            } else {
+                                checkoutStep.setAttribute('aria-disabled', 'true');
+                                checkoutStep.setAttribute('tabindex', '-1');
+                            }
+                        };
+                        checkoutStep.addEventListener('click', event => {
+                            const btn = document.getElementById('cart-checkout');
+                            if (!btn || btn.disabled) {
+                                event.preventDefault();
+                                return;
+                            }
+                            event.preventDefault();
+                            btn.click();
+                        });
+                        const observeCartButton = () => {
+                            const btn = document.getElementById('cart-checkout');
+                            if (!btn) return;
+                            syncCheckoutLink();
+                            new MutationObserver(syncCheckoutLink).observe(btn, { attributes: true, attributeFilter: ['disabled'] });
+                        };
+                        if (document.readyState === 'loading') {
+                            document.addEventListener('DOMContentLoaded', observeCartButton, { once: true });
+                        } else {
+                            observeCartButton();
+                        }
+                    }
+                    const resultStep = nav.querySelector('[data-progress-step="ket-qua"]');
+                    if (resultStep && !resultStep.hasAttribute('aria-current')) {
+                        try {
+                            const savedUrl = sessionStorage.getItem(resultUrlKey);
+                            if (savedUrl && /(?:ket-qua-dat-hang|ket-qua-thanh-toan)/.test(savedUrl)) {
+                                const link = document.createElement('a');
+                                link.className = 'progress-step-link';
+                                link.href = savedUrl;
+                                link.textContent = 'Kết quả';
+                                resultStep.classList.remove('is-disabled');
+                                resultStep.replaceChildren(link);
+                            }
+                        } catch {}
+                    }
+                })();
+                </script>
             <?php endif; ?>
             <h1><?= h($tenTrang) ?></h1>
         </div>
@@ -79,7 +150,7 @@ $buocMua = match ($trang) {
             <?php if (in_array($trang, ['tai-khoan-lich-dat', 'tai-khoan-chi-tiet-lich-dat', 'tai-khoan-quyen-gop', 'tai-khoan-chi-tiet-quyen-gop'], true)): ?>
                 <?php if (in_array($trang,['tai-khoan-lich-dat','tai-khoan-chi-tiet-lich-dat'],true)): ?>
                 <div class="notice" id="account-notice">Lịch đặt và tiến độ được cập nhật từ chi nhánh.</div>
-                <?php else: ?><div class="notice" id="account-notice">Màn này đang sử dụng dữ liệu demo.</div><?php endif; ?>
+                <?php else: ?><div class="notice" id="account-notice">Thông tin quyên góp được lưu trên trình duyệt của bạn.</div><?php endif; ?>
             <?php endif; ?>
             <div class="account-layout">
                 <?php require THU_MUC_VIEWS . '/Components/MenuTaiKhoan.php'; ?>
@@ -99,10 +170,10 @@ $buocMua = match ($trang) {
     <?php if ($canDocGioHang): ?>
         <script id="cart-catalog-data" type="application/json"><?= json_encode(['variants'=>$bienTheGioHang, 'branches'=>$danhMucChiNhanh], JSON_HEX_TAG | JSON_UNESCAPED_UNICODE) ?></script>
     <?php endif; ?>
-    <script id="pawnest-data" type="application/json"><?= json_encode(['products'=>$products,'catalogProducts'=>$danhMucSanPham === null ? null : array_map(static fn(array $p) => ['id'=>$p['id'], 'name'=>$p['name'], 'price'=>$p['price'], 'image'=>$p['image'], 'variantImage'=>$p['variantImage'], 'fallbackImage'=>$p['fallbackImage'], 'species'=>$phanLoaiDanhMuc[$p['id']][0] ?? null], $danhMucSanPham),'groups'=>$groups,'branches'=>$branches,'addresses'=>$addresses,'services'=>$services,'rooms'=>$rooms,'initial'=>$duLieuBanDau,'paths'=>$paths,'page'=>$trang,'accountId'=>$user['Ma_TK'] ?? null,'role'=>$user['Ma_VT'] ?? null,'csrfToken'=>layCsrfToken(),'authReturn'=>$authReturn], JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?></script>
+    <script id="pawnest-data" type="application/json"><?= json_encode(['products'=>$products,'catalogProducts'=>$danhMucSanPham === null ? null : array_map(static fn(array $p) => ['id'=>$p['id'], 'name'=>$p['name'], 'price'=>$p['price'], 'image'=>$p['image'], 'variantImage'=>$p['variantImage'], 'fallbackImage'=>$p['fallbackImage'], 'species'=>$phanLoaiDanhMuc[$p['id']][0] ?? null], $danhMucSanPham),'groups'=>$groups,'branches'=>$branches,'addresses'=>$addresses,'services'=>$services,'rooms'=>$rooms,'initial'=>$duLieuBanDau,'paths'=>$paths,'page'=>$trang,'accountId'=>$user['Ma_TK'] ?? null,'role'=>$user['Ma_VT'] ?? null,'csrfToken'=>layCsrfToken(),'authReturn'=>$authReturn,'openAuthModal'=>$openAuthModal ?? ''], JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?></script>
     <script src="js/Chung.js" defer></script>
     <script src="js/XacThuc.js" defer></script>
     <?php foreach ($cauHinh['js'] as $module): ?><script src="js/<?= h($module) ?>.js" defer></script><?php endforeach; ?>
-    <noscript><p class="container notice">Bật JavaScript để sử dụng giỏ hàng, đặt lịch và dữ liệu demo lưu trong trình duyệt.</p></noscript>
+    <noscript><p class="container notice">Bật JavaScript để sử dụng đầy đủ tính năng giỏ hàng và đặt lịch.</p></noscript>
 </body>
 </html>
