@@ -14,11 +14,11 @@
             </div>
             <div class="panel"><h2>Phương thức thanh toán</h2>
                 <label class="row"><span>Thanh toán khi nhận hàng (COD)</span><input type="radio" name="payment" value="COD" checked></label>
-                <label class="row"><span>Thanh toán trước bằng QR demo</span><input type="radio" name="payment" value="Trực Tuyến" disabled aria-describedby="checkout-payment-hint"></label>
-                <p class="hint" id="checkout-payment-hint" role="status">Đang kiểm tra điều kiện QR demo…</p>
+                <label class="row"><span>Thanh toán chuyển khoản QR</span><input type="radio" name="payment" value="Trực Tuyến" disabled aria-describedby="checkout-payment-hint"></label>
+                <p class="hint" id="checkout-payment-hint" role="status">Đang kiểm tra phương thức thanh toán trực tuyến…</p>
             </div>
             <div id="checkout-vouchers"></div>
         </fieldset>
-        <aside class="summary"><h2>Đơn hàng của bạn</h2><div id="checkout-items"></div><div class="row small"><span>Tạm tính</span><span id="checkout-subtotal">Chưa xác định</span></div><div class="row small"><span>Phí giao</span><span id="checkout-shipping">Chưa xác định</span></div><div class="row total"><span>Tổng cộng</span><span id="checkout-total">Chưa xác định</span></div><div id="checkout-quotes"></div><button class="btn outline wide" id="checkout-quote" type="button" disabled>Lấy báo giá</button><button class="btn wide" type="submit" disabled>Xác nhận đơn</button><p class="hint" id="checkout-status" role="status">Đang tải thông tin thanh toán…</p><a class="link" href="<?= h(url('gio-hang')) ?>">Quay lại giỏ hàng</a></aside>
+        <aside class="summary"><h2>Đơn hàng của bạn</h2><div id="checkout-items"></div><div class="row small"><span>Tạm tính</span><span id="checkout-subtotal">Chưa xác định</span></div><div class="row small"><span>Phí giao</span><span id="checkout-shipping">Chưa xác định</span></div><div class="row total"><span>Tổng cộng</span><span id="checkout-total">Chưa xác định</span></div><div id="checkout-quotes"></div><button class="btn outline wide" id="checkout-quote" type="button" disabled hidden>Thử tính lại báo giá</button><button class="btn wide" type="submit" disabled>Xác nhận đặt đơn</button><p class="hint" id="checkout-status" role="status">Đang tải thông tin thanh toán…</p><a class="link" href="<?= h(url('gio-hang')) ?>">Quay lại giỏ hàng</a></aside>
     </form>
 </div>

@@ -426,18 +426,81 @@ body:has(.booking-prototype) .footer-bottom{display:none}
     margin-top: 6px;
 }
 .booking-prototype .booking-demo-actions {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px 16px;
+    display: grid;
+    gap: 14px;
     margin-top: 16px;
     padding-top: 16px;
     border-top: 1px solid var(--line);
 }
-.booking-prototype .booking-demo-actions :is(h3, p) { margin: 0; }
+.booking-prototype .booking-demo-header :is(h3, p) { margin: 0; }
+.booking-prototype .booking-qr-panel {
+    display: grid;
+    gap: 12px;
+    padding: clamp(14px, 2.2vw, 20px);
+    border: 1px solid #c8d4e1;
+    border-radius: 14px;
+    background: #fff;
+}
+.booking-prototype .booking-qr-panel h4 {
+    margin: 0;
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.4;
+}
+.booking-prototype .booking-qr-notice {
+    margin: 0;
+    padding: 10px 14px;
+    border: 1px solid #c8d4e1;
+    border-radius: 10px;
+    background: #e5eef7;
+    color: var(--ink);
+    font-size: 13px;
+}
+.booking-prototype .booking-qr-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 16px 24px;
+    align-items: center;
+}
+.booking-prototype .booking-qr-meta {
+    display: grid;
+    gap: 8px;
+}
+.booking-prototype .booking-qr-meta p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+}
+.booking-prototype .booking-qr-meta strong {
+    color: var(--ink);
+    overflow-wrap: anywhere;
+}
+.booking-prototype .booking-qr-media {
+    display: grid;
+    place-items: center;
+    padding: 10px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #fff;
+}
+.booking-prototype .booking-qr-media img {
+    display: block;
+    width: min(240px, 100%);
+    height: auto;
+}
+.booking-prototype .booking-demo-submit {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+}
 @media (max-width: 650px) {
     .booking-prototype .booking-money-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .booking-prototype .booking-qr-body { grid-template-columns: minmax(0, 1fr); }
+    .booking-prototype .booking-qr-media { justify-self: center; }
+    .booking-prototype .booking-demo-submit { justify-content: stretch; }
+    .booking-prototype .booking-demo-submit .btn { width: 100%; }
 }
 @media (max-width: 420px) {
     .booking-prototype :is(.booking-voucher-fields, .booking-confirm-amounts) { grid-template-columns: minmax(0, 1fr); }

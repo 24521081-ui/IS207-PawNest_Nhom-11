@@ -15,7 +15,8 @@
     const muaTheoKhoangCach = Array.isArray(buyNow) && buyNow[0]?.criterion === 'khoang-cach';
     const orderApi = (action, body) => P.api('api/don-hang.php?action=' + action, body ? {method:'POST', body} : {});
     let checkoutLines = [], addresses = [], shippingMethods = [], quote = null, pendingOrder = null;
-    let busy = false, finished = false;
+    let busy = false, quoting = false, finished = false, quoteFailed = false;
+    let quoteSeq = 0, quoteTimer = null;
 
     function selectedShipping() {
         return shippingMethods.find(method => method.Ma_PTG === shippingField.value);
@@ -25,6 +26,12 @@
         return Number(method?.Nhan_Tai_Cua_Hang) === 1;
     }
 
+    function canRequestQuote() {
+        const destination = selectedShipping();
+        if (!destination || !checkoutLines.length) return false;
+        return pickup(destination) || !!addressField.value;
+    }
+
     function checkoutControls() {
         const fields = $('#checkout-fields');
         const destination = selectedShipping();
@@ -32,22 +39,33 @@
         addressPanel.hidden = !requiresAddress;
         addressField.required = requiresAddress;
         fields.disabled = busy || !!pendingOrder || finished;
-        quoteButton.disabled = fields.disabled || !destination || !checkoutLines.length ||
-            (requiresAddress && !addressField.value);
-        submitButton.disabled = busy || finished || (!quote && !pendingOrder);
+        quoteButton.hidden = finished || !!pendingOrder || !quoteFailed;
+        quoteButton.textContent = 'Thử tính lại báo giá';
+        quoteButton.disabled = fields.disabled || quoting || !canRequestQuote();
+        submitButton.hidden = finished;
+        submitButton.disabled = busy || quoting || finished || (!quote && !pendingOrder);
         submitButton.textContent = pendingOrder ? 'Kiểm tra lại kết quả đặt đơn' :
             quote?.partial ? 'Đặt các đơn đã báo giá' : 'Xác nhận đặt đơn';
-        checkoutForm.setAttribute('aria-busy', String(busy));
+        checkoutForm.setAttribute('aria-busy', String(busy || quoting));
         const address = addresses.find(row => row.Ma_DC === addressField.value);
         $('#checkout-address').textContent = address ? address.Ten_Nguoi_Nhan + ' · ' + address.SDT :
             addresses.length ? 'Chọn địa chỉ nhận hàng.' : 'Thêm địa chỉ nhận hàng trong sổ địa chỉ.';
     }
 
-    function invalidateCheckoutQuote() {
+    function invalidateCheckoutQuote(statusMessage) {
+        clearTimeout(quoteTimer);
+        quoteTimer = null;
+        quoteSeq += 1;
+        quoting = false;
         quote = null;
+        quoteFailed = false;
         P.mount('#checkout-quotes', '');
         for (const name of ['subtotal', 'shipping', 'total']) $('#checkout-' + name).textContent = 'Chưa xác định';
-        checkoutStatus.textContent = 'Lấy báo giá trước khi xác nhận đơn.';
+        checkoutStatus.textContent = statusMessage ?? (
+            !selectedShipping() ? 'Chọn cách nhận hàng để tự động tính phí giao và tổng tiền.' :
+                !canRequestQuote() ? 'Chọn địa chỉ nhận hàng để tự động tính phí giao và tổng tiền.' :
+                    'Đang tính phí giao và tổng tiền...'
+        );
         checkoutControls();
     }
 
@@ -79,11 +97,21 @@
 
     async function renderCheckout() {
         if (source.role !== 'VT01') {
-            if (!source.accountId) location.assign(P.url('dang-nhap', {next:'dat-hang'}));
+            if (!source.accountId) {
+                if (typeof P.openAuthModal === 'function') {
+                    P.openAuthModal('login', {
+                        returnUrl: P.url('dat-hang'),
+                        status: 'Vui lòng đăng nhập để tiếp tục thanh toán.',
+                    });
+                } else {
+                    location.assign(P.url('dang-nhap', {next:'dat-hang'}));
+                }
+            }
             else checkoutStatus.textContent = 'Thanh toán dành cho tài khoản khách hàng.';
             return;
         }
         busy = true;
+        let shouldAutoQuote = false;
         checkoutControls();
         try {
             // Lỗi cấu hình chỉ khóa QR demo; COD vẫn tiếp tục hoạt động.
@@ -91,11 +119,11 @@
                 const {data} = await P.api('api/thanh-toan.php?action=cau-hinh');
                 onlinePayment.disabled = data.demo !== true;
                 paymentHint.textContent = data.demo === true ?
-                    'QR chỉ mô phỏng. Không chuyển tiền thật. Nhân viên xác nhận thanh toán demo.' :
-                    'QR demo chưa khả dụng cho tài khoản hoặc môi trường này. Bạn có thể chọn COD.';
+                    'Quét mã QR để thanh toán trực tuyến và xác nhận trong 15 phút.' :
+                    'Thanh toán chuyển khoản QR tạm chưa khả dụng. Bạn có thể chọn COD.';
             } catch (error) {
                 onlinePayment.disabled = true;
-                paymentHint.textContent = 'Chưa kiểm tra được cấu hình QR demo. Bạn có thể chọn COD.';
+                paymentHint.textContent = 'Chưa kiểm tra được phương thức thanh toán trực tuyến. Bạn có thể chọn COD.';
                 if (error.status === 401) throw error;
             }
             const saved = JSON.parse(sessionStorage.getItem(pendingKey) || 'null');
@@ -148,14 +176,21 @@
                 return;
             }
             renderCheckoutLines();
-            checkoutStatus.textContent = shippingMethods.length ?
-                'Chọn cách nhận hàng và lấy báo giá để kiểm tra tổng tiền.' :
-                'Chưa có phương thức nhận hàng khả dụng.';
+            if (canRequestQuote()) {
+                shouldAutoQuote = true;
+            } else {
+                checkoutStatus.textContent = !shippingMethods.length ?
+                    'Chưa có phương thức nhận hàng khả dụng.' :
+                    'Chọn địa chỉ nhận hàng để tự động tính phí giao và tổng tiền.';
+            }
         } catch (error) {
             displayCheckoutError(error);
         } finally {
             busy = false;
             checkoutControls();
+        }
+        if (shouldAutoQuote) {
+            void getCheckoutQuote();
         }
     }
 
@@ -194,15 +229,27 @@
         $('#checkout-total').textContent = accepted ? money(data.total) : 'Chưa xác định';
     }
 
-    async function getCheckoutQuote() {
-        if (busy || pendingOrder || !checkoutForm.reportValidity()) return;
-        invalidateCheckoutQuote();
-        busy = true;
+    async function getCheckoutQuote({manual = false} = {}) {
+        if (busy || finished || pendingOrder) return;
+        clearTimeout(quoteTimer);
+        quoteTimer = null;
+        if (!canRequestQuote()) return;
+        if (manual ? !checkoutForm.reportValidity() : !checkoutForm.checkValidity()) {
+            checkoutStatus.textContent = 'Kiểm tra lại thông tin nhận hàng hoặc mã giảm giá.';
+            return;
+        }
+        const seq = ++quoteSeq;
+        quote = null;
+        quoteFailed = false;
+        quoting = true;
+        P.mount('#checkout-quotes', '');
+        for (const name of ['subtotal', 'shipping', 'total']) $('#checkout-' + name).textContent = 'Chưa xác định';
+        checkoutStatus.textContent = 'Đang tính phí giao và tổng tiền...';
         checkoutControls();
-        checkoutStatus.textContent = 'Đang kiểm tra giá, tồn và phí giao…';
         try {
             const body = makeQuoteBody();
             const {data} = await orderApi('bao-gia', body);
+            if (seq !== quoteSeq || finished || pendingOrder) return;
             showCheckoutQuote(data);
             const accepted = data.branches.filter(branch => branch.success);
             const partial = accepted.length < data.branches.length;
@@ -220,14 +267,30 @@
                     }
                 };
             }
+            quoteFailed = !accepted.length;
             checkoutStatus.textContent = !accepted.length ? 'Chưa có chi nhánh nhận đơn. Kiểm tra lỗi từng chi nhánh.' :
                 partial ? 'Chỉ các chi nhánh có báo giá hợp lệ được gửi khi bạn xác nhận.' :
                     'Kiểm tra thông tin và tổng tiền trước khi đặt.';
         } catch (error) {
+            if (seq !== quoteSeq || finished || pendingOrder) return;
+            quoteFailed = true;
             displayCheckoutError(error);
         } finally {
-            busy = false;
-            checkoutControls();
+            if (seq === quoteSeq) {
+                quoting = false;
+                checkoutControls();
+            }
+        }
+    }
+
+    function scheduleAutoQuote(delayMs = 0) {
+        if (busy || finished || pendingOrder) return;
+        invalidateCheckoutQuote();
+        if (!canRequestQuote()) return;
+        if (delayMs > 0) {
+            quoteTimer = setTimeout(() => void getCheckoutQuote(), delayMs);
+        } else {
+            void getCheckoutQuote();
         }
     }
 
@@ -278,7 +341,10 @@
 
     async function placeCheckoutOrder(event) {
         event.preventDefault();
-        if (busy || finished || (!quote && !pendingOrder)) return;
+        if (busy || quoting || finished || (!quote && !pendingOrder)) return;
+        clearTimeout(quoteTimer);
+        quoteTimer = null;
+        quoteSeq += 1;
         busy = true;
         const attempt = pendingOrder ?? quote;
         try {
@@ -295,16 +361,58 @@
             const {data} = await orderApi('dat-don', attempt.body);
             const branches = data.branches;
             const expected = new Set(attempt.body.lines.map(line => line.branch_id.toUpperCase()));
+            const unavailable = branches.find(branch => !branch.success && branch.status === 503 && branch.message);
             if (branches.length !== expected.size || !branches.every(branch =>
                 expected.delete(branch.Ma_CN) && (branch.success ? !!branch.order?.Ma_DH : branch.status < 500))) {
-                throw new Error('Chưa xác định được kết quả của tất cả chi nhánh. Hãy kiểm tra lại.');
+                throw new Error(unavailable ? unavailable.message : 'Chưa xác định được kết quả của tất cả chi nhánh. Hãy kiểm tra lại.');
             }
             const successes = branches.filter(branch => branch.success);
+            const failedBranches = branches.filter(branch => !branch.success).concat(attempt.excluded ?? []);
             finishCheckout(branches, attempt);
             sessionStorage.removeItem(pendingKey);
             pendingOrder = null;
             quote = null;
             finished = successes.length > 0 || !checkoutLines.length;
+            quoteFailed = !finished;
+            const onlinePending = successes.filter(branch =>
+                branch.order?.Phuong_Thuc_TT === 'Trực Tuyến' && branch.order?.Trang_Thai === 'Chờ Thanh Toán');
+            if (successes.length > 0) {
+                const accountKey = source.accountId ?? 'guest';
+                const orderIds = successes.map(branch => branch.order.Ma_DH);
+                const resultParams = orderIds.length > 1
+                    ? { id: orderIds[0], ids: orderIds.join(',') }
+                    : { id: orderIds[0] };
+                const resultPayload = {
+                    mode: onlinePending.length ? 'payment' : 'order',
+                    createdAt: Date.now(),
+                    accountId: accountKey,
+                    orders: successes.map(branch => ({
+                        Ma_DH: branch.order.Ma_DH,
+                        Ma_CN: branch.Ma_CN ?? branch.order.Ma_CN ?? '',
+                        Ten_CN: branch.Ten_CN ?? branch.Ma_CN ?? '',
+                        Trang_Thai: branch.order.Trang_Thai ?? 'Chờ Xử Lý',
+                        Phuong_Thuc_TT: branch.order.Phuong_Thuc_TT ?? attempt.body.payment ?? 'COD',
+                        Tong_Tien: branch.order.Tong_Tien ?? null,
+                    })),
+                    failed: failedBranches.map(branch => ({
+                        Ma_CN: branch.Ma_CN ?? '',
+                        Ten_CN: branch.Ten_CN ?? branch.Ma_CN ?? '',
+                        message: branch.message ?? 'Không thể tạo đơn ở chi nhánh này.',
+                    })),
+                };
+                try {
+                    sessionStorage.setItem('pawnest-last-order-result-' + accountKey, JSON.stringify(resultPayload));
+                } catch {}
+                if (!onlinePending.length) {
+                    const resultUrl = P.url('ket-qua-dat-hang', resultParams);
+                    try {
+                        sessionStorage.setItem('pawnest-last-order-result-url-' + accountKey, resultUrl);
+                    } catch {}
+                    void loadServerCart().catch(() => {});
+                    location.assign(resultUrl);
+                    return;
+                }
+            }
             await showCheckoutResult(branches, attempt.excluded ?? []);
             checkoutStatus.textContent = successes.length ?
                 successes.length === branches.length && !attempt.excluded?.length ?
@@ -321,9 +429,19 @@
         }
     }
 
-    $('#checkout-fields').addEventListener('input', invalidateCheckoutQuote);
-    $('#checkout-fields').addEventListener('change', invalidateCheckoutQuote);
-    quoteButton.addEventListener('click', () => void getCheckoutQuote());
+    $('#checkout-fields').addEventListener('change', event => {
+        const target = event.target;
+        if (target === shippingField || target === addressField || target?.name === 'payment') {
+            scheduleAutoQuote(0);
+        }
+    });
+    $('#checkout-fields').addEventListener('input', event => {
+        const target = event.target;
+        if (target?.name === 'note' || target?.matches?.('[data-checkout-voucher]')) {
+            scheduleAutoQuote(500);
+        }
+    });
+    quoteButton.addEventListener('click', () => void getCheckoutQuote({manual: true}));
     checkoutForm.addEventListener('submit', placeCheckoutOrder);
     void renderCheckout();
 })();

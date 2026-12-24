@@ -25,6 +25,10 @@
     background: #fff;
     color: var(--cart-accent);
 }
+.customer-page:has(> .cart-page) .customer-progress a.progress-step-link:not(.is-disabled):hover,
+.customer-page:has(> .cart-page) .customer-progress a.progress-step-link:not(.is-disabled):focus-visible {
+    color: var(--cart-accent);
+}
 
 .storefront .cart-page .cart-layout {
     grid-template-columns: minmax(0, 1fr) minmax(270px, .38fr);

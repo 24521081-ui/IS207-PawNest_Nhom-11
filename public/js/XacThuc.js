@@ -339,12 +339,76 @@ function searchResults(query) {
         `<a class="search-result" href="${P.url('chi-tiet-san-pham', { id: product.id })}">${product.variantImage || product.image || product.fallbackImage ? `<img src="${esc(product.variantImage || product.image || product.fallbackImage)}" alt="">` : ''}<div><b>${esc(product.name)}</b>${esc(Number(product.price).toLocaleString('vi-VN'))} ₫</div></a>`
     ).join(''));
 }
+function resolveAuthReturnFromUrl(targetUrl) {
+    const explicit = targetUrl.searchParams.get('return') || targetUrl.searchParams.get('authReturn');
+    if (explicit) {
+        try {
+            const parsed = new URL(explicit, location.href);
+            const page = parsed.searchParams.get('trang');
+            if (parsed.origin === location.origin && !['dang-nhap', 'dang-ky', 'quen-mat-khau', 'dat-lai-mat-khau'].includes(page)) {
+                return (parsed.pathname.split('/').pop() || 'index.php') + parsed.search + parsed.hash;
+            }
+        } catch { /* Bỏ qua tham số return không hợp lệ. */ }
+    }
+    const next = targetUrl.searchParams.get('next');
+    if (next && !['dang-nhap', 'dang-ky', 'quen-mat-khau', 'dat-lai-mat-khau'].includes(next)) {
+        const params = {};
+        for (const key of ['id', 'dich-vu', 'cn', 'goi', 'tiep-tuc', 'yeu-cau', 'ban-nhap', 'thu-cung', 'nhom', 'loai-sp', 'q']) {
+            if (targetUrl.searchParams.has(key)) params[key] = targetUrl.searchParams.get(key);
+        }
+        return P.url(next, params);
+    }
+    return '';
+}
+
+P.openAuthModal = function openAuthModal(mode = 'login', options = {}) {
+    const normalized = mode === 'register' || mode === 'dang-ky' ? 'register' : 'login';
+    if ('returnUrl' in options) {
+        source.authReturn = options.returnUrl || '';
+    }
+    auth(normalized, {
+        email: options.email || '',
+        status: options.status || '',
+        focusTab: Boolean(options.focusTab),
+    });
+};
+
+document.addEventListener('click', event => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = event.target.closest('a[href]');
+    if (!link || (link.target && link.target !== '_self')) return;
+    let targetUrl;
+    try {
+        targetUrl = new URL(link.getAttribute('href'), location.href);
+    } catch {
+        return;
+    }
+    if (targetUrl.origin !== location.origin) return;
+    const targetPage = targetUrl.searchParams.get('trang');
+    if (targetPage === 'dang-nhap' || targetPage === 'dang-ky') {
+        event.preventDefault();
+        const returnUrl = resolveAuthReturnFromUrl(targetUrl);
+        P.openAuthModal(targetPage === 'dang-ky' ? 'register' : 'login', { returnUrl });
+        return;
+    }
+    if (!source.accountId && (targetPage === 'dat-lich' || targetPage === 'gio-hang' || targetPage === 'dat-hang')) {
+        event.preventDefault();
+        const returnUrl = (targetUrl.pathname.split('/').pop() || 'index.php') + targetUrl.search + targetUrl.hash;
+        const statusMap = {
+            'dat-lich': 'Vui lòng đăng nhập để đặt lịch dịch vụ.',
+            'gio-hang': 'Vui lòng đăng nhập để xem giỏ hàng của bạn.',
+            'dat-hang': 'Vui lòng đăng nhập để tiếp tục thanh toán.',
+        };
+        P.openAuthModal('login', { returnUrl, status: statusMap[targetPage] || '' });
+    }
+});
+
 const authPage = $('#auth-page');
-if (source.authReturn) {
-    $('#header button[onclick="accountMenu()"]').focus({ preventScroll: true });
-    auth(P.page === 'dang-ky' ? 'register' : 'login');
+if (source.openAuthModal || source.authReturn) {
+    $('#header button[onclick="accountMenu()"]')?.focus({ preventScroll: true });
+    auth(source.openAuthModal === 'dang-ky' || P.page === 'dang-ky' ? 'register' : 'login');
 } else if (authPage) {
-    auth(authPage.dataset.authMode, { standalone: true });
+    auth(authPage.dataset.authMode);
 }
 
 function openRecoveryModal(identifier) {
@@ -385,6 +449,11 @@ function bindRecoveryForm(recoveryForm) {
             recoveryForm.reset();
             if (reset) {
                 recoveryForm.querySelectorAll('input').forEach(input => { input.disabled = true; });
+                history.replaceState(null, '', P.url('dang-nhap'));
+                P.openAuthModal('login', {
+                    returnUrl: '',
+                    status: result.message || 'Đặt lại mật khẩu thành công. Vui lòng đăng nhập lại.',
+                });
                 return;
             }
         } catch (error) {

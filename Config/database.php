@@ -23,5 +23,7 @@ function database(): PDO
             PDO::ATTR_EMULATE_PREPARES => false,
             PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
         ]);
+    require_once dirname(__DIR__) . '/app/Models/MaDinhDanh.php';
+    damBaoBoDemDinhDanh($db);
     return $db;
 }

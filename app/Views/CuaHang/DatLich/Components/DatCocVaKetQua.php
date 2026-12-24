@@ -13,12 +13,22 @@
             </div>
         </div>
         <div class="booking-demo-actions">
-            <div>
-                <h3>Thanh toán thử nghiệm</h3>
-                <p class="hint">Mô phỏng đặt cọc, không thu tiền thật.</p>
+            <div class="booking-demo-header">
+                <h3>Thanh toán đặt cọc</h3>
+                <p class="hint">Thanh toán tiền cọc trực tuyến để giữ chỗ lịch hẹn.</p>
             </div>
-            <input type="hidden" id="booking-payment-scenario" value="thanh-cong">
-            <button type="button" class="btn" id="booking-pay-demo">Thanh toán thử nghiệm</button>
+            <div id="booking-qr-box" class="booking-qr-panel" hidden>
+                <h4 id="booking-qr-title">Thanh toán chuyển khoản QR</h4>
+                <p class="booking-qr-notice">Quét mã QR để thanh toán tiền cọc trực tuyến và xác nhận trong thời gian giữ chỗ.</p>
+                <div class="booking-qr-body">
+                    <div id="booking-qr-meta" class="booking-qr-meta"></div>
+                    <div id="booking-qr-media" class="booking-qr-media"></div>
+                </div>
+            </div>
+            <div class="booking-demo-submit">
+                <input type="hidden" id="booking-payment-scenario" value="thanh-cong">
+                <button type="button" class="btn" id="booking-pay-demo">Xác nhận đã thanh toán</button>
+            </div>
         </div>
     </div>
     <div id="booking-expired-note" class="booking-recovery-note" hidden>Lượt giữ chỗ đã kết thúc. Các lựa chọn vẫn được giữ để bạn kiểm tra và đặt lại; tài nguyên chưa được giữ.</div>

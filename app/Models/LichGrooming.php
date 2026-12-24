@@ -9,7 +9,7 @@ function chinhSachGrooming(): array
         'nhan_vien_luu_tru' => 2, 'max_nodes' => 50000, 'max_body_bytes' => 65536,
         'max_pets' => 200, 'max_lua_chon' => 2000, 'so_ngay_tim_thay_the' => 7];
 }
-
+    
 function khoangGroomingHopLe(mixed $k): bool
 {
     return is_array($k) && isset($k['start'], $k['end']) && is_int($k['start'])

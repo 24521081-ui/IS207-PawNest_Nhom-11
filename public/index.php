@@ -399,7 +399,7 @@ $adminRouteConfig = [
 'system-services'=>['role'=>'VT06','page'=>'services','ten'=>'Dịch vụ grooming','moTa'=>'Tra cứu thời lượng và giá dịch vụ.'],
 'system-room-types'=>['role'=>'VT06','page'=>'room-types','ten'=>'Loại phòng','moTa'=>'Tra cứu sức chứa và giá phòng theo đêm.'],
 'system-donations'=>['role'=>'VT06','page'=>'donations','ten'=>'Quản lý quyên góp','moTa'=>'Theo dõi các chương trình quyên góp.'],
-'system-returns'=>['role'=>'VT06','page'=>'returns','ten'=>'Trả hàng và hoàn tiền','moTa'=>'Hoàn tiền mô phỏng. Khách hàng sẽ không nhận được tiền.'],
+'system-returns'=>['role'=>'VT06','page'=>'returns','ten'=>'Trả hàng và hoàn tiền','moTa'=>'Quản lý yêu cầu trả hàng và hoàn tiền đơn hàng.'],
 'system-reports'=>['role'=>'VT06','page'=>'reports','ten'=>'Báo cáo tổng hợp','moTa'=>'So sánh doanh thu, đơn hàng và lịch đặt giữa các chi nhánh.'],
 'system-profile'=>['role'=>'VT06','page'=>'profile','ten'=>'Hồ sơ cá nhân','moTa'=>'Thông tin phiên đăng nhập.'],
 ];
@@ -455,7 +455,7 @@ $returnParams = static function (string $route) use ($danhSachTrang): array {
     return $params;
 };
 $adminPreview = false;
-$thamSoQuayLai = static function (string $trangDich) use ($danhSachTrang, $branches, $services): array {
+$thamSoQuayLai = static function (string $trangDich) use ($danhSachTrang): array {
     $file = $danhSachTrang[$trangDich]['file'] ?? '';
     if ($trangDich === 'dat-lich') {
         $loai = thamSo('dich-vu');
@@ -472,6 +472,15 @@ $thamSoQuayLai = static function (string $trangDich) use ($danhSachTrang, $branc
         if (thamSo('ban-nhap') === '1') $params['ban-nhap'] = '1';
         return $params;
     }
+    if (in_array($trangDich, ['gio-hang', 'dat-hang', 'thanh-toan'], true)) {
+        return ['next' => $trangDich];
+    }
+    if ($trangDich === 'chi-tiet-san-pham') {
+        $id = thamSo('id');
+        return preg_match('/^[a-z0-9-]{1,64}$/iD', $id)
+            ? ['next' => 'chi-tiet-san-pham', 'id' => $id]
+            : ['next' => 'san-pham'];
+    }
     if (!str_starts_with($file, 'TaiKhoan/')) {
         return [];
     }
@@ -482,6 +491,7 @@ $thamSoQuayLai = static function (string $trangDich) use ($danhSachTrang, $branc
         : ['next' => $trangDich];
 };
 $authReturn = '';
+$openAuthModal = '';
 $trangVanHanh = ['khu-nhan-vien', ...array_keys($dieuHuongVanHanh)];
 $menuVanHanh = [];
 require_once THU_MUC_GOC . '/app/Core/XacThuc.php';
@@ -550,7 +560,7 @@ try {
         exit;
     }
 
-    if ($user && $user['Ma_VT'] !== 'VT01' && $trang === 'dang-nhap') {
+    if ($user && $user['Ma_VT'] !== 'VT01' && in_array($trang, ['dang-nhap', 'dang-ky'], true)) {
         $role = $user['Ma_VT'];
         $next = thamSo('next');
         $target = $danhSachTrang[$next] ?? [];
@@ -637,17 +647,34 @@ try {
             exit;
         }
     }
+    if ($cauHinh && !$user && in_array($trang, ['gio-hang', 'dat-hang'], true)) {
+        header('Cache-Control: no-store');
+        header('Location: ' . url('dang-nhap', $thamSoQuayLai($trang)));
+        exit;
+    }
     if (in_array($trang, ['dang-nhap', 'dang-ky'], true)) {
+        header('Cache-Control: no-store');
         $quayLai = $thamSoQuayLai(thamSo('next'));
         if ($quayLai !== []) {
-            header('Cache-Control: no-store');
             $trangDich = $quayLai['next'];
             unset($quayLai['next']);
             $authReturn = url($trangDich, $quayLai);
-            if (($user['Ma_VT'] ?? null) === 'VT01') {
-                header('Location: ' . $authReturn);
-                exit;
+        } else {
+            $returnParam = thamSo('return', thamSo('authReturn'));
+            if ($returnParam !== '' && str_starts_with($returnParam, 'index.php?')) {
+                parse_str(substr($returnParam, strlen('index.php?')), $parsedReturn);
+                $returnPage = is_string($parsedReturn['trang'] ?? null) ? $parsedReturn['trang'] : '';
+                if ($returnPage !== '' && isset($danhSachTrang[$returnPage]) && !in_array($returnPage, ['dang-nhap', 'dang-ky'], true)) {
+                    $authReturn = $returnParam;
+                }
             }
+        }
+        if (($user['Ma_VT'] ?? null) === 'VT01') {
+            header('Location: ' . ($authReturn !== '' ? $authReturn : url('tai-khoan')));
+            exit;
+        }
+        if (!$user) {
+            $openAuthModal = $trang;
         }
     }
 } catch (LoiXacThuc $e) {
@@ -767,7 +794,7 @@ try {
     error_log('PawNest public catalog: ' . $e->getCode());
 }
 $laTrangMuaHang = in_array($trang, ['san-pham', 'gio-hang', 'dat-hang', 'thanh-toan'], true);
-$canDocGioHang = $laTrangMuaHang || $trang === 'trang-chu';
+$canDocGioHang = $laTrangMuaHang || $trang === 'trang-chu' || $openAuthModal !== '';
 if ($laChiTietThat || $laTrangMuaHang) header('Cache-Control: no-store');
 if ($laDanhMucDichVu || $laChiTietThat || $canDocGioHang) {
     try {
@@ -823,9 +850,12 @@ if ($trang === 'chi-tiet-san-pham') {
             : ['ten'=>'Không tìm thấy sản phẩm', 'file'=>'Errors/KhongTimThay.php', 'js'=>[]];
     }
 }
+if ($openAuthModal !== '') {
+    $cauHinh['js'] = array_values(array_unique([...$cauHinh['js'], ...$danhSachTrang['trang-chu']['js']]));
+}
 $tenTrang = $cauHinh['ten'];
 $tieuDeTrang = $tenTrang . ' | PawNest';
-$fileNoiDung = THU_MUC_VIEWS . '/' . ($authReturn !== '' ? $danhSachTrang['trang-chu']['file'] : $cauHinh['file']);
+$fileNoiDung = THU_MUC_VIEWS . '/' . ($openAuthModal !== '' || $authReturn !== '' ? $danhSachTrang['trang-chu']['file'] : $cauHinh['file']);
 $laTaiKhoan = str_starts_with($cauHinh['file'], 'TaiKhoan/');
 $fileKhung = THU_MUC_VIEWS . '/layouts/' . ($laTaiKhoan ? 'KhungTaiKhoan.php' : 'KhungCuaHang.php');
 if (!is_file($fileNoiDung) || !is_file($fileKhung)) {

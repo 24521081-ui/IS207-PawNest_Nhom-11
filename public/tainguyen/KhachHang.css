@@ -64,6 +64,31 @@ body:has(.customer-page) .modal-box:not(.auth-panel) {
     border-bottom: 2px solid currentColor;
 }
 
+.customer-progress a.progress-step-link {
+    color: var(--customer-ink);
+    text-decoration: none;
+    cursor: pointer;
+    opacity: .78;
+    transition: opacity .15s ease, color .15s ease, text-decoration-color .15s ease;
+}
+
+.customer-progress a.progress-step-link:hover,
+.customer-progress a.progress-step-link:focus-visible {
+    opacity: 1;
+    color: var(--customer-ink);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.customer-progress li.is-disabled,
+.customer-progress a.progress-step-link.is-disabled {
+    color: var(--muted);
+    opacity: .55;
+    cursor: default;
+    text-decoration: none;
+    pointer-events: none;
+}
+
 .customer-page .section {
     padding-block: clamp(28px, 4vw, 54px);
 }

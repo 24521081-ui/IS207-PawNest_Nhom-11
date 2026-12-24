@@ -7,10 +7,10 @@
     <h2><span class="booking-step">4</span>Thời gian lưu trú</h2>
     <span id="stay-title" hidden></span>
     <div class="booking-dates">
-    <fieldset class="booking-stay-date-card"><legend>Nhận phòng</legend><div class="booking-date-time"><label class="field">Ngày<input type="date" id="stay-start-date"></label><label class="field">Giờ (24h)<input type="text" inputmode="numeric" autocomplete="off" id="stay-start-time" placeholder="HH:MM" pattern="([01][0-9]|2[0-3]):[0-5][0-9]" maxlength="5"></label></div></fieldset>
-    <fieldset class="booking-stay-date-card"><legend>Trả phòng</legend><div class="booking-date-time"><label class="field">Ngày<input type="date" id="stay-end-date"></label><label class="field">Giờ (24h)<input type="text" inputmode="numeric" autocomplete="off" id="stay-end-time" placeholder="HH:MM" pattern="([01][0-9]|2[0-3]):[0-5][0-9]" maxlength="5"></label></div></fieldset>
+    <fieldset class="booking-stay-date-card"><legend>Nhận phòng</legend><div class="booking-date-time"><label class="field">Ngày<input type="date" id="stay-start-date"></label><label class="field">Giờ (24h)<input type="text" inputmode="numeric" autocomplete="off" id="stay-start-time" placeholder="HH:MM" pattern="(0[89]|1[0-9]):[0-5][0-9]|20:00" maxlength="5"></label></div></fieldset>
+    <fieldset class="booking-stay-date-card"><legend>Trả phòng</legend><div class="booking-date-time"><label class="field">Ngày<input type="date" id="stay-end-date"></label><label class="field">Giờ (24h)<input type="text" inputmode="numeric" autocomplete="off" id="stay-end-time" placeholder="HH:MM" pattern="(0[89]|1[0-9]):[0-5][0-9]|20:00" maxlength="5"></label></div></fieldset>
     <datalist id="stay-clock">
-        <?php for ($minute=0; $minute<1440; $minute+=30): ?>
+        <?php for ($minute=480; $minute<=1200; $minute+=30): ?>
             <option value="<?= sprintf('%02d:%02d', intdiv($minute,60), $minute%60) ?>"></option>
         <?php endfor; ?>
     </datalist>

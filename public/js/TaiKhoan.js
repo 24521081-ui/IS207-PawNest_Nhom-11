@@ -34,7 +34,16 @@ function petModal(id, options = {}) {
         return;
     }
     if (source.role !== 'VT01') {
-        if (!source.accountId) location.assign(P.url('dang-nhap', { next: P.page }));
+        if (!source.accountId) {
+            if (typeof P.openAuthModal === 'function') {
+                P.openAuthModal('login', {
+                    returnUrl: P.url(P.page),
+                    status: 'Vui lòng đăng nhập để quản lý hồ sơ thú cưng.',
+                });
+            } else {
+                location.assign(P.url('dang-nhap', { next: P.page }));
+            }
+        }
         else notify('Hồ sơ thú cưng dành cho tài khoản khách hàng.');
         return;
     }
@@ -51,7 +60,7 @@ function petModal(id, options = {}) {
                 <label class="field">Giống<input name="breed" maxlength="100" value="${esc(pet?.breed)}"></label>
                 <label class="field">Giới tính<select name="sex">${['', 'Đực', 'Cái'].map(sex => `<option value="${sex}" ${sex === (pet?.sex ?? '') ? 'selected' : ''}>${sex || 'Chưa rõ'}</option>`).join('')}</select></label>
                 <label class="field">Tuổi (năm)<input name="age" type="number" min="0" max="${Number(today.slice(0, 4)) - 1000}" step="1" inputmode="numeric" value="${esc(previousAge)}"><small>Ngày sinh được ước tính khi bạn nhập hoặc đổi tuổi.</small></label>
-                <label class="field">Cân nặng (kg)<input name="weight_kg" type="number" min="0.1" max="9999.9" step="0.1" inputmode="decimal" value="${esc(previousWeight)}"></label>
+                <label class="field">Cân nặng (kg)<input name="weight_kg" type="number" min="0.1" max="999.99" step="0.1" inputmode="decimal" value="${esc(previousWeight)}"></label>
                 <div class="field pet-upload"><span>Ảnh đại diện (tối đa 5 MB)</span><div class="pet-upload-controls"><img class="pet-upload-preview" src="${esc(pet?.img ? P.img(pet.img) : "")}" alt="Ảnh thú cưng" ${pet?.img ? "" : "hidden"}><input class="sr-only" aria-label="Ảnh đại diện thú cưng" name="photo" type="file" accept="image/jpeg,image/png,image/webp"><button class="btn outline" type="button" data-pet-upload>Chọn ảnh</button></div><span data-pet-upload-name role="status"></span></div>
             </div>
             <label class="field">Ghi chú<textarea name="health_notes" maxlength="1000">${esc(pet?.note)}</textarea></label>
@@ -80,7 +89,7 @@ function petModal(id, options = {}) {
         reader.readAsDataURL(image);
     });
     const weight = petForm.elements.weight_kg;
-    if (/\.\d[1-9]$/.test(previousWeight)) { weight.step = 'any'; weight.min = '0.01'; weight.max = '9999.99'; }
+    if (/\.\d[1-9]$/.test(previousWeight)) { weight.step = 'any'; weight.min = '0.01'; weight.max = '999.99'; }
     weight.addEventListener('input', () => {
         weight.setCustomValidity(weight.value && weight.value !== previousWeight && !/^\d+(?:\.\d)?$/.test(weight.value) ? 'Chỉ nhập tối đa một chữ số thập phân.' : '');
     });
@@ -330,7 +339,14 @@ passwordForm?.addEventListener('submit', async event => {
     try {
         await P.api('api/xac-thuc.php?action=doi-mat-khau', { method: 'POST', body });
         passwordForm.reset();
-        location.assign(P.url('dang-nhap', { next: P.page }));
+        if (typeof P.openAuthModal === 'function') {
+            P.openAuthModal('login', {
+                returnUrl: P.url(P.page),
+                status: 'Đổi mật khẩu thành công. Vui lòng đăng nhập lại.',
+            });
+        } else {
+            location.assign(P.url('dang-nhap', { next: P.page }));
+        }
     } catch (error) {
         feedback.textContent = error.message;
         if (error.status === 401) P.profileError(error);

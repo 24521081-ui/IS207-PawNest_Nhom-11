@@ -87,7 +87,17 @@ function stockLimit(sku, branch) {
 
 async function requireCustomerForPurchase(productId) {
     if (source.role === 'VT01') return true;
-    if (!source.accountId) location.assign(P.url('dang-nhap', { next: 'chi-tiet-san-pham', id: productId }));
+    if (!source.accountId) {
+        const returnUrl = P.url('chi-tiet-san-pham', { id: productId });
+        if (typeof P.openAuthModal === 'function') {
+            P.openAuthModal('login', {
+                returnUrl,
+                status: 'Vui lòng đăng nhập để thêm vào giỏ hàng hoặc mua ngay.',
+            });
+        } else {
+            location.assign(P.url('dang-nhap', { next: 'chi-tiet-san-pham', id: productId }));
+        }
+    }
     else notify('Mua hàng dành cho tài khoản khách hàng.');
     return false;
 }

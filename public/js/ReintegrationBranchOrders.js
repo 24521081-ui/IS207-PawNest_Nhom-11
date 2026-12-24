@@ -442,7 +442,7 @@
                 buttons.push(`<button type="button" class="qlcn-btn qlcn-btn-danger" data-ord-act="cancel-open">Hủy đơn</button>`);
             }
             if (canConfirmDemo) {
-                buttons.push(`<button type="button" class="qlcn-btn" data-ord-act="confirm-demo">Xác nhận TT demo</button>`);
+                buttons.push(`<button type="button" class="qlcn-btn" data-ord-act="confirm-demo">Xác nhận thanh toán</button>`);
             }
             if (canAccept) {
                 buttons.push(`<button type="button" class="qlcn-btn qlcn-btn-primary" data-ord-act="accept">Tiếp nhận đơn</button>`);
@@ -666,7 +666,7 @@
                     method: 'POST',
                     body: {},
                 });
-                if (typeof notify === 'function') notify(`Đã xác nhận thanh toán mô phỏng cho đơn ${id}.`);
+                if (typeof notify === 'function') notify(`Đã xác nhận thanh toán cho đơn ${id}.`);
             });
         }
     });
