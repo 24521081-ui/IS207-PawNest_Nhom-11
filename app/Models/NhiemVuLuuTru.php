@@ -67,33 +67,97 @@ function thucHienNhiemVuLuuTru(PDO $pdo, array $actor, array $header, string $ac
     yeuCauTrangThaiDichVu($updated->rowCount() === 1,'Nhiệm vụ đã thay đổi.');
 }
 
-function taoNhiemVuKhiNhanPhong(PDO $pdo, string $maDL, string $now): void
+function taoNhiemVuLuuTruDuKien(PDO $pdo, string $maDL, ?string $fromCutoff = null): void
 {
-    $pets = truyVanDichVu($pdo,"SELECT r.Ma_CT_DP,x.Ma_TC,r.Nhan_Phong_Du_Kien,r.Tra_Phong_Du_Kien
-        FROM CT_Dat_Phong r JOIN CT_TC_Dat_Phong x USING(Ma_CT_DP)
-        WHERE r.Ma_DL=? AND r.Trang_Thai='Đang Lưu Trú' ORDER BY r.Ma_CT_DP,x.Ma_TC",[$maDL])->fetchAll();
-    $slots = [['08:00','Cho ăn sáng','Ăn Uống'],['10:00','Vệ sinh','Vệ Sinh'],
-              ['14:00','Vận động','Vận Động'],['17:00','Cho ăn chiều','Ăn Uống']];
+    if (!hoTroNhiemVuLuuTru($pdo)) return;
+    $q = $pdo->prepare("SELECT r.Ma_CT_DP, x.Ma_TC, r.Nhan_Phong_Du_Kien, r.Tra_Phong_Du_Kien,
+            d.Ma_CN, pc.Ma_NV_Thuc_Hien
+        FROM CT_Dat_Phong r
+        JOIN CT_TC_Dat_Phong x USING(Ma_CT_DP)
+        JOIN Dat_Lich d USING(Ma_DL)
+        JOIN PC_Luu_Tru pc USING(Ma_CT_DP)
+        WHERE r.Ma_DL=? AND r.Trang_Thai IN ('Đã Giữ Chỗ','Đang Lưu Trú')
+        ORDER BY r.Ma_CT_DP, x.Ma_TC");
+    $q->execute([$maDL]);
+    $pets = $q->fetchAll(PDO::FETCH_ASSOC);
+    if (!$pets) return;
+
+    $slots = [
+        ['08:00', 'Cho ăn sáng', 'Ăn Uống'],
+        ['10:00', 'Vệ sinh', 'Vệ Sinh'],
+        ['14:00', 'Vận động', 'Vận Động'],
+        ['17:00', 'Cho ăn chiều', 'Ăn Uống'],
+    ];
+    $shiftStmt = $pdo->prepare('SELECT Ngay, Bat_Dau, Ket_Thuc FROM Ca_Lam WHERE Ma_NV=? AND Ma_CN=? AND Ngay=?');
+    $existsStmt = $pdo->prepare("SELECT 1 FROM Nhat_Ky_Luu_Tru
+        WHERE Ma_CT_DP=? AND Ma_TC=? AND Loai_Ban_Ghi='Nhiệm Vụ' AND Ten_Cong_Viec=?
+        AND Trang_Thai<>'Đã Hủy' AND DATE(Bat_Dau_Du_Kien)=? LIMIT 1");
     $insert = $pdo->prepare("INSERT INTO Nhat_Ky_Luu_Tru
         (Loai_Ban_Ghi,Ma_NVLT,Ma_CT_DP,Ma_TC,Ten_Cong_Viec,Loai_Hoat_Dong,Bat_Dau_Du_Kien,Ket_Thuc_Du_Kien,Trang_Thai)
         VALUES ('Nhiệm Vụ',?,?,?,?,?,?,?,'Chưa Thực Hiện') ON DUPLICATE KEY UPDATE Ma_NVLT=Ma_NVLT");
+
+    $busyCache = [];
     $offsets = [];
     foreach ($pets as $pet) {
         $room = $pet['Ma_CT_DP'];
+        $nv = $pet['Ma_NV_Thuc_Hien'];
+        $branch = $pet['Ma_CN'];
         $offset = $offsets[$room] ?? 0;
         $offsets[$room] = $offset + 15;
-        $from = max($now,$pet['Nhan_Phong_Du_Kien']);
-        for ($day = substr($from,0,10); $day <= substr($pet['Tra_Phong_Du_Kien'],0,10); $day = date('Y-m-d',strtotime($day.' +1 day'))) {
-            foreach ($slots as [$time,$name,$type]) {
-                $start = strtotime("$day $time") + 60*$offset;
-                $end = date('Y-m-d H:i:s',$start + 900);
-                $start = date('Y-m-d H:i:s',$start);
-                if ($start < $from || $end > $pet['Tra_Phong_Du_Kien']) continue;
-                $id = 'NVLT'.substr(hash('sha256',implode('|',[$room,$pet['Ma_TC'],$start,$name])),0,32);
-                $insert->execute([$id,$room,$pet['Ma_TC'],$name,$type,$start,$end]);
+        $from = $fromCutoff !== null ? max($fromCutoff, $pet['Nhan_Phong_Du_Kien']) : $pet['Nhan_Phong_Du_Kien'];
+
+        for ($day = substr($from, 0, 10); $day <= substr($pet['Tra_Phong_Du_Kien'], 0, 10); $day = date('Y-m-d', strtotime($day . ' +1 day'))) {
+            $shiftStmt->execute([$nv, $branch, $day]);
+            $shift = $shiftStmt->fetch(PDO::FETCH_ASSOC);
+            if (!$shift) continue;
+            $shiftStart = $day . ' ' . $shift['Bat_Dau'];
+            $shiftEnd = $day . ' ' . $shift['Ket_Thuc'];
+            $windowStart = max($from, $pet['Nhan_Phong_Du_Kien'], $shiftStart, $day . ' 08:00:00');
+            $windowEnd = min($pet['Tra_Phong_Du_Kien'], $shiftEnd, $day . ' 20:00:00');
+            if ($windowEnd <= $windowStart) continue;
+
+            $cacheKey = $nv . '|' . $day;
+            if (!isset($busyCache[$cacheKey])) {
+                $busyCache[$cacheKey] = docLichNhanVienChamSoc($pdo, $nv, $day);
+            }
+
+            foreach ($slots as [$time, $name, $type]) {
+                $existsStmt->execute([$room, $pet['Ma_TC'], $name, $day]);
+                if ($existsStmt->fetchColumn()) continue;
+
+                $baseTs = strtotime("$day $time") + 60 * $offset;
+                $minTs = strtotime($windowStart);
+                $maxEndTs = strtotime($windowEnd);
+                $chosenStart = null;
+                $chosenEnd = null;
+
+                // Tìm khung 15 phút gần nhất trong ca làm & thời gian lưu trú, không trùng lịch nhân viên
+                $stepOffsets = [0, 15, 30, 45, 60, 75, 90, -15, -30, -45, -60];
+                foreach ($stepOffsets as $deltaMin) {
+                    $candStartTs = $baseTs + $deltaMin * 60;
+                    $candEndTs = $candStartTs + 900;
+                    if ($candStartTs < $minTs || $candEndTs > $maxEndTs) continue;
+                    $candStart = date('Y-m-d H:i:s', $candStartTs);
+                    $candEnd = date('Y-m-d H:i:s', $candEndTs);
+                    if (!khoangTrungNhauChamSoc($candStart, $candEnd, $busyCache[$cacheKey])) {
+                        $chosenStart = $candStart;
+                        $chosenEnd = $candEnd;
+                        break;
+                    }
+                }
+                if ($chosenStart === null) continue;
+
+                $id = 'NVLT' . substr(hash('sha256', implode('|', [$room, $pet['Ma_TC'], $chosenStart, $name])), 0, 32);
+                $insert->execute([$id, $room, $pet['Ma_TC'], $name, $type, $chosenStart, $chosenEnd]);
+                $busyCache[$cacheKey][] = ['Bat_Dau_Du_Kien' => $chosenStart, 'Ket_Thuc_Du_Kien' => $chosenEnd];
             }
         }
     }
+}
+
+function taoNhiemVuKhiNhanPhong(PDO $pdo, string $maDL, string $now): void
+{
+    taoNhiemVuLuuTruDuKien($pdo, $maDL, $now);
 }
 
 function kiemTraNhiemVuTraPhong(PDO $pdo, string $room, string $cutoff): void

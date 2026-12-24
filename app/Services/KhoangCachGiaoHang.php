@@ -25,6 +25,32 @@ function khoangCachHaversine(array $diemDau, array $diemCuoi): float
     return 6371.0088 * 2 * asin(sqrt(max(0, min(1, $a))));
 }
 
+/**
+ * Tọa độ chuẩn dự phòng cho 4 chi nhánh cố định tại TP. Hồ Chí Minh
+ * (tránh gọi Geoapify thất bại với địa chỉ demo hoặc tên phường mới).
+ *
+ * @return array{vi_do: float, kinh_do: float}|null
+ */
+function toaDoDuPhongChiNhanh(array $chiNhanh): ?array
+{
+    static $toaDoCoDinh = [
+        'CN01' => ['vi_do' => 10.8038, 'kinh_do' => 106.7332], // PawNest Thảo Điền
+        'CN02' => ['vi_do' => 10.7992, 'kinh_do' => 106.6803], // PawNest Phú Nhuận
+        'CN03' => ['vi_do' => 10.7296, 'kinh_do' => 106.7218], // PawNest Quận 7
+        'CN04' => ['vi_do' => 10.8037, 'kinh_do' => 106.7091], // PawNest Bình Thạnh
+    ];
+
+    $maCN = strtoupper(trim((string) ($chiNhanh['Ma_CN'] ?? '')));
+    if (!isset($toaDoCoDinh[$maCN])) {
+        return null;
+    }
+    $tinhThanh = trim((string) ($chiNhanh['Tinh_Thanh'] ?? ''));
+    if ($tinhThanh !== '' && khoaTenHanhChinh($tinhThanh, true) !== 'hồ chí minh') {
+        return null;
+    }
+    return $toaDoCoDinh[$maCN];
+}
+
 function layKhoangCachCacChiNhanh(?DinhViDiaChi $dinhVi, ?string $diaChiNhan, array $cacChiNhanh): array
 {
     if ($diaChiNhan !== null) {
@@ -33,11 +59,17 @@ function layKhoangCachCacChiNhanh(?DinhViDiaChi $dinhVi, ?string $diaChiNhan, ar
     if ($dinhVi === null || $diaChiNhan === null || ($diemNhan = $dinhVi->timToaDo($diaChiNhan)) === null) {
         return [];
     }
+    $laGeoapify = $dinhVi instanceof DinhViGeoapify;
     $cacKhoangCach = [];
     foreach ($cacChiNhanh as $chiNhanh) {
         if ($chiNhanh === null) continue;
-        $diaChiCN = diaChiDayDuDinhVi($chiNhanh);
-        $diemCN = $dinhVi->timToaDo($diaChiCN);
+        $toaDoDuPhong = toaDoDuPhongChiNhanh($chiNhanh);
+        if ($laGeoapify && $toaDoDuPhong !== null) {
+            $diemCN = $toaDoDuPhong;
+        } else {
+            $diaChiCN = diaChiDayDuDinhVi($chiNhanh);
+            $diemCN = $dinhVi->timToaDo($diaChiCN) ?? $toaDoDuPhong;
+        }
         if ($diemCN !== null) {
             $cacKhoangCach[$chiNhanh['Ma_CN']] = khoangCachHaversine($diemNhan, $diemCN);
         }

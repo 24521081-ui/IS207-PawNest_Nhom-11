@@ -37,7 +37,15 @@ echo PawNest: http://localhost:8000
 echo Make sure MySQL Server is running.
 echo Press Ctrl+C to stop the PHP server.
 start "PawNest Browser" /min powershell.exe -NoProfile -Command "Start-Sleep -Seconds 2; Start-Process 'http://localhost:8000'"
-"%PHP_EXE%" -d "session.save_path=%SESSION_DIR%" -S localhost:8000 -t public
+rem Load the bundled GD extension if php.ini has not enabled it.
+set "PHP_GD_ARGS="
+"%PHP_EXE%" -r "exit(extension_loaded('gd') ? 0 : 1);" >nul 2>&1
+if errorlevel 1 (
+    "%PHP_EXE%" -d extension=gd -r "exit(extension_loaded('gd') ? 0 : 1);" >nul 2>&1
+    if not errorlevel 1 set "PHP_GD_ARGS=-d extension=gd"
+    if errorlevel 1 echo [WARNING] GD is unavailable. Image uploads require PHP GD.
+)
+"%PHP_EXE%" %PHP_GD_ARGS% -d "session.save_path=%SESSION_DIR%" -S localhost:8000 -t public
 if errorlevel 1 pause
 endlocal
 exit /b

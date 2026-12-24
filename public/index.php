@@ -309,7 +309,7 @@ function theSanPham(array $p, array $variants = [], bool $noiBat = false): void 
     </div>
     <div class="brand"><?= h($p['category'] ?? $p['brand']) ?></div>
     <a href="<?= h(urlChiTietSanPham($p)) ?>"><h3><?= h($p['name']) ?></h3></a>
-    <div class="price"><?= ($laDanhMuc ? 'Từ ' : '') . tien($p['price']) ?></div>
+    <div class="price"><?= tien($p['price']) ?><?php if ($laDanhMuc && (float) ($p['maxPrice'] ?? $p['price']) > (float) $p['price']): ?> – <?= tien($p['maxPrice']) ?><?php endif; ?></div>
 </article>
 <?php }
 $danhSachTrang = [

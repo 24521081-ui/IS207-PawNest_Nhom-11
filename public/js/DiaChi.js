@@ -11,9 +11,9 @@ async function loadAddresses() {
         const { data } = await P.api('api/dia-chi.php?action=danh-sach');
         addressItems = data;
         P.mount('#address-list', addressItems.length ? addressItems.map(item => `
-            <article class="panel">
-                <h3>${esc(item.Ten_Nguoi_Nhan)} ${item.Mac_Dinh ? '<span class="pill">Mặc định</span>' : ''}</h3>
-                <p>${esc([item.SDT, item.Dia_Chi, item.Phuong_Xa, item.Tinh_Thanh].join(' · '))}</p>
+            <article class="account-address">
+                <div><h3>${esc(item.Ten_Nguoi_Nhan)} ${Number(item.Mac_Dinh) ? '<span class="pill">Mặc định</span>' : ''}</h3>
+                <p>${esc(item.SDT)}<br>${esc([item.Dia_Chi, item.Phuong_Xa, item.Tinh_Thanh].filter(Boolean).join(', '))}</p></div>
                 <div class="button-row">
                     <button class="btn outline sm" type="button" data-address-action="edit" data-id="${esc(item.Ma_DC)}">Sửa</button>
                     <button class="btn outline sm" type="button" data-address-action="${item.Mac_Dinh ? 'bo-mac-dinh' : 'dat-mac-dinh'}" data-id="${esc(item.Ma_DC)}">${item.Mac_Dinh ? 'Bỏ mặc định' : 'Đặt mặc định'}</button>

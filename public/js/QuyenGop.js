@@ -150,6 +150,23 @@ if (donationForm) {
     renderPayment();
 }
 if ($('#history-view')) {
-    P.pageRender = () => P.history('donation');
+    P.pageRender = () => {
+        if (P.page !== 'tai-khoan-quyen-gop') {
+            P.history('donation');
+            return;
+        }
+        const confirmed = state.donations.filter(item => item.demoPayment === 'confirmed');
+        const total = confirmed.reduce((sum, item) => sum + (Number(item.amount ?? item.total) || 0), 0);
+        const rows = state.donations.map(item => `<article class="account-list-row">
+            <div><strong>${esc(item.campaign || 'Lượt quyên góp')}</strong>
+                <p>${esc(item.id)} · ${esc(item.date)}</p>
+                <a class="link" href="${esc(P.url('tai-khoan-chi-tiet-quyen-gop', {id:item.id}))}">Xem chi tiết</a></div>
+            <div class="account-row-end"><strong>${money(item.amount ?? item.total ?? 0)}</strong>
+                <small>${esc(item.status || 'Đã ghi nhận demo')}</small></div></article>`).join('');
+        P.mount('#history-view', `<div class="account-stat-band">
+            <div><strong>${money(total)}</strong><span>Tổng tiền quyên góp đã xác minh demo</span></div>
+            <div><strong>${confirmed.length}</strong><span>Lượt quyên góp đã xác minh demo</span></div>
+            </div>${rows || '<p>Chưa có lượt quyên góp demo trong trình duyệt này.</p>'}`);
+    };
     render();
 }

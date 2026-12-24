@@ -36,7 +36,7 @@
 .storefront .field :is(input:not([type=checkbox],[type=radio],[type=file]), select, textarea) { border-radius: 8px; }
 .storefront .panel { border-color: var(--store-border); border-radius: var(--store-radius); }
 .storefront #footer .footer {
-    background: linear-gradient(rgb(245 248 250 / .57), rgb(245 248 250 / .57)), #f5f8fa url('images/logo/chan-trang-cho-meo.svg') repeat center top;
+    background: #f5f8fa url("data:image/svg+xml,%3Csvg xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22 width%3D%22200%22 height%3D%22144%22 viewBox%3D%220 0 200 144%22%3E%3Cdefs%3E%3Cg id%3D%22paw%22%3E%3Cellipse cx%3D%225.8%22 cy%3D%2222.8%22 rx%3D%224.4%22 ry%3D%226.3%22 transform%3D%22rotate(20 5.8 22.8)%22%2F%3E%3Cellipse cx%3D%2215.1%22 cy%3D%2213%22 rx%3D%225.3%22 ry%3D%228.3%22 transform%3D%22rotate(12 15.1 13)%22%2F%3E%3Cellipse cx%3D%2230.2%22 cy%3D%229.1%22 rx%3D%225.6%22 ry%3D%228.5%22 transform%3D%22rotate(-4 30.2 9.1)%22%2F%3E%3Cellipse cx%3D%2243.6%22 cy%3D%2217.9%22 rx%3D%225.1%22 ry%3D%227.5%22 transform%3D%22rotate(-12 43.6 17.9)%22%2F%3E%3Cpath d%3D%22M22 26.5c7.2-2 13.5 1.1 18.6 7.9 4.8 6.2 4.9 13.1-.4 15.6-4 2-8.6.3-13.2.7-5.1.4-9.4 3.7-14.5 1.5-5.5-2.4-5.1-9.2-1-15.3 2.7-4.3 6.3-8.9 10.5-10.4Z%22%2F%3E%3C%2Fg%3E%3C%2Fdefs%3E%3Cg fill%3D%22%231E2B42%22 opacity%3D%22.05%22%3E%3Cuse href%3D%22%23paw%22 transform%3D%22translate(24 24) rotate(-17) scale(.56)%22%2F%3E%3Cuse href%3D%22%23paw%22 transform%3D%22translate(119 19) rotate(16) scale(.43)%22%2F%3E%3Cuse href%3D%22%23paw%22 transform%3D%22translate(72 97) rotate(20) scale(.48)%22%2F%3E%3Cuse href%3D%22%23paw%22 transform%3D%22translate(160 91) rotate(-12) scale(.53)%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") repeat center top;
 }
 .storefront #footer :is(a:not(.logo), p, .footer-bottom) { color: #334155; }
 .storefront .footer h4 { text-transform: none; }
@@ -323,6 +323,11 @@
     -webkit-backdrop-filter: blur(12px) saturate(135%);
     backdrop-filter: blur(12px) saturate(135%);
 }
+.storefront #modal > .auth-backdrop.purchase-auth-backdrop:has(:is(#auth-form, #recovery-form)) {
+    background: rgba(15, 23, 42, .35);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+}
 .storefront #modal > .auth-backdrop:has(:is(#auth-form, #recovery-form))::before { content: none; }
 
 .storefront #modal .modal-box:has(:is(#auth-form, #product-search, #recovery-form, .logout-dialog)) {
@@ -513,4 +518,58 @@
         backdrop-filter: none;
     }
     .storefront #modal .modal-box:has(:is(#auth-form, #product-search, #recovery-form, .logout-dialog)) { background: #f7f9fb; }
+}
+
+/* Decorative paws stay in the white gutters outside the shop content. */
+.storefront :is(.home-services, .home-shop, .catalog-content) { position: relative; }
+
+.shop-paw-layer {
+    display: none;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    user-select: none;
+}
+
+@media (min-width: 1440px) {
+    .shop-paw-layer {
+        --shop-gutter: max(0px, calc((100vw - 1320px) / 2));
+        --shop-paw-size: clamp(42px, calc(var(--shop-gutter) * .65), 180px);
+        --shop-paw-offset: calc((var(--shop-gutter) + var(--shop-paw-size)) / -2 + 5px);
+        display: block;
+    }
+
+    .shop-paw-layer .paw-watermark {
+        position: absolute;
+        width: var(--shop-paw-size);
+        color: #1e2b42;
+        opacity: .085;
+    }
+
+    .shop-paw-layer .paw-watermark svg {
+        display: block;
+        width: 100%;
+        height: auto;
+        fill: currentColor;
+    }
+
+    .shop-paw-layer .paw-watermark:first-child {
+        inset: 21% auto auto var(--shop-paw-offset);
+        transform: rotate(-18deg);
+    }
+
+    .shop-paw-layer .paw-watermark:last-child {
+        inset: 63% var(--shop-paw-offset) auto auto;
+        transform: rotate(14deg) scale(.86);
+    }
+
+    .home-shop .shop-paw-layer .paw-watermark:first-child {
+        top: 62%;
+        transform: rotate(12deg) scale(.8);
+    }
+
+    .home-shop .shop-paw-layer .paw-watermark:last-child {
+        top: 17%;
+        transform: rotate(-16deg);
+    }
 }

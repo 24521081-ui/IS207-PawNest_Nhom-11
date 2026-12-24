@@ -1,5 +1,6 @@
 <?php
 $p = $sanPham;
+$description = array_values(array_filter(array_map('trim', explode('•', $p['description'] ?? '')), 'strlen'));
 $variants = array_map(static function (array $variant): array {
     $variant['image'] = anhDanhMuc($variant['image'] ?? null);
     return $variant;
@@ -41,7 +42,10 @@ $related = array_values(array_filter($danhMucSanPham ?? [], static fn(array $pro
         <div class="catalog-buy">
             <p class="catalog-category"><?= h($p['category']) ?></p>
             <h1><?= h($p['name']) ?></h1>
-            <?php if ($p['description']): ?><p><?= h($p['description']) ?></p><?php endif; ?>
+            <?php if ($description): ?>
+                <p><?= h(array_shift($description)) ?></p>
+                <?php if ($description): ?><ul><?php foreach ($description as $point): ?><li><?= h($point) ?></li><?php endforeach; ?></ul><?php endif; ?>
+            <?php endif; ?>
             <?php if ($bienTheSanPham === null): ?>
                 <p class="notice" role="status">Chưa tải được tồn kho theo chi nhánh. <a class="link" href="<?= h(urlChiTietSanPham($p)) ?>">Thử tải lại</a></p>
             <?php elseif (!$variants): ?>

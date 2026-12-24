@@ -155,6 +155,10 @@ function huyLichTruocTiepNhan(PDO $pdo,array $h,string $staff,array $body):void
     }
     truyVanDichVu($pdo,"UPDATE PC_DV p JOIN CT_Dat_DV s USING(Ma_CT_DV)
         SET p.Trang_Thai='Đã Hủy' WHERE s.Ma_DL=? AND p.Trang_Thai='Đã Phân Công'",[$id]);
+    if (hoTroNhiemVuLuuTru($pdo)) {
+        truyVanDichVu($pdo,"UPDATE Nhat_Ky_Luu_Tru v JOIN CT_Dat_Phong r USING(Ma_CT_DP)
+            SET v.Trang_Thai='Đã Hủy' WHERE r.Ma_DL=? AND v.Loai_Ban_Ghi='Nhiệm Vụ' AND v.Trang_Thai='Chưa Thực Hiện'",[$id]);
+    }
     foreach (['CT_Dat_DV','CT_Dat_Phong'] as $table) {
         truyVanDichVu($pdo,"UPDATE $table SET Trang_Thai='Đã Hủy' WHERE Ma_DL=? AND Trang_Thai='Đã Giữ Chỗ'",[$id]);
     }
@@ -183,10 +187,14 @@ function ghiVongDoiDichVu(PDO $pdo,array $actor,string $action,array $body):arra
             if ($role!=='VT02') throw new LoiXacThuc('Không có quyền hủy lịch.',403);
             huyLichTruocTiepNhan($pdo,$h,$actor['Ma_NV'],$body);
         }elseif($action==='xac-nhan-lich'){
-            if($h['Trang_Thai']==='Đã Xác Nhận')return chiTietVongDoiDichVu($pdo,$actor,$id);
+            if($h['Trang_Thai']==='Đã Xác Nhận'){
+                tuDongPhanCongDatLich($pdo,$id,$actor['Ma_NV']);
+                return chiTietVongDoiDichVu($pdo,$actor,$id);
+            }
             $receipt=layDatCocDatLich($id,$h['Ma_KH'],$pdo,true);
             yeuCauTrangThaiDichVu($h['Trang_Thai']==='Chờ Duyệt'&&$receipt['Trang_Thai_Giu']==='DA_DAT_COC','Lịch phải đủ cọc và còn chờ duyệt.');
             truyVanDichVu($pdo,"UPDATE Dat_Lich SET Trang_Thai='Đã Xác Nhận',Ma_NV_Duyet=? WHERE Ma_DL=?",[$actor['Ma_NV'],$id]);
+            tuDongPhanCongDatLich($pdo,$id,$actor['Ma_NV']);
         }elseif($action==='check-in'){
             if($h['Trang_Thai']==='Đang Thực Hiện'){
                 yeuCauTrangThaiDichVu($role!=='VT02','Lượt đặt đã được tiếp nhận.');

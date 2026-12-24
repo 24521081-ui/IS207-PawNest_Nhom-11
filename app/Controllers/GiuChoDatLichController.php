@@ -1,6 +1,8 @@
 <?php
 declare(strict_types=1);
 require_once __DIR__.'/KetHopDatLichController.php';
+require_once __DIR__.'/../Models/PhanCaChamSoc.php';
+require_once __DIR__.'/../Models/NhiemVuLuuTru.php';
 require_once __DIR__.'/../Services/ThanhToanDichVu.php';
 
 function baoGiaGiuChoDaTonTai(string $action,array &$body,string $maKH,PDO $pdo):?array
@@ -229,6 +231,7 @@ function nhanKetQuaDatCocThu(string $maKH,array $event,PDO $pdo):array
         if($event['Ket_Qua']==='thanh-cong'){
             $status=$h['Trang_Thai_Giu']==='DANG_GIU'?'Thành Công':'Thanh Toán Muộn';
             $q=$pdo->prepare('UPDATE Thanh_Toan SET Trang_Thai=?,Ma_Tham_Chieu_GD=?,Thoi_Diem_TT=NOW() WHERE Ma_TT=?');$q->execute([$status,$event['Ma_Tham_Chieu'],$tt['Ma_TT']]);
+            if($status==='Thành Công')tuDongPhanCongDatLich($pdo,$id);
         }elseif($h['Trang_Thai_Giu']==='DANG_GIU'){$q=$pdo->prepare("UPDATE Thanh_Toan SET Trang_Thai='Thất Bại' WHERE Ma_TT=?");$q->execute([$tt['Ma_TT']]);}
         return layDatCocDatLich($id,$maKH,$pdo);
     });

@@ -217,6 +217,7 @@ window.ReceptionLive = (() => {
         async function list(version){
             const all=[];let page=1,pages=1;
             const filters={...range,...(serving?{nhom:'dang-lam'}:{})};
+            viewCache.clear('calendar');
             do{
                 const path=source.reception.serviceApi+'?'+new URLSearchParams({
                     action:'danh-sach',page,page_size:100,ngay:'dich-vu',...filters
@@ -227,7 +228,7 @@ window.ReceptionLive = (() => {
                         throw Error('Phản hồi phân trang lịch hẹn không hợp lệ.');
                     scope(data.items);
                     return data;
-                },true);
+                },false);
                 if(version!==epoch)return [];
                 all.push(...scope(result.items));pages=result.pagination.total_pages;page++;
             }while(page<=pages);
@@ -260,6 +261,20 @@ window.ReceptionLive = (() => {
             })();
         }
         document.addEventListener('reception-retry',refresh);
+        let lastSync = 0;
+        const syncRefresh = () => {
+            const nowMs = Date.now();
+            if (nowMs - lastSync < 1500) return;
+            lastSync = nowMs;
+            if (!calendar || range.tu_ngay) void refresh();
+        };
+        window.addEventListener('pawnest:view-sync', event => {
+            const groups = event.detail?.groups || [];
+            if (!groups.length || groups.includes('calendar')) syncRefresh();
+        });
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible') syncRefresh();
+        });
         if(rooms)await refresh();
     }
     document.addEventListener('DOMContentLoaded',start,{once:true});

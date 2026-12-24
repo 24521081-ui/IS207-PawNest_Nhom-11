@@ -1,4 +1,9 @@
 PawNest PA3-B và S2 · 24/12/2026
+(Ghi chú nhánh storefront/V3 cũ: nếu dùng fixture mẫu cũ 08_Sample_Data_v3.sql
+cho môi trường thử riêng thì nạp 00..06, 08_Sample_Data_v3.sql, 09 cùng 6 file
+trong database/migrations/ với 20261223_BO_DEM_DINH_DANH.sql chạy sau cùng;
+53 ảnh sản phẩm mẫu lưu tại public/tainguyen/images/products/. Với PA3-B/S2
+chính thức, chỉ dùng quy trình cài sạch 01..09 bên dưới.)
 
 1. Môi trường
 MySQL Community 8.4 (đã chạy trên 8.4.11), InnoDB, utf8mb4_0900_ai_ci, múi giờ

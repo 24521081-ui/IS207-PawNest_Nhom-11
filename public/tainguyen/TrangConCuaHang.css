@@ -15,43 +15,71 @@
     color: var(--subpage-ink);
 }
 
-.subpage-san-pham .catalog-banner {
-    border: 1px solid #d8e5ee;
-    border-radius: 24px;
-    background: var(--subpage-blue);
-}
-
-.subpage-san-pham .catalog-banner nav {
-    position: static;
-    width: auto;
-    height: auto;
-    max-height: none;
-    margin: 0;
+.subpage-san-pham .catalog .filters {
     padding: 0;
-    overflow: visible;
+    border: 0;
     background: transparent;
     box-shadow: none;
 }
 
-.subpage-san-pham .catalog-banner nav a {
-    padding: 9px 16px;
-    border-color: var(--subpage-line);
-    border-radius: 9999px;
-    background: #fff;
+.subpage-san-pham #catalog-brand {
+    appearance: none;
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 9px 38px 9px 14px;
+    border: 1px solid var(--subpage-line);
+    border-radius: 12px;
+    background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%231E2B42' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E") right 12px center / 16px no-repeat;
     color: var(--subpage-ink);
+    font: inherit;
+    cursor: pointer;
+}
+
+.subpage-san-pham #catalog-brand:hover { border-color: #0c6675; }
+
+.subpage-san-pham #catalog-brand:focus-visible {
+    border-color: #0c6675;
+    outline: 2px solid #0c6675;
+    outline-offset: 2px;
+}
+
+.subpage-san-pham .catalog-reset {
+    display: inline-block;
+    margin-top: 16px;
+}
+
+.subpage-san-pham .catalog-results { min-width: 0; }
+
+.subpage-san-pham .catalog-search { margin-bottom: 18px; }
+
+.subpage-san-pham .catalog-search label {
+    display: block;
+    margin-bottom: 8px;
     font-weight: 600;
 }
 
-.subpage-san-pham .catalog-banner nav [aria-current] {
-    border-color: var(--subpage-ink);
-    background: var(--subpage-ink);
-    color: #fff;
+.subpage-san-pham .catalog-search-controls {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
 }
 
-.subpage-san-pham .catalog .filters {
-    border-color: #e5e7eb;
-    border-radius: 16px;
-    background: var(--subpage-soft);
+.subpage-san-pham .catalog-search-controls input {
+    flex: 1 1 180px;
+    min-width: 0;
+    min-height: 44px;
+    border: 1px solid var(--subpage-line);
+    border-radius: 9999px;
+    padding: 10px 16px;
+    background: #fff;
+    color: var(--subpage-ink);
+}
+
+.subpage-san-pham .catalog-search-controls .btn {
+    min-height: 44px;
+    border-radius: 9999px;
 }
 
 .subpage-san-pham .catalog .sort,
@@ -324,22 +352,68 @@
     }
 }
 
+.service-banner-paws {
+    position: absolute;
+    inset: 0 auto 0 0;
+    z-index: 0;
+    width: min(50%, 690px);
+    color: #1e2b42;
+    pointer-events: none;
+    user-select: none;
+}
+
+.service-banner-paws span {
+    position: absolute;
+    display: block;
+    width: var(--service-paw-size);
+    aspect-ratio: 1;
+    opacity: .06;
+}
+
+.service-banner-paws svg { display: block; width: 100%; height: 100%; fill: currentColor; }
+.service-banner-paws span:nth-child(1) { --service-paw-size: clamp(45px, 5.6vw, 88px); inset: 4% auto auto 7%; transform: rotate(-18deg); }
+.service-banner-paws span:nth-child(2) { --service-paw-size: clamp(36px, 3.8vw, 54px); inset: auto auto 10% 34%; transform: rotate(14deg); }
+.service-banner-paws span:nth-child(3) { --service-paw-size: clamp(38px, 5.1vw, 72px); inset: 13% auto auto 63%; transform: rotate(25deg); }
+.service-banner-paws span:nth-child(4) { --service-paw-size: clamp(36px, 4.2vw, 58px); inset: auto auto 15% 83%; transform: rotate(-13deg); }
+
 .service-banner-copy {
+    position: relative;
+    z-index: 1;
     width: 100%;
     margin-block: 0;
     padding-block: 24px;
 }
 
 .service-banner-copy h1 {
+    max-width: 52%;
     margin: 0;
-    color: var(--service-ink);
-    text-transform: uppercase;
-    font: 800 clamp(28px, 3.45vw, 50px)/1.14 "Be Vietnam Pro", Arial, sans-serif;
-    letter-spacing: -.025em;
+    color: #1e2b42;
+    text-transform: none;
+    text-wrap: balance;
+    font: 700 clamp(46px, 5.8vw, 78px)/1.06 "Dancing Script", "Segoe Script", cursive;
+    letter-spacing: normal;
 }
+
+.service-banner-price-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 8px;
+    padding-bottom: 2px;
+    border-bottom: 1.5px solid rgba(12, 102, 117, 0.45);
+    color: #0c6675;
+    font-size: 15.5px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.service-banner-price-link:is(:hover, :focus-visible) { color: #1e2b42; }
+.service-banner-price-link span { display: inline-block; }
 
 @media (prefers-reduced-motion: no-preference) {
     html:has(.service-banner) { scroll-behavior: smooth; }
+    .service-banner-price-link span { transition: transform .18s ease; }
+    .service-banner-price-link:is(:hover, :focus-visible) span { transform: translateY(3px); }
 }
 
 .service-page-nav {
@@ -397,6 +471,12 @@
         align-items: start;
     }
     .service-banner-copy { padding-block: 26px 12px; }
+    .service-banner-copy h1 { max-width: 100%; font-size: min(46px, 12vw); }
+    .service-banner-paws { inset: 0 0 var(--pet-banner-art-height); width: 100%; }
+    .service-banner-paws span:nth-child(1) { --service-paw-size: 40px; inset: auto auto 5% 9%; }
+    .service-banner-paws span:nth-child(2) { inset: auto auto 6% 46%; }
+    .service-banner-paws span:nth-child(3) { inset: 11% 6% auto auto; }
+    .service-banner-paws span:nth-child(4) { display: none; }
 
     .service-banner-photo, .service-banner-spa .service-banner-photo {
         inset: auto 0 0;

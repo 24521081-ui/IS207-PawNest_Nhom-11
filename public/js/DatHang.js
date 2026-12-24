@@ -3,6 +3,7 @@
 (() => {
     const checkoutForm = $('#checkout-form');
     const checkoutStatus = $('#checkout-status');
+    const voucherFields = $('#checkout-voucher-fields');
     const addressField = checkoutForm.elements.address_id;
     const shippingField = checkoutForm.elements.shipping_id;
     const addressPanel = $('#checkout-address-panel');
@@ -39,9 +40,13 @@
         addressPanel.hidden = !requiresAddress;
         addressField.required = requiresAddress;
         fields.disabled = busy || !!pendingOrder || finished;
+        voucherFields.disabled = fields.disabled;
         quoteButton.hidden = finished || !!pendingOrder || !quoteFailed;
         quoteButton.textContent = 'Thử tính lại báo giá';
         quoteButton.disabled = fields.disabled || quoting || !canRequestQuote();
+        voucherFields.querySelectorAll('[data-checkout-apply-voucher]').forEach(button => {
+            button.disabled = fields.disabled || quoting || !canRequestQuote();
+        });
         submitButton.hidden = finished;
         submitButton.disabled = busy || quoting || finished || (!quote && !pendingOrder);
         submitButton.textContent = pendingOrder ? 'Kiểm tra lại kết quả đặt đơn' :
@@ -50,6 +55,11 @@
         const address = addresses.find(row => row.Ma_DC === addressField.value);
         $('#checkout-address').textContent = address ? address.Ten_Nguoi_Nhan + ' · ' + address.SDT :
             addresses.length ? 'Chọn địa chỉ nhận hàng.' : 'Thêm địa chỉ nhận hàng trong sổ địa chỉ.';
+    }
+
+    function setCheckoutStatus(text, tone = 'info') {
+        checkoutStatus.textContent = text;
+        checkoutStatus.dataset.tone = tone;
     }
 
     function invalidateCheckoutQuote(statusMessage) {
@@ -61,32 +71,36 @@
         quoteFailed = false;
         P.mount('#checkout-quotes', '');
         for (const name of ['subtotal', 'shipping', 'total']) $('#checkout-' + name).textContent = 'Chưa xác định';
-        checkoutStatus.textContent = statusMessage ?? (
+        setCheckoutStatus(statusMessage ?? (
             !selectedShipping() ? 'Chọn cách nhận hàng để tự động tính phí giao và tổng tiền.' :
                 !canRequestQuote() ? 'Chọn địa chỉ nhận hàng để tự động tính phí giao và tổng tiền.' :
                     'Đang tính phí giao và tổng tiền...'
-        );
+        ));
         checkoutControls();
     }
 
     function displayCheckoutError(error) {
-        checkoutStatus.textContent = error.message || 'Chưa kết nối được máy chủ.';
+        setCheckoutStatus(error.message || 'Chưa kết nối được máy chủ.', 'warning');
         if (error.status === 401) P.profileError(error);
     }
 
     function renderCheckoutLines() {
-        P.mount('#checkout-items', checkoutLines.map(line => `<div class="row small">
+        P.mount('#checkout-items', checkoutLines.map(line => `<div class="checkout-line">
             <span class="checkout-line-detail">${line.image ? `<img class="checkout-line-image" src="${esc(line.image)}" alt="">` : ''}
                 <span>${esc(line.name)} × ${line.quantity}<br><small>${esc([line.variant, line.branchName].filter(Boolean).join(' · '))}</small>
                     ${line.illustrative ? '<br><small>Ảnh minh họa</small>' : ''}</span>
             </span>
-            <b>${money(Number(line.price) * line.quantity)}</b>
+            <b class="checkout-line-price">${money(Number(line.price) * line.quantity)}</b>
         </div>`).join('') + (muaTheoKhoangCach ? nguonDinhVi : ''));
         const branches = new Map(checkoutLines.map(line => [line.branch_id, line.branchName]));
-        P.mount('#checkout-vouchers', [...branches].map(([id, name]) => `<label class="field">
-            Mã giảm giá · ${esc(name)}<input type="text" autocomplete="off" maxlength="30"
-            data-checkout-voucher="${esc(id)}" pattern="[\\p{L}\\p{N}_\\x2D]{1,30}">
-        </label>`).join(''));
+        P.mount('#checkout-vouchers', [...branches].map(([id, name], index) => `<div class="checkout-voucher">
+            <label for="checkout-voucher-${index}">${esc(name || id)}</label>
+            <div class="checkout-voucher-row">
+                <input id="checkout-voucher-${index}" type="text" placeholder="Nhập mã" autocomplete="off" maxlength="30"
+                    data-checkout-voucher="${esc(id)}" pattern="[\\p{L}\\p{N}_\\x2D]{1,30}">
+                <button class="btn outline" type="button" data-checkout-apply-voucher>Áp dụng</button>
+            </div>
+        </div>`).join(''));
     }
 
     function setMethodOptions(methods, addresses) {
@@ -179,9 +193,9 @@
             if (canRequestQuote()) {
                 shouldAutoQuote = true;
             } else {
-                checkoutStatus.textContent = !shippingMethods.length ?
+                setCheckoutStatus(!shippingMethods.length ?
                     'Chưa có phương thức nhận hàng khả dụng.' :
-                    'Chọn địa chỉ nhận hàng để tự động tính phí giao và tổng tiền.';
+                    'Chọn địa chỉ nhận hàng để tự động tính phí giao và tổng tiền.');
             }
         } catch (error) {
             displayCheckoutError(error);
@@ -246,6 +260,7 @@
         for (const name of ['subtotal', 'shipping', 'total']) $('#checkout-' + name).textContent = 'Chưa xác định';
         checkoutStatus.textContent = 'Đang tính phí giao và tổng tiền...';
         checkoutControls();
+        setCheckoutStatus('Đang kiểm tra giá, tồn và phí giao…');
         try {
             const body = makeQuoteBody();
             const {data} = await orderApi('bao-gia', body);
@@ -268,9 +283,9 @@
                 };
             }
             quoteFailed = !accepted.length;
-            checkoutStatus.textContent = !accepted.length ? 'Chưa có chi nhánh nhận đơn. Kiểm tra lỗi từng chi nhánh.' :
+            setCheckoutStatus(!accepted.length ? 'Chưa có chi nhánh nhận đơn. Kiểm tra lỗi từng chi nhánh.' :
                 partial ? 'Chỉ các chi nhánh có báo giá hợp lệ được gửi khi bạn xác nhận.' :
-                    'Kiểm tra thông tin và tổng tiền trước khi đặt.';
+                    'Kiểm tra thông tin và tổng tiền trước khi đặt.', partial || !accepted.length ? 'warning' : 'info');
         } catch (error) {
             if (seq !== quoteSeq || finished || pendingOrder) return;
             quoteFailed = true;
@@ -350,13 +365,13 @@
         try {
             sessionStorage.setItem(pendingKey, JSON.stringify(attempt));
         } catch {
-            checkoutStatus.textContent = 'Chưa lưu được mã kiểm tra kết quả. Hãy bật lưu trữ phiên rồi thử lại.';
+            setCheckoutStatus('Chưa lưu được mã kiểm tra kết quả. Hãy bật lưu trữ phiên rồi thử lại.', 'warning');
             busy = false;
             return;
         }
         pendingOrder = attempt;
         checkoutControls();
-        checkoutStatus.textContent = 'Đang xác nhận với từng chi nhánh…';
+        setCheckoutStatus('Đang xác nhận với từng chi nhánh…');
         try {
             const {data} = await orderApi('dat-don', attempt.body);
             const branches = data.branches;
@@ -414,14 +429,14 @@
                 }
             }
             await showCheckoutResult(branches, attempt.excluded ?? []);
-            checkoutStatus.textContent = successes.length ?
+            setCheckoutStatus(successes.length ?
                 successes.length === branches.length && !attempt.excluded?.length ?
                     `Đã tạo ${successes.length} đơn.` : `Đã tạo ${successes.length} đơn. Kiểm tra các chi nhánh chưa đặt được.` :
-                'Chưa tạo được đơn. Kiểm tra thông báo và lấy báo giá mới nếu cần.';
+                'Chưa tạo được đơn. Kiểm tra thông báo và tính lại phí giao nếu cần.', successes.length < branches.length || attempt.excluded?.length ? 'warning' : 'info');
             void loadServerCart().catch(() => {});
         } catch (error) {
-            checkoutStatus.textContent = (error.message || 'Chưa nhận được phản hồi.') +
-                ' Giữ nguyên yêu cầu và dùng nút kiểm tra lại để tránh đặt trùng.';
+            setCheckoutStatus((error.message || 'Chưa nhận được phản hồi.') +
+                ' Giữ nguyên yêu cầu và dùng nút kiểm tra lại để tránh đặt trùng.', 'warning');
             if (error.status === 401) P.profileError(error);
         } finally {
             busy = false;
@@ -437,9 +452,18 @@
     });
     $('#checkout-fields').addEventListener('input', event => {
         const target = event.target;
-        if (target?.name === 'note' || target?.matches?.('[data-checkout-voucher]')) {
+        if (target?.name === 'note') {
             scheduleAutoQuote(500);
         }
+    });
+    voucherFields.addEventListener('input', event => {
+        if (event.target?.matches?.('[data-checkout-voucher]')) {
+            scheduleAutoQuote(500);
+        }
+    });
+    voucherFields.addEventListener('click', event => {
+        const applyBtn = event.target.closest('[data-checkout-apply-voucher]');
+        if (applyBtn && !applyBtn.disabled) void getCheckoutQuote({manual: true});
     });
     quoteButton.addEventListener('click', () => void getCheckoutQuote({manual: true}));
     checkoutForm.addEventListener('submit', placeCheckoutOrder);

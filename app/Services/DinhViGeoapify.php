@@ -15,6 +15,9 @@ final class DinhViGeoapify implements DinhViDiaChi
     private array $ketQua = [];
     private ?\CurlHandle $ketNoi = null;
     private float $hanChot;
+    private ?string $tapTinCa = null;
+    private bool $daTimCa = false;
+    private bool $daGhiLogSslLocal = false;
 
     public function __construct(#[SensitiveParameter] private readonly string $khoa)
     {
@@ -43,12 +46,20 @@ final class DinhViGeoapify implements DinhViDiaChi
         }
         $layTamPhuong = fn (): ?array => $this->timTamPhuong($chuan);
         $ketQuaLuot1 = $this->traCuu($noiDung);
-        $toaDo = self::chonToaDo($ketQuaLuot1, $chuan, true)
-            ?? self::chonToaDo($ketQuaLuot1, $chuan, false, $layTamPhuong);
+        $toaDo = $ketQuaLuot1 !== []
+            ? (self::chonToaDo($ketQuaLuot1, $chuan, true)
+                ?? self::chonToaDo($ketQuaLuot1, $chuan, false, $layTamPhuong))
+            : null;
         if ($toaDo === null) {
-            $ketQuaLuot2 = $this->traCuu($chuan['Dia_Chi'] . ', ' . $chuan['Tinh_Thanh']);
-            $toaDo = self::chonToaDo($ketQuaLuot2, $chuan, true)
-                ?? self::chonToaDo($ketQuaLuot2, $chuan, false, $layTamPhuong);
+            // Fallback bỏ phần Phường/Xã/Đặc khu khi địa chỉ chứa tên phường mới.
+            $diaChiKhongPhuong = self::boPhanPhuongXa($chuan['Dia_Chi']);
+            $truyVanRutGon = ($diaChiKhongPhuong !== '' ? $diaChiKhongPhuong : $chuan['Dia_Chi'])
+                . ', ' . $chuan['Tinh_Thanh'];
+            $ketQuaLuot2 = $this->traCuu($truyVanRutGon);
+            $toaDo = $ketQuaLuot2 !== []
+                ? (self::chonToaDo($ketQuaLuot2, $chuan, true)
+                    ?? self::chonToaDo($ketQuaLuot2, $chuan, false, $layTamPhuong))
+                : null;
         }
         $this->ketQua[$noiDung] = $toaDo;
         if ($toaDo !== null) {
@@ -66,7 +77,7 @@ final class DinhViGeoapify implements DinhViDiaChi
             if ($yeuCau === false) return [];
             $this->ketNoi = $yeuCau;
         }
-        curl_setopt_array($this->ketNoi, [
+        $tuyChon = [
             CURLOPT_URL => 'https://api.geoapify.com/v1/geocode/search?' . http_build_query([
                 'text' => $noiDung . ', Việt Nam', 'filter' => 'countrycode:vn',
                 'format' => 'json', 'lang' => 'vi', 'limit' => 5, 'apiKey' => $this->khoa,
@@ -75,8 +86,39 @@ final class DinhViGeoapify implements DinhViDiaChi
             CURLOPT_CONNECTTIMEOUT_MS => min(3000, $conLai),
             CURLOPT_TIMEOUT_MS => min(8000, $conLai),
             CURLOPT_FOLLOWLOCATION => false,
-        ]);
+            CURLOPT_SSL_VERIFYPEER => true,
+            CURLOPT_SSL_VERIFYHOST => 2,
+        ];
+        $tapTinCa = $this->timTapTinCa();
+        $dungBoQuaSslLocal = false;
+        if ($tapTinCa !== null) {
+            $tuyChon[CURLOPT_CAINFO] = $tapTinCa;
+        } elseif (self::laMoiTruongLocalDev()) {
+            $dungBoQuaSslLocal = true;
+            $tuyChon[CURLOPT_SSL_VERIFYPEER] = false;
+            $tuyChon[CURLOPT_SSL_VERIFYHOST] = 0;
+            $this->ghiLogSslLocal('Không tìm thấy CA bundle (curl.cainfo) trên localhost dev; tạm bỏ xác minh SSL cho cURL.');
+        }
+
+        curl_setopt_array($this->ketNoi, $tuyChon);
         $json = curl_exec($this->ketNoi);
+        $maLoiCurl = curl_errno($this->ketNoi);
+        $thongDiepLoi = curl_error($this->ketNoi);
+        if ($json === false && !$dungBoQuaSslLocal && self::laLoiSslCa($maLoiCurl)) {
+            if (self::laMoiTruongLocalDev()) {
+                $this->ghiLogSslLocal('Lỗi cURL SSL (' . $maLoiCurl . ': ' . $thongDiepLoi . ') trên localhost dev; thử lại không kiểm tra chứng chỉ.');
+                curl_setopt($this->ketNoi, CURLOPT_SSL_VERIFYPEER, false);
+                curl_setopt($this->ketNoi, CURLOPT_SSL_VERIFYHOST, 0);
+                $json = curl_exec($this->ketNoi);
+                $maLoiCurl = curl_errno($this->ketNoi);
+                $thongDiepLoi = curl_error($this->ketNoi);
+            } else {
+                error_log('[PawNest][DinhViGeoapify] Lỗi cURL SSL (' . $maLoiCurl . '): ' . $thongDiepLoi);
+            }
+        } elseif ($json === false && $maLoiCurl !== 0) {
+            error_log('[PawNest][DinhViGeoapify] Lỗi cURL (' . $maLoiCurl . '): ' . $thongDiepLoi);
+        }
+
         $maHttp = curl_getinfo($this->ketNoi, CURLINFO_RESPONSE_CODE);
         if (in_array($maHttp, [401, 402, 403, 429], true)) {
             // Khóa hoặc hạn mức không dùng được cho các chi nhánh còn lại.
@@ -85,6 +127,89 @@ final class DinhViGeoapify implements DinhViDiaChi
         if ($maHttp !== 200 || !is_string($json)) return [];
         $cacDiem = json_decode($json, true)['results'] ?? null;
         return is_array($cacDiem) && array_is_list($cacDiem) ? $cacDiem : [];
+    }
+
+    private function timTapTinCa(): ?string
+    {
+        if ($this->daTimCa) {
+            return $this->tapTinCa;
+        }
+        $this->daTimCa = true;
+        $ungVien = [];
+        foreach ([ini_get('curl.cainfo'), ini_get('openssl.cafile'), getenv('CURL_CA_BUNDLE'), getenv('SSL_CERT_FILE')] as $giaTri) {
+            if (is_string($giaTri) && trim($giaTri) !== '') {
+                $ungVien[] = trim($giaTri);
+            }
+        }
+        $thuMucPhp = dirname(PHP_BINARY);
+        $thuMucChaPhp = dirname($thuMucPhp);
+        $ungVien = array_merge($ungVien, [
+            $thuMucPhp . DIRECTORY_SEPARATOR . 'extras' . DIRECTORY_SEPARATOR . 'ssl' . DIRECTORY_SEPARATOR . 'cacert.pem',
+            $thuMucPhp . DIRECTORY_SEPARATOR . 'cacert.pem',
+            $thuMucPhp . DIRECTORY_SEPARATOR . 'curl-ca-bundle.crt',
+            $thuMucChaPhp . DIRECTORY_SEPARATOR . 'apache' . DIRECTORY_SEPARATOR . 'bin' . DIRECTORY_SEPARATOR . 'curl-ca-bundle.crt',
+            $thuMucChaPhp . DIRECTORY_SEPARATOR . 'perl' . DIRECTORY_SEPARATOR . 'vendor' . DIRECTORY_SEPARATOR . 'lib' . DIRECTORY_SEPARATOR . 'Mozilla' . DIRECTORY_SEPARATOR . 'CA' . DIRECTORY_SEPARATOR . 'cacert.pem',
+            'C:\\xampp\\apache\\bin\\curl-ca-bundle.crt',
+            'C:\\xampp\\php\\extras\\ssl\\cacert.pem',
+            'D:\\xampp\\apache\\bin\\curl-ca-bundle.crt',
+            'D:\\Apps\\xampp\\apache\\bin\\curl-ca-bundle.crt',
+            'C:\\Program Files\\Git\\mingw64\\etc\\ssl\\certs\\ca-bundle.crt',
+            'C:\\Program Files\\Git\\usr\\ssl\\certs\\ca-bundle.crt',
+        ]);
+        foreach ([getenv('COMPOSER_HOME'), getenv('APPDATA') !== false ? getenv('APPDATA') . '\\Composer' : ''] as $thuMucComposer) {
+            if (is_string($thuMucComposer) && trim($thuMucComposer) !== '') {
+                $ungVien[] = rtrim(trim($thuMucComposer), "\\/") . DIRECTORY_SEPARATOR . 'cacert.pem';
+            }
+        }
+        foreach ($ungVien as $duongDan) {
+            if (is_file($duongDan) && is_readable($duongDan)) {
+                return $this->tapTinCa = $duongDan;
+            }
+        }
+        return $this->tapTinCa = null;
+    }
+
+    private function ghiLogSslLocal(string $thongDiep): void
+    {
+        if ($this->daGhiLogSslLocal) {
+            return;
+        }
+        $this->daGhiLogSslLocal = true;
+        error_log('[PawNest][DinhViGeoapify] ' . $thongDiep);
+    }
+
+    private static function laLoiSslCa(int $maLoiCurl): bool
+    {
+        $cacMaSsl = [51, 60, 77];
+        if (defined('CURLE_SSL_CACERT')) $cacMaSsl[] = CURLE_SSL_CACERT;
+        if (defined('CURLE_SSL_CACERT_BADFILE')) $cacMaSsl[] = CURLE_SSL_CACERT_BADFILE;
+        if (defined('CURLE_PEER_FAILED_VERIFICATION')) $cacMaSsl[] = CURLE_PEER_FAILED_VERIFICATION;
+        return in_array($maLoiCurl, $cacMaSsl, true);
+    }
+
+    private static function laMoiTruongLocalDev(): bool
+    {
+        $appEnv = strtolower(docBienMoiTruongGeoapify('APP_ENV'));
+        if (in_array($appEnv, ['development', 'local', 'dev'], true)) {
+            return true;
+        }
+        if (PHP_SAPI === 'cli-server') {
+            return true;
+        }
+        foreach ([$_SERVER['HTTP_HOST'] ?? '', $_SERVER['SERVER_NAME'] ?? ''] as $host) {
+            if (!is_string($host) || $host === '') continue;
+            $tenHost = strtolower(preg_replace('/:\d+\z/', '', trim($host)) ?? '');
+            if (in_array($tenHost, ['localhost', '127.0.0.1', '[::1]', '::1'], true)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static function boPhanPhuongXa(string $diaChi): string
+    {
+        $rutGon = preg_replace('/(?:,\s*|\s+)(?:phường|xã|đặc khu|p\.|x\.)\s+[^,]+/iu', '', $diaChi) ?? $diaChi;
+        return trim(preg_replace('/\s*,\s*/u', ', ', $rutGon) ?? $rutGon, " \t\n\r\0\x0B,");
     }
 
     private static function khopDiaChi(array $diem, array $diaChi, bool $batBuocPhuongXa = true): bool
@@ -207,15 +332,27 @@ final class DinhViGeoapify implements DinhViDiaChi
         if (count($ungVien) === 1) {
             return $ungVien[0];
         }
-        if (count($ungVien) > 1 && !$batBuocPhuongXa && $layTamPhuong !== null) {
-            $tam = $layTamPhuong();
-            if ($tam !== null) {
-                usort($ungVien, static fn (array $a, array $b): int =>
-                    khoangCachHaversine($tam, $a) <=> khoangCachHaversine($tam, $b));
-                $kcGanNhat = khoangCachHaversine($tam, $ungVien[0]);
-                $kcThuHai = khoangCachHaversine($tam, $ungVien[1]);
-                if ($kcGanNhat <= 10.0 && ($kcThuHai - $kcGanNhat) >= 0.5) {
-                    return $ungVien[0];
+        if (count($ungVien) > 1 && !$batBuocPhuongXa) {
+            $cungCum = true;
+            foreach ($ungVien as $diemKhac) {
+                if (khoangCachHaversine($ungVien[0], $diemKhac) > 0.5) {
+                    $cungCum = false;
+                    break;
+                }
+            }
+            if ($cungCum) {
+                return $ungVien[0];
+            }
+            if ($layTamPhuong !== null) {
+                $tam = $layTamPhuong();
+                if ($tam !== null) {
+                    usort($ungVien, static fn (array $a, array $b): int =>
+                        khoangCachHaversine($tam, $a) <=> khoangCachHaversine($tam, $b));
+                    $kcGanNhat = khoangCachHaversine($tam, $ungVien[0]);
+                    $kcThuHai = khoangCachHaversine($tam, $ungVien[1]);
+                    if ($kcGanNhat <= 10.0 && (($kcThuHai - $kcGanNhat) >= 0.5 || khoangCachHaversine($ungVien[0], $ungVien[1]) <= 0.5)) {
+                        return $ungVien[0];
+                    }
                 }
             }
         }
@@ -251,10 +388,71 @@ final class DinhViGeoapify implements DinhViDiaChi
     }
 }
 
+function docBienMoiTruongGeoapify(string $tenBien): string
+{
+    $giaTri = getenv($tenBien);
+    if (is_string($giaTri) && trim($giaTri) !== '') {
+        return trim($giaTri);
+    }
+    foreach ([$_ENV[$tenBien] ?? null, $_SERVER[$tenBien] ?? null] as $nguon) {
+        if (is_string($nguon) && trim($nguon) !== '') {
+            return trim($nguon);
+        }
+    }
+    return '';
+}
+
+function docKhoaGeoapify(): string
+{
+    $khoa = docBienMoiTruongGeoapify('PAWNEST_GEOAPIFY_API_KEY');
+    if ($khoa !== '') {
+        return $khoa;
+    }
+
+    $thuMucConfig = dirname(__DIR__, 2) . DIRECTORY_SEPARATOR . 'Config';
+    $tepGeoapify = $thuMucConfig . DIRECTORY_SEPARATOR . 'geoapify.local.php';
+    $cacTep = [];
+    if (is_file($tepGeoapify)) {
+        $cacTep[] = $tepGeoapify;
+    }
+    $cacTepCucBo = glob($thuMucConfig . DIRECTORY_SEPARATOR . '*.local.php');
+    if (is_array($cacTepCucBo)) {
+        foreach ($cacTepCucBo as $tep) {
+            if ($tep !== $tepGeoapify && is_file($tep)) {
+                $cacTep[] = $tep;
+            }
+        }
+    }
+
+    foreach ($cacTep as $tep) {
+        $duLieu = require $tep;
+        $laTepGeoapify = strtolower(basename($tep)) === 'geoapify.local.php';
+        if ($laTepGeoapify && is_string($duLieu) && trim($duLieu) !== '') {
+            return trim($duLieu);
+        }
+        if (!is_array($duLieu)) {
+            continue;
+        }
+        $cacKhoa = $laTepGeoapify
+            ? ['api_key', 'geoapify_api_key', 'PAWNEST_GEOAPIFY_API_KEY']
+            : ['geoapify_api_key', 'PAWNEST_GEOAPIFY_API_KEY'];
+        foreach ($cacKhoa as $tenKhoa) {
+            $giaTri = $duLieu[$tenKhoa] ?? null;
+            if (is_string($giaTri) && trim($giaTri) !== '') {
+                return trim($giaTri);
+            }
+        }
+    }
+
+    return '';
+}
+
 function dinhViGiaoHang(): ?DinhViDiaChi
 {
     if (!function_exists('curl_init')) return null;
-    if (getenv('PAWNEST_DEMO') === '1' && trim((string) getenv('PAWNEST_DEMO_DISTANCES')) !== '') return null;
-    $khoa = trim((string) getenv('PAWNEST_GEOAPIFY_API_KEY'));
+    if (docBienMoiTruongGeoapify('PAWNEST_DEMO') === '1' && docBienMoiTruongGeoapify('PAWNEST_DEMO_DISTANCES') !== '') {
+        return null;
+    }
+    $khoa = docKhoaGeoapify();
     return $khoa !== '' ? new DinhViGeoapify($khoa) : null;
 }

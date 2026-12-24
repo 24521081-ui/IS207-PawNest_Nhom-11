@@ -18,7 +18,8 @@ window.ReceptionAssignment = (() => {
     const shiftText = shift => shift ? clock(shift.Bat_Dau)+' – '+clock(shift.Ket_Thuc) : 'Chưa có ca';
     const read = day => {
         const path=endpoint+'phan-cong-le-tan&'+new URLSearchParams({ngay:day});
-        return viewCache.read('assignment',path,async()=>(await P.api(path)).data,true);
+        viewCache.clear('assignment');
+        return viewCache.read('assignment',path,async()=>(await P.api(path)).data,false);
     };
     const taskTitle = task => task.Tieu_De;
     const taskService = task => task.Loai==='cleaning' ? 'Dọn phòng' : task.Dich_Vu;
@@ -338,16 +339,16 @@ window.ReceptionAssignment = (() => {
             if (last) root.querySelector('[data-'+last.type+'="'+CSS.escape(last.id)+'"]')?.focus({preventScroll:true});
         }
 
-        async function load(day = date) {
+        async function load(day = date, {silent = false} = {}) {
             const version = ++request;
             if (day!==date) { date = day; selected = null; mode = 'detail'; choice = null; model = null; }
             try { if(scope) sessionStorage.setItem('pawnest.assignment.date:'+scope,date); } catch {}
-            pending = true; error = ''; renderBoard();
+            if (!silent) { pending = true; error = ''; renderBoard(); }
             try {
                 const result = snapshot ? previewData(snapshot,day) : await read(day);
-                if (version===request) model = result;
+                if (version===request) { model = result; error = ''; }
             } catch (failure) {
-                if (version===request) error = failure.message || 'Không tải được phân công.';
+                if (version===request && !silent) error = failure.message || 'Không tải được phân công.';
             } finally {
                 if (version===request) { pending = false; renderBoard(); }
             }
@@ -410,7 +411,26 @@ window.ReceptionAssignment = (() => {
         });
         document.addEventListener('keydown',event=>{ if (event.key==='Escape' && selected) close(); });
         const ticker=setInterval(updateClock,20000);
-        window.addEventListener('pagehide',()=>clearInterval(ticker),{once:true});
+        let lastSync = 0;
+        const refreshQuiet = () => {
+            if (snapshot || saving) return;
+            const nowMs = Date.now();
+            if (nowMs - lastSync < 1500) return;
+            lastSync = nowMs;
+            void load(date, {silent: true});
+        };
+        const onSync = event => {
+            const groups = event.detail?.groups || [];
+            if (!groups.length || groups.includes('assignment')) refreshQuiet();
+        };
+        const onVisible = () => { if (document.visibilityState === 'visible') refreshQuiet(); };
+        window.addEventListener('pawnest:view-sync', onSync);
+        document.addEventListener('visibilitychange', onVisible);
+        window.addEventListener('pagehide',()=>{
+            clearInterval(ticker);
+            window.removeEventListener('pawnest:view-sync', onSync);
+            document.removeEventListener('visibilitychange', onVisible);
+        },{once:true});
         void load();
     }
 

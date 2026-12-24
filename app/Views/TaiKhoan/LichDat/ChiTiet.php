@@ -1,1 +1,4 @@
-<div id="history-view" aria-live="polite"><div class="panel"><p>Đang tải chi tiết lịch đặt…</p></div></div>
+<section class="panel">
+    <h2>Chi tiết lịch đặt</h2>
+    <a class="btn outline" href="<?= h(url('tai-khoan-lich-dat')) ?>">Về danh sách lịch đặt</a>
+</section>

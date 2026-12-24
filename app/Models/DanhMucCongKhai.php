@@ -6,7 +6,7 @@ function docSanPhamCongKhai(PDO $db): array
 {
     return $db->query("
         SELECT p.Ma_SP id, p.Ten_SP name, d.Ten_DM_SP category, p.Mo_Ta description,
-            p.Duong_Dan_Anh image, MIN(NULLIF(TRIM(s.Duong_Dan_Anh), '')) variantImage, MIN(s.Gia_Ban) price
+            p.Duong_Dan_Anh image, MIN(NULLIF(TRIM(s.Duong_Dan_Anh), '')) variantImage, MIN(s.Gia_Ban) price, MAX(s.Gia_Ban) maxPrice
         FROM San_Pham p
         JOIN Danh_Muc_San_Pham d ON d.Ma_DM_SP = p.Ma_DM_SP
         JOIN Phien_Ban_SP s ON s.Ma_SP = p.Ma_SP AND s.Trang_Thai = 'Hoạt Động'

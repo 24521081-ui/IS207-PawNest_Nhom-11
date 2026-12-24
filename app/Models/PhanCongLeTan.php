@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__ . '/PhanCaChamSoc.php';
 
 function coNguonCaLam(PDO $pdo): bool
 {
@@ -14,6 +15,7 @@ function duLieuPhanCongLeTan(PDO $pdo, string $branch, string $day): array
         ORDER BY t.Ho_Ten, n.Ma_NV", [$branch])->fetchAll();
     $enabled = coNguonCaLam($pdo);
     $shifts = $enabled ? truyVanDichVu($pdo, 'SELECT * FROM Ca_Lam WHERE Ma_CN=? AND Ngay=?', [$branch,$day])->fetchAll() : [];
+    $activeBooking = dieuKienLichHieuLucPhanCong('d');
     $tasks = truyVanDichVu($pdo, "SELECT CONCAT('grooming:',s.Ma_CT_DV) Id, s.Ma_CT_DV Ma_Cong_Viec,
         pc.Ma_NV_Thuc_Hien Ma_NV, 'grooming' Loai, d.Ma_DL, tc.Ten_TC Tieu_De, v.Ten_DV Dich_Vu,
         d.Trang_Thai IN ('Đang Thực Hiện','Hoàn Thành') Da_Tiep_Nhan,
@@ -21,11 +23,12 @@ function duLieuPhanCongLeTan(PDO $pdo, string $branch, string $day): array
         s.Bat_Dau_Du_Kien, s.Ket_Thuc_Du_Kien, pc.Thoi_Diem_Giao, pc.Bat_Dau_Thuc_Te, pc.Ket_Thuc_Thuc_Te,
         CASE WHEN pc.Trang_Thai='Hoàn Thành' THEN 'completed'
              WHEN pc.Trang_Thai='Đang Thực Hiện' THEN 'running' ELSE 'assigned' END Trang_Thai
-        FROM PC_DV pc JOIN CT_Dat_DV s USING(Ma_CT_DV) JOIN Dat_Lich d USING(Ma_DL)
+        FROM CT_Dat_DV s JOIN Dat_Lich d USING(Ma_DL)
+        LEFT JOIN PC_DV pc ON pc.Ma_CT_DV=s.Ma_CT_DV AND pc.Trang_Thai<>'Đã Hủy'
         JOIN Thu_Cung tc USING(Ma_TC) JOIN Dich_Vu v USING(Ma_DV) JOIN Khach_Hang k ON k.Ma_KH=d.Ma_KH
         WHERE d.Ma_CN=? AND s.Bat_Dau_Du_Kien>=? AND s.Bat_Dau_Du_Kien<DATE_ADD(?, INTERVAL 1 DAY)
-        AND d.Trang_Thai IN ('Đã Xác Nhận','Đang Thực Hiện','Hoàn Thành')
-        AND s.Trang_Thai<>'Đã Hủy' AND pc.Trang_Thai<>'Đã Hủy'", [$branch,$day,$day])->fetchAll();
+        AND $activeBooking
+        AND s.Trang_Thai<>'Đã Hủy'", [$branch,$day,$day])->fetchAll();
     if ($enabled) {
         $cleaning = truyVanDichVu($pdo, "SELECT CONCAT('cleaning:',v.Ma_CT_DP) Id, v.Ma_CT_DP Ma_Cong_Viec,
             v.Ma_NV, 'cleaning' Loai, d.Ma_DL, p.Ma_Phong Tieu_De, l.Ten_Loai_Phong Dich_Vu,
@@ -40,14 +43,18 @@ function duLieuPhanCongLeTan(PDO $pdo, string $branch, string $day): array
             [$branch,$day])->fetchAll();
         $stay = truyVanDichVu($pdo,"SELECT CONCAT('stay:',v.Ma_NVLT) Id,v.Ma_CT_DP Ma_Cong_Viec,
             COALESCE(v.Ma_NV,pc.Ma_NV_Thuc_Hien) Ma_NV,'stay' Loai,d.Ma_DL,t.Ten_TC Tieu_De,v.Ten_Cong_Viec Dich_Vu,
+            d.Trang_Thai IN ('Đang Thực Hiện','Hoàn Thành') Da_Tiep_Nhan,
+            t.Loai Loai_Thu,t.Giong,t.Can_Nang_Kg,t.Ghi_Chu_Suc_Khoe,k.Ho_Ten Khach_Hang,k.SDT SDT_Khach_Hang,
             p.Ten_Phong,p.Trang_Thai Trang_Thai_Phong,v.Bat_Dau_Du_Kien,v.Ket_Thuc_Du_Kien,pc.Thoi_Diem_Giao,
             v.Bat_Dau_Thuc_Te,v.Thoi_Diem Ket_Thuc_Thuc_Te,
             CASE WHEN v.Thoi_Diem IS NOT NULL THEN 'completed' WHEN v.Bat_Dau_Thuc_Te IS NOT NULL THEN 'running'
                  ELSE 'assigned' END Trang_Thai
             FROM Nhat_Ky_Luu_Tru v JOIN PC_Luu_Tru pc USING(Ma_CT_DP) JOIN CT_Dat_Phong r USING(Ma_CT_DP)
-            JOIN Dat_Lich d ON d.Ma_DL=r.Ma_DL JOIN Phong p ON p.Ma_Phong=r.Ma_Phong JOIN Thu_Cung t ON t.Ma_TC=v.Ma_TC
-            WHERE d.Ma_CN=? AND v.Loai_Ban_Ghi='Nhiệm Vụ' AND v.Trang_Thai<>'Đã Hủy' AND DATE(v.Bat_Dau_Du_Kien)=?",
-            [$branch,$day])->fetchAll();
+            JOIN Dat_Lich d ON d.Ma_DL=r.Ma_DL JOIN Khach_Hang k ON k.Ma_KH=d.Ma_KH
+            JOIN Phong p ON p.Ma_Phong=r.Ma_Phong JOIN Thu_Cung t ON t.Ma_TC=v.Ma_TC
+            WHERE d.Ma_CN=? AND v.Loai_Ban_Ghi='Nhiệm Vụ' AND v.Trang_Thai<>'Đã Hủy' AND r.Trang_Thai<>'Đã Hủy'
+            AND $activeBooking AND v.Bat_Dau_Du_Kien>=? AND v.Bat_Dau_Du_Kien<DATE_ADD(?, INTERVAL 1 DAY)",
+            [$branch,$day,$day])->fetchAll();
         $tasks = [...$tasks,...$cleaning,...$stay];
     }
     $byShift = array_column($shifts,null,'Ma_NV');

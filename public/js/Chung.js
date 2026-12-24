@@ -63,14 +63,32 @@ const viewCache = (() => {
         memory.set(key,task);
         return task;
     }
+    const syncKey='pawnest.view.sync';
+    function notifySync(groups) {
+        try {
+            localStorage.setItem(syncKey, JSON.stringify({at: Date.now(), nonce: Math.random().toString(36).slice(2), groups}));
+        } catch {}
+    }
+    window.addEventListener('storage', event => {
+        if (event.key !== syncKey || !event.newValue) return;
+        try {
+            const payload = JSON.parse(event.newValue);
+            const groups = Array.isArray(payload?.groups) ? payload.groups : ['calendar','assignment','overview','report'];
+            for (const g of groups) clear(g);
+            window.dispatchEvent(new CustomEvent('pawnest:view-sync', {detail: {groups}}));
+        } catch {}
+    });
     function changed(path,method,status) {
         const url=new URL(path,location.href);
         const action=url.searchParams.get('action')||'';
         if(status===401 || ['dang-xuat','dang-nhap'].includes(action))return clear();
         if(method==='GET'||method==='HEAD')return;
         if(url.pathname.endsWith('/dich-vu-dat-lich.php') ||
+            url.pathname.endsWith('/dat-lich.php') ||
             (url.searchParams.get('phan_he')==='thanh-toan-le-tan' && action==='hoan-tat')) {
-            clear('calendar');clear('assignment');clear('overview');clear('report');
+            const groups=['calendar','assignment','overview','report'];
+            for (const g of groups) clear(g);
+            notifySync(groups);
         }
         if(action.includes('da-doc'))clear('overview');
     }
