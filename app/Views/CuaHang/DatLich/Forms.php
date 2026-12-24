@@ -1,5 +1,5 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&amp;display=swap">
-<link rel="stylesheet" href="tainguyen/DatLich.css?v=booking-ui-vt01-20261223-detail">
+<link rel="stylesheet" href="tainguyen/DatLich.css?v=<?= filemtime(dirname(__DIR__, 4) . '/public/tainguyen/DatLich.css') ?>">
 <div class="booking-prototype">
     <section class="booking-hero" aria-labelledby="booking-page-title">
         <div class="container">

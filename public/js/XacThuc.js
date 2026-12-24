@@ -75,7 +75,7 @@ function authValidation(input, form, register) {
     return '';
 }
 
-function auth(mode = 'login', { standalone = false, email = '', status = '', focusTab = false } = {}) {
+function auth(mode = 'login', { standalone = false, email = '', status = '', focusTab = false, afterLogin } = {}) {
     const register = mode === 'register';
     const markup = authMarkup(register, standalone);
     const container = standalone ? $('#auth-page .auth-panel') : $('#modal');
@@ -85,6 +85,7 @@ function auth(mode = 'login', { standalone = false, email = '', status = '', foc
     } else {
         modal(markup, true);
         const overlay = container.querySelector('.auth-backdrop');
+        if (afterLogin) overlay.classList.add('purchase-auth-backdrop');
         const viewport = window.visualViewport;
         if (viewport) {
             const fitViewport = () => {
@@ -154,14 +155,14 @@ function auth(mode = 'login', { standalone = false, email = '', status = '', foc
     for (const tab of tabs) {
         tab.addEventListener('click', () => {
             if (tab.dataset.authMode !== mode)
-                auth(tab.dataset.authMode, { standalone, email: accountField.value, focusTab: true });
+                auth(tab.dataset.authMode, { standalone, email: accountField.value, focusTab: true, afterLogin });
         });
     }
     if (focusTab) tabs.find(tab => tab.dataset.authMode === mode).focus();
 
     if (!standalone) container.querySelector('[data-auth-recovery]')?.addEventListener('click', event => {
         event.preventDefault();
-        openRecoveryModal(accountField.value);
+        openRecoveryModal(accountField.value, afterLogin);
     });
 
     form.addEventListener('submit', async event => {
@@ -191,8 +192,9 @@ function auth(mode = 'login', { standalone = false, email = '', status = '', foc
             const result = await P.api('api/xac-thuc.php?action=' + (register ? 'dang-ky' : 'dang-nhap'), { method: 'POST', body });
             if (register) {
                 if (form.isConnected)
-                    auth('login', { standalone, email: body.email, status: result.message, focusTab: true });
+                    auth('login', { standalone, email: body.email, status: result.message, focusTab: true, afterLogin });
             } else {
+                if (afterLogin && (!form.isConnected || afterLogin(result.data))) return;
                 if (result.data.Ma_VT !== 'VT01' && P.page === 'dang-nhap' && new URLSearchParams(location.search).has('next')) {
                     // Router kiểm tra đích theo phiên vừa đăng nhập.
                     location.replace(location.href);
@@ -347,11 +349,12 @@ if (source.authReturn) {
     auth(authPage.dataset.authMode, { standalone: true });
 }
 
-function openRecoveryModal(identifier) {
+function openRecoveryModal(identifier, afterLogin) {
     modal('<h2>Quên mật khẩu</h2><form id="recovery-form" data-action="quen-mat-khau"><label class="field">Email<input name="email" type="email" required maxlength="254" autocomplete="email"></label><p role="status"></p><div class="auth-recovery-actions"><button class="btn" type="submit">Gửi liên kết đặt lại</button><button class="link" type="button" data-recovery-back>Quay lại đăng nhập</button></div></form>', true);
     const form = $('#recovery-form');
+    if (afterLogin) form.closest('.auth-backdrop').classList.add('purchase-auth-backdrop');
     form.elements.email.value = identifier.includes('@') ? identifier : '';
-    $('[data-recovery-back]').addEventListener('click', () => auth('login', {email:form.elements.email.value}));
+    $('[data-recovery-back]').addEventListener('click', () => auth('login', {email:form.elements.email.value, afterLogin}));
     bindRecoveryForm(form);
     form.elements.email.focus();
 }

@@ -6,7 +6,7 @@
  */
 ?>
 <section class="panel">
-    <div class="row"><h2>Sổ địa chỉ</h2><button class="btn" type="button" id="address-add">Thêm địa chỉ</button></div>
+    <div class="account-section-head"><h2>Sổ địa chỉ</h2><button class="btn" type="button" id="address-add">+ Thêm địa chỉ</button></div>
     <p class="hint" id="address-status" role="status"></p>
     <div id="address-list"></div>
 </section>

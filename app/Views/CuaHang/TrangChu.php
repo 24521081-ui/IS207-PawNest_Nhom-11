@@ -14,6 +14,10 @@
     </section>
 
     <section id="dich-vu" class="container home-services" aria-label="Dịch vụ dành cho thú cưng">
+        <div class="shop-paw-layer" aria-hidden="true">
+            <span class="paw-watermark"><?= icon('paw') ?></span>
+            <span class="paw-watermark"><?= icon('paw') ?></span>
+        </div>
         <a class="home-service-link home-service-grooming group" href="<?= h(url('dich-vu')) ?>" aria-labelledby="home-grooming-title" aria-describedby="home-grooming-description">
             <div class="home-service-photo">
                 <img src="tainguyen/images/trang-chu/pawnest-home-grooming-cutout.png" width="865" height="812" loading="lazy" alt="Chó cài nơ đỏ bên lược và kéo cắt tỉa">
@@ -39,9 +43,16 @@
     <?php
     $maNoiBat = ['SP01', 'SP02', 'SP03', 'SP04', 'SP07', 'SP08', 'SP13', 'SP15', 'SP17', 'SP18', 'SP19', 'SP20'];
     $sanPhamTheoMa = array_column($danhMucSanPham ?? [], null, 'id');
+    if (isset($sanPhamTheoMa['SP101'])) {
+        $maNoiBat = ['SP101', 'SP110', 'SP117', 'SP118', 'SP141', 'SP143', 'SP149', 'SP121', 'SP134', 'SP137', 'SP151', 'SP153'];
+    }
     $sanPhamNoiBat = array_filter(array_map(static fn(string $ma) => $sanPhamTheoMa[$ma] ?? null, $maNoiBat));
     ?>
     <section class="container home-shop" aria-labelledby="home-shop-title">
+        <div class="shop-paw-layer" aria-hidden="true">
+            <span class="paw-watermark"><?= icon('paw') ?></span>
+            <span class="paw-watermark"><?= icon('paw') ?></span>
+        </div>
         <div class="featured-products" data-featured-products>
             <div class="featured-heading">
                 <h2 id="home-shop-title">Sản phẩm nổi bật</h2>
@@ -72,6 +83,7 @@
         ['heart', 'Ý nghĩa', 'Đồng hành quỹ quyên góp'],
     ];
     ?>
+    <div class="home-paw-section home-paw-community">
     <section class="container home-promises" aria-label="Cam kết PawNest">
         <ul>
             <?php foreach ($camKetPawNest as [$bieuTuong, $tieuDe, $moTa]): ?>
@@ -119,6 +131,8 @@
         </section>
     </div>
 
+    </div>
+
     <?php
     // Danh sách ảnh cho mục Những khoảnh khắc nhỏ.
     $anhKhoanhKhac = [
@@ -128,7 +142,7 @@
         ['file'=>'gallery-meo-quan-khan.png', 'alt'=>'Mèo trắng quấn khăn xám sau khi tắm'],
     ];
     ?>
-    <section class="home-gallery" aria-labelledby="khoanh-khac">
+    <section class="home-gallery home-paw-section" aria-labelledby="khoanh-khac">
         <div class="container">
             <h2 id="khoanh-khac" data-home-reveal>Những khoảnh khắc nhỏ tại PawNest</h2>
             <div class="home-photo-grid">
@@ -148,6 +162,7 @@
         ['quote'=>'Kiki nhà mình nhát tiếng máy sấy lắm mà bên đây chịu khó dỗ bé làm quen từ từ. Có mua thêm bịch hạt với cái đồ chơi, bé mê tít.', 'name'=>'Thảo Vy', 'initial'=>'T', 'pet'=>'Kiki', 'breed'=>'Poodle'],
     ];
     ?>
+    <div class="home-paw-section home-paw-reviews">
     <section class="container home-reviews" aria-labelledby="goc-danh-gia">
         <div class="home-review-panel">
             <h2 id="goc-danh-gia">Góc đánh giá từ Sen</h2>
@@ -170,6 +185,9 @@
         </div>
     </section>
 
+    </div>
+
+    <div class="home-paw-section home-paw-reading">
     <section class="container home-reading" aria-labelledby="goc-cham-soc">
         <div class="home-reading-intro" data-home-reveal>
             <h2 id="goc-cham-soc">Một chút kiến thức, thêm nhiều yêu thương</h2>
@@ -202,5 +220,6 @@
             </details>
         </div>
     </section>
+    </div>
 </div>
 <script src="js/TrangChu.js" defer></script>

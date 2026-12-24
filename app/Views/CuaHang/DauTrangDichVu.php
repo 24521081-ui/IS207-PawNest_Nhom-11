@@ -6,8 +6,12 @@ $anhDichVu = $hienLuuTru ? 'banners/pawnest-stay-wood.png' : 'banners/pawnest-gr
 <section class="pet-page-banner service-banner <?= $hienLuuTru ? 'service-banner-stay' : 'service-banner-spa' ?>" aria-labelledby="service-banner-title">
     <img class="service-banner-photo" src="tainguyen/images/<?= h($anhDichVu) ?>"
          width="<?= $hienLuuTru ? 2986 : 700 ?>" height="<?= $hienLuuTru ? 1280 : 240 ?>" alt="" fetchpriority="high">
+    <div class="service-banner-paws" aria-hidden="true">
+        <?php for ($i = 0; $i < 4; $i++): ?><span><?= icon('paw') ?></span><?php endfor; ?>
+    </div>
     <div class="container service-banner-copy">
         <h1 id="service-banner-title"><?= h($tieuDeDichVu) ?></h1>
+        <a class="service-banner-price-link" href="#<?= $hienLuuTru ? 'goi-luu-tru' : 'bang-gia-grooming' ?>">Xem bảng giá <span aria-hidden="true">↓</span></a>
     </div>
 </section>
 <div class="container service-page-nav">

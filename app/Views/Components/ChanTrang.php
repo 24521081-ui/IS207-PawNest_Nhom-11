@@ -5,9 +5,12 @@
 <div class="footer-grid">
 <div>
 <a href="index.php?trang=trang-chu" class="logo">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<path d="M12 13c-3 0-6 3-6 5s3 3 6 1c3 2 6 1 6-1s-3-5-6-5Z M5 12c-3 0-3-5-1-5s3 5 1 5Z M9 8c-2 0-3-6-1-6s3 6 1 6Z M15 8c-2 0-1-6 1-6s1 6-1 6Z M19 12c-2 0-1-5 1-5s2 5-1 5Z">
-</path>
+<svg viewBox="0 0 50 54" fill="currentColor" aria-hidden="true">
+<ellipse cx="5.8" cy="22.8" rx="4.4" ry="6.3" transform="rotate(20 5.8 22.8)"></ellipse>
+<ellipse cx="15.1" cy="13" rx="5.3" ry="8.3" transform="rotate(12 15.1 13)"></ellipse>
+<ellipse cx="30.2" cy="9.1" rx="5.6" ry="8.5" transform="rotate(-4 30.2 9.1)"></ellipse>
+<ellipse cx="43.6" cy="17.9" rx="5.1" ry="7.5" transform="rotate(-12 43.6 17.9)"></ellipse>
+<path d="M22 26.5c7.2-2 13.5 1.1 18.6 7.9 4.8 6.2 4.9 13.1-.4 15.6-4 2-8.6.3-13.2.7-5.1.4-9.4 3.7-14.5 1.5-5.5-2.4-5.1-9.2-1-15.3 2.7-4.3 6.3-8.9 10.5-10.4Z"></path>
 </svg> PawNest</a>
 <p style="margin-top:16px">Chăm sóc, lưu trú và đồ dùng cho chó mèo.</p>
 </div>

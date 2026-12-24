@@ -3,6 +3,7 @@
 (() => {
     const checkoutForm = $('#checkout-form');
     const checkoutStatus = $('#checkout-status');
+    const voucherFields = $('#checkout-voucher-fields');
     const addressField = checkoutForm.elements.address_id;
     const shippingField = checkoutForm.elements.shipping_id;
     const addressPanel = $('#checkout-address-panel');
@@ -30,8 +31,10 @@
         addressPanel.hidden = !requiresAddress;
         addressField.required = requiresAddress;
         fields.disabled = busy || !!pendingOrder || finished;
+        voucherFields.disabled = fields.disabled;
         quoteButton.disabled = fields.disabled || !destination || !checkoutLines.length ||
             (requiresAddress && !addressField.value);
+        voucherFields.querySelectorAll('[data-checkout-apply-voucher]').forEach(button => { button.disabled = quoteButton.disabled; });
         submitButton.disabled = busy || finished || (!quote && !pendingOrder);
         submitButton.textContent = pendingOrder ? 'Kiểm tra lại kết quả đặt đơn' :
             quote?.partial ? 'Đặt các đơn đã báo giá' : 'Xác nhận đặt đơn';
@@ -41,32 +44,41 @@
             addresses.length ? 'Chọn địa chỉ nhận hàng.' : 'Thêm địa chỉ nhận hàng trong sổ địa chỉ.';
     }
 
+    function setCheckoutStatus(text, tone = 'info') {
+        checkoutStatus.textContent = text;
+        checkoutStatus.dataset.tone = tone;
+    }
+
     function invalidateCheckoutQuote() {
         quote = null;
         P.mount('#checkout-quotes', '');
         for (const name of ['subtotal', 'shipping', 'total']) $('#checkout-' + name).textContent = 'Chưa xác định';
-        checkoutStatus.textContent = 'Lấy báo giá trước khi xác nhận đơn.';
+        setCheckoutStatus('Tính phí giao hàng trước khi xác nhận đơn.');
         checkoutControls();
     }
 
     function displayCheckoutError(error) {
-        checkoutStatus.textContent = error.message || 'Chưa kết nối được máy chủ.';
+        setCheckoutStatus(error.message || 'Chưa kết nối được máy chủ.', 'warning');
         if (error.status === 401) P.profileError(error);
     }
 
     function renderCheckoutLines() {
-        P.mount('#checkout-items', checkoutLines.map(line => `<div class="row small">
+        P.mount('#checkout-items', checkoutLines.map(line => `<div class="checkout-line">
             <span class="checkout-line-detail">${line.image ? `<img class="checkout-line-image" src="${esc(line.image)}" alt="">` : ''}
                 <span>${esc(line.name)} × ${line.quantity}<br><small>${esc([line.variant, line.branchName].filter(Boolean).join(' · '))}</small>
                     ${line.illustrative ? '<br><small>Ảnh minh họa</small>' : ''}</span>
             </span>
-            <b>${money(Number(line.price) * line.quantity)}</b>
+            <b class="checkout-line-price">${money(Number(line.price) * line.quantity)}</b>
         </div>`).join('') + (muaTheoKhoangCach ? nguonDinhVi : ''));
         const branches = new Map(checkoutLines.map(line => [line.branch_id, line.branchName]));
-        P.mount('#checkout-vouchers', [...branches].map(([id, name]) => `<label class="field">
-            Mã giảm giá · ${esc(name)}<input type="text" autocomplete="off" maxlength="30"
-            data-checkout-voucher="${esc(id)}" pattern="[\\p{L}\\p{N}_\\x2D]{1,30}">
-        </label>`).join(''));
+        P.mount('#checkout-vouchers', [...branches].map(([id, name], index) => `<div class="checkout-voucher">
+            <label for="checkout-voucher-${index}">${esc(name || id)}</label>
+            <div class="checkout-voucher-row">
+                <input id="checkout-voucher-${index}" type="text" placeholder="Nhập mã" autocomplete="off" maxlength="30"
+                    data-checkout-voucher="${esc(id)}" pattern="[\\p{L}\\p{N}_\\x2D]{1,30}">
+                <button class="btn outline" type="button" data-checkout-apply-voucher>Áp dụng</button>
+            </div>
+        </div>`).join(''));
     }
 
     function setMethodOptions(methods, addresses) {
@@ -135,7 +147,7 @@
             }
             renderCheckoutLines();
             checkoutStatus.textContent = shippingMethods.length ?
-                'Chọn cách nhận hàng và lấy báo giá để kiểm tra tổng tiền.' :
+                'Chọn cách nhận hàng rồi tính phí giao để kiểm tra tổng tiền.' :
                 'Chưa có phương thức nhận hàng khả dụng.';
         } catch (error) {
             displayCheckoutError(error);
@@ -185,7 +197,7 @@
         invalidateCheckoutQuote();
         busy = true;
         checkoutControls();
-        checkoutStatus.textContent = 'Đang kiểm tra giá, tồn và phí giao…';
+        setCheckoutStatus('Đang kiểm tra giá, tồn và phí giao…');
         try {
             const body = makeQuoteBody();
             const {data} = await orderApi('bao-gia', body);
@@ -206,9 +218,9 @@
                     }
                 };
             }
-            checkoutStatus.textContent = !accepted.length ? 'Chưa có chi nhánh nhận đơn. Kiểm tra lỗi từng chi nhánh.' :
+            setCheckoutStatus(!accepted.length ? 'Chưa có chi nhánh nhận đơn. Kiểm tra lỗi từng chi nhánh.' :
                 partial ? 'Chỉ các chi nhánh có báo giá hợp lệ được gửi khi bạn xác nhận.' :
-                    'Kiểm tra thông tin và tổng tiền trước khi đặt.';
+                    'Kiểm tra thông tin và tổng tiền trước khi đặt.', partial || !accepted.length ? 'warning' : 'info');
         } catch (error) {
             displayCheckoutError(error);
         } finally {
@@ -258,13 +270,13 @@
         try {
             sessionStorage.setItem(pendingKey, JSON.stringify(attempt));
         } catch {
-            checkoutStatus.textContent = 'Chưa lưu được mã kiểm tra kết quả. Hãy bật lưu trữ phiên rồi thử lại.';
+            setCheckoutStatus('Chưa lưu được mã kiểm tra kết quả. Hãy bật lưu trữ phiên rồi thử lại.', 'warning');
             busy = false;
             return;
         }
         pendingOrder = attempt;
         checkoutControls();
-        checkoutStatus.textContent = 'Đang xác nhận với từng chi nhánh…';
+        setCheckoutStatus('Đang xác nhận với từng chi nhánh…');
         try {
             const {data} = await orderApi('dat-don', attempt.body);
             const branches = data.branches;
@@ -280,14 +292,14 @@
             quote = null;
             showCheckoutResult(branches, attempt.excluded ?? []);
             finished = successes.length > 0 || !checkoutLines.length;
-            checkoutStatus.textContent = successes.length ?
+            setCheckoutStatus(successes.length ?
                 successes.length === branches.length && !attempt.excluded?.length ?
                     `Đã tạo ${successes.length} đơn.` : `Đã tạo ${successes.length} đơn. Kiểm tra các chi nhánh chưa đặt được.` :
-                'Chưa tạo được đơn. Kiểm tra thông báo và lấy báo giá mới nếu cần.';
+                'Chưa tạo được đơn. Kiểm tra thông báo và tính lại phí giao nếu cần.', successes.length < branches.length || attempt.excluded?.length ? 'warning' : 'info');
             void loadServerCart().catch(() => {});
         } catch (error) {
-            checkoutStatus.textContent = (error.message || 'Chưa nhận được phản hồi.') +
-                ' Giữ nguyên yêu cầu và dùng nút kiểm tra lại để tránh đặt trùng.';
+            setCheckoutStatus((error.message || 'Chưa nhận được phản hồi.') +
+                ' Giữ nguyên yêu cầu và dùng nút kiểm tra lại để tránh đặt trùng.', 'warning');
             if (error.status === 401) P.profileError(error);
         } finally {
             busy = false;
@@ -295,8 +307,12 @@
         }
     }
 
-    $('#checkout-fields').addEventListener('input', invalidateCheckoutQuote);
-    $('#checkout-fields').addEventListener('change', invalidateCheckoutQuote);
+
+    checkoutForm.addEventListener('input', invalidateCheckoutQuote);
+    checkoutForm.addEventListener('change', invalidateCheckoutQuote);
+    voucherFields.addEventListener('click', event => {
+        if (event.target.closest('[data-checkout-apply-voucher]') && !quoteButton.disabled) void getCheckoutQuote();
+    });
     quoteButton.addEventListener('click', () => void getCheckoutQuote());
     checkoutForm.addEventListener('submit', placeCheckoutOrder);
     void renderCheckout();

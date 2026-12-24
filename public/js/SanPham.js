@@ -85,21 +85,101 @@ function stockLimit(sku, branch) {
     return available == null ? 0 : Math.floor(Number(available));
 }
 
-async function requireCustomerForPurchase(productId) {
-    if (source.role === 'VT01') return true;
-    if (!source.accountId) location.assign(P.url('dang-nhap', { next: 'chi-tiet-san-pham', id: productId }));
-    else notify('Mua hàng dành cho tài khoản khách hàng.');
-    return false;
+const pendingPurchaseKey = 'pawnest-pending-purchase';
+let catalogPurchaseInFlight = false;
+const purchasePage = () => location.pathname + location.search;
+
+function requestPurchaseLogin(line, action) {
+    const pending = {line:{...line}, action, page:purchasePage()};
+    rememberPurchaseChoice(line);
+    auth('login', {afterLogin(account) {
+        if (account.Ma_VT !== 'VT01') return false;
+        sessionStorage.setItem(pendingPurchaseKey, JSON.stringify({...pending, accountId:account.Ma_TK}));
+        closeModal();
+        location.reload();
+        return true;
+    }});
+}
+
+function purchaseBody(line) {
+    return {sku_id:line.sku, branch_id:line.branch, quantity:line.qty};
 }
 
 async function saveCatalogLine(line) {
-    if (!await requireCustomerForPurchase(line.id)) return false;
-    const body = { sku_id: line.sku, branch_id: line.branch, quantity: line.qty };
-    const { data, message } = await P.api('api/gio-hang.php?action=them', { method: 'POST', body });
+    const {data, message} = await P.api('api/gio-hang.php?action=them', {method:'POST', body:purchaseBody(line)});
     applyServerCart(data, cartLineKey(line));
     rememberPurchaseChoice(line);
     notify(message);
-    return true;
+}
+
+async function buyCatalogLine(line, addToCart) {
+    const {data} = await P.api('api/gio-hang.php?action=mua-ngay', {method:'POST', body:purchaseBody(line)});
+    const checkoutKey = 'pawnest-buy-now';
+    const previous = sessionStorage.getItem(checkoutKey);
+    sessionStorage.setItem(checkoutKey, JSON.stringify([{
+        id:data.Ma_SP, sku:data.Ma_SKU, branch:data.Ma_CN, qty:data.So_Luong,
+        price:data.Gia_Ban, branchName:data.Ten_CN, criterion:data.Tieu_Chi
+    }]));
+    if (addToCart) {
+        try {
+            await saveCatalogLine(line);
+        } catch (error) {
+            if (previous === null) sessionStorage.removeItem(checkoutKey);
+            else sessionStorage.setItem(checkoutKey, previous);
+            throw error;
+        }
+    }
+    go('checkout');
+}
+
+async function performCatalogPurchase(line, action, resumed = false) {
+    if (catalogPurchaseInFlight) return false;
+    if (!source.accountId) {
+        requestPurchaseLogin(line, action);
+        return false;
+    }
+    if (source.role !== 'VT01') {
+        notify('Mua hàng dành cho tài khoản khách hàng.');
+        return false;
+    }
+    catalogPurchaseInFlight = true;
+    try {
+        if (action === 'buy_now') await buyCatalogLine(line, resumed);
+        else await saveCatalogLine(line);
+        return true;
+    } catch (error) {
+        if (error.status === 403) {
+            // Kiểm tra phiên khi CSRF bị từ chối. GET cũng nhận token mới từ máy chủ.
+            const expired = await P.api('api/gio-hang.php?action=danh-sach').then(() => false, e => e.status === 401);
+            if (!expired) throw error;
+        } else if (error.status !== 401) {
+            throw error;
+        }
+        requestPurchaseLogin(line, action);
+        return false;
+    } finally {
+        catalogPurchaseInFlight = false;
+    }
+}
+
+async function resumeCatalogPurchase() {
+    let pending;
+    try {
+        pending = JSON.parse(sessionStorage.getItem(pendingPurchaseKey));
+        if (!pending || pending.page !== purchasePage()) return;
+        sessionStorage.removeItem(pendingPurchaseKey);
+    } catch {
+        return;
+    }
+    const {line, action, accountId} = pending;
+    if (!accountId || accountId !== source.accountId || source.role !== 'VT01'
+        || !['add_to_cart', 'buy_now'].includes(action) || !line?.id || !line.sku || !line.branch
+        || !Number.isSafeInteger(line.qty) || line.qty < 1) return;
+    try {
+        await performCatalogPurchase(line, action, true);
+    } catch (error) {
+        notify(error.message);
+    }
 }
 
 function setupCatalogPurchase(form, id, variants, branchNames, choice, onAdded, gallery) {
@@ -238,9 +318,8 @@ function setupCatalogPurchase(form, id, variants, branchNames, choice, onAdded, 
         updateControls();
         let problem;
         try {
-            if (await saveCatalogLine(line())) onAdded?.();
+            if (await performCatalogPurchase(line(), 'add_to_cart')) onAdded?.();
         } catch (error) {
-            if (error.status === 401) P.profileError(error);
             problem = error.message;
         } finally {
             sending = false;
@@ -250,24 +329,19 @@ function setupCatalogPurchase(form, id, variants, branchNames, choice, onAdded, 
     });
     buy?.addEventListener('click', async () => {
         updateControls();
-        if (buy.disabled || !await requireCustomerForPurchase(id)) return;
+        if (buy.disabled) return;
+        const item = line();
         sending = true;
         updateControls();
+        let problem;
         try {
-            const item = line();
-            const { data } = await P.api('api/gio-hang.php?action=mua-ngay', {
-                method: 'POST', body: { sku_id: item.sku, quantity: item.qty, branch_id: item.branch }
-            });
-            sessionStorage.setItem('pawnest-buy-now', JSON.stringify([{
-                id: data.Ma_SP, sku: data.Ma_SKU, branch: data.Ma_CN, qty: data.So_Luong,
-                price: data.Gia_Ban, branchName: data.Ten_CN, criterion: data.Tieu_Chi
-            }]));
-            go('checkout');
+            await performCatalogPurchase(item, 'buy_now');
         } catch (error) {
-            if (error.status === 401) P.profileError(error);
+            problem = error.message;
+        } finally {
             sending = false;
             updateControls();
-            message(error.message);
+            if (problem) message(problem);
         }
     });
 }
@@ -316,7 +390,7 @@ const productFilters = $('#product-filters');
 if (productFilters) {
     if (matchMedia('(max-width: 640px)').matches) productFilters.querySelector('details').open = false;
     productFilters.addEventListener('change', event => {
-        if (event.target.name === 'nhom') productFilters.querySelector('[name="loai-sp"]')?.remove();
+        if (event.target.name === 'loai-sp') productFilters.querySelector('[name="nhom"]')?.remove();
         productFilters.requestSubmit();
     });
     $('#product-sort').addEventListener('change', event => { productFilters.elements.sort.value = event.target.value; productFilters.requestSubmit(); });
@@ -341,9 +415,9 @@ if (quickTemplate) document.addEventListener('click', async event => {
         if (trigger.dataset.sending) return;
         trigger.dataset.sending = 'true';
         try {
-            await saveCatalogLine(line);
+            await performCatalogPurchase(line, 'add_to_cart');
         } catch (error) {
-            P.profileError(error);
+            notify(error.message);
         } finally {
             delete trigger.dataset.sending;
         }
@@ -365,3 +439,5 @@ if (quickTemplate) document.addEventListener('click', async event => {
     setupCatalogPurchase(form, id, variants, branchNames, null, closeModal);
     form.elements.sku.focus();
 });
+
+void resumeCatalogPurchase();
