@@ -94,10 +94,8 @@
     for(const group of draft.groups()){
      const items=group.lines.map(line=>({ma_sku:line.item.sku,so_luong:String(line.quantity),don_gia:source.prices[line.item.sku]}));
      if(items.some(row=>row.don_gia==null))throw new Error('Thiếu giá nhập mặc định.');
-     const key=JSON.stringify([group.id,items,group.note]);
-     if(!requests.has(key))requests.set(key,'PN'+crypto.randomUUID().replaceAll('-','').slice(0,16));
      await P.api('api/kho.php?phan_he=nhap-kho&action=tao',{method:'POST',body:{
-      ma_phieu:requests.get(key),ma_cn:source.branch,ghi_chu:group.note,nha_cung_cap:group.name,items
+      ma_cn:source.branch,ghi_chu:group.note,nha_cung_cap:group.name,items
      }});
      draft.removeGroup(group.id);
      renderDraft();

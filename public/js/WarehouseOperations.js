@@ -10,20 +10,11 @@
     )).data;
 
     window.WarehouseOperations = {
-        async start(id, skus, wholeWarehouse) {
+        async start(skus, wholeWarehouse) {
             const ma_cn = window.warehouseCapabilities.ma_cn;
-            try {
-                return await api('tao',{}, {
-                    ma_cn, ma_phieu:id, ...(wholeWarehouse ? {toan_kho:true} : {ma_skus:skus})
-                });
-            } catch (creationError) {
-                if (creationError.status && ![409,500].includes(creationError.status)) throw creationError;
-                const existing = await api('chi-tiet',{id}).catch(()=>null);
-                const snapshot = new Set(existing?.items.map(item=>item.Ma_SKU));
-                if (existing?.Trang_Thai === 'Nháp' && existing.Ma_NV_Lap === source.admin.employeeId
-                    && (wholeWarehouse || (snapshot.size === skus.length && skus.every(sku=>snapshot.has(sku))))) return existing;
-                throw creationError;
-            }
+            return await api('tao',{}, {
+                ma_cn, ...(wholeWarehouse ? {toan_kho:true} : {ma_skus:skus})
+            });
         },
         detail: id => api('chi-tiet',{id}),
         async save(count, items) {

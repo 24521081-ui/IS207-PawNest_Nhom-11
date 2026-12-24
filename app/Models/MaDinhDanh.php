@@ -7,15 +7,32 @@ declare(strict_types=1);
  */
 function capMaDinhDanh(PDO $pdo, string $tienTo): string
 {
-    if (!in_array($tienTo, ['KH','TC','DL','DH','HD','TT','DV','DP','DM','SK','SP','TH','GH','NV','PC','PT','DN','TK'], true)) {
+    if (!in_array($tienTo, ['KH','TC','DL','DH','HD','TT','DV','DP','DM','SK','SP','TH','GH','NV','PC','PT','DN','TK','PN','KK','HH'], true)) {
         throw new InvalidArgumentException('Loại mã không hợp lệ.');
     }
+    $nguonKhoiTao = [
+        'PN' => ['Phieu_NH', 'Ma_PNH'],
+        'KK' => ['Phieu_Kiem_Ke', 'Ma_PKK'],
+        'HH' => ['Hao_Hut_Vat_Tu', 'Ma_HH'],
+    ];
     $tuMoGiaoDich = !$pdo->inTransaction();
     if ($tuMoGiaoDich) $pdo->beginTransaction();
     try {
         $lenh = $pdo->prepare('UPDATE Bo_Dem_Dinh_Danh SET So_Cuoi=So_Cuoi+1 WHERE Tien_To=? AND So_Cuoi<?');
         $lenh->execute([$tienTo,999999999999999999]);
         $daCap = $lenh->rowCount() === 1;
+
+        if (!$daCap && isset($nguonKhoiTao[$tienTo])) {
+            [$bang, $cot] = $nguonKhoiTao[$tienTo];
+            $maxStmt = $pdo->prepare("SELECT COALESCE(MAX(CAST(SUBSTRING($cot, 3) AS UNSIGNED)), 0) FROM $bang WHERE $cot REGEXP ?");
+            $maxStmt->execute(['^' . $tienTo . '[0-9]+$']);
+            $moc = (int) $maxStmt->fetchColumn();
+            $maxStmt->closeCursor();
+            $khoiTao = $pdo->prepare('INSERT IGNORE INTO Bo_Dem_Dinh_Danh (Tien_To, So_Cuoi) VALUES (?, ?)');
+            $khoiTao->execute([$tienTo, $moc]);
+            $lenh->execute([$tienTo, 999999999999999999]);
+            $daCap = $lenh->rowCount() === 1;
+        }
 
         $doc = $pdo->prepare('SELECT So_Cuoi FROM Bo_Dem_Dinh_Danh WHERE Tien_To=? FOR UPDATE');
         $doc->execute([$tienTo]);

@@ -1410,10 +1410,12 @@
 
     function openSlipModal(phanHe, editDetail = null) {
         const isEdit = Boolean(editDetail);
-        const id = isEdit ? slipId(phanHe, editDetail) : ('PK' + crypto.randomUUID().replace(/-/g, '').slice(0, 16).toUpperCase());
+        const id = isEdit ? slipId(phanHe, editDetail) : '';
         state.modalCtx = { phanHe, isEdit, id, detail: editDetail, nccNewMode: false };
         state.kkDiffOnly = false;
-        modalTitle.textContent = `${isEdit ? (phanHe === 'kiem-ke' ? 'Ghi kết quả kiểm đếm' : 'Cập nhật') : 'Lập phiếu'} ${SLIP_TYPES[phanHe]} · ${id}`;
+        modalTitle.textContent = isEdit
+            ? `${phanHe === 'kiem-ke' ? 'Ghi kết quả kiểm đếm' : 'Cập nhật'} ${SLIP_TYPES[phanHe]} · ${id}`
+            : `Lập phiếu ${SLIP_TYPES[phanHe]}`;
         modalEl.classList.toggle('is-wide', phanHe === 'nhap-kho');
         modalEl.classList.toggle('is-xl', phanHe === 'kiem-ke');
 
@@ -1996,7 +1998,7 @@
         try {
             const fd = Object.fromEntries(new FormData(modalForm));
             let action = isEdit ? 'cap-nhat' : 'tao';
-            let body = isEdit ? { phien: detail.phien } : { ma_cn: state.branchCode, ma_phieu: id };
+            let body = isEdit ? { phien: detail.phien } : { ma_cn: state.branchCode };
 
             if (phanHe === 'nhap-kho') {
                 const nccVal = state.modalCtx.nccNewMode
@@ -2069,35 +2071,36 @@
                 const allChecked = Boolean(modalForm.querySelector('[name="toan_kho"]')?.checked) && pickedRows.length === state.invItems.length;
                 const createBody = {
                     ma_cn: state.branchCode,
-                    ma_phieu: id,
                     ghi_chu: (fd.ghi_chu || '').trim(),
                     ...(allChecked ? { toan_kho: true } : { ma_skus: countItems.map(x => x.ma_sku) }),
                 };
 
                 const created = await khoApi('kiem-ke', 'tao', {}, createBody);
+                const createdId = slipId('kiem-ke', created);
                 try {
-                    await khoApi('kiem-ke', 'ghi-ket-qua', { id }, { phien: created.phien, items: countItems });
+                    await khoApi('kiem-ke', 'ghi-ket-qua', { id: createdId }, { phien: created.phien, items: countItems });
                 } catch (step2Err) {
                     modalEl.close();
                     await loadSlips();
                     if (state.tab !== 'documents') switchTab('documents');
-                    await openSlipDrawer('kiem-ke', id, `Đã tạo đợt kiểm kê ${id} nhưng ghi số thực đếm thất bại: ${step2Err.message || 'Lỗi không xác định'}`);
+                    await openSlipDrawer('kiem-ke', createdId, `Đã tạo đợt kiểm kê ${createdId} nhưng ghi số thực đếm thất bại: ${step2Err.message || 'Lỗi không xác định'}`);
                     return;
                 }
 
                 modalEl.close();
-                if (typeof notify === 'function') notify(`Đã lập phiếu kiểm kê ${id} (${countItems.length} SKU, ${diffCount} dòng chênh lệch).`);
+                if (typeof notify === 'function') notify(`Đã lập phiếu kiểm kê ${createdId} (${countItems.length} SKU, ${diffCount} dòng chênh lệch).`);
                 await loadSlips();
                 if (state.tab !== 'documents') switchTab('documents');
-                await openSlipDrawer('kiem-ke', id);
+                await openSlipDrawer('kiem-ke', createdId);
                 return;
             }
 
-            await khoApi(phanHe, action, isEdit ? { id } : {}, body);
+            const saved = await khoApi(phanHe, action, isEdit ? { id } : {}, body);
+            const savedId = isEdit ? id : slipId(phanHe, saved);
             modalEl.close();
-            if (typeof notify === 'function') notify(`Đã lưu phiếu ${id}.`);
+            if (typeof notify === 'function') notify(`Đã lưu phiếu ${savedId}.`);
             await loadSlips();
-            await openSlipDrawer(phanHe, id);
+            await openSlipDrawer(phanHe, savedId);
         } catch (err) {
             errEl.hidden = false;
             errEl.textContent = err.message || 'Không thể lưu phiếu kho.';

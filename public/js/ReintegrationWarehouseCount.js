@@ -32,18 +32,28 @@
  const inventoryToolbar=inventoryView.querySelector('.wi-toolbar');
  inventoryToolbar.insertAdjacentHTML('beforeend','<button type="button" id="wc-all-warehouse" hidden>Chọn toàn bộ kho</button>');
  inventoryView.insertAdjacentHTML('beforeend','<footer id="wc-selector-footer" class="wr-form-footer" hidden><span id="wc-selected"></span><span id="wc-picker-error" role="alert"></span><div><button type="button" id="wc-picker-back">Hủy</button><button type="button" id="wc-start" class="wr-primary" disabled>Bắt đầu kiểm kê</button></div></footer>');
- let count=null,busy=false,startRequest=null,wholeWarehouse=false,selectedSignature='';
+ let count=null,busy=false,startRequest=null,wholeWarehouse=false,selectedSignature='',unloadGuarded=false,dialogAction=null,openingForm=false;
  const warnBeforeUnload=e=>{e.preventDefault();e.returnValue='';};
- function syncUnloadGuard(){
-  const saved=new Map((count?.items||[]).map(line=>[line.Ma_SKU,line]));
-  const changed=[...draft.lines.values()].some(line=>{
+ function hasUnsavedChanges(){
+  if(!count||!draft.lines.size)return false;
+  const saved=new Map((count.items||[]).map(line=>[line.Ma_SKU,line]));
+  return [...draft.lines.values()].some(line=>{
    const original=saved.get(line.item.sku);
-   const previous=original?.Ly_Do==null?'':D.decimal(D.quantity(String(original.SL_Thuc_Te)));
-   const actual=D.quantity(line.count);
-   return (actual===null?line.count:D.decimal(actual))!==previous||line.reason.trim()!==(original?.Ly_Do||'');
+   const originalQty=original?.SL_Thuc_Te==null?null:D.quantity(String(original.SL_Thuc_Te));
+   const previous=original?.Ly_Do==null||originalQty===null?'':D.decimal(originalQty);
+   const rawCount=String(line.count??'').trim();
+   const actual=D.quantity(rawCount);
+   const current=actual===null?rawCount:D.decimal(actual);
+   return current!==previous||String(line.reason??'').trim()!==String(original?.Ly_Do??'').trim();
   });
-  if(changed)addEventListener('beforeunload',warnBeforeUnload);
-  else removeEventListener('beforeunload',warnBeforeUnload);
+ }
+ function syncUnloadGuard(){
+  const dirty=hasUnsavedChanges();
+  if(dirty&&!unloadGuarded){window.addEventListener('beforeunload',warnBeforeUnload);unloadGuarded=true;}
+  else if(!dirty&&unloadGuarded){window.removeEventListener('beforeunload',warnBeforeUnload);unloadGuarded=false;}
+ }
+ function clearDraftState(){
+  count=null;draft.clear();syncUnloadGuard();
  }
  const selected=()=>window.WarehouseInventorySelection?.selected()||[];
  const eligible=()=>inventory.filter(i=>D.quantity(String(i.actual))!==null && i.unit);
@@ -72,7 +82,8 @@
  }
  function form(){
   leavePicker();
-  window.WarehouseWorkspace.navigate('warehouse-stocktake');
+  openingForm=true;
+  try{window.WarehouseWorkspace.navigate('warehouse-stocktake');}finally{openingForm=false;}
   document.getElementById('warehouse-stocktake').hidden=true;$('form').hidden=false;
   $('form-id').textContent=count.Ma_PKK;
   $('creator').textContent=count.Ten_NV_Lap||count.Ma_NV_Lap;
@@ -126,7 +137,7 @@
   finally{busy=false;syncSelection();updateTotals();}
  }
  function listAfter(record){
-  syncCount(record);count=null;draft.clear();syncUnloadGuard();
+  syncCount(record);clearDraftState();
   status='';result='';query='';$('search').value='';$('result').value='';
   window.WarehouseWorkspace.navigate('warehouse-stocktake');
  }
@@ -135,6 +146,7 @@
   hasSku:()=>false,
   onNavigate(route){
    $('form').hidden=true;close();
+   if(!openingForm&&!hasUnsavedChanges())clearDraftState();
    if(route!=='warehouse-inventory'&&picking)leavePicker();
    if(route==='warehouse-stocktake'){document.getElementById('warehouse-stocktake').hidden=false;renderList();}
   },
@@ -142,7 +154,17 @@
  };
  window.addEventListener('warehouse-selection-updated',syncSelection);
  $('create').onclick=pick;$('resume').onclick=form;
- $('back').onclick=()=>window.WarehouseWorkspace.navigate('warehouse-stocktake');
+ $('back').onclick=()=>{
+  if(hasUnsavedChanges()){
+   openDialog('Bỏ thay đổi chưa lưu?','Các số liệu kiểm đếm bạn vừa nhập chưa được lưu và sẽ mất nếu quay lại danh sách.','Bỏ thay đổi',()=>{
+    clearDraftState();
+    window.WarehouseWorkspace.navigate('warehouse-stocktake');
+   });
+   return;
+  }
+  clearDraftState();
+  window.WarehouseWorkspace.navigate('warehouse-stocktake');
+ };
  $('picker-back').onclick=()=>{leavePicker();$('back').click();};
  $('all-warehouse').onclick=()=>{
   window.WarehouseInventorySelection.allWarehouse();
@@ -150,11 +172,9 @@
  };
  $('start').onclick=()=>{
   if($('start').disabled)return;
-  const skus=selected(),key=selectedSignature;
-  if(startRequest?.key!==key)startRequest={key,id:'KK'+crypto.randomUUID().replaceAll('-','').slice(0,18)};
-  const id=startRequest.id,all=wholeWarehouse;
+  const skus=selected(),all=wholeWarehouse;
   void process(async()=>{
-   const record=await operations.start(id,skus,all);
+   const record=await operations.start(skus,all);
    startRequest=null;loadSnapshot(record);
   },$('picker-error'));
  };
@@ -185,16 +205,24 @@
  }
  $('save').onclick=()=>send('save');
  $('review').onclick=()=>send('submit');
+ function openDialog(title,body,confirmLabel,onConfirm){
+  $('dialog-title').textContent=title;
+  $('dialog-body').textContent=body;
+  $('confirm').textContent=confirmLabel;
+  dialogAction=onConfirm;
+  $('dialog').showModal();
+ }
  $('cancel').onclick=()=>{
   if(!count||busy)return;
-  $('dialog-title').textContent='Hủy phiếu kiểm kê?';
-  $('dialog-body').textContent='Phiếu sẽ được lưu trong danh sách với trạng thái Đã hủy.';
-  $('dialog').showModal();
+  openDialog('Hủy phiếu kiểm kê?','Phiếu sẽ được lưu trong danh sách với trạng thái Đã hủy.','Xác nhận hủy',()=>{
+   $('form-error').textContent='';
+   void process(async()=>listAfter(await operations.cancel(count)),$('form-error'));
+  });
  };
- $('keep').onclick=()=>$('dialog').close();
+ $('keep').onclick=()=>{dialogAction=null;$('dialog').close();};
  $('confirm').onclick=()=>{
-  $('dialog').close();$('form-error').textContent='';
-  void process(async()=>listAfter(await operations.cancel(count)),$('form-error'));
+  const action=dialogAction;dialogAction=null;$('dialog').close();
+  action?.();
  };
  const initialStatus=new URL(location.href).searchParams.get('countStatus');
  if(['Nháp','Đã Duyệt','Đã Hủy'].includes(initialStatus))status=initialStatus;

@@ -337,7 +337,14 @@ final class DieuPhoiKho
         return $this->giaoDich(function () use ($phanHe, $duLieu): array {
             $maCN = $this->chiNhanh($duLieu['ma_cn'] ?? null, true);
             $kho = khoBanHangTonKho($maCN, $this->pdo);
-            $ma = maTonKho($duLieu['ma_phieu'] ?? null);
+            $tienTo = match ($phanHe) {
+                'nhap-kho' => 'PN',
+                'kiem-ke' => 'KK',
+                'hao-hut' => 'HH',
+                default => throw new LoiXacThuc('Không tìm thấy phân hệ.', 404),
+            };
+            $maTuDong = !isset($duLieu['ma_phieu']) || $duLieu['ma_phieu'] === '';
+            $ma = $maTuDong ? capMaDinhDanh($this->pdo, $tienTo) : maTonKho($duLieu['ma_phieu']);
             if (!preg_match('/\A[A-Za-z0-9_-]{1,20}\z/', $ma)) throw new LoiXacThuc('Mã phiếu không hợp lệ.', 400);
             if ($phanHe === 'nhap-kho') {
                 $this->truong($duLieu, ['ma_cn','ma_phieu','ghi_chu','nha_cung_cap','items']);

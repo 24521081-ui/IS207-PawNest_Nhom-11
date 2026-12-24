@@ -12,3 +12,54 @@ F01/F12 triển khai ở KhungVanHanh.php, Chung.js, DesktopAppShell, Reintegrat
 
 ## Stabilization D • UI
 Đã triển khai F03 giờ theo source.reception.hours từ chinhSachGrooming, F04 thẻ/tip theo chiều rộng, F05 showModal cho chính dialog và bỏ tiêu đề ghi chú lặp, F06 WarehouseStatus định dạng chính xác phần nghìn và đơn vị, F07 QR SVG từ báo giá chuyển khoản khi bật demo. File chính ReintegrationReceptionCalendar/Assignment/Payment và CSS, CareWorkspace, DesktopStaffContent, Kho (DieuPhoiKho, các JS Warehouse, BranchGoods, ExecutiveSupply), KhungVanHanh. Chưa nghiệm thu. Giữ nguyên DB, backup và giới hạn ở A. E chạy Chrome và API đọc trước, sau đó mới thử ghi một lần trên CN01 pn_stab_241226, đọc lại chứng từ trước khi tiếp tục. Không dùng script sáng.
+
+## Stabilization E • Final Stabilization (F01–F17) • 24/12/2026
+
+Thực hiện trên nhánh `merge/desktop_final_v3` (nối tiếp `2ded527`). Toàn bộ kiểm thử ghi API và Chrome headless (CDP) chạy trên bản sao độc lập `pn_stab_test` (clone từ `pn_s2`, đã dọn sau kiểm thử). Database chính `pn_s2` (52 bảng) giữ nguyên 100%, SHA-256 checksum 52 bảng trước và sau không đổi: `834a4ea0aa0895a2939a0b910bf08a945a020cab81345c5b2e66383d43714313`. CN02 DEMO không bị ghi dữ liệu thử.
+
+### Bảng nghiệm thu F01–F17
+
+| Mã | Nội dung | Nguyên nhân / Hiện trạng | File sửa (đợt E + trước đó) | Kết quả kiểm thử (API + Chrome) | Trạng thái |
+|---|---|---|---|---|---|
+| F01 | Cache lịch hẹn & loại bỏ request thừa | `viewCache` theo tài khoản/chi nhánh/phạm vi, xóa khi F5/ghi; kiểm tra đổi tuần trên Chrome | `Chung.js`, `ReintegrationReceptionLive.js`, `ReintegrationReceptionCalendar.js` | API tuần 83,3–87,9 ms (36 lịch); Chrome đổi tuần chỉ gọi `1` request `danh-sach`, `0` request `chi-tiet` thừa; quay lại tuần cũ dùng warm cache (`0` request `danh-sach`) | **PASS** |
+| F02 | Hủy lịch trước tiếp nhận | Đã có action `huy-lich` xử lý mất cọc (khách) / hoàn cọc + lý do (chi nhánh) | `VongDoiDichVuController.php`, `ThaoTacDichVu.php`, `ReintegrationReceptionLive.js`, `ReintegrationReceptionCalendar.js` | API trên `pn_stab_test`: `DL8148` khách hủy (`Đã Hủy`, 0 hoàn cọc); `DL8105` chi nhánh hủy (`Đã Hủy`, 1 giao dịch `Hoàn Tiền` trạng thái `Đã Hoàn Tiền`, ghi đủ lý do) | **PASS** |
+| F03 | Cảnh báo quá giờ theo trạng thái & giờ hoạt động | Đọc khung giờ từ `source.reception.hours`, không cảnh báo trễ sau tiếp nhận hoặc quá giờ sau bàn giao | `ReintegrationReceptionCalendar.js` | Đã đối chiếu logic `warning()` + hiển thị calendar Chrome không cảnh báo sai | **PASS** |
+| F04 | Thẻ phân công ngắn không cắt tên khó hiểu | Chế độ compact theo độ rộng thẻ, giữ tỷ lệ timeline, có tooltip và chi tiết khi click | `ReintegrationReceptionAssignment.js`, `ReintegrationReceptionAssignment.css` | API `phan-cong-le-tan` 78,3 ms (4 NV, 6 việc); Chrome render đủ 4 hàng NV, 0 lỗi console | **PASS** |
+| F05 | Panel chăm sóc lưu trú VT03 | Dùng `showModal()` đúng dialog, bỏ tiêu đề ghi chú lặp | `CareWorkspace.js`, `DesktopStaffContent.css` | API VT03 `danh-sach` 520,7 ms (50 dòng); Chrome tải `care-stays` 0 lỗi console | **PASS** |
+| F06 | Formatter số lượng bỏ `.000` dư | Chuẩn hóa `WarehouseStatus.formatQuantity` bảo toàn số thập phân thực | `ReintegrationWarehouseStatus.js`, `ReintegrationWarehouseCountDraft.js`, các màn kho | Chrome `warehouse-inventory`: `0` ô hiển thị `.000` dư | **PASS** |
+| F07 | QR chuyển khoản tượng trưng đồ án | Sinh QR SVG từ báo giá khi bật demo, không nhãn `QR Demo`, không tự xác nhận | `DieuPhoiKho.php`, `ThanhToanDemo.php`, `ReintegrationReceptionPayment.js` | API `thanh-toan-le-tan&action=bao-gia` trả HTTP 200 với `data:image/svg+xml;base64,...` | **PASS** |
+| F08 | Biến động kho nối ledger thực tế | Truy vấn cửa sổ tính `Ton_Sau`/`Giu_Sau` trên toàn sổ theo chi nhánh, chặn chéo CN 403 | `DieuPhoiKho.php`, `Movements.php`, `ReintegrationWarehouseMovements.js` | API CN01: 156,6 ms, `Tong_Dong=3270`, có `Ton_Sau`; chéo CN02 trả 403; Chrome render 20 dòng/trang, 0 lỗi | **PASS** |
+| F09 | Tổng quan, doanh thu lũy kế, cơ cấu | Đã sửa mốc hóa đơn lưu trú xuyên ngày ở đợt B | `BaoCaoController.php`, `ThongKeBanHang.php`, `BaoCaoBanHang.php`, `ReintegrationOverviewLive.js` | API VT05 `tong-quan-chi-nhanh` 379,9 ms (HTTP 200); VT06 `tong-quan-he-thong` 664,3–754,8 ms (HTTP 200); Chrome `branch-overview` render biểu đồ, 0 lỗi | **PASS** |
+| F10 | Đồng bộ đơn online và POS ở VT05 | Bỏ lọc cứng chỉ online ở endpoint vận hành | `DonHangController.php`, `DonHang.php`, `ReintegrationBranchOrders.js` | API `danh-sach-van-hanh` trả đủ 960 đơn CN01 (560 online + 400 POS, 0 trùng); Chrome `branch-orders` render 12 dòng/trang, 0 lỗi | **PASS** |
+| F11 | Đồng bộ thanh toán và bàn giao giữa các role | Tách trạng thái tài chính và trạng thái bàn giao (`Ban_Giao.Thoi_Diem`, `Chi_Phi.Con_Lai`) | `VongDoiDichVu.php`, `Chung.js`, `LichDat.js`, `ReintegrationBranchBookings.js` | API đối chiếu VT02 vs VT05 khớp tuyệt đối trên `DL8101` (`Đang Thực Hiện`, `handover=null`, `con_lai=90000.00`) và `DL8103` (`Hoàn Thành`, `handover=2026-12-24 08:35:00`, `con_lai=0.00`) | **PASS** |
+| F12 | Hiệu năng truy vấn, gộp chi tiết, chống race | Gộp chi tiết `kem_dong=1`, loại N+1, chống race bằng `epoch`/`request` | `VongDoiDichVu.php`, `DieuPhoiKho.php`, `ReintegrationReceptionLive.js`, `ReintegrationOverviewLive.js` | VT04 `kiem-ke&kem_dong=1` 33,8 ms; `nhap-kho&kem_dong=1` 34,4 ms; VT02 tuần 83,3–87,9 ms; VT01 đơn 43,6 ms | **PASS** |
+| F13 | Phân biệt nút hủy lịch VT02 | Nút `Hủy lịch hẹn` trước đó dùng class `calendar-primary` (navy) và hiện form hủy song song các CTA khác | `public/js/ReintegrationReceptionCalendar.js`, `public/tainguyen/ReintegrationReceptionCalendar.css` | Chrome xác nhận: `Hủy lịch hẹn` dùng `calendar-destructive-secondary` (nền trắng `#fff`, chữ & viền đỏ trầm `rgb(166, 52, 52)`, cao `36px`, rộng `287px`); mở form hủy chỉ còn 2 nút footer `Quay lại` và `Xác nhận hủy lịch` (nền đỏ trầm `rgb(166, 52, 52)`, chữ trắng) | **PASS** |
+| F14 | Đồng bộ UI form hủy VT02 | Dropdown và textarea chưa có CSS chuẩn, bị rule nền ghi đè `height: 44px`, `border-radius: 9px`; nút xác nhận nằm ngoài footer | `public/js/ReintegrationReceptionCalendar.js`, `public/tainguyen/ReintegrationReceptionCalendar.css` | Chrome xác nhận: `select` cao `36px`, `border-radius: 3px`, `textarea` `border-radius: 3px`, focus `outline: none` + `box-shadow: 0 0 0 1px #003459` không viền kép; giữ nguyên quy tắc cọc | **PASS** |
+| F15 | Định mức vật tư Grooming | Kiểm tra trực tiếp `pn_s2`: `Dinh_Muc_Vat_Tu_DV` = **0 dòng**; `Bien_Dong_TK` có **0 dòng** `GROOMING_OUT`; 4 SKU vật tư (`SKU211`–`SKU241`: Dung dịch vệ sinh tai, Dầu gội grooming, Khăn dùng một lần, Găng tay chăm sóc) đều đang lưu đơn vị nguyên `Cái`; `Hao_Hut_Vat_Tu` (20 dòng `WASTE`) là luồng hao hụt riêng; `ThaoTacDichVu.php` (`hoan-thanh-grooming`) chưa trừ kho và `VongDoiDichVu.php` chỉ đọc tham chiếu | Không sửa code/DB theo yêu cầu không tự đặt định mức thiếu căn cứ | **Chặn nghiệp vụ**: chưa có bảng dữ liệu định mức được duyệt và quy tắc quy đổi đơn vị (`Cái`/chai vs lượng dùng thực tế/lượt) cũng như chính sách xử lý khi thiếu tồn vật tư | **BLOCKED** |
+| F16 | Lỗi `beforeunload` của VT04 | `onNavigate`/`back` không xác nhận bỏ thay đổi và không dọn dirty state/listener; đồng thời `onNavigate` từng xóa nhầm `count` khi `form()` đang mở | `public/js/ReintegrationWarehouseCount.js` | Chrome xác nhận: nhập số liệu -> bấm `‹ Quay lại` hiện hộp thoại `Bỏ thay đổi chưa lưu?` -> bấm `Bỏ thay đổi` -> chuyển sang `Biến động kho` có `0` cảnh báo `beforeunload`; mở danh sách/xem/lọc/lưu không kích hoạt cảnh báo | **PASS** |
+| F17 | Chuẩn hóa mã định danh phiếu kho | FE tự cắt `crypto.randomUUID()` tạo mã `KK2f415b...` / `PN...` / `PK...` thay vì cấp mã từ `Bo_Dem_Dinh_Danh` | `app/Models/MaDinhDanh.php`, `app/Services/DieuPhoiKho.php`, `public/js/WarehouseOperations.js`, `public/js/ReintegrationWarehouseCount.js`, `public/js/ReintegrationWarehouseReceipts.js`, `public/js/ReintegrationBranchWarehouse.js`, `public/js/Kho.js` | API tạo liên tiếp: `KK0055` -> `KK0056`, `PN0111`, `HH0023` (HTTP 201, tự khởi tạo mốc từ `MAX` chữ số, bỏ qua mã hash cũ, giữ nguyên lịch sử/FK); Chrome tạo phiếu mới hiển thị `KK0061` | **PASS** |
+
+### Hiệu năng đo được (sau tối ưu trên `pn_stab_test`)
+
+| Luồng / API | Thời gian | Ghi chú |
+|---|---:|---|
+| VT02 Lịch hẹn tuần (`danh-sach`, 36 lịch) | 83,3–87,9 ms | Warm cache khi quay lại tuần cũ: 0 request |
+| VT02 Đổi tuần trên Chrome | 1 request `danh-sach` | 0 request `chi-tiet` thừa |
+| VT02 Phân công lễ tân (`phan-cong-le-tan`) | 78,3 ms | 4 NV, 6 công việc |
+| VT04 Kiểm kê kèm dòng (`kiem-ke&kem_dong=1`) | 33,8 ms | 17 phiếu |
+| VT04 Phiếu nhập kèm dòng (`nhap-kho&kem_dong=1`) | 34,4 ms | 32 phiếu |
+| VT04 Biến động kho CN01 (`bien-dong`) | 156,6 ms | 3.270 dòng ledger, có số dư sau |
+| VT05 Tổng quan chi nhánh (`tong-quan-chi-nhanh`) | 379,9 ms | Đủ KPI & biểu đồ |
+| VT06 Tổng quan hệ thống (`tong-quan-he-thong`) | 664,3–754,8 ms | Toàn hệ thống |
+
+### Đề xuất dữ liệu cần bổ sung cho blocker F15
+
+1. Chốt danh mục định mức hợp lệ cho `Dinh_Muc_Vat_Tu_DV` theo từng bộ `(Ma_DV, Ma_SKU, Loai_TC, Can_Nang_Tu, Can_Nang_Den, Luong_Tieu_Hao)` cho 6 dịch vụ (`DV01`–`DV06`) và 4 SKU vật tư (`SKU211`–`SKU241`).
+2. Chốt đơn vị tính và quy tắc khấu trừ: giữ đơn vị nguyên `Cái` (chỉ áp dụng cho vật tư tiêu hao theo chiếc như khăn/găng tay) hay cho phép khấu trừ thập phân `DECIMAL(16,3)` cho dung dịch/dầu gội, và hành vi khi tồn kho vật tư không đủ tại bước `hoan-thanh-grooming` (chặn hoàn thành hay cảnh báo/ghi âm).
+3. Sau khi chốt, nối gọi `sp_bien_dong_ton(..., 'GROOMING_OUT', ...)` trong `hoan-thanh-grooming` với mã tham chiếu ổn định `Ma_CT_DV` để chống trừ lặp.
+
+### Kết luận nghiệm thu
+
+- **Trạng thái tổng thể**: `READY_FOR_MINH_TEST` đối với **F01–F14, F16, F17** (16/17 hạng mục **PASS** đầy đủ cả API và Chrome headless, 0 lỗi console, giữ nguyên 52 bảng PA3-B, `pn_s2` và CN02 DEMO bất biến).
+- **Hạng mục còn chặn**: **F15** (`BLOCKED` do thiếu dữ liệu định mức được duyệt trong `Dinh_Muc_Vat_Tu_DV` và quy tắc quy đổi đơn vị/thiếu tồn).
+

@@ -78,8 +78,8 @@
     }
     async function moForm(sua = false) {
         if (!cn && !sua) { loi(Error('Chọn một chi nhánh và tải dữ liệu trước khi lập phiếu.')); return; }
-        const x = sua ? phieu : {}, m = sua ? ma : 'PK' + crypto.randomUUID().replaceAll('-','').slice(0,18), phanHe = he;
-        let html = `<h2>${sua ? 'Cập nhật' : 'Lập'} ${esc(ten[he])}</h2><p>Mã ${esc(m)} · ${esc(x.Ma_CN || cn)}</p><form id="kho-phieu" class="admin-form"><p data-loi-form role="alert"></p>`;
+        const x = sua ? phieu : {}, m = sua ? ma : '', phanHe = he;
+        let html = `<h2>${sua ? 'Cập nhật' : 'Lập'} ${esc(ten[he])}</h2><p>${m ? 'Mã ' + esc(m) + ' · ' : 'Mã cấp tự động · '}${esc(x.Ma_CN || cn)}</p><form id="kho-phieu" class="admin-form"><p data-loi-form role="alert"></p>`;
         if (he === 'nhap-kho') html += truong('Nhà cung cấp',nhap('nha_cung_cap',x.Nha_Cung_Cap || '','maxlength="150"')) + truong('Ghi chú chứng từ hợp lệ',nhap('ghi_chu',x.Ghi_Chu || '','maxlength="1000"')) + `<div data-cac-dong>${(x.items || [{}]).map(dongNhap).join('')}</div>${nut('Thêm dòng SKU','data-them-dong')}`;
         if (he === 'kiem-ke') html += sua ? `<p>Đếm mọi hàng còn hiện hữu, kể cả hàng đang giữ. Mốc cũ có biến động sẽ bị từ chối duyệt.</p><div data-cac-dong>${x.items.map(y => `<div data-dong class="admin-form-grid">${truong('SKU',nhap('ma_sku',y.Ma_SKU,'readonly'))}<p>Hệ thống ${esc(y.SL_He_Thong)} · Mốc ${esc(y.Ma_BD_Cuoi)}</p>${truong('Số thực đếm',nhap('so_thuc_te',y.Ly_Do === null ? '' : y.SL_Thuc_Te,'required type="number" min="0" step="0.001"'))}${truong('Ghi chú kiểm đếm',nhap('ly_do',y.Ly_Do || '','required maxlength="1000"'))}</div>`).join('')}</div>` : truong('Ghi chú',nhap('ghi_chu','','maxlength="1000"')) + truong('SKU chọn kiểm (cách nhau bởi dấu phẩy)',nhap('ma_skus','','placeholder="SKU01,SKU02"')) + '<label><input type="checkbox" name="toan_kho">Kiểm toàn kho (tối đa 500 SKU)</label><p>Tạo snapshot trước khi bắt đầu đếm, sau đó mở phiếu và ghi kết quả.</p>';
         if (he === 'hao-hut') html += truong('SKU',nhap('ma_sku',x.Ma_SKU || '',sua ? 'readonly' : 'required list="kho-sku"')) + truong('Số lượng',nhap('so_luong',x.So_Luong || '','required type="number" min="0.001" step="0.001"')) + truong('Nguyên nhân',chon('nguyen_nhan',['Hư hỏng','Mất mát','Hết hạn','Khác'].map(y => [y,y]),(x.Ly_Do || '').split(': ')[0])) + truong('Giải trình',`<textarea name="giai_trinh" required maxlength="1000">${esc((x.Ly_Do || '').split(': ').slice(1).join(': '))}</textarea>`) + '<p>Hao hụt độc lập. Chênh lệch kiểm kê xử lý tại phiếu kiểm kê; chưa hỗ trợ liên kết hao hụt.</p>';
@@ -90,14 +90,14 @@
         form.onsubmit = async e => {
             e.preventDefault(); const b = form.querySelector('[type="submit"]'); if (b.disabled) return; b.disabled = true;
             const v = Object.fromEntries(new FormData(form));
-            let body = sua ? {phien:x.phien} : {ma_cn:cn,ma_phieu:m}, action = sua ? 'cap-nhat' : 'tao';
+            let body = sua ? {phien:x.phien} : {ma_cn:cn}, action = sua ? 'cap-nhat' : 'tao';
             if (phanHe === 'nhap-kho') body = {...body,nha_cung_cap:v.nha_cung_cap,ghi_chu:v.ghi_chu,items:[...form.querySelectorAll('[data-dong]')].map(y => Object.fromEntries([...y.querySelectorAll('input')].map(z => [z.name,z.value])))};
             if (phanHe === 'hao-hut') body = {...body,...(sua ? {} : {ma_sku:v.ma_sku}),so_luong:v.so_luong,nguyen_nhan:v.nguyen_nhan,giai_trinh:v.giai_trinh};
             if (phanHe === 'kiem-ke') {
                 if (sua) { action = 'ghi-ket-qua'; body.items = [...form.querySelectorAll('[data-dong]')].map(y => Object.fromEntries([...y.querySelectorAll('input')].map(z => [z.name,z.value]))); }
                 else body = {...body,ghi_chu:v.ghi_chu,...(v.toan_kho ? {toan_kho:true} : {ma_skus:v.ma_skus.split(',').map(y => y.trim()).filter(Boolean)})};
             }
-            try { await api(action,body,sua ? {id:m} : {},phanHe); closeModal(); await tai(); await chiTiet(m); }
+            try { const res = await api(action,body,sua ? {id:m} : {},phanHe); const targetId = sua ? m : (res?.Ma_PNH || res?.Ma_PKK || res?.Ma_HH || m); closeModal(); await tai(); if (targetId) await chiTiet(targetId); }
             catch (err) { loi(err,form.querySelector('[data-loi-form]')); }
             finally { b.disabled = false; }
         };
